@@ -146,6 +146,7 @@ def main():
             "test_native_retail_ssf_native_geometry": ("tests/test_retail_ssf_native_geometry.cpp", [["{original_volume}", "{output}"], ["{original_volume}", "{output}", "--combined-only"]]),
             "test_native_retail_mka_interpolation": ("tests/test_retail_mka_interpolation.cpp", [[]]),
             "test_native_retail_mka_binding": ("tests/test_retail_mka_binding.cpp", [[]]),
+            "test_native_retail_mka_selectors": ("tests/test_retail_mka_selectors.cpp", [[]]),
         }
         need(family["target"] in allowed and family["fixture"] == allowed[family["target"]][0] and family["argv"] in allowed[family["target"]][1],
              "only inspected animation/GPU fixture argv; all generated fixture files receive D: output")

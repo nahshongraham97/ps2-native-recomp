@@ -5,9 +5,11 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <memory>
 #include <span>
 #include <string>
 #include <vector>
+#include <variant>
 
 namespace mka::retail {
 
@@ -15,7 +17,8 @@ enum class RetailSsfAnimationError {
     none, range, chunk, version, format, duration, track, keyframe,
     interpolation, hierarchy, allocation, native_exception,
     unsupported_keyframe_compression, unsupported_track_type,
-    unsupported_sampling_mode, unbound_retail_bone_mapping
+    unsupported_sampling_mode, unbound_retail_bone_mapping,
+    unbound_linked_animation_control, unbound_selector_lookup
 };
 
 struct RetailSsfAnimationFailure {
@@ -31,6 +34,16 @@ struct RetailSsfKeyframe {
     std::array<float, 3> translation{};
 };
 
+// MKA directory track5, not SEC resource type5 or the clip's event table.
+// 15A310 consumes LHU time, then byte+3 as selector. Byte+2 participates
+// only in the FFFF marker test and must not be discarded or interpreted.
+struct RetailMkaSelectorKey {
+    std::uint16_t time{};
+    std::uint8_t marker_low{}, selector{};
+    bool is_marker() const noexcept { return marker_low==0xff && selector==0xff; }
+    bool operator==(const RetailMkaSelectorKey&) const = default;
+};
+
 // One animated bone track: a sequence of keyframes.
 struct RetailSsfAnimationTrack {
     // 15A310: low16 selects the retail model slot; bits16..19 select
@@ -40,6 +53,7 @@ struct RetailSsfAnimationTrack {
     std::uint32_t target_model{};
     std::uint32_t track_type{};
     std::vector<RetailSsfKeyframe> keyframes;
+    std::vector<RetailMkaSelectorKey> selector_keys;
 };
 
 // A decoded retail animation clip.
@@ -64,10 +78,59 @@ struct RetailSsfPoseSample {
     std::array<float, 3> translation{};
 };
 
+struct RetailMkaSelectorSample {
+    std::uint32_t node_id{}, target_model{};
+    RetailMkaSelectorKey previous{}, next{};
+    float next_weight{1.0f};
+    bool crossfade{};
+};
+using RetailMkaSample = std::variant<RetailSsfPoseSample, RetailMkaSelectorSample>;
+
+// Samples in serialized directory order. This does not execute controls.
+// The pose-only API refuses track5; a caller must resolve/dispatch its
+// linked-animation effects before treating a complete frame as applied.
+std::optional<std::vector<RetailMkaSample>> sample_retail_ssf_animation_frame(
+    const RetailSsfAnimationData&, float frame, RetailSsfAnimationFailure&) noexcept;
+
+using RetailMkaClip = std::shared_ptr<const RetailSsfAnimationData>;
+struct RetailMkaLinkedSelectionState {
+    RetailMkaClip current_clip, pending_previous, pending_next;
+    float next_weight{1.0f}, layer_weight{1.0f};
+    std::uint32_t options{};
+};
+struct RetailMkaLinkedSelectionPair {
+    std::shared_ptr<RetailMkaLinkedSelectionState> primary, secondary;
+};
+struct RetailMkaLinkedSelectionBindings {
+    // Unknown native state must never stand in for a proved absent source
+    // owner/model. A real supplier is still required for gameplay admission.
+    bool source_context_bound{};
+    bool owner_present{}, model_present{}, node_present{};
+    std::size_t source_slot_count{};
+    bool secondary_pass{}, mirrored_or_remapped{};
+    RetailMkaLinkedSelectionPair channel_10, channel_18, channel_19, channel_48, channel_55;
+    std::span<const RetailMkaClip> shared_clips, local_clips;
+};
+enum class RetailMkaSelectionDisposition { source_skipped, requires_native_dispatch };
+struct RetailMkaLinkedSelectionRequest {
+    RetailMkaSelectionDisposition disposition{RetailMkaSelectionDisposition::source_skipped};
+    std::shared_ptr<RetailMkaLinkedSelectionState> destination;
+    RetailMkaClip previous_clip, next_clip;
+    float next_weight{}, layer_weight{};
+    std::uint32_t options{};
+};
+
+// Pure request preparation: keep existing pending fields for selectors that
+// fail the source's unsigned table limit. A request is NOT a completed
+// 159660 task, recursive sampling or a dispatched native gameplay effect.
+std::optional<RetailMkaLinkedSelectionRequest> prepare_retail_mka_linked_selection(
+    const RetailMkaSelectorSample&, std::uint32_t playback_flags, float layer_weight,
+    const RetailMkaLinkedSelectionBindings&, RetailSsfAnimationFailure&) noexcept;
+
 std::optional<std::vector<RetailSsfPoseSample>> evaluate_retail_ssf_animation(
     const RetailSsfAnimationData&, float frame, RetailSsfAnimationFailure&) noexcept;
 
-// Explicit MKA v0B sparse type1/type4 input, obtained from a bounded named
+// Explicit MKA v0B sparse type1/type4/type5 input, obtained from a bounded named
 // SEC class3/type5 record. Art SEC type3 is texture data and is refused.
 // Unknown versions, tracks and frame-packed sampling remain named errors.
 std::optional<RetailSsfAnimationData> decode_retail_ssf_animation(

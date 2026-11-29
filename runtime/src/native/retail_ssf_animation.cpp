@@ -61,11 +61,21 @@ std::optional<RetailSsfAnimationData> decode_retail_ssf_animation(
         out.tracks.reserve(out.track_count);
         for(std::size_t i=0;i<out.track_count;++i){
             const auto at=directory+i*12;const auto type=r.word(at),raw=r.word(at+4);
-            r.need(type==1||type==4,RetailSsfAnimationError::unsupported_track_type,"MKA track not admitted (only translation1/rotation4)",at);
+            r.need(type==1||type==4||type==5,RetailSsfAnimationError::unsupported_track_type,"MKA track not admitted (only translation1/rotation4/selector5)",at);
             const std::size_t begin=offsets[i],end=offsets[i+1];
-            r.need((end-begin)%8==0,RetailSsfAnimationError::track,"MKA type1/4 record width is eight bytes",begin);
+            const std::size_t width=type==5?4:8;
+            r.need((end-begin)%width==0,RetailSsfAnimationError::track,"MKA source track record width",begin);
             RetailSsfAnimationTrack track;track.track_type=type;track.raw_target=raw;
             track.node_id=raw&0xffffu;track.target_model=(raw>>16)&15u;
+            if(type==5){
+                track.selector_keys.reserve((end-begin)/4);
+                for(std::size_t kp=begin;kp<end;kp+=4){
+                    RetailMkaSelectorKey key{r.half(kp),std::to_integer<std::uint8_t>(bytes[kp+2]),std::to_integer<std::uint8_t>(bytes[kp+3])};
+                    r.need(track.selector_keys.empty()||key.time>track.selector_keys.back().time,RetailSsfAnimationError::keyframe,"MKA strictly increasing selector LHU times",kp);
+                    track.selector_keys.push_back(key);
+                }
+                out.tracks.push_back(std::move(track));continue;
+            }
             track.keyframes.reserve((end-begin)/8);
             for(std::size_t kp=begin;kp<end;kp+=8){
                 RetailSsfKeyframe key;key.time=static_cast<float>(r.half(kp)); // LHU, not LH.
@@ -92,7 +102,7 @@ std::optional<RetailSsfAnimationData> decode_retail_ssf_animation(
     catch(...){failure={RetailSsfAnimationError::native_exception,"MKA decode exception",0};}return {};
 }
 
-std::optional<std::vector<RetailSsfPoseSample>> evaluate_retail_ssf_animation(
+std::optional<std::vector<RetailMkaSample>> sample_retail_ssf_animation_frame(
     const RetailSsfAnimationData& anim,float frame,RetailSsfAnimationFailure& failure) noexcept {
     failure={};try {
         Reader r{{},failure};
@@ -100,10 +110,30 @@ std::optional<std::vector<RetailSsfPoseSample>> evaluate_retail_ssf_animation(
         r.need((anim.format_flags&1u)==0,RetailSsfAnimationError::unsupported_sampling_mode,"MKA frame-packed mode not admitted",44);
         // Explicit sparse, unmirrored track evaluation only. Playback flags,
         // remaps, root motion, events and skin binding are separate contracts.
-        std::vector<RetailSsfPoseSample> out;out.reserve(anim.tracks.size());
+        std::vector<RetailMkaSample> out;out.reserve(anim.tracks.size());
         for(const auto& track:anim.tracks){
+            if(track.track_type==5){
+                r.need(track.keyframes.empty()&&!track.selector_keys.empty(),RetailSsfAnimationError::keyframe,"MKA selector storage is distinct from pose keys",track.node_id);
+                std::optional<std::uint16_t> last;
+                for(const auto& key:track.selector_keys){r.need(!last||key.time>*last,RetailSsfAnimationError::keyframe,"MKA evaluated selector times ordered",track.node_id);last=key.time;}
+                // The source cursor assumes a query within the key extent.
+                // Do not invent clamping/extrapolation for selector controls.
+                r.need(frame>=track.selector_keys.front().time&&frame<=track.selector_keys.back().time,
+                    RetailSsfAnimationError::unsupported_sampling_mode,"MKA selector query outside proved key extent",track.node_id);
+                const auto hi=std::lower_bound(track.selector_keys.begin(),track.selector_keys.end(),frame,[](const auto& k,float f){return k.time<f;});
+                RetailMkaSelectorSample sample;sample.node_id=track.node_id;sample.target_model=track.target_model;
+                if(hi==track.selector_keys.begin()||hi->time==frame){sample.previous=sample.next=*hi;}
+                else{
+                    sample.previous=*(hi-1);sample.next=*hi;
+                    if(sample.previous.selector!=sample.next.selector&&!sample.next.is_marker()){
+                        const float previous_weight=(sample.next.time-frame)/(sample.next.time-sample.previous.time);
+                        sample.next_weight=1.0f-previous_weight;sample.crossfade=true;
+                    }else{sample.next=sample.previous;}
+                }
+                out.emplace_back(sample);continue;
+            }
             r.need(track.track_type==1||track.track_type==4,RetailSsfAnimationError::unsupported_track_type,"MKA evaluated track not admitted",track.node_id);
-            r.need(!track.keyframes.empty(),RetailSsfAnimationError::keyframe,"MKA evaluated track is empty",track.node_id);
+            r.need(track.selector_keys.empty()&&!track.keyframes.empty(),RetailSsfAnimationError::keyframe,"MKA evaluated pose storage is distinct and nonempty",track.node_id);
             float last=-1;
             for(const auto& key:track.keyframes){r.need(finite_key(key)&&key.time>last,RetailSsfAnimationError::keyframe,"MKA evaluated keys finite and ordered",track.node_id);last=key.time;}
             auto hi=std::lower_bound(track.keyframes.begin(),track.keyframes.end(),frame,[](const auto& k,float f){return k.time<f;});
@@ -125,6 +155,71 @@ std::optional<std::vector<RetailSsfPoseSample>> evaluate_retail_ssf_animation(
     }catch(const Rejected&){return {};}
     catch(const std::bad_alloc&){failure={RetailSsfAnimationError::allocation,"MKA sample allocation",0};}
     catch(...){failure={RetailSsfAnimationError::native_exception,"MKA sample exception",0};}return {};
+}
+
+std::optional<std::vector<RetailSsfPoseSample>> evaluate_retail_ssf_animation(
+    const RetailSsfAnimationData& anim,float frame,RetailSsfAnimationFailure& failure) noexcept {
+    failure={};
+    for(const auto& track:anim.tracks)if(track.track_type==5){
+        failure={RetailSsfAnimationError::unbound_linked_animation_control,
+            "MKA pose-only path cannot discard linked-animation selectors",track.node_id};return {};
+    }
+    auto samples=sample_retail_ssf_animation_frame(anim,frame,failure);if(!samples)return {};
+    try{
+        std::vector<RetailSsfPoseSample> poses;poses.reserve(samples->size());
+        for(const auto& sample:*samples)poses.push_back(std::get<RetailSsfPoseSample>(sample));
+        return poses;
+    }catch(const std::bad_alloc&){failure={RetailSsfAnimationError::allocation,"MKA pose projection allocation",0};}
+    catch(...){failure={RetailSsfAnimationError::native_exception,"MKA pose projection exception",0};}return {};
+}
+
+std::optional<RetailMkaLinkedSelectionRequest> prepare_retail_mka_linked_selection(
+    const RetailMkaSelectorSample& sample,std::uint32_t flags,float layer_weight,
+    const RetailMkaLinkedSelectionBindings& bindings,RetailSsfAnimationFailure& failure) noexcept {
+    failure={};try{
+        Reader r{{},failure};RetailMkaLinkedSelectionRequest out;
+        r.need(bindings.source_context_bound,RetailSsfAnimationError::unbound_linked_animation_control,
+            "MKA linked selection source context unbound",sample.node_id);
+        r.need(std::isfinite(layer_weight)&&layer_weight>=0&&layer_weight<=1&&std::isfinite(sample.next_weight)&&sample.next_weight>=0&&sample.next_weight<=1,
+            RetailSsfAnimationError::interpolation,"MKA linked selection finite unit weights",sample.node_id);
+        r.need(sample.node_id<=0xffffu&&
+            (sample.crossfade?(sample.previous.time<sample.next.time&&sample.previous.selector!=sample.next.selector&&
+                !sample.next.is_marker()&&sample.next_weight>0&&sample.next_weight<1):
+                (sample.previous==sample.next&&sample.next_weight==1)),
+            RetailSsfAnimationError::keyframe,"MKA linked selection sample shape unproved",sample.node_id);
+        if(!bindings.model_present||!bindings.node_present||sample.target_model>3||sample.node_id>=bindings.source_slot_count||
+            (sample.target_model!=0&&(flags&0x800u)&&layer_weight<1)||!bindings.owner_present)return out;
+        r.need(!bindings.mirrored_or_remapped,RetailSsfAnimationError::unbound_linked_animation_control,"MKA linked selection mirror/remap binding unproved",sample.node_id);
+        if(!sample.crossfade&&sample.previous.is_marker())return out;
+        const RetailMkaLinkedSelectionPair* pair=nullptr;
+        switch(sample.node_id){
+        case 0x10: if(flags&0x4000u)return out;pair=&bindings.channel_10;break;
+        case 0x18: pair=&bindings.channel_18;break;
+        case 0x19: pair=&bindings.channel_19;out.options=8;break;
+        case 0x48: pair=&bindings.channel_48;break;
+        case 0x55: pair=&bindings.channel_55;out.options=8;break;
+        default:return out;
+        }
+        if(sample.node_id!=0x10&&(flags&0x8000u))return out;
+        out.destination=bindings.secondary_pass?pair->secondary:pair->primary;
+        if(!out.destination)return out;
+        out.previous_clip=out.destination->pending_previous;out.next_clip=out.destination->pending_next;
+        const std::size_t source_limit=sample.node_id==0x10?31:70;
+        const auto table=sample.node_id==0x10?bindings.local_clips:bindings.shared_clips;
+        const auto resolve=[&](const RetailMkaSelectorKey& key,RetailMkaClip& destination){
+            if(key.is_marker())destination=out.destination->current_clip;
+            else if(key.selector<source_limit){
+                r.need(key.selector<table.size(),RetailSsfAnimationError::unbound_selector_lookup,"MKA source selector table entry unbound",key.selector);
+                destination=table[key.selector];
+            } // Original out-of-range selector leaves this pending field alone.
+        };
+        if(sample.crossfade)resolve(sample.previous,out.previous_clip);
+        resolve(sample.next,out.next_clip);
+        out.next_weight=sample.crossfade?sample.next_weight:1.0f;
+        out.layer_weight=layer_weight;out.disposition=RetailMkaSelectionDisposition::requires_native_dispatch;
+        return out;
+    }catch(const Rejected&){return {};}
+    catch(...){failure={RetailSsfAnimationError::native_exception,"MKA linked selection exception",0};return {};}
 }
 
 std::optional<std::vector<RetailRendererAffine>> compose_retail_ssf_skin_palette(

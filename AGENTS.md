@@ -17,7 +17,7 @@ architecture, ownership admission or credit rules. The 5S.9 full-catalogue leaf
 cohort is capability only and cannot add to either credited tier. Apply the
 measured-pass stop rule in the execution contract before further bindings.
 
-**Exact resume:** Verified bounded animation component is published on main; stop here. The next batch needs a new owner instruction. Full native playback/gameplay, unsupported formats and ownership/differential admission remain OPEN. See the existing animation follow-up for exact source, census, GPU, failures and gate receipts.
+**Exact resume:** The largest type 1/4/5 group now has verified directory decoding and typed linked-selection requests. Next prove track 7, the largest remaining structural group (3,735), and bind actual linked clip tables/players/159660 tasks before admitting type 5 playback. Main only; oracle and frozen closure remain untouched. See the existing animation follow-up.
 
 **Branch rule:** Every change is worked on, committed and pushed directly to main in both repositories. The only permitted side branch is the existing frozen r192-aot-closure-proof in the fork. Do not create, restore, switch to or commit on any other branch. The owner explicitly directed removal of the two merged Phase6 branches; their commits remain on main. Do not interpret historical branch records as permission to recreate them.
 
@@ -116,3 +116,5 @@ current snapshots.
 **Animation format rule:** Keep outer SSF section type, inner SEC class and named resource type as separate namespaces. Art resource type3 is texture/sprite data; the authenticated animation entries here are SEC class3/type5 MKA v0B. Prove the bounded record, payload version and original consumer before decoding. A nearby address, readable name, signature scan, plausible output or manually posed model is not an animation join. The disproved 1b44xx texture anchor and earlier fixture-failure plants remain invalidated history.
 
 **Storage:** New bulk work, builds, scratch, logs and task-controlled caches use D:\Codex (scratch D:\Codex\work). Keep small authored source/document changes in these existing main checkouts. Leave existing C: assets, tools, installations, saves, credentials and shared configuration in place. Source-bound D: output guards preserve telemetry/input protection; matching uses the existing /opt/mkar-decomp/anim-keyframe-match namespace with a new child pointing to D: scratch.
+
+**Linked animation rule:** MKA directory track 5 is a four-byte linked-animation selector; it is neither the clip-header event table nor SEC resource type 5. Preserve controls in order and refuse pose-only playback without actual native dispatch bindings. Data coverage never grants playback or native credit.

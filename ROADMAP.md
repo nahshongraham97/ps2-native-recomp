@@ -13,7 +13,7 @@ preserved with its original document hash in [the existing history records](rese
 
 The offline executable inventory includes every original code image, including feature-excluded online images and standalone ELF programs. Apply feature/credit policy after recording source identities and actual entry-map/native-object results. Keep native feature activation and credit ledgers separate. Check source entry maps against the complete catalogue and verify each nonzero entry reaches its actual generated label; a successful generator exit alone does not establish coverage. Preserve missing/refused rows and their diagnostics. See the existing R192 run record for the NETR seed-omission controls.
 
-**Current animation slice (2026-11-29):** Verified bounded animation component is published on main; stop here. The next batch needs a new owner instruction. Full native playback/gameplay, unsupported formats and ownership/differential admission remain OPEN. See the existing animation follow-up for exact source, census, GPU, failures and gate receipts.
+**Current animation slice (2026-11-29):** The largest type 1/4/5 group now has verified directory decoding and typed linked-selection requests. Next prove track 7, the largest remaining structural group (3,735), and bind actual linked clip tables/players/159660 tasks before admitting type 5 playback. Main only; oracle and frozen closure remain untouched. See the existing animation follow-up.
 
 ## Required order and publication boundary
 

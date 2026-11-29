@@ -170,6 +170,7 @@ KNOWN_CLIENTS = {
     },
     "test_native_retail_mka_interpolation": {"args": lambda root,out: []},
     "test_native_retail_mka_binding": {"args": lambda root,out: []},
+    "test_native_retail_mka_selectors": {"args": lambda root,out: []},
     "test_native_retail_ssf_native_geometry": {
         "args": lambda root,out: [str(PARENT/"private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon"),str(out/"fixtures_ssf_native_geometry")],
         "clean_fixtures": lambda out: [out/"fixtures_ssf_native_geometry"],
