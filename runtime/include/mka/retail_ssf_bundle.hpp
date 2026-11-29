@@ -78,8 +78,9 @@ public:
     std::optional<RetailSsfClumpView> clump(std::string_view,RetailSsfBundleFailure&) const noexcept;
 private:
     friend class NativeRetailSsfBundle;
-    explicit NativeRetailSsfArtSection(content::NativeArtSectionData) noexcept;
+    explicit NativeRetailSsfArtSection(content::NativeArtSectionData,bool animation=false) noexcept;
     content::NativeArtSectionData data_;
+    bool animation_{};
 };
 // Serialized outer SSF: SEC4/class0, 28-byte header and16-byte section records.
 // Retail26F070/26EE40 instead use ELF-baked named descriptors for these ranges;
@@ -93,6 +94,9 @@ public:
     std::span<const RetailSsfSectionRecord> sections() const & noexcept { return sections_; }
     std::span<const RetailSsfSectionRecord> sections() const && = delete;
     std::shared_ptr<const NativeRetailSsfArtSection> open_art_section(std::size_t,RetailSsfBundleFailure&) const noexcept;
+    // Same retained named-directory representation, explicitly class3 and
+    // outer type3. Its type5 payloads are animation; art type3 is texture.
+    std::shared_ptr<const NativeRetailSsfArtSection> open_animation_section(std::size_t,RetailSsfBundleFailure&) const noexcept;
 private:
     NativeRetailSsfBundle() = default;
     std::vector<std::byte> bytes_;

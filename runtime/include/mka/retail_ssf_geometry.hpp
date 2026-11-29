@@ -41,6 +41,9 @@ struct RetailSsfGeometryFrame {
     std::optional<std::uint32_t> hanim_node_id{};
     std::optional<std::uint32_t> hanim_flags{};
 };
+struct RetailSsfHAnimNode {
+    std::uint32_t id{}, index{}, flags{};
+};
 struct RetailSsfGeometryVertex {
     RetailRendererPoint3 position{}, normal{};
     std::array<float, 2> uv{};
@@ -75,6 +78,11 @@ struct RetailSsfGeometryData {
     std::uint32_t geometry_flags{}, atomic_flags{};
     std::array<std::uint32_t, 4> atomic_plugin_words{};
     std::vector<RetailSsfGeometryFrame> frames;
+    // Preserve serialized node order. The selected retail skin consumer uses
+    // this row ordinal for matrices; index is retained as separate metadata.
+    std::vector<RetailSsfHAnimNode> hanim_nodes;
+    std::optional<std::uint32_t> hanim_hierarchy_flags;
+    std::uint32_t hanim_keyframe_size{};
     std::vector<RetailSsfGeometryVertex> vertices;
     std::vector<RetailSsfGeometryTriangle> triangles;
     std::vector<RetailSsfGeometryMaterial> materials;

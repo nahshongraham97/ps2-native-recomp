@@ -1,5 +1,6 @@
 #include "mka/retail_scene_archive.hpp"
 #include "mka/retail_main.hpp"
+#include "mka/retail_ssf_animation.hpp"
 #include "mka/retail_game_session.hpp"
 #include "mka/retail_scene_owners.hpp"
 #include "mka/retail_scene_bootstrap_required.hpp"
@@ -19,6 +20,7 @@
 #include <new>
 #include <stdexcept>
 #include <string_view>
+#include <type_traits>
 #include <vector>
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -71,6 +73,19 @@ void push_u16(std::vector<std::byte>& out, std::uint16_t v) {
 }
 void push_f32(std::vector<std::byte>& out, float v) {
     push_u32(out, std::bit_cast<std::uint32_t>(v));
+}
+
+RetailRendererAffine quaternion_to_affine(const std::array<float,4>& q,
+                                           const std::array<float,3>& t) {
+    const float x=q[0], y=q[1], z=q[2], w=q[3];
+    const float x2=x+x, y2=y+y, z2=z+z;
+    const float xx=x*x2, xy=x*y2, xz=x*z2;
+    const float yy=y*y2, yz=y*z2, zz=z*z2;
+    const float wx=w*x2, wy=w*y2, wz=w*z2;
+    return {{1.0f-(yy+zz), xy+wz, xz-wy},
+            {xy-wz, 1.0f-(xx+zz), yz+wx},
+            {xz+wy, yz-wx, 1.0f-(xx+yy)},
+            {t[0],t[1],t[2]}};
 }
 
 std::vector<std::byte> rw_chunk(std::uint32_t id, const std::vector<std::byte>& body) {
@@ -477,12 +492,13 @@ void run_mkda_pak_census(const std::filesystem::path& root) {
 } // namespace
 
 int main(int argc, char** argv) try {
-    check(argc == 3, "usage: <original_pak_root> <fresh_private_output>");
+    check(argc==3||(argc==4&&std::string_view(argv[3])=="--combined-only"),
+          "usage: <original_pak_root> <fresh_private_output> [--combined-only]");
+    const bool combined_only=argc==4;
     const std::filesystem::path original(argv[1]), output(argv[2]);
     std::filesystem::create_directories(output);
 
-    run_unit_tests();
-    run_mkda_pak_census(original);
+    if(!combined_only){run_unit_tests();run_mkda_pak_census(original);}
 
 #ifdef _WIN32
     // Authentic Armory rpGEOMETRYNATIVE GPU test through 225D40 -> Main -> 125D60 reset.
@@ -490,6 +506,7 @@ int main(int argc, char** argv) try {
     auto display = NativeOffscreenDisplayService::create(64, 48, df);
     check(display != nullptr && display->acquire_context(df), "acquire hidden GL context");
 
+    if(!combined_only) {
     // 1. Allocation-failure rollback test via load_retail_ssf_scene_from_archive
     {
         Fixture x(original);
@@ -750,134 +767,349 @@ int main(int argc, char** argv) try {
         sel_rb.morph_index = 0;
         sel_rb.texture_resource_indices = {3, 4, 5, 6};
         sel_rb.render_policy = RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8;
+        sel_rb.skin_binding=RetailSsfSkinBindingSelection{2,"ashrah_player_data",22,0x10,
+            RetailSsfSkinBindingPolicy::diagnostic_unmirrored_no_remap};
 
         RetailSceneArchiveFailure saf;
-        fail_after = 20;
-        auto oom = load_retail_ssf_scene_from_archive(
-            x.startup.content, sel_rb, 1, *rasters, *textures, *materials, *frames, *world, {}, saf, res);
-        fail_after = -1;
-        check(!oom && res.empty() && world->scene_objects().empty(),
-              "allocation failure rolled back Ashrah RpSkin scene with empty ownership journal");
+        RetailRendererRasterFailure rf;
+        RetailRendererFrameFailure initial_frame_failure;
+        const auto initial_rasters=rasters->live_rasters(rf);
+        const auto initial_frames=frames->observe_module(initial_frame_failure);
+        check(initial_rasters&&initial_frames,"Ashrah allocation sweep initial owners observed");
+        const auto initial_textures=textures->active_count(),initial_materials=materials->active_count();
+        {
+            std::array<RetailSsfGeometryFrame,2> reversed;reversed[0].parent=1;reversed[1].parent=-1;
+            RetailSsfSkinBindingFailure order_failure;auto order=retail_ssf_parent_first_frame_order(reversed,order_failure);
+            check(order&&*order==std::vector<std::size_t>{1,0},"reversed FrameList serial order creates parent before child");
+            RetailSceneResources reversed_owner(rasters,textures,materials,frames,world);
+            std::array<NativeRetailRendererFrameHandle,2> handles;
+            for(const auto index:*order){auto handle=frames->create_base_frame(initial_frame_failure);
+                check(bool(handle),"reversed FrameList actual native frame created");handles[index]=*handle;reversed_owner.frames.push_back(*handle);}
+            check(frames->add_child(handles[1],handles[0],initial_frame_failure),"reversed FrameList actual hierarchy attached");
+            check(reversed_owner.cleanup(wf)&&reversed_owner.empty(),"reversed FrameList journal deletes children before parents");
+            auto after=frames->observe_module(initial_frame_failure);
+            check(after&&after->live_base_frames==initial_frames->live_base_frames,"reversed FrameList cleanup restores live owner count");
+        }
+        bool reached_success=false;std::size_t allocation_cuts=0;
+        for(int cut=0;cut<8192;++cut){
+            fail_after=cut;
+            auto loaded=load_retail_ssf_scene_from_archive(x.startup.content,sel_rb,1,*rasters,*textures,*materials,*frames,*world,{},saf,res);
+            fail_after=-1;
+            if(loaded){check(res.cleanup(wf),"Ashrah allocation sweep success cleanup");reached_success=true;}
+            else ++allocation_cuts;
+            RetailRendererFrameFailure frame_failure;const auto after_frames=frames->observe_module(frame_failure);
+            const auto after_rasters=rasters->live_rasters(rf);
+            check(res.empty()&&world->scene_objects().empty()&&after_frames&&after_rasters&&
+                after_frames->live_base_frames==initial_frames->live_base_frames&&*after_rasters==*initial_rasters&&
+                textures->active_count()==initial_textures&&materials->active_count()==initial_materials&&
+                world->gpu_texture_cache().empty()&&glGetError()==GL_NO_ERROR,
+                "Ashrah allocation prefix restores real frame/raster/material/texture/world/GL owners");
+            if(reached_success)break;
+        }
+        check(reached_success&&allocation_cuts>20,"Ashrah allocation sweep reaches successful proved-binding admission");
+        std::printf("ASHRAH_BINDING_ALLOCATION_CUTS cuts=%zu success=1\n",allocation_cuts);
     }
+    } // Separate legacy/ownership cases remain in the complete fixture.
     {
         Fixture x(original);
-        x.main_state->scene = std::make_shared<NativeRetailSceneOwners>();
-        x.main_state->scene->config.viewport_width = 64;
-        x.main_state->scene->config.viewport_height = 48;
-        x.main_state->scene->config.near_clip = 0.01f;
-        x.main_state->scene->config.far_clip = 2000.0f;
-        x.main_state->scene->config.display = display;
-        x.main_state->scene->config.call_show_raster = false;
-
-        RetailSsfSceneSelection sel;
-        sel.archive_resource_key = "mkda.pak";
-        sel.member.index = 3; // ashrah.ssf
-        sel.section_index = 0;
-        sel.clump_resource.index = 1;
-        sel.atomic_index = 0;
-        sel.morph_index = 0;
-        sel.texture_resource_indices = {3, 4, 5, 6};
-        sel.render_policy = RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8;
-        x.main_state->scene->config.ssf_scene = sel;
-
+        check(x.renderer->construct_registered(x.f),"combined pre225D40 actual Core modules constructed");
+        auto owner_frames=x.renderer->frames(x.f);auto owner_cameras=x.renderer->camera_module(x.f);
+        auto owner_rasters=x.renderer->rasters(x.f);auto owner_textures=x.renderer->textures(x.f);
+        auto owner_materials=x.renderer->materials(x.f);auto owner_worlds=x.renderer->world_module(x.f);
+        check(owner_frames&&owner_cameras&&owner_rasters&&owner_textures&&owner_materials&&owner_worlds,
+              "combined pre225D40 actual module owners retained");
+        auto owner_counts=[&](){
+            RetailRendererFrameFailure ff;RetailRendererCameraFailure cf;RetailRendererRasterFailure rf;
+            const auto frame=owner_frames->observe_module(ff);
+            const auto camera=owner_cameras->live_base_cameras(cf);
+            const auto raster=owner_rasters->live_rasters(rf);
+            check(frame&&camera&&raster,"combined actual CPU owner counts observable");
+            return std::array<std::size_t,7>{frame->live_base_frames,frame->dirty_roots,*camera,*raster,
+                owner_textures->active_count(),owner_materials->active_count(),owner_worlds->active_count()};
+        };
+        auto core_counts=[&](){
+            const std::array<std::optional<std::uint32_t>,6> values{x.renderer->module_0403_count(x.f),
+                x.renderer->module_0405_count(x.f),x.renderer->module_0407_count(x.f),x.renderer->module_0408_count(x.f),
+                x.renderer->module_040a_count(x.f),x.renderer->module_0412_count(x.f)};
+            std::array<std::size_t,6> counts{};
+            for(std::size_t i=0;i<values.size();++i){check(bool(values[i]),"combined Core module count observable");counts[i]=*values[i];}
+            return counts;
+        };
+        const auto baseline_owners=owner_counts();
+        const auto baseline_core=core_counts();
+        auto print_owners=[](const char* phase,const auto& counts){
+            std::printf("SSF_COMBINED_CPU_OWNERS phase=%s frames=%zu dirty_roots=%zu cameras=%zu rasters=%zu textures=%zu materials=%zu worlds=%zu\n",
+                phase,counts[0],counts[1],counts[2],counts[3],counts[4],counts[5],counts[6]);std::fflush(stdout);
+        };
+        print_owners("before225D40",baseline_owners);
+        RetailGameSessionFailure session_failure;auto* session_cameras=x.startup.game_session->render_cameras(session_failure);
+        RetailCameraWorldFailure session_camera_failure;
+        const auto baseline_session=session_cameras?session_cameras->observe(session_camera_failure):std::nullopt;
+        check(baseline_session&&baseline_session->count==1&&baseline_session->count_producer_admitted&&
+            baseline_session->retained_records==1&&!baseline_session->has_world,
+            "combined persistent Session camera count and record established before scene load");
+        x.main_state->scene=std::make_shared<NativeRetailSceneOwners>();
+        auto& config=x.main_state->scene->config;
+        config.viewport_width=64;config.viewport_height=48;config.near_clip=0.01f;
+        config.far_clip=2000.0f;config.display=display;config.call_show_raster=false;
+        RetailSsfSceneSelection armory;
+        armory.archive_resource_key="mkda.pak";armory.member.index=0;armory.section_index=0;
+        armory.clump_resource.name="BACKGROUND";armory.atomic_index=18;armory.extra_atomic_indices={69,72};
+        armory.texture_resource_indices={32,41,49};
+        armory.render_policy=RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8;
+        config.ssf_scene=armory;
         StartupFailure sf;
-        auto gate = scene_bootstrap_required::continue_first_scene_at_225d40(*x.main_state, x.renderer, sf);
-        if (gate != RetailStartupGate::ready) {
-            std::fprintf(stderr, "Ashrah skinned 225D40 failed: %s\n", sf.operation ? sf.operation : "(null)");
+        check(scene_bootstrap_required::continue_first_scene_at_225d40(*x.main_state,x.renderer,sf)==RetailStartupGate::ready,
+              "combined225D40 loaded Armory into Main scene");
+        auto& scene=*x.main_state->scene;
+        check(scene.scene_loaded&&scene.ssf_data&&scene.world,"combined Main owns actual Armory world");
+        const auto armory_objects=scene.world->scene_objects().size();
+        check(scene.ssf_data->extra_geometries.size()==2,
+              "combined Armory contains three independently selected atomics");
+        const std::array<const RetailSsfGeometryData*,3> stage_geometries{&scene.ssf_data->geometry,
+            &scene.ssf_data->extra_geometries[0],&scene.ssf_data->extra_geometries[1]};
+        std::array<std::size_t,3> stage_group_counts{};
+        std::size_t expected_armory_objects=0;
+        for(std::size_t i=0;i<stage_geometries.size();++i){
+            std::vector<std::size_t> used_materials;
+            for(const auto& triangle:stage_geometries[i]->triangles)
+                if(std::find(used_materials.begin(),used_materials.end(),triangle.material)==used_materials.end())
+                    used_materials.push_back(triangle.material);
+            stage_group_counts[i]=used_materials.size();expected_armory_objects+=used_materials.size();
         }
-        check(gate == RetailStartupGate::ready && x.main_state->scene->scene_loaded &&
-              x.main_state->scene->ssf_data.has_value() &&
-              x.main_state->scene->ssf_data->geometry.skin.has_value(),
-              "225D40 loaded authentic Ashrah RpSkin character clump");
+        std::printf("SSF_COMBINED_ARMORY_OBJECTS actual=%zu expected=%zu atomic_material_groups=%zu,%zu,%zu\n",
+            armory_objects,expected_armory_objects,stage_group_counts[0],stage_group_counts[1],stage_group_counts[2]);
+        std::fflush(stdout);
+        check(armory_objects==expected_armory_objects&&std::all_of(stage_group_counts.begin(),stage_group_counts.end(),[](auto n){return n>0;}),
+              "combined multi-atomic Armory BACKGROUND retained before Ashrah admission");
+        std::array<NativeRetailRendererFrameHandle,3> stage_frames;
+        for(std::size_t atomic=0,first=0;atomic<3;++atomic){
+            const auto& actual=scene.world->scene_objects();stage_frames[atomic]=actual[first].frame;
+            for(std::size_t group=0;group<stage_group_counts[atomic];++group)
+                check(actual[first+group].frame.same_identity(stage_frames[atomic]),
+                    "combined material groups share their selected atomic frame");
+            for(std::size_t previous=0;previous<atomic;++previous)
+                check(!stage_frames[atomic].same_identity(stage_frames[previous]),
+                    "combined selected Armory atomics have three distinct frames");
+            first+=stage_group_counts[atomic];
+        }
+        std::puts("SSF_ANIMATION_BINDING_INPUT_READY");std::fflush(stdout);
+        RetailSsfSceneSelection ashrah;
+        ashrah.archive_resource_key="mkda.pak";ashrah.member.index=3;ashrah.section_index=0;
+        ashrah.clump_resource.name="COSTUME";ashrah.texture_resource_indices={3,4,5,6};
+        ashrah.render_policy=RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8;
+        ashrah.skin_binding=RetailSsfSkinBindingSelection{2,"ashrah_player_data",22,0x10,
+            RetailSsfSkinBindingPolicy::diagnostic_unmirrored_no_remap};
+        std::optional<RetailDecodedSsfScene> character;
+        {
+        RetailSceneResources extra(scene.rasters,scene.textures,scene.materials,scene.frames,scene.world);
+        RetailSceneArchiveFailure af;
+        character=load_retail_ssf_scene_from_archive(x.startup.content,ashrah,1000,*scene.rasters,*scene.textures,
+            *scene.materials,*scene.frames,*scene.world,{},af,extra);
+        if(!character)std::fprintf(stderr,"combined Ashrah load: %s\n",af.operation);
+        check(character&&character->skin_binding&&character->geometry.skin,"combined Ashrah actual MKO-to-HAnim binding");
+        // Transfer successfully admitted journals into the Main scene owner so
+        // the one125D60 reset must retire both assets and every GPU texture.
+        auto adopt=[](auto& destination,auto& source){
+            static_assert(std::is_nothrow_copy_constructible_v<typename std::remove_reference_t<decltype(source)>::value_type>);
+            destination.insert(destination.end(),source.begin(),source.end());source.clear();};
+        auto& owner=*scene.stream_resources;
+        owner.rasters.reserve(owner.rasters.size()+extra.rasters.size());
+        owner.textures.reserve(owner.textures.size()+extra.textures.size());
+        owner.materials.reserve(owner.materials.size()+extra.materials.size());
+        owner.frames.reserve(owner.frames.size()+extra.frames.size());
+        owner.scene_objects.reserve(owner.scene_objects.size()+extra.scene_objects.size());
+        adopt(owner.rasters,extra.rasters);adopt(owner.textures,extra.textures);adopt(owner.materials,extra.materials);
+        adopt(owner.frames,extra.frames);adopt(owner.scene_objects,extra.scene_objects);
+        check(extra.empty()&&scene.world->scene_objects().size()>armory_objects,"combined ownership journal contains both assets");
+        } // Release the emptied temporary journal's strong World/module leases.
+        const auto& g=character->geometry;const auto& binding=*character->skin_binding;
+        check(g.hanim_nodes.size()==125&&binding.nodes.size()==125&&g.skin->bone_count==125,
+              "all125 serialized HAnim rows bind all125 RpSkin matrices");
+        std::size_t aliases=0;for(const auto& node:binding.nodes)if(node.alias_row)++aliases;
+        check(aliases==33&&binding.source_keys.keys.size()==59&&binding.source_keys.key_variable_name=="ashrah_bone_list",
+              "Ashrah class field recovers59 slots and33 structural aliases");
+        // Literal expectations come from the pinned original MKO/HAnim bytes,
+        // independently of the native binding/composer algorithm.
+        check(binding.source_keys.class_script_id==22&&binding.source_keys.class_payload_offset==16064&&
+            binding.source_keys.key_payload_offset==14352&&binding.source_keys.keys[4]==0x1004u&&
+            binding.model_slot_rows[4]==31u&&binding.model_slot_rows[5]==22u,
+              "Ashrah original MKO slots4and5 map to serialized rows31and22");
+        check(g.hanim_nodes[20].id==0x99000u&&g.hanim_nodes[20].index==115u&&
+            binding.nodes[20].alias_row==0u&&binding.nodes[24].alias_row==22u&&
+            binding.nodes[31].model_slot==4u&&binding.nodes[22].model_slot==5u,
+              "Ashrah original structural rows20and24 alias rows0and22 independent of node-index permutation");
 
-        const auto& g = x.main_state->scene->ssf_data->geometry;
-        check(g.skin->bone_count >= 1 && !g.vertices.empty() && !g.triangles.empty(),
-              "Ashrah RpSkin has bones, vertices, and triangles");
-
-        // Position camera facing Ashrah's bound_center
+        mka::content::ContentVolumeFailure cvf;auto file=x.startup.content.open_resource("mkda.pak",cvf);
+        check(bool(file),"combined exact animation archive open");
+        RetailArchiveFailure ar;auto archive=NativeRetailArchive::open(std::move(*file),ar);
+        check(bool(archive),"combined exact animation archive admitted");
+        RetailSsfBundleFailure bf;auto bundle=NativeRetailSsfBundle::open(*archive,3,bf);
+        check(bool(bundle),"combined exact Ashrah bundle admitted");
+        auto animation_section=bundle->open_animation_section(9,bf);
+        check(bool(animation_section),"combined class3 animation section9 admitted");
+        auto resource=animation_section->resource("CHAR_ANI_1__PT_ASHRAH_1",bf);
+        check(resource&&resource->record().raw_type==5&&resource->bytes().size()==5320,
+              "combined exact named type5 clip5320 bytes selected without scanning");
+        std::uint64_t clip_fnv=14695981039346656037ull;
+        for(const auto byte:resource->bytes())clip_fnv=(clip_fnv^std::to_integer<std::uint8_t>(byte))*1099511628211ull;
+        check(clip_fnv==0x25b0d4aec5b0520dull,"combined original PT_ashrah_1 clip byte identity");
+        RetailSsfAnimationFailure animation_failure;auto animation=decode_retail_ssf_animation(resource->bytes(),animation_failure);
+        check(animation&&animation->track_count==26,"combined real Ashrah MKA26 tracks decoded");
+        const std::array<float,2> times{0.0f,static_cast<float>(animation->duration_frames)*0.5f};
+        std::array<std::vector<RetailRendererAffine>,2> worlds,palettes;
+        for(std::size_t i=0;i<2;++i){
+            auto world=evaluate_retail_ssf_bound_world(*animation,binding,*g.skin,times[i],animation_failure);
+            auto palette=compose_retail_ssf_skin_palette(*animation,binding,*g.skin,times[i],animation_failure);
+            check(world&&palette&&world->size()==125&&palette->size()==125,"combined authentic source-node t0/t1 palettes composed");
+            worlds[i]=std::move(*world);palettes[i]=std::move(*palette);
+            check(worlds[i][20]==worlds[i][0]&&worlds[i][24]==worlds[i][22],
+                  "combined original structural aliases copy complete normal-row world matrices");
+        }
+        const auto& root_t0=worlds[0][0];
+        check(root_t0.translation.x==65.0f/1024.0f&&root_t0.translation.y==1062.0f/1024.0f&&
+            root_t0.translation.z==-63.0f/1024.0f,"combined original type1 root translation remains unscaled by header offsets");
+        check(std::abs(root_t0.right.x-0.8395686149597168f)<1e-7f&&
+            std::abs(root_t0.right.y-(-0.0629415512084961f))<1e-7f&&
+            std::abs(root_t0.right.z-0.5397281646728516f)<1e-7f,
+            "combined original raw root quaternion yields295A50 basis without conjugation or normalization");
+        {
+            RetailSsfSkinBinding known;known.policy=RetailSsfSkinBindingPolicy::diagnostic_unmirrored_no_remap;
+            known.nodes.resize(2);known.nodes[0].model_slot=0;known.nodes[1].model_slot=1;known.nodes[1].parent_row=0;
+            known.model_slot_rows={0u,1u};
+            RetailSsfSkinData skin;skin.bone_count=2;
+            skin.inv_bind_matrices={{{1,0,0},{0,1,0},{0,0,1},{0,0,0}},{{1,0,0},{0,1,0},{0,0,1},{-2,0,0}}};
+            RetailSsfAnimationData clip;clip.duration_frames=1;clip.track_count=3;
+            RetailSsfAnimationTrack translation;translation.node_id=0;translation.track_type=1;
+            translation.keyframes={{0,{0,0,0,1},{3,4,5}}};
+            RetailSsfAnimationTrack parent_rotation;parent_rotation.node_id=0;parent_rotation.track_type=4;
+            parent_rotation.keyframes={{0,{0,0,0.5f,0.5f},{0,0,0}}};
+            RetailSsfAnimationTrack child_rotation;child_rotation.node_id=1;child_rotation.track_type=4;
+            child_rotation.keyframes={{0,{0.5f,0,0,0.5f},{0,0,0}}};
+            clip.tracks={translation,parent_rotation,child_rotation};
+            auto world=evaluate_retail_ssf_bound_world(clip,known,skin,0,animation_failure);
+            check(world&&(*world)[1].translation==RetailRendererPoint3{4,5,5}&&
+                (*world)[1].right==RetailRendererPoint3{0.75f,0.25f,0}&&
+                (*world)[1].up==RetailRendererPoint3{0,0.75f,0.25f},
+                "constructed source parent quaternion product and segment point yield literal child world");
+            auto palette=compose_retail_ssf_skin_palette(clip,known,skin,0,animation_failure);
+            check(palette&&(*palette)[1].translation==RetailRendererPoint3{2.5f,4.5f,5},
+                "constructed serialized-row SkinToBone times world yields literal palette translation");
+        }
+        // Display placement is fixed across both frames. Bounds are derived
+        // from both real clip samples; only source animation changes the pose.
+        RetailRendererPoint3 low{INFINITY,INFINITY,INFINITY},high{-INFINITY,-INFINITY,-INFINITY};
+        for(const auto& palette:palettes)for(const auto& vertex:g.vertices){
+            RetailRendererPoint3 point{};float sum=0;
+            for(unsigned k=0;k<4;++k)if(vertex.bone_weights[k]>0){
+                check(vertex.bone_indices[k]<palette.size(),"combined CPU weighted palette index bounded");
+                const auto& m=palette[vertex.bone_indices[k]];const auto& v=vertex.position;const float w=vertex.bone_weights[k];sum+=w;
+                point.x+=w*(m.right.x*v.x+m.up.x*v.y+m.at.x*v.z+m.translation.x);
+                point.y+=w*(m.right.y*v.x+m.up.y*v.y+m.at.y*v.z+m.translation.y);
+                point.z+=w*(m.right.z*v.x+m.up.z*v.y+m.at.z*v.z+m.translation.z);
+            }
+            check(sum>0,"combined CPU source vertex has positive skin weight");point.x/=sum;point.y/=sum;point.z/=sum;
+            low.x=std::min(low.x,point.x);low.y=std::min(low.y,point.y);low.z=std::min(low.z,point.z);
+            high.x=std::max(high.x,point.x);high.y=std::max(high.y,point.y);high.z=std::max(high.z,point.z);
+        }
+        const float extent=std::max({high.x-low.x,high.y-low.y,high.z-low.z});
+        check(std::isfinite(extent)&&extent>0,"combined finite animated bounds");
+        const RetailRendererPoint3 center{(low.x+high.x)*0.5f,(low.y+high.y)*0.5f,(low.z+high.z)*0.5f};
+        const auto& objects=scene.world->scene_objects();
         RetailRendererFrameFailure ff;
-        const float dist = std::max(1.5f, g.bound_radius * 2.0f);
-        RetailRendererMatrixValue cam_mod{
-            {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {g.bound_center.x, g.bound_center.y, g.bound_center.z - dist}},
-            0x20000u};
-        check(x.main_state->scene->frames->set_modelling(x.main_state->scene->camera_init->primary.frame, cam_mod, ff),
-              "position camera facing Ashrah");
-
-        // Frame 1: Bind/rest pose
-        auto re = main_binding::retail_render_enabled(*x.main_state, sf);
-        check(re && *re && main_binding::render_retail_frame(*x.main_state, sf),
-              "render_retail_frame rendered Ashrah in bind/rest pose");
-
-        RetailRendererCameraFailure rcf;
-        check(x.main_state->scene->cameras->begin_update(x.main_state->scene->camera_init->primary.camera, rcf),
-              "rebind Ashrah FBO for rest readback");
-        std::vector<std::uint8_t> rgba_rest(64 * 48 * 4);
-        std::vector<float> depth_rest(64 * 48);
-        glReadPixels(0, 0, 64, 48, GL_RGBA, GL_UNSIGNED_BYTE, rgba_rest.data());
-        glReadPixels(0, 0, 64, 48, GL_DEPTH_COMPONENT, GL_FLOAT, depth_rest.data());
-        display->record_diagnostic_readback(4);
-        check(x.main_state->scene->cameras->end_update(x.main_state->scene->camera_init->primary.camera, rcf),
-              "end Ashrah rest readback");
-
-        std::size_t rest_drawn = 0;
-        for (std::size_t i = 0; i < 64 * 48; ++i) {
-            if (depth_rest[i] < 0.9999f && (rgba_rest[i * 4 + 0] != 13 || rgba_rest[i * 4 + 1] != 20 || rgba_rest[i * 4 + 2] != 36)) {
-                ++rest_drawn;
-            }
+        auto place=[&](const NativeRetailRendererFrameHandle& frame,const RetailRendererPoint3& c,float scale,float x,float y){
+            const auto observed=scene.frames->observe(frame,ff);check(bool(observed),"combined placement frame observed");
+            if(!observed->parent.empty())check(scene.frames->detach(frame,ff),"combined diagnostic placement detached");
+            check(scene.frames->set_modelling(frame,{{{scale,0,0},{0,scale,0},{0,0,scale},
+                {x-c.x*scale,y-c.y*scale,-c.z*scale}},0u},ff),"combined fixed diagnostic object placement");
+        };
+        for(std::size_t i=0;i<3;++i)place(stage_frames[i],stage_geometries[i]->bound_center,
+            0.45f/stage_geometries[i]->bound_radius,-1.0f,(static_cast<float>(i)-1.0f)*0.65f);
+        place(objects[armory_objects].frame,center,1.3f/extent,1.0f,0.0f);
+        check(scene.frames->set_modelling(scene.camera_init->primary.frame,
+            {{{1,0,0},{0,1,0},{0,0,1},{0,0,-3.0f}},0u},ff),"combined diagnostic camera sees both assets");
+        std::array<std::vector<std::uint8_t>,2> rgba;std::array<std::vector<float>,2> depth;
+        std::array<std::size_t,2> armory_pixels{},ashrah_pixels{};
+        std::puts("SSF_ANIMATION_COMBINED_GPU_READY");std::fflush(stdout);
+        for(std::size_t i=0;i<2;++i){
+            const auto& bones=objects[armory_objects].bone_frames;
+            check(bones.size()==125,"combined scene exposes125 source palette frames");
+            for(std::size_t row=0;row<125;++row)check(scene.frames->set_modelling(bones[row],{worlds[i][row],0u},ff),
+                "combined source-node world matrix applied in serialized palette order");
+            check(main_binding::render_retail_frame(*x.main_state,sf),"combined Main rendered real clip sample");
+            RetailRendererCameraFailure cf;check(scene.cameras->begin_update(scene.camera_init->primary.camera,cf),"combined bind FBO readback");
+            rgba[i].resize(64*48*4);depth[i].resize(64*48);
+            glReadPixels(0,0,64,48,GL_RGBA,GL_UNSIGNED_BYTE,rgba[i].data());
+            glReadPixels(0,0,64,48,GL_DEPTH_COMPONENT,GL_FLOAT,depth[i].data());display->record_diagnostic_readback(6+i);
+            check(scene.cameras->end_update(scene.camera_init->primary.camera,cf),"combined finish FBO readback");
+            for(std::size_t pixel=0;pixel<depth[i].size();++pixel)if(depth[i][pixel]<0.9999f){
+                if(pixel%64<32)++armory_pixels[i];else ++ashrah_pixels[i];}
         }
-
-        // Frame 2: Non-identity bone pose (translate bone 1 / root spine in X/Y so skinned vertices deform!)
-        const auto& objs = x.main_state->scene->world->scene_objects();
-        check(!objs.empty() && objs[0].bone_frames.size() == g.skin->bone_count &&
-              objs[0].inv_bind_matrices.size() == g.skin->bone_count,
-              "Ashrah scene objects have matching bone_frames and inv_bind_matrices");
-        RetailRendererMatrixValue pose_mod{
-            {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0.45f, 0.25f, 0.0f}},
-            0u};
-        check(x.main_state->scene->frames->set_modelling(objs[0].bone_frames[1], pose_mod, ff),
-              "apply non-identity pose to Ashrah bone 1");
-        check(main_binding::render_retail_frame(*x.main_state, sf),
-              "render_retail_frame rendered Ashrah in non-identity pose");
-
-        check(x.main_state->scene->cameras->begin_update(x.main_state->scene->camera_init->primary.camera, rcf),
-              "rebind Ashrah FBO for posed readback");
-        std::vector<std::uint8_t> rgba_posed(64 * 48 * 4);
-        std::vector<float> depth_posed(64 * 48);
-        glReadPixels(0, 0, 64, 48, GL_RGBA, GL_UNSIGNED_BYTE, rgba_posed.data());
-        glReadPixels(0, 0, 64, 48, GL_DEPTH_COMPONENT, GL_FLOAT, depth_posed.data());
-        display->record_diagnostic_readback(5);
-        check(x.main_state->scene->cameras->end_update(x.main_state->scene->camera_init->primary.camera, rcf),
-              "end Ashrah posed readback");
-
-        std::size_t posed_drawn = 0, diff_pixels = 0;
-        for (std::size_t i = 0; i < 64 * 48; ++i) {
-            if (depth_posed[i] < 0.9999f && (rgba_posed[i * 4 + 0] != 13 || rgba_posed[i * 4 + 1] != 20 || rgba_posed[i * 4 + 2] != 36)) {
-                ++posed_drawn;
-            }
-            if (std::abs(depth_rest[i] - depth_posed[i]) > 1e-4f ||
-                rgba_rest[i * 4 + 0] != rgba_posed[i * 4 + 0] ||
-                rgba_rest[i * 4 + 1] != rgba_posed[i * 4 + 1] ||
-                rgba_rest[i * 4 + 2] != rgba_posed[i * 4 + 2]) {
-                ++diff_pixels;
-            }
-        }
-        std::printf("ASHRAH_SKIN_GPU rest_drawn=%zu posed_drawn=%zu diff_pixels=%zu bones=%u\n",
-                    rest_drawn, posed_drawn, diff_pixels, g.skin->bone_count);
-        check(rest_drawn >= 50 && posed_drawn >= 50 && diff_pixels >= 20,
-              "Ashrah RpSkin rendered rest and posed frames with measurable pixel displacement");
-
-        const auto& cache = x.main_state->scene->world->gpu_texture_cache();
-        std::vector<GLuint> tex_ids;
-        for (const auto& entry : cache) tex_ids.push_back(static_cast<GLuint>(entry.gl_texture_id));
-
-        check(scene_bootstrap_required::continue_scene_reset_at_125d60(*x.main_state, sf),
-              "125D60 reset succeeded for Ashrah RpSkin");
-        check((!x.main_state->scene || (!x.main_state->scene->scene_loaded && !x.main_state->scene->world)) &&
-              glGetError() == GL_NO_ERROR,
-              "125D60 tore down Ashrah RpSkin scene with zero errors");
-        for (GLuint tid : tex_ids) {
-            check(glIsTexture(tid) == GL_FALSE, "125D60 deleted every Ashrah GL texture");
-        }
+        std::size_t left_changes=0,right_changes=0;
+        for(std::size_t pixel=0;pixel<64*48;++pixel){bool changed=std::abs(depth[0][pixel]-depth[1][pixel])>1e-5f;
+            for(unsigned c=0;c<4;++c)changed=changed||rgba[0][pixel*4+c]!=rgba[1][pixel*4+c];
+            if(changed){if(pixel%64<32)++left_changes;else ++right_changes;}}
+        std::printf("ASHRAH_SKIN_GPU mka=%s t0=%.3f t1=%.3f rest_drawn=%zu posed_drawn=%zu diff_pixels=%zu bones=125\n",
+            animation->name.c_str(),times[0],times[1],ashrah_pixels[0],ashrah_pixels[1],right_changes);
+        std::printf("SSF_ANIMATION_COMBINED_GPU armory0=%zu armory1=%zu ashrah0=%zu ashrah1=%zu stage_diff=%zu clip_diff=%zu aliases=%zu\n",
+            armory_pixels[0],armory_pixels[1],ashrah_pixels[0],ashrah_pixels[1],left_changes,right_changes,aliases);
+        check(armory_pixels[0]>=10&&armory_pixels[1]>=10&&ashrah_pixels[0]>=10&&ashrah_pixels[1]>=10&&
+            left_changes==0&&right_changes>=3,"combined real clip changes Ashrah pixels while Armory pixels remain fixed");
+        std::vector<GLuint> textures;for(const auto& entry:scene.world->gpu_texture_cache())textures.push_back(GLuint(entry.gl_texture_id));
+        check(textures.size()>=3,"combined GPU retains Armory and Ashrah textures together");
+        const auto retained_frames=scene.stream_resources->frames;
+        const auto retained_textures=scene.stream_resources->textures;
+        const auto retained_materials=scene.stream_resources->materials;
+        auto retained_rasters=scene.stream_resources->rasters;
+        const auto retained_camera=scene.camera_init->primary.camera;
+        const auto retained_camera_frame=scene.camera_init->primary.frame;
+        retained_rasters.push_back(scene.camera_init->primary.color_raster);
+        retained_rasters.push_back(scene.camera_init->primary.depth_raster);
+        const auto retained_world_handle=scene.world_handle;
+        const std::weak_ptr<NativeRetailWorld> retired_world=scene.world;
+        const std::weak_ptr<NativeRetailCameraWorldLink> retired_camera_link=scene.camera_init->primary.world_link;
+        const auto retirement=scene.gpu_retirement;
+        print_owners("loadedBothAssets",owner_counts());
+        check(scene_bootstrap_required::continue_scene_reset_at_125d60(*x.main_state,sf),"combined125D60 retires both assets");
+        for(auto texture:textures)check(glIsTexture(texture)==GL_FALSE,"combined125D60 deleted both asset GPU textures");
+        check(glGetError()==GL_NO_ERROR&&(!x.main_state->scene||!x.main_state->scene->scene_loaded),"combined reset ownership and GL errors clear");
+        const auto after_owners=owner_counts();
+        const auto after_core=core_counts();
+        print_owners("after125D60",after_owners);
+        std::printf("SSF_COMBINED_CORE_MODULES before=%zu,%zu,%zu,%zu,%zu,%zu after=%zu,%zu,%zu,%zu,%zu,%zu\n",
+            baseline_core[0],baseline_core[1],baseline_core[2],baseline_core[3],baseline_core[4],baseline_core[5],
+            after_core[0],after_core[1],after_core[2],after_core[3],after_core[4],after_core[5]);
+        check(after_owners==baseline_owners&&after_core==baseline_core&&x.renderer->native_plugins_constructed(),
+            "combined125D60 restores actual CPU resource baselines while persistent Core modules remain alive");
+        for(const auto& handle:retained_frames){RetailRendererFrameFailure f;
+            check(!owner_frames->observe(handle,f)&&f.kind==RetailRendererFrameError::retired_frame,
+                "combined125D60 invalidates every retained asset and palette frame handle");}
+        {RetailRendererFrameFailure f;check(!owner_frames->observe(retained_camera_frame,f)&&f.kind==RetailRendererFrameError::retired_frame,
+            "combined125D60 invalidates retained camera frame handle");}
+        {RetailRendererCameraFailure f;check(!owner_cameras->observe(retained_camera,f)&&f.kind==RetailRendererCameraError::retired_camera,
+            "combined125D60 invalidates retained camera handle");}
+        for(const auto& handle:retained_rasters){RetailRendererRasterFailure f;
+            check(!owner_rasters->observe(handle,f)&&f.kind==RetailRendererRasterError::retired_raster,
+                "combined125D60 invalidates every retained asset color and depth raster handle");}
+        for(const auto& handle:retained_textures){RetailRendererTextureFailure f;
+            check(!owner_textures->observe(handle,f)&&f.kind==RetailRendererTextureError::retired_texture,
+                "combined125D60 invalidates every retained asset texture handle");}
+        for(const auto& handle:retained_materials){RetailRendererMaterialFailure f;
+            check(!owner_materials->observe(handle,f)&&f.kind==RetailRendererMaterialError::retired_material,
+                "combined125D60 invalidates every retained asset material handle");}
+        {RetailRendererWorldFailure f;check(!owner_worlds->resolve_world(retained_world_handle,f)&&f.kind==RetailRendererWorldError::retired_world,
+            "combined125D60 invalidates retained world handle");}
+        check(retired_world.expired()&&retired_camera_link.expired()&&retirement&&retirement->empty(),
+            "combined125D60 releases actual World camera-link and GPU retirement owners");
+        const auto after_session=session_cameras->observe(session_camera_failure);
+        check(after_session&&after_session->count==baseline_session->count&&
+            after_session->count_producer_admitted==baseline_session->count_producer_admitted&&
+            after_session->retained_records==baseline_session->retained_records&&after_session->render_suspended&&!after_session->has_world,
+            "combined125D60 preserves intentional Session camera records with rendering suspended and World detached");
+        std::printf("SSF_COMBINED_SESSION_CAMERAS before_count=%d after_count=%d before_records=%zu after_records=%zu after_suspended=%d after_world=%d\n",
+            baseline_session->count,after_session->count,baseline_session->retained_records,after_session->retained_records,
+            int(after_session->render_suspended),int(after_session->has_world));
+        std::puts("SSF_ANIMATION_COMBINED_GPU_PASS");
     }
     (void)display->release_context(df);
 #endif

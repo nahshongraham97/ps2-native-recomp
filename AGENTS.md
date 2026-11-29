@@ -17,7 +17,7 @@ architecture, ownership admission or credit rules. The 5S.9 full-catalogue leaf
 cohort is capability only and cannot add to either credited tier. Apply the
 measured-pass stop rule in the execution contract before further bindings.
 
-**Current bounded batch:** The bounded SSF/SEC component checkpoint is verified. All 245 outer members parse; 1,992 inner SEC sections open and 20 return named unsupported-format errors. Bundle, texture and connected-scene clients pass 339, 48 and 1,202 checks; the scene covers 978 allocation cuts, 152 visible depth-written pixels and 4,096 uploaded texels. Main load/render/reset, 13 source-defect plants, the 59-target/65-variant baseline, separate 23 clients, 20 earlier controls, fresh proofs and all 16 distinct project gates pass with the required OPEN/UNKNOWN refusals. Stop after publication directly to main in both repositories. Retail rendering policy, native geometry, remaining formats and gameplay acceptance stay OPEN. Ownership 20 / transformed 2 / native 236; all deltas are zero. Protected oracle files, cards, saves, backups and the frozen branch are unchanged.
+**Exact resume:** Verified bounded animation component is published on main; stop here. The next batch needs a new owner instruction. Full native playback/gameplay, unsupported formats and ownership/differential admission remain OPEN. See the existing animation follow-up for exact source, census, GPU, failures and gate receipts.
 
 **Branch rule:** Every change is worked on, committed and pushed directly to main in both repositories. The only permitted side branch is the existing frozen r192-aot-closure-proof in the fork. Do not create, restore, switch to or commit on any other branch. The owner explicitly directed removal of the two merged Phase6 branches; their commits remain on main. Do not interpret historical branch records as permission to recreate them.
 
@@ -81,9 +81,8 @@ A blocked item pauses its dependents. Continue independent work before
 publishing a stop record. Existing oracle contents are immutable; Phase 0
 permits only specifically recorded additions. Protect assets, saves, states,
 keys, settings, the duplicate backup and required generator/toolchain files.
-Keep writes within repositories except authorized oracle additions and the
-Phase 7 extraction into existing private-inputs. Raw telemetry belongs in an
-existing ignored folder; append to the existing work-item record and cite raw
+Keep authored changes in the existing repositories; new bulk work and raw
+telemetry use D:\Codex, with hashes in the existing work record; append to the existing work-item record and cite raw
 logs by hash. Create no new top-level documents/directories or dated notes.
 Do not access the reserved local model.
 
@@ -113,3 +112,7 @@ run records own observations. Reconcile all conflicting current claims in
 place and mark superseded material historical. Include doc updates with the
 authored change; do not accumulate contradictory addenda or independent
 current snapshots.
+
+**Animation format rule:** Keep outer SSF section type, inner SEC class and named resource type as separate namespaces. Art resource type3 is texture/sprite data; the authenticated animation entries here are SEC class3/type5 MKA v0B. Prove the bounded record, payload version and original consumer before decoding. A nearby address, readable name, signature scan, plausible output or manually posed model is not an animation join. The disproved 1b44xx texture anchor and earlier fixture-failure plants remain invalidated history.
+
+**Storage:** New bulk work, builds, scratch, logs and task-controlled caches use D:\Codex (scratch D:\Codex\work). Keep small authored source/document changes in these existing main checkouts. Leave existing C: assets, tools, installations, saves, credentials and shared configuration in place. Source-bound D: output guards preserve telemetry/input protection; matching uses the existing /opt/mkar-decomp/anim-keyframe-match namespace with a new child pointing to D: scratch.

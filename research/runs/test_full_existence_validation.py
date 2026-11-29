@@ -749,6 +749,14 @@ def test_planted_failures():
     else:
         raise AssertionError("Runner accepted a lexical-prefix path escaping through '..'")
     assert namespace["checked_output_path"](FORK_ROOT / "b", FORK_ROOT) == (FORK_ROOT / "b").resolve()
+    external_work = Path("D:/Codex/work/runner-guard-control").resolve()
+    assert namespace["checked_output_path"](external_work / "results", FORK_ROOT, external_work) == external_work / "results"
+    try:
+        namespace["checked_output_path"](external_work / ".." / "escape", FORK_ROOT, external_work)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Runner accepted an escape from the explicit external work root")
     print("  Failed links, timeouts, skipped checks and escaped output paths rejected by the actual runner guards.")
 
     print("Testing planted failure 20: provenance-bound VU input admission before staging...")

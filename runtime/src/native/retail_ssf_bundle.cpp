@@ -51,7 +51,7 @@ const content::ArtSectionRecord& RetailSsfResourceView::record() const noexcept 
 RetailSsfClumpView::RetailSsfClumpView(RetailSsfResourceView r,std::span<const std::byte> rw,
     std::int32_t first,std::int32_t last,std::vector<std::size_t> textures) noexcept:
     resource_(std::move(r)),rw_(rw),first_(first),last_(last),texture_records_(std::move(textures)) {}
-NativeRetailSsfArtSection::NativeRetailSsfArtSection(content::NativeArtSectionData d) noexcept:data_(std::move(d)) {}
+NativeRetailSsfArtSection::NativeRetailSsfArtSection(content::NativeArtSectionData d,bool animation) noexcept:data_(std::move(d)),animation_(animation) {}
 
 std::unique_ptr<NativeRetailSsfBundle> NativeRetailSsfBundle::parse(std::vector<std::byte> b,RetailSsfBundleFailure& f) noexcept {
     f={};try {
@@ -109,11 +109,41 @@ std::shared_ptr<const NativeRetailSsfArtSection> NativeRetailSsfBundle::open_art
     catch(const std::bad_alloc&){fail(f,RetailSsfBundleError::allocation,"ssf.allocation");}
     catch(...){fail(f,RetailSsfBundleError::native_exception,"ssf.exception");}return {};
 }
+std::shared_ptr<const NativeRetailSsfArtSection> NativeRetailSsfBundle::open_animation_section(std::size_t i,RetailSsfBundleFailure& f) const noexcept {
+    f={};try {
+        if(i>=sections_.size()){fail(f,RetailSsfBundleError::invalid_section_index,"ssf.animation.section.index");return {};}
+        const auto& s=sections_[i];
+        if(s.raw_type!=3){fail(f,RetailSsfBundleError::unsupported_section_type,"ssf.animation.outer_type3");return {};}
+        const auto b=std::span<const std::byte>(bytes_).subspan(static_cast<std::size_t>(s.offset),static_cast<std::size_t>(s.size));
+        if(b.size()<28||u32(b,0)!=sec_magic||u32(b,4)!=4||u32(b,8)!=3){fail(f,RetailSsfBundleError::unsupported_section_format,"ssf.animation.SEC4.class3");return {};}
+        if(u32(b,24)!=b.size()){fail(f,RetailSsfBundleError::invalid_header,"ssf.animation.declared_size");return {};}
+        const std::size_t count=u32(b,16),name_bytes=u32(b,20);
+        if(count>(b.size()-28)/16){fail(f,RetailSsfBundleError::invalid_directory,"ssf.animation.directory.count");return {};}
+        const auto table_end=28+count*16;
+        if(name_bytes>b.size()-table_end){fail(f,RetailSsfBundleError::invalid_directory,"ssf.animation.names.extent");return {};}
+        const auto metadata_end=table_end+name_bytes;
+        std::vector<std::pair<std::size_t,std::size_t>> ranges;
+        for(std::size_t n=0;n<count;++n){
+            const auto at=28+n*16;const std::size_t start=u32(b,at+4),size=u32(b,at+8),name=u32(b,at+12);
+            if(name>=name_bytes||std::find(b.begin()+table_end+name,b.begin()+metadata_end,std::byte{0})==b.begin()+metadata_end){fail(f,RetailSsfBundleError::invalid_directory,"ssf.animation.name.bound");return {};}
+            if(!start&&!size)continue; // source-declared empty slot, not a clip.
+            if(!start||!size||start<metadata_end||start>b.size()||size>b.size()-start){fail(f,RetailSsfBundleError::invalid_payload_range,"ssf.animation.record.extent");return {};}
+            ranges.emplace_back(start,start+size);
+        }
+        std::sort(ranges.begin(),ranges.end());
+        for(std::size_t n=1;n<ranges.size();++n)if(ranges[n].first<ranges[n-1].second){fail(f,RetailSsfBundleError::overlapping_payloads,"ssf.animation.record.overlap");return {};}
+        auto d=content::NativeArtSectionData::parse(std::vector<std::byte>(b.begin(),b.end()),f.section);
+        if(!d){fail(f,RetailSsfBundleError::art_section,"ssf.animation.directory");return {};}
+        return std::shared_ptr<const NativeRetailSsfArtSection>(new NativeRetailSsfArtSection(std::move(*d),true));
+    }catch(const std::length_error&){fail(f,RetailSsfBundleError::host_capacity,"ssf.animation.capacity");}
+    catch(const std::bad_alloc&){fail(f,RetailSsfBundleError::allocation,"ssf.animation.allocation");}
+    catch(...){fail(f,RetailSsfBundleError::native_exception,"ssf.animation.exception");}return {};
+}
 std::optional<RetailSsfResourceView> NativeRetailSsfArtSection::resource(std::size_t i,RetailSsfBundleFailure& f) const noexcept {
     f={};try {
         if(i>=records().size()){fail(f,RetailSsfBundleError::invalid_resource_index,"ssf.resource.index");return {};}
         const auto& r=records()[i];
-        if(r.raw_type!=2&&r.raw_type!=3&&r.raw_type!=4){fail(f,RetailSsfBundleError::unsupported_resource_type,"ssf.resource.type_or_flags");return {};}
+        if(animation_ ? r.raw_type!=5 : (r.raw_type!=2&&r.raw_type!=3&&r.raw_type!=4)){fail(f,RetailSsfBundleError::unsupported_resource_type,"ssf.resource.type_or_flags");return {};}
         if(!r.payload_offset){fail(f,RetailSsfBundleError::missing_payload,"ssf.resource.missing_payload");return {};}
         if(std::count_if(records().begin(),records().end(),[&](const auto& x){return x.payload_offset==r.payload_offset;})!=1){fail(f,RetailSsfBundleError::invalid_resource_length,"ssf.resource.shared_payload");return {};}
         const auto b=data_.resource_bytes(i,f.section);

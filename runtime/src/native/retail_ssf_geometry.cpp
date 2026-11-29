@@ -152,6 +152,22 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                 r.need(r.word(fext[0].begin)==0x100u,RetailSsfGeometryError::unsupported_plugin,"SSF frame HAnim unsupported version",fext[0].begin);
                 frame.hanim_node_id=r.word(fext[0].begin+4);
                 if(fext[0].end-fext[0].begin>=16)frame.hanim_flags=r.word(fext[0].begin+12);
+                if(fext[0].end-fext[0].begin>=12) {
+                    const auto nodes=r.word(fext[0].begin+8);
+                    if(nodes) {
+                        r.need(result.hanim_nodes.empty()&&fext[0].end-fext[0].begin>=20&&
+                            nodes<=(fext[0].end-fext[0].begin-20)/12&&
+                            fext[0].end-fext[0].begin==20+std::size_t(nodes)*12,
+                            RetailSsfGeometryError::frame,"SSF exact single HAnim node table",fext[0].begin);
+                        result.hanim_nodes.reserve(nodes);
+                        result.hanim_hierarchy_flags=r.word(fext[0].begin+12);
+                        result.hanim_keyframe_size=r.word(fext[0].begin+16);
+                        for(std::size_t ni=0;ni<nodes;++ni) {
+                            const auto at=fext[0].begin+20+ni*12;
+                            result.hanim_nodes.push_back({r.word(at),r.word(at+4),r.word(at+8)});
+                        }
+                    }
+                }
             }
             float v[12];for(unsigned j=0;j<12;++j)v[j]=r.scalar(p+j*4);
             frame.modelling={{v[0],v[1],v[2]},{v[3],v[4],v[5]},{v[6],v[7],v[8]},{v[9],v[10],v[11]}};

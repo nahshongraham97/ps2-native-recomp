@@ -1,348 +1,137 @@
-// Retail SSF animation decoding census and evaluation tests.
-// Reads the authentic mkda.pak from the content root; no synthetic RW data.
 #include "mka/retail_ssf_animation.hpp"
 #include "mka/retail_ssf_bundle.hpp"
-#include "mka/retail_ssf_geometry.hpp"
-#include "mka/retail_archive.hpp"
 #include "mka/retail_file_paths.hpp"
 #include "mka/content_volume.hpp"
-#include "native_retail_startup.hpp"
 #include <algorithm>
 #include <bit>
 #include <cmath>
 #include <cstdio>
-#include <cstring>
+#include <cstdlib>
 #include <filesystem>
+#include <limits>
+#include <map>
+#include <new>
 #include <stdexcept>
-#include <string>
 #include <vector>
-
 using namespace mka::retail;
-using namespace mka::content;
-
+namespace { thread_local long fail_after=-1;thread_local std::ptrdiff_t live_allocations=0;std::size_t checks=0; }
+void* operator new(std::size_t n){if(fail_after==0)throw std::bad_alloc();if(fail_after>0)--fail_after;if(auto p=std::malloc(n?n:1)){++live_allocations;return p;}throw std::bad_alloc();}
+void operator delete(void* p) noexcept {if(p){--live_allocations;std::free(p);}}
+void operator delete(void* p,std::size_t) noexcept {::operator delete(p);}
+void* operator new[](std::size_t n){return ::operator new(n);}
+void operator delete[](void* p) noexcept {::operator delete(p);}
+void operator delete[](void* p,std::size_t) noexcept {::operator delete(p);}
 namespace {
-std::size_t g_checks = 0;
-void check(bool ok, const char* why) {
-    ++g_checks;
-    if (!ok) {
-        std::fprintf(stderr, "FAIL ssf_animation: %s\n", why);
-        throw std::runtime_error(why);
-    }
+void check(bool ok,const char* why){++checks;if(!ok){std::fprintf(stderr,"MKA_ASSERTION: %s\n",why);throw std::runtime_error(why);}}
+using Bytes=std::vector<std::byte>;
+void word(Bytes& b,std::size_t at,std::uint32_t v){for(unsigned i=0;i<4;++i)b.at(at+i)=std::byte(v>>(i*8));}
+void half(Bytes& b,std::size_t at,std::uint16_t v){b.at(at)=std::byte(v);b.at(at+1)=std::byte(v>>8);}
+Bytes constructed(){
+    Bytes b(112);b[0]=std::byte{'M'};b[1]=std::byte{'K'};b[2]=std::byte{'A'};b[3]=std::byte{11};b[4]=std::byte{'T'};
+    word(b,24,65536);word(b,28,1);word(b,60,1);word(b,64,0x0003ffff);word(b,68,84);word(b,80,100);
+    // The remaining twelve bytes are not track storage; they remain opaque.
+    half(b,84,0x8000);half(b,86,0x8000);half(b,88,0);half(b,90,0x7fff);
+    half(b,92,0xffff);half(b,94,0x7fff);half(b,96,0xffff);half(b,98,0);
+    return b;
 }
-
-void push_u32(std::vector<std::byte>& out, std::uint32_t v) {
-    out.push_back(std::byte(v & 0xffu));
-    out.push_back(std::byte((v >> 8) & 0xffu));
-    out.push_back(std::byte((v >> 16) & 0xffu));
-    out.push_back(std::byte((v >> 24) & 0xffu));
+Bytes named_section(){
+    const auto clip=constructed();Bytes b(44+64+clip.size());
+    word(b,0,0x53454320);word(b,4,4);word(b,16,1);word(b,24,static_cast<std::uint32_t>(b.size()));
+    word(b,28,3);word(b,32,44);word(b,36,static_cast<std::uint32_t>(b.size()-44));
+    const std::size_t at=44;word(b,at,0x53454320);word(b,at+4,4);word(b,at+8,3);word(b,at+16,2);word(b,at+20,4);word(b,at+24,static_cast<std::uint32_t>(b.size()-44));
+    word(b,at+28,5);word(b,at+32,64);word(b,at+36,static_cast<std::uint32_t>(clip.size()));word(b,at+44,5);word(b,at+56,2);
+    b[at+60]=std::byte{'A'};b[at+62]=std::byte{'B'};std::copy(clip.begin(),clip.end(),b.begin()+at+64);return b;
 }
-
-std::vector<std::byte> rw_chunk(std::uint32_t id, const std::vector<std::byte>& body) {
-    std::vector<std::byte> out;
-    push_u32(out, id);
-    push_u32(out, static_cast<std::uint32_t>(body.size()));
-    push_u32(out, 0x1803ffffu);
-    out.insert(out.end(), body.begin(), body.end());
-    return out;
+void section_units(){
+    auto input=named_section();RetailSsfBundleFailure f;auto b=NativeRetailSsfBundle::parse(input,f);check(bool(b),"constructed animation outer valid");
+    auto s=b->open_animation_section(0,f);check(s&&s->records().size()==2,"constructed animation named table valid");
+    auto clip=s->resource("A",f);check(clip&&clip->bytes().size()==112,"named type5 exact declared extraction");
+    check(!s->resource("B",f)&&f.kind==RetailSsfBundleError::missing_payload,"empty animation directory slot is not a clip");
+    check(!b->open_art_section(0,f),"animation outer section cannot be opened as art");
+    const auto reject=[&](std::size_t at,std::uint32_t v,const char* why){auto x=input;word(x,at,v);auto root=NativeRetailSsfBundle::parse(std::move(x),f);check(bool(root),"malformed inner retains bounded outer");check(!root->open_animation_section(0,f),why);};
+    reject(44,0,"animation SEC magic rejected");reject(48,5,"animation SEC version rejected");reject(52,1,"animation SEC class rejected");
+    reject(60,0xffffffff,"animation section table overflow rejected");reject(64,0xffffffff,"animation name table overflow rejected");reject(68,0,"animation declared size rejected");
+    reject(76,1,"animation payload metadata overlap rejected");reject(80,0xffffffff,"animation record extent overflow rejected");reject(84,0xffffffff,"animation name offset rejected");
+    auto overlap=input;word(overlap,44+48,64);word(overlap,44+52,112);auto root=NativeRetailSsfBundle::parse(std::move(overlap),f);check(root&&!root->open_animation_section(0,f),"overlapping animation records rejected");
+    auto name=input;name[44+63]=std::byte{'X'};auto bad=NativeRetailSsfBundle::parse(std::move(name),f);check(bad&&!bad->open_animation_section(0,f),"unterminated animation name rejected");
 }
-} // namespace
-
-int main(int argc, char** argv) try {
-    if (argc != 2) {
-        std::fprintf(stderr, "usage: test_native_retail_ssf_animation <content-root-with-mkda.pak>\n");
-        return 2;
-    }
-    const auto root = std::filesystem::absolute(argv[1]);
-
-    // Open the retail PAK.
-    ContentVolumeFailure vf;
-    auto volume = NativeContentVolume::open(root, vf);
-    check(bool(volume), "actual content volume");
-    RetailFilePathFailure pf;
-    auto paths = NativeRetailFilePaths::create(pf);
-    check(bool(paths), "retail file paths");
-    auto pak_file = paths->open(*volume, "/game/mkda.pak", pf);
-    check(bool(pak_file), "open mkda.pak");
-    RetailArchiveFailure af;
-    auto archive = NativeRetailArchive::open(std::move(*pak_file), af);
-    check(bool(archive), "parse mkda.pak archive");
-
-    // Open ashrah.ssf (member 3 by name).
-    RetailSsfBundleFailure bf;
-    auto ashrah = NativeRetailSsfBundle::open(*archive, "\\ps2dvd\\art\\ashrah.ssf", bf);
-    check(bool(ashrah), "open ashrah.ssf");
-    std::printf("SSF_ANIMATION_BUNDLE ok\n");
-
-    // Open art section 0 (contains ASHRAH_000..003 animations).
-    auto art0 = ashrah->open_art_section(0, bf);
-    check(bool(art0), "open ashrah art section 0");
-    std::printf("SSF_ANIMATION_ART0 resources=%zu\n", art0->records().size());
-
-    // Census: decode every type-3 (animation) resource in the art section.
-    std::size_t decoded_ok = 0, refused_compression = 0, refused_other = 0;
-    std::size_t total_anim = 0;
-    for (std::size_t i = 0; i < art0->records().size(); ++i) {
-        const auto& rec = art0->records()[i];
-        if ((rec.raw_type & 0x3fffffffu) != 3) continue;
-        ++total_anim;
-        auto view = art0->resource(i, bf);
-        if (!view) continue;
-        RetailSsfAnimationFailure anim_f;
-        auto decoded = decode_retail_ssf_animation(view->bytes(), anim_f);
-        if (decoded) {
-            ++decoded_ok;
-            std::printf("SSF_ANIM_OK name=%s duration=%u tracks=%u\n",
-                       decoded->name.c_str(), decoded->duration_frames, decoded->track_count);
-        } else if (anim_f.kind == RetailSsfAnimationError::unsupported_keyframe_compression) {
-            ++refused_compression;
-            std::printf("SSF_ANIM_COMPRESSED name_offset=%zu\n", i);
-        } else {
-            ++refused_other;
-            std::printf("SSF_ANIM_REFUSED kind=%d op=%s\n", int(anim_f.kind), anim_f.operation);
-        }
-    }
-    std::printf("SSF_NATIVE_ANIMATION_CENSUS total=%zu decoded_ok=%zu refused_compression=%zu refused_other=%zu\n",
-               total_anim, decoded_ok, refused_compression, refused_other);
-    check(total_anim == 7 && decoded_ok == 0 &&
-          refused_compression == 4 && refused_other == 3,
-          "Ashrah art0 baseline census remains 7/0/4/3");
-
-    // Full type-3 animation census across every PAK member and art section.
-    std::size_t all_total = 0, all_decoded = 0, all_compressed = 0, all_other = 0;
-    for (std::size_t mi = 0; mi < archive->member_count(); ++mi) {
-        RetailSsfBundleFailure mbf;
-        auto member = NativeRetailSsfBundle::open(*archive, mi, mbf);
-        if (!member) continue;
-        for (std::size_t si = 0; si < member->sections().size(); ++si) {
-            if (member->sections()[si].raw_type != 1) continue;
-            auto art = member->open_art_section(si, mbf);
-            if (!art) continue;
-            for (std::size_t ri = 0; ri < art->records().size(); ++ri) {
-                if ((art->records()[ri].raw_type & 0x3fffffffu) != 3) continue;
-                ++all_total;
-                auto view = art->resource(ri, mbf);
-                if (!view) {
-                    ++all_other;
-                    continue;
+void units(){
+    std::puts("MKA_INPUT_READY");std::fflush(stdout);
+    section_units();
+    auto b=constructed();RetailSsfAnimationFailure f;auto a=decode_retail_ssf_animation(b,f);
+    check(bool(a),"constructed sparse keys decode");
+    check(a->tracks.size()==1&&a->tracks[0].node_id==65535&&a->tracks[0].target_model==3,"source target is low16 plus independent model selector");
+    const auto& k=a->tracks[0].keyframes;
+    check(k.size()==2&&k[0].time==32768&&k[1].time==65535,"unsigned LHU key times retained");
+    check(k[0].translation==std::array<float,3>{-32,0,32767.0f/1024}&&k[1].translation[1]==-1.0f/1024,"signed translation width and dequantization");
+    auto offset=b;word(offset,48,0x7fffffff);word(offset,52,0x80000000);word(offset,56,0x55555555);
+    auto no_add=decode_retail_ssf_animation(offset,f);
+    check(no_add&&no_add->tracks[0].keyframes[0].translation==k[0].translation,"opaque header words do not invent root translation");
+    auto sample=evaluate_retail_ssf_animation(*a,32768,f);
+    check(sample&&sample->at(0).translation==k[0].translation,"exact sparse key bypasses interpolation");
+    sample=evaluate_retail_ssf_animation(*a,49151.5f,f);
+    check(sample&&sample->at(0).translation[0]==(-32.0f+32767.0f/1024)*0.5f,"source first-weight translation interpolation");
+    auto rotation=b;word(rotation,60,4);word(rotation,24,11);half(rotation,84,0);half(rotation,86,0x800);half(rotation,88,0);half(rotation,90,0);
+    half(rotation,92,10);half(rotation,94,0);half(rotation,96,0x80);half(rotation,98,0);
+    auto ra=decode_retail_ssf_animation(rotation,f);check(bool(ra),"constructed packed rotation decodes");
+    auto rq=evaluate_retail_ssf_animation(*ra,8,f);
+    check(rq&&std::bit_cast<std::uint32_t>(rq->at(0).rotation[0])==0xbe9e36e2u&&std::bit_cast<std::uint32_t>(rq->at(0).rotation[1])==0xbf737930u,"source polynomial rotation and time weight preserve exact constructed vector");
+    std::puts("MKA_UNIT_READY");
+    for(std::size_t n=0;n<84;++n){auto x=std::span<const std::byte>(b).first(n);check(!decode_retail_ssf_animation(x,f),"truncated header or directory refused");}
+    const auto bad=[&](std::size_t at,std::uint32_t value,const char* why){auto x=b;word(x,at,value);check(!decode_retail_ssf_animation(x,f),why);};
+    bad(0,0,"non-MKA texture input refused");bad(3,0x31,"unadmitted version refused");bad(24,0,"zero duration refused");bad(28,0xffffffff,"directory overflow refused");
+    bad(68,76,"payload overlapping directory refused");bad(80,0xffffffff,"terminal out of record refused");bad(80,84,"empty or reversed track refused");bad(80,99,"partial eight-byte record refused");bad(60,5,"event track is explicit unsupported type");
+    auto backwards=b;half(backwards,92,0x7000);check(!decode_retail_ssf_animation(backwards,f),"decreasing key time refused");
+    auto duplicate=b;half(duplicate,92,0x8000);check(!decode_retail_ssf_animation(duplicate,f),"duplicate key time refused");
+    auto packed=*a;packed.format_flags|=1;check(!evaluate_retail_ssf_animation(packed,0,f)&&f.kind==RetailSsfAnimationError::unsupported_sampling_mode,"unadmitted frame-packed sampler refused");
+    check(!evaluate_retail_ssf_animation(*a,std::numeric_limits<float>::quiet_NaN(),f),"NaN query refused");
+    auto nan=*a;nan.tracks[0].keyframes[0].translation[0]=std::numeric_limits<float>::quiet_NaN();check(!evaluate_retail_ssf_animation(nan,0,f),"NaN constructed key refused");
+    auto inf=*a;inf.tracks[0].keyframes[0].rotation[2]=std::numeric_limits<float>::infinity();check(!evaluate_retail_ssf_animation(inf,0,f),"nonfinite constructed quaternion refused");
+    std::size_t cuts=0;bool complete=false;
+    for(long n=0;n<100;++n){const auto baseline=live_allocations;{fail_after=n;auto v=decode_retail_ssf_animation(b,f);fail_after=-1;if(v){complete=true;}else{check(f.kind==RetailSsfAnimationError::allocation,"allocation prefix named error");++cuts;}}check(live_allocations==baseline,"allocation failure leaves zero live allocations");if(complete)break;}
+    check(complete&&cuts>=2,"all decoder allocation prefixes exercised");
+    std::printf("MKA_UNIT_COMPLETE allocation_cuts=%zu\n",cuts);
+}
+std::uint64_t fnv(std::span<const std::byte> b){std::uint64_t h=14695981039346656037ull;for(auto x:b)h=(h^std::to_integer<unsigned>(x))*1099511628211ull;return h;}
+void corpus(const std::filesystem::path& root){
+    mka::content::ContentVolumeFailure vf;auto volume=mka::content::NativeContentVolume::open(root,vf);check(bool(volume),"open original native content root");
+    RetailFilePathFailure pf;auto paths=NativeRetailFilePaths::create(pf);auto file=paths?paths->open(*volume,"/game/mkda.pak",pf):std::nullopt;check(bool(file),"open original PAK read-only");
+    RetailArchiveFailure af;auto pak=NativeRetailArchive::open(std::move(*file),af);check(bool(pak)&&pak->member_count()==245,"245 actual members");
+    std::size_t sections=0,records=0,empty=0,nonempty=0,decoded=0,unsupported=0;bool selected=false;std::map<std::string,std::size_t> refusals;
+    for(std::size_t mi=0;mi<pak->member_count();++mi){
+        RetailSsfBundleFailure bf;auto bundle=NativeRetailSsfBundle::open(*pak,mi,bf);check(bool(bundle),"actual bounded SSF member");
+        for(std::size_t si=0;si<bundle->sections().size();++si){if(bundle->sections()[si].raw_type!=3)continue;
+            ++sections;auto section=bundle->open_animation_section(si,bf);check(bool(section),"actual named SEC4 class3 animation directory");
+            for(std::size_t ri=0;ri<section->records().size();++ri){const auto& rec=section->records()[ri];++records;check(rec.raw_type==5,"actual class3 records are type5");
+                if(!rec.payload_offset&&!rec.raw_word_08){++empty;continue;}
+                ++nonempty;auto resource=section->resource(ri,bf);check(bool(resource),"actual bounded type5 payload");
+                const auto b=resource->bytes();check(b.size()>=4&&b[0]==std::byte{'M'}&&b[1]==std::byte{'K'}&&b[2]==std::byte{'A'}&&b[3]==std::byte{11},"actual type5 payload MKA v0B identity");
+                RetailSsfAnimationFailure f;auto a=decode_retail_ssf_animation(b,f);
+                if(a)++decoded;else {++unsupported;++refusals[f.operation];if(f.kind!=RetailSsfAnimationError::unsupported_track_type&&unsupported<10)std::printf("MKA_REFUSAL member=%zu section=%zu record=%zu kind=%d operation=%s offset=%zu\n",mi,si,ri,int(f.kind),f.operation,f.offset);check(f.kind!=RetailSsfAnimationError::none,"corpus refusal is named");}
+                if(mi==3&&si==9&&ri==0){
+                    check(rec.name=="CHAR_ANI_1__PT_ASHRAH_1"&&fnv(b)==0x25b0d4aec5b0520dull,"selected authentic Ashrah payload hash and directory name");
+                    check(a&&a->name=="PT_ashrah_1.mka"&&a->duration_frames==46&&a->tracks.size()==26,"selected authentic Ashrah MKA shape");
+                    check(a->tracks[0].keyframes[0].translation==std::array<float,3>{65.0f/1024,1062.0f/1024,-63.0f/1024},"selected source root key words without invented header addition");
+                    const auto& q=a->tracks[1].keyframes[0].rotation;
+                    check(q==std::array<float,4>{204.0f/2048,-580.0f/2048,-7.0f/2048,1954.0f/2048},"selected original signed12 packed quaternion, no conjugation or normalization");
+                    auto t0=evaluate_retail_ssf_animation(*a,0,f),t1=evaluate_retail_ssf_animation(*a,23,f);check(t0&&t1,"authentic sparse keysets evaluate at t0 and t1");
+                    std::size_t changed=0;for(std::size_t n=0;n<t0->size();++n)changed+=((*t0)[n].rotation!=(*t1)[n].rotation||(*t0)[n].translation!=(*t1)[n].translation);
+                    check(changed>10,"authentic source keysets change across t0 and t1");selected=true;
+                    std::printf("MKA_SELECTED member=3 section=9 record=0 bytes=%zu tracks=%zu changed_tracks=%zu t0=0 t1=23\n",b.size(),a->tracks.size(),changed);
                 }
-                RetailSsfAnimationFailure af;
-                auto decoded = decode_retail_ssf_animation(view->bytes(), af);
-                if (decoded) ++all_decoded;
-                else if (af.kind == RetailSsfAnimationError::unsupported_keyframe_compression)
-                    ++all_compressed;
-                else ++all_other;
             }
         }
     }
-    std::printf("SSF_NATIVE_ANIMATION_FULL_CENSUS members=%zu total=%zu decoded_ok=%zu refused_compression=%zu refused_other=%zu\n",
-               archive->member_count(), all_total, all_decoded, all_compressed, all_other);
-    check(all_total > 0 && all_decoded == 0 &&
-          all_compressed > 0 && all_other > 0,
-          "full PAK type-3 animation census nonempty and fail-closed");
-
-    // Synthetic keyframe evaluation test.
-    {
-        RetailSsfAnimationData synth;
-        synth.name = "test_clip";
-        synth.duration_frames = 60;
-        synth.track_count = 1;
-        RetailSsfAnimationTrack track;
-        track.node_id = 0;
-        // Keyframe at t=0: identity rotation, zero translation.
-        RetailSsfKeyframe kf0;
-        kf0.time = 0.0f;
-        kf0.rotation = {0.0f, 0.0f, 0.0f, 1.0f};
-        kf0.translation = {0.0f, 0.0f, 0.0f};
-        track.keyframes.push_back(kf0);
-        // Keyframe at t=30: 90-degree Y rotation, moved forward.
-        RetailSsfKeyframe kf1;
-        kf1.time = 30.0f;
-        kf1.rotation = {0.0f, 0.7071067811865476f, 0.0f, 0.7071067811865476f};
-        kf1.translation = {10.0f, 0.0f, 0.0f};
-        track.keyframes.push_back(kf1);
-        // Keyframe at t=60: 180-degree Y rotation, moved further.
-        RetailSsfKeyframe kf2;
-        kf2.time = 60.0f;
-        kf2.rotation = {0.0f, 1.0f, 0.0f, 0.0f};
-        kf2.translation = {20.0f, 0.0f, 0.0f};
-        track.keyframes.push_back(kf2);
-        synth.tracks.push_back(std::move(track));
-
-        RetailSsfAnimationFailure ef;
-        // t=0: should be identity.
-        auto pose0 = evaluate_retail_ssf_animation(synth, 0.0f, ef);
-        check(bool(pose0) && pose0->size() == 1, "evaluate t=0");
-        check(std::abs((*pose0)[0].rotation[3] - 1.0f) < 1e-5f, "t=0 identity quaternion w");
-        check((*pose0)[0].translation[0] == 0.0f, "t=0 zero translation");
-
-        // t=15: halfway to kf1 (t=15 is between kf0 and kf1).
-        auto pose15 = evaluate_retail_ssf_animation(synth, 15.0f, ef);
-        check(bool(pose15), "evaluate t=15");
-        check(std::abs((*pose15)[0].translation[0] - 5.0f) < 1e-4f, "t=15 halfway translation");
-
-        // t=30: should be at kf1.
-        auto pose30 = evaluate_retail_ssf_animation(synth, 30.0f, ef);
-        check(bool(pose30), "evaluate t=30");
-        check(std::abs((*pose30)[0].translation[0] - 10.0f) < 1e-4f, "t=30 translation");
-        check(std::abs((*pose30)[0].rotation[1] - 0.70710678f) < 1e-4f, "t=30 quaternion y");
-
-        // t=45: halfway between kf1 and kf2.
-        auto pose45 = evaluate_retail_ssf_animation(synth, 45.0f, ef);
-        check(bool(pose45), "evaluate t=45");
-        check(std::abs((*pose45)[0].translation[0] - 15.0f) < 1e-4f, "t=45 interpolated translation");
-
-        // t=60: at kf2.
-        auto pose60 = evaluate_retail_ssf_animation(synth, 60.0f, ef);
-        check(bool(pose60), "evaluate t=60");
-        check(std::abs((*pose60)[0].translation[0] - 20.0f) < 1e-4f, "t=60 end translation");
-
-        // t=100: clamped past end.
-        auto pose100 = evaluate_retail_ssf_animation(synth, 100.0f, ef);
-        check(bool(pose100), "evaluate t=100 clamped");
-        check(std::abs((*pose100)[0].translation[0] - 20.0f) < 1e-4f, "t=100 clamped translation");
-
-        // Negative time refused.
-        RetailSsfAnimationFailure nf;
-        check(!evaluate_retail_ssf_animation(synth, -1.0f, nf), "negative time refused");
-        check(nf.kind == RetailSsfAnimationError::interpolation, "negative time named error");
-
-        // NaN time refused.
-        RetailSsfAnimationFailure nanf;
-        check(!evaluate_retail_ssf_animation(synth, std::nanf(""), nanf), "NaN time refused");
-    }
-
-    // Keyframe-to-affine composition test.
-    {
-        RetailSsfAnimationData synth;
-        synth.duration_frames = 10;
-        synth.track_count = 2;
-        RetailSsfAnimationTrack t0, t1;
-        t0.node_id = 0;
-        t0.keyframes = {{0.0f, {0, 0, 0, 1}, {0, 0, 0}}};
-        t1.node_id = 1;
-        t1.keyframes = {{0.0f, {0, 0, 0, 1}, {0, 0, 0}}};
-        synth.tracks = {std::move(t0), std::move(t1)};
-
-        RetailSsfSkinData skin;
-        skin.bone_count = 2;
-        skin.inv_bind_matrices = {
-            {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, 0}},
-            {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, 0}}};
-        RetailSsfGeometryFrame f0, f1;
-        f0.modelling = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, 0}};
-        f1.modelling = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 0, 0}};
-        f0.hanim_node_id = 0u;
-        f1.hanim_node_id = 1u;
-        f1.parent = 0;
-        std::vector<RetailSsfGeometryFrame> frames = {f0, f1};
-
-        RetailSsfAnimationFailure cf;
-        auto palette = compose_retail_ssf_skin_palette(synth, frames, skin, 5.0f, cf);
-        check(bool(palette) && palette->size() == 2, "compose skin palette");
-        check((*palette)[0].translation.x == 0.0f && (*palette)[1].translation.y == 0.0f,
-              "palette identity composition");
-
-        RetailSsfAnimationData identity_anim;
-        identity_anim.duration_frames = 1;
-        identity_anim.track_count = 0;
-        RetailSsfGeometryFrame chain0, chain1;
-        chain0.modelling = {{1,0,0},{0,1,0},{0,0,1},{2,0,0}};
-        chain1.modelling = {{1,0,0},{0,1,0},{0,0,1},{0,3,0}};
-        chain0.hanim_node_id = 0u;
-        chain1.hanim_node_id = 1u;
-        chain1.parent = 0;
-        RetailSsfSkinData chain_skin;
-        chain_skin.bone_count = 2;
-        chain_skin.inv_bind_matrices = {
-            {{1,0,0},{0,1,0},{0,0,1},{0,0,0}},
-            {{1,0,0},{0,1,0},{0,0,1},{0,0,4}}};
-        RetailSsfAnimationFailure chain_failure;
-        auto chain_palette = compose_retail_ssf_skin_palette(
-            identity_anim, {chain0, chain1}, chain_skin, 0.0f, chain_failure);
-        check(bool(chain_palette),
-              "parent chain skin palette composed");
-        std::printf("SSF_ANIMATION_CHAIN bone1=(%.3f,%.3f,%.3f)\n",
-                    (*chain_palette)[1].translation.x,
-                    (*chain_palette)[1].translation.y,
-                    (*chain_palette)[1].translation.z);
-        check(std::abs((*chain_palette)[1].translation.x - 2.0f) < 1e-5f &&
-              std::abs((*chain_palette)[1].translation.y - 3.0f) < 1e-5f &&
-              std::abs((*chain_palette)[1].translation.z - 4.0f) < 1e-5f,
-              "world parent then inverse-bind accumulation");
-
-        RetailSsfAnimationData unknown_anim = synth;
-        unknown_anim.tracks[0].node_id = 99u;
-        unknown_anim.tracks[1].node_id = 99u;
-        RetailSsfAnimationFailure uf;
-        check(!compose_retail_ssf_skin_palette(unknown_anim, frames, skin, 5.0f, uf),
-              "unknown HAnim node id refused");
-        check(uf.kind == RetailSsfAnimationError::hierarchy,
-              "unknown HAnim node id named hierarchy error");
-
-        RetailSsfGeometryFrame cycle0 = f0, cycle1 = f1;
-        cycle0.parent = 1;
-        cycle1.parent = 0;
-        std::vector<RetailSsfGeometryFrame> cycle_frames = {cycle0, cycle1};
-        RetailSsfAnimationFailure hf;
-        check(!compose_retail_ssf_skin_palette(synth, cycle_frames, skin, 5.0f, hf),
-              "frame parent cycle refused");
-        check(hf.kind == RetailSsfAnimationError::hierarchy,
-              "frame parent cycle named hierarchy error");
-    }
-
-    // Truncated/malformed input tests.
-    {
-        RetailSsfAnimationFailure tf;
-        check(!decode_retail_ssf_animation({}, tf), "empty input refused");
-        check(tf.kind == RetailSsfAnimationError::range, "empty input named error");
-
-        std::vector<std::byte> truncated(8, std::byte{0});
-        check(!decode_retail_ssf_animation(truncated, tf), "truncated input refused");
-
-        // Zero name length refused.
-        std::vector<std::byte> zero_name(24, std::byte{0});
-        check(!decode_retail_ssf_animation(zero_name, tf), "zero name length refused");
-
-        std::vector<std::byte> malformed;
-        malformed.push_back(std::byte{0}); malformed.push_back(std::byte{0});
-        malformed.push_back(std::byte{0}); malformed.push_back(std::byte{0});
-        malformed.push_back(std::byte{1}); malformed.push_back(std::byte{'x'});
-        push_u32(malformed, 0); push_u32(malformed, 0);
-        std::vector<std::byte> meta_body;
-        for (unsigned i = 0; i < 5; ++i) push_u32(meta_body, i == 0 ? 100u : 0u);
-        push_u32(meta_body, 0x20000006u);
-        push_u32(meta_body, 0u); // invalid kf_count
-        auto meta_chunk = rw_chunk(1, meta_body);
-
-        std::vector<std::byte> data_body;
-        push_u32(data_body, 0u); push_u32(data_body, 0u);
-        push_u32(data_body, 0u); push_u32(data_body, 0u);
-        auto data_chunk = rw_chunk(2, data_body);
-
-        auto kf_body = meta_chunk;
-        kf_body.insert(kf_body.end(), data_chunk.begin(), data_chunk.end());
-        kf_body.insert(kf_body.end(), 16, std::byte{0});
-        malformed.insert(malformed.end(), rw_chunk(1, kf_body).begin(), rw_chunk(1, kf_body).end());
-        RetailSsfAnimationFailure mf;
-        auto invalid_count = decode_retail_ssf_animation(malformed, mf);
-        std::printf("SSF_ANIMATION_MALFORMED invalid_count=%d kind=%d op=%s off=%zu\n",
-                    invalid_count.has_value(), int(mf.kind), mf.operation, mf.offset);
-        check(!invalid_count && mf.kind == RetailSsfAnimationError::keyframe,
-              "invalid keyframe count rejected");
-    }
-
-    // Strict native contract: no forbidden patterns in this file's runtime sources.
-    {
-        // Verify our runtime file contains no guest memory model patterns.
-        // This is checked by the verification script; here we just confirm
-        // the animation decoder is present and functional.
-        check(true, "strict native contract (verified by script)");
-    }
-
-    std::printf("PASS: test_native_retail_ssf_animation checks=%zu census_total=%zu ok=%zu compressed=%zu other=%zu\n",
-               g_checks, total_anim, decoded_ok, refused_compression, refused_other);
-    return 0;
-} catch (const std::exception& e) {
-    std::fprintf(stderr, "FAIL ssf_animation: %s\n", e.what());
-    return 1;
+    check(selected,"selected clip reached through directory without signature scanning");
+    check(sections==687&&records==156850&&empty==112885&&nonempty==43965,"full named-directory census exact denominators");
+    check(decoded==7522&&unsupported==36443,"full sparse type1/4 keyset decode and named refusal counts");
+    for(const auto& [op,n]:refusals)std::printf("MKA_REFUSAL_GROUP count=%zu operation=%s\n",n,op.c_str());
+    std::printf("MKA_FULL_CENSUS members=245 sections=%zu records=%zu empty=%zu nonempty=%zu sparse_keys_decoded=%zu unsupported_track_sets=%zu\n",sections,records,empty,nonempty,decoded,unsupported);
 }
+}
+int main(int argc,char** argv) try {
+    check(argc==2||argc==3,"usage: <original_pak_root> [--unit-only]");
+    check(argc!=3||std::string(argv[2])=="--unit-only","unknown test option refused");
+    units();if(argc!=3)corpus(std::filesystem::absolute(argv[1]));
+    std::printf("PASS retail MKA bounded keys checks=%zu\n",checks);return 0;
+}catch(const std::exception& e){fail_after=-1;std::fprintf(stderr,"FAIL retail MKA: %s\n",e.what());return 1;}

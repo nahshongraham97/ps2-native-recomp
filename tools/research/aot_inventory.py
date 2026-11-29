@@ -139,6 +139,89 @@ def verify_vu_snapshot_measurement(repo: Path, vu: dict) -> dict:
             "scope": "Independent snapshot-seeded replay; historical invocation and general hardware parity unverified"}
 
 
+def transform_measurement_files(root: Path, measurement: dict):
+    """Resolve measured files without changing their hash/semantic admission.
+
+    An opted-in D: build is bound to this exact checkout by its actual CMake
+    cache and Ninja project/work directory. Only legacy b/ artifact aliases
+    move there. Repository sources and originals retain their existing paths;
+    absolute D: paths are admitted only for explicit proof/receipt arguments.
+    """
+    root = root.resolve()
+    external = measurement.get("external_build_dir")
+    build = None
+    storage = Path("D:/Codex").resolve()
+
+    def checked_path(value):
+        if not isinstance(value, str) or not value or "\x00" in value:
+            raise AssertionError("Transform storage path must be nonempty text")
+        path = Path(value)
+        if ".." in path.parts or (path.drive and not path.is_absolute()) or (path.root and not path.is_absolute()):
+            raise AssertionError("Transform storage path traversal or partial root refused")
+        return path
+
+    if external is not None:
+        candidate = checked_path(external)
+        if (not candidate.is_absolute() or candidate.drive.upper() != "D:"
+            or storage.drive.upper() != "D:"):
+            raise AssertionError("Transform external build must be absolute D:/Codex storage")
+        build = candidate.resolve()
+        if build == storage or not build.is_relative_to(storage) or not build.is_dir():
+            raise AssertionError("Transform external build escaped D:/Codex or is missing")
+        cache_path = build / "CMakeCache.txt"
+        ninja_path = build / "build.ninja"
+        rules_path = build / "CMakeFiles/rules.ninja"
+        if not all(path.is_file() for path in (cache_path, ninja_path, rules_path)):
+            raise AssertionError("Transform external build requires actual CMake/Ninja files")
+        cache = cache_path.read_text(encoding="utf-8")
+
+        def cache_value(key):
+            values = re.findall(r"^" + re.escape(key) + r":[^=\r\n]+=(.*)$", cache, re.M)
+            if len(values) != 1:
+                raise AssertionError("Transform external CMake cache field missing/ambiguous: " + key)
+            return values[0]
+
+        if cache_value("CMAKE_PROJECT_NAME") != "ps2-native-recomp" or cache_value("CMAKE_GENERATOR") != "Ninja":
+            raise AssertionError("Transform external CMake project/generator mismatch")
+        for key, expected in (("CMAKE_HOME_DIRECTORY", root), ("ps2-native-recomp_SOURCE_DIR", root),
+                              ("CMAKE_CACHEFILE_DIR", build), ("ps2-native-recomp_BINARY_DIR", build)):
+            actual = checked_path(cache_value(key))
+            if not actual.is_absolute() or actual.resolve() != expected:
+                raise AssertionError("Transform external CMake source/build identity mismatch: " + key)
+        ninja = ninja_path.read_text(encoding="utf-8")
+        rules = rules_path.read_text(encoding="utf-8")
+        for text in (ninja, rules):
+            if not text.startswith("# CMAKE generated file: DO NOT EDIT!") or not re.search(r"^# Project: ps2-native-recomp$", text, re.M):
+                raise AssertionError("Transform external Ninja project identity mismatch")
+        workdirs = re.findall(r"^cmake_ninja_workdir = (.*)$", ninja, re.M)
+        if len(workdirs) != 1:
+            raise AssertionError("Transform external Ninja work directory missing/ambiguous")
+        workdir = re.sub(r"\$([$: ])", lambda match: match[1], workdirs[0])
+        workdir_path = checked_path(workdir)
+        if not workdir_path.is_absolute() or workdir_path.resolve() != build:
+            raise AssertionError("Transform external Ninja work directory mismatch")
+
+    def admitted_file(value: str, *, evidence: bool = False) -> Path:
+        supplied = checked_path(value)
+        if supplied.is_absolute():
+            path = supplied.resolve()
+            if (build is None or not evidence or supplied.drive.upper() != "D:"
+                or not path.is_relative_to(storage)):
+                raise AssertionError("Transform absolute path is not an admitted D:/Codex proof/receipt")
+            boundary = storage
+        elif build is not None and supplied.parts and supplied.parts[0].casefold() == "b":
+            path = build.joinpath(*supplied.parts[1:]).resolve()
+            boundary = build
+        else:
+            path = (root / supplied).resolve()
+            boundary = root
+        if not path.is_relative_to(boundary) or not path.is_file():
+            raise AssertionError("Transform measurement missing or escaped admitted storage")
+        return path
+
+    return admitted_file
+
+
 def verify_transformed_functions(repo: Path, inventory: dict, rows: list[dict]) -> list[dict]:
     """Count authenticated generated-unit transformations, never an editable scalar.
 
@@ -169,13 +252,9 @@ def verify_transformed_functions(repo: Path, inventory: dict, rows: list[dict]) 
     all_functions = functions
     functions = [item for item in functions if (item["module"], item["address"].lower()) not in extra_identities]
     measurement = transform.get("measurement", {})
-    def admitted_file(relative: str) -> Path:
-        path = (root / relative).resolve()
-        if not path.is_relative_to(root) or not path.is_file():
-            raise AssertionError("Transform measurement missing or escaped checkout")
-        return path
-    proof_path = admitted_file(measurement["proof_path"])
-    receipt_path = admitted_file(measurement["receipt_path"])
+    admitted_file = transform_measurement_files(root, measurement)
+    proof_path = admitted_file(measurement["proof_path"], evidence=True)
+    receipt_path = admitted_file(measurement["receipt_path"], evidence=True)
     if sha(proof_path) != measurement["proof_sha256"] or sha(receipt_path) != measurement["receipt_sha256"]:
         raise AssertionError("Transform proof/measurement changed")
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
@@ -241,7 +320,7 @@ def verify_relative_receiver_measurement(root, admitted_file, group, originals, 
     expected_functions = [{"module": "SLUS_214.10", "address": "0014de80", "native_name": "invalidate_index"}]
     if group.get("schema") != "relative_receiver_measurement_v1" or group.get("functions") != expected_functions:
         raise AssertionError("Unsupported additional transform ABI/function identity")
-    proof_path, receipt_path = (admitted_file(group[key]) for key in ("proof_path", "receipt_path"))
+    proof_path, receipt_path = (admitted_file(group[key], evidence=True) for key in ("proof_path", "receipt_path"))
     if sha(proof_path) != group["proof_sha256"] or sha(receipt_path) != group["receipt_sha256"]:
         raise AssertionError("Relative transform proof/receipt changed")
     proof, receipt = (json.loads(path.read_text(encoding="utf-8")) for path in (proof_path, receipt_path))
@@ -321,7 +400,7 @@ def relative_measurement_self_tests(repo: Path, candidate_path: Path) -> dict:
     outcomes = []
     with tempfile.TemporaryDirectory(prefix="relative-admission-control-", dir=root / "build/oracle-telemetry") as temporary:
         planted_path = Path(temporary) / "planted.json"
-        def admitted(relative):
+        def admitted(relative, *, evidence=False):
             path = (root / relative).resolve()
             if not path.is_relative_to(root) or not path.is_file():
                 raise AssertionError("Control input escaped checkout")

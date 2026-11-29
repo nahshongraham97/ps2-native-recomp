@@ -1,6 +1,6 @@
 """Bounded streamed checks with exclusive source/build/result evidence."""
 from pathlib import Path
-import ctypes, gzip, hashlib, io, json, os, subprocess, sys, threading, time
+import ctypes, gzip, hashlib, io, json, os, shutil, subprocess, sys, threading, time
 
 TOOL_DIR = Path(__file__).resolve().parent
 # Resolve ROOT, PARENT, and BACKUP
@@ -17,11 +17,17 @@ else:
     PARENT = ROOT
     BACKUP = ROOT.parent
 
+CHECK_WORK_ROOT = Path(os.environ.get("MKA_CHECK_WORK_ROOT", r"D:\Codex\work\mkar-native-checks")).resolve()
+if not CHECK_WORK_ROOT.is_relative_to(Path(r"D:\Codex").resolve()):
+    raise ValueError("External check work must remain under the owner-selected D:\\Codex")
+if shutil.disk_usage(CHECK_WORK_ROOT.anchor).free < 12 * (1 << 30):
+    raise ValueError("12 GiB artifact reserve guard: pause generation")
+
 if len(sys.argv) == 1:
-    name = "b/run_check_all"
+    name = str(CHECK_WORK_ROOT / "run_check_all")
     phase = "all"
 elif len(sys.argv) == 2 and sys.argv[1] in ("all", "all_clients", "--all"):
-    name = "b/run_check_all"
+    name = str(CHECK_WORK_ROOT / "run_check_all")
     phase = "all"
 elif len(sys.argv) == 2:
     name = sys.argv[1]
@@ -38,10 +44,11 @@ elif ("/" in name or "\\" in name) and (ROOT / name).parent.exists():
 else:
     OUT = (Path.cwd() / name).resolve()
 
-def checked_output_path(path, checkout):
+def checked_output_path(path, checkout, work_root=None):
     resolved = Path(path).resolve()
-    if not resolved.is_relative_to(Path(checkout).resolve()):
-        raise ValueError("Check outputs must remain inside the active checkout")
+    if not (resolved.is_relative_to(Path(checkout).resolve()) or
+            (work_root is not None and resolved.is_relative_to(Path(work_root).resolve()))):
+        raise ValueError("Check outputs must remain inside the active checkout or selected D: work root")
     return resolved
 
 
@@ -50,7 +57,7 @@ def require_check_success(exit_code, timed_out, is_skip):
         raise SystemExit(1)
 
 
-OUT = checked_output_path(OUT, ROOT)
+OUT = checked_output_path(OUT, ROOT, CHECK_WORK_ROOT)
 OUT.mkdir(parents=True, exist_ok=True)
 
 def sha(p):
@@ -68,11 +75,18 @@ git("diff", "--check", "--", "runtime", "tests", "cmake")
 deps = BACKUP / "dependencies"
 bin_dir = deps / "compiler/llvm-mingw-20261006-ucrt-x86_64/bin"
 cmake = deps / "cmake/cmake-4.4.5-windows-x86_64/bin/cmake.exe"
-build = checked_output_path(ROOT / "b", ROOT)
+build = checked_output_path(Path(os.environ.get("MKA_CHECK_BUILD_DIR", str(CHECK_WORK_ROOT / "build"))), ROOT, CHECK_WORK_ROOT)
+cache = build / "CMakeCache.txt"
+if not cache.is_file():
+    raise ValueError("Configure the explicit D: build before running checks")
+home = next((line.split("=", 1)[1] for line in cache.read_text().splitlines()
+             if line.startswith("CMAKE_HOME_DIRECTORY:INTERNAL=")), None)
+if home is None or Path(home).resolve() != ROOT:
+    raise ValueError("Check build must be configured from this exact source checkout")
 
 env = dict(os.environ)
 env["PATH"] = str(bin_dir) + os.pathsep + str(ROOT / "third_party/sdl2/bin") + os.pathsep + env["PATH"]
-temp = checked_output_path(build / "check-temp", ROOT)
+temp = checked_output_path(CHECK_WORK_ROOT / "check-temp", ROOT, CHECK_WORK_ROOT)
 temp.mkdir(exist_ok=True)
 env["TEMP"] = env["TMP"] = str(temp)
 
@@ -150,6 +164,15 @@ KNOWN_CLIENTS = {
     "test_native_retail_ssf_scene": {
         "args": lambda root,out: [str(PARENT/"private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon"),str(out/"fixtures_ssf_scene")],
         "clean_fixtures": lambda out: [out/"fixtures_ssf_scene"],
+    },
+    "test_native_retail_ssf_animation": {
+        "args": lambda root,out: [str(PARENT/"private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon")],
+    },
+    "test_native_retail_mka_interpolation": {"args": lambda root,out: []},
+    "test_native_retail_mka_binding": {"args": lambda root,out: []},
+    "test_native_retail_ssf_native_geometry": {
+        "args": lambda root,out: [str(PARENT/"private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon"),str(out/"fixtures_ssf_native_geometry")],
+        "clean_fixtures": lambda out: [out/"fixtures_ssf_native_geometry"],
     },
 }
 

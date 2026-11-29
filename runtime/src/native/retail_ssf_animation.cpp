@@ -1,414 +1,238 @@
 #include "mka/retail_ssf_animation.hpp"
-#include "mka/retail_renderer_matrix.hpp"
+#include "mka/retail_mka_interpolation.hpp"
 #include <algorithm>
 #include <bit>
 #include <cmath>
-#include <functional>
 #include <limits>
 #include <new>
 #include <stdexcept>
 
 namespace mka::retail {
 namespace {
-
 struct Rejected {};
-struct AnimationReader {
+struct Reader {
     std::span<const std::byte> bytes;
     RetailSsfAnimationFailure& failure;
-    [[noreturn]] void reject(RetailSsfAnimationError kind, const char* op, std::size_t at) {
-        failure = {kind, op, at};
-        throw Rejected{};
+    void need(bool ok, RetailSsfAnimationError e, const char* op, std::size_t at) {
+        if(!ok){failure={e,op,at};throw Rejected{};}
     }
-    void need(bool value, RetailSsfAnimationError kind, const char* op, std::size_t at) {
-        if (!value) reject(kind, op, at);
+    void extent(std::size_t at,std::size_t count) {
+        need(at<=bytes.size()&&count<=bytes.size()-at,RetailSsfAnimationError::range,"MKA bounded read",at);
     }
-    void need_size(std::size_t bytes_required, std::size_t at) {
-        need(at <= bytes.size() && bytes.size() - at >= bytes_required,
-             RetailSsfAnimationError::range, "SSF animation bounded extent", at);
-    }
-    std::uint32_t word(std::size_t at) {
-        need_size(4, at);
-        std::uint32_t v{};
-        for (unsigned i = 0; i < 4; ++i)
-            v |= std::to_integer<std::uint32_t>(bytes[at + i]) << (i * 8);
-        return v;
-    }
-    float scalar(std::size_t at) {
-        const auto raw = word(at);
-        const auto v = std::bit_cast<float>(raw);
-        need(std::isfinite(v), RetailSsfAnimationError::keyframe,
-             "SSF animation finite scalar", at);
-        return v;
-    }
-    struct Chunk { std::uint32_t id; std::size_t at, begin, end; };
-    // Walk RW chunks, stopping cleanly at trailing alignment padding rather
-    // than treating padding bytes as a chunk header. The retail animation
-    // resources end with PAD128 alignment; those bytes are not chunks.
-    std::vector<Chunk> children(std::size_t begin, std::size_t end) {
-        need(begin <= end && end <= bytes.size(),
-             RetailSsfAnimationError::range, "SSF animation bounded extent", begin);
-        std::vector<Chunk> result;
-        while (begin != end) {
-            if (end - begin < 12) break; // trailing padding, not a chunk
-            // Check if this looks like a valid RW chunk (version stamp at +8).
-            if (begin + 12 > bytes.size()) break;
-            const auto probe = word(begin + 8);
-            if (probe != 0x1803ffffu) break; // not a chunk; alignment padding
-            const auto id = word(begin), count = word(begin + 4);
-            need(count <= end - begin - 12, RetailSsfAnimationError::chunk,
-                 "SSF animation child crosses parent", begin);
-            result.push_back({id, begin, begin + 12, begin + 12 + std::size_t(count)});
-            begin = begin + 12 + std::size_t(count);
-        }
-        return result;
-    }
+    std::uint16_t half(std::size_t at){extent(at,2);return std::to_integer<std::uint16_t>(bytes[at])|(std::to_integer<std::uint16_t>(bytes[at+1])<<8);}
+    std::uint32_t word(std::size_t at){extent(at,4);return half(at)|(std::uint32_t(half(at+2))<<16);}
 };
-
-std::array<float, 4> slerp(const std::array<float, 4>& a, const std::array<float, 4>& b, float t) noexcept {
-    float dot = a[0]*b[0] + a[1]*b[1] + a[2]*b[2] + a[3]*b[3];
-    std::array<float, 4> other = b;
-    if (dot < 0.0f) {
-        for (auto& x : other) x = -x;
-        dot = -dot;
-    }
-    if (dot > 0.9995f) {
-        std::array<float, 4> result{};
-        for (unsigned i = 0; i < 4; ++i)
-            result[i] = a[i] * (1.0f - t) + other[i] * t;
-        float norm = std::sqrt(result[0]*result[0] + result[1]*result[1] +
-                                result[2]*result[2] + result[3]*result[3]);
-        if (norm > 0.0f) for (auto& x : result) x /= norm;
-        return result;
-    }
-    const float theta = std::acos(std::max(-1.0f, std::min(1.0f, dot)));
-    const float sin_theta = std::sin(theta);
-    if (std::abs(sin_theta) < 1e-10f) return a;
-    const float wa = std::sin((1.0f - t) * theta) / sin_theta;
-    const float wb = std::sin(t * theta) / sin_theta;
-    std::array<float, 4> result{};
-    for (unsigned i = 0; i < 4; ++i)
-        result[i] = a[i] * wa + other[i] * wb;
-    return result;
+float signed_half(std::uint16_t v) noexcept {return static_cast<float>(std::bit_cast<std::int16_t>(v));}
+float signed12(std::uint32_t v) noexcept {v&=0xfffu;return static_cast<float>(v>=0x800u?static_cast<std::int32_t>(v)-4096:static_cast<std::int32_t>(v));}
+bool finite_key(const RetailSsfKeyframe& k) noexcept {
+    if(!std::isfinite(k.time)||k.time<0)return false;
+    for(auto v:k.rotation)if(!std::isfinite(v))return false;
+    for(auto v:k.translation)if(!std::isfinite(v))return false;
+    return true;
 }
-
-float lerp(float a, float b, float t) noexcept { return a + (b - a) * t; }
-
-RetailRendererAffine identity_affine() noexcept {
-    return {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, 0.0f}};
 }
-
-RetailRendererAffine quaternion_to_affine(const std::array<float, 4>& q,
-                                           const std::array<float, 3>& t) noexcept {
-    const float x = q[0], y = q[1], z = q[2], w = q[3];
-    const float x2 = x + x, y2 = y + y, z2 = z + z;
-    const float xx = x * x2, xy = x * y2, xz = x * z2;
-    const float yy = y * y2, yz = y * z2, zz = z * z2;
-    const float wx = w * x2, wy = w * y2, wz = w * z2;
-    return {
-        {1.0f - (yy + zz), xy + wz,           xz - wy},
-        {xy - wz,           1.0f - (xx + zz), yz + wx},
-        {xz + wy,           yz - wx,          1.0f - (xx + yy)},
-        {t[0], t[1], t[2]}};
-}
-
-} // namespace
 
 std::optional<RetailSsfAnimationData> decode_retail_ssf_animation(
-    std::span<const std::byte> bytes, RetailSsfAnimationFailure& failure) noexcept {
-    failure = {};
-    if (bytes.empty()) {
-        failure = {RetailSsfAnimationError::range, "SSF animation empty input", 0};
-        return {};
-    }
-#ifdef SSF_ANIM_TRACE
-    std::fprintf(stderr, "TRACE: decode input=%zu bytes\n", bytes.size());
-#endif
-    try {
-        AnimationReader r{bytes, failure};
-        r.need_size(12, 0);
-        const auto name_len = std::to_integer<std::uint8_t>(bytes[4]);
-        r.need(name_len > 0 && name_len < 64, RetailSsfAnimationError::format,
-               "SSF animation name length", 4);
-        r.need_size(5 + name_len + 8, 0);
-        RetailSsfAnimationData result;
-        result.name = std::string(reinterpret_cast<const char*>(bytes.data() + 5), name_len);
-        result.serialized_bytes = bytes.size();
-        const auto post_name = 5 + name_len;
-        const auto header_p1 = r.word(post_name);
-        const auto header_p2 = r.word(post_name + 4);
-        (void)header_p2;
-
-        const auto chunks = r.children(post_name + 8, bytes.size());
-        r.need(!chunks.empty(), RetailSsfAnimationError::chunk,
-               "SSF animation requires at least one chunk", post_name + 8);
-
-        // First chunk: STRUCT with platform tag (id=1, len=8, "PS2"+ver).
-        r.need(!chunks.empty() && chunks[0].id == 1, RetailSsfAnimationError::chunk,
-               "SSF animation metadata chunk type", post_name + 8);
-        (void)header_p1;
-
-        // Find the large keyframe STRUCT chunk containing nested animation data.
-        // Guard against size_t underflow: require the chunk to have at least
-        // 76 bytes (12 header + 64 data) before treating it as the keyframe blob.
-        const AnimationReader::Chunk* kf_chunk = nullptr;
-        for (const auto& c : chunks) {
-            if (c.id == 1 && c.end > c.begin && c.end - c.begin > 76) { kf_chunk = &c; break; }
-        }
-        if (!kf_chunk) {
-            failure = {RetailSsfAnimationError::unsupported_keyframe_compression,
-                       "SSF animation no separate keyframe data chunk found", 0};
-            return {};
-        }
-
-        const auto inner = r.children(kf_chunk->begin, kf_chunk->end);
-        r.need(inner.size() >= 2, RetailSsfAnimationError::chunk,
-               "SSF animation keyframe inner chunks", kf_chunk->at);
-
-        // Inner metadata STRUCT: inner[0].begin is already the DATA start.
-        r.need(inner[0].id == 1, RetailSsfAnimationError::chunk,
-               "SSF animation inner metadata type", inner[0].at);
-        const auto m2 = inner[0].begin;
-        const auto m2_size = inner[0].end - m2;
-        r.need(m2_size >= 28, RetailSsfAnimationError::format,
-               "SSF animation inner metadata extent", inner[0].at);
-        const auto inner_duration = r.word(m2);
-        const auto inner_duration2 = r.word(m2 + 4);
-        const auto inner_bpk = r.word(m2 + 8);
-        const auto inner_flags = r.word(m2 + 12);
-        // Track count: the low byte of the word at m2+20 in observed retail
-        // data (upper bits are flags, e.g. 0x20000006 → 6 tracks).
-        const auto inner_track_word = r.word(m2 + 20);
-        const auto inner_track_count = inner_track_word & 0xffu;
-        const auto inner_kf_count = r.word(m2 + 24);
-        result.duration_frames = inner_duration;
-        result.format_flags = inner_flags;
-        result.track_count = inner_track_count;
-        (void)inner_duration2; (void)inner_bpk; (void)inner_kf_count;
-
-        // Keyframe data chunk (second inner chunk): begin is already the DATA start.
-        const auto* data_chunk = &inner[1];
-        const auto dp = data_chunk->begin; // data start (past the inner chunk header)
-        const auto dsz = data_chunk->end - dp;
-        r.need(dsz >= 16, RetailSsfAnimationError::range,
-               "SSF animation keyframe data extent", data_chunk->at);
-
-        // Dispatch compression from the retail metadata fields, not by probing
-        // arbitrary words in the keyframe blob. 0x22504 is a general Midway
-        // format stamp and is deliberately not a compression selector.
-        std::size_t cursor = dp;
-        if (inner_flags == 0x21310000u ||
-            inner_flags == 0xdd308000u ||
-            inner_flags == 0x99308000u) {
-            failure = {RetailSsfAnimationError::unsupported_keyframe_compression,
-                       "SSF animation Midway keyframe compression byte-exact decoder not admitted", dp};
-            return {};
-        }
-
-        // The only uncompressed layout supported by this native reader is the
-        // explicit zero-format layout. Unknown flags remain fail-closed.
-        r.need(inner_flags == 0u, RetailSsfAnimationError::unsupported_keyframe_compression,
-               "SSF animation unknown keyframe compression dispatch", m2 + 12);
-
-        // Decode the explicit simple layout.
-        result.tracks.reserve(std::min<std::size_t>(inner_track_count, 64));
-        for (std::uint32_t ti = 0; ti < inner_track_count && cursor + 8 <= data_chunk->end; ++ti) {
-            RetailSsfAnimationTrack track;
-            track.node_id = r.word(cursor);
-            const auto kf_count = r.word(cursor + 4);
-            r.need(kf_count > 0 && kf_count <= 256,
-                   RetailSsfAnimationError::keyframe,
-                   "SSF animation invalid keyframe count", cursor + 4);
-            cursor += 8;
-            const auto kf_bytes = std::size_t(kf_count) * 32;
-            r.need(cursor <= data_chunk->end && kf_bytes <= data_chunk->end - cursor,
-                   RetailSsfAnimationError::range,
-                   "SSF animation keyframe track crosses chunk", cursor);
-            track.keyframes.reserve(kf_count);
-            for (std::uint32_t ki = 0; ki < kf_count; ++ki) {
-                RetailSsfKeyframe kf;
-                kf.time = r.scalar(cursor);
-                kf.rotation[0] = r.scalar(cursor + 4);
-                kf.rotation[1] = r.scalar(cursor + 8);
-                kf.rotation[2] = r.scalar(cursor + 12);
-                kf.rotation[3] = r.scalar(cursor + 16);
-                kf.translation[0] = r.scalar(cursor + 20);
-                kf.translation[1] = r.scalar(cursor + 24);
-                kf.translation[2] = r.scalar(cursor + 28);
-                track.keyframes.push_back(kf);
-                cursor += 32;
+    std::span<const std::byte> bytes,RetailSsfAnimationFailure& failure) noexcept {
+    failure={};try {
+        Reader r{bytes,failure};r.extent(0,60);
+        r.need(bytes[0]==std::byte{'M'}&&bytes[1]==std::byte{'K'}&&bytes[2]==std::byte{'A'},RetailSsfAnimationError::format,"MKA magic required; art texture is not animation",0);
+        r.need(bytes[3]==std::byte{0x0b},RetailSsfAnimationError::unsupported_keyframe_compression,"MKA version not admitted (only v0B)",3);
+        RetailSsfAnimationData out;
+        for(std::size_t i=4;i<24&&bytes[i]!=std::byte{0};++i)out.name.push_back(static_cast<char>(std::to_integer<unsigned char>(bytes[i])));
+        out.duration_frames=r.word(24);out.track_count=r.word(28);
+        r.need(out.duration_frames>0&&out.duration_frames<=std::uint32_t(std::numeric_limits<std::int32_t>::max()),RetailSsfAnimationError::duration,"MKA positive signed frame count",24);
+        r.need(out.track_count>0&&std::size_t(out.track_count)+1<=(bytes.size()-60)/12,RetailSsfAnimationError::track,"MKA directory including terminal bounded",28);
+        // 15E960 consumes v0B directory+3C. Header+24/+28 describe event
+        // ranges, not the track-payload terminal. Preserve all seven words;
+        // no unproved header+30 addition is applied to translation samples.
+        for(std::size_t i=0;i<7;++i)out.opaque_header_words[i]=r.word(32+i*4);
+        out.format_flags=r.half(44);
+        out.serialized_bytes=bytes.size();
+        const std::size_t directory=60, table_end=60+(std::size_t(out.track_count)+1)*12;
+        std::vector<std::uint32_t> offsets;
+        offsets.reserve(std::size_t(out.track_count)+1);
+        for(std::size_t i=0;i<=out.track_count;++i)offsets.push_back(r.word(directory+i*12+8));
+        r.need(offsets.front()>=table_end,RetailSsfAnimationError::range,"MKA payload overlaps directory",offsets.front());
+        r.need(offsets.back()<=bytes.size(),RetailSsfAnimationError::range,"MKA terminal exceeds record",offsets.back());
+        for(std::size_t i=0;i<out.track_count;++i)
+            r.need(offsets[i]<offsets[i+1]&&offsets[i+1]<=bytes.size(),RetailSsfAnimationError::range,"MKA monotonic track extents",directory+i*12+8);
+        out.track_payload_end=offsets.back();
+        out.tracks.reserve(out.track_count);
+        for(std::size_t i=0;i<out.track_count;++i){
+            const auto at=directory+i*12;const auto type=r.word(at),raw=r.word(at+4);
+            r.need(type==1||type==4,RetailSsfAnimationError::unsupported_track_type,"MKA track not admitted (only translation1/rotation4)",at);
+            const std::size_t begin=offsets[i],end=offsets[i+1];
+            r.need((end-begin)%8==0,RetailSsfAnimationError::track,"MKA type1/4 record width is eight bytes",begin);
+            RetailSsfAnimationTrack track;track.track_type=type;track.raw_target=raw;
+            track.node_id=raw&0xffffu;track.target_model=(raw>>16)&15u;
+            track.keyframes.reserve((end-begin)/8);
+            for(std::size_t kp=begin;kp<end;kp+=8){
+                RetailSsfKeyframe key;key.time=static_cast<float>(r.half(kp)); // LHU, not LH.
+                key.rotation={0,0,0,1};key.translation={0,0,0};
+                if(type==1){
+                    key.translation={signed_half(r.half(kp+2))*(1.0f/1024.0f),signed_half(r.half(kp+4))*(1.0f/1024.0f),signed_half(r.half(kp+6))*(1.0f/1024.0f)};
+                }else{
+                    const auto c1=r.half(kp+2);const auto packed=r.word(kp+4);
+                    const auto sy=std::bit_cast<std::int8_t>(std::uint8_t(packed));
+                    // 15CC44..15CD84: signed12 x,z,w and signed8 y*16+nibble.
+                    // No conjugation, mirror selection, or normalization is
+                    // smuggled into the asset decoder. Those are runtime effects.
+                    key.rotation={signed12(c1)*(1.0f/2048.0f),static_cast<float>(static_cast<std::int32_t>(sy)*16+((c1>>12)&15))*(1.0f/2048.0f),signed12(packed>>8)*(1.0f/2048.0f),signed12(packed>>20)*(1.0f/2048.0f)};
+                }
+                r.need(track.keyframes.empty()||key.time>track.keyframes.back().time,RetailSsfAnimationError::keyframe,"MKA strictly increasing unsigned key times",kp);
+                track.keyframes.push_back(key);
             }
-            result.tracks.push_back(std::move(track));
+            out.tracks.push_back(std::move(track));
         }
-        return result;
-    } catch (const Rejected&) {
-        return {};
-    } catch (const std::bad_alloc&) {
-        failure = {RetailSsfAnimationError::allocation, "SSF animation allocation", 0};
-    } catch (...) {
-        failure = {RetailSsfAnimationError::native_exception, "SSF animation exception", 0};
-    }
-    return {};
+        return out;
+    }catch(const Rejected&){return {};}
+    catch(const std::length_error&){failure={RetailSsfAnimationError::allocation,"MKA host capacity",0};}
+    catch(const std::bad_alloc&){failure={RetailSsfAnimationError::allocation,"MKA allocation",0};}
+    catch(...){failure={RetailSsfAnimationError::native_exception,"MKA decode exception",0};}return {};
 }
 
 std::optional<std::vector<RetailSsfPoseSample>> evaluate_retail_ssf_animation(
-    const RetailSsfAnimationData& anim, float frame, RetailSsfAnimationFailure& failure) noexcept {
-    failure = {};
-    if (frame < 0.0f || !std::isfinite(frame)) {
-        failure = {RetailSsfAnimationError::interpolation, "SSF animation frame out of range", 0};
-        return {};
-    }
-    try {
-        std::vector<RetailSsfPoseSample> result;
-        result.reserve(anim.tracks.size());
-        for (const auto& track : anim.tracks) {
-            if (track.keyframes.empty()) continue;
-            RetailSsfPoseSample sample;
-            sample.node_id = track.node_id;
-            if (track.keyframes.size() == 1) {
-                sample.rotation = track.keyframes[0].rotation;
-                sample.translation = track.keyframes[0].translation;
-            } else {
-                std::size_t hi = 0;
-                while (hi < track.keyframes.size() && track.keyframes[hi].time < frame) ++hi;
-                if (hi == 0) {
-                    sample.rotation = track.keyframes[0].rotation;
-                    sample.translation = track.keyframes[0].translation;
-                } else if (hi >= track.keyframes.size()) {
-                    sample.rotation = track.keyframes.back().rotation;
-                    sample.translation = track.keyframes.back().translation;
-                } else {
-                    const auto& lo_kf = track.keyframes[hi - 1];
-                    const auto& hi_kf = track.keyframes[hi];
-                    const auto span = hi_kf.time - lo_kf.time;
-                    if (span <= 0.0f || !std::isfinite(span)) {
-                        failure = {RetailSsfAnimationError::interpolation,
-                                  "SSF animation non-positive keyframe time span", 0};
-                        return {};
-                    }
-                    const float t = (frame - lo_kf.time) / span;
-                    sample.rotation = slerp(lo_kf.rotation, hi_kf.rotation, t);
-                    sample.translation[0] = lerp(lo_kf.translation[0], hi_kf.translation[0], t);
-                    sample.translation[1] = lerp(lo_kf.translation[1], hi_kf.translation[1], t);
-                    sample.translation[2] = lerp(lo_kf.translation[2], hi_kf.translation[2], t);
-                }
+    const RetailSsfAnimationData& anim,float frame,RetailSsfAnimationFailure& failure) noexcept {
+    failure={};try {
+        Reader r{{},failure};
+        r.need(std::isfinite(frame)&&frame>=0,RetailSsfAnimationError::interpolation,"MKA finite nonnegative query",0);
+        r.need((anim.format_flags&1u)==0,RetailSsfAnimationError::unsupported_sampling_mode,"MKA frame-packed mode not admitted",44);
+        // Explicit sparse, unmirrored track evaluation only. Playback flags,
+        // remaps, root motion, events and skin binding are separate contracts.
+        std::vector<RetailSsfPoseSample> out;out.reserve(anim.tracks.size());
+        for(const auto& track:anim.tracks){
+            r.need(track.track_type==1||track.track_type==4,RetailSsfAnimationError::unsupported_track_type,"MKA evaluated track not admitted",track.node_id);
+            r.need(!track.keyframes.empty(),RetailSsfAnimationError::keyframe,"MKA evaluated track is empty",track.node_id);
+            float last=-1;
+            for(const auto& key:track.keyframes){r.need(finite_key(key)&&key.time>last,RetailSsfAnimationError::keyframe,"MKA evaluated keys finite and ordered",track.node_id);last=key.time;}
+            auto hi=std::lower_bound(track.keyframes.begin(),track.keyframes.end(),frame,[](const auto& k,float f){return k.time<f;});
+            RetailSsfPoseSample sample;sample.node_id=track.node_id;sample.target_model=track.target_model;sample.track_type=track.track_type;
+            sample.rotation={0,0,0,1};sample.translation={0,0,0};
+            if(hi==track.keyframes.begin()||hi==track.keyframes.end()||hi->time==frame){
+                const auto& key=hi==track.keyframes.end()?track.keyframes.back():*hi;
+                sample.rotation=key.rotation;sample.translation=key.translation;
+            }else{
+                const auto& prev=*(hi-1);const float w=(hi->time-frame)/(hi->time-prev.time);
+                if(track.track_type==1){for(std::size_t n=0;n<3;++n)sample.translation[n]=prev.translation[n]*w+hi->translation[n]*(1.0f-w);}
+                else{auto q=interpolate_retail_mka_rotation(prev.rotation,hi->rotation,w);r.need(bool(q),RetailSsfAnimationError::interpolation,"MKA retail quaternion interpolation refused",track.node_id);sample.rotation=*q;}
             }
-            for (auto x : sample.rotation) {
-                if (!std::isfinite(x)) {
-                    failure = {RetailSsfAnimationError::interpolation,
-                              "SSF animation non-finite interpolated rotation", 0};
-                    return {};
-                }
-            }
-            result.push_back(std::move(sample));
+            for(auto v:sample.rotation)r.need(std::isfinite(v),RetailSsfAnimationError::interpolation,"MKA rotation result finite",track.node_id);
+            for(auto v:sample.translation)r.need(std::isfinite(v),RetailSsfAnimationError::interpolation,"MKA translation result finite",track.node_id);
+            out.push_back(sample);
         }
-        return result;
-    } catch (const std::bad_alloc&) {
-        failure = {RetailSsfAnimationError::allocation, "SSF animation evaluation allocation", 0};
-    } catch (...) {
-        failure = {RetailSsfAnimationError::native_exception, "SSF animation evaluation exception", 0};
-    }
-    return {};
+        return out;
+    }catch(const Rejected&){return {};}
+    catch(const std::bad_alloc&){failure={RetailSsfAnimationError::allocation,"MKA sample allocation",0};}
+    catch(...){failure={RetailSsfAnimationError::native_exception,"MKA sample exception",0};}return {};
 }
 
 std::optional<std::vector<RetailRendererAffine>> compose_retail_ssf_skin_palette(
-    const RetailSsfAnimationData& anim,
-    const std::vector<RetailSsfGeometryFrame>& frames,
-    const RetailSsfSkinData& skin,
-    float frame,
-    RetailSsfAnimationFailure& failure) noexcept {
-    failure = {};
-    if (skin.inv_bind_matrices.empty()) {
-        failure = {RetailSsfAnimationError::hierarchy,
-                   "SSF animation skin has no inverse bind matrices", 0};
-        return {};
-    }
-    auto samples = evaluate_retail_ssf_animation(anim, frame, failure);
-    if (!samples) return {};
-    try {
-        const auto bone_count = skin.inv_bind_matrices.size();
-        std::vector<RetailRendererAffine> local_world(frames.size(), identity_affine());
-        std::vector<RetailRendererAffine> world(frames.size(), identity_affine());
-
-        for (std::size_t fi = 0; fi < frames.size(); ++fi)
-            local_world[fi] = frames[fi].modelling;
-
-        for (const auto& sample : *samples) {
-            bool mapped = false;
-            for (std::size_t fi = 0; fi < frames.size(); ++fi) {
-                if (frames[fi].hanim_node_id && *frames[fi].hanim_node_id == sample.node_id) {
-                    local_world[fi] =
-                        quaternion_to_affine(sample.rotation, sample.translation);
-                    mapped = true;
-                    break;
-                }
-            }
-            if (!mapped) {
-                failure = {RetailSsfAnimationError::hierarchy,
-                           "SSF animation unknown HAnim node id", sample.node_id};
-                return {};
-            }
-        }
-
-        std::vector<std::uint8_t> complete(frames.size(), 0);
-        std::vector<std::uint8_t> visiting(frames.size(), 0);
-        std::function<bool(std::size_t)> compute_world =
-            [&](std::size_t fi) {
-                if (complete[fi]) return true;
-                if (visiting[fi]) {
-                    failure = {RetailSsfAnimationError::hierarchy,
-                               "SSF animation frame hierarchy cycle", fi};
-                    return false;
-                }
-                visiting[fi] = 1;
-                if (frames[fi].parent >= 0) {
-                    const auto pi = static_cast<std::size_t>(frames[fi].parent);
-                    if (pi >= frames.size()) {
-                        failure = {RetailSsfAnimationError::hierarchy,
-                                   "SSF animation frame parent out of range", fi};
-                        return false;
-                    }
-                    if (!compute_world(pi)) return false;
-                    RetailRendererMatrixFailure matrix_failure;
-                    RetailRendererAffine combined;
-                    if (!renderer_required::multiply_affines_19f680(
-                            combined, world[pi], local_world[fi], matrix_failure)) {
-                        failure = {RetailSsfAnimationError::hierarchy,
-                                   "SSF animation hierarchy affine multiplication failed", fi};
-                        return false;
-                    }
-                    world[fi] = combined;
-                } else {
-                    world[fi] = local_world[fi];
-                }
-                visiting[fi] = 0;
-                complete[fi] = 1;
-                return true;
-            };
-        for (std::size_t fi = 0; fi < frames.size(); ++fi)
-            if (!compute_world(fi)) return {};
-
-        std::vector<RetailRendererAffine> palette(bone_count);
-        for (std::size_t bi = 0; bi < bone_count; ++bi) {
-            const std::size_t fi = bi < frames.size() ? bi : frames.size();
-            if (fi < frames.size()) {
-                RetailRendererMatrixFailure matrix_failure;
-                if (!renderer_required::multiply_affines_19f680(
-                        palette[bi], skin.inv_bind_matrices[bi], world[fi], matrix_failure)) {
-                    failure = {RetailSsfAnimationError::hierarchy,
-                               "SSF animation inverse-bind palette multiplication failed", bi};
-                    return {};
-                }
-            } else {
-                palette[bi] = identity_affine();
-            }
-        }
-        return palette;
-    } catch (const std::bad_alloc&) {
-        failure = {RetailSsfAnimationError::allocation, "SSF animation palette allocation", 0};
-    } catch (...) {
-        failure = {RetailSsfAnimationError::native_exception, "SSF animation palette exception", 0};
-    }
+    const RetailSsfAnimationData&,const std::vector<RetailSsfGeometryFrame>&,
+    const RetailSsfSkinData&,float,RetailSsfAnimationFailure& failure) noexcept {
+    failure={RetailSsfAnimationError::unbound_retail_bone_mapping,
+        "MKA model-slot/remap/resource-row to HAnim/RpSkin binding unproved",0};
     return {};
 }
 
+std::optional<std::vector<RetailRendererAffine>> evaluate_retail_ssf_bound_world(
+    const RetailSsfAnimationData& animation,const RetailSsfSkinBinding& binding,const RetailSsfSkinData& skin,
+    float frame,RetailSsfAnimationFailure& failure) noexcept {
+    failure={};try {
+        Reader r{{},failure};const auto count=binding.nodes.size();
+        r.need(binding.policy==RetailSsfSkinBindingPolicy::diagnostic_unmirrored_no_remap&&count>0&&
+            count==skin.bone_count&&count==skin.inv_bind_matrices.size(),
+            RetailSsfAnimationError::unbound_retail_bone_mapping,"SSF explicit source-node binding required",0);
+        auto samples=evaluate_retail_ssf_animation(animation,frame,failure);if(!samples)return {};
+        std::vector<std::array<float,4>> local_q(count,{0,0,0,1}),world_q(count,{0,0,0,1});
+        std::vector<std::array<float,3>> local_t(count,{0,0,0});
+        std::vector<RetailRendererAffine> world(count);
+        for(std::size_t row=0;row<count;++row)if(binding.nodes[row].parent_row){
+            const auto parent=*binding.nodes[row].parent_row;
+            r.need(parent<count,RetailSsfAnimationError::hierarchy,"SSF bound parent row out of range",row);
+            const auto& child=skin.inv_bind_matrices[row].translation;const auto& p=skin.inv_bind_matrices[parent].translation;
+            // 15F74C..15F7BC stores -SkinToBone[row].translation and then
+            // subtracts the parent's stored value. FrameList local TRS is not used.
+            local_t[row]={-child.x+p.x,-child.y+p.y,-child.z+p.z};
+        }
+        std::vector<std::array<bool,2>> channels(count,{false,false});
+        for(const auto& sample:*samples){
+            r.need(sample.target_model==0&&sample.node_id<binding.model_slot_rows.size()&&binding.model_slot_rows[sample.node_id],
+                RetailSsfAnimationError::unbound_retail_bone_mapping,"SSF unknown selected model or source target slot",sample.node_id);
+            const auto row=*binding.model_slot_rows[sample.node_id];
+            r.need(row<count&&!binding.nodes[row].alias_row,RetailSsfAnimationError::hierarchy,"SSF animated target row invalid",row);
+            const auto channel=sample.track_type==1?0u:1u;
+            r.need((sample.track_type==1||sample.track_type==4)&&!channels[row][channel],RetailSsfAnimationError::track,"SSF duplicate or unsupported target channel",row);
+            channels[row][channel]=true;
+            if(sample.track_type==1)local_t[row]=sample.translation;else local_q[row]=sample.rotation;
+        }
+        const auto point=[](const RetailRendererAffine& matrix,const std::array<float,3>& t){return std::array<float,3>{
+            ((matrix.translation.x+matrix.right.x*t[0])+matrix.up.x*t[1])+matrix.at.x*t[2],
+            ((matrix.translation.y+matrix.right.y*t[0])+matrix.up.y*t[1])+matrix.at.y*t[2],
+            ((matrix.translation.z+matrix.right.z*t[0])+matrix.up.z*t[1])+matrix.at.z*t[2]};};
+        const auto matrix=[](const std::array<float,4>& q,const std::array<float,3>& t){
+            const float x=q[0],y=q[1],z=q[2],w=q[3];const float x2=x+x,y2=y+y,z2=z+z;
+            const float xx=x*x2,xy=x*y2,xz=x*z2,yy=y*y2,yz=y*z2,zz=z*z2,wx=w*x2,wy=w*y2,wz=w*z2;
+            return RetailRendererAffine{{1-(yy+zz),xy+wz,xz-wy},{xy-wz,1-(xx+zz),yz+wx},
+                {xz+wy,yz-wx,1-(xx+yy)},{t[0],t[1],t[2]}};};
+        std::vector<unsigned char> state(count,0);
+        std::vector<std::size_t> pending;pending.reserve(count);
+        for(std::size_t first=0;first<count;++first){
+            pending.clear();auto current=first;
+            while(state[current]!=2){
+                r.need(state[current]!=1,RetailSsfAnimationError::hierarchy,"SSF bound source-node cycle",current);
+                state[current]=1;pending.push_back(current);const auto& node=binding.nodes[current];
+                const auto dependency=node.alias_row?node.alias_row:node.parent_row;
+                if(!dependency)break;
+                r.need(*dependency<count,RetailSsfAnimationError::hierarchy,"SSF bound source-node dependency out of range",current);
+                current=*dependency;
+            }
+            for(auto it=pending.rbegin();it!=pending.rend();++it){const auto row=*it;const auto& node=binding.nodes[row];
+            if(node.alias_row){
+                r.need(*node.alias_row<count,RetailSsfAnimationError::hierarchy,"SSF structural alias row out of range",row);
+                world[row]=world[*node.alias_row];world_q[row]=world_q[*node.alias_row];
+            }else{
+                auto q=local_q[row];auto t=local_t[row];
+                if(node.parent_row){const auto& p=world_q[*node.parent_row];const auto& l=local_q[row];
+                    q={((p[0]*l[3]+l[0]*p[3])+p[1]*l[2])-l[1]*p[2],
+                       ((p[1]*l[3]+l[1]*p[3])+p[2]*l[0])-l[2]*p[0],
+                       ((p[2]*l[3]+l[2]*p[3])+l[1]*p[0])-l[0]*p[1],
+                       l[3]*p[3]-p[0]*l[0]-(p[1]*l[1]+p[2]*l[2])};
+                    t=point(world[*node.parent_row],local_t[row]);}
+                for(auto value:q)r.need(std::isfinite(value),RetailSsfAnimationError::hierarchy,"SSF finite world quaternion",row);
+                for(auto value:t)r.need(std::isfinite(value),RetailSsfAnimationError::hierarchy,"SSF finite world translation",row);
+                world_q[row]=q;world[row]=matrix(q,t); // 295A50 raw quaternion; no normalization.
+                for(const auto& basis:{world[row].right,world[row].up,world[row].at})
+                    r.need(std::isfinite(basis.x)&&std::isfinite(basis.y)&&std::isfinite(basis.z),RetailSsfAnimationError::hierarchy,"SSF finite world basis",row);
+            }
+            state[row]=2;
+            }
+        }
+        return world;
+    }catch(const Rejected&){return {};}
+    catch(const std::bad_alloc&){failure={RetailSsfAnimationError::allocation,"SSF bound pose allocation",0};}
+    catch(...){failure={RetailSsfAnimationError::native_exception,"SSF bound pose exception",0};}return {};
+}
+
+std::optional<std::vector<RetailRendererAffine>> compose_retail_ssf_skin_palette(
+    const RetailSsfAnimationData& animation,const RetailSsfSkinBinding& binding,const RetailSsfSkinData& skin,
+    float frame,RetailSsfAnimationFailure& failure) noexcept {
+    auto world=evaluate_retail_ssf_bound_world(animation,binding,skin,frame,failure);if(!world)return {};
+    try {
+        // Selected 30F040 path multiplies SkinToBone[row] * HAnimWorld[row]
+        // and advances both operands by one64-byte row; row.index is not used.
+        for(std::size_t row=0;row<world->size();++row){const auto& left=skin.inv_bind_matrices[row];const auto right=(*world)[row];
+            auto direction=[&](const RetailRendererPoint3& p){return RetailRendererPoint3{
+                p.x*right.right.x+p.y*right.up.x+p.z*right.at.x,p.x*right.right.y+p.y*right.up.y+p.z*right.at.y,
+                p.x*right.right.z+p.y*right.up.z+p.z*right.at.z};};
+            const auto t=direction(left.translation);
+            (*world)[row]={direction(left.right),direction(left.up),direction(left.at),
+                {t.x+right.translation.x,t.y+right.translation.y,t.z+right.translation.z}};
+            for(const auto& value:{(*world)[row].right,(*world)[row].up,(*world)[row].at,(*world)[row].translation})
+                if(!std::isfinite(value.x)||!std::isfinite(value.y)||!std::isfinite(value.z)){
+                    failure={RetailSsfAnimationError::hierarchy,"SSF finite composed palette",row};return {};}
+        }
+        return world;
+    }catch(...){failure={RetailSsfAnimationError::native_exception,"SSF palette composition exception",0};return {};}
+}
 } // namespace mka::retail

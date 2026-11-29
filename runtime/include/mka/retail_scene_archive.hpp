@@ -3,6 +3,7 @@
 #include "mka/retail_scene_resources.hpp"
 #include "mka/retail_ssf_bundle.hpp"
 #include "mka/retail_ssf_geometry.hpp"
+#include "mka/retail_ssf_skin_binding.hpp"
 #include "mka/retail_ssf_texture.hpp"
 
 namespace mka::retail {
@@ -61,11 +62,13 @@ struct RetailSsfSceneSelection {
     std::vector<std::size_t> extra_atomic_indices;
     std::vector<std::size_t> texture_resource_indices;
     RetailSsfSceneRenderPolicy render_policy{RetailSsfSceneRenderPolicy::unbound_retail};
+    std::optional<RetailSsfSkinBindingSelection> skin_binding;
 };
 struct RetailDecodedSsfScene {
     RetailSsfGeometryData geometry;
     std::vector<RetailSsfGeometryData> extra_geometries;
     std::vector<RetailSsfTextureData> textures;
+    std::optional<RetailSsfSkinBinding> skin_binding;
     // Bounded selected record extents supplied to admission/decoding, including
     // source wrappers and opaque record padding. This is not a file IO receipt
     // or a count of just the bytes inside the RW clump root.

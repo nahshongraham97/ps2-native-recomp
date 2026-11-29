@@ -29,21 +29,22 @@
   ],
   "ashrah_census": {
     "before": "7 type-3 / 0 decoded_ok / 4 refused_compression / 3 refused_other",
-    "current": "7 type-3 / 0 decoded_ok / 4 refused_compression / 3 refused_other"
+    "invalidated_format_join": "7 type-3 / 0 decoded_ok / 4 refused_compression / 3 refused_other"
   },
   "full_pak_census": {
     "members": 245,
     "type3": 11381,
     "decoded_ok": 0,
     "refused_compression": 10234,
-    "refused_other": 1147
+    "refused_other": 1147,
+    "scope": "Historical art texture/sprite records; not animation counts."
   },
   "matching_work": {
-    "status": "NOT_STARTED_AS_ANIMATION_MATCH",
+    "status": "HISTORICAL_NOT_STARTED_AT_DISPROVED_TEXTURE_ANCHOR",
     "reason": "The proposed anchors do not identify an animation function."
   },
   "gpu": {
-    "authentic_t0_t1": "OPEN",
+    "authentic_t0_t1": "HISTORICAL_OPEN_AT_ANCHOR_STOP; current diagnostic result is in followup",
     "manual_pose_result": "Armory 903, Ashrah rest/posed 768/791, difference 997",
     "policy": "diagnostic_native_vif_unlit_raw_rgba8"
   },
@@ -53,5 +54,637 @@
     "native": 236,
     "delta": "0/0/0"
   },
-  "decision": "STOP: do not fabricate compressed-keyframe decoding, matching, or t0/t1 animation evidence."
+  "decision": "The texture-anchor STOP remains valid. Authenticated class3/type5 acquisition and source recovery supersede it for the bounded component below. Unsupported playback and admission remain OPEN.",
+  "retail_mka_followup_20261129": {
+    "status": "VERIFIED_BOUNDED_ANIMATION_COMPONENT; main publication checkpoint; stop after push",
+    "start": {
+      "runtime/src/native/retail_ssf_animation.cpp": {
+        "sha256": "be1c38babbabf98c42ece9c7ca5f227f72f901c742a4475e201954aa130d6409",
+        "bytes": 28509
+      },
+      "runtime/src/native/retail_ssf_bundle.cpp": {
+        "sha256": "7d52bf7206c67bccb3786bfd8b0ff170fefa8bcec75ca4970547265400286888",
+        "bytes": 11618
+      },
+      "tests/test_retail_ssf_animation.cpp": {
+        "sha256": "a444a10ed4d2faef32b0c788c0f82cf650c8bfeaa83942fda074c227acc568bd",
+        "bytes": 26969
+      },
+      "tests/test_retail_ssf_native_geometry.cpp": {
+        "sha256": "447aadd551f4854cb5d8847969650aad995ccc377534d5508777bfd52fc02a1a",
+        "bytes": 49193
+      },
+      "tools/research/verify_native_ssf_animation.py": {
+        "sha256": "bf6cb147a1cd4637dcd508248d58dbe4fb94165f2f6ac0b5235ef693f7334672",
+        "bytes": 9010
+      },
+      "tools/research/prove_executed_library_ownership.py": {
+        "sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343",
+        "bytes": 13634
+      },
+      "fork_head": "1c4c03b3435864695440ca601666db98a30ab9ff",
+      "frozen_ref": "31d087fa59274d15e35dba1e6c62fe1c53001563"
+    },
+    "scratch_root": "D:\\Codex\\work\\mkar-animation-20261129",
+    "prior_dirty_test": {
+      "command": "D build/test_native_retail_ssf_animation.exe <original-volume>",
+      "exit_code": 0,
+      "log_sha256": "f964a3148fdc632d3939ff0f8c9046ff703b50b367122a6528ff7cfc12950170",
+      "scope": "Preexisting candidate only. Green tests do not prove claimed format, binding or sampler behavior.",
+      "contradictions": [
+        "Signature-scanned count43971 differs from bounded named-SEC type5 nonempty43965.",
+        "Dirty decoder assumes signed keytimes, low12 bone IDs, conjugated normalized quaternion and additive header translation without joined source proof.",
+        "Untracked verifier plants unconditional failures in fixture; not source-defect falsification.",
+        "Dirty GPUfixture renders Armory andAshrah separately, indexes bonesbyrawtarget andnevercallscompose."
+      ]
+    },
+    "bounded_intake": {
+      "members": 245,
+      "outer_sections": 4038,
+      "plain_named_sections": 2679,
+      "nonplain_sections": 1359,
+      "type5_records": 156850,
+      "nonempty_type5": 43965,
+      "empty_type5": 112885,
+      "version0B_nonempty": 43965,
+      "qualification": "Container intake only, not runtime decoding/equivalence."
+    },
+    "selected": {
+      "member": 3,
+      "section": 9,
+      "class": 3,
+      "record": 0,
+      "name": "CHAR_ANI_1__PT_ASHRAH_1",
+      "embedded_name": "PT_ashrah_1.mka",
+      "pak_offset": 4800892,
+      "bytes": 5320,
+      "sha256": "6514adc716529d1e15cba391b79592ea577c7ed27c1562983254757efb50707a"
+    },
+    "ledger_delta": [
+      0,
+      0,
+      0
+    ],
+    "not_verified": [
+      "Whole native game and gameplay scene integration; no oracle/game/audio/physical-input runs.",
+      "36,443 explicitly refused nonempty MKA records; unproved track/version/compression and frame-packed modes.",
+      "Full original sampler byte matching and EE/VU floating-point bit parity.",
+      "Actual live owner-descriptor/mode acquisition dispatch; playback flags, blending/remaps, root motion/events and dynamic cached/skip/scale node state.",
+      "Whole-function ownership/native differential admission; no count promotions."
+    ],
+    "decoder_component": {
+      "status": "TESTED_COMPONENT_SPARSE_UNMIRRORED_TRACK_DATA_ONLY",
+      "members": 245,
+      "named_animation_sections": 687,
+      "records": 156850,
+      "empty_slots": 112885,
+      "nonempty_type5": 43965,
+      "decoded_sparse_type1_type4_keysets": 7522,
+      "named_refusals": 36443,
+      "refusal_groups": {
+        "unsupported_track_type": 36439,
+        "unadmitted_nonmonotonic_or_empty_track_extent": 4
+      },
+      "checks": 282310,
+      "allocation_failure_cuts": 3,
+      "selected_clip_changed_tracks_t0_t1": 26,
+      "log_path": "D:\\Codex\\work\\mkar-animation-20261129\\all-06\\output.log.gz",
+      "log_sha256": "e4956baec220a597f906b3c199773dafcebac6834342f697ce3e5301d940aafb",
+      "limits": [
+        "Not full playback/root/event/remap behavior or native admission.",
+        "v31 and frame-packed sampling explicitly refused.",
+        "4 authentic records with unadmitted track extents are limits, not labelled corrupt.",
+        "125-row Ashrah binding and combined GPU component pass under explicit diagnostic policy; live gameplay/admission remain open."
+      ],
+      "historical_decode_run_02": {
+        "checks": 282284,
+        "log_path": "D:/Codex/work/mkar-animation-20261129/decode-run-02.log",
+        "log_sha256": "a71d35ea5a6e7c1b6cfd476e185df6d77cb7097cc599b95b72d62c519effbd8e"
+      }
+    },
+    "failed_attempts": [
+      {
+        "path": "D:/Codex/work/mkar-animation-20261129/decode-run-01.log",
+        "exit": 1,
+        "reason": "Over-specific test expected every refusal to be unsupported track; original 4 entries instead refuse at track extent before track type. Counts and all original refusal checks preserved; second run classifies actual named refusals."
+      },
+      {
+        "path": "D:/Codex/work/mkar-animation-20261129/connected-build-01.log",
+        "exit": 1,
+        "reason": "C++ auto declaration mixed size_t and u32. Split declarations; no test or expected output was weakened."
+      },
+      {
+        "source_join_preflights": "Two reporting wrappers assumed dictionary/page.items; actual schema was paged lists with one retained MCP structuredContent wrapper. Explicit schema inspected; independent raw-byte/PT_LOAD/listing coverage join then passed28functions6091listed53omittedwords."
+      },
+      {
+        "path": "D:/Codex/work/mkar-animation-20261129/gpu-quick-01.log",
+        "exit": 1,
+        "reason": "Fixture equated three atomics with three scene objects. Source material groups produce six objects; corrected independently from each actual atomic triangle-material set and places each distinct atomic frame once. No count expectation weakened."
+      },
+      {
+        "path": "D:/Codex/work/mkar-animation-20261129/gpu-quick-02.log",
+        "exit": 1,
+        "reason": "Both assets rendered and authentic clip changed167rightpixels with zero stagechanges, but fixed diagnostic stage placement covered9leftpixels below unchanged10threshold. Stage display-only scale increased.30\u2192.45, fixed across both timestamps; no key/bone, expected image or threshold changed. Teardown not reached in failed run."
+      },
+      {
+        "path": "D:/Codex/work/mkar-animation-20261129/baseline-01/RESULT.json",
+        "exit": 1,
+        "reason": "Full59target cold D: build refused three owned output directories in legacy transform/stack generators. Added source-boundD CMakeCache/project/build-dir/Ninja identity guard, preserved input-overlap/telemetry/leaf checks and all semantics. First failed build/results and generated/source/protected snapshots retained. New10case output-guard tests pass; retry pending."
+      },
+      {
+        "stage": "falsifier-preflight01",
+        "exit": 1,
+        "reason": "Plan positive marker incorrectly expanded printf counts16/18, while fixture source correctly contains format placeholders. Preflight rejected before any compile/run. Plan now uses actual invariant success prefixes; assertions/fixtures unchanged for this correction."
+      },
+      {
+        "stage": "baseline03",
+        "receipt": "D:\\Codex\\work\\mkar-animation-20261129\\baseline-03\\RESULT.json",
+        "reason": "Root sequential integration duplicated the new HAnim flag member/assignment/guard. Build refused before tests. Removed duplicates, retained optional missing/mask2 guard and both negative tests; baseline04 passed."
+      },
+      {
+        "stage": "validation01",
+        "reason": "Private storage adapter reversal used ambiguous repeated replacements; AST equality correctly refused before checker execution. Changed to recorded offset reversal."
+      },
+      {
+        "stage": "validation02",
+        "reason": "Private write audit refused Windows NUL sink before checker ran. Explicit nonfilesystem NUL sink accepted; C file protection kept."
+      },
+      {
+        "stage": "validation03",
+        "reason": "Checker caught real run_check pure helper depending on CHECK_WORK_ROOT global. Refactored to explicit work_root, tested external-root escape. Temporary original writes all restored."
+      },
+      {
+        "stage": "all04_all05",
+        "reason": "Root initially missed two remaining helper call sites when passing explicit work_root. CLI refused D build/temp before compilation. All three call sites now pass the validated root; all06 is the fresh run."
+      },
+      {
+        "stage": "prototype_refresh01",
+        "reason": "First renamed-accessor test used an invalid owner signature and failed at native_unbound_owner_type. Retained as nondiagnostic; refresh02/03 plant a renamed memory helper in valid canonical source and reject native_unbound_function_or_helper."
+      }
+    ],
+    "storage": {
+      "new_work": "D:/Codex/work/mkar-animation-20261129",
+      "matching": "new child symlink within /opt/mkar-decomp/anim-keyframe-match points to D:",
+      "run_check": "explicit D: build/output with source-cache identity check, existing C: installation unchanged"
+    },
+    "binding_constructed": {
+      "checks": 20,
+      "scope": "Literal source-derived parent/quaternion/palette/alias values; invalid public keys, missing model/slot, duplicatechannel, alias/parentcycle/range, nonfinitebasis/palette and10000nodeiterativehierarchy. Not game-state equivalence."
+    },
+    "gpu_tested_component": {
+      "status": "PASS_DIAGNOSTIC_COMBINED_NATIVE_SCENE",
+      "member0": "Armory BACKGROUND atomics18/69/72, two material groups peratomic =>6objects",
+      "member3": "Ashrah COSTUME,125palette rows,33aliases",
+      "clip": "PT_ashrah_1.mka",
+      "times": [
+        0,
+        23
+      ],
+      "stage_depth_pixels": [
+        17,
+        17
+      ],
+      "Ashrah_depth_pixels": [
+        130,
+        124
+      ],
+      "stage_changed_pixels": 0,
+      "Ashrah_changed_pixels": 167,
+      "policy": "diagnostic_native_vif_unlit_raw_rgba8; explicit unmirrored/no-remap; fixed host display layout",
+      "native_route": "225D40 ArmoryMain scene + bounded Ashrah admission/sharedMain ownership journal \u2192 Mainrender \u2192125D60 bothassetretirement",
+      "headless": true,
+      "acceptance_frames": 0,
+      "oracle_runs": 0,
+      "credit_added": 0
+    },
+    "component_gate": {
+      "status": "PASS",
+      "clients": 27,
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\all-06\\RESULT.json",
+        "sha256": "228ea34934b00499a10eedb779d5c019e69b0502eb6ca7013079e74108ccf395",
+        "bytes": 12163
+      },
+      "source_manifest": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\all-06\\SOURCE_FILES.json",
+        "sha256": "1a35809357ea0d0c4f93defe327b3052b640a5012b29cade5b444bedb2c9fc0d",
+        "bytes": 114103
+      }
+    },
+    "diagnostic_policy": "Constructor-default node flags, identity scale, one unblended sparse type1/type4 clip, unmirrored/no playback or model remap; root motion/events/live producer selection remain unbound.",
+    "baseline": {
+      "status": "PASS",
+      "targets": 59,
+      "variants": 65,
+      "positive": 58,
+      "expected_refusals": 7,
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\baseline-04\\RESULT.json",
+        "sha256": "28deb2d02e22de5aa03a77c785dc1a2eb7e9dcab4430a250e0ecb57df50d3bc7",
+        "bytes": 84957
+      },
+      "scope": "Exact inherited target/variant set. Actual compile commands identify fresh objects; inherited objects are not claimed freshly compiled. Runtime/test/CMake sources are unchanged in final component run; later path-guard and evidence-storage tools have separate tests."
+    },
+    "palette_flag_admission": {
+      "source_receipt": "D:\\Codex\\work\\mkar-animation-20261129\\source-review\\PALETTE_FLAGS_SOURCE_REVIEW.json",
+      "sha256": "fdd441af27515da257fb6384e1a9ae83d75003d87a1f9bf6d594eb1bb038ea20",
+      "Ashrah_raw_flags": 0,
+      "constructor_flags_after15F370": 16384,
+      "native_guard": "Require retained source HAnim flags and mask2clear; alternate/missing metadata refuses byname. Two constructed negatives added.",
+      "status": "PASS_AFFECTED_REBUILD_AND_MISSING_ALTERNATE_FLAG_REFUSALS"
+    },
+    "binding": {
+      "source": "D:/Codex/work/mkar-animation-20261129/source-review/SOURCE_PROOF.json",
+      "status": "PASS_SOURCE_BOUND_CONSTRUCTOR_DEFAULT_DIAGNOSTIC",
+      "Ashrah": {
+        "FrameList_frames": 94,
+        "HAnim_palette_rows": 125,
+        "normal_rows": 92,
+        "structural_aliases": 33,
+        "source_model_slots": 59
+      },
+      "policy": "Explicit diagnostic_unmirrored_no_remap; retail live selection and whole-game parity OPEN",
+      "changes": [
+        "Recover named MKO class variable and bone-list links; preserve serialized HAnim rows.",
+        "Replace offset/min shortcut with source normal/alias hierarchy and serialized-row palette order.",
+        "Use source parent quaternion composition and negative SkinToBone translation differences.",
+        "Combined225D40/Main/125D60 GPU, allocation cuts and teardown checks executed; live retail producer and differential admission remain OPEN."
+      ]
+    },
+    "hardened_falsification": {
+      "status": "PASS_NAMED_NATIVE_CAPABILITIES_ONLY",
+      "positive_families": 5,
+      "runtime_source_plants": 17,
+      "fixture_mutations": 0,
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\falsifier-01\\RESULT.json",
+        "sha256": "85ad0cf97b46afd17e748dc3614655040d0392891007980ecb878035b9f8d93b",
+        "bytes": 12143902
+      },
+      "summary": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\FALSIFICATION_SUMMARY.json",
+        "sha256": "b2b5357261414703c1d14e5f8ab53b865edd84f3b46e04e9b1afbba20af3a7e1",
+        "bytes": 8070
+      },
+      "plan": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\PLANTS.json",
+        "sha256": "bc45a8f99d8e4a5f053ee20948faebb103beb05d9706800f2266190a6bc74c25",
+        "bytes": 8614
+      },
+      "focused_build": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\focused-build-02\\BUILD.json",
+        "sha256": "2d98b32ada8011f97fc91f5a908eb86d19a34e99b87d54fe24102a7da70d37a2",
+        "bytes": 672788
+      },
+      "preflight_controls": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\falsifier-pin-controls-01\\RESULT.json",
+        "sha256": "54275276aa6bfd52edbaff77c0ae5d8bfbed2484970511db71cf9833b2c48863",
+        "bytes": 5682
+      },
+      "assertions": [
+        {
+          "name": "positive_keys",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "PASS retail MKA bounded keys",
+          "fixture_object_sha256": "3768dc5f33b1aac452ebdc804ff9ee0fe1e896a7c9402cfdc2e0065509fa743c"
+        },
+        {
+          "name": "positive_interpolation",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "retail MKA interpolation: ",
+          "fixture_object_sha256": "f27eaf3c5d007bcfd90a5f19c0fe468198fd1cb6bbbdf46925bf0f75ee4ef21a"
+        },
+        {
+          "name": "positive_binding",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "PASS retail MKA source binding ",
+          "fixture_object_sha256": "1c2204160efb926ba12401ff8e67f4d8d87d64201990d7a9e8d374f668147abe"
+        },
+        {
+          "name": "positive_gpu_binding",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "SSF_ANIMATION_COMBINED_GPU_PASS",
+          "fixture_object_sha256": "3e2f610851a7985b190d642d6d5e162cef1f3ecde7025a1ab5058faacdd9387e"
+        },
+        {
+          "name": "positive_gpu_draw",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "SSF_ANIMATION_COMBINED_GPU_PASS",
+          "fixture_object_sha256": "40298f0b89877d50906136451a2ba88d7bb575501247afeb597d54812deb71e8"
+        },
+        {
+          "name": "unproved_mka_version_admitted",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "unadmitted version refused",
+          "fixture_object_sha256": "3768dc5f33b1aac452ebdc804ff9ee0fe1e896a7c9402cfdc2e0065509fa743c"
+        },
+        {
+          "name": "payload_directory_overlap_admitted",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "payload overlapping directory refused",
+          "fixture_object_sha256": "3768dc5f33b1aac452ebdc804ff9ee0fe1e896a7c9402cfdc2e0065509fa743c"
+        },
+        {
+          "name": "translation_dequantization_corrupted",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "signed translation width and dequantization",
+          "fixture_object_sha256": "3768dc5f33b1aac452ebdc804ff9ee0fe1e896a7c9402cfdc2e0065509fa743c"
+        },
+        {
+          "name": "key_time_sign_corrupted",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "unsigned LHU key times retained",
+          "fixture_object_sha256": "3768dc5f33b1aac452ebdc804ff9ee0fe1e896a7c9402cfdc2e0065509fa743c"
+        },
+        {
+          "name": "target_width_corrupted",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "source target is low16 plus independent model selector",
+          "fixture_object_sha256": "3768dc5f33b1aac452ebdc804ff9ee0fe1e896a7c9402cfdc2e0065509fa743c"
+        },
+        {
+          "name": "stale_translation_sample",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "source first-weight translation interpolation",
+          "fixture_object_sha256": "3768dc5f33b1aac452ebdc804ff9ee0fe1e896a7c9402cfdc2e0065509fa743c"
+        },
+        {
+          "name": "unknown_event_track_accepted",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "event track is explicit unsupported type",
+          "fixture_object_sha256": "3768dc5f33b1aac452ebdc804ff9ee0fe1e896a7c9402cfdc2e0065509fa743c"
+        },
+        {
+          "name": "sine_phase_rounded_instead_of_truncated",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "source-derived toward-zero phase vector",
+          "fixture_object_sha256": "f27eaf3c5d007bcfd90a5f19c0fe468198fd1cb6bbbdf46925bf0f75ee4ef21a"
+        },
+        {
+          "name": "quaternion_unconditional_normalization",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "first quaternion owns weight",
+          "fixture_object_sha256": "f27eaf3c5d007bcfd90a5f19c0fe468198fd1cb6bbbdf46925bf0f75ee4ef21a"
+        },
+        {
+          "name": "parent_accumulation_skipped",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "source parent quaternion and segment point literal result",
+          "fixture_object_sha256": "1c2204160efb926ba12401ff8e67f4d8d87d64201990d7a9e8d374f668147abe"
+        },
+        {
+          "name": "structural_alias_copy_skipped",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "combined original structural aliases copy complete normal-row world matrices",
+          "fixture_object_sha256": "3e2f610851a7985b190d642d6d5e162cef1f3ecde7025a1ab5058faacdd9387e"
+        },
+        {
+          "name": "bone_model_slot_binding_corrupted",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "Ashrah original MKO slots4and5 map to serialized rows31and22",
+          "fixture_object_sha256": "3e2f610851a7985b190d642d6d5e162cef1f3ecde7025a1ab5058faacdd9387e"
+        },
+        {
+          "name": "skin_to_bone_composition_skipped",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "SkinToBone times world literal palette result",
+          "fixture_object_sha256": "1c2204160efb926ba12401ff8e67f4d8d87d64201990d7a9e8d374f668147abe"
+        },
+        {
+          "name": "multi_asset_character_submission_skipped",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "combined ownership journal contains both assets",
+          "fixture_object_sha256": "3e2f610851a7985b190d642d6d5e162cef1f3ecde7025a1ab5058faacdd9387e"
+        },
+        {
+          "name": "gpu_skin_application_skipped",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "combined real clip changes Ashrah pixels while Armory pixels remain fixed",
+          "fixture_object_sha256": "40298f0b89877d50906136451a2ba88d7bb575501247afeb597d54812deb71e8"
+        },
+        {
+          "name": "reset_125d60_skipped",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "combined125D60 deleted both asset GPU textures",
+          "fixture_object_sha256": "40298f0b89877d50906136451a2ba88d7bb575501247afeb597d54812deb71e8"
+        },
+        {
+          "name": "gpu_texture_delete_skipped",
+          "status": "PASS_EXPECTED_ASSERTION",
+          "expected_assertion": "combined125D60 deleted both asset GPU textures",
+          "fixture_object_sha256": "40298f0b89877d50906136451a2ba88d7bb575501247afeb597d54812deb71e8"
+        }
+      ],
+      "scope": "Actual runtime source replacements; unchanged cloned fixtures compiled once per family, actual dependency/link/archive/object/binary pins before link and after run. Build/link/crash failures do not count. GPU CPU-owner assertions execute positively; reset/texture plants reject at the earlier GL texture assertion, so independent falsification of every CPU-owner assertion is not claimed."
+    },
+    "fresh_gates": {
+      "headless": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\headless-03\\RESULT.json",
+        "sha256": "22d692c372326b83b129ab9c85c3a1e9d95566b5fe0caf6b08c0be32b83f1c1e",
+        "bytes": 2235
+      },
+      "negative": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\negative-03\\RESULT.json",
+        "sha256": "cb7ff524658b63d11bd9c6efd79975c99a68a62e8c9e72d5d24b0acad76ca726",
+        "bytes": 2403
+      },
+      "full_existence_validation": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\validation-04\\RESULT.json",
+        "sha256": "d2b62db56a24739934c0176eb24b808831c38756fab12fd452553b57e57cd479",
+        "bytes": 4250
+      },
+      "validation_storage_adapter": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\validation-04\\ADAPTER.json",
+        "sha256": "31866b7ac7334d2d732e0cec3442c330c82b55d631fb1b4e06571c32e549167c",
+        "bytes": 2335
+      },
+      "ledger": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\ledger-02.log",
+        "sha256": "5f8049d3d623dae319ead28afc4b1639a42fa85dd24699bdcbbf48e269baabfe",
+        "bytes": 1982
+      },
+      "acceptance_unit_log": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\acceptance-tests-01\\tests.log",
+        "sha256": "36c0c8a5da1fb17b3db3e62fbd8c0280d5cbc60203ac36ea07ff4943da2c97b2",
+        "bytes": 318
+      },
+      "acceptance_units": {
+        "run": 69,
+        "passed": 67,
+        "skipped": 2,
+        "scope": "Synthetic acceptance/package/launcher checks, no real release launch. Two host symlink-creation cases skipped. No full native-game acceptance."
+      },
+      "distinct_historical_16_gate_suite": "Not rerun as a sixteen-gate aggregate. The requested all/headless/negative/sync gates and canonical ledger/existence validation are fresh; do not relabel those as16freshgates.",
+      "sync_final": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\sync-final.log",
+        "sha256": "0cf2a0eabb215ab426d8f85738777abb799c70c9f31b9e3f640e2725c06f7f37"
+      },
+      "final_docs_source_ban_acceptance_refusal": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\FINAL_DOC_CODE_GATES.json",
+        "sha256": "fa487d45ea96dcb7a76cbe9b663f3070cf68e8819b1712cab8b3c51ff42cbfcb"
+      }
+    },
+    "storage_and_existing_transform_reconciliation": {
+      "old_receipt_refusal": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\ledger-01.log",
+        "sha256": "ca978f6156decd570b70d6e315a02b5eb76906524f2fd2c3e0ab673583333f16",
+        "bytes": 1290
+      },
+      "current_prototype_receipt": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\prototype-refresh-03\\VERIFICATION.json",
+        "sha256": "b36380ef301a4172ace07b43d7aab078080f717df509a8bbd0c5083050231331",
+        "bytes": 124156
+      },
+      "storage_controls": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\gpu-review\\aot-storage\\SELFTEST.json",
+        "sha256": "9f8b2f3e85f1c732aaea16981405d6f54859be4855366445e780119a1bb08637",
+        "bytes": 6900
+      },
+      "actual_storage_admission_controls": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\gpu-review\\aot-storage\\ACTUAL_CANDIDATE_RESULT.json",
+        "sha256": "860697cb0b4ff1b92dea5ccaf3d6390cc03849db20579c25c2c5dd921553123d",
+        "bytes": 1971
+      },
+      "generated_output_controls": "10 positive/negative source-bound D output controls in path-guard-02; hashes in its own receipt",
+      "scope": "Storage only: explicit source-bound actual CMake/Ninja D build; logical b/ artifact aliases, D proof/receipt paths. All existing source/original/proof/binary/archive/equivalence checks remain. Existing2prototypes revalidated on61states/122comparisons plus8constructed; zero new transforms/native credit. Old C evidence untouched."
+    },
+    "private_input_manifest": {
+      "path": "D:\\Codex\\work\\mkar-animation-20261129\\PRIVATE_INPUTS_MANIFEST.json",
+      "sha256": "f75d902be75814f8757a9487b405d26c95e82bc3ca6d726e3fa441c22787c4a9",
+      "bytes": 83930,
+      "immutable_input_count": 335,
+      "historical_authority_records": 5
+    },
+    "source_disassembly": {
+      "original28_function_receipt": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\source-review\\SOURCE_PROOF.json",
+        "sha256": "b86eb430dcae87a89b3f03984e518979e43793fff4c5ec4891e112e8436698fc",
+        "bytes": 63195
+      },
+      "independent_root_join": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\ROOT_SOURCE_JOIN.json",
+        "sha256": "0857e7bab341637dcd4fe4818657a9cfdab51e5b89d46a5b8876c5edd7c53e2b",
+        "bytes": 5241
+      },
+      "source_kind_flags": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\source-review\\KIND_FLAGS_SOURCE_REVIEW.json",
+        "sha256": "d77eca3159a6ac9eac801c7fdfb6ac5c56cb148f0cd881a71c1edaae92807aec",
+        "bytes": 33789
+      },
+      "palette_flags": {
+        "path": "D:\\Codex\\work\\mkar-animation-20261129\\source-review\\PALETTE_FLAGS_SOURCE_REVIEW.json",
+        "sha256": "fdd441af27515da257fb6384e1a9ae83d75003d87a1f9bf6d594eb1bb038ea20",
+        "bytes": 14480
+      },
+      "functions": 42,
+      "listed_original_words": 6411,
+      "explicit_gap_words": 53,
+      "core_body_sha256": {
+        "0015a310": "e98872d32051d1369816f7c2d9488a1b93e34aed80ff2b3f8658c69b96039c5d",
+        "0015e960": "0f660bb9826cc12675a60abf1c9b563db84a1b5161ddd5a1fbbd3b8ce2fed1cd",
+        "00159f70": "aad2fa2dbbed443cb146e230e7f9d8caf79786e5e6a83610c114fdee15af8144",
+        "001567f0": "044b56e71881590fecc2cfe49aeb5e7b6e64a7a890619bd69b93720391d7c7aa"
+      }
+    },
+    "matching_result": {
+      "builds": [
+        "3.0.1b198",
+        "3.0.1b205",
+        "3.0.1b210"
+      ],
+      "flags": [
+        "-O3",
+        "-O4"
+      ],
+      "tiny_vector_lerp_1567f0": {
+        "bytes": 80,
+        "exact_cells": 6,
+        "total_cells": 6
+      },
+      "directory_15e960": {
+        "status": "MISMATCH",
+        "cells": 6,
+        "original_bytes": 420,
+        "draft_bytes": 228,
+        "word_diffs": 85
+      },
+      "quaternion_159c70_159f70": "REFUSED: defined literal-pool relocation placement unproved",
+      "scope": "Disassembly-derived decoder/binding component, not whole sampler byte equivalence, unique compiler identification, ownership or credit. Private drafts/objects outside committed trees under /opt matching child pointing to D."
+    },
+    "a1_a8_provenance": {
+      "decision": "research/decisions/DECISION_OWNER_CORRECTIONS_20261124.json",
+      "matching_source_authority": "AGENTS.md matching-source/native-data pilot",
+      "A1": "Independent bounded source/component recovery continued after the disproved anchor.",
+      "A2_A3": "No invented class or new vtable/callback ownership promotion.",
+      "A4": "Pinned private original ELF/PAK, full listings and explicit gap bytes;42-function join replayed identically. No new clean ownership-row regeneration claimed; earlier ownership manifest remains unchanged.",
+      "A5_A6": "No new inferred census precision sample or Step6 closure claimed.",
+      "A7": "Owner decisions unchanged.",
+      "A8": "No oracle additions/runs; previous additive launcher proof retained, protected hashes checked separately."
+    },
+    "intentional_native_safety_divergences": [
+      "Typed bounded immutable slices replace original pointer fixups; count/offset/terminal/track/SEC-directory/variable-link overflow and overlap checks fail closed.",
+      "Only v0B sparse type1/type4 profile is admitted. Unproved versions/track types/frame-packed modes/model targets and alternate HAnim flag2 fail by name.",
+      "Finite host key/query/matrix checks and iterative cycle-detecting host hierarchy traversal prevent NaN propagation and stack exhaustion.",
+      "Typed native handles/journals own partial allocations; tested rollback and125D60 retirement include real CPU/GL owner counts.",
+      "Explicit diagnostic constructor-default/unmirrored/no-remap/unblended identity-scale policy; no live playback/event/root-motion/cache/skip/scale-state claim.",
+      "Fixed host scene placement and unlit rawRGBA8 rendering are diagnostic presentation, identical across timestamps, not retail lighting/postprocessing."
+    ],
+    "instruction_completion": [
+      {
+        "id": "1.asset_consumer",
+        "status": "DONE_BOUNDED_FORMAT_AND_ORIGINAL_CONSUMER",
+        "limit": "Actual live mode/owner-descriptor selection dispatch is not fully joined."
+      },
+      {
+        "id": "1.matching",
+        "status": "DONE_DISASSEMBLY_WITH_RETAINED_MATCH_REFUSALS"
+      },
+      {
+        "id": "2.decoder_census",
+        "status": "DONE_EXPLICIT_PARTIAL_FORMAT",
+        "decoded_occurrences": 7522,
+        "refused_occurrences": 36443
+      },
+      {
+        "id": "3.combined_gpu",
+        "status": "PASS_DIAGNOSTIC_COMPONENT"
+      },
+      {
+        "id": "4.source_plants",
+        "status": "PASS17_OF17_WITH5_CONTROLS"
+      },
+      {
+        "id": "4.fresh_gates",
+        "status": "PASS_REQUESTED_GATES",
+        "limit": "No whole-game acceptance or new credit."
+      },
+      {
+        "id": "5.publication",
+        "status": "COMPLETED_BY_MAIN_PUBLICATION_OF_THIS_RECORD; then stop",
+        "receipt": "D:/Codex/work/mkar-animation-20261129/SOURCE_PUBLICATION.json"
+      }
+    ],
+    "untracked_accounting": {
+      "path": "tools/research/prove_executed_library_ownership.py",
+      "status": "PREEXISTING_UNTRACKED_PRESERVED_NOT_STAGED",
+      "sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343"
+    },
+    "contradictions_with_earlier_documents": [
+      "Art resource type3 and the1b44xx texture decompressor were false animation joins. Authentic clips are named SECclass3/type5 MKA records.",
+      "Signature-only43971/43967 candidate counts are superseded by bounded-directory43965nonempty occurrences;5687distinct payload hashes.",
+      "Header+30 translation, low12targets, signed times and normalized/conjugated quaternion decoder assumptions were unsupported; actual source uses raw signed quantized rotation, low16target plus model selector and unsignedLHUtime.",
+      "FrameList94 does not equal palette125; preserve serialized rows and33structural aliases instead of guessed offsets/index permutations.",
+      "Previous manual-pose997pixel change and fixture-throw plants did not prove authentic animation/falsification. Current167pixel motion is real decoded clip;17runtime plants are genuine.",
+      "Old C-only evidence paths and current WORK_ROOT global assumptions were incompatible with latest D storage rule; explicit source-bound storage support and tested pure guards replace them."
+    ],
+    "protection": {
+      "receipt": "D:\\Codex\\work\\mkar-animation-20261129\\PROTECTION_RESULT.json",
+      "sha256": "85e68d10dff17c42cd11295b1bc09e479dadb1fd60306cb50c7ebccb8a3e1e53",
+      "files": 4730,
+      "changes": 0,
+      "frozen_branch": "31d087fa59274d15e35dba1e6c62fe1c53001563",
+      "scope": "Original card/saves/executable/cache/launchers, parent inventory and untracked ownership file unchanged. No oracle runs."
+    }
+  },
+  "historical_checkpoint_scope": "The original top-level anchor stop and texture census are preserved as disproved-format history. retail_mka_followup_20261129 owns the current animation component."
 }

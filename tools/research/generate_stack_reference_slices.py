@@ -30,8 +30,9 @@ def reg(value):
 
 def generate(manifest,generated,original,out,replace=False):
     fork=Path(__file__).resolve().parents[2];out=out.resolve()
-    if not out.is_relative_to(fork/'b') or not out.name.startswith('generated-stack-reference'):
-        raise ValueError('reference output must be owned generated-stack-reference child under b')
+    from native_build_paths import owned_d_build_child
+    if not (out.is_relative_to(fork/'b') or owned_d_build_child(out,fork)) or not out.name.startswith('generated-stack-reference'):
+        raise ValueError('reference output must be owned generated-stack-reference child of its source-bound build')
     raw=manifest.read_bytes();analysis=json.loads(raw)
     if analysis['schema']!='generated_stack_frame_slices_v1':raise ValueError('unsupported stack slice schema')
     targets=analysis['targets']

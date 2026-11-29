@@ -1373,8 +1373,10 @@ def main(argv=None):
     require(out_dir != generated and not generated.is_relative_to(out_dir)
             and not out_dir.is_relative_to(generated), "output_overlaps_AOT_inputs")
     if args.replace_generated:
-        require(any(out_dir != repo / n and out_dir.is_relative_to(repo / n) for n in ("b", "build"))
-                and not any("telemetry" in p.lower() for p in out_dir.relative_to(repo).parts),
+        from native_build_paths import owned_d_build_child
+        local = (any(out_dir != repo / n and out_dir.is_relative_to(repo / n) for n in ("b", "build"))
+                 and not any("telemetry" in p.lower() for p in out_dir.relative_to(repo).parts))
+        require(local or owned_d_build_child(out_dir, repo),
                 "replace_output_not_owned_generated_directory")
     out_dir.mkdir(parents=True, exist_ok=True)
     candidate = out_dir / ("candidate-" + uuid.uuid4().hex)

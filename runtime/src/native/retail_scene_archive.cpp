@@ -1,4 +1,5 @@
 #include "mka/retail_scene_archive.hpp"
+#include "mka/retail_ssf_animation.hpp"
 #include <array>
 #include <algorithm>
 #include <cstdio>
@@ -248,6 +249,26 @@ std::optional<RetailDecodedSsfScene> decode_retail_ssf_scene_from_archive(
                 failure.kind=RetailSceneArchiveError::texture_binding;failure.operation="SSF explicit texture is not referenced by selected geometry";return {};
             }
         }
+        if(config.skin_binding) {
+            if(!result.geometry.skin||!result.extra_geometries.empty()) {
+                failure.kind=RetailSceneArchiveError::invalid_selection;failure.operation="SSF explicit skin binding requires one skinned geometry";return {};
+            }
+            const auto& selection=*config.skin_binding;
+            if(selection.module_section_index>=bundle->sections().size()||bundle->sections()[selection.module_section_index].raw_type!=2) {
+                failure.kind=RetailSceneArchiveError::invalid_selection;failure.operation="SSF skin binding requires explicit type2 MKO section";return {};
+            }
+            auto member=config.member.name?archive->extract(*config.member.name,failure.archive):archive->extract(*config.member.index,failure.archive);
+            if(!member){failure.kind=RetailSceneArchiveError::archive;failure.operation=failure.archive.operation;return {};}
+            const auto& module=bundle->sections()[selection.module_section_index];
+            if(module.offset>member->size()||module.size>member->size()-module.offset) {
+                failure.kind=RetailSceneArchiveError::invalid_selection;failure.operation="SSF selected MKO section bounded";return {};
+            }
+            RetailSsfSkinBindingFailure binding_failure;
+            auto keys=recover_retail_ssf_model_slot_keys(std::as_bytes(std::span(*member)).subspan(std::size_t(module.offset),std::size_t(module.size)),selection,binding_failure);
+            if(!keys){failure.kind=RetailSceneArchiveError::ssf_geometry;failure.operation=binding_failure.operation;return {};}
+            result.skin_binding=bind_retail_ssf_skin_rows(result.geometry,std::move(*keys),selection.policy,binding_failure);
+            if(!result.skin_binding){failure.kind=RetailSceneArchiveError::ssf_geometry;failure.operation=binding_failure.operation;return {};}
+        }
         return result;
     } catch(const std::bad_alloc&){failure.kind=RetailSceneArchiveError::allocation;failure.operation="SSF scene CPU ownership allocation";}
       catch(...){failure.kind=RetailSceneArchiveError::native_exception;failure.operation="SSF scene CPU native exception";}
@@ -282,6 +303,9 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
         std::size_t total_materials=0,total_frames=0;
         for(const auto* gp:all_geoms) {
             const auto& data=*gp;
+            if(data.skin&&!decoded->skin_binding) {
+                failure.kind=RetailSceneArchiveError::render_policy;failure.operation="SSF skinned rendering requires proved source-node binding and explicit diagnostic remap policy";return {};
+            }
             if(data.materials.size()>std::numeric_limits<std::uint64_t>::max()-base_object_id-total_materials) {
                 failure.kind=RetailSceneArchiveError::render_policy;failure.operation="SSF diagnostic object ID extent unsupported";return {};
             }
@@ -303,6 +327,7 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
                 }
             }
             for(std::size_t fi=0;fi<(data.skin?data.frames.size():std::size_t{0});++fi)++total_frames;
+            if(data.skin)total_frames+=data.skin->bone_count;
             if(!data.skin)for(auto i=std::int64_t(data.frame_index);i>=0;i=data.frames[std::size_t(i)].parent)++total_frames;
         }
         for(const auto& t:decoded->textures)if(t.sampler_metadata!=0x1102||!t.width||!t.height||
@@ -364,9 +389,13 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
             }
             NativeRetailRendererFrameHandle selected_frame=parent_frame;
             std::vector<NativeRetailRendererFrameHandle> all_frames;
+            std::vector<NativeRetailRendererFrameHandle> palette_frames;
             if(data.skin) {
+                RetailSsfSkinBindingFailure order_failure;
+                auto order=retail_ssf_parent_first_frame_order(data.frames,order_failure);
+                if(!order){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=order_failure.operation;return {};}
                 all_frames.resize(data.frames.size());
-                for(std::size_t fi=0;fi<data.frames.size();++fi) {
+                for(const auto fi:*order) {
                     RetailRendererFrameFailure ff;auto frame=frames.create_base_frame(ff);
                     if(!frame){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=ff.operation;return {};}
                     resources.frames.push_back(*frame);all_frames[fi]=*frame;
@@ -385,6 +414,18 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
                     }
                 }
                 selected_frame=all_frames[data.frame_index];
+                RetailSsfAnimationFailure animation_failure;
+                auto rest=evaluate_retail_ssf_bound_world({},*decoded->skin_binding,*data.skin,0.0f,animation_failure);
+                if(!rest){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=animation_failure.operation;return {};}
+                palette_frames.reserve(rest->size());
+                for(const auto& matrix:*rest) {
+                    RetailRendererFrameFailure ff;auto frame=frames.create_base_frame(ff);
+                    if(!frame){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=ff.operation;return {};}
+                    resources.frames.push_back(*frame);palette_frames.push_back(*frame);
+                    if(!frames.set_modelling(*frame,{matrix,0u},ff)) {
+                        failure.kind=RetailSceneArchiveError::ingestion;failure.operation=ff.operation;return {};
+                    }
+                }
             } else {
                 for(const auto index:ancestry) {
                     RetailRendererFrameFailure ff;auto frame=frames.create_base_frame(ff);
@@ -405,10 +446,11 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
                     const auto& sk=*data.skin;
                     object.bone_frames.reserve(sk.bone_count);
                     object.inv_bind_matrices.reserve(sk.bone_count);
-                    const std::size_t bone_offset=(all_frames.size()>sk.bone_count)?1u:0u;
                     for(std::size_t bi=0;bi<sk.bone_count;++bi) {
-                        const std::size_t fi=std::min(bone_offset+bi,all_frames.size()-1);
-                        object.bone_frames.push_back(all_frames[fi]);
+                        // 15F370/15FD10/30EEA0 all index serialized HAnim rows.
+                        // Independent palette frames hold source-node worlds,
+                        // including33 structural aliases in Ashrah's125 rows.
+                        object.bone_frames.push_back(palette_frames[bi]);
                         object.inv_bind_matrices.push_back({sk.inv_bind_matrices[bi],0u});
                     }
                 }

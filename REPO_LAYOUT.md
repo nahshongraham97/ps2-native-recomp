@@ -99,3 +99,5 @@ Following the 2026-11-24 documentation consolidation, overlapping and superseded
 | `AGENT_ASSETS.md` / `AGENT_ASSETS_FULL.md` | Local tool, compiler, SDK, and script directory index (parent repo) | Tooling |
 
 Phase 0 launcher correction: preserve the oracle's existing `launch_game.bat` unchanged. The corrected `launch_verified_oracle.bat` addition invokes the tracked `launchers/launch_oracle.ps1`, which uses active-fork ignored telemetry and disposable data. The authorized addition map is tracked separately; reverify the recorded original manifest plus exactly those additions after each phase.
+
+**Storage:** New bulk work, builds, scratch, logs and task-controlled caches use D:\Codex (scratch D:\Codex\work). Keep small authored source/document changes in these existing main checkouts. Leave existing C: assets, tools, installations, saves, credentials and shared configuration in place. Source-bound D: output guards preserve telemetry/input protection; matching uses the existing /opt/mkar-decomp/anim-keyframe-match namespace with a new child pointing to D: scratch.

@@ -4,6 +4,7 @@
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(_overlay_transform_dir "${CMAKE_CURRENT_BINARY_DIR}/native-overlay-initializers")
 set(_overlay_transform_script "${CMAKE_SOURCE_DIR}/tools/research/transform_generated_units.py")
+set(_native_build_paths_script "${CMAKE_SOURCE_DIR}/tools/research/native_build_paths.py")
 set(_overlay_transform_contract "${CMAKE_SOURCE_DIR}/recomp/overlay_initializer_contract.json")
 set(_overlay_generated_dir "${CMAKE_SOURCE_DIR}/build/generated-aot/phase4-all")
 file(GLOB_RECURSE _overlay_ast_headers CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/runtime/include/*.hpp")
@@ -21,7 +22,7 @@ add_custom_command(
         --compiler "${CMAKE_CXX_COMPILER}" --generated-dir "${_overlay_generated_dir}"
         --contract "${_index_transform_contract}" --out-dir "${_index_transform_dir}"
         --self-test --replace-generated
-    DEPENDS "${_overlay_transform_script}" "${_index_transform_contract}"
+    DEPENDS "${_overlay_transform_script}" "${_native_build_paths_script}" "${_index_transform_contract}"
         "${_overlay_generated_dir}/unit_0013.cpp" "${_overlay_generated_dir}/units.hpp" ${_overlay_ast_headers}
     VERBATIM COMMENT "Transform original generated signed-index leaf to typed native field")
 add_library(mka_transformed_index_selection STATIC EXCLUDE_FROM_ALL "${_index_transform_dir}/native_index_selection.cpp")
@@ -51,7 +52,7 @@ add_custom_command(
         --generated-dir "${_overlay_generated_dir}"
         --contract "${_overlay_transform_contract}"
         --out-dir "${_overlay_transform_dir}" --self-test --replace-generated
-    DEPENDS "${_overlay_transform_script}" "${_overlay_transform_contract}"
+    DEPENDS "${_overlay_transform_script}" "${_native_build_paths_script}" "${_overlay_transform_contract}"
         "${_overlay_generated_dir}/m_GAMER_unit_0000.cpp"
         "${_overlay_generated_dir}/m_MOVIER_unit_0021.cpp"
         "${_overlay_generated_dir}/units.hpp" ${_overlay_ast_headers}
@@ -109,6 +110,7 @@ if(TARGET ps2_phase4_aot AND EXISTS "${PS2_STACK_REFERENCE_MANIFEST}")
             --original-elf "${CMAKE_SOURCE_DIR}/../../../private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon/SLUS_214.10"
             --out-dir "${_stack_reference_dir}" --replace-reference-output
         DEPENDS "${CMAKE_SOURCE_DIR}/tools/research/generate_stack_reference_slices.py"
+            "${_native_build_paths_script}"
             "${PS2_STACK_REFERENCE_MANIFEST}" ${_stack_original_sources}
             "${CMAKE_SOURCE_DIR}/../../../private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon/SLUS_214.10"
         VERBATIM COMMENT "Copy authenticated original AOT frame boundaries for test-only replay")
