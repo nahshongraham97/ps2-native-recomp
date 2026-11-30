@@ -40,6 +40,8 @@ using namespace mka::retail;
 namespace {
 thread_local int fail_after = -1;
 std::size_t g_checks = 0;
+std::size_t g_original_materials = 0, g_original_vectors = 0,
+            g_original_index_arrays = 0, g_original_max_indices = 0;
 
 void check(bool ok, const char* why) {
     ++g_checks;
@@ -75,6 +77,84 @@ void push_f32(std::vector<std::byte>& out, float v) {
     push_u32(out, std::bit_cast<std::uint32_t>(v));
 }
 
+// An independent authentic-input check: walk named RW containers, then locate
+// the fixed suffix from its bounded end rather than reuse the decoder's forward
+// cursor.2136D0 proves the count/array precedes that suffix and the final word.
+void check_original_material_fields(std::span<const std::byte> bytes,
+                                    const RetailSsfGeometryData& decoded) {
+    auto u32=[&](std::size_t at) {
+        check(at<=bytes.size()&&bytes.size()-at>=4,"authentic material audit word extent");
+        return std::uint32_t(std::to_integer<unsigned>(bytes[at]))|
+            (std::uint32_t(std::to_integer<unsigned>(bytes[at+1]))<<8)|
+            (std::uint32_t(std::to_integer<unsigned>(bytes[at+2]))<<16)|
+            (std::uint32_t(std::to_integer<unsigned>(bytes[at+3]))<<24);
+    };
+    auto next=[&](std::size_t at,std::size_t end) {
+        check(at<=end&&end-at>=12,"authentic material audit child header extent");
+        const auto count=std::size_t(u32(at+4));
+        check(count<=end-at-12,"authentic material audit child body extent");
+        return at+12+count;
+    };
+    check(u32(0)==16&&next(0,bytes.size())==bytes.size(),"authentic material audit complete clump");
+    std::size_t list=12;
+    list=next(list,bytes.size()); // clump structure
+    list=next(list,bytes.size()); // frame list
+    check(u32(list)==26,"authentic material audit geometry list");
+    const auto list_end=next(list,bytes.size());
+    std::size_t geometry=next(list+12,list_end);
+    for(std::size_t i=0;i<decoded.geometry_index;++i)geometry=next(geometry,list_end);
+    check(u32(geometry)==15,"authentic material audit selected geometry");
+    const auto geometry_end=next(geometry,list_end);
+    std::size_t materials=next(geometry+12,geometry_end);
+    if(u32(geometry+24)&0x01000000u) {
+        const auto morph_count=std::size_t(u32(geometry+36));
+        check(geometry_end>=geometry+40&&morph_count<=(geometry_end-geometry-40)/24,
+              "authentic native material audit serialized morph extent");
+        materials=geometry+40+morph_count*24;
+    }
+    check(u32(materials)==8,"authentic material audit material list");
+    const auto materials_end=next(materials,geometry_end);
+    std::size_t material=next(materials+12,materials_end);
+    for(const auto& m:decoded.materials) {
+        ++g_original_materials;
+        check(u32(material)==7,"authentic material audit material ordinal");
+        const auto material_end=next(material,materials_end);
+        std::size_t extension=next(material+12,material_end);
+        if(u32(extension)==6)extension=next(extension,material_end);
+        check(u32(extension)==3&&next(extension,material_end)==material_end&&
+            u32(extension+12)==0x895303&&next(extension+12,material_end)==material_end,
+            "authentic material audit exact895303 extension");
+        const std::size_t begin=extension+24,end=material_end;
+        const auto header=u32(begin);const auto flags=header>>16;
+        const auto vector_bytes=(flags&0x8000u)?16u:0u;
+        check(end-begin>=28+vector_bytes,"authentic material audit fixed suffix extent");
+        const auto color=end-16-vector_bytes;
+        const auto& x=m.source_extension;
+        g_original_vectors+=x.vector_14.has_value();
+        g_original_index_arrays+=bool(flags&0x4000u);
+        g_original_max_indices=std::max(g_original_max_indices,x.indices.size());
+        check(x.version==(header&0xffffu)&&x.storage_flags==flags&&x.control_bits==u32(begin+4)&&
+            std::bit_cast<std::uint32_t>(x.scalar_04)==u32(begin+8)&&x.color_word==u32(color)&&
+            std::bit_cast<std::uint32_t>(x.scalar_0c)==u32(color+4)&&
+            std::bit_cast<std::uint32_t>(x.scalar_10)==u32(color+8)&&x.tail_word==u32(end-4),
+            "authentic material decoded fixed fields match original suffix words");
+        check(x.vector_14.has_value()==bool(vector_bytes),"authentic material optional vector presence");
+        if(vector_bytes)for(unsigned lane=0;lane<4;++lane)
+            check(std::bit_cast<std::uint32_t>((*x.vector_14)[lane])==u32(end-20+lane*4),
+                "authentic material vector lanes match original end-relative words");
+        if(flags&0x4000u) {
+            check(color>=begin+16&&u32(begin+12)==x.indices.size()&&
+                color-begin-16==x.indices.size()*4&&x.indexed_mode==bool(flags&0x2000u),
+                "authentic material index array exactly occupies original prefix");
+            for(std::size_t i=0;i<x.indices.size();++i)
+                check(x.indices[i]==u32(begin+16+i*4),"authentic material ordered index word preserved");
+        }else check(color==begin+12&&x.indices.empty()&&!x.indexed_mode,
+                   "authentic material uncounted prefix has no invented index array");
+        material=material_end;
+    }
+    check(material==materials_end,"authentic material audit complete material partition");
+}
+
 RetailRendererAffine quaternion_to_affine(const std::array<float,4>& q,
                                            const std::array<float,3>& t) {
     const float x=q[0], y=q[1], z=q[2], w=q[3];
@@ -102,7 +182,8 @@ std::vector<std::byte> make_synthetic_native_clump(
     const std::vector<std::byte>& dma_vif_payload,
     std::uint32_t declared_pkt_size_override = 0,
     std::uint32_t num_verts = 8,
-    std::uint32_t num_tris = 4) {
+    std::uint32_t num_tris = 4,
+    std::span<const std::byte> material_extension = {}) {
     // Clump struct
     std::vector<std::byte> cs;
     push_u32(cs, 1); push_u32(cs, 0); push_u32(cs, 0);
@@ -139,6 +220,7 @@ std::vector<std::byte> make_synthetic_native_clump(
     std::vector<std::byte> mext_data;
     push_u32(mext_data, 5);
     for (int i = 0; i < 6; ++i) push_u32(mext_data, i == 2 ? 0xffffffffu : 0u);
+    if(!material_extension.empty())mext_data.assign(material_extension.begin(),material_extension.end());
     auto mext = rw_chunk(3, rw_chunk(0x895303u, mext_data));
     mp.insert(mp.end(), mext.begin(), mext.end());
     auto mat = rw_chunk(7, mp);
@@ -250,6 +332,49 @@ void run_unit_tests() {
         check(dec.has_value() && dec->is_native_ps2_vif, "synthetic native VIF clump decoded");
         check(dec->vertices.size() == 8 && dec->adc_strip_breaks == 2 && dec->triangles.size() == 4,
               "synthetic ADC strip break produced 4 triangles without bridging");
+        // Independent byte order: the original2136D0 read-call sequence,
+        // including its integer array BEFORE color/scalars and final integer
+        // AFTER vector14. No decoder-produced payload is used as expectation.
+        std::puts("SSF_MATERIAL_SOURCE_INPUT_READY");std::fflush(stdout);
+        for(const std::uint32_t flags:{0u,0x8000u,0x4000u,0x6000u,0xc000u,0xe000u}){
+            const std::uint32_t count=(flags&0x4000u)?3:0;
+            std::vector<std::byte> ext;
+            push_u32(ext,5u|(flags<<16));push_u32(ext,0x2800000au);push_f32(ext,25.0f);
+            if(flags&0x4000u){push_u32(ext,count);for(unsigned i=0;i<count;++i)push_u32(ext,3u*i);}
+            push_u32(ext,0xff807f00u);push_f32(ext,5.0f);push_f32(ext,.5f);
+            if(flags&0x8000u)for(float x:{.25f,-.5f,.75f,1.0f})push_f32(ext,x);
+            push_u32(ext,0x89u);
+            const auto decode=[&](const std::vector<std::byte>& x){
+                return decode_retail_ssf_geometry(make_synthetic_native_clump(pkt,0,8,4,x),{0,0,0},f);};
+            auto result=decode(ext);
+            check(result&&result->materials.size()==1,"source material extension storage forms decode");
+            const auto& m=result->materials[0];const auto& source=m.source_extension;
+            check(source.version==5&&source.storage_flags==flags&&source.control_bits==0x2800000au&&
+                source.scalar_04==25.0f&&source.color_word==0xff807f00u&&source.scalar_0c==5.0f&&
+                source.scalar_10==.5f&&source.tail_word==0x89u,
+                "source material fixed fields and integer color/tail order");
+            check(source.indices==(count?std::vector<std::uint32_t>{0,3,6}:std::vector<std::uint32_t>{})&&
+                source.indexed_mode==bool(flags&0x2000u),"source material counted indices and mode preserved");
+            check(source.vector_14.has_value()==bool(flags&0x8000u)&&m.has_material_ext_vec4==bool(flags&0x8000u),
+                "source material optional vector admission follows storage flag");
+            if(source.vector_14)check(*source.vector_14==std::array{.25f,-.5f,.75f,1.0f}&&
+                m.material_ext_vec4==*source.vector_14,"source material vector precedes trailing integer");
+            auto bad=ext;bad.pop_back();check(!decode(bad),"source material truncated extent refused");
+            bad=ext;push_u32(bad,0);check(!decode(bad),"source material trailing field refused");
+            bad=ext;bad[3]|=std::byte{0x10};check(!decode(bad)&&f.kind==RetailSsfGeometryError::unsupported_plugin,
+                "source material unproved storage flag refused");
+            bad=ext;for(unsigned i=0;i<4;++i)bad[8+i]=std::byte(0x7fc00000u>>(8*i));
+            check(!decode(bad),"source material nonfinite scalar refused");
+            if(flags&0x4000u){bad=ext;for(unsigned i=0;i<4;++i)bad[12+i]=std::byte{0xff};
+                check(!decode(bad),"source material count exceeds authenticated extent refused before allocation");}
+        }
+        std::vector<std::byte> many;
+        push_u32(many,0x40000005u);push_u32(many,0);push_f32(many,0);push_u32(many,4097);
+        for(unsigned i=0;i<4097;++i)push_u32(many,i);
+        push_u32(many,0xffffffffu);push_f32(many,0);push_f32(many,0);push_u32(many,0);
+        auto large=decode_retail_ssf_geometry(make_synthetic_native_clump(pkt,0,8,4,many),{0,0,0},f);
+        check(large&&large->materials[0].source_extension.indices.size()==4097,
+            "extent-derived source indices have no invented4096 platform cap");
     }
     // 2. Truncated / OOB packet size rejected fail-closed.
     {
@@ -356,8 +481,11 @@ void run_unit_tests() {
         std::vector<std::byte> mp = rw_chunk(1, ms);
         std::vector<std::byte> mext_data;
         push_u32(mext_data, 0x80000005u);
-        for (int i = 0; i < 6; ++i) push_u32(mext_data, i == 2 ? 0xffffffffu : 0u);
+        //2136D0: five fixed words precede vector14, then the final word24.
+        // The former six-word prefix shifted the vector and hid a decoder bug.
+        for (int i = 0; i < 5; ++i) push_u32(mext_data, i == 2 ? 0xffffffffu : 0u);
         push_f32(mext_data, 0.25f); push_f32(mext_data, 0.5f); push_f32(mext_data, 0.75f); push_f32(mext_data, 1.0f);
+        push_u32(mext_data,0x89u);
         auto mext = rw_chunk(3, rw_chunk(0x895303u, mext_data));
         mp.insert(mp.end(), mext.begin(), mext.end());
         auto mlist_body = rw_chunk(1, mls);
@@ -389,7 +517,9 @@ void run_unit_tests() {
         check(dec2 && dec2->frames.size() == 1 && dec2->frames[0].hanim_node_id == 42u &&
               dec2->frames[0].hanim_flags == 0x7u &&
               dec2->materials.size() == 1 && dec2->materials[0].has_material_ext_vec4 &&
-              dec2->materials[0].material_ext_vec4[0] == 0.25f && dec2->materials[0].material_ext_vec4[3] == 1.0f,
+              dec2->materials[0].material_ext_vec4[0] == 0.25f && dec2->materials[0].material_ext_vec4[3] == 1.0f &&
+              dec2->materials[0].source_extension.vector_14==std::optional{std::array{0.25f,0.5f,0.75f,1.0f}}&&
+              dec2->materials[0].source_extension.tail_word==0x89u,
               "0x80000005 44-byte material ext + 0x11e HAnim frame ext decoded cleanly");
     }
 }
@@ -455,6 +585,7 @@ void run_mkda_pak_census(const std::filesystem::path& root) {
                     {0, 0, std::uint64_t(clump->resource().record().payload_offset) + 8},
                     gf);
                 if (dec) {
+                    check_original_material_fields(clump->rw_bytes(),*dec);
                     if (dec->is_native_ps2_vif) {
                         ++native_clumps;
                         ++decoded_ok;
@@ -487,6 +618,8 @@ void run_mkda_pak_census(const std::filesystem::path& root) {
                 decoded_ok, decoded_skinned_ok, refused_skinned, refused_unpack, refused_vif, refused_other);
     check(total_clumps == 3774, "census reached all 3774 bounded clumps");
     check(decoded_ok >= 2000 && decoded_skinned_ok >= 1800, "census decoded >= 2000 native clumps and >= 1800 skinned clumps");
+    std::printf("SSF_ORIGINAL_MATERIAL_AUDIT materials=%zu optional_vectors=%zu index_arrays=%zu max_indices=%zu scope=decoded_atomic0_materials\n",
+                g_original_materials,g_original_vectors,g_original_index_arrays,g_original_max_indices);
 }
 
 } // namespace

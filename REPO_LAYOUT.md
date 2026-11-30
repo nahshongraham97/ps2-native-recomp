@@ -103,3 +103,5 @@ Phase 0 launcher correction: preserve the oracle's existing `launch_game.bat` un
 **Storage:** New bulk work, builds, scratch, logs and task-controlled caches use D:\Codex (scratch D:\Codex\work). Keep small authored source/document changes in these existing main checkouts. Leave existing C: assets, tools, installations, saves, credentials and shared configuration in place. Source-bound D: output guards preserve telemetry/input protection; matching uses the existing /opt/mkar-decomp/anim-keyframe-match namespace with a new child pointing to D: scratch.
 
 The current selector continuation uses the existing animation work record, with raw source/build receipts in `D:\Codex\work\mkar-animation-refusals-20261129`. Native clip references and ordered control data replace serialized selection bytes; dynamic resource/player producers remain explicit integration gaps.
+
+The material/light continuation appends evidence to the existing SSF native-geometry v2 work item; new raw source, profiling, matching and build artifacts use `D:\Codex\work\mkar-material-light-20261130`. Original assets and earlier evidence remain in place.

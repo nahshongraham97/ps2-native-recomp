@@ -13,7 +13,7 @@ preserved with its original document hash in [the existing history records](rese
 
 The offline executable inventory includes every original code image, including feature-excluded online images and standalone ELF programs. Apply feature/credit policy after recording source identities and actual entry-map/native-object results. Keep native feature activation and credit ledgers separate. Check source entry maps against the complete catalogue and verify each nonzero entry reaches its actual generated label; a successful generator exit alone does not establish coverage. Preserve missing/refused rows and their diagnostics. See the existing R192 run record for the NETR seed-omission controls.
 
-**Current animation slice (2026-11-29):** The largest type 1/4/5 group now has verified directory decoding and typed linked-selection requests. Next prove track 7, the largest remaining structural group (3,735), and bind actual linked clip tables/players/159660 tasks before admitting type 5 playback. Main only; oracle and frozen closure remain untouched. See the existing animation follow-up.
+**Animation boundary (retained, outside the lighting slice):** Directory data and linked-selection requests remain separate from playback. Actual linked players/tables/tasks and the remaining structural refusals stay open; see the existing animation follow-up.
 
 ## Required order and publication boundary
 
@@ -217,3 +217,5 @@ movies, sound identity, menus, every fighter/stage/mode, combat/progression,
 errors and repeated entry/exit, with no forbidden execution or memory path.
 Verification uses only the authorized isolated headless route, with no visible
 window or audio and no writes to the persistent card. Do not request an owner launch.
+
+**Current material/light slice (2026-11-30):** Recover source-selected unskinned/skinned lighting arithmetic and deferred material/effect/depth states before adding the separate lit policy. Preserve diagnostic rendering and all animation/open acceptance boundaries. Main only; the material-layout correction is verified, but the owner-requested lighting task is not complete.

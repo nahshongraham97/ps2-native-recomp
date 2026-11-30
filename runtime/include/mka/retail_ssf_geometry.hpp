@@ -60,6 +60,17 @@ struct RetailSsfGeometryTriangle {
     std::array<std::size_t, 3> vertices{};
     std::size_t material{};
 };
+// Serialized895303 v5 fields in the read order proved at2136D0. These are
+// owned input values, never the retail object's pointers or native draw policy.
+// Control bits and scalar meanings need their own consumers before admission.
+struct RetailSsfMaterialExtension {
+    std::uint16_t version{}, storage_flags{};
+    std::uint32_t control_bits{}, color_word{}, tail_word{};
+    float scalar_04{}, scalar_0c{}, scalar_10{};
+    bool indexed_mode{};
+    std::vector<std::uint32_t> indices;
+    std::optional<std::array<float, 4>> vector_14;
+};
 struct RetailSsfGeometryMaterial {
     std::array<std::uint8_t, 4> stored_color{};
     std::array<float, 3> surface{};
@@ -67,9 +78,10 @@ struct RetailSsfGeometryMaterial {
     std::uint32_t texture_mip_metadata{};
     bool textured{};
     std::string texture_name, mask_name;
-    // Authenticated 2136D0 version-5 serialization. Retained without assigning
-    // an unproved blend/effect interpretation to these source fields.
+    // Raw serialized prefix, not the runtime2136D0 field offsets: variable
+    // index data can occupy these words. Use source_extension for typed data.
     std::array<std::uint32_t, 7> plugin_words{};
+    RetailSsfMaterialExtension source_extension;
     std::array<float, 4> material_ext_vec4{};
     bool has_material_ext_vec4{};
 };

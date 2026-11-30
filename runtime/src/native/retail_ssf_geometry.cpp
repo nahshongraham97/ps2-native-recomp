@@ -96,23 +96,32 @@ struct Reader {
         const auto w0=word(ext[0].begin);
         const auto ver=w0&0xffffu,mflags=w0>>16;
         need(ver==5u&&(mflags&~0xe000u)==0u,RetailSsfGeometryError::unsupported_plugin,"SSF material unsupported extension version or flags",ext[0].begin);
+        need((mflags&0x4000u)||mflags==0u||mflags==0x8000u,
+            RetailSsfGeometryError::unsupported_plugin,"SSF material unsupported extension version or flags",ext[0].begin);
+        auto& source=result.source_extension;
+        source.version=static_cast<std::uint16_t>(ver);source.storage_flags=static_cast<std::uint16_t>(mflags);
+        source.control_bits=word(ext[0].begin+4);source.scalar_04=scalar(ext[0].begin+8);
+        std::size_t cursor=ext[0].begin+12;
         if(mflags&0x4000u) {
             need(ext_size>=32,RetailSsfGeometryError::chunk,"SSF material version-5 0x4000 count extent",ext[0].at);
-            const auto cnt=word(ext[0].begin+12);
-            const std::size_t expected=32u+std::size_t(cnt)*4u+((mflags&0x8000u)?16u:0u);
-            need(cnt<=4096u&&ext_size==expected,RetailSsfGeometryError::chunk,"SSF material version-5 0x4000 array extent",ext[0].at);
-            for(unsigned i=0;i<7;++i)result.plugin_words[i]=word(ext[0].begin+i*4);
-        } else if(mflags==0u) {
-            need(ext_size==28,RetailSsfGeometryError::chunk,"SSF material version-5 plain extension extent",ext[0].at);
-            for(unsigned i=0;i<7;++i)result.plugin_words[i]=word(ext[0].begin+i*4);
-        } else if(mflags==0x8000u) {
-            need(ext_size==44,RetailSsfGeometryError::chunk,"SSF material version-5 extended vec4 extent",ext[0].at);
-            for(unsigned i=0;i<7;++i)result.plugin_words[i]=word(ext[0].begin+i*4);
-            for(unsigned i=0;i<4;++i)result.material_ext_vec4[i]=scalar(ext[0].begin+28+i*4);
-            result.has_material_ext_vec4=true;
-        } else {
-            reject(RetailSsfGeometryError::unsupported_plugin,"SSF material unsupported extension version or flags",ext[0].begin);
+            const auto count=word(cursor);cursor+=4;
+            const std::size_t fixed_bytes=32u+((mflags&0x8000u)?16u:0u);
+            need(ext_size>=fixed_bytes&&std::size_t(count)==(ext_size-fixed_bytes)/4&&
+                (ext_size-fixed_bytes)%4==0,RetailSsfGeometryError::chunk,"SSF material version-5 0x4000 array extent",ext[0].at);
+            source.indexed_mode=(mflags&0x2000u)!=0;
+            source.indices.reserve(count);
+            for(std::size_t i=0;i<count;++i){source.indices.push_back(word(cursor));cursor+=4;}
+        }else need(ext_size==28u+((mflags&0x8000u)?16u:0u),
+            RetailSsfGeometryError::chunk,"SSF material exact uncounted extension extent",ext[0].at);
+        source.color_word=word(cursor);source.scalar_0c=scalar(cursor+4);source.scalar_10=scalar(cursor+8);cursor+=12;
+        if(mflags&0x8000u){
+            std::array<float,4> value{};
+            for(unsigned i=0;i<4;++i)value[i]=scalar(cursor+i*4);
+            source.vector_14=value;result.material_ext_vec4=value;result.has_material_ext_vec4=true;cursor+=16;
         }
+        source.tail_word=word(cursor);cursor+=4;
+        need(cursor==ext[0].end,RetailSsfGeometryError::chunk,"SSF material complete source field partition",cursor);
+        for(unsigned i=0;i<7;++i)result.plugin_words[i]=word(ext[0].begin+i*4);
         return result;
     }
 };

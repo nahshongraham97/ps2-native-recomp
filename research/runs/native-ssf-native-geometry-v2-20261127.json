@@ -201,5 +201,831 @@
       "exit_code": 1,
       "rejected": true
     }
-  ]
+  ],
+  "material_light_20261130": {
+    "status": "PARTIAL_CHECKPOINT_MATERIAL_LAYOUT_VERIFIED; RETAIL_LIT_POLICY_NOT_IMPLEMENTED",
+    "request_inputs": [
+      {
+        "path": "C:\\Users\\nahsh\\.codex\\attachments\\2a2638a1-e3de-4019-ae74-c48c1890b442\\Pasted text.txt",
+        "sha256": "478c26960598c2bb1634a55ef4bdde407cef68c2d1ff29cedd267f2466525f43"
+      },
+      {
+        "path": "C:\\Users\\nahsh\\.codex\\attachments\\6331ba0e-402e-47e8-99b0-1052cbc5bf64\\Pasted text.txt",
+        "sha256": "f3195dcd5556d35213a715c56c9b5d3ed1ba87315cdf074c3e3a0b1fc076433e"
+      }
+    ],
+    "start": {
+      "parent": {
+        "head": "ce78c9c76c1cff5a55486a2eac6cc7455d7d4ef0",
+        "remote": "ce78c9c76c1cff5a55486a2eac6cc7455d7d4ef0",
+        "tracked": ""
+      },
+      "fork": {
+        "head": "cdb5986020dc5560e613d82df86dc27e72ebd9a2",
+        "remote": "cdb5986020dc5560e613d82df86dc27e72ebd9a2",
+        "tracked": ""
+      },
+      "ownership_script": {
+        "path": "tools/research/prove_executed_library_ownership.py",
+        "sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343",
+        "status": "preexisting untracked; preserve, do not stage"
+      },
+      "parent_inventory_sha256": "d9bc544615a65ffe3701c9f22690f9e51a818264ba3fa9acab5461eab2325542",
+      "frozen_ref": "31d087fa59274d15e35dba1e6c62fe1c53001563",
+      "free_bytes": 989256798208
+    },
+    "baseline_before": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\baseline-00\\RESULT.json",
+      "sha256": "ace4a762d5425ab1c405ff244af9d0c0524c81a093f222146eb6f9ded4df0b44"
+    },
+    "source_proof": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\SOURCE_PROOF.json",
+      "sha256": "b21b191ed6902ba765e1e8084ff2ffa29101bc673be7c11745d6a66f728c1349"
+    },
+    "asset_profile": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\ASSET_PROFILE_RECEIPT.json",
+      "sha256": "0aa7e5535c0b9a93399aaa15bddd455025a11daaa3a708b4e3ed32da8788faae"
+    },
+    "findings": [
+      "The original2136D0 reader spans724 bytes,181 original words through2139A3; the older680-byte prefix did not cover its complete epilogue.213620 is the registration entry;213630 is an interior address. Preserve prior range/hash measurements as historical prefixes, not whole-function proof.",
+      "Uncounted v5/8000 material vector begins at serialized byte24 and tail word is byte40. Existing decoder/test assumed byte28; correct both using original read order and an independent authentic-data check.",
+      "1CFD00/1CFE10 preserve float bit patterns through MFC1 and MMI packing; decompiler numeric-cast expressions are not authority.",
+      "1CB630/1CB4D0/1CF6D0 and1CD360 identify light construction,color storage and world-list consumption. Shader arithmetic and selected material effects are still being traced."
+    ],
+    "retained_failures": [
+      {
+        "stage": "private_asset_profile_compile01",
+        "reason": "Used byte conversion on actual uint8 texture storage. Compile failed before execution; source and log preserved, then corrected.",
+        "source": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile_assets.cpp.failed01",
+          "sha256": "650b28174dac25dc21c9ec42e1763f843834fc117c9140c4639054ff8ca0f7bb"
+        },
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile-compile.log.failed01",
+          "sha256": "341e3910ae88089ffa4b4b78f3342891ff630b8c2061f57f73c26606f5ac697c"
+        }
+      },
+      {
+        "stage": "private_pin_control_driver01",
+        "reason": "Stale private build-directory label focused-build-02. Failed before controls; not a compiler/runtime plant rejection.",
+        "driver": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\test_falsifier_pins.failed01.py",
+          "sha256": "669a9e718eba2e298b93c0b5b8a731c2465979e9fe840fd97182defd749c4b1d"
+        },
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\pin-controls-01.console.log",
+          "sha256": "dc66e808030d96bd02b7a77fca671247e32c17c720f28067c608e7f82c9d0209"
+        },
+        "corrected_result": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\falsifier-pin-controls-02\\RESULT.json",
+          "sha256": "fadfd52959ba26ef3b6aa5e5819b753d6107687e4d37643ee56727d7e2bfaeca"
+        }
+      },
+      {
+        "stage": "private_record_driver01",
+        "reason": "Required pin-control receipt was absent after the failed private driver. Record update halted before writing; corrected only after actual controls passed.",
+        "driver": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\finalize_material_record.failed01.py",
+          "sha256": "2f82b3f2f951185f37e0eccee344d74106ee0b59de53c72cbbd8c9e267c0675a"
+        },
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\finalize-record-01.log",
+          "sha256": "a214deb72aba0d1597d4afd5833aa17d561d8a9f266c1e40f8bfd4111464c980"
+        }
+      }
+    ],
+    "outside_scope": [
+      "Track5 linked players/tables/scheduler integration",
+      "Remaining structural MKA refusals",
+      "Gameplay-mode integration and whole-game acceptance"
+    ],
+    "implementation": "Correct typed material serialization, optional vector offset, counted arrays and preserved fields are compiled and component-tested. Diagnostic native-VIF unlit policy remains unchanged. No retail-lit policy/shader/pass admission is claimed.",
+    "native_credit_added": 0,
+    "ownership_admissions": 0,
+    "native_safety_divergences": [
+      "Only proved version5/storage forms admitted; other forms fail by name.",
+      "Exact bounded serialized partition and count/overflow checks replace unchecked source reads/allocation/trailing skip.",
+      "Nonfinite floats are refused explicitly before native publication. Raw control/color/tail words remain integer bits.",
+      "Owned vectors use host extents and RAII. The earlier unproved4096 index cap was removed; a constructed4097 case verifies that removal."
+    ],
+    "layout_component": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\LAYOUT_COMPONENT_01.json",
+      "sha256": "dc3d17619ca2de7b42e3ff2782e2c929334ad80146784fe34e4d2de979a50a62"
+    },
+    "matching_matrix_initial": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\matching\\matrix-01\\RESULT.json",
+      "sha256": "420a946c44fee6d85e564c1356a9d0df296628e34e7f12057c0b4b3e4e5d1edb"
+    },
+    "initial_source_phase_snapshot": {
+      "source_proof": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\SOURCE_PROOF.json",
+        "sha256": "b21b191ed6902ba765e1e8084ff2ffa29101bc673be7c11745d6a66f728c1349"
+      },
+      "findings": [
+        "The original2136D0 reader spans724 bytes,181 original words through2139A3; the older680-byte prefix did not cover its complete epilogue.213620 is the registration entry;213630 is an interior address. Preserve prior range/hash measurements as historical prefixes, not whole-function proof.",
+        "Uncounted v5/8000 material vector begins at serialized byte24 and tail word is byte40. Existing decoder/test assumed byte28; correct both using original read order and an independent authentic-data check.",
+        "1CFD00/1CFE10 preserve float bit patterns through MFC1 and MMI packing; decompiler numeric-cast expressions are not authority.",
+        "1CB630/1CB4D0/1CF6D0 and1CD360 identify light construction,color storage and world-list consumption. Shader arithmetic and selected material effects are still being traced."
+      ]
+    },
+    "original_word_join": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\original-words-01\\RESULT.json",
+      "sha256": "9f7512ace3f3f4fb870c39e76b58dc9fdf08d10f29516a5f3ecaf34892b2ac29"
+    },
+    "original_word_join_controls": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source-word-controls-01\\RESULT.json",
+      "sha256": "302c644612b967745d8eae0c66306701edd72ec500bfc5921603ac5a4bb405d5"
+    },
+    "source_body_summary": [
+      {
+        "entry": "001af0e0",
+        "start": "001af0e0",
+        "end_exclusive": "001afda8",
+        "span_bytes": 3272,
+        "listed_bytes": 2216,
+        "full_contiguous_body": false,
+        "sha256": "998fa57fb27267a27eabcb6e78362c251fea5a67621288e5b81e9bdac9f537b1",
+        "file_offset": 717280,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001af0e0.json",
+          "sha256": "4f7c8c8c38ee8da2ebcfd94a7087f70dee4a47ed4f29df86603461cd111b4045"
+        },
+        "omitted_word_count": 264
+      },
+      {
+        "entry": "001be8c0",
+        "start": "001be8c0",
+        "end_exclusive": "001beabc",
+        "span_bytes": 508,
+        "listed_bytes": 508,
+        "full_contiguous_body": true,
+        "sha256": "7a97dcb324effc29f96d5c3381538f43ff588c36c2b0036e86da82b48d8caca6",
+        "file_offset": 780736,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001be8c0.json",
+          "sha256": "315306b6235a5b382f0382d5ba619059c9a3f799592cd0083b9b74556c8c6624"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001cb4d0",
+        "start": "001cb4d0",
+        "end_exclusive": "001cb52c",
+        "span_bytes": 92,
+        "listed_bytes": 92,
+        "full_contiguous_body": true,
+        "sha256": "439c5912a9ec8071b79968c89f05b77c9f78454d25c46d18ebf8cf75c6b2593e",
+        "file_offset": 832976,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001cb4d0.json",
+          "sha256": "be7837f0211612b5a2f3d7b0f5fa4653bef448798e0d41629032965402352ea1"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001cb630",
+        "start": "001cb630",
+        "end_exclusive": "001cb714",
+        "span_bytes": 228,
+        "listed_bytes": 228,
+        "full_contiguous_body": true,
+        "sha256": "2e85b266edde5966d4ee4d2c3652eb6f5d53c4c5278a330b774c85e29486e0ba",
+        "file_offset": 833328,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001cb630.json",
+          "sha256": "7e5a06ad5e149761ae6315a095925d1a919971def2fe663823a8b73d696273b4"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001cd360",
+        "start": "001cd360",
+        "end_exclusive": "001cd3e0",
+        "span_bytes": 128,
+        "listed_bytes": 128,
+        "full_contiguous_body": true,
+        "sha256": "d0d2b55701f2acd24c96e94144abc1b75f8510554d4a9365923c2eaa64e0767a",
+        "file_offset": 840800,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001cd360.json",
+          "sha256": "3a9149fb753d55f62ec6f6ca50a2b3001126c0d2cb08cbd4054054787b58f63b"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001cf6d0",
+        "start": "001cf6d0",
+        "end_exclusive": "001cf770",
+        "span_bytes": 160,
+        "listed_bytes": 160,
+        "full_contiguous_body": true,
+        "sha256": "32664071d00928c988f1cd995c90fa48d606c7bd71567c2a2b10db461675676a",
+        "file_offset": 849872,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001cf6d0.json",
+          "sha256": "6bd4b2cf4010c8685367695887ce8d6f9b6536790d83608288842e2f14226afa"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001cfca0",
+        "start": "001cfca0",
+        "end_exclusive": "001cfcf8",
+        "span_bytes": 88,
+        "listed_bytes": 88,
+        "full_contiguous_body": true,
+        "sha256": "6397264408903d07f688d531439ab215fcd18f7727e435407e194f21d1919fff",
+        "file_offset": 851360,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001cfca0.json",
+          "sha256": "0a0ed0b4c53a5738dc458ac6d959ea71da773d2d562b71b06f331ca7b2e62160"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001cfd00",
+        "start": "001cfd00",
+        "end_exclusive": "001cfe10",
+        "span_bytes": 272,
+        "listed_bytes": 272,
+        "full_contiguous_body": true,
+        "sha256": "23536bdbc75c32c61028a6739c3ca37d60d225fe12399d95df265ce8c74edcaf",
+        "file_offset": 851456,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001cfd00.json",
+          "sha256": "0e0695d6b80ded77d865a2f796ef2ff0ca3223bddfec007d40c241b0e111a804"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001cfe10",
+        "start": "001cfe10",
+        "end_exclusive": "001cfe68",
+        "span_bytes": 88,
+        "listed_bytes": 88,
+        "full_contiguous_body": true,
+        "sha256": "72f501b65d15c8beda03724ee162ad8c18ff8450a5e0ea011f924b841cf5631a",
+        "file_offset": 851728,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001cfe10.json",
+          "sha256": "14676d7016a6c6dbbe6c4518bbe10a015c3bdeaa6c0847263fa72b38f020c659"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001d2670",
+        "start": "001d2670",
+        "end_exclusive": "001d2b40",
+        "span_bytes": 1232,
+        "listed_bytes": 1232,
+        "full_contiguous_body": true,
+        "sha256": "d9a8a00fbfcb7970bbf15762f164252a6304f27cbbe6e8b13bb8d595d6885ca4",
+        "file_offset": 862064,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001d2670.json",
+          "sha256": "c7428c9699b23a58f6cf44705106c676972ac6fc439c011179682a1b082bd7ce"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001d2da0",
+        "start": "001d2da0",
+        "end_exclusive": "001d2fd0",
+        "span_bytes": 560,
+        "listed_bytes": 560,
+        "full_contiguous_body": true,
+        "sha256": "827892347c715e9d4537172c3ecda239f37de3513abff95fe88a57297d7b72dd",
+        "file_offset": 863904,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001d2da0.json",
+          "sha256": "55840db2c2052855d0d0d65ffc57352f24c42f874bfc9733b7a22124ae28aea2"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001d56b0",
+        "start": "001d56b0",
+        "end_exclusive": "001d5718",
+        "span_bytes": 104,
+        "listed_bytes": 104,
+        "full_contiguous_body": true,
+        "sha256": "fec2b62fcb14ee5d5234b09e94577b427b965723eab9361bfdf66c74099acd7f",
+        "file_offset": 874416,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001d56b0.json",
+          "sha256": "ea22546b54ee9886b1ba1fd3c1406532e1e6711004d4b39e88af61f30ed9af1d"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "001d5760",
+        "start": "001d5760",
+        "end_exclusive": "001d580c",
+        "span_bytes": 172,
+        "listed_bytes": 172,
+        "full_contiguous_body": true,
+        "sha256": "ec5d1b8df5b4d456b7c3236a3b2b4d20ce56f6ed0331a21681ebc823908405e2",
+        "file_offset": 874592,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001d5760.json",
+          "sha256": "d8913a7d97d9827b13094961f31e362251b5aa829584f05c904558086a7dada8"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00213620",
+        "start": "00213620",
+        "end_exclusive": "002136c8",
+        "span_bytes": 168,
+        "listed_bytes": 168,
+        "full_contiguous_body": true,
+        "sha256": "f13c23f6ee2bc38ea995163a71945cdbd7e82d27c6a4f2bfe38a2d1b61968a3b",
+        "file_offset": 1128224,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00213620.json",
+          "sha256": "5ab7ac18b4bf510bcbc36d9eba9fd520ee252f168a606353bbe2a96b561f9d73"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "002136d0",
+        "start": "002136d0",
+        "end_exclusive": "002139a4",
+        "span_bytes": 724,
+        "listed_bytes": 724,
+        "full_contiguous_body": true,
+        "sha256": "8aef75905a83d2fc27f65aab65f73f3c0b0562b2f72085c4f7a672bd3500dc75",
+        "file_offset": 1128400,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_002136d0.json",
+          "sha256": "e2bcfec8d003445d107b0e259076047b27b7058b837fd0d7eac2559cb1f724fc"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00218dc0",
+        "start": "00218dc0",
+        "end_exclusive": "00218f98",
+        "span_bytes": 472,
+        "listed_bytes": 472,
+        "full_contiguous_body": true,
+        "sha256": "89492f0a5c2587a361a438dabc3780edb01d13768d6c8fd31227056386d70376",
+        "file_offset": 1150656,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00218dc0.json",
+          "sha256": "869e6ccf99588acdb4e1b17a82996cd58ad864805450fbc524c10acd6d2fb6a1"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "003021e0",
+        "start": "003021e0",
+        "end_exclusive": "00302254",
+        "span_bytes": 116,
+        "listed_bytes": 116,
+        "full_contiguous_body": true,
+        "sha256": "bfdc7f6fe395bead9898e79a7b0f9ef4f0f530a26348a5a650300cf71af9f082",
+        "file_offset": 2106080,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_003021e0.json",
+          "sha256": "91cff92d2ce75c3d978bbbc754426fd19106d42b83b83be858faeb944abcd7a4"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00302260",
+        "start": "00302260",
+        "end_exclusive": "003022b8",
+        "span_bytes": 88,
+        "listed_bytes": 88,
+        "full_contiguous_body": true,
+        "sha256": "3f3118b7da6fbd039aa5d2d90cd366622578034052e10ef4903cbfb69478eee6",
+        "file_offset": 2106208,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00302260.json",
+          "sha256": "ea96a6cdb7617844504cd1ad546e16dc9b0f7873bf3d73a9c09cef2331aeaa6a"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "003025f0",
+        "start": "003025f0",
+        "end_exclusive": "003028e4",
+        "span_bytes": 756,
+        "listed_bytes": 756,
+        "full_contiguous_body": true,
+        "sha256": "a9e2858c0c0f8baabafaa0282bae283e2357a5df978aa92ad6fc47ee601e0ddb",
+        "file_offset": 2107120,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_003025f0.json",
+          "sha256": "aba193e270aeca3521049d79a14ecda5fc34f38a4f2d0f2bd45a3dc4a47a9704"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "003028f0",
+        "start": "003028f0",
+        "end_exclusive": "00302c28",
+        "span_bytes": 824,
+        "listed_bytes": 824,
+        "full_contiguous_body": true,
+        "sha256": "359f060ce01f86685c44d7b2026d5c3c468a5ec9c4b5c56cf71b66357fff3c1a",
+        "file_offset": 2107888,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_003028f0.json",
+          "sha256": "7179ac972391142f75589584d61f679ceee087f26508f452364155f82f718747"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00302c30",
+        "start": "00302c30",
+        "end_exclusive": "00302fb0",
+        "span_bytes": 896,
+        "listed_bytes": 896,
+        "full_contiguous_body": true,
+        "sha256": "88e1189e34af44cc6f29fcf3aec374d74c2c8529007590bc43985c12f0a13ea2",
+        "file_offset": 2108720,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00302c30.json",
+          "sha256": "c0fb9a4418e1209031ada40da6c41ffbd94a0ffed0fe651c4de021ed3819fc5b"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00302fb0",
+        "start": "00302fb0",
+        "end_exclusive": "00303294",
+        "span_bytes": 740,
+        "listed_bytes": 740,
+        "full_contiguous_body": true,
+        "sha256": "8bccdbaf42c8ed24568257a21320ceaa62a3fe757609d9a8d5dc84e7beb07d45",
+        "file_offset": 2109616,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00302fb0.json",
+          "sha256": "3f72b24bd58931837637f946c0866b4764edf407c03fee0ca2f2767f49a515f3"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00304730",
+        "start": "00304730",
+        "end_exclusive": "00304eac",
+        "span_bytes": 1916,
+        "listed_bytes": 1916,
+        "full_contiguous_body": true,
+        "sha256": "c8405f381d53860b29221691b717a0021e36dd36d5304f43fd92d17feb43b9ac",
+        "file_offset": 2115632,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00304730.json",
+          "sha256": "1eb0bcad766ab307e6d26f9129b7dc647e84de9bfbaf23d3d81dda23ea69c656"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00304eb0",
+        "start": "00304eb0",
+        "end_exclusive": "00305458",
+        "span_bytes": 1448,
+        "listed_bytes": 1448,
+        "full_contiguous_body": true,
+        "sha256": "a85acbf6f862b2a1950bf6d239273c34f1d1f008a26eb4bfaff6709609d879e0",
+        "file_offset": 2117552,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00304eb0.json",
+          "sha256": "abd4cb4bd67bd5d9a85c489156606bb85cff4d6c6524d6b77bdab7957a348243"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00305460",
+        "start": "00305460",
+        "end_exclusive": "003058a4",
+        "span_bytes": 1092,
+        "listed_bytes": 1092,
+        "full_contiguous_body": true,
+        "sha256": "d85890d760dc0adab31b3c50c29276b49f3ee00b0381f6208e9f3237f4c44853",
+        "file_offset": 2119008,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00305460.json",
+          "sha256": "ce72e0d05e163e093b27c926c37558fdad3de8bef1f633a0904d91835acc3b30"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00306ae0",
+        "start": "00306ae0",
+        "end_exclusive": "00307304",
+        "span_bytes": 2084,
+        "listed_bytes": 2084,
+        "full_contiguous_body": true,
+        "sha256": "d098a5098f070af21ff0eb9ed1768806d7678e31adb6251201ed212dadfe86d0",
+        "file_offset": 2124768,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00306ae0.json",
+          "sha256": "003d552c4baa2a78a220a629256a095e6f6a95d63d544e57452f0fefd5d9c8ef"
+        },
+        "omitted_word_count": 0
+      },
+      {
+        "entry": "00307730",
+        "start": "00307730",
+        "end_exclusive": "00307bbc",
+        "span_bytes": 1164,
+        "listed_bytes": 1164,
+        "full_contiguous_body": true,
+        "sha256": "f3369daca062bacf39902b6c9d65134e449d8a607f6247a37bf0bffb54240718",
+        "file_offset": 2127920,
+        "listing": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00307730.json",
+          "sha256": "524481a7c32373752cd13ce2aa8f20130114f163d1231683d1196f3358b3d720"
+        },
+        "omitted_word_count": 0
+      }
+    ],
+    "source_counts": {
+      "complete_bodies": 26,
+      "partial_bodies": 1,
+      "listed_words": 4584
+    },
+    "provenance": {
+      "owner_amendments": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+        "sha256": "3d69ea55c089bb0348cc056cbc4c3755d13da98e4774774999621768f999bfd0"
+      },
+      "matching_source_pilot": {
+        "source": "parent AGENTS.md",
+        "text": "The hash-pinned retail executable/data SELECTED for an implementation are its\nauthority; The Xbox image supports read-only library identification and measured PS2/Xbox capability comparisons. The owner decides the route. Xbox-derived algorithms are eligible only for renderer, viewport and HD presentation after comparison. GS packet decoding remains interim. Retail game logic\nuses the existing AOT transformation route or the owner-authorized bounded\nmatching-source/native-data pilot from pinned PS2 retail binaries, with proved\nABI, ownership and differential admission (zero `g_ram`, zero guest registers\n`c.r`, zero `$gp` offsets, zero 32-bit guest vtables). A matching body alone\nadds no Phase5 transformed or native credit;\nhand-written native C++ is restricted to platform boundaries and verified\nruntime services. Installing `ghidra-emotionengine-reloaded` does not make\ndecompiled C byte-exact or establish its ABI/types. For **every transformed or\nplatform-boundary function**, follow these five verification steps in order and record the address/range, input identity,\nsupporting evidence and unresolved behavior in the current work record. Reuse\nvalid existing evidence; keep one compact receipt instead of redundant reviews.",
+        "sha256": "9c6cc4f99c14ecbc8b170ae5059109cae18ea170b1cacbe30bcfa112e0249d62"
+      },
+      "ghidra_program": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\program.json",
+        "sha256": "c3c3faa56d83453c3f8f8e9f6f01b5b572c17a22145ebe1d5a80d7eecafc89d3"
+      }
+    },
+    "source_findings": [
+      {
+        "entry": "002136d0",
+        "range": [
+          "002136d0",
+          "002139a4"
+        ],
+        "bytes": 724,
+        "sha256": "8aef75905a83d2fc27f65aab65f73f3c0b0562b2f72085c4f7a672bd3500dc75",
+        "behavior": "v5 read order: header,control,scalar04,[count,index array],color,scalar0C,scalar10,[vec4],tail. Uncounted optional vector begins at byte24, tail at40. Original remaining-byte stream skip is not native exact-partition admission.",
+        "abi": "a0 stream,a1 serialized length,a2 material; global plugin offset. a0/a1/a2 stream read destinations and four-byte counts are set across JAL delay slots. JR delay restores sp byB0; s0-s7 full spills and ra restored.",
+        "native_destination": "RetailSsfMaterialExtension host-owned fields/vector; Reader.material in retail_ssf_geometry.cpp",
+        "verification": "Original full-body words plus independent constructed/source-order and authentic end-relative suffix checks; no whole-function equivalence."
+      },
+      {
+        "entries": [
+          "001cfd00",
+          "001cfe10"
+        ],
+        "behavior": "f12 RGB factor with a0 byteRGBA; f12 fourth lane with a0 three-float surface values, respectively. MFC1 preserves float bits; MMI/SQ packs lanes, JR delay advances cursor. Constants3B011B50 and437F0001 stay bit-exact. These upload helpers alone do not prove downstream shading.",
+        "native_destination": "No new production lighting destination admitted."
+      },
+      {
+        "entries": [
+          "001cb630",
+          "001cb4d0",
+          "001cf6d0",
+          "001cd360",
+          "001d2670",
+          "00306ae0"
+        ],
+        "behavior": "Light construction/color/world traversal and ambient/directional payload identity are original-word joined. World/type and frame-vector consumers are distinct from their final lighting equation.",
+        "native_destination": "Existing typed native light interfaces preserved; no new replacement credit."
+      },
+      {
+        "entries": [
+          "00304730",
+          "003028f0",
+          "003025f0"
+        ],
+        "behavior": "304818..304838 checks40000000 and enqueues through3028F0, with a0 rewrite in304834 delay slot.3028F0 orders by control bits16..23.3025F0 runs a selected forward pass then reverse pass through304730, including material/resource context writes in call delay slots. This is not established equivalent to the existing generic sorted-alpha pass.",
+        "native_destination": "OPEN; no guessed effect/pass mapping."
+      },
+      {
+        "entries": [
+          "00307730",
+          "00302c30",
+          "00302fb0"
+        ],
+        "behavior": "Skinned bridge selects original program584900 or585390 from context bit8; unskinned setup selects58DD70/58AFF0/5919F0 or539D10/5948C0/565970 through different source conditions. Pipeline initial table pointers do not prove the actual program selected for a draw.",
+        "native_destination": "OPEN; private static MPG extraction/generation is source inspection only, not AOT closure or production VU execution."
+      },
+      {
+        "entry": "001af0e0",
+        "behavior": "Ghidra listing is split and omits computed-switch targets. Selected1AF800..1AFA30 original objdump and5A3FC0 table show src/dst blend mapping; native source-over and additive equations require the actual material draw producers as well.",
+        "full_body_semantics": "NOT_PROVED"
+      }
+    ],
+    "selected_original_program_inputs": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\vu-selected\\SOURCE.json",
+      "sha256": "ba33268c3c10cdf584f141da00bdb0dac78c34b4e471e7d8ba32607a2a623717"
+    },
+    "static_program_inspection": [
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\vu-selected\\REACHABILITY.json",
+        "sha256": "4dde139d635435b600dd1b11920d8d742860a157f75a4c7a63761907a5375afc"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\vu-source\\GENERATION.json",
+        "sha256": "37dc411e5ecb64e237efedf12ea5667dbc0fd27df49673b2b82273b81dd91f55"
+      }
+    ],
+    "blend_selected_blocks": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\1af800-1afa30.objdump.txt",
+      "sha256": "d307fea0af87c7b70fa35490c5e99d737bc7a1f3ad1c7cddedfdcc9ba56054ab"
+    },
+    "blend_table": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\BLEND_TABLE.json",
+      "sha256": "8b0d082ff8b2464241fc778d9c576a219dbc4824cb20529a1da236586f00007c"
+    },
+    "primary_color_reference": {
+      "input": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\manual\\INPUT.json",
+        "sha256": "3d92420a783cc2113d5ef225a3d7a62d6ec1d457d81379198b06798a9c785c79"
+      },
+      "pdf": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\manual\\GS_Users_Manual.pdf",
+        "sha256": "daf72c776f6e27721149f28dc46ad47443e560b22a04f3d8ff4bcf74f254bf12"
+      },
+      "inspected_pages": [
+        59,
+        69
+      ],
+      "scope": "Texture multiplication and blend factors use a128 divisor. Not proof of the game-specific draw producers."
+    },
+    "matching_matrix": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\matching\\matrix-01\\RESULT.json",
+      "sha256": "420a946c44fee6d85e564c1356a9d0df296628e34e7f12057c0b4b3e4e5d1edb"
+    },
+    "matching_status_counts": {
+      "MISMATCH": 6,
+      "REFUSED": 12
+    },
+    "matching_scope": "Three helper drafts under every requested late build/O3/O4 cell. No exact match. Local symbol-placement refusals are not byte mismatches or a general matching no-go.",
+    "measured_component": {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\MEASURED_SCENE.json",
+      "sha256": "4ae5d2e90aff7b0cddc2fae2fac1cc6f286d85704e7dc067b217568355d576ea"
+    },
+    "gates": {
+      "full_baseline": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\baseline-02\\RESULT.json",
+        "sha256": "919327aa13add5f549098dd20697019aa80f45b0352a93abf243b15bdaa9004b"
+      },
+      "components": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\all-01\\RESULT.json",
+        "sha256": "30eb4d39d703386acb8ed66a233a3fde04752ccdf2b54ff43b6a8a203d45c759"
+      },
+      "headless": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\headless-01\\RESULT.json",
+        "sha256": "b4f8621c48480ed888d8350aad44603af47c6ce6c5473610cabfe316bdc869e1"
+      },
+      "negative": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\negative-01\\RESULT.json",
+        "sha256": "70f39161b24cfe8e112bf9b51abbf7212d98cf9a81e2584fe1735126fb185c3f"
+      },
+      "runtime_mutations": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\falsifier-01\\RESULT.json",
+        "sha256": "bd3f96b2da481b7574af1ba6fd89f32c1d8957c8c71877019e9ac032f4b31559"
+      },
+      "receipt_cli_fixture_controls": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\falsifier-pin-controls-02\\RESULT.json",
+        "sha256": "fadfd52959ba26ef3b6aa5e5819b753d6107687e4d37643ee56727d7e2bfaeca"
+      },
+      "final_doc_code": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\FINAL_DOC_CODE_GATES.json",
+        "sha256": "9140eaa8242af1fcb0ac6c69c1e834352733f951207a3c1ba17460dbc0acc415"
+      },
+      "full_existence_validation": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\validation-01\\RESULT.json",
+        "sha256": "cb33b5fdc4a20cf52c1752a029ae3163437e86bb352ff2f0b4ef460425dd8826"
+      },
+      "ledger_regeneration": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\ledger-01.log",
+        "sha256": "5f8049d3d623dae319ead28afc4b1639a42fa85dd24699bdcbbf48e269baabfe"
+      },
+      "ledger_sync": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\sync-01.log",
+        "sha256": "f782dadbcd967971816dc99102b5c286bd4c72f3914a2db85380a724177ba806"
+      },
+      "protection": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\PROTECTION_RESULT.json",
+        "sha256": "ba0753af401c4f26ab9e7e85450737fc9bab94de44baeee608344ce59d2796a8"
+      }
+    },
+    "mutation_scope": {
+      "positive_families": 7,
+      "runtime_source_plants": 45,
+      "fixture_mutations": 0,
+      "scope": "Earlier retained animation capabilities plus material-field layout. NOT the requested retail-lit lighting/normal/modulation/pass/GL-reset defects."
+    },
+    "not_verified": [
+      "Retail-lit policy, complete shader arithmetic/normal transforms and source-effect admission for Armory plus Ashrah.",
+      "Combined retail-lit GPU light/modulation/alpha/depth checks and requested lighting falsification suite.",
+      "Whole-function equivalence, new ownership/native admission, gameplay integration and whole-game acceptance.",
+      "Track5 linked players/tables/scheduler integration",
+      "Remaining structural MKA refusals",
+      "Gameplay-mode integration and whole-game acceptance"
+    ],
+    "contradictions": [
+      "Earlier decoder and its synthetic fixture both placed the uncounted optional vector one word late. Original2136D0 and the independent authentic suffix audit disprove that layout.",
+      "Earlier material-reader prefix evidence does not cover the full epilogue; this checkpoint records complete-body and split-body coverage separately.",
+      "A generic source-over two-pass assumption cannot stand in for the observed original deferred forward/reverse material path. No retail-lit implementation has been published."
+    ],
+    "discarded_orientation_hypotheses": [
+      "1CFCA0 is a texture-filter helper, not blend state.",
+      "6A4B00 is camera projection/clipping data, not a light block.",
+      "GP-5AF8 is FOGCOL, not ALPHA.",
+      "Initial microprogram table values are not draw-selection evidence."
+    ],
+    "next": "Recover source-selected unskinned/skinned lighting arithmetic and deferred material/effect/depth states before adding the separate lit policy. Preserve diagnostic rendering and all animation/open acceptance boundaries.",
+    "prototype_evidence_refresh": {
+      "reason": "Current dependency/source pins and same two admitted prototype regressions; no new transform.",
+      "verification": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\prototype-refresh-02\\VERIFICATION.json",
+        "sha256": "a03256035875b10683b91bb42816a893112b96e12a8a4385714fca83d7657aeb"
+      },
+      "previous": [
+        {
+          "repo": "armageddon-reimplementation",
+          "measurement": {
+            "proof_path": "D:\\Codex\\work\\mkar-animation-refusals-20261129\\build\\native-overlay-initializers\\transform_proof.json",
+            "proof_sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283",
+            "receipt_path": "D:\\Codex\\work\\mkar-animation-refusals-20261129\\prototype-refresh-02\\VERIFICATION.json",
+            "receipt_sha256": "96ab071e9f7fc86facdefeeea3a30d394de8bd2533536adea6b4cd54560a7b18",
+            "external_build_dir": "D:\\Codex\\work\\mkar-animation-refusals-20261129\\build"
+          }
+        },
+        {
+          "repo": "ps2-native-recomp",
+          "measurement": {
+            "proof_path": "D:\\Codex\\work\\mkar-animation-refusals-20261129\\build\\native-overlay-initializers\\transform_proof.json",
+            "proof_sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283",
+            "receipt_path": "D:\\Codex\\work\\mkar-animation-refusals-20261129\\prototype-refresh-02\\VERIFICATION.json",
+            "receipt_sha256": "96ab071e9f7fc86facdefeeea3a30d394de8bd2533536adea6b4cd54560a7b18",
+            "external_build_dir": "D:\\Codex\\work\\mkar-animation-refusals-20261129\\build"
+          }
+        }
+      ]
+    },
+    "authored_private_drivers": [
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\check_source_word_controls.py",
+        "sha256": "8d15dc0bdb7745a4a2d22363138f04a8d059d77e65fe7a1d853855c04f65e360"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\prepare_material_plants.py",
+        "sha256": "1974b4e16b1b8b6d5d5a570a05cc3af3f2efcd0d68904fae1a2926b7c4af4942"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\collect_build_receipt.py",
+        "sha256": "a5bff6d91effe1f62458f773ffb627b4127bf2203044cefe8983ce64b477152c"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\test_falsifier_pins.py",
+        "sha256": "de8aae51fb188398a58f0b1b2086faa9cea7852dddc56755e7c9445bcba1c77b"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\refresh_prototypes.py",
+        "sha256": "3f370647d02d4b1a98af1070090d68ab94c3977bda517ddd665dd70cd1eba5d8"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\run_validation.py",
+        "sha256": "f564d788002d07d3cf9f94eb8e9c190304427106915ba947abbd03bfb149a3c2"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\baseline-02\\run_baseline.py",
+        "sha256": "9969b5b9a57f82549ed9691422b7dafef1cacbfa21c3e402896d5c78d003cd1f"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\final_gates.py",
+        "sha256": "6f20c4035b7de6e278b706debaaedf9014883ff2a787dfa3fa012ecc7385721c"
+      }
+    ],
+    "historical_range_reconciliation": {
+      "previous_record": "research/runs/native-ssf-skinned-rpskin-20261127.json",
+      "previous_record_sha256": "2af9f4d203d3d669746b62a4471323a84d158ffe5be95ab8397dc207fd0fac96",
+      "ranges": [
+        {
+          "address": "00213630",
+          "bytes": 152,
+          "sha256": "2aa335b66de3404f0160c954460caf0e91917517293887b08ff8541b91b67066",
+          "hash_reproduced": true,
+          "scope": "Original prefix/interior range, not authenticated complete function coverage"
+        },
+        {
+          "address": "002136D0",
+          "bytes": 680,
+          "sha256": "8c0745b82d7215607b142d0576f3b72903627ada22921e122dce44b5e417574a",
+          "hash_reproduced": true,
+          "scope": "Original prefix/interior range, not authenticated complete function coverage"
+        }
+      ],
+      "correction": "213620 is the registration entry.213630 is interior.2136D0 complete return/epilogue is covered separately by the new full-body word join. Original prior bytes/hashes are retained, not erased."
+    }
+  }
 }

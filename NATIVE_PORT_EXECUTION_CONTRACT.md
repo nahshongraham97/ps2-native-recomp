@@ -406,3 +406,5 @@ place. A candidate with conflicting or stale current documentation fails
 handoff/release review, even when its individual test passes.
 
 PS2CAP01 store records contain an address and low32 value, with no recorded width. Compare the ordered captured trace and final byte effects separately; derive wider copy widths from original instructions without claiming transient upper lanes were observed. Counter labels must be joined through the exact measured wrapper symbol/source map; colliding labels stay unassigned and zero observations never prove unreachability.
+
+**Material/light boundary (2026-11-30):** Preserve the diagnostic SSF policy. A separate retail-lit policy requires original consumer/word/ABI proof, verified alpha and material coefficients, transformed normals and fail-closed unsupported effects, followed by component GPU/error/lifetime falsification. These tests and compiler matches do not add native or ownership credit or establish whole-game acceptance.
