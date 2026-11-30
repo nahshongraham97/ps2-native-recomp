@@ -3,11 +3,19 @@
 Current rule, 2026-11-18. This file owns the local-model procedure; historical
 copies do not override it. The default documented 9B model is
 `huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1`. Do not use a 4B model.
-At most two hosted Sol subagents may run concurrently; the available hosted
-Sol model is `gpt-6.1-sol`. Preserve model files, loaded context, saved settings,
+Owner update (2026-11-30): use two engineering Sol subagents plus one
+dedicated local-model coordinator. All three use `gpt-6.1-sol` at high
+reasoning under the owner's model preference. The coordinator owns the local
+request queue; other agents must not overlap its requests. Preserve model files, loaded context, saved settings,
 and MCP configuration. Never kill LM Studio or unload a model to cancel work.
 
 ## Prepare one source question
+
+Owner reminder (2026-11-30): Always check the local server and loaded model at
+start and resume of project work; do not assume it is unavailable. Record
+`lms ps --json`, server status and the actual tool configuration before assigning
+a useful source task. Monitor the same live request and queue while hosted
+subagents work; preserve all saved settings and the reserved model boundary.
 
 1. Check `lms ps --json` for the loaded identifier, status and queued requests.
    Do not overlap local requests. If none is loaded, use direct source review

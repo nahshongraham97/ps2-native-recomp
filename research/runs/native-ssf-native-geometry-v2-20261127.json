@@ -1026,6 +1026,62 @@
         }
       ],
       "correction": "213620 is the registration entry.213630 is interior.2136D0 complete return/epilogue is covered separately by the new full-body word join. Original prior bytes/hashes are retained, not erased."
+    },
+    "source_recovery_in_progress": {
+      "status": "SOURCE_RECOVERY_OPEN_NO_RETAIL_LIT_IMPLEMENTATION",
+      "typed_asset_selector_profile": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile-selection-01\\ASSET_PROFILE_RECEIPT.json",
+        "sha256": "58e2b569c9c417fe639d0036f542a94441cc0f370d0dce7b2371109bd18c55f1"
+      },
+      "typed_asset_selector_output": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile-selection-01\\ASSET_PROFILE.txt",
+        "sha256": "6a84535d8e71c89057015f0974d0db06a555f8898d877bf26bbbf1028fa33789"
+      },
+      "paired_trace": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\oracle-material-trace-03\\PAIRED_TRACE.json",
+        "sha256": "cb472c94d5c2e597eef6f43a91072d025e5e8a697a732ebc4697bdd9ee60ec4f"
+      },
+      "trace_result": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\oracle-material-trace-03\\RESULT.json",
+        "sha256": "37ae51922a4734176c328fa2463adcc0786ad6708530c54c56de4ba11c7adee2"
+      },
+      "private_trace_build": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\private-vu-trace-build-02\\RESULT.json",
+        "sha256": "f6464b0c6441f749bdaf0eec797eb695783516f34eac8a95be0beda32aceaf6d"
+      },
+      "skinned_arithmetic_review": {
+        "path": "D:\\Codex\\work\\mkar-skinned-light-proof\\WORD_JOIN.json",
+        "sha256": "481a84b2218e965c802b99e3ab6c134a2e9f03a04ee410e82f7e740c0a7359d6"
+      },
+      "material_pass_review": {
+        "path": "D:\\Codex\\work\\mkar-material-pass-proof\\BYTE_JOIN.json",
+        "sha256": "ca003b3cb271932256bf0ad67f6ba02b88a6ce33e330720d912e87b5bebf878d"
+      },
+      "limits": [
+        "Actual protected R192 state is separate from the November10 states; loading a November10 state into R192 was refused as truncated. Failed attempt retained, no frame evidence consumed.",
+        "Ordered draw/register parity is bounded reference evidence, not full oracle equivalence or asset-specific Armory/Ashrah identification.",
+        "Typed tail words, rather than the former raw prefix, identify serialized pipeline selectors. Their runtime override order remains under source recovery.",
+        "Custom584900 lighting arithmetic and585390 constant-color output must not be generalized to default Ashrah or Armory selections.",
+        "Deferred winding/priority passes do not prove a camera-distance alpha pass or depth-disabled pass. Final depth/alpha-test state requires the actual selected producer.",
+        "Hosted/local review conclusions require independent source checks; rejected local magnitude-preservation claims remain recorded and are not implementation authority."
+      ],
+      "native_credit_added": 0,
+      "source_checkpoint_gates": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source-recovery-publication-01\\GATES.json",
+        "sha256": "cb4bb2e370457b4aeeff3254b1451b100d69f74a36412e2589eff738ad552517"
+      },
+      "protected_inputs": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source-recovery-publication-01\\PROTECTION_RESULT.json",
+        "sha256": "2615cea5731cf49abf5d2aaca34cab17142223b7b0f58fe69a333ad54a820417"
+      },
+      "local_review_correction": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\local-render-review-03\\INDEPENDENT_CHECK.json",
+        "sha256": "d8a92de4964e5327823ca0be145c152a1bd30922cc0c7bb6cc0ae3aaa32dd6a5"
+      },
+      "additional_typed_vector_profile": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile-selection-02\\ASSET_PROFILE_RECEIPT.json",
+        "sha256": "eb93e9dabe994170707a5eb1cf966e8c9c31baf34c69f34e9b7c7c7222ef9d69"
+      }
     }
   }
 }

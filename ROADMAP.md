@@ -218,4 +218,4 @@ errors and repeated entry/exit, with no forbidden execution or memory path.
 Verification uses only the authorized isolated headless route, with no visible
 window or audio and no writes to the persistent card. Do not request an owner launch.
 
-**Current material/light slice (2026-11-30):** Recover source-selected unskinned/skinned lighting arithmetic and deferred material/effect/depth states before adding the separate lit policy. Preserve diagnostic rendering and all animation/open acceptance boundaries. Main only; the material-layout correction is verified, but the owner-requested lighting task is not complete.
+**Current material/light slice (2026-11-30):** Trace the actual asset-selected callbacks before adding retail lighting: the corrected typed material tails distinguish default Ashrah and Armory from the custom skinned bridge. Prove their light/effect arithmetic and final depth/alpha state; preserve diagnostic rendering. Main only; lighting implementation and whole-game acceptance remain open.

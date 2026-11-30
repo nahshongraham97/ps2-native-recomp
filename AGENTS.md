@@ -17,7 +17,7 @@ architecture, ownership admission or credit rules. The 5S.9 full-catalogue leaf
 cohort is capability only and cannot add to either credited tier. Apply the
 measured-pass stop rule in the execution contract before further bindings.
 
-**Exact resume:** Recover source-selected unskinned/skinned lighting arithmetic and deferred material/effect/depth states before adding the separate lit policy. Preserve diagnostic rendering and all animation/open acceptance boundaries. Main only; the material-layout correction is verified, but the owner-requested lighting task is not complete.
+**Exact resume:** Trace the actual asset-selected callbacks before adding retail lighting: the corrected typed material tails distinguish default Ashrah and Armory from the custom skinned bridge. Prove their light/effect arithmetic and final depth/alpha state; preserve diagnostic rendering. Main only; lighting implementation and whole-game acceptance remain open.
 
 **Branch rule:** Every change is worked on, committed and pushed directly to main in both repositories. The only permitted side branch is the existing frozen r192-aot-closure-proof in the fork. Do not create, restore, switch to or commit on any other branch. The owner explicitly directed removal of the two merged Phase6 branches; their commits remain on main. Do not interpret historical branch records as permission to recreate them.
 
