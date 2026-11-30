@@ -9,7 +9,7 @@
 
 ![Porting Progress](progress.svg)
 
-**Verified Fork Commit**: [`36207514`](https://github.com/nahshongraham97/ps2-native-recomp/commit/3620751411b6fa8d698323cc8f22ac37e51c99ee) (source and evidence checkpoint)
+**Verified Fork Commit**: [`6cc96946`](https://github.com/nahshongraham97/ps2-native-recomp/commit/6cc969468ac84342ee42368531f46c099f7d07af) (source and evidence checkpoint)
 
 ### Tier 1 · Catalogued & Classified (`research/ledger/functions.csv`)
 - Bounded ownership of 15,669 callable entries · verified-renderware 8, verified-game 12, verified-other-library 0, inferred-renderware 140, inferred-game 130, inferred-other 0, unresolved 15,379.
