@@ -446,6 +446,7 @@ target_link_libraries(test_native_retail_archive PRIVATE mka_native_retail_archi
 add_library(mka_native_retail_ssf STATIC EXCLUDE_FROM_ALL
     runtime/src/native/retail_ssf_bundle.cpp
     runtime/src/native/retail_ssf_geometry.cpp
+    runtime/src/native/retail_scene_lighting.cpp
     runtime/src/native/retail_armory_lighting.cpp
     runtime/src/native/retail_ssf_texture.cpp
     runtime/src/native/retail_ssf_animation.cpp
@@ -458,10 +459,16 @@ add_executable(test_native_retail_ssf_bundle EXCLUDE_FROM_ALL tests/test_retail_
 target_link_libraries(test_native_retail_ssf_bundle PRIVATE mka_native_retail_ssf)
 add_executable(test_native_retail_ssf_texture EXCLUDE_FROM_ALL tests/test_retail_ssf_texture.cpp)
 target_link_libraries(test_native_retail_ssf_texture PRIVATE mka_native_retail_ssf)
+add_executable(test_native_retail_scene_lighting EXCLUDE_FROM_ALL tests/test_retail_scene_lighting.cpp)
+target_link_libraries(test_native_retail_scene_lighting PRIVATE mka_native_retail_ssf)
+add_executable(test_native_retail_source_raster EXCLUDE_FROM_ALL tests/test_retail_source_raster.cpp)
+target_link_libraries(test_native_retail_source_raster PRIVATE mka_native_retail_ssf)
 
 if(TARGET mka_native_retail_startup)
     target_sources(mka_native_retail_startup PRIVATE
         runtime/src/native/retail_scene_archive.cpp
+        runtime/src/native/retail_scene_light_owners.cpp
+        runtime/src/native/retail_directional_light_frame.cpp
         runtime/src/native/retail_mode_scene.cpp)
     target_link_libraries(mka_native_retail_startup PUBLIC mka_native_retail_archive mka_native_retail_ssf)
     add_executable(test_native_retail_scene_archive EXCLUDE_FROM_ALL tests/test_retail_scene_archive.cpp)
@@ -474,6 +481,12 @@ if(TARGET mka_native_retail_startup)
     target_link_libraries(test_native_retail_ssf_scene PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
     add_executable(test_native_retail_ssf_native_geometry EXCLUDE_FROM_ALL tests/test_retail_ssf_native_geometry.cpp)
     target_link_libraries(test_native_retail_ssf_native_geometry PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
+    add_executable(test_native_retail_scene_light_owners EXCLUDE_FROM_ALL tests/test_retail_scene_light_owners.cpp)
+    target_link_libraries(test_native_retail_scene_light_owners PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
+    add_executable(test_native_retail_directional_light_frame EXCLUDE_FROM_ALL tests/test_retail_directional_light_frame.cpp)
+    target_link_libraries(test_native_retail_directional_light_frame PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
+    add_executable(test_native_retail_light_producers_gpu EXCLUDE_FROM_ALL tests/test_retail_light_producers_gpu.cpp)
+    target_link_libraries(test_native_retail_light_producers_gpu PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
     add_executable(test_native_retail_ssf_animation EXCLUDE_FROM_ALL tests/test_retail_ssf_animation.cpp)
     target_link_libraries(test_native_retail_ssf_animation PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
     add_executable(test_native_retail_mka_interpolation EXCLUDE_FROM_ALL tests/test_retail_mka_interpolation.cpp)

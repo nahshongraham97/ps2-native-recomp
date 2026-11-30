@@ -87,6 +87,10 @@ std::optional<RetailSsfTextureData> decode_retail_ssf_texture(
         fields[2]!=8||fields[3]!=0x22504||fields[7]!=0){
         d.fail(RetailSsfTextureError::unsupported_raster_profile,"SSF texture requires proved single-mip mode2 PAL8 raster profile");return {};
     }
+    // 229420 passes the low16 format2504 to1A87F0. Device constructor
+    // 1B34C0/1B1790 preserves format byte25;31AAD0 classifies low nibble5
+    // as alpha-capable. This property does not come from host RGBA storage.
+    out.source_alpha_class=RetailSsfTextureAlphaClass::rgba;
     // Serialized TEX0 PSM20..25/CPSM51..54/CSM55 select this PAL8/CT32-CLUT
     // permutation. They never select a host address or instantiate a device.
     if(((fields[4]>>20)&63u)!=0x13u||((fields[5]>>19)&15u)!=0u||

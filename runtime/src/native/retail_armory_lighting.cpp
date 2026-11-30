@@ -16,6 +16,30 @@ float add(float a,float b) noexcept {volatile float value=a+b;return value;}
 bool nonnegative(float x) noexcept {return std::isfinite(x)&&x>=0;}
 bool finite(RetailRendererPoint3 p) noexcept {return std::isfinite(p.x)&&std::isfinite(p.y)&&std::isfinite(p.z);}
 }
+std::optional<RetailArmoryRasterState> bind_retail_armory_source_raster(
+    const RetailArmorySourceRasterDescriptor& descriptor,std::uint8_t live_material_alpha,
+    RetailArmoryLightingFailure& failure) noexcept {
+    failure={};
+    if(descriptor.depth_bias!=0.0f){failure.operation="Armory source raster nonzero or nonfinite material depth bias is unsupported";return {};}
+    if(descriptor.disable_depth_write||descriptor.disable_depth_test){failure.operation="Armory source raster descriptor depth overrides are unsupported";return {};}
+    if(descriptor.extra_control){failure.operation="Armory source raster descriptor extra control is unsupported";return {};}
+    if(descriptor.direct_callback){failure.operation="Armory source raster direct object callback is unsupported";return {};}
+    if(descriptor.fog_override){failure.operation="Armory source raster descriptor fog override is unsupported";return {};}
+    if(descriptor.alternate_cull){failure.operation="Armory source raster descriptor alternate culling is unsupported";return {};}
+    if(descriptor.special_priority){failure.operation="Armory source raster special priority pass is unsupported";return {};}
+    if(descriptor.blend!=RetailArmorySourceBlendBinding::inherited_source_over){failure.operation="Armory source raster custom or overridden blend is unsupported";return {};}
+    if(descriptor.texture_alpha_class!=RetailSsfTextureAlphaClass::rgb&&
+       descriptor.texture_alpha_class!=RetailSsfTextureAlphaClass::rgba){failure.operation="Armory source raster unknown source texture alpha class";return {};}
+    const bool texture_alpha=descriptor.texture_alpha_class==RetailSsfTextureAlphaClass::rgba;
+    // 31AAD0 selects ATE from source raster alpha capability and ABE from
+    // that capability OR live material alpha!=255.126940/333B30 supply the
+    // inherited source-over equation.21F840 masks framebuffer alpha writes.
+    // With ATE>=1, zero-alpha FB_ONLY failure leaves RGB unchanged under
+    // source-over and cannot write depth; native discard is equivalent here.
+    return RetailArmoryRasterState{true,texture_alpha||live_material_alpha!=255?
+        RetailArmoryBlend::source_over:RetailArmoryBlend::opaque,texture_alpha,
+        true,RetailArmoryDepthComparison::less_or_equal,false};
+}
 bool admit_retail_armory_geometry(const RetailSsfGeometryData& data,RetailArmoryLightingFailure& failure) noexcept {
     failure={};
                 if(data.skin){failure.operation="Armory lit skinned geometry is unsupported";return false;}

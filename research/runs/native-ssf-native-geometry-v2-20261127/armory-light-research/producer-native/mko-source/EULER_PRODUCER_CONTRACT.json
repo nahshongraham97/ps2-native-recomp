@@ -1,0 +1,59 @@
+{
+  "status": "SOURCE_OPERATIONS_AND_MUTATIONS_PROVED_NUMERIC_AUTHORITY_BOUNDED",
+  "source_functions": {
+    "13C540": "light-source/0013c540.joined.txt, complete302listedwords; angle block13C63C..13C6F8",
+    "157C10": "light-source/00157c10.joined.txt, complete69words",
+    "26DD20": "light-source/0026dd20.joined.txt, complete76words",
+    "1514B0": "mko-source/ins_001514b0.json,39words",
+    "151550": "mko-source/ins_00151550.json,43words"
+  },
+  "input_output_mutations": [
+    "Standalone157C10 reads3Eulerfloats and never writes them. It writes nine3x3basisfloats to destination offsets00,04,08,10,14,18,20,24,28 and writes matrixflagword+0C=3. It does not write translation+30/+34/+38 or other matrix words.",
+    "13C540's admitted lightorientation branch first mutates all3gameobjectEulerfieldsF0/F4/F8 through the quantization block, then calls157C10 withthat same producedEuler and gameobject+28 modellingmatrix pointer. F8 finalstore is the JAL delay slot13C6F8, so157C10 reads the producedZ too.",
+    "For new directional light owners the source recordEuler initializes the gameobject before13C540. The frame producer subsequently marks the frame dirty via1A7510. Lightconsumer1D2670 obtains observed worldmatrix via1A7580 and reads its atbasis; parentedframecomposition is not replaced by rawrecordEuler."
+  ],
+  "13C540_admitted_light_branch_gates": {
+    "early_return": "Nullobject or objectbyte+10bit02 causes returnbeforethiswork.",
+    "orientation_gate": "Objectbyte+0C anybit20/10/08/40 enters angleproduction; bit20 first integratesangularvelocity using the separately selectedsource game-step. The ordinaryrecordtag3/newowner sets persistentmanualEulerbit10; no bit20velocity is supplied by theseMKOlightrecords.",
+    "flag_mutation": "Angleproduction clearsobjectbyte+0Cbit08 and preservesotherbits. The fullroutine also processesposition/scale/otherowners outside this boundedEulercontract; do not claim the whole302wordfunction ported from this subset.",
+    "source_subset": "A nativecallback can require the provedordinarymanualEuler lightowner state and refuse unsupportedvelocity/scale/otherownerflags. It must not invent a step/delta for a newly admittedgeneric13C540branch."
+  },
+  "13C540_quantization": {
+    "constants_bits": {"angle_to_step": "4822F986", "step_to_angle": "36C90FDA"},
+    "ordered_per_axis": ["t=MUL.S(theta,word4822F986)", "q=CVT.W.S(t)", "k=low20bits(q), via DSLL32/DSRL32 shift12", "f=CVT.S.W(k)", "thetaProduced=MUL.S(f,word36C90FDA)", "storethetaProducedbacktoobjectEuler"],
+    "exact_integer_property": "k is0..1048575 and thereforeCVT.S.W(k) has an exactly representable finitebinary32 result; that fact does not authenticate the precedingfloatmultiply/CVT.W behavior.",
+    "scope": "Angleprocessing branch and each callsite's flags must be supplied; do not globally apply this to all arbitrary matrices. This block usesCVT.W.S, not a proved hostcast or genericfloatmodulo."
+  },
+  "26DD20_pair": {
+    "outputs": "a0points tocos-like resultC; a1points tosin-like resultS. 157C10 passes theactualsource stackdestinations; labels follow its stores and sourcepolynomials.",
+    "constants_bits": {"angle_to_step": "4822F983", "positive_step_to_angle": "36C90FDB", "negative_step_to_angle": "B6C90FDB", "cos_cubic": "BAAE3D41", "cos_quadratic": "3D2AAAAB", "cos_linear": "BF000000", "sin_cubic": "B9491414", "sin_quadratic": "3C088889", "sin_linear": "BE2AAAAB", "one": "3F800000"},
+    "ordered_operations": [
+      "q=CVT.W.S(MUL.S(thetaProduced,word4822F983))",
+      "k=low18bits(q);if(q&40000hex)k=40000hex-k",
+      "r=MUL.S(CVT.S.W(k), q&80000hex ? wordB6C90FDB : word36C90FDB)",
+      "u=MUL.S(r,r)",
+      "C=ADD.S(MUL.S(ADD.S(MUL.S(ADD.S(MUL.S(wordBAAE3D41,u),word3D2AAAAB),u),wordBF000000),u),word3F800000)",
+      "if(((q<<1)^q)&80000hex)C=NEG.S(C)",
+      "S=MUL.S(ADD.S(MUL.S(ADD.S(MUL.S(ADD.S(MUL.S(wordB9491414,u),word3C088889),u),wordBE2AAAAB),u),word3F800000),r)"
+    ],
+    "forbidden_substitution": "No std::sin/cos, normalizedvector, roundeddecimalcoefficient, or fusedpolynomial replacement is proved equivalent by this trace."
+  },
+  "157C10_matrix": {
+    "meaning": "Cx/Sx,Cy/Sy,Cz/Sz are the actual26DD20outputs for producedX/Y/Z.",
+    "basis_formula_orientation_only": {"right": ["Sx*Sy*Sz+Cy*Cz", "Cx*Sz", "Cy*Sz*Sx-Cz*Sy"], "up": ["Sx*Cz*Sy-Cy*Sz", "Cx*Cz", "Sx*Cy*Cz+Sy*Sz"], "at": ["Sy*Cx", "-Sx", "Cy*Cx"]},
+    "numeric_order": "Original157C10 includesADDA.S/MADD.S for right.x and up.z; retain the joinedinstructionorder rather than claim the displayed algebra fixes accumulatorproduct rounding. Directional at uses only sourceMUL.S/NEG.S and is roll-independent. Translation remains owned separately."
+  },
+  "callback_contract": {
+    "1514B0": "If currentlightobject exists, capture its producedEulerY into retainedf20 once. On each actual resumption obtain1817C0(0), read itsEulerY, ADD.S(playerY,capturedOffset), storelightEulerY, call13C540, then yield through thecurrenttask'svirtual+14. Missingcurrentlightobject returnsBF800000; no elapsed-timeunit is established here.",
+    "151550": "Same lifetime/capture/resumption structure, with SUB.S(playerY,word40490FDB) thenADD.S(result,capturedOffset) beforestore/update.",
+    "required_typed_inputs": ["live light/frame owner identity", "captured initial PRODUCED EulerY", "typed player0gameobject heading provider", "actual taskresumption/event binding"],
+    "unsupported": "An unbound headingprovider, schedulerresumption or ownerlifetime must refuse byname ifthecallbackis selected. Do not freeze theangle, recaptureoffseteveryupdate, accumulateheadingdeltas, or choose displaydelta/seconds as a substitute."
+  },
+  "numeric_known_vs_open": {
+    "proved": "The exact words, constants, lowbit masks, source operationorder, stores and delay-slot effects above are source-bound. CVT.W.S opcodes are present at13C670/6A0/6D0 and26DD38; CVT.S.W of the boundedk integers is exactly representable.",
+    "not_proved_by_this_ELF_trace": "No control-register producer or independent hardware/numeric oracle was executed to authenticate everyCOP1CVT.W.S edge/rounding or multiply/add/accumulator bit. Existingruntime fpu.hpp'struncate model/comments are implementation evidence, not a new original-hardware proof. Hostcasts, std::fma, exceptionalvalues and near-boundaryresults remain unadmitted unless independently verified.",
+    "private_VU_attempt_limit": "The separate existing phase4 reference refused Armory at the firstLQ and comparedzero instructionpairs/vectors. It provides no numeric authority for thisEulerproducer."
+  },
+  "oracle_runs": 0,
+  "native_credit_added": 0
+}

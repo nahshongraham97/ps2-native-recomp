@@ -1,0 +1,320 @@
+{
+  "schema": "mkar.librw.directional-frame.source-comparison.v1",
+  "status": "REAL_ARITHMETIC_BASIS_ROUTE_ESTABLISHED_NUMERIC_ADMISSION_OPEN",
+  "utc": "2026-11-30T20:16:59.348413+00:00",
+  "scope": "Read-only bounded comparison of existing clone and pinned original listings. No implementation, compilation, installation, model inference or original/oracle execution.",
+  "clone": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\librw",
+    "head": "18532c2e13efbc1aa43f0b00b4459831f9414de0",
+    "working_tree_status": "",
+    "clean": true
+  },
+  "inputs": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\librw\\src\\base.cpp",
+      "sha256": "cd276eb875515ee8116832e6f92cfc39e6a6b7939c68aa2cde9cbeefc19e5ec1",
+      "line_count": 1156,
+      "reviewed_ranges": [
+        [
+          191,
+          215
+        ],
+        [
+          325,
+          336
+        ],
+        [
+          371,
+          390
+        ],
+        [
+          461,
+          478
+        ],
+        [
+          529,
+          543
+        ],
+        [
+          598,
+          624
+        ]
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\librw\\src\\rwbase.h",
+      "sha256": "0458ed9e188c601a0d059d5f76d474d7bbe4bff7a1f53370a1e5cd1b574d4e11",
+      "line_count": 740,
+      "reviewed_ranges": [
+        [
+          68,
+          68
+        ],
+        [
+          263,
+          268
+        ],
+        [
+          344,
+          388
+        ]
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\librw\\src\\frame.cpp",
+      "sha256": "f4790dc7d16b0c4ecf507f35ec06994111c0ea295df3eb28d048594153ecd343",
+      "line_count": 470,
+      "reviewed_ranges": [
+        [
+          172,
+          187
+        ],
+        [
+          224,
+          241
+        ],
+        [
+          271,
+          276
+        ],
+        [
+          300,
+          315
+        ]
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\librw\\src\\gl\\gl3device.cpp",
+      "sha256": "54ae7276e8c343bdac347a8d1bed61506752c9f96b3e6899429701c0c906dd53",
+      "line_count": 2415,
+      "reviewed_ranges": [
+        [
+          1008,
+          1016
+        ]
+      ]
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\00157c10.joined.txt",
+      "sha256": "7efb1bb3bdb6e0e22801fe38b018cd17716c1de1d4e2d33d2b0bcc3bf8065796",
+      "line_count": 69,
+      "reviewed_ranges": [
+        [
+          1,
+          69
+        ]
+      ]
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\0026dd20.joined.txt",
+      "sha256": "ed9bf73c4d5111c731df0831e6c2756fa95ffa7993506b1178279a721877a40a",
+      "line_count": 76,
+      "reviewed_ranges": [
+        [
+          1,
+          76
+        ]
+      ]
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\0013c540.joined.txt",
+      "sha256": "cb3f99f1e69d188a1f01035983d07524b294eb7919cb4778c5fe56ec4622b1f1",
+      "line_count": 302,
+      "reviewed_ranges": [
+        [
+          62,
+          111
+        ]
+      ]
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-frame02\\ROOT_FRAME_SOURCE_CONTRACT.json",
+      "sha256": "1f4fa7eeda06b2dadfca6129d730ae910ee4e709bed744713be839969381a26b",
+      "line_count": 170,
+      "reviewed_ranges": null
+    }
+  ],
+  "reusable_native_route": [
+    {
+      "step": "Host scalar and matrix representation",
+      "evidence": "rwbase.h68 float32 is float;344..368 host right/up/at/pos fields. No guest-register or instruction engine in these selected math functions."
+    },
+    {
+      "step": "Native axis-angle basis creation",
+      "evidence": "base.cpp598..624 makeRotation normalizes suppliedaxis, converts degrees to radians605, evaluates host sinf/cosf606..607, writes rowbasis610..618, zero translation619..621."
+    },
+    {
+      "step": "Ordered composition",
+      "evidence": "base.cpp371..390: COMBINEREPLACE assigns rot; COMBINEPOSTCONCAT computes this*rot at385. mult_529..543 supplies row-vector affine products."
+    },
+    {
+      "step": "Frame transform and current world basis",
+      "evidence": "frame.cpp272..275 applies matrix.rotate then updateObjects; updateObjects307..314 marks hierarchy/subtree dirty via engine frameDirtyList; getLTM236..240 syncs when required, root local-to-LTM assignment227..228 and child local*parent180..181."
+    },
+    {
+      "step": "Existing native GL directional consumer",
+      "evidence": "gl3device.cpp1008..1013 copies directional light frame getLTM()->at into native lightDirection. This confirms clone convention, not the actual retail light-selection/default path."
+    }
+  ],
+  "algebraic_comparison": {
+    "qualification": "Symbolic real arithmetic only, with sx/cx etc standing for the corresponding source or donor sin/cos values. Equality of those numeric values is not assumed.",
+    "source_bindings": "157C10 calls26DD20 for inputX/Y/Z at157C30/40/50. Prior independently checked helper writes sine througha1 and cosine througha0, including JRdelay.",
+    "axis_matrices_row_basis": {
+      "Rz": [
+        [
+          "cz",
+          "sz",
+          "0"
+        ],
+        [
+          "-sz",
+          "cz",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "Rx": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "cx",
+          "sx"
+        ],
+        [
+          "0",
+          "-sx",
+          "cx"
+        ]
+      ],
+      "Ry": [
+        [
+          "cy",
+          "0",
+          "-sy"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "sy",
+          "0",
+          "cy"
+        ]
+      ]
+    },
+    "composition": "Rz * Rx * Ry: replace with unit-Z rotation, then postconcatenate unit-X, then unit-Y. This is an algebraic description, not emitted implementation.",
+    "product_basis": {
+      "right": [
+        "cy*cz + sx*sy*sz",
+        "cx*sz",
+        "sx*cy*sz - sy*cz"
+      ],
+      "up": [
+        "sx*sy*cz - cy*sz",
+        "cx*cz",
+        "sx*cy*cz + sy*sz"
+      ],
+      "at": [
+        "cx*sy",
+        "-sx",
+        "cx*cy"
+      ]
+    },
+    "retail_store_join": {
+      "right": [
+        "157C8C +00",
+        "157CA0 +04",
+        "157CB0 +08"
+      ],
+      "up": [
+        "157CC0 +10",
+        "157CD0 +14",
+        "157CDC +18"
+      ],
+      "at": [
+        "157CEC +20",
+        "157CF8 +24",
+        "157D08 +28"
+      ]
+    },
+    "direction_result": "AT = (sinY*cosX, -sinX, cosY*cosX); Z changes right/up but not this AT projection. Matches existing light-frame02 contract.worldAt structurally."
+  },
+  "material_differences_and_open_limits": [
+    {
+      "difference": "Source angle conversion and polynomial path",
+      "evidence": "13C540:13C63C..13C6F8 uses literal4822F986/36C90FDA conversion-mask-rescale then157C10. 26DD20 uses4822F983, foldedinteger phase, signed36C90FDB and exact polynomial coefficients. Inspected librw makeRotation uses host sinf/cosf instead and accepts degrees. No direct raw-angle substitution is proved."
+    },
+    {
+      "difference": "EE versus host ordered arithmetic",
+      "evidence": "157C10 includes ADDA.S/MADD.S at157C84/88/90/D8; donor host matrix products have ordinary C++ float sums. Rounding, exceptional floats, contraction and reduction equivalence are not established by symbolic equality."
+    },
+    {
+      "difference": "Frame lifetime/hierarchy integration",
+      "evidence": "librw Frame path uses its own engine dirty-list and hierarchy machinery. Mapping to current typed native frame/world owners, parent/effect paths and production callbacks remains separate; no replacement of native foundation is admitted."
+    },
+    {
+      "difference": "Scope beyond root direction",
+      "evidence": "157C10 basis match does not establish translation, velocity, scale, parent composition, light-selection defaults or all13C540 effects."
+    }
+  ],
+  "existing_numeric_limit_reference": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-frame02\\ROOT_FRAME_SOURCE_CONTRACT.json",
+    "status": "STRUCTURAL_PRODUCER_PROVEN_NATIVE_HOST_FP_PROTOTYPE_ONLY",
+    "reused_limit": "FrameBinding: exact EE ordered multiply/add polynomial and angle-quantization numeric behavior is not established by native host binary32 vectors. No source-backed exact frame silently substitutes host policy.",
+    "new_rounding_claim": false
+  },
+  "conclusion": "Existing librw supplies a native matrix/frame arithmetic reference with a source-matched real-arithmetic Z-X-Y basis and AT convention. It is not a proved numeric substitute for this retail quantization/polynomial/EE arithmetic route; FrameBinding numeric admission stays OPEN.",
+  "model_state": {
+    "models": [
+      {
+        "type": "llm",
+        "modelKey": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+        "format": "gguf",
+        "displayName": "Huihui Qwythos 9B Claude Mythos 5 1M Abliterated I1",
+        "publisher": "mradermacher",
+        "path": "mradermacher/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-i1-GGUF/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated.i1-Q4_K_S.gguf",
+        "sizeBytes": 5488555104,
+        "indexedModelIdentifier": "mradermacher/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-i1-GGUF/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated.i1-Q4_K_S.gguf",
+        "deviceIdentifier": null,
+        "paramsString": "9B",
+        "architecture": "qwen35",
+        "quantization": {
+          "name": "Q4_K_S",
+          "bits": 4
+        },
+        "identifier": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+        "ttlMs": null,
+        "lastUsedTime": 1796067248770,
+        "vision": false,
+        "trainedForToolUse": true,
+        "maxContextLength": 1048576,
+        "contextLength": 750080,
+        "status": "idle",
+        "queued": 0,
+        "parallel": 1,
+        "engineConfigFileEnabled": false
+      }
+    ],
+    "server_status": "The server is running on port 1234.",
+    "queue": 0,
+    "active_request": null,
+    "model_requests_issued": 0,
+    "mcp_config_sha256": "cede7a135e1f0ae127a77ccd0fbeefff5f61cacd406f98d2a6a86354ce126dc3"
+  },
+  "preservation": "No clone/canonical modifications, branch/history changes, build/test/oracle execution, installation, model configuration or saved inference changes.",
+  "native_credit_added": 0,
+  "oracle_runs": 0,
+  "original_program_executions": 0,
+  "model_calls": 0,
+  "authored_implementation_files": 0
+}

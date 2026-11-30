@@ -1,0 +1,1954 @@
+{
+  "status": "PROJECTED_AUTHENTIC_ARMORY_SAVED_LIGHT_INPUTS",
+  "authenticated_states": 6,
+  "probes": [
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_17-29-12_f017793.state",
+      "state_sha256": "97c5701c799c00f763d5a30a87b17dfe07206762923c5882f69e99d64fb67b22",
+      "frame": 17793,
+      "definition": "armory_char_ambient_light",
+      "source_initial_euler_bits": null,
+      "rgba_bits": [
+        "3e800000",
+        "3e6147ae",
+        "3e6147ae",
+        "00000000"
+      ],
+      "type": 2,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026475670,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490a8c",
+          "00000000"
+        ],
+        "heading_y_bits": "40490a8c"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009."
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_17-29-12_f017793.state",
+      "state_sha256": "97c5701c799c00f763d5a30a87b17dfe07206762923c5882f69e99d64fb67b22",
+      "frame": 17793,
+      "definition": "armory_char_light1",
+      "source_initial_euler_bits": [
+        "3f000000",
+        "4048f5c2",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f028f5c",
+        "3ef126e9",
+        "3ef126e9",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026475670,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490a8c",
+          "00000000"
+        ],
+        "heading_y_bits": "40490a8c"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde1b0",
+        "captured_generation": 4026475650,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3efffff9",
+          "4048f5bc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb05e0",
+        "modelling_pointer": "01eb05f0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d"
+        ],
+        "dirty_root": "01eb05e0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_17-29-12_f017793.state",
+      "state_sha256": "97c5701c799c00f763d5a30a87b17dfe07206762923c5882f69e99d64fb67b22",
+      "frame": 17793,
+      "definition": "armory_char_light2",
+      "source_initial_euler_bits": [
+        "40266666",
+        "40400000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f000000",
+        "3ecccccd",
+        "3ecccccd",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026475670,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490a8c",
+          "00000000"
+        ],
+        "heading_y_bits": "40490a8c"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde080",
+        "captured_generation": 4026475648,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "40266653",
+          "40c48544",
+          "00000000"
+        ],
+        "frame_pointer": "01eb06a0",
+        "modelling_pointer": "01eb06b0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "3f7d6d17",
+          "80000000",
+          "3e10d789",
+          "00000003",
+          "bd9555c5",
+          "bf5b5ccc",
+          "3f02a4d0",
+          "00000000",
+          "3df839c7",
+          "bf03f87d",
+          "bf59282f",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "3f7d6d17",
+          "80000000",
+          "3e10d789",
+          "00000003",
+          "bd9555c5",
+          "bf5b5ccc",
+          "3f02a4d0",
+          "00000000",
+          "3df839c7",
+          "bf03f87d",
+          "bf59282f",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3df839c7",
+          "bf03f87d",
+          "bf59282f"
+        ],
+        "dirty_root": "01eb06a0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_17-29-12_f017793.state",
+      "state_sha256": "97c5701c799c00f763d5a30a87b17dfe07206762923c5882f69e99d64fb67b22",
+      "frame": 17793,
+      "definition": "armory_bgnd_spec_light",
+      "source_initial_euler_bits": [
+        "3ecccccd",
+        "40200000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f800000",
+        "3f3a9fbe",
+        "3e9cac09",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026475670,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490a8c",
+          "00000000"
+        ],
+        "heading_y_bits": "40490a8c"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde2e0",
+        "captured_generation": 4026475653,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3ecccc77",
+          "401ffffc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb0520",
+        "modelling_pointer": "01eb0530"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e"
+        ],
+        "dirty_root": "01eb0520",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_18-28-12_f012355.state",
+      "state_sha256": "06bfc314031d653449b89a4b425de1aa2b095781d29818f8ae5d1cd94fc5a4ed",
+      "frame": 12355,
+      "definition": "armory_char_ambient_light",
+      "source_initial_euler_bits": null,
+      "rgba_bits": [
+        "3e800000",
+        "3e6147ae",
+        "3e6147ae",
+        "00000000"
+      ],
+      "type": 2,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524036,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009."
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_18-28-12_f012355.state",
+      "state_sha256": "06bfc314031d653449b89a4b425de1aa2b095781d29818f8ae5d1cd94fc5a4ed",
+      "frame": 12355,
+      "definition": "armory_char_light1",
+      "source_initial_euler_bits": [
+        "3f000000",
+        "4048f5c2",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f028f5c",
+        "3ef126e9",
+        "3ef126e9",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524036,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde1b0",
+        "captured_generation": 4026524016,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3efffff9",
+          "4048f5bc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb05e0",
+        "modelling_pointer": "01eb05f0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d"
+        ],
+        "dirty_root": "01eb05e0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_18-28-12_f012355.state",
+      "state_sha256": "06bfc314031d653449b89a4b425de1aa2b095781d29818f8ae5d1cd94fc5a4ed",
+      "frame": 12355,
+      "definition": "armory_char_light2",
+      "source_initial_euler_bits": [
+        "40266666",
+        "40400000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f000000",
+        "3ecccccd",
+        "3ecccccd",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524036,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde080",
+        "captured_generation": 4026524014,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "40266653",
+          "40c489ed",
+          "00000000"
+        ],
+        "frame_pointer": "01eb06a0",
+        "modelling_pointer": "01eb06b0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "3f7d725b",
+          "80000000",
+          "3e1043ce",
+          "00000003",
+          "bd94bd75",
+          "bf5b5ccc",
+          "3f02a787",
+          "00000000",
+          "3df73c9a",
+          "bf03f87d",
+          "bf592cb2",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "3f7d725b",
+          "80000000",
+          "3e1043ce",
+          "00000003",
+          "bd94bd75",
+          "bf5b5ccc",
+          "3f02a787",
+          "00000000",
+          "3df73c9a",
+          "bf03f87d",
+          "bf592cb2",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3df73c9a",
+          "bf03f87d",
+          "bf592cb2"
+        ],
+        "dirty_root": "01eb06a0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_18-28-12_f012355.state",
+      "state_sha256": "06bfc314031d653449b89a4b425de1aa2b095781d29818f8ae5d1cd94fc5a4ed",
+      "frame": 12355,
+      "definition": "armory_bgnd_spec_light",
+      "source_initial_euler_bits": [
+        "3ecccccd",
+        "40200000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f800000",
+        "3f3a9fbe",
+        "3e9cac09",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524036,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde2e0",
+        "captured_generation": 4026524019,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3ecccc77",
+          "401ffffc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb0520",
+        "modelling_pointer": "01eb0530"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e"
+        ],
+        "dirty_root": "01eb0520",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-02-51_f008330.state",
+      "state_sha256": "292585f9ddafc0ddf18820a89f2ab9371039e23e9e197a2777b7ee197a1943c7",
+      "frame": 8330,
+      "definition": "armory_char_ambient_light",
+      "source_initial_euler_bits": null,
+      "rgba_bits": [
+        "3e800000",
+        "3e6147ae",
+        "3e6147ae",
+        "00000000"
+      ],
+      "type": 2,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524396,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490fda",
+          "00000000"
+        ],
+        "heading_y_bits": "40490fda"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009."
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-02-51_f008330.state",
+      "state_sha256": "292585f9ddafc0ddf18820a89f2ab9371039e23e9e197a2777b7ee197a1943c7",
+      "frame": 8330,
+      "definition": "armory_char_light1",
+      "source_initial_euler_bits": [
+        "3f000000",
+        "4048f5c2",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f028f5c",
+        "3ef126e9",
+        "3ef126e9",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524396,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490fda",
+          "00000000"
+        ],
+        "heading_y_bits": "40490fda"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde1b0",
+        "captured_generation": 4026524376,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3efffff9",
+          "4048f5bc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb05e0",
+        "modelling_pointer": "01eb05f0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d"
+        ],
+        "dirty_root": "01eb05e0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-02-51_f008330.state",
+      "state_sha256": "292585f9ddafc0ddf18820a89f2ab9371039e23e9e197a2777b7ee197a1943c7",
+      "frame": 8330,
+      "definition": "armory_char_light2",
+      "source_initial_euler_bits": [
+        "40266666",
+        "40400000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f000000",
+        "3ecccccd",
+        "3ecccccd",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524396,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490fda",
+          "00000000"
+        ],
+        "heading_y_bits": "40490fda"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde080",
+        "captured_generation": 4026524374,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "40266653",
+          "40c487ea",
+          "00000000"
+        ],
+        "frame_pointer": "01eb06a0",
+        "modelling_pointer": "01eb06b0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "3f7d7016",
+          "80000000",
+          "3e108391",
+          "00000003",
+          "bd94ff32",
+          "bf5b5ccc",
+          "3f02a65b",
+          "00000000",
+          "3df7a9e0",
+          "bf03f87d",
+          "bf592ac1",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "3f7d7016",
+          "80000000",
+          "3e108391",
+          "00000003",
+          "bd94ff32",
+          "bf5b5ccc",
+          "3f02a65b",
+          "00000000",
+          "3df7a9e0",
+          "bf03f87d",
+          "bf592ac1",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3df7a9e0",
+          "bf03f87d",
+          "bf592ac1"
+        ],
+        "dirty_root": "01eb06a0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-02-51_f008330.state",
+      "state_sha256": "292585f9ddafc0ddf18820a89f2ab9371039e23e9e197a2777b7ee197a1943c7",
+      "frame": 8330,
+      "definition": "armory_bgnd_spec_light",
+      "source_initial_euler_bits": [
+        "3ecccccd",
+        "40200000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f800000",
+        "3f3a9fbe",
+        "3e9cac09",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524396,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490fda",
+          "00000000"
+        ],
+        "heading_y_bits": "40490fda"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde2e0",
+        "captured_generation": 4026524379,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3ecccc77",
+          "401ffffc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb0520",
+        "modelling_pointer": "01eb0530"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e"
+        ],
+        "dirty_root": "01eb0520",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-13-16_f043759.state",
+      "state_sha256": "a9788058767e0a7d50c784a603079631d5c29c4f45fbac52b3c2a0f6827534d0",
+      "frame": 43759,
+      "definition": "armory_char_ambient_light",
+      "source_initial_euler_bits": null,
+      "rgba_bits": [
+        "3e800000",
+        "3e6147ae",
+        "3e6147ae",
+        "00000000"
+      ],
+      "type": 2,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026464286,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009."
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-13-16_f043759.state",
+      "state_sha256": "a9788058767e0a7d50c784a603079631d5c29c4f45fbac52b3c2a0f6827534d0",
+      "frame": 43759,
+      "definition": "armory_char_light1",
+      "source_initial_euler_bits": [
+        "3f000000",
+        "4048f5c2",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f028f5c",
+        "3ef126e9",
+        "3ef126e9",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026464286,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde1b0",
+        "captured_generation": 4026464264,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3efffff9",
+          "4048f5bc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb05e0",
+        "modelling_pointer": "01eb05f0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d"
+        ],
+        "dirty_root": "01eb05e0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-13-16_f043759.state",
+      "state_sha256": "a9788058767e0a7d50c784a603079631d5c29c4f45fbac52b3c2a0f6827534d0",
+      "frame": 43759,
+      "definition": "armory_char_light2",
+      "source_initial_euler_bits": [
+        "40266666",
+        "40400000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f000000",
+        "3ecccccd",
+        "3ecccccd",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026464286,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde080",
+        "captured_generation": 4026464262,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "40266653",
+          "40c489ed",
+          "00000000"
+        ],
+        "frame_pointer": "01eb06a0",
+        "modelling_pointer": "01eb06b0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "3f7d725b",
+          "80000000",
+          "3e1043ce",
+          "00000003",
+          "bd94bd75",
+          "bf5b5ccc",
+          "3f02a787",
+          "00000000",
+          "3df73c9a",
+          "bf03f87d",
+          "bf592cb2",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "3f7d725b",
+          "80000000",
+          "3e1043ce",
+          "00000003",
+          "bd94bd75",
+          "bf5b5ccc",
+          "3f02a787",
+          "00000000",
+          "3df73c9a",
+          "bf03f87d",
+          "bf592cb2",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3df73c9a",
+          "bf03f87d",
+          "bf592cb2"
+        ],
+        "dirty_root": "01eb06a0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-13-16_f043759.state",
+      "state_sha256": "a9788058767e0a7d50c784a603079631d5c29c4f45fbac52b3c2a0f6827534d0",
+      "frame": 43759,
+      "definition": "armory_bgnd_spec_light",
+      "source_initial_euler_bits": [
+        "3ecccccd",
+        "40200000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f800000",
+        "3f3a9fbe",
+        "3e9cac09",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026464286,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde2e0",
+        "captured_generation": 4026464267,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3ecccc77",
+          "401ffffc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb0520",
+        "modelling_pointer": "01eb0530"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e"
+        ],
+        "dirty_root": "01eb0520",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-21-51_f072144.state",
+      "state_sha256": "5bbf0603b336fe5860ef98ed49000074a292116d0ae3c7ef1e10ec4a6c9e6eaa",
+      "frame": 72144,
+      "definition": "armory_char_ambient_light",
+      "source_initial_euler_bits": null,
+      "rgba_bits": [
+        "3e800000",
+        "3e6147ae",
+        "3e6147ae",
+        "00000000"
+      ],
+      "type": 2,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026402806,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcacad0",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009."
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-21-51_f072144.state",
+      "state_sha256": "5bbf0603b336fe5860ef98ed49000074a292116d0ae3c7ef1e10ec4a6c9e6eaa",
+      "frame": 72144,
+      "definition": "armory_char_light1",
+      "source_initial_euler_bits": [
+        "3f000000",
+        "4048f5c2",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f028f5c",
+        "3ef126e9",
+        "3ef126e9",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026402806,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcacad0",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde1b0",
+        "captured_generation": 4026402786,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3efffff9",
+          "4048f5bc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb05e0",
+        "modelling_pointer": "01eb05f0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d"
+        ],
+        "dirty_root": "01eb05e0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-21-51_f072144.state",
+      "state_sha256": "5bbf0603b336fe5860ef98ed49000074a292116d0ae3c7ef1e10ec4a6c9e6eaa",
+      "frame": 72144,
+      "definition": "armory_char_light2",
+      "source_initial_euler_bits": [
+        "40266666",
+        "40400000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f000000",
+        "3ecccccd",
+        "3ecccccd",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026402806,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcacad0",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde080",
+        "captured_generation": 4026402784,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "40266653",
+          "40c489ed",
+          "00000000"
+        ],
+        "frame_pointer": "01eb06a0",
+        "modelling_pointer": "01eb06b0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "3f7d725b",
+          "80000000",
+          "3e1043ce",
+          "00000003",
+          "bd94bd75",
+          "bf5b5ccc",
+          "3f02a787",
+          "00000000",
+          "3df73c9a",
+          "bf03f87d",
+          "bf592cb2",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "3f7d725b",
+          "80000000",
+          "3e1043ce",
+          "00000003",
+          "bd94bd75",
+          "bf5b5ccc",
+          "3f02a787",
+          "00000000",
+          "3df73c9a",
+          "bf03f87d",
+          "bf592cb2",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3df73c9a",
+          "bf03f87d",
+          "bf592cb2"
+        ],
+        "dirty_root": "01eb06a0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-21-51_f072144.state",
+      "state_sha256": "5bbf0603b336fe5860ef98ed49000074a292116d0ae3c7ef1e10ec4a6c9e6eaa",
+      "frame": 72144,
+      "definition": "armory_bgnd_spec_light",
+      "source_initial_euler_bits": [
+        "3ecccccd",
+        "40200000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f800000",
+        "3f3a9fbe",
+        "3e9cac09",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026402806,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcacad0",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde2e0",
+        "captured_generation": 4026402789,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3ecccc77",
+          "401ffffc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb0520",
+        "modelling_pointer": "01eb0530"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e"
+        ],
+        "dirty_root": "01eb0520",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-29-15_f096669.state",
+      "state_sha256": "c85438d9caf33b308237d79a5f95b8c82bbcf1fd5ffddce7abc49169ced5135a",
+      "frame": 96669,
+      "definition": "armory_char_ambient_light",
+      "source_initial_euler_bits": null,
+      "rgba_bits": [
+        "3e800000",
+        "3e6147ae",
+        "3e6147ae",
+        "00000000"
+      ],
+      "type": 2,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026341738,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "4049053f",
+          "00000000"
+        ],
+        "heading_y_bits": "4049053f"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009."
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-29-15_f096669.state",
+      "state_sha256": "c85438d9caf33b308237d79a5f95b8c82bbcf1fd5ffddce7abc49169ced5135a",
+      "frame": 96669,
+      "definition": "armory_char_light1",
+      "source_initial_euler_bits": [
+        "3f000000",
+        "4048f5c2",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f028f5c",
+        "3ef126e9",
+        "3ef126e9",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026341738,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "4049053f",
+          "00000000"
+        ],
+        "heading_y_bits": "4049053f"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde1b0",
+        "captured_generation": 4026341718,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3efffff9",
+          "4048f5bc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb05e0",
+        "modelling_pointer": "01eb05f0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf7fffeb",
+          "00000000",
+          "bad1b382",
+          "00000003",
+          "3a4911ea",
+          "3f60a980",
+          "bef5767b",
+          "00000000",
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3ab807ea",
+          "bef57690",
+          "bf60a96d"
+        ],
+        "dirty_root": "01eb05e0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-29-15_f096669.state",
+      "state_sha256": "c85438d9caf33b308237d79a5f95b8c82bbcf1fd5ffddce7abc49169ced5135a",
+      "frame": 96669,
+      "definition": "armory_char_light2",
+      "source_initial_euler_bits": [
+        "40266666",
+        "40400000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f000000",
+        "3ecccccd",
+        "3ecccccd",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026341738,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "4049053f",
+          "00000000"
+        ],
+        "heading_y_bits": "4049053f"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde080",
+        "captured_generation": 4026341716,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "40266653",
+          "40c4829d",
+          "00000000"
+        ],
+        "frame_pointer": "01eb06a0",
+        "modelling_pointer": "01eb06b0"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "3f7d6a16",
+          "80000000",
+          "3e112b81",
+          "00000003",
+          "bd95ac58",
+          "bf5b5ccc",
+          "3f02a343",
+          "00000000",
+          "3df8c9af",
+          "bf03f87d",
+          "bf59259c",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "3f7d6a16",
+          "80000000",
+          "3e112b81",
+          "00000003",
+          "bd95ac58",
+          "bf5b5ccc",
+          "3f02a343",
+          "00000000",
+          "3df8c9af",
+          "bf03f87d",
+          "bf59259c",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3df8c9af",
+          "bf03f87d",
+          "bf59259c"
+        ],
+        "dirty_root": "01eb06a0",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    },
+    {
+      "state_path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-29-15_f096669.state",
+      "state_sha256": "c85438d9caf33b308237d79a5f95b8c82bbcf1fd5ffddce7abc49169ced5135a",
+      "frame": 96669,
+      "definition": "armory_bgnd_spec_light",
+      "source_initial_euler_bits": [
+        "3ecccccd",
+        "40200000",
+        "00000000"
+      ],
+      "rgba_bits": [
+        "3f800000",
+        "3f3a9fbe",
+        "3e9cac09",
+        "3f800000"
+      ],
+      "type": 1,
+      "saved_light_flags_byte2": 0,
+      "source_player0_heading": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026341738,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "4049053f",
+          "00000000"
+        ],
+        "heading_y_bits": "4049053f"
+      },
+      "selected_by_BACKGROUND_mask": false,
+      "scope": "Actual source-record light owner snapshot; groups4/100 are excluded from BACKGROUNDmask1009.",
+      "game_object": {
+        "pointer": "00cde2e0",
+        "captured_generation": 4026341721,
+        "valid": true,
+        "object_tag": 0,
+        "source_owner_mask": "00000001",
+        "flags_byte0c": 18,
+        "produced_euler_xyz_bits": [
+          "3ecccc77",
+          "401ffffc",
+          "00000000"
+        ],
+        "frame_pointer": "01eb0520",
+        "modelling_pointer": "01eb0530"
+      },
+      "frame_state": {
+        "modelling_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_bits": [
+          "bf4d17b6",
+          "00000000",
+          "bf1935d6",
+          "00000003",
+          "3e6ea594",
+          "3f6bcae3",
+          "be9fbafe",
+          "00000000",
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "00000000"
+        ],
+        "world_at_bits": [
+          "3f0d1dd8",
+          "bec760d0",
+          "bf3ce74e"
+        ],
+        "dirty_root": "01eb0520",
+        "dirty_root_byte3": 15,
+        "source_1a7580_would_call_1a90b0": true,
+        "world_at_is_stored_snapshot_only": true
+      }
+    }
+  ],
+  "actual_background_context": {
+    "mode": 4,
+    "owner_mask": "1009",
+    "selected_groups": [
+      1,
+      8,
+      4096
+    ],
+    "all_selected_heads_empty_in_all_six_states": true
+  },
+  "source_context_receipt_sha256": "24a06a1e2b780325003659c54e2a2b9fb2d05b96d1b621d7624cae4e61f6b8c8",
+  "limits": [
+    "24 light probes are six sets of four owner observations, not24 independent source behaviors.",
+    "Every directional root has dirty lowbit set. Stored world-at must not be called fresh1D2670 output.",
+    "Mode7 creation and later FX remain unverified; no general default/absence assertion."
+  ]
+}

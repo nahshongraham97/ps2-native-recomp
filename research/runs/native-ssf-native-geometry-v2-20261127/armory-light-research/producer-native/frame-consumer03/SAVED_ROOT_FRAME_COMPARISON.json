@@ -1,0 +1,1532 @@
+{
+  "status": "SOURCE_ROOT_COPY_PROVED_SAVED_PROJECTION_NUMERIC_POLICIES_COMPARED",
+  "root_directional_probes": 18,
+  "records": [
+    {
+      "state": "quick_2026-11-08_17-29-12_f017793.state",
+      "state_sha256": "97c5701c799c00f763d5a30a87b17dfe07206762923c5882f69e99d64fb67b22",
+      "frame_number": 17793,
+      "definition": "armory_char_light1",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb05e0",
+      "parent": "00000000",
+      "root": "01eb05e0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3ab807ea",
+        "bef57690",
+        "bf60a96d"
+      ],
+      "saved_produced_euler_bits": [
+        "3efffff9",
+        "4048f5bc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807eb",
+            "bef57690",
+            "bf60a96e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3ab75751",
+            "bef57741",
+            "bf60a93d"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_17-29-12_f017793.state",
+      "state_sha256": "97c5701c799c00f763d5a30a87b17dfe07206762923c5882f69e99d64fb67b22",
+      "frame_number": 17793,
+      "definition": "armory_char_light2",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb06a0",
+      "parent": "00000000",
+      "root": "01eb06a0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3df839c7",
+        "bf03f87d",
+        "bf59282f"
+      ],
+      "saved_produced_euler_bits": [
+        "40266653",
+        "40c48544",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3df839ca",
+            "bf03f87d",
+            "bf59282f"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3df83759",
+            "bf03f827",
+            "bf59286e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "4026666c",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3df839c7",
+            "bf03f87d",
+            "bf59282f"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_17-29-12_f017793.state",
+      "state_sha256": "97c5701c799c00f763d5a30a87b17dfe07206762923c5882f69e99d64fb67b22",
+      "frame_number": 17793,
+      "definition": "armory_bgnd_spec_light",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb0520",
+      "parent": "00000000",
+      "root": "01eb0520",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3f0d1dd8",
+        "bec760d0",
+        "bf3ce74e"
+      ],
+      "saved_produced_euler_bits": [
+        "3ecccc77",
+        "401ffffc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dda",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3f0d1d78",
+            "bec76189",
+            "bf3ce766"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_18-28-12_f012355.state",
+      "state_sha256": "06bfc314031d653449b89a4b425de1aa2b095781d29818f8ae5d1cd94fc5a4ed",
+      "frame_number": 12355,
+      "definition": "armory_char_light1",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb05e0",
+      "parent": "00000000",
+      "root": "01eb05e0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3ab807ea",
+        "bef57690",
+        "bf60a96d"
+      ],
+      "saved_produced_euler_bits": [
+        "3efffff9",
+        "4048f5bc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807eb",
+            "bef57690",
+            "bf60a96e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3ab75751",
+            "bef57741",
+            "bf60a93d"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_18-28-12_f012355.state",
+      "state_sha256": "06bfc314031d653449b89a4b425de1aa2b095781d29818f8ae5d1cd94fc5a4ed",
+      "frame_number": 12355,
+      "definition": "armory_char_light2",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb06a0",
+      "parent": "00000000",
+      "root": "01eb06a0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3df73c9a",
+        "bf03f87d",
+        "bf592cb2"
+      ],
+      "saved_produced_euler_bits": [
+        "40266653",
+        "40c489ed",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3df73c9b",
+            "bf03f87d",
+            "bf592cb3"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3df73a2a",
+            "bf03f827",
+            "bf592cf1"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "4026666c",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3df73c9a",
+            "bf03f87d",
+            "bf592cb2"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_18-28-12_f012355.state",
+      "state_sha256": "06bfc314031d653449b89a4b425de1aa2b095781d29818f8ae5d1cd94fc5a4ed",
+      "frame_number": 12355,
+      "definition": "armory_bgnd_spec_light",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb0520",
+      "parent": "00000000",
+      "root": "01eb0520",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3f0d1dd8",
+        "bec760d0",
+        "bf3ce74e"
+      ],
+      "saved_produced_euler_bits": [
+        "3ecccc77",
+        "401ffffc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dda",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3f0d1d78",
+            "bec76189",
+            "bf3ce766"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-02-51_f008330.state",
+      "state_sha256": "292585f9ddafc0ddf18820a89f2ab9371039e23e9e197a2777b7ee197a1943c7",
+      "frame_number": 8330,
+      "definition": "armory_char_light1",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb05e0",
+      "parent": "00000000",
+      "root": "01eb05e0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3ab807ea",
+        "bef57690",
+        "bf60a96d"
+      ],
+      "saved_produced_euler_bits": [
+        "3efffff9",
+        "4048f5bc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807eb",
+            "bef57690",
+            "bf60a96e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3ab75751",
+            "bef57741",
+            "bf60a93d"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-02-51_f008330.state",
+      "state_sha256": "292585f9ddafc0ddf18820a89f2ab9371039e23e9e197a2777b7ee197a1943c7",
+      "frame_number": 8330,
+      "definition": "armory_char_light2",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb06a0",
+      "parent": "00000000",
+      "root": "01eb06a0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3df7a9e0",
+        "bf03f87d",
+        "bf592ac1"
+      ],
+      "saved_produced_euler_bits": [
+        "40266653",
+        "40c487ea",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3df7a9e1",
+            "bf03f87d",
+            "bf592ac1"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3df7a770",
+            "bf03f827",
+            "bf592b00"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "4026666c",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3df7a9e0",
+            "bf03f87d",
+            "bf592ac1"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-02-51_f008330.state",
+      "state_sha256": "292585f9ddafc0ddf18820a89f2ab9371039e23e9e197a2777b7ee197a1943c7",
+      "frame_number": 8330,
+      "definition": "armory_bgnd_spec_light",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb0520",
+      "parent": "00000000",
+      "root": "01eb0520",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3f0d1dd8",
+        "bec760d0",
+        "bf3ce74e"
+      ],
+      "saved_produced_euler_bits": [
+        "3ecccc77",
+        "401ffffc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dda",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3f0d1d78",
+            "bec76189",
+            "bf3ce766"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-13-16_f043759.state",
+      "state_sha256": "a9788058767e0a7d50c784a603079631d5c29c4f45fbac52b3c2a0f6827534d0",
+      "frame_number": 43759,
+      "definition": "armory_char_light1",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb05e0",
+      "parent": "00000000",
+      "root": "01eb05e0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3ab807ea",
+        "bef57690",
+        "bf60a96d"
+      ],
+      "saved_produced_euler_bits": [
+        "3efffff9",
+        "4048f5bc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807eb",
+            "bef57690",
+            "bf60a96e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3ab75751",
+            "bef57741",
+            "bf60a93d"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-13-16_f043759.state",
+      "state_sha256": "a9788058767e0a7d50c784a603079631d5c29c4f45fbac52b3c2a0f6827534d0",
+      "frame_number": 43759,
+      "definition": "armory_char_light2",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb06a0",
+      "parent": "00000000",
+      "root": "01eb06a0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3df73c9a",
+        "bf03f87d",
+        "bf592cb2"
+      ],
+      "saved_produced_euler_bits": [
+        "40266653",
+        "40c489ed",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3df73c9b",
+            "bf03f87d",
+            "bf592cb3"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3df73a2a",
+            "bf03f827",
+            "bf592cf1"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "4026666c",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3df73c9a",
+            "bf03f87d",
+            "bf592cb2"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-13-16_f043759.state",
+      "state_sha256": "a9788058767e0a7d50c784a603079631d5c29c4f45fbac52b3c2a0f6827534d0",
+      "frame_number": 43759,
+      "definition": "armory_bgnd_spec_light",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb0520",
+      "parent": "00000000",
+      "root": "01eb0520",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3f0d1dd8",
+        "bec760d0",
+        "bf3ce74e"
+      ],
+      "saved_produced_euler_bits": [
+        "3ecccc77",
+        "401ffffc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dda",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3f0d1d78",
+            "bec76189",
+            "bf3ce766"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-21-51_f072144.state",
+      "state_sha256": "5bbf0603b336fe5860ef98ed49000074a292116d0ae3c7ef1e10ec4a6c9e6eaa",
+      "frame_number": 72144,
+      "definition": "armory_char_light1",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb05e0",
+      "parent": "00000000",
+      "root": "01eb05e0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3ab807ea",
+        "bef57690",
+        "bf60a96d"
+      ],
+      "saved_produced_euler_bits": [
+        "3efffff9",
+        "4048f5bc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807eb",
+            "bef57690",
+            "bf60a96e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3ab75751",
+            "bef57741",
+            "bf60a93d"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-21-51_f072144.state",
+      "state_sha256": "5bbf0603b336fe5860ef98ed49000074a292116d0ae3c7ef1e10ec4a6c9e6eaa",
+      "frame_number": 72144,
+      "definition": "armory_char_light2",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb06a0",
+      "parent": "00000000",
+      "root": "01eb06a0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3df73c9a",
+        "bf03f87d",
+        "bf592cb2"
+      ],
+      "saved_produced_euler_bits": [
+        "40266653",
+        "40c489ed",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3df73c9b",
+            "bf03f87d",
+            "bf592cb3"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3df73a2a",
+            "bf03f827",
+            "bf592cf1"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "4026666c",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3df73c9a",
+            "bf03f87d",
+            "bf592cb2"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-21-51_f072144.state",
+      "state_sha256": "5bbf0603b336fe5860ef98ed49000074a292116d0ae3c7ef1e10ec4a6c9e6eaa",
+      "frame_number": 72144,
+      "definition": "armory_bgnd_spec_light",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb0520",
+      "parent": "00000000",
+      "root": "01eb0520",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3f0d1dd8",
+        "bec760d0",
+        "bf3ce74e"
+      ],
+      "saved_produced_euler_bits": [
+        "3ecccc77",
+        "401ffffc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dda",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3f0d1d78",
+            "bec76189",
+            "bf3ce766"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-29-15_f096669.state",
+      "state_sha256": "c85438d9caf33b308237d79a5f95b8c82bbcf1fd5ffddce7abc49169ced5135a",
+      "frame_number": 96669,
+      "definition": "armory_char_light1",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb05e0",
+      "parent": "00000000",
+      "root": "01eb05e0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3ab807ea",
+        "bef57690",
+        "bf60a96d"
+      ],
+      "saved_produced_euler_bits": [
+        "3efffff9",
+        "4048f5bc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807eb",
+            "bef57690",
+            "bf60a96e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3ab75751",
+            "bef57741",
+            "bf60a93d"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3efffffa",
+            "4048f5bd",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": false
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-29-15_f096669.state",
+      "state_sha256": "c85438d9caf33b308237d79a5f95b8c82bbcf1fd5ffddce7abc49169ced5135a",
+      "frame_number": 96669,
+      "definition": "armory_char_light2",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb06a0",
+      "parent": "00000000",
+      "root": "01eb06a0",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3df8c9af",
+        "bf03f87d",
+        "bf59259c"
+      ],
+      "saved_produced_euler_bits": [
+        "40266653",
+        "40c4829d",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3df8c9b1",
+            "bf03f87d",
+            "bf59259d"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3df8c73f",
+            "bf03f827",
+            "bf5925db"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "4026666c",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3df8c9af",
+            "bf03f87d",
+            "bf59259c"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "40266653",
+            "403ffffb",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": null
+        }
+      ]
+    },
+    {
+      "state": "quick_2026-11-08_19-29-15_f096669.state",
+      "state_sha256": "c85438d9caf33b308237d79a5f95b8c82bbcf1fd5ffddce7abc49169ced5135a",
+      "frame_number": 96669,
+      "definition": "armory_bgnd_spec_light",
+      "saved_RAM_code_all_listed_original_words_match": [
+        "00128140",
+        "0013c540",
+        "00157c10",
+        "001a7100",
+        "001a71d0",
+        "001a7510",
+        "001a7580",
+        "001a90b0",
+        "001d2670",
+        "0026dd20"
+      ],
+      "frame": "01eb0520",
+      "parent": "00000000",
+      "root": "01eb0520",
+      "child": "00000000",
+      "root_flags_before": 15,
+      "root_flags_after_1a90b0": 10,
+      "copy_exactly_bytes": 64,
+      "fresh_world_equals_model_bytes": true,
+      "dirty_stored_world_already_equals_modelling": true,
+      "fresh_world_at_bits": [
+        "3f0d1dd8",
+        "bec760d0",
+        "bf3ce74e"
+      ],
+      "saved_produced_euler_bits": [
+        "3ecccc77",
+        "401ffffc",
+        "00000000"
+      ],
+      "numeric_policy_comparisons": [
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dda",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+          "candidate_at_bits": [
+            "3f0d1d78",
+            "bec76189",
+            "bf3ce766"
+          ],
+          "exact_match_modelling_at": false,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        },
+        {
+          "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+          "candidate_at_bits": [
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "exact_match_modelling_at": true,
+          "produced_initial_euler_bits": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000"
+          ],
+          "fixed_record_produced_euler_matches": true
+        }
+      ]
+    }
+  ],
+  "implementation_policy_source": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\fpu.hpp",
+    "sha256": "c318a2e548f8b8473719c4cde9b414980c75ca53ac9ec52781b72c1792099c5c",
+    "scope": "Only integerfp::mul/add finite scalar policy cloned for offline comparison; not a new instruction interpreter or original hardware authority."
+  },
+  "context_result_sha256": "24a06a1e2b780325003659c54e2a2b9fb2d05b96d1b621d7624cae4e61f6b8c8",
+  "word_receipt_sha256": "84b13c05d3a5b122dcdf8db1e0bab84f19c70ffb2c1fb18bdcecffc0aa26bfc2",
+  "numeric_limits": [
+    "Copy projection is source dataflow, not execution of original code.",
+    "Host binary32 policies are explicitly labelled candidates. Matching these finite observed samples does not prove all EE CVT/MUL/ADD edge behavior.",
+    "No parented frame composition, subtree updates, original-VU/oracle execution or wholefunction-equivalence claim."
+  ],
+  "oracle_runs": 0,
+  "state_mutations": 0
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "mkar.armory.source-raster.contract.v1",
+  "status": "BOUNDED_SOURCE_SEMANTICS_TYPED_NATIVE_OPT_IN",
+  "word_joins": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\WORD_JOIN_RECEIPT.json",
+    "bytes": 122017,
+    "sha256": "be1df4237877f6bc4613a4ff706dd808df55e365fd3ca1c34bf6ba36fab747bf"
+  },
+  "depth_pairs": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\DEPTH_SOURCE_PAIR_JOINS.json",
+    "bytes": 10004,
+    "sha256": "851db113721fbb2dfe274cdb01741956958d7bfed55ebb44aeaf1d0dd0a93f89"
+  },
+  "vectors": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\SOURCE_RASTER_VECTORS.json",
+    "bytes": 6101,
+    "sha256": "ce7a8936f5864bb98dc0c3ddf974c09380527461fd3820136f2bcff91a748f49"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\derive_source_raster_contract.py",
+    "bytes": 11772,
+    "sha256": "03e44084bf45b98efd5b69403a17ab7bdf5660f6583bd9e75e7be94428170186"
+  },
+  "frozen_checkpoint": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\WORD_JOIN_RECEIPT.json",
+    "bytes": 104826,
+    "sha256": "d1b01dafcecc13a4d33b1359f3807927c65a9a0c1da445779f6f8bba8012bac6"
+  },
+  "authentic_profile": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile-selection-02\\ASSET_PROFILE.txt",
+    "bytes": 16181,
+    "sha256": "26124bebae538aa969522e32bf7e1201145cc9e182063fe45ec6ef31d169b5f8"
+  },
+  "authentic_profile_receipt": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile-selection-02\\ASSET_PROFILE_RECEIPT.json",
+    "bytes": 4188,
+    "sha256": "eb93e9dabe994170707a5eb1cf966e8c9c31baf34c69f34e9b7c7c7222ef9d69"
+  },
+  "matching": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\matching-small-01\\RESULT.json",
+    "bytes": 41766,
+    "sha256": "595db48729f2de5d7e29a1bdce35ad4b2c495cb570adb8b9931ccc80f36d1a88"
+  },
+  "native_sources": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\NATIVE_SOURCE_FREEZE.json",
+    "bytes": 2023,
+    "sha256": "30c3b05267570c2eaba331275446442cb97715d41aa5f25adbb988c67f33a70d"
+  },
+  "build_log": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-build01.log",
+    "bytes": 1405,
+    "sha256": "13d760beee6973e78fbab2b630bce54ce9c88ac62bccb07cdfa4c087b0ec9d4e"
+  },
+  "producer_chains": {
+    "pass": "126940 enables depth test/write, selects blend5/6, calls21F840 FRAME alpha mask before1816E0/31CE60 deferred object dispatch.",
+    "alpha_default": "1B81F0\u2192100B28 creates depth GEQUAL.1B904C OR101B yields TEST5101B:ATE,alphaGEQUAL1,AFAIL framebuffer_only,depthGEQUAL.1AF0E0 comparison setter can later clearAFAIL; no universal KEEP assumption.",
+    "texture": "3015E0\u2192229180\u2192229420(low16 header+0C)\u21921A87F0\u2192standard slot4.1A6C30 installs69F2D8;1B9CF0 request11/1B7060 uses table5A4098{4,1B34C0};1B34C0 calls1B1790. Nonzero type4 format stores ((flags>>8)&9F)|((flags&6000)>>8) to raster+23. Accepted22504 yields25;31AAD0 lowNibble5 enablesATE andABE.",
+    "live_material": "31AAD0 reads actual materialRGBA; ABE=(materialAlpha!=255)||textureAlpha. Native factory observes actual material every draw. Native source texture identity is pinned; replacement requires fresh source classification.",
+    "bias": "213620 registers materialplugin atDAT64C604;2136D0 version>3 reads serialized float toplugin+C and nextfloat toplugin+10. Authenticated137 records sixthword0 ->scalar_10=+0.31B080 zero branch uploads q981.z=0. Nonzero bias refuses.",
+    "depth": "1A4F00 perspective reciprocal endpoints yields S>0 from original device endpoints65535/0.1C10B0 copies camera+8C/+90 to6A4B78/+88.3337D0 uploads q1015.z/q1016.z;5818D0 source formula S/z+B+materialbias decreases with finite positive camera z. Native normalized perspective increases withz; inclusive source GEQUAL corresponds LEQUAL forzero/commonbias.",
+    "descriptor": "13BD00 initializes byte9flags0,type42,blend+2C0 for actualB1/B2atomicflags.13BB60 attachesdescriptoratomicplugin+8.31D7B0 reads actual runtime descriptor overrides. Constructor proof does not prove later script mutations absent.",
+    "clump_owner": "301840 calls13F440;301850 readsDAT64C5F4;301868addsclump;301870stores returned owner. Thus301700 BACKGROUND returnedowner is sameclumpplugin owner read31CE60; peer151DC0 original callarguments andMKO reloc proof establish actualmask1009, notatomicpluginzeros."
+  },
+  "typed_candidate": {
+    "depth_test": true,
+    "depth_write": true,
+    "depth_comparison": "less_or_equal",
+    "write_alpha": false,
+    "blend": "live material alpha!=255 OR source texture alpha ? source_over : opaque",
+    "alpha_test": "source texture alpha ? greater_equal_one : disabled",
+    "source_texture_alpha": "rgba for admitted22504",
+    "projection": "native normalized perspective finite0<near<far; source device range is proof metadata only",
+    "material_bias": "zero only",
+    "descriptor": "explicit typed snapshot with all unsupported overrides inactive"
+  },
+  "open_limits": [
+    "Actual owned descriptor snapshot after all later MKO/script mutations must be supplied by source owner; native opt-in does not autoadmit absent config.",
+    "Whole pass ordering and external mutations after inherited baseline remain explicit caller binding obligations.",
+    "Source texture supportedPAL4 producer vector is not a new PAL4 native decoder admission.",
+    "No original VU execution comparisons; no wholefunction/game equivalence, no ledger/native ownership credit.",
+    "Exact GS quantization/filtering/interpolation and unordered/equal-bin pixel cases remain OPEN."
+  ],
+  "matching_summary": {
+    "builds": 6,
+    "complete_function_comparisons": 18,
+    "byte_exact": 0,
+    "mismatch": 18,
+    "refused": 0,
+    "historical_helper_placement_refusals": 12,
+    "historical_light_uploader_byte_exact": "0/6",
+    "interior_normal_block": "not a standalone function; matching not applicable"
+  },
+  "retained_failed_hypotheses": [
+    "Static callback pair first asserted at5A4068; corrected5A4098 by originaltable and failed join assertion retained.",
+    "Initial viewport inspection opened UVkey1810... orientation. Actualbase5818D0 key92A... is used for selected originalpair joins; commonprolog alone is not kernel proof.",
+    "Temporary application passes can leave AFAILKEEP; source initialization hasFB_ONLY. No guessed universal default."
+  ],
+  "live_owned_process_handles": [],
+  "native_factory_vectors": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-factory-vectors01\\RESULT.json",
+    "bytes": 3146,
+    "sha256": "c94a8526880d58c492ba7ec6404f378f06a18c57d85e12043acb98e0ff03c4e9"
+  },
+  "native_factory_vectors_summary": {
+    "status": "PASS",
+    "vectors": 23,
+    "library_before_after_unchanged": true,
+    "original_program_comparisons": 0
+  },
+  "native_implementation_scope": "Seven assigned files only; source raster explicit opt-in, existingTEST defaults retained. No nativecredit or gameplayowner admission. Other sharedtree changes belong to root."
+}

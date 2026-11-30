@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "address": "00150f30",
+      "bytes": "049f8527",
+      "instruction": "addiu a1,gp,-0x60fc",
+      "comment": null
+    },
+    {
+      "address": "00150f34",
+      "bytes": "50a00408",
+      "instruction": "j 0x00128140",
+      "comment": null
+    },
+    {
+      "address": "00150f38",
+      "bytes": "2d300000",
+      "instruction": "_move a2,zero",
+      "comment": null
+    }
+  ],
+  "offset": 0,
+  "limit": 2000,
+  "total": 3,
+  "has_more": false
+}

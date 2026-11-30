@@ -4,6 +4,7 @@
 #include "mka/retail_renderer_world.hpp"
 #include "mka/retail_scene_archive.hpp"
 #include "mka/retail_scene_resources.hpp"
+#include "mka/retail_scene_light_owners.hpp"
 #include <array>
 #include <cstdint>
 #include <memory>
@@ -13,6 +14,13 @@
 namespace mka::retail {
 
 class NativeProductionDisplayService;
+
+struct RetailFirstSceneLightingRequest {
+    std::string resource_key;
+    std::uint64_t first_world_light_id{1};
+    std::vector<RetailSceneCommonLightGroupBinding> common_groups;
+    RetailSceneLightOwnerBindings bindings;
+};
 
 struct RetailFirstSceneConfig {
     std::string txd_resource_key{"scene/first.txd"};
@@ -33,6 +41,9 @@ struct RetailFirstSceneConfig {
     // Explicit source selection; never a fallback search or guessed SEC layout.
     std::optional<RetailArchiveSceneStreams> archive_streams;
     std::optional<RetailSsfSceneSelection> ssf_scene;
+    // Explicit native asset and proved owner bindings. Never a fallback or
+    // inferred empty common group. Scene-yield continuation remains separate.
+    std::optional<RetailFirstSceneLightingRequest> lighting;
     std::optional<RetailHudSubmission> hud;
     bool diagnostic_headless_without_display{false};
 };
@@ -51,6 +62,7 @@ struct NativeRetailSceneOwners {
     std::shared_ptr<NativeProductionDisplayService> display;
     std::shared_ptr<video::NativeMovieGpuRetirementOwner> gpu_retirement;
     std::unique_ptr<RetailSceneResources> stream_resources;
+    std::shared_ptr<NativeRetailSceneLightOwners> lights;
     std::optional<RetailCameraInit180ED0Result> camera_init;
     RetailSceneStreamLoadResult stream_result{};
     // Retain source morph/material/texture metadata with the live scene. These

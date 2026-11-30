@@ -1,0 +1,168 @@
+{
+  "status": "PASS_DIAGNOSTIC_NATIVE_PRODUCER_COMPONENT; RETAIL_DRAW_ADMISSION_OPEN",
+  "head": "c794e29091276449458964bfb93f65203f980ed8",
+  "dirty_source": true,
+  "source_snapshot": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\baseline-03\\SOURCES_BEFORE.json",
+    "sha256": "529e79dc1d4cd9284e459beaf44dfaaeabb8f9079c4d14f81e3f9eb57f652fc5",
+    "bytes": 125456
+  },
+  "build": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-producer-build03.log",
+    "sha256": "c56ee52aa5401f3c4f577955f41c20f6908ed3a70b51c4994492eba6e036f7ee",
+    "bytes": 1261
+  },
+  "gpu_fixture_build": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-producer-build04.log",
+    "sha256": "8363c30900579fe94eebd783ebe5bb3ee478252644bada27ebe9889fa6d5fba5",
+    "bytes": 407
+  },
+  "configuration": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\CMakeCache.txt",
+    "sha256": "7e57038b100852bcdccaed9000600ef0504a79816e47ea57dd24b81ef6adfadb",
+    "bytes": 20156
+  },
+  "compile_recipes": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\final-producer-recipes.log",
+    "sha256": "f7ff1f128a81e09f6697752b1825a4360c9f069a737b2d4e54db7d131112f440",
+    "bytes": 284114
+  },
+  "measured": {
+    "asset_checks": 743,
+    "asset_allocation_cuts": 9,
+    "raster_vectors": 23,
+    "owner_allocation_cuts": 19,
+    "frame_checks": 362,
+    "frame_saved_AT_observations": 18,
+    "unique_frame_normalized_inputs": 6,
+    "fixed_initial_Euler_observations": 12,
+    "unique_fixed_authored_inputs": 2,
+    "gpu_checks": 6234,
+    "background_depth_pixels": 42,
+    "isolated_spec_changed_pixels": 42,
+    "successful_frames": 5
+  },
+  "device": "SOURCE_LIGHT_GPU_DEVICE vendor=ATI Technologies Inc. renderer=AMD Radeon RX 6800 XT version=4.6.0 Compatibility Profile Context 26.11.2.261112 pixel_format_flags=32805",
+  "binaries": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_scene_lighting.exe",
+      "sha256": "5b2ddfcfb35c00ed78ff963e908896158a54093a42d0a54e281e5f23b654aded",
+      "bytes": 1590272
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_source_raster.exe",
+      "sha256": "a86677775102f5b6a9ee80cba8b5e4fde8e7d9f801483730898f6f6ee84e0eb5",
+      "bytes": 71168
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_scene_light_owners.exe",
+      "sha256": "7b91236740e99c489a5121e0a2f4403aac00b725d3ec8759a18af4a4246edb2c",
+      "bytes": 3994624
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_directional_light_frame.exe",
+      "sha256": "71d6bb8b6bd93e05dc5bcf39ee57d99c526f91fac4848688a6bdb9fd420e62d1",
+      "bytes": 768512
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_light_producers_gpu.exe",
+      "sha256": "ca9f309d3b22547481479b9aa3ae0294020040f7a46378acedf5b7ff54fa2e08",
+      "bytes": 4409856
+    }
+  ],
+  "run_logs": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-asset-final-run.log",
+      "sha256": "3e5d9d7d6b579c4c0feb830af13c21e4488b10385c0cb11b6b6cca9db2db5785",
+      "bytes": 170
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-raster-final-run.log",
+      "sha256": "3d9f390c5c1f05f73e15ea942b952d57fbee62d4a11f5c6941ed4140ea8e444c",
+      "bytes": 108
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-light-owners-run03.log",
+      "sha256": "dd3d1b6ea7d4d469908e6c673c8cf5682f44f55348ae4fc7ba19aaaed8a93172",
+      "bytes": 164
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-light-frame-run03.log",
+      "sha256": "fe33129d6247ceccc0870d04a774894d8e4c3349ea5f5c9d22a40826530070cd",
+      "bytes": 131
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-light-gpu-run04.log",
+      "sha256": "30bb2773d436e6114dca7722d39aae23fe4fd87b2691e2070310d0068ba9219a",
+      "bytes": 353
+    }
+  ],
+  "input_resource": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01\\armory.lit",
+    "sha256": "c8365d1faed8cacd86ca0ee92f810e2bff348e65bc452af2ae958d259ae7cf0c",
+    "bytes": 551
+  },
+  "gpu_captures": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-producer-run04\\authentic-background.depth",
+      "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e",
+      "bytes": 12288
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-producer-run04\\authentic-background.rgba",
+      "sha256": "0058eec1d1bc989996841e31d6fb62d99a6b3e26c854f9604e2d010dc9439be3",
+      "bytes": 12288
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-producer-run04\\scoped-authored-spec-control.depth",
+      "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e",
+      "bytes": 12288
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-producer-run04\\scoped-authored-spec-control.rgba",
+      "sha256": "86c2ffbf938dede241747da72b4b22f3c7307f6310e9be3217068588c4f7e24f",
+      "bytes": 12288
+    }
+  ],
+  "argv_gpu": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_light_producers_gpu.exe",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-producer-run04"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-retail-light-producers-20261130",
+  "audio": "NONE_NO_AUDIO_ENDPOINT",
+  "oracle_runs": 0,
+  "native_credit_added": 0,
+  "source_derived_scope": "Source-derived native data/owners and bounded math/raster component through225D40/Main/125D60. Authentic geometry is drawn with explicit diagnostic placement and visibility; this is not a reproduced retail frame or actual drawn5818D0 admission.",
+  "limits": [
+    "All6 saved B1/B2 atomics have render bit4 clear. Native fixture explicitly forces visibility. Actual wall-hider/task entry, later visibility, queue ordering and inherited per-pass raster state remain OPEN.",
+    "Source-corresponding native player/tick/scene-yield production bindings remain unbound; GPU fixture supplies observed player state and manual continuation.",
+    "Mode7 factory clones, general numeric/hardware equivalence, skinned/point/ID138/activeUV and full scene/gameplay remain OPEN.",
+    "Six mode4 snapshots establish only bounded common-group context;18 AT observations contain6 unique normalized triples.",
+    "GPU geometry/camera placement is explicit component placement, not the recovered first-scene camera.",
+    "Source group100 selection is a separate control; authentic BACKGROUND keeps mask1009.",
+    "No whole-function or ownership/transform/native admission from these component checks."
+  ],
+  "preserved_failed_attempts": [
+    "Reporting wrapper initially assumed optional compile_commands.json existed. No component result changed; actual Ninja command recipes are now explicitly pinned instead.",
+    "Asset run01 expected zero consumed ambient mask instead of retained authored3; only expectation corrected, asset unchanged.",
+    "Owner run02 reset only public Session pointer; game_record_reset retained Session. Corrected fixture removes both and asserts expiration. No refusal gate relaxed.",
+    "First GPU fixture restored assumed white rather than observed source material. Its isolated spec-change claim is withdrawn; run04 restores actual source color and repeats the isolated comparison.",
+    "Ordinary host-nearest frame arithmetic fails saved-bit comparisons; explicit bounded integer policy is not general original hardware equivalence.",
+    "Pre-fix callback/closed-controller/ID-reuse source snapshots and private debug loader failure are retained.",
+    "Constructor queue key42 was not the observed key: saved descriptors use56. This is ordering metadata, not a proved light type or active draw. A matching conditional wall-hider command was found, but its actual invocation is not established.",
+    "Falsifier preflight01 refused an escaped JSON output marker before any mutants ran. Only checker metadata changed; all fixture assertions stayed unchanged."
+  ],
+  "forced_visibility": true,
+  "retail_draw_equivalence": "NOT_ESTABLISHED",
+  "saved_raster_context": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\RESULT.json",
+    "sha256": "424cbf7d1aa06056898b913952d6f4c04cf31477074d1ded1392bed777b3646e",
+    "bytes": 41695
+  },
+  "wall_hider_command": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-queuekey02\\MKO_QUEUEKEY_COMMAND_RECEIPT.json",
+    "sha256": "311797313da8deeba560ac194c187c605e9c8d00846bbf5f3e5a85d0133543cf",
+    "bytes": 11320
+  }
+}

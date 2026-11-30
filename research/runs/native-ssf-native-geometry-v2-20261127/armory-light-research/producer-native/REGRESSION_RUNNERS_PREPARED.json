@@ -1,0 +1,38 @@
+{
+  "status": "PREPARED_ONLY_NOT_EXECUTED_AWAITING_FINAL_SOURCE_FREEZE",
+  "runners": [
+    {
+      "original": "D:\\Codex\\work\\mkar-material-light-20261130\\baseline-03\\run_baseline.py",
+      "original_sha256": "9969b5b9a57f82549ed9691422b7dafef1cacbfa21c3e402896d5c78d003cd1f",
+      "prepared": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\baseline-01\\run_baseline.py",
+      "prepared_sha256": "d52df80a022b755dc7876b0f0e3779712c210746262b29116ae15879ff6cd4f8",
+      "diff": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\run_baseline.prepared.diff",
+      "syntax_AST_parse": "PASS"
+    },
+    {
+      "original": "D:\\Codex\\work\\mkar-material-light-20261130\\refresh_prototypes03.py",
+      "original_sha256": "cc730d6c7bd6533d45a5e0cff91ad52ec0c23eafcbead08e1b64beedda4d334d",
+      "prepared": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\refresh_prototypes01.py",
+      "prepared_sha256": "f2438d9cc9ae0cb8fffa6767058df2b7d79df6bbc72d3c5eb808605d407dfa30",
+      "diff": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\refresh_prototypes01.prepared.diff",
+      "syntax_AST_parse": "PASS"
+    }
+  ],
+  "baseline_target_count": 59,
+  "baseline_variant_count": 65,
+  "original_invocation_plan": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\oracle-telemetry\\compiler-feasibility-01\\refinement-15\\native-baseline\\PLAN.json",
+    "sha256": "1beaaacb49a3bcf78d85f9c773feed018a13d1086f05e8f99ee4fde2655cf08a"
+  },
+  "build": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build",
+  "baseline_output": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\baseline-01",
+  "prototype_output": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\prototype-refresh-01",
+  "baseline_has_run_plan": false,
+  "prototype_output_exists": false,
+  "ledger_edits": false,
+  "oracle_runs": 0,
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\prepare_regression_runners.py",
+    "sha256": "83d77c1b5fb5d06194c769483016775085682cd774da39c9c5f282e16c19a1bc"
+  }
+}

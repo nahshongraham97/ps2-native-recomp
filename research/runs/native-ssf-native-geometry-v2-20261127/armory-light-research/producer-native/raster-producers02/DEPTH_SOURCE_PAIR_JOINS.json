@@ -1,0 +1,343 @@
+{
+  "schema": "mkar.armory.depth.selected-original-pairs.v1",
+  "source_packet": "005818D0",
+  "key": "92A9722D25A99A40",
+  "packet_sha256": "e586c8491fe21736917a89fc4b133abb038e5c047ba8bda0155de31df09d348d",
+  "image_sha256": "6d61ac69b3748058aa07c64d685da354e9abb4319c14cdf3e65c34268a4a8663",
+  "uploads": [
+    {
+      "vu_start": "0000",
+      "end_exclusive": "0800",
+      "payload_sha256": "4a9f4f66724b593700027eba98288e83ec010fa3e84c87a1953933475a453db6"
+    },
+    {
+      "vu_start": "0800",
+      "end_exclusive": "1000",
+      "payload_sha256": "b293076a73b00f0b6302e2bd8c7b514e1a35e48946d110012da98cb9421f9975"
+    },
+    {
+      "vu_start": "1000",
+      "end_exclusive": "1800",
+      "payload_sha256": "b6593c4ee0aa5bbbea79886fe0f6756c9287fe8ce4025509282a8d9f671877aa"
+    },
+    {
+      "vu_start": "1800",
+      "end_exclusive": "2000",
+      "payload_sha256": "d12d70c34da69a3ee5ba0a938ae3551b1587c71638fe5306bf3855c7fab55140"
+    },
+    {
+      "vu_start": "2000",
+      "end_exclusive": "2800",
+      "payload_sha256": "398072e7dbecee6ca79c53af463404c815c8d344b1804ce147da2fbcca790141"
+    },
+    {
+      "vu_start": "2800",
+      "end_exclusive": "2FF8",
+      "payload_sha256": "9170045080ec4dc5f84fb5a24e2e7b3ab528c417f4d959cc30c3aa8774fb07e7"
+    }
+  ],
+  "selected_pairs": [
+    {
+      "vu_pc": "0008",
+      "elf_vma": "005818E8",
+      "file_offset": 4725224,
+      "original_pair_sha256": "746e2535327c945c1a37d12e93b152f122bed4b279fb80eb0b33794076f5828d",
+      "upper_fields": {
+        "mask": 2,
+        "ft": 0,
+        "fs": 0,
+        "fd": 5,
+        "opcode6": 3,
+        "special_index": null
+      },
+      "source_meaning": "ADDw.z vf5,vf0,vf0 -> vf5.z=1"
+    },
+    {
+      "vu_pc": "0020",
+      "elf_vma": "00581900",
+      "file_offset": 4725248,
+      "original_pair_sha256": "b04588cded18aa040e9b151a44e1b1405967646925b1ab92f5ef8af6830dcce8",
+      "upper_fields": {
+        "mask": 1,
+        "ft": 4,
+        "fs": 0,
+        "fd": 2,
+        "opcode6": 26,
+        "special_index": null
+      },
+      "source_meaning": "MULz.w vf2,vf0,vf4 -> matrix right.z to vf2.w"
+    },
+    {
+      "vu_pc": "0028",
+      "elf_vma": "00581908",
+      "file_offset": 4725256,
+      "original_pair_sha256": "49dbcba6699057e388fb9c875235a76d393936be3430ea6c4b04ce75dcd29512",
+      "upper_fields": {
+        "mask": 1,
+        "ft": 2,
+        "fs": 0,
+        "fd": 3,
+        "opcode6": 26,
+        "special_index": null
+      },
+      "source_meaning": "MULz.w vf3,vf0,vf2 -> matrix up.z to vf3.w"
+    },
+    {
+      "vu_pc": "0030",
+      "elf_vma": "00581910",
+      "file_offset": 4725264,
+      "original_pair_sha256": "188c9afdfa7e17f4b8715f89852aa069488c711bd61e67fb5353302a080ba1a6",
+      "upper_fields": {
+        "mask": 1,
+        "ft": 6,
+        "fs": 0,
+        "fd": 4,
+        "opcode6": 26,
+        "special_index": null
+      },
+      "source_meaning": "MULz.w vf4,vf0,vf6 -> matrix at.z to vf4.w"
+    },
+    {
+      "vu_pc": "0040",
+      "elf_vma": "00581920",
+      "file_offset": 4725280,
+      "original_pair_sha256": "fe63c0b237c75c734992ee8c9efc370530c898db5566d03050048b601337b690",
+      "upper_fields": {
+        "mask": 1,
+        "ft": 3,
+        "fs": 0,
+        "fd": 5,
+        "opcode6": 26,
+        "special_index": null
+      },
+      "source_meaning": "MULz.w vf5,vf0,vf3 -> matrix position.z to vf5.w"
+    },
+    {
+      "vu_pc": "0048",
+      "elf_vma": "00581928",
+      "file_offset": 4725288,
+      "original_pair_sha256": "ba19a3fd5f33130ea674ef8541110451f806cae8e9268d1983acb14b3d641340",
+      "upper_fields": {
+        "mask": 1,
+        "ft": 0,
+        "fs": 2,
+        "fd": 20,
+        "opcode6": 30,
+        "special_index": null
+      },
+      "source_meaning": "lower LQ.xyz vf13,1015(vi0) -> scale.z"
+    },
+    {
+      "vu_pc": "0150",
+      "elf_vma": "00581A30",
+      "file_offset": 4725552,
+      "original_pair_sha256": "0ab16779633ccdf1675fa1e5d8993a18a2502247a92a5ce6bb0b9e56ee4f0272",
+      "upper_fields": {
+        "mask": 14,
+        "ft": 13,
+        "fs": 5,
+        "fd": 5,
+        "opcode6": 42,
+        "special_index": null
+      },
+      "source_meaning": "MUL.xyz vf5,vf5,vf13 -> vf5.z=S"
+    },
+    {
+      "vu_pc": "0168",
+      "elf_vma": "00581A48",
+      "file_offset": 4725576,
+      "original_pair_sha256": "05bc9678b10a86085bef39371fe39f07e1e8f2f15e999b216e947ac25b5bf0d3",
+      "upper_fields": {
+        "mask": 15,
+        "ft": 19,
+        "fs": 1,
+        "fd": 19,
+        "opcode6": 40,
+        "special_index": null
+      },
+      "source_meaning": "ADD.xyzw vf19,vf1,vf19 -> vf19.z=B+q981.z bias"
+    },
+    {
+      "vu_pc": "0170",
+      "elf_vma": "00581A50",
+      "file_offset": 4725584,
+      "original_pair_sha256": "cee040e0d970b143a20af6545244f43d396059d93320ff57db7f018cb66c41d4",
+      "upper_fields": {
+        "mask": 14,
+        "ft": 12,
+        "fs": 6,
+        "fd": 6,
+        "opcode6": 26,
+        "special_index": null
+      },
+      "source_meaning": "lower MOVE.z vf4,vf0 -> zero matrix at contribution to numerator.z"
+    },
+    {
+      "vu_pc": "0178",
+      "elf_vma": "00581A58",
+      "file_offset": 4725592,
+      "original_pair_sha256": "afe1774b868fe11bd32a5a1f97af119277b912847521ea3b665a255b74dff511",
+      "upper_fields": {
+        "mask": 14,
+        "ft": 12,
+        "fs": 7,
+        "fd": 7,
+        "opcode6": 26,
+        "special_index": null
+      },
+      "source_meaning": "lower MOVE.z vf2,vf0 -> zero matrix right contribution to numerator.z"
+    },
+    {
+      "vu_pc": "0FD0",
+      "elf_vma": "005828B8",
+      "file_offset": 4729272,
+      "original_pair_sha256": "52a579671148c0b8f31c6d32dd7f9d027a1d3040452100efa85229a3bc924119",
+      "upper_fields": {
+        "mask": 15,
+        "ft": 0,
+        "fs": 5,
+        "fd": 6,
+        "opcode6": 63,
+        "special_index": 27
+      },
+      "source_meaning": "MULAw.xyzw ACC,vf5,vf0 -> numerator.z=S"
+    },
+    {
+      "vu_pc": "0FE8",
+      "elf_vma": "005828D0",
+      "file_offset": 4729296,
+      "original_pair_sha256": "90699dbc2fd8eec4f4b2c56f70fe943ce8fe28a2d98888f3544663b6ecb57e7a",
+      "upper_fields": {
+        "mask": 13,
+        "ft": 26,
+        "fs": 3,
+        "fd": 2,
+        "opcode6": 61,
+        "special_index": 9
+      },
+      "source_meaning": "MADDAy.xyw ACC,vf3,vf26 -> z unchanged; w adds up.z*y"
+    },
+    {
+      "vu_pc": "0FF0",
+      "elf_vma": "005828D8",
+      "file_offset": 4729304,
+      "original_pair_sha256": "a1517630d9fbfdc64cb8afbcd005d4b62e6f85c0f043f0418ffbc6ee70700b4f",
+      "upper_fields": {
+        "mask": 15,
+        "ft": 26,
+        "fs": 4,
+        "fd": 2,
+        "opcode6": 62,
+        "special_index": 10
+      },
+      "source_meaning": "MADDAz.xyzw ACC,vf4,vf26 -> w adds at.z*z"
+    },
+    {
+      "vu_pc": "0FF8",
+      "elf_vma": "005828E0",
+      "file_offset": 4729312,
+      "original_pair_sha256": "113297cdb7a1ef725df46625d501e3fa2041a85e8132e0c585d38caa0d83af78",
+      "upper_fields": {
+        "mask": 15,
+        "ft": 26,
+        "fs": 2,
+        "fd": 25,
+        "opcode6": 8,
+        "special_index": null
+      },
+      "source_meaning": "MADDx.xyzw vf25,vf2,vf26 -> numerator.z=S and denominator.w=camera-space z"
+    },
+    {
+      "vu_pc": "1018",
+      "elf_vma": "00582908",
+      "file_offset": 4729352,
+      "original_pair_sha256": "3417ab6bde53d4b9a47f5450805957225db1f214e42db60b7306ad3210be38fa",
+      "upper_fields": {
+        "mask": 2,
+        "ft": 12,
+        "fs": 18,
+        "fd": 3,
+        "opcode6": 10,
+        "special_index": null
+      },
+      "source_meaning": "lower DIV Q,vf0.w,vf25.w -> reciprocal positive camera z"
+    },
+    {
+      "vu_pc": "1070",
+      "elf_vma": "00582960",
+      "file_offset": 4729440,
+      "original_pair_sha256": "2ef0b1956f2e047e327716d295ac1db15134ae5f4ba37f08a0b0e0567c8683fd",
+      "upper_fields": {
+        "mask": 14,
+        "ft": 0,
+        "fs": 19,
+        "fd": 10,
+        "opcode6": 60,
+        "special_index": 40
+      },
+      "source_meaning": "ADDA.xyz ACC,vf19,vf0 -> numerator additive B+bias"
+    },
+    {
+      "vu_pc": "1078",
+      "elf_vma": "00582968",
+      "file_offset": 4729448,
+      "original_pair_sha256": "a8a7a9dfed82ff7daf1916a87dd828719c16b4a17abf4d7ae534286d6c0ce5d6",
+      "upper_fields": {
+        "mask": 14,
+        "ft": 0,
+        "fs": 25,
+        "fd": 12,
+        "opcode6": 33,
+        "special_index": null
+      },
+      "source_meaning": "MADDq.xyz vf12,vf25,Q -> projected z=S/z+B+bias"
+    },
+    {
+      "vu_pc": "0900",
+      "elf_vma": "005821E8",
+      "file_offset": 4727528,
+      "original_pair_sha256": "8f88d53a0b37aec829310152dfceb949616eb2f6c61bc7bb4ce57d423a5bd322",
+      "upper_fields": {
+        "mask": 14,
+        "ft": 12,
+        "fs": 12,
+        "fd": 5,
+        "opcode6": 61,
+        "special_index": 21
+      },
+      "source_meaning": "FTOI4.xyz vf12,vf12 in alternate primitive path (quantization monotone; exact output equivalence unclaimed)"
+    },
+    {
+      "vu_pc": "09B0",
+      "elf_vma": "00582298",
+      "file_offset": 4727704,
+      "original_pair_sha256": "3b398606cedaa83581f516fcc8f5cdfe6592617f30b47a8c5f1ca18235d2ce4b",
+      "upper_fields": {
+        "mask": 14,
+        "ft": 12,
+        "fs": 12,
+        "fd": 5,
+        "opcode6": 61,
+        "special_index": 21
+      },
+      "source_meaning": "FTOI4.xyz vf12,vf12 in alternate primitive path"
+    },
+    {
+      "vu_pc": "0920",
+      "elf_vma": "00582208",
+      "file_offset": 4727560,
+      "original_pair_sha256": "f1017cf27a91b903f0a0ad7d49782adec099835d0640005f3a55c97fc59e4f48",
+      "upper_fields": {
+        "mask": 15,
+        "ft": 23,
+        "fs": 4,
+        "fd": 2,
+        "opcode6": 62,
+        "special_index": 10
+      },
+      "source_meaning": "lower SQ.xyz vf12,2(vi7) outputs position packet fields"
+    }
+  ],
+  "scope": "Static instruction-word/dataflow proof only; no original VU execution or comparison",
+  "original_program_comparisons": 0
+}

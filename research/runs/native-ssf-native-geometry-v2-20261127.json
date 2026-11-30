@@ -1630,7 +1630,7 @@
     }
   },
   "retail_light_producer_20261130": {
-    "status": "SOURCE_IDENTITY_CHECKPOINT_VERIFIED; NATIVE_PRODUCER_NOT_IMPLEMENTED",
+    "status": "PASS_DIAGNOSTIC_NATIVE_PRODUCER_COMPONENT; RETAIL_DRAW_ADMISSION_OPEN",
     "owner_request": {
       "path": "C:\\Users\\nahsh\\.codex\\attachments\\15bbd06b-dd02-4362-8b4e-282a91d0d140\\Pasted text.txt",
       "sha256": "de46bda67b0029f5a6db96a0763180058b1d14fc4fc2f37262d257c70766a18d",
@@ -1678,8 +1678,25 @@
       "Source depth equality semantics and native comparator/depth mapping require proof; existing TEST GL_LESS is not relabelled as retail."
     ],
     "matching": {
-      "status": "NOT_STARTED_FOR_NEW_PRODUCERS",
-      "earlier": "12 helper placement refusals and0/6 uploader matches retained in preceding component evidence; diagnose before new comparisons."
+      "status": "SOURCE_DISASSEMBLY_VERIFIED_AND_BOUNDED_COMPONENT_TESTED",
+      "raster_small_helpers": {
+        "build_cells": 6,
+        "comparisons": 18,
+        "exact": 0,
+        "mismatch": 18,
+        "refused": 0,
+        "result": {
+          "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\matching-small-01\\RESULT.json",
+          "sha256": "595db48729f2de5d7e29a1bdce35ad4b2c495cb570adb8b9931ccc80f36d1a88",
+          "bytes": 41766
+        }
+      },
+      "retained_earlier_limits": "12 helper placement refusals and0/6 uploader matches remain history; no unique compiler or whole-function match claimed.",
+      "light_helpers": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-matching01\\MATCHING_SUMMARY.json",
+        "sha256": "65fc8f0ea7b980a4dc96f1ec3b0e2a959a72815a82de0d419198bdc6724fa7da",
+        "bytes": 8394
+      }
     },
     "provenance": {
       "owner_amendments": {
@@ -1691,19 +1708,28 @@
       "matching_source_pilot_text": "The hash-pinned retail executable/data SELECTED for an implementation are its\nauthority; The Xbox image supports read-only library identification and measured PS2/Xbox capability comparisons. The owner decides the route. Xbox-derived algorithms are eligible only for renderer, viewport and HD presentation after comparison. GS packet decoding remains interim. Retail game logic\nuses the existing AOT transformation route or the owner-authorized bounded\nmatching-source/native-data pilot from pinned PS2 retail binaries, with proved\nABI, ownership and differential admission (zero `g_ram`, zero guest registers\n`c.r`, zero `$gp` offsets, zero 32-bit guest vtables). A matching body alone\nadds no Phase5 transformed or native credit;\nhand-written native C++ is restricted to platform boundaries and verified\nruntime services. Installing `ghidra-emotionengine-reloaded` does not make\ndecompiled C byte-exact or establish its ABI/types. For **every transformed or\nplatform-boundary function**, follow these five verification steps in order and record the address/range, input identity,\nsupporting evidence and unresolved behavior in the current work record. Reuse\nvalid existing evidence; keep one compact receipt instead of redundant reviews."
     },
     "baseline": {
-      "status": "REUSED_VALID_COMPONENT_EVIDENCE_SOURCE_IDENTICAL",
+      "status": "PASS_59_TARGETS_65_VARIANTS",
       "receipt": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\baseline-03\\RESULT.json",
-        "sha256": "2bfd9efc6f374b3ac60f6c40413f0839a8ac557361edef144ec0540e8935f756",
-        "bytes": 86527
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\baseline-03\\RESULT.json",
+        "sha256": "d62e4a0db0e42df99ec57224193c0d56493e4689d1479419fe779bef1a2098e4",
+        "bytes": 89053
       },
-      "components": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\all-02\\RESULT.json",
-        "sha256": "7ff05b2fae4d0b5b198f0d9733021042dcf354af459dd889a3468dd987090506",
-        "bytes": 12209
+      "component_clients": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\all-01\\RESULT.json",
+        "sha256": "81d45d31630788530176c068b24d0cb8025cd706e44472e00fabd7848f6445bb",
+        "bytes": 12729
       },
-      "new_runtime_or_test_source_changes": 0,
-      "scope": "No new compiler/native/GPU execution at this source-only checkpoint. Fresh full baseline/gates required after producer implementation."
+      "headless": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\headless-01\\RESULT.json",
+        "sha256": "70d68bdd723b04761007a4c9d6338b3f807254a9e83ab815302e0062d51637f9",
+        "bytes": 2052
+      },
+      "negative": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\negative-01\\RESULT.json",
+        "sha256": "526894bbf262fe78aae70206063751eda88a15a0022722999c567e77a41bca55",
+        "bytes": 2220
+      },
+      "scope": "Current measured source. Headless is a60-frame prefix with13placeholders/369calls, not game acceptance. all01 native source unchanged after checker-only metadata fix; baseline03 pins final checker as well."
     },
     "protection": {
       "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\PROTECTION_RESULT.json",
@@ -1722,15 +1748,212 @@
       "delta": 0
     },
     "limits": [
-      "Actual ArmoryMKO lights/camera/object bytes and numeric values not yet recovered.",
-      "Producer matching, native owner journal, real-light GPU and requested8+ source plants remain not implemented.",
-      "Four omitted light-body words are real ADDIU immediate loads, not NOP padding; surrounding source/control identities retained independently.",
-      "Skinned lighting, point lights,ID138,activeUV,originalVUequivalence and whole-game acceptance remain open."
+      "All6 saved B1/B2 atomics have render bit4 clear. Native fixture explicitly forces visibility. Actual wall-hider/task entry, later visibility, queue ordering and inherited per-pass raster state remain OPEN.",
+      "Source-corresponding native player/tick/scene-yield production bindings remain unbound; GPU fixture supplies observed player state and manual continuation.",
+      "Mode7 factory clones, general numeric/hardware equivalence, skinned/point/ID138/activeUV and full scene/gameplay remain OPEN.",
+      "Six mode4 snapshots establish only bounded common-group context;18 AT observations contain6 unique normalized triples.",
+      "GPU geometry/camera placement is explicit component placement, not the recovered first-scene camera.",
+      "Source group100 selection is a separate control; authentic BACKGROUND keeps mask1009.",
+      "No whole-function or ownership/transform/native admission from these component checks."
     ],
-    "next": "Verify this source checkpoint on main in both repos before dependent work. Then use existing MKO tooling and original loader to recover actual scene/light records, prove raster state and bind native owners.",
+    "next": "Source-first: bind actual wall-hider invocation/visibility/queue and native player/task/scene-yield continuation before admitting any real retail draw. Preserve diagnostic component and all explicit refusal boundaries.",
     "source_checkpoint_gate": {
       "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/producer-trace/SOURCE_CHECKPOINT_GATES.json",
       "sha256": "fd3f908a3f3d6945939beb3610640d1b05e4a56c10871b53b5ee2751dac68550"
+    },
+    "source_checkpoint_publication": {
+      "fork": "c794e29091276449458964bfb93f65203f980ed8",
+      "trace": "9c95afc7e70a92a0ee368d9c891e07a5256b01f5",
+      "parent": "133a4ddc827f7e19be1bd8e2f63d144a1b96286e",
+      "branch": "main"
+    },
+    "world_light_mutation": {
+      "status": "HISTORICAL_EARLY_COMPONENT_SUPERSEDED_BY_FINAL_CONNECTED_COMPONENT",
+      "scope": "Native owner boundary only: source1CF6D0 front attachment and127CC0 in-place refresh require stable native order; no actualMKO values or scene producer bound yet.",
+      "files": {
+        "runtime/include/mka/retail_renderer_world.hpp": "39d648c581996f40940f9491cb8b8dec4befde1d38d0000f6c5fd50a027698ea",
+        "runtime/src/native/retail_renderer_world.cpp": "3581d388c9a36a33a6492800d11864c566de38d8d97e6dae49f2883a65d66270",
+        "tests/test_retail_renderer_world.cpp": "7aca02c2dea6b8f926127e6a1d2ea3bcf58a319b7cf58805d377ed1450c7d584"
+      },
+      "native_credit_added": 0,
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\WORLD_LIGHT_MUTATION_COMPONENT.json",
+        "sha256": "f614678854908e53c317b5b9b603286635f1e1884c34984afa5fc374c0e4e732",
+        "bytes": 2257
+      }
+    },
+    "native_asset_component": {
+      "status": "PASS_NATIVE_LIGHTING_ASSET_COMPONENT_ONLY",
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\NATIVE_LIGHTING_ASSET_COMPONENT.json",
+        "sha256": "1fe2afcad08306480365aef2e4f563a49e33db62158e93b7dfe2bc59b1f2b6e5",
+        "bytes": 3531
+      },
+      "saved_context": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\ARMORY_LIGHT_CONTEXT_RESULT.json",
+        "sha256": "24a06a1e2b780325003659c54e2a2b9fb2d05b96d1b621d7624cae4e61f6b8c8",
+        "bytes": 133299
+      }
+    },
+    "native_scene_wiring": {
+      "status": "COMPILED_CONNECTED_BOUNDED_COMPONENT_PASSES",
+      "boundaries": [
+        "225D40 explicit native lighting asset and owner creation",
+        "source mask from the asset must agree with object selection",
+        "scene strongly owns controller; world weakly references same-world controller",
+        "per-object source activation and fresh ambient selection; draw-scope deactivation including refusal",
+        "125D60 explicit owner close before world teardown"
+      ],
+      "limits": [
+        "All6 saved B1/B2 atomics have render bit4 clear. Native fixture explicitly forces visibility. Actual wall-hider/task entry, later visibility, queue ordering and inherited per-pass raster state remain OPEN.",
+        "Source-corresponding native player/tick/scene-yield production bindings remain unbound; GPU fixture supplies observed player state and manual continuation.",
+        "Mode7 factory clones, general numeric/hardware equivalence, skinned/point/ID138/activeUV and full scene/gameplay remain OPEN.",
+        "Six mode4 snapshots establish only bounded common-group context;18 AT observations contain6 unique normalized triples.",
+        "GPU geometry/camera placement is explicit component placement, not the recovered first-scene camera.",
+        "Source group100 selection is a separate control; authentic BACKGROUND keeps mask1009.",
+        "No whole-function or ownership/transform/native admission from these component checks."
+      ]
+    },
+    "source_raster_factory_component": {
+      "status": "PASS_COMPILED_23_VECTORS_ONLY",
+      "source": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_source_raster.cpp",
+        "sha256": "ea322adb40ea9195881ab7c3e59dd842f612e8b7c0edd4d7e533571ebfc0cbe5",
+        "bytes": 2372
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_source_raster.exe",
+        "sha256": "b8228832cd8bbb3131a6b3e2e2fdbb6dbfd2b1f4f28517b904aafa25fa2e2448",
+        "bytes": 70656
+      },
+      "build": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-source-raster-build02.log",
+        "sha256": "5e84c2c74dc11aa43678d4698801572f6cc09a93f4fb86c1120119e836851578",
+        "bytes": 529
+      },
+      "run": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-source-raster-run02.log",
+        "sha256": "e2cbe9cd2be42c304450a5fe804b1b6df560bb53488aacc4774689a7ffbf36a7",
+        "bytes": 80
+      },
+      "frames": 0,
+      "audio": "NO_ENDPOINT_OR_GAME_RUN",
+      "original_program_comparisons": 0
+    },
+    "open_limits": [
+      "All6 saved B1/B2 atomics have render bit4 clear. Native fixture explicitly forces visibility. Actual wall-hider/task entry, later visibility, queue ordering and inherited per-pass raster state remain OPEN.",
+      "Source-corresponding native player/tick/scene-yield production bindings remain unbound; GPU fixture supplies observed player state and manual continuation.",
+      "Mode7 factory clones, general numeric/hardware equivalence, skinned/point/ID138/activeUV and full scene/gameplay remain OPEN.",
+      "Six mode4 snapshots establish only bounded common-group context;18 AT observations contain6 unique normalized triples.",
+      "GPU geometry/camera placement is explicit component placement, not the recovered first-scene camera.",
+      "Source group100 selection is a separate control; authentic BACKGROUND keeps mask1009.",
+      "No whole-function or ownership/transform/native admission from these component checks."
+    ],
+    "contradictions_and_failed_attempts_current": [
+      "Original asset test conflated authored ambient mask3 with consumed owner mask0; failed run retained and only expectation corrected.",
+      "125D90 sets one global word; it is not a light reset.",
+      "Source151DC0 executes group100 then4 then1, not scene-field order.",
+      "Six states do not prove common groups universally empty; group2000 has a two-owner counterexample.",
+      "Dirty stored world matrices are not fresh-consumer proof. Root1A90B0 copy semantics must authenticate modelAT projection.",
+      "Host nearest float frame arithmetic does not match these saved vectors; do not label algebraic agreement original numeric equivalence."
+    ],
+    "first_connected_component": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\first-connected-component01\\RESULT.json",
+      "sha256": "a546af601797b24d0f9a17fd7186f8221116ac06044bdfa6ced59571b65717b5",
+      "bytes": 3923
+    },
+    "component": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\NATIVE_PRODUCER_COMPONENT_CORRECTED.json",
+      "sha256": "e0db9ec7b49fa144da1d4e5482c8a962d8d19ab13df769bfeef4bdcab7291940",
+      "bytes": 9077
+    },
+    "published_native_research": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\FINAL_INDEX.json",
+      "sha256": "b07e4510a6ce1b032d05d3584501c79b523e1d99a97c12d8ee8ba387b46b4f4d",
+      "bytes": 232680
+    },
+    "failed_attempts_and_corrections": [
+      "Reporting wrapper initially assumed optional compile_commands.json existed. No component result changed; actual Ninja command recipes are now explicitly pinned instead.",
+      "Asset run01 expected zero consumed ambient mask instead of retained authored3; only expectation corrected, asset unchanged.",
+      "Owner run02 reset only public Session pointer; game_record_reset retained Session. Corrected fixture removes both and asserts expiration. No refusal gate relaxed.",
+      "First GPU fixture restored assumed white rather than observed source material. Its isolated spec-change claim is withdrawn; run04 restores actual source color and repeats the isolated comparison.",
+      "Ordinary host-nearest frame arithmetic fails saved-bit comparisons; explicit bounded integer policy is not general original hardware equivalence.",
+      "Pre-fix callback/closed-controller/ID-reuse source snapshots and private debug loader failure are retained.",
+      "Constructor queue key42 was not the observed key: saved descriptors use56. This is ordering metadata, not a proved light type or active draw. A matching conditional wall-hider command was found, but its actual invocation is not established.",
+      "Falsifier preflight01 refused an escaped JSON output marker before any mutants ran. Only checker metadata changed; all fixture assertions stayed unchanged.",
+      "The baseline03 relink changed the prototype binary. Ledger generation correctly rejected the stale prototype02 receipt. Fresh prototype03 repeated122state+8constructed comparisons and existing negative controls;2transform credit unchanged.",
+      "Final token audit01 mistook a preexisting original-address comment for executableGP access. Exact prior-comment identity is independently checked in audit02; all code token bans remain enforced.",
+      "REPO_LAYOUT still pointed at the frozen compiled closure route and external README misdesignated the historical backup. Only current role descriptions were reconciled with the existing R192 launcher authority; no runtime or protected input changed."
+    ],
+    "saved_raster_context": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\RESULT.json",
+      "sha256": "424cbf7d1aa06056898b913952d6f4c04cf31477074d1ded1392bed777b3646e",
+      "bytes": 41695
+    },
+    "wall_hider_command": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-queuekey02\\MKO_QUEUEKEY_COMMAND_RECEIPT.json",
+      "sha256": "311797313da8deeba560ac194c187c605e9c8d00846bbf5f3e5a85d0133543cf",
+      "bytes": 11320
+    },
+    "source_checkpoint_baseline": {
+      "status": "REUSED_VALID_COMPONENT_EVIDENCE_SOURCE_IDENTICAL",
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\baseline-03\\RESULT.json",
+        "sha256": "2bfd9efc6f374b3ac60f6c40413f0839a8ac557361edef144ec0540e8935f756",
+        "bytes": 86527
+      },
+      "components": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\all-02\\RESULT.json",
+        "sha256": "7ff05b2fae4d0b5b198f0d9733021042dcf354af459dd889a3468dd987090506",
+        "bytes": 12209
+      },
+      "new_runtime_or_test_source_changes": 0,
+      "scope": "No new compiler/native/GPU execution at this source-only checkpoint. Fresh full baseline/gates required after producer implementation."
+    },
+    "closeout": {
+      "status": "PASS_DIAGNOSTIC_COMPONENT_PUBLICATION_GATES",
+      "gate": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\native-final-gates02\\RESULT.json",
+        "sha256": "4cfd36b7d8bc24921db0a5c462728d9fbd43a4533d2c46e4f0ffa8a31088ef79",
+        "bytes": 7737
+      },
+      "focused_build": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\producer-focused-build-03\\BUILD.json",
+        "sha256": "2635388238101045d20faae5d123610b05a65a7b6e27e8dfcbb9b2c1df3616b4",
+        "bytes": 686590
+      },
+      "falsification": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\producer-falsifier-02\\RESULT.json",
+        "sha256": "2bcadbe5043d1d0c8efca9a0337bab96ed06a940ca27c54324f4d911721c8410",
+        "bytes": 11474329
+      },
+      "earlier_plants": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\validation-01\\RESULT.json",
+        "sha256": "40efd41172f849343e56d61145df8eb0e973203c7785d3b00913bf0ad6b945ad",
+        "bytes": 4250
+      },
+      "prototype_refresh": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\prototype-refresh-03\\VERIFICATION.json",
+        "sha256": "403fe48e0e17498ecd6dee8779829fb6567eec96f54f5e445aa7d023db0f7a43",
+        "bytes": 126096
+      },
+      "protection": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\producer-native\\native-final-gates02\\PROTECTION.json",
+        "sha256": "08cfe2878e61ebf4f2d4d4f13925a3a9f687dcaf306bbed4cbd6d27a01b5abe1",
+        "bytes": 350
+      },
+      "source_plants": 18,
+      "positive_controls": 4,
+      "ledger": {
+        "verified_owners": 20,
+        "transformed": 2,
+        "native": 236,
+        "delta": 0
+      },
+      "frames": 5,
+      "audio": "NONE_NO_AUDIO_ENDPOINT",
+      "gameplay": "NOT_RUN_NOT_ACCEPTED",
+      "untracked_ownership_script": "PRESERVED_UNTRACKED_UNCHANGED_SHA95e043ba"
     }
   }
 }

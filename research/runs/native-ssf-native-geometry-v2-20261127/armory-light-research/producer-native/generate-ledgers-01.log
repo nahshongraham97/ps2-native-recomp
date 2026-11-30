@@ -1,0 +1,16 @@
+Loading pointer scan evidence...
+Loaded 760 proven unreachable addresses and 2707 indirect candidate addresses.
+Building Xbox ledger...
+Building PS2 ledger and cross-platform map...
+Traceback (most recent call last):
+  File "C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\tools\research\generate_ledgers.py", line 1845, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\tools\research\generate_ledgers.py", line 1770, in main
+    measured_ownership = apply_bounded_ownership(ps2_ledger)
+  File "C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\tools\research\generate_ledgers.py", line 793, in apply_bounded_ownership
+    prototypes = {(r["module"], r["address"]) for r in verify_transformed_functions(REPO, inventory, rows)}
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\tools\research\aot_inventory.py", line 275, in verify_transformed_functions
+    raise AssertionError("Measured transform binary changed")
+AssertionError: Measured transform binary changed

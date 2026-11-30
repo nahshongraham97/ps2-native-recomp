@@ -1,0 +1,33 @@
+{
+  "status": "PASS_PROTECTED_V8_PRODUCER_ABI_AND_PIN_RECHECK",
+  "source_pins": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\cpu.hpp": "2eb8c482859337add6480f0a1f0ad79ab908dda6d878d575f84f554ecf81c0fe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\state.hpp": "fc49043208f3ec9f7593f0aeb55de15090637c96c3de4d036563c5d9ab0b5aac",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ps2-native-recomp\\runtime\\src\\system.cpp": "7a75bfed5758f57d4979f919ffa9526a7af337fd7a86871fb9bdcc1c6ea93384",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ps2-native-recomp\\runtime\\src\\vu_micro.cpp": "837660c766c4f9af09be2de8b8d1db2171a617ea678886d74ede0b27d27baf0a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ps2-native-recomp\\runtime\\src\\ipu\\ipu.cpp": "e984d070ba4739f1523161cde03c4234e01caac3213c17917748b61024e78a31"
+  },
+  "compile_argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "--target=x86_64-w64-windows-gnu",
+    "-std=c++20",
+    "-IC:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ps2-native-recomp\\runtime\\include",
+    "-c",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\producer_abi.cpp",
+    "-o",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\producer_abi.o"
+  ],
+  "compile_exit": 0,
+  "cpu_bytes": 1456,
+  "ram_file_offset": 1476,
+  "vu_regs_bytes": 608,
+  "byte_order": "little",
+  "bool_bytes": 1,
+  "source_serializer_version": 8,
+  "source_prefix": "PS2STATE,u32version,tag8ee,Cpu1456,RAM33554432,SCR16384",
+  "VU_IPU_GS_adjacency": "Existing exact parser validates fully sized IPU vec/size fields and UNIQUE chain; four in-memory controls passed.",
+  "all61_original_manifest_state_hashes_rechecked": true,
+  "oracle_processes": 0,
+  "replays": 0,
+  "state_mutations": 0
+}

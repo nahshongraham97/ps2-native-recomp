@@ -1,0 +1,4226 @@
+{
+  "status": "BOUNDED_AUTHENTIC_SAVED_ARMORY_LIGHT_CONTEXT_OBSERVATIONS",
+  "states_inspected": 61,
+  "authenticated_Armory_scene0_count": 6,
+  "not_applicable_count": 55,
+  "mode_values": [
+    4
+  ],
+  "all_authenticated_group8_empty": true,
+  "all_authenticated_group1000_empty": true,
+  "limits": [
+    "Saved component observations only; these do not prove retail light producers absent in every mode or time.",
+    "Mode4 snapshots cannot validate execution of conditional mode7 factories.",
+    "Stored frame-at is retained with root dirty flag; no frame update is executed offline.",
+    "No full saved-machine restore, replay, original-VU instruction comparison or whole-game equivalence."
+  ],
+  "input_receipt_sha256": "68340bb6cada145bf861e24d3bf169a50d4686b1b9f25b8cbabf134782a49caf",
+  "controller_sha256": "3d164cec01f1eaed8f7063c205c62a2e697d8e53f56e376b1d2e3dfdab13efe0",
+  "states": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_17-29-12_f017793.state",
+      "sha256": "97c5701c799c00f763d5a30a87b17dfe07206762923c5882f69e99d64fb67b22",
+      "frame": 17793,
+      "EE_pc": "001ad5fd",
+      "status": "AUTHENTIC_ARMORY_SCENE0_SAVED_CONTEXT",
+      "active_mko_header_words": [
+        44,
+        39884,
+        3144,
+        1180,
+        308,
+        29,
+        59,
+        2808
+      ],
+      "active_MKO_object": "006a572c",
+      "module_base": "01370d00",
+      "module_checks": {
+        "names": {
+          "runtime_pointer": "01371978",
+          "bytes": 3144,
+          "sha256": "c215b8940d95b720f5a7d0c859a7b8abc2e217832d6bb121182d7b492c8790a7",
+          "matches_original": true
+        },
+        "strings": {
+          "runtime_pointer": "013725c0",
+          "bytes": 1180,
+          "sha256": "7d09e45a3ae0d5e7d70cf9f382a6ef9c70eab3f2e2c054ae9745a0311e53f571",
+          "matches_original": true
+        },
+        "types": {
+          "runtime_pointer": "01372a5c",
+          "bytes": 308,
+          "sha256": "1b06468f4928a9dad528b4c0cd37ea42c111a6092ecd8c8453c591cba070d93c",
+          "matches_original": true
+        }
+      },
+      "code_checks": {
+        "00151c50": {
+          "words": 89,
+          "all_match_original": true
+        },
+        "00151dc0": {
+          "words": 484,
+          "all_match_original": true
+        },
+        "0013f6e0": {
+          "words": 98,
+          "all_match_original": true
+        },
+        "00128140": {
+          "words": 396,
+          "all_match_original": true
+        },
+        "001d2670": {
+          "words": 308,
+          "all_match_original": true
+        }
+      },
+      "default_variable_id": 29,
+      "configuration_pointer": "013733ec",
+      "scene_pointer": "01373310",
+      "expected_scene0_pointer": "01373310",
+      "main_mode": 4,
+      "resident_definitions": [
+        {
+          "key": "armory_char_light1",
+          "runtime_record": "01372b98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f028f5c",
+            "3ef126e9",
+            "3ef126e9",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3f000000",
+            "4048f5c2",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_light2",
+          "runtime_record": "01372bc4",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "001514b0",
+          "rgba_bits": [
+            "3f000000",
+            "3ecccccd",
+            "3ecccccd",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "40266666",
+            "40400000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_ambient_light",
+          "runtime_record": "01372bf0",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3e800000",
+            "3e6147ae",
+            "3e6147ae",
+            "00000000"
+          ],
+          "euler_bits": null
+        },
+        {
+          "key": "armory_bgnd_spec_light",
+          "runtime_record": "01372c10",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f800000",
+            "3f3a9fbe",
+            "3e9cac09",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecccccd",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_light_def",
+          "runtime_record": "01372c6c",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00151550",
+          "rgba_bits": [
+            "3ecccccd",
+            "3eb33334",
+            "3e99999a",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecc49bb",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_ambient_light_def",
+          "runtime_record": "01372c98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f23d70b",
+            "3ee66667",
+            "3e800000",
+            "3f800000"
+          ],
+          "euler_bits": null
+        }
+      ],
+      "source_player0_heading_provider": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026475670,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490a8c",
+          "00000000"
+        ],
+        "heading_y_bits": "40490a8c"
+      },
+      "groups": [
+        {
+          "mask": "1",
+          "head_global": "0064e01c",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2",
+          "head_global": "0064e018",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "4",
+          "head_global": "0064e014",
+          "head": "00bc5628",
+          "members": [
+            {
+              "wrapper": "00bc5628",
+              "owner": "00c85250",
+              "wrapper_generation": 4026475651,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026475651,
+              "light": "01ea9b30",
+              "light_type": 2,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3e800000",
+                "3e6147ae",
+                "3e6147ae",
+                "00000000"
+              ],
+              "frame": "00000000",
+              "light_game_object_ref": {
+                "pointer": "00000000",
+                "captured_generation": 0,
+                "valid": false
+              }
+            },
+            {
+              "wrapper": "00bc55c8",
+              "owner": "00c85200",
+              "wrapper_generation": 4026475649,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026475649,
+              "light": "01ea9b90",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f028f5c",
+                "3ef126e9",
+                "3ef126e9",
+                "3f800000"
+              ],
+              "frame": "01eb05e0",
+              "light_game_object_ref": {
+                "pointer": "00cde1b0",
+                "captured_generation": 4026475650,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3efffff9",
+                  "4048f5bc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb05e0",
+                "modelling_pointer": "01eb05f0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d"
+                ],
+                "dirty_root": "01eb05e0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            },
+            {
+              "wrapper": "00bc5520",
+              "owner": "00c85160",
+              "wrapper_generation": 4026475645,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026475645,
+              "light": "01ea9bf0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f000000",
+                "3ecccccd",
+                "3ecccccd",
+                "3f800000"
+              ],
+              "frame": "01eb06a0",
+              "light_game_object_ref": {
+                "pointer": "00cde080",
+                "captured_generation": 4026475648,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "40266653",
+                  "40c48544",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb06a0",
+                "modelling_pointer": "01eb06b0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "3f7d6d17",
+                  "80000000",
+                  "3e10d789",
+                  "00000003",
+                  "bd9555c5",
+                  "bf5b5ccc",
+                  "3f02a4d0",
+                  "00000000",
+                  "3df839c7",
+                  "bf03f87d",
+                  "bf59282f",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "3f7d6d17",
+                  "80000000",
+                  "3e10d789",
+                  "00000003",
+                  "bd9555c5",
+                  "bf5b5ccc",
+                  "3f02a4d0",
+                  "00000000",
+                  "3df839c7",
+                  "bf03f87d",
+                  "bf59282f",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3df839c7",
+                  "bf03f87d",
+                  "bf59282f"
+                ],
+                "dirty_root": "01eb06a0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 3,
+          "empty_head": false
+        },
+        {
+          "mask": "8",
+          "head_global": "0064e010",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "100",
+          "head_global": "0064e000",
+          "head": "00bc5658",
+          "members": [
+            {
+              "wrapper": "00bc5658",
+              "owner": "00c852a0",
+              "wrapper_generation": 4026475652,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026475652,
+              "light": "01ea9ad0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f800000",
+                "3f3a9fbe",
+                "3e9cac09",
+                "3f800000"
+              ],
+              "frame": "01eb0520",
+              "light_game_object_ref": {
+                "pointer": "00cde2e0",
+                "captured_generation": 4026475653,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3ecccc77",
+                  "401ffffc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb0520",
+                "modelling_pointer": "01eb0530"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e"
+                ],
+                "dirty_root": "01eb0520",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 1,
+          "empty_head": false
+        },
+        {
+          "mask": "1000",
+          "head_global": "0064dff4",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2000",
+          "head_global": "0064e008",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        }
+      ],
+      "background_owner": "00cdcd80",
+      "background_owner_mask": "00001009",
+      "stored_scene_triplets": [
+        {
+          "mask": "00000001",
+          "field": "48",
+          "pointer": "01372c3c"
+        },
+        {
+          "mask": "00000100",
+          "field": "4c",
+          "pointer": "01372c5c"
+        },
+        {
+          "mask": "00000004",
+          "field": "50",
+          "pointer": "01372c4c"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_17-29-53_f020277.state",
+      "sha256": "f22a94eaa502433313e9f608a6ee602f09689e90e25cdc943d7b0415e315e338",
+      "frame": 20277,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        33,
+        32288,
+        3104,
+        1596,
+        340,
+        21,
+        74,
+        3768
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_17-32-36_f028432.state",
+      "sha256": "0e98972075595ecef85b88f26d3a43d5923228de358274cd0f43762a79911f4b",
+      "frame": 28432,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        46,
+        44216,
+        4768,
+        1976,
+        316,
+        30,
+        116,
+        6044
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_18-26-05_f005307.state",
+      "sha256": "dfd22e2ddfcda7cff080ff68d9c0774f83f11b05691b0582e9c17aba9b0a8045",
+      "frame": 5307,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        103,
+        114064,
+        7092,
+        5504,
+        420,
+        65,
+        147,
+        17852
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_18-28-12_f012355.state",
+      "sha256": "06bfc314031d653449b89a4b425de1aa2b095781d29818f8ae5d1cd94fc5a4ed",
+      "frame": 12355,
+      "EE_pc": "001ad5fd",
+      "status": "AUTHENTIC_ARMORY_SCENE0_SAVED_CONTEXT",
+      "active_mko_header_words": [
+        44,
+        39884,
+        3144,
+        1180,
+        308,
+        29,
+        59,
+        2808
+      ],
+      "active_MKO_object": "006a572c",
+      "module_base": "01370d00",
+      "module_checks": {
+        "names": {
+          "runtime_pointer": "01371978",
+          "bytes": 3144,
+          "sha256": "c215b8940d95b720f5a7d0c859a7b8abc2e217832d6bb121182d7b492c8790a7",
+          "matches_original": true
+        },
+        "strings": {
+          "runtime_pointer": "013725c0",
+          "bytes": 1180,
+          "sha256": "7d09e45a3ae0d5e7d70cf9f382a6ef9c70eab3f2e2c054ae9745a0311e53f571",
+          "matches_original": true
+        },
+        "types": {
+          "runtime_pointer": "01372a5c",
+          "bytes": 308,
+          "sha256": "1b06468f4928a9dad528b4c0cd37ea42c111a6092ecd8c8453c591cba070d93c",
+          "matches_original": true
+        }
+      },
+      "code_checks": {
+        "00151c50": {
+          "words": 89,
+          "all_match_original": true
+        },
+        "00151dc0": {
+          "words": 484,
+          "all_match_original": true
+        },
+        "0013f6e0": {
+          "words": 98,
+          "all_match_original": true
+        },
+        "00128140": {
+          "words": 396,
+          "all_match_original": true
+        },
+        "001d2670": {
+          "words": 308,
+          "all_match_original": true
+        }
+      },
+      "default_variable_id": 29,
+      "configuration_pointer": "013733ec",
+      "scene_pointer": "01373310",
+      "expected_scene0_pointer": "01373310",
+      "main_mode": 4,
+      "resident_definitions": [
+        {
+          "key": "armory_char_light1",
+          "runtime_record": "01372b98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f028f5c",
+            "3ef126e9",
+            "3ef126e9",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3f000000",
+            "4048f5c2",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_light2",
+          "runtime_record": "01372bc4",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "001514b0",
+          "rgba_bits": [
+            "3f000000",
+            "3ecccccd",
+            "3ecccccd",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "40266666",
+            "40400000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_ambient_light",
+          "runtime_record": "01372bf0",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3e800000",
+            "3e6147ae",
+            "3e6147ae",
+            "00000000"
+          ],
+          "euler_bits": null
+        },
+        {
+          "key": "armory_bgnd_spec_light",
+          "runtime_record": "01372c10",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f800000",
+            "3f3a9fbe",
+            "3e9cac09",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecccccd",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_light_def",
+          "runtime_record": "01372c6c",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00151550",
+          "rgba_bits": [
+            "3ecccccd",
+            "3eb33334",
+            "3e99999a",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecc49bb",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_ambient_light_def",
+          "runtime_record": "01372c98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f23d70b",
+            "3ee66667",
+            "3e800000",
+            "3f800000"
+          ],
+          "euler_bits": null
+        }
+      ],
+      "source_player0_heading_provider": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524036,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "groups": [
+        {
+          "mask": "1",
+          "head_global": "0064e01c",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2",
+          "head_global": "0064e018",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "4",
+          "head_global": "0064e014",
+          "head": "00bc5628",
+          "members": [
+            {
+              "wrapper": "00bc5628",
+              "owner": "00c85250",
+              "wrapper_generation": 4026524017,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026524017,
+              "light": "01ea9b30",
+              "light_type": 2,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3e800000",
+                "3e6147ae",
+                "3e6147ae",
+                "00000000"
+              ],
+              "frame": "00000000",
+              "light_game_object_ref": {
+                "pointer": "00000000",
+                "captured_generation": 0,
+                "valid": false
+              }
+            },
+            {
+              "wrapper": "00bc55c8",
+              "owner": "00c85200",
+              "wrapper_generation": 4026524015,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026524015,
+              "light": "01ea9b90",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f028f5c",
+                "3ef126e9",
+                "3ef126e9",
+                "3f800000"
+              ],
+              "frame": "01eb05e0",
+              "light_game_object_ref": {
+                "pointer": "00cde1b0",
+                "captured_generation": 4026524016,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3efffff9",
+                  "4048f5bc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb05e0",
+                "modelling_pointer": "01eb05f0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d"
+                ],
+                "dirty_root": "01eb05e0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            },
+            {
+              "wrapper": "00bc5520",
+              "owner": "00c85160",
+              "wrapper_generation": 4026524011,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026524011,
+              "light": "01ea9bf0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f000000",
+                "3ecccccd",
+                "3ecccccd",
+                "3f800000"
+              ],
+              "frame": "01eb06a0",
+              "light_game_object_ref": {
+                "pointer": "00cde080",
+                "captured_generation": 4026524014,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "40266653",
+                  "40c489ed",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb06a0",
+                "modelling_pointer": "01eb06b0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "3f7d725b",
+                  "80000000",
+                  "3e1043ce",
+                  "00000003",
+                  "bd94bd75",
+                  "bf5b5ccc",
+                  "3f02a787",
+                  "00000000",
+                  "3df73c9a",
+                  "bf03f87d",
+                  "bf592cb2",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "3f7d725b",
+                  "80000000",
+                  "3e1043ce",
+                  "00000003",
+                  "bd94bd75",
+                  "bf5b5ccc",
+                  "3f02a787",
+                  "00000000",
+                  "3df73c9a",
+                  "bf03f87d",
+                  "bf592cb2",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3df73c9a",
+                  "bf03f87d",
+                  "bf592cb2"
+                ],
+                "dirty_root": "01eb06a0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 3,
+          "empty_head": false
+        },
+        {
+          "mask": "8",
+          "head_global": "0064e010",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "100",
+          "head_global": "0064e000",
+          "head": "00bc5658",
+          "members": [
+            {
+              "wrapper": "00bc5658",
+              "owner": "00c852a0",
+              "wrapper_generation": 4026524018,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026524018,
+              "light": "01ea9ad0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f800000",
+                "3f3a9fbe",
+                "3e9cac09",
+                "3f800000"
+              ],
+              "frame": "01eb0520",
+              "light_game_object_ref": {
+                "pointer": "00cde2e0",
+                "captured_generation": 4026524019,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3ecccc77",
+                  "401ffffc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb0520",
+                "modelling_pointer": "01eb0530"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e"
+                ],
+                "dirty_root": "01eb0520",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 1,
+          "empty_head": false
+        },
+        {
+          "mask": "1000",
+          "head_global": "0064dff4",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2000",
+          "head_global": "0064e008",
+          "head": "00bc3d08",
+          "members": [
+            {
+              "wrapper": "00bc3d08",
+              "owner": "00c85070",
+              "wrapper_generation": 4026523777,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026523777,
+              "light": "01ea9c50",
+              "light_type": 2,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f000000",
+                "3f000000",
+                "3f000000",
+                "3f800000"
+              ],
+              "frame": "00000000",
+              "light_game_object_ref": {
+                "pointer": "00000000",
+                "captured_generation": 0,
+                "valid": false
+              }
+            },
+            {
+              "wrapper": "00bc3ca8",
+              "owner": "00c85020",
+              "wrapper_generation": 4026523775,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026523775,
+              "light": "01ea9cb0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f800000",
+                "3f800000",
+                "3f800000",
+                "3f800000"
+              ],
+              "frame": "01d3c3d0",
+              "light_game_object_ref": {
+                "pointer": "00cdcfe0",
+                "captured_generation": 4026523776,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "frame_pointer": "01d3c3d0",
+                "modelling_pointer": "01d3c3e0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "3f800000",
+                  "00000000",
+                  "00000000",
+                  "00000003",
+                  "00000000",
+                  "3f800000",
+                  "00000000",
+                  "00000003",
+                  "00000000",
+                  "80000000",
+                  "3f800000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "3f800000",
+                  "00000000",
+                  "00000000",
+                  "00000003",
+                  "00000000",
+                  "3f800000",
+                  "00000000",
+                  "00000003",
+                  "00000000",
+                  "80000000",
+                  "3f800000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "00000000",
+                  "80000000",
+                  "3f800000"
+                ],
+                "dirty_root": "01d3c3d0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 2,
+          "empty_head": false
+        }
+      ],
+      "background_owner": "00cdcc50",
+      "background_owner_mask": "00001009",
+      "stored_scene_triplets": [
+        {
+          "mask": "00000001",
+          "field": "48",
+          "pointer": "01372c3c"
+        },
+        {
+          "mask": "00000100",
+          "field": "4c",
+          "pointer": "01372c5c"
+        },
+        {
+          "mask": "00000004",
+          "field": "50",
+          "pointer": "01372c4c"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_18-28-36_f013787.state",
+      "sha256": "f8d5a2e93e5b55e22d84c1e0065870af20b5c2bcbadb936214a35082941c104c",
+      "frame": 13787,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        33,
+        32288,
+        3104,
+        1596,
+        340,
+        21,
+        74,
+        3768
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_18-29-01_f015158.state",
+      "sha256": "0feadda8b703225dd35ed1a40c536fff59d283351b1d9f9a4c56a19a54f0f4f6",
+      "frame": 15158,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        56,
+        66980,
+        4924,
+        2908,
+        420,
+        19,
+        104,
+        5528
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-02-00_f005331.state",
+      "sha256": "a58917a83f8b6f2339caedb654de46a1d5294b284b8f1edbf2b643eed35ebbab",
+      "frame": 5331,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        103,
+        114064,
+        7092,
+        5504,
+        420,
+        65,
+        147,
+        17852
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-02-51_f008330.state",
+      "sha256": "292585f9ddafc0ddf18820a89f2ab9371039e23e9e197a2777b7ee197a1943c7",
+      "frame": 8330,
+      "EE_pc": "001ad5fd",
+      "status": "AUTHENTIC_ARMORY_SCENE0_SAVED_CONTEXT",
+      "active_mko_header_words": [
+        44,
+        39884,
+        3144,
+        1180,
+        308,
+        29,
+        59,
+        2808
+      ],
+      "active_MKO_object": "006a572c",
+      "module_base": "01370d00",
+      "module_checks": {
+        "names": {
+          "runtime_pointer": "01371978",
+          "bytes": 3144,
+          "sha256": "c215b8940d95b720f5a7d0c859a7b8abc2e217832d6bb121182d7b492c8790a7",
+          "matches_original": true
+        },
+        "strings": {
+          "runtime_pointer": "013725c0",
+          "bytes": 1180,
+          "sha256": "7d09e45a3ae0d5e7d70cf9f382a6ef9c70eab3f2e2c054ae9745a0311e53f571",
+          "matches_original": true
+        },
+        "types": {
+          "runtime_pointer": "01372a5c",
+          "bytes": 308,
+          "sha256": "1b06468f4928a9dad528b4c0cd37ea42c111a6092ecd8c8453c591cba070d93c",
+          "matches_original": true
+        }
+      },
+      "code_checks": {
+        "00151c50": {
+          "words": 89,
+          "all_match_original": true
+        },
+        "00151dc0": {
+          "words": 484,
+          "all_match_original": true
+        },
+        "0013f6e0": {
+          "words": 98,
+          "all_match_original": true
+        },
+        "00128140": {
+          "words": 396,
+          "all_match_original": true
+        },
+        "001d2670": {
+          "words": 308,
+          "all_match_original": true
+        }
+      },
+      "default_variable_id": 29,
+      "configuration_pointer": "013733ec",
+      "scene_pointer": "01373310",
+      "expected_scene0_pointer": "01373310",
+      "main_mode": 4,
+      "resident_definitions": [
+        {
+          "key": "armory_char_light1",
+          "runtime_record": "01372b98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f028f5c",
+            "3ef126e9",
+            "3ef126e9",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3f000000",
+            "4048f5c2",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_light2",
+          "runtime_record": "01372bc4",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "001514b0",
+          "rgba_bits": [
+            "3f000000",
+            "3ecccccd",
+            "3ecccccd",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "40266666",
+            "40400000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_ambient_light",
+          "runtime_record": "01372bf0",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3e800000",
+            "3e6147ae",
+            "3e6147ae",
+            "00000000"
+          ],
+          "euler_bits": null
+        },
+        {
+          "key": "armory_bgnd_spec_light",
+          "runtime_record": "01372c10",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f800000",
+            "3f3a9fbe",
+            "3e9cac09",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecccccd",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_light_def",
+          "runtime_record": "01372c6c",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00151550",
+          "rgba_bits": [
+            "3ecccccd",
+            "3eb33334",
+            "3e99999a",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecc49bb",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_ambient_light_def",
+          "runtime_record": "01372c98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f23d70b",
+            "3ee66667",
+            "3e800000",
+            "3f800000"
+          ],
+          "euler_bits": null
+        }
+      ],
+      "source_player0_heading_provider": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026524396,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "40490fda",
+          "00000000"
+        ],
+        "heading_y_bits": "40490fda"
+      },
+      "groups": [
+        {
+          "mask": "1",
+          "head_global": "0064e01c",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2",
+          "head_global": "0064e018",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "4",
+          "head_global": "0064e014",
+          "head": "00bc5628",
+          "members": [
+            {
+              "wrapper": "00bc5628",
+              "owner": "00c85250",
+              "wrapper_generation": 4026524377,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026524377,
+              "light": "01ea9b30",
+              "light_type": 2,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3e800000",
+                "3e6147ae",
+                "3e6147ae",
+                "00000000"
+              ],
+              "frame": "00000000",
+              "light_game_object_ref": {
+                "pointer": "00000000",
+                "captured_generation": 0,
+                "valid": false
+              }
+            },
+            {
+              "wrapper": "00bc55c8",
+              "owner": "00c85200",
+              "wrapper_generation": 4026524375,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026524375,
+              "light": "01ea9b90",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f028f5c",
+                "3ef126e9",
+                "3ef126e9",
+                "3f800000"
+              ],
+              "frame": "01eb05e0",
+              "light_game_object_ref": {
+                "pointer": "00cde1b0",
+                "captured_generation": 4026524376,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3efffff9",
+                  "4048f5bc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb05e0",
+                "modelling_pointer": "01eb05f0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d"
+                ],
+                "dirty_root": "01eb05e0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            },
+            {
+              "wrapper": "00bc5520",
+              "owner": "00c85160",
+              "wrapper_generation": 4026524371,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026524371,
+              "light": "01ea9bf0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f000000",
+                "3ecccccd",
+                "3ecccccd",
+                "3f800000"
+              ],
+              "frame": "01eb06a0",
+              "light_game_object_ref": {
+                "pointer": "00cde080",
+                "captured_generation": 4026524374,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "40266653",
+                  "40c487ea",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb06a0",
+                "modelling_pointer": "01eb06b0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "3f7d7016",
+                  "80000000",
+                  "3e108391",
+                  "00000003",
+                  "bd94ff32",
+                  "bf5b5ccc",
+                  "3f02a65b",
+                  "00000000",
+                  "3df7a9e0",
+                  "bf03f87d",
+                  "bf592ac1",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "3f7d7016",
+                  "80000000",
+                  "3e108391",
+                  "00000003",
+                  "bd94ff32",
+                  "bf5b5ccc",
+                  "3f02a65b",
+                  "00000000",
+                  "3df7a9e0",
+                  "bf03f87d",
+                  "bf592ac1",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3df7a9e0",
+                  "bf03f87d",
+                  "bf592ac1"
+                ],
+                "dirty_root": "01eb06a0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 3,
+          "empty_head": false
+        },
+        {
+          "mask": "8",
+          "head_global": "0064e010",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "100",
+          "head_global": "0064e000",
+          "head": "00bc5658",
+          "members": [
+            {
+              "wrapper": "00bc5658",
+              "owner": "00c852a0",
+              "wrapper_generation": 4026524378,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026524378,
+              "light": "01ea9ad0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f800000",
+                "3f3a9fbe",
+                "3e9cac09",
+                "3f800000"
+              ],
+              "frame": "01eb0520",
+              "light_game_object_ref": {
+                "pointer": "00cde2e0",
+                "captured_generation": 4026524379,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3ecccc77",
+                  "401ffffc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb0520",
+                "modelling_pointer": "01eb0530"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e"
+                ],
+                "dirty_root": "01eb0520",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 1,
+          "empty_head": false
+        },
+        {
+          "mask": "1000",
+          "head_global": "0064dff4",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2000",
+          "head_global": "0064e008",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        }
+      ],
+      "background_owner": "00cdcd80",
+      "background_owner_mask": "00001009",
+      "stored_scene_triplets": [
+        {
+          "mask": "00000001",
+          "field": "48",
+          "pointer": "01372c3c"
+        },
+        {
+          "mask": "00000100",
+          "field": "4c",
+          "pointer": "01372c5c"
+        },
+        {
+          "mask": "00000004",
+          "field": "50",
+          "pointer": "01372c4c"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-03-16_f009867.state",
+      "sha256": "99cbc07f0b1e81fb9a08ed03ca0b17d139c16dbb525172f38671b96a589ea308",
+      "frame": 9867,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        33,
+        32288,
+        3104,
+        1596,
+        340,
+        21,
+        74,
+        3768
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-03-55_f012128.state",
+      "sha256": "dc25cdf19e72859638776dc1f2ed9a93f66017de112e884ae0fc0216fdefa733",
+      "frame": 12128,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        56,
+        66980,
+        4924,
+        2908,
+        420,
+        19,
+        104,
+        5528
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-07-30_f024832.state",
+      "sha256": "dd356866d5f9af807f0ade84495bd6352976a9f6375e085817d93f44b0b48b27",
+      "frame": 24832,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        46,
+        44216,
+        4768,
+        1976,
+        316,
+        30,
+        116,
+        6044
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-07-54_f026286.state",
+      "sha256": "1aba3a1f0a6e790074d12fdf404aa4b9d64023977842c46aea322316b4d81ce7",
+      "frame": 26286,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        95,
+        71428,
+        5848,
+        3936,
+        548,
+        54,
+        129,
+        14832
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-08-20_f027841.state",
+      "sha256": "88cf31c39bf9a685dacce309fc72632230e38eb665e52e7fea6d7d27fcc3450c",
+      "frame": 27841,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        108,
+        110372,
+        8168,
+        2288,
+        388,
+        37,
+        194,
+        8140
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-08-41_f029092.state",
+      "sha256": "c509e1889912cfc936c9c8471bcb122b68a1cf3e8a1d6b374d214916a1f5065d",
+      "frame": 29092,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        17,
+        5124,
+        1668,
+        732,
+        308,
+        29,
+        40,
+        2436
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-09-09_f030550.state",
+      "sha256": "a108e8c07536eef5fbe953a957cfa7be7082c280aa9c9fe8a146c71e8501cbe7",
+      "frame": 30550,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        70,
+        74804,
+        6692,
+        2200,
+        468,
+        26,
+        130,
+        4648
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-09-30_f031825.state",
+      "sha256": "afcb8f2fd0c5de86532ad6a644fcac917d2d26a31f8c6c572390c929a6959da7",
+      "frame": 31825,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        30,
+        45828,
+        2024,
+        3060,
+        308,
+        26,
+        40,
+        3160
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-10-12_f033890.state",
+      "sha256": "6286ee8450759dac16d25a58222491daa8d08483cba038e710e3dbf4f429e6ef",
+      "frame": 33890,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        68,
+        100976,
+        6256,
+        4156,
+        356,
+        52,
+        147,
+        8124
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-10-35_f035307.state",
+      "sha256": "bdf816dc18f1b21a6a085c206da3cebb8fa5c304dd429eaed1d2d99be5ebb43e",
+      "frame": 35307,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        73,
+        126136,
+        6716,
+        2276,
+        692,
+        15,
+        156,
+        6368
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-11-05_f036665.state",
+      "sha256": "0acf20af1c2e950ed73a8bde4a7e8d0b4335b9cfaa28099799fc21cf3bbb74fb",
+      "frame": 36665,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        75,
+        70716,
+        4716,
+        2700,
+        316,
+        52,
+        93,
+        8732
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-11-52_f039225.state",
+      "sha256": "a91bd8c6d0353996db2f724fd8ba6738d8bf46b2f4e112dae95aa2129091edc8",
+      "frame": 39225,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        49,
+        41880,
+        4084,
+        1604,
+        396,
+        18,
+        77,
+        3720
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-12-23_f040934.state",
+      "sha256": "185fe6514ab838734996157d171c4f87164bc24e37afdb7b0f80afcb6b89a953",
+      "frame": 40934,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        63,
+        78364,
+        6296,
+        1872,
+        412,
+        42,
+        152,
+        7212
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-12-55_f042580.state",
+      "sha256": "664a3605ab63a99e382afea910a4b2009dd63f26e396953cf945ac12986af432",
+      "frame": 42580,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        103,
+        114064,
+        7092,
+        5504,
+        420,
+        65,
+        147,
+        17852
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-13-16_f043759.state",
+      "sha256": "a9788058767e0a7d50c784a603079631d5c29c4f45fbac52b3c2a0f6827534d0",
+      "frame": 43759,
+      "EE_pc": "001ad5fd",
+      "status": "AUTHENTIC_ARMORY_SCENE0_SAVED_CONTEXT",
+      "active_mko_header_words": [
+        44,
+        39884,
+        3144,
+        1180,
+        308,
+        29,
+        59,
+        2808
+      ],
+      "active_MKO_object": "006a572c",
+      "module_base": "01370d00",
+      "module_checks": {
+        "names": {
+          "runtime_pointer": "01371978",
+          "bytes": 3144,
+          "sha256": "c215b8940d95b720f5a7d0c859a7b8abc2e217832d6bb121182d7b492c8790a7",
+          "matches_original": true
+        },
+        "strings": {
+          "runtime_pointer": "013725c0",
+          "bytes": 1180,
+          "sha256": "7d09e45a3ae0d5e7d70cf9f382a6ef9c70eab3f2e2c054ae9745a0311e53f571",
+          "matches_original": true
+        },
+        "types": {
+          "runtime_pointer": "01372a5c",
+          "bytes": 308,
+          "sha256": "1b06468f4928a9dad528b4c0cd37ea42c111a6092ecd8c8453c591cba070d93c",
+          "matches_original": true
+        }
+      },
+      "code_checks": {
+        "00151c50": {
+          "words": 89,
+          "all_match_original": true
+        },
+        "00151dc0": {
+          "words": 484,
+          "all_match_original": true
+        },
+        "0013f6e0": {
+          "words": 98,
+          "all_match_original": true
+        },
+        "00128140": {
+          "words": 396,
+          "all_match_original": true
+        },
+        "001d2670": {
+          "words": 308,
+          "all_match_original": true
+        }
+      },
+      "default_variable_id": 29,
+      "configuration_pointer": "013733ec",
+      "scene_pointer": "01373310",
+      "expected_scene0_pointer": "01373310",
+      "main_mode": 4,
+      "resident_definitions": [
+        {
+          "key": "armory_char_light1",
+          "runtime_record": "01372b98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f028f5c",
+            "3ef126e9",
+            "3ef126e9",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3f000000",
+            "4048f5c2",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_light2",
+          "runtime_record": "01372bc4",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "001514b0",
+          "rgba_bits": [
+            "3f000000",
+            "3ecccccd",
+            "3ecccccd",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "40266666",
+            "40400000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_ambient_light",
+          "runtime_record": "01372bf0",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3e800000",
+            "3e6147ae",
+            "3e6147ae",
+            "00000000"
+          ],
+          "euler_bits": null
+        },
+        {
+          "key": "armory_bgnd_spec_light",
+          "runtime_record": "01372c10",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f800000",
+            "3f3a9fbe",
+            "3e9cac09",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecccccd",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_light_def",
+          "runtime_record": "01372c6c",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00151550",
+          "rgba_bits": [
+            "3ecccccd",
+            "3eb33334",
+            "3e99999a",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecc49bb",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_ambient_light_def",
+          "runtime_record": "01372c98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f23d70b",
+            "3ee66667",
+            "3e800000",
+            "3f800000"
+          ],
+          "euler_bits": null
+        }
+      ],
+      "source_player0_heading_provider": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026464286,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcaddaa",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "groups": [
+        {
+          "mask": "1",
+          "head_global": "0064e01c",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2",
+          "head_global": "0064e018",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "4",
+          "head_global": "0064e014",
+          "head": "00bc5628",
+          "members": [
+            {
+              "wrapper": "00bc5628",
+              "owner": "00c85250",
+              "wrapper_generation": 4026464265,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026464265,
+              "light": "01ea9b30",
+              "light_type": 2,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3e800000",
+                "3e6147ae",
+                "3e6147ae",
+                "00000000"
+              ],
+              "frame": "00000000",
+              "light_game_object_ref": {
+                "pointer": "00000000",
+                "captured_generation": 0,
+                "valid": false
+              }
+            },
+            {
+              "wrapper": "00bc55c8",
+              "owner": "00c85200",
+              "wrapper_generation": 4026464263,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026464263,
+              "light": "01ea9b90",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f028f5c",
+                "3ef126e9",
+                "3ef126e9",
+                "3f800000"
+              ],
+              "frame": "01eb05e0",
+              "light_game_object_ref": {
+                "pointer": "00cde1b0",
+                "captured_generation": 4026464264,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3efffff9",
+                  "4048f5bc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb05e0",
+                "modelling_pointer": "01eb05f0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d"
+                ],
+                "dirty_root": "01eb05e0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            },
+            {
+              "wrapper": "00bc5520",
+              "owner": "00c85160",
+              "wrapper_generation": 4026464259,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026464259,
+              "light": "01ea9bf0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f000000",
+                "3ecccccd",
+                "3ecccccd",
+                "3f800000"
+              ],
+              "frame": "01eb06a0",
+              "light_game_object_ref": {
+                "pointer": "00cde080",
+                "captured_generation": 4026464262,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "40266653",
+                  "40c489ed",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb06a0",
+                "modelling_pointer": "01eb06b0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "3f7d725b",
+                  "80000000",
+                  "3e1043ce",
+                  "00000003",
+                  "bd94bd75",
+                  "bf5b5ccc",
+                  "3f02a787",
+                  "00000000",
+                  "3df73c9a",
+                  "bf03f87d",
+                  "bf592cb2",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "3f7d725b",
+                  "80000000",
+                  "3e1043ce",
+                  "00000003",
+                  "bd94bd75",
+                  "bf5b5ccc",
+                  "3f02a787",
+                  "00000000",
+                  "3df73c9a",
+                  "bf03f87d",
+                  "bf592cb2",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3df73c9a",
+                  "bf03f87d",
+                  "bf592cb2"
+                ],
+                "dirty_root": "01eb06a0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 3,
+          "empty_head": false
+        },
+        {
+          "mask": "8",
+          "head_global": "0064e010",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "100",
+          "head_global": "0064e000",
+          "head": "00bc5658",
+          "members": [
+            {
+              "wrapper": "00bc5658",
+              "owner": "00c852a0",
+              "wrapper_generation": 4026464266,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026464266,
+              "light": "01ea9ad0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f800000",
+                "3f3a9fbe",
+                "3e9cac09",
+                "3f800000"
+              ],
+              "frame": "01eb0520",
+              "light_game_object_ref": {
+                "pointer": "00cde2e0",
+                "captured_generation": 4026464267,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3ecccc77",
+                  "401ffffc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb0520",
+                "modelling_pointer": "01eb0530"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e"
+                ],
+                "dirty_root": "01eb0520",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 1,
+          "empty_head": false
+        },
+        {
+          "mask": "1000",
+          "head_global": "0064dff4",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2000",
+          "head_global": "0064e008",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        }
+      ],
+      "background_owner": "00cdc9f0",
+      "background_owner_mask": "00001009",
+      "stored_scene_triplets": [
+        {
+          "mask": "00000001",
+          "field": "48",
+          "pointer": "01372c3c"
+        },
+        {
+          "mask": "00000100",
+          "field": "4c",
+          "pointer": "01372c5c"
+        },
+        {
+          "mask": "00000004",
+          "field": "50",
+          "pointer": "01372c4c"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-13-58_f046252.state",
+      "sha256": "9b0ed62381c5268e374e6a44a4a191c703840bd978a7378718b7a443ebca9924",
+      "frame": 46252,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        33,
+        32288,
+        3104,
+        1596,
+        340,
+        21,
+        74,
+        3768
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-14-36_f048217.state",
+      "sha256": "51698528b33a16cc3f65b39aa91761768149d890015382a3a2775eab8190e1cc",
+      "frame": 48217,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        56,
+        66980,
+        4924,
+        2908,
+        420,
+        19,
+        104,
+        5528
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-14-59_f049618.state",
+      "sha256": "79f068615b86c39bd4fb7762901d56f9736f155a0fef3c0dc00c95c6722f7ab8",
+      "frame": 49618,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        46,
+        44216,
+        4768,
+        1976,
+        316,
+        30,
+        116,
+        6044
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-15-21_f050891.state",
+      "sha256": "26ad996ee061a9cf05e45dab53e961e8e204cf910898f74291cfcad12b5c415c",
+      "frame": 50891,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        95,
+        71428,
+        5848,
+        3936,
+        548,
+        54,
+        129,
+        14832
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-15-44_f052314.state",
+      "sha256": "a1aa7c799e702112eea2deb5c5daa765828a2d691537daf2f97ccf08d67dee74",
+      "frame": 52314,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        108,
+        110372,
+        8168,
+        2288,
+        388,
+        37,
+        194,
+        8140
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-16-12_f053607.state",
+      "sha256": "ac494145079f51a8494d5b21af1c1995de4fa16fc8176638fcc107bfd55cecb5",
+      "frame": 53607,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        17,
+        5124,
+        1668,
+        732,
+        308,
+        29,
+        40,
+        2436
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-16-42_f055111.state",
+      "sha256": "73022363fc324d0a2dac95087f3434f662233aaa374d00511e3727535506dc75",
+      "frame": 55111,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        70,
+        74804,
+        6692,
+        2200,
+        468,
+        26,
+        130,
+        4648
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-17-06_f056559.state",
+      "sha256": "52eb533d0883d26409cc498ee38bc4779e71a5596618bbd4b23f017290035738",
+      "frame": 56559,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        30,
+        45828,
+        2024,
+        3060,
+        308,
+        26,
+        40,
+        3160
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-18-36_f061518.state",
+      "sha256": "cba9b5e4293a886eaacd8032f675527c09500d85e6e19399546df2ad9c43f4eb",
+      "frame": 61518,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        68,
+        100976,
+        6256,
+        4156,
+        356,
+        52,
+        147,
+        8124
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-19-21_f064175.state",
+      "sha256": "bf6f6bb014a34af67bda084f9f57a96db8f056b67f722338f553254f3a75e2e1",
+      "frame": 64175,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        73,
+        126136,
+        6716,
+        2276,
+        692,
+        15,
+        156,
+        6368
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-19-46_f065670.state",
+      "sha256": "c9859a91692d8a30992029698173f6564d1d87ecfd2ac69708def0e2573a2dab",
+      "frame": 65670,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        75,
+        70716,
+        4716,
+        2700,
+        316,
+        52,
+        93,
+        8732
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-20-19_f067422.state",
+      "sha256": "46a10ecf8d7387d4f0887636520fbcc6caf5942bd39836fae4ba62e8534731ea",
+      "frame": 67422,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        49,
+        41880,
+        4084,
+        1604,
+        396,
+        18,
+        77,
+        3720
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-20-56_f069124.state",
+      "sha256": "da89c2cfbdcf89611fb80a698392e2c433d0bca78611fea3f29dc323eba66e38",
+      "frame": 69124,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        63,
+        78364,
+        6296,
+        1872,
+        412,
+        42,
+        152,
+        7212
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-21-28_f070810.state",
+      "sha256": "02e478f6080c3c3690e59e5a856adcf0f0c61764ce7769e8703313a7d6c64270",
+      "frame": 70810,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        103,
+        114064,
+        7092,
+        5504,
+        420,
+        65,
+        147,
+        17852
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-21-51_f072144.state",
+      "sha256": "5bbf0603b336fe5860ef98ed49000074a292116d0ae3c7ef1e10ec4a6c9e6eaa",
+      "frame": 72144,
+      "EE_pc": "001ad5fd",
+      "status": "AUTHENTIC_ARMORY_SCENE0_SAVED_CONTEXT",
+      "active_mko_header_words": [
+        44,
+        39884,
+        3144,
+        1180,
+        308,
+        29,
+        59,
+        2808
+      ],
+      "active_MKO_object": "006a572c",
+      "module_base": "01370d00",
+      "module_checks": {
+        "names": {
+          "runtime_pointer": "01371978",
+          "bytes": 3144,
+          "sha256": "c215b8940d95b720f5a7d0c859a7b8abc2e217832d6bb121182d7b492c8790a7",
+          "matches_original": true
+        },
+        "strings": {
+          "runtime_pointer": "013725c0",
+          "bytes": 1180,
+          "sha256": "7d09e45a3ae0d5e7d70cf9f382a6ef9c70eab3f2e2c054ae9745a0311e53f571",
+          "matches_original": true
+        },
+        "types": {
+          "runtime_pointer": "01372a5c",
+          "bytes": 308,
+          "sha256": "1b06468f4928a9dad528b4c0cd37ea42c111a6092ecd8c8453c591cba070d93c",
+          "matches_original": true
+        }
+      },
+      "code_checks": {
+        "00151c50": {
+          "words": 89,
+          "all_match_original": true
+        },
+        "00151dc0": {
+          "words": 484,
+          "all_match_original": true
+        },
+        "0013f6e0": {
+          "words": 98,
+          "all_match_original": true
+        },
+        "00128140": {
+          "words": 396,
+          "all_match_original": true
+        },
+        "001d2670": {
+          "words": 308,
+          "all_match_original": true
+        }
+      },
+      "default_variable_id": 29,
+      "configuration_pointer": "013733ec",
+      "scene_pointer": "01373310",
+      "expected_scene0_pointer": "01373310",
+      "main_mode": 4,
+      "resident_definitions": [
+        {
+          "key": "armory_char_light1",
+          "runtime_record": "01372b98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f028f5c",
+            "3ef126e9",
+            "3ef126e9",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3f000000",
+            "4048f5c2",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_light2",
+          "runtime_record": "01372bc4",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "001514b0",
+          "rgba_bits": [
+            "3f000000",
+            "3ecccccd",
+            "3ecccccd",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "40266666",
+            "40400000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_ambient_light",
+          "runtime_record": "01372bf0",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3e800000",
+            "3e6147ae",
+            "3e6147ae",
+            "00000000"
+          ],
+          "euler_bits": null
+        },
+        {
+          "key": "armory_bgnd_spec_light",
+          "runtime_record": "01372c10",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f800000",
+            "3f3a9fbe",
+            "3e9cac09",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecccccd",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_light_def",
+          "runtime_record": "01372c6c",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00151550",
+          "rgba_bits": [
+            "3ecccccd",
+            "3eb33334",
+            "3e99999a",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecc49bb",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_ambient_light_def",
+          "runtime_record": "01372c98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f23d70b",
+            "3ee66667",
+            "3e800000",
+            "3f800000"
+          ],
+          "euler_bits": null
+        }
+      ],
+      "source_player0_heading_provider": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026402806,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcacad0",
+          "404913e0",
+          "00000000"
+        ],
+        "heading_y_bits": "404913e0"
+      },
+      "groups": [
+        {
+          "mask": "1",
+          "head_global": "0064e01c",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2",
+          "head_global": "0064e018",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "4",
+          "head_global": "0064e014",
+          "head": "00bc5628",
+          "members": [
+            {
+              "wrapper": "00bc5628",
+              "owner": "00c85250",
+              "wrapper_generation": 4026402787,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026402787,
+              "light": "01ea9b30",
+              "light_type": 2,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3e800000",
+                "3e6147ae",
+                "3e6147ae",
+                "00000000"
+              ],
+              "frame": "00000000",
+              "light_game_object_ref": {
+                "pointer": "00000000",
+                "captured_generation": 0,
+                "valid": false
+              }
+            },
+            {
+              "wrapper": "00bc55c8",
+              "owner": "00c85200",
+              "wrapper_generation": 4026402785,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026402785,
+              "light": "01ea9b90",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f028f5c",
+                "3ef126e9",
+                "3ef126e9",
+                "3f800000"
+              ],
+              "frame": "01eb05e0",
+              "light_game_object_ref": {
+                "pointer": "00cde1b0",
+                "captured_generation": 4026402786,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3efffff9",
+                  "4048f5bc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb05e0",
+                "modelling_pointer": "01eb05f0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d"
+                ],
+                "dirty_root": "01eb05e0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            },
+            {
+              "wrapper": "00bc5520",
+              "owner": "00c85160",
+              "wrapper_generation": 4026402781,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026402781,
+              "light": "01ea9bf0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f000000",
+                "3ecccccd",
+                "3ecccccd",
+                "3f800000"
+              ],
+              "frame": "01eb06a0",
+              "light_game_object_ref": {
+                "pointer": "00cde080",
+                "captured_generation": 4026402784,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "40266653",
+                  "40c489ed",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb06a0",
+                "modelling_pointer": "01eb06b0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "3f7d725b",
+                  "80000000",
+                  "3e1043ce",
+                  "00000003",
+                  "bd94bd75",
+                  "bf5b5ccc",
+                  "3f02a787",
+                  "00000000",
+                  "3df73c9a",
+                  "bf03f87d",
+                  "bf592cb2",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "3f7d725b",
+                  "80000000",
+                  "3e1043ce",
+                  "00000003",
+                  "bd94bd75",
+                  "bf5b5ccc",
+                  "3f02a787",
+                  "00000000",
+                  "3df73c9a",
+                  "bf03f87d",
+                  "bf592cb2",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3df73c9a",
+                  "bf03f87d",
+                  "bf592cb2"
+                ],
+                "dirty_root": "01eb06a0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 3,
+          "empty_head": false
+        },
+        {
+          "mask": "8",
+          "head_global": "0064e010",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "100",
+          "head_global": "0064e000",
+          "head": "00bc5658",
+          "members": [
+            {
+              "wrapper": "00bc5658",
+              "owner": "00c852a0",
+              "wrapper_generation": 4026402788,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026402788,
+              "light": "01ea9ad0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f800000",
+                "3f3a9fbe",
+                "3e9cac09",
+                "3f800000"
+              ],
+              "frame": "01eb0520",
+              "light_game_object_ref": {
+                "pointer": "00cde2e0",
+                "captured_generation": 4026402789,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3ecccc77",
+                  "401ffffc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb0520",
+                "modelling_pointer": "01eb0530"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e"
+                ],
+                "dirty_root": "01eb0520",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 1,
+          "empty_head": false
+        },
+        {
+          "mask": "1000",
+          "head_global": "0064dff4",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2000",
+          "head_global": "0064e008",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        }
+      ],
+      "background_owner": "00cdcd80",
+      "background_owner_mask": "00001009",
+      "stored_scene_triplets": [
+        {
+          "mask": "00000001",
+          "field": "48",
+          "pointer": "01372c3c"
+        },
+        {
+          "mask": "00000100",
+          "field": "4c",
+          "pointer": "01372c5c"
+        },
+        {
+          "mask": "00000004",
+          "field": "50",
+          "pointer": "01372c4c"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-22-18_f073706.state",
+      "sha256": "a801f5351d3a301a52a7e12656b7694f9d4cdf09cfa6659161cf2c700dc06bab",
+      "frame": 73706,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        33,
+        32288,
+        3104,
+        1596,
+        340,
+        21,
+        74,
+        3768
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-23-00_f075709.state",
+      "sha256": "ac939cf32a8b14d6a128bd48ff6a6307f76dc4ee3abe538a26a8f3c150bc1486",
+      "frame": 75709,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        56,
+        66980,
+        4924,
+        2908,
+        420,
+        19,
+        104,
+        5528
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-23-24_f077194.state",
+      "sha256": "18d144c4c82321fd9b8defe176a00e8b11a20df1274314854133e3a6583f1d21",
+      "frame": 77194,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        46,
+        44216,
+        4768,
+        1976,
+        316,
+        30,
+        116,
+        6044
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-23-50_f078683.state",
+      "sha256": "a4bbf64b9f6861a3b8f495a3a4960d8ee354098af1f21f3aa9d10616b11d4a13",
+      "frame": 78683,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        95,
+        71428,
+        5848,
+        3936,
+        548,
+        54,
+        129,
+        14832
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-24-14_f080156.state",
+      "sha256": "a53b9d812f9f47f5a5cfb9716cf0ee06adb310d39796c7d65f94ee615064d97d",
+      "frame": 80156,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        108,
+        110372,
+        8168,
+        2288,
+        388,
+        37,
+        194,
+        8140
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-24-48_f082176.state",
+      "sha256": "f2824fe159a7220219ce20bb030f1d7b95cf6bfa23277ae00d9dd2c61b986d55",
+      "frame": 82176,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        17,
+        5124,
+        1668,
+        732,
+        308,
+        29,
+        40,
+        2436
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-25-16_f083628.state",
+      "sha256": "14b216b17b1231e8802a7460b0f4010fa423d63c45e988fccce058f0aad2acbf",
+      "frame": 83628,
+      "EE_pc": "00523430",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        70,
+        74804,
+        6692,
+        2200,
+        468,
+        26,
+        130,
+        4648
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-25-41_f085069.state",
+      "sha256": "2527c7831e08f558b70b85db15c8581c384057c90b54211db0b64363e76a1d3c",
+      "frame": 85069,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        30,
+        45828,
+        2024,
+        3060,
+        308,
+        26,
+        40,
+        3160
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-26-23_f087138.state",
+      "sha256": "a7676898cc9941e7f22aaf4383bf480a6fcd69aaef5bbdff96ee4f19bf804418",
+      "frame": 87138,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        68,
+        100976,
+        6256,
+        4156,
+        356,
+        52,
+        147,
+        8124
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-26-53_f088919.state",
+      "sha256": "38523cfe370a2caf9ffd0bda3012016a13bcb7196368796b5ae0143aba6bb121",
+      "frame": 88919,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        73,
+        126136,
+        6716,
+        2276,
+        692,
+        15,
+        156,
+        6368
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-27-17_f090343.state",
+      "sha256": "ad33086577ccf485048a5d378ca3e5405a5bddc816f1e6f9a7e22efa4cf5f952",
+      "frame": 90343,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        75,
+        70716,
+        4716,
+        2700,
+        316,
+        52,
+        93,
+        8732
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-27-52_f092294.state",
+      "sha256": "498313adf6161eab849b23442c35d76e828bf28088fa22d7ce8a25bbc3582bab",
+      "frame": 92294,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        49,
+        41880,
+        4084,
+        1604,
+        396,
+        18,
+        77,
+        3720
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-28-20_f093860.state",
+      "sha256": "9dffc0086368090466239916ecd949f9d15d905e1023306ee86232a979f54e07",
+      "frame": 93860,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        63,
+        78364,
+        6296,
+        1872,
+        412,
+        42,
+        152,
+        7212
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-28-53_f095357.state",
+      "sha256": "bdf8842f1f4c93437ee31ce37e23d0cf1b75ea207b165d3f028bc1e36f6a1e19",
+      "frame": 95357,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        103,
+        114064,
+        7092,
+        5504,
+        420,
+        65,
+        147,
+        17852
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-29-15_f096669.state",
+      "sha256": "c85438d9caf33b308237d79a5f95b8c82bbcf1fd5ffddce7abc49169ced5135a",
+      "frame": 96669,
+      "EE_pc": "001ad5fd",
+      "status": "AUTHENTIC_ARMORY_SCENE0_SAVED_CONTEXT",
+      "active_mko_header_words": [
+        44,
+        39884,
+        3144,
+        1180,
+        308,
+        29,
+        59,
+        2808
+      ],
+      "active_MKO_object": "006a572c",
+      "module_base": "01370d00",
+      "module_checks": {
+        "names": {
+          "runtime_pointer": "01371978",
+          "bytes": 3144,
+          "sha256": "c215b8940d95b720f5a7d0c859a7b8abc2e217832d6bb121182d7b492c8790a7",
+          "matches_original": true
+        },
+        "strings": {
+          "runtime_pointer": "013725c0",
+          "bytes": 1180,
+          "sha256": "7d09e45a3ae0d5e7d70cf9f382a6ef9c70eab3f2e2c054ae9745a0311e53f571",
+          "matches_original": true
+        },
+        "types": {
+          "runtime_pointer": "01372a5c",
+          "bytes": 308,
+          "sha256": "1b06468f4928a9dad528b4c0cd37ea42c111a6092ecd8c8453c591cba070d93c",
+          "matches_original": true
+        }
+      },
+      "code_checks": {
+        "00151c50": {
+          "words": 89,
+          "all_match_original": true
+        },
+        "00151dc0": {
+          "words": 484,
+          "all_match_original": true
+        },
+        "0013f6e0": {
+          "words": 98,
+          "all_match_original": true
+        },
+        "00128140": {
+          "words": 396,
+          "all_match_original": true
+        },
+        "001d2670": {
+          "words": 308,
+          "all_match_original": true
+        }
+      },
+      "default_variable_id": 29,
+      "configuration_pointer": "013733ec",
+      "scene_pointer": "01373310",
+      "expected_scene0_pointer": "01373310",
+      "main_mode": 4,
+      "resident_definitions": [
+        {
+          "key": "armory_char_light1",
+          "runtime_record": "01372b98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f028f5c",
+            "3ef126e9",
+            "3ef126e9",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3f000000",
+            "4048f5c2",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_light2",
+          "runtime_record": "01372bc4",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "001514b0",
+          "rgba_bits": [
+            "3f000000",
+            "3ecccccd",
+            "3ecccccd",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "40266666",
+            "40400000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_char_ambient_light",
+          "runtime_record": "01372bf0",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3e800000",
+            "3e6147ae",
+            "3e6147ae",
+            "00000000"
+          ],
+          "euler_bits": null
+        },
+        {
+          "key": "armory_bgnd_spec_light",
+          "runtime_record": "01372c10",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f800000",
+            "3f3a9fbe",
+            "3e9cac09",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecccccd",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_light_def",
+          "runtime_record": "01372c6c",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00151550",
+          "rgba_bits": [
+            "3ecccccd",
+            "3eb33334",
+            "3e99999a",
+            "3f800000"
+          ],
+          "euler_bits": [
+            "3ecc49bb",
+            "40200000",
+            "00000000"
+          ]
+        },
+        {
+          "key": "armory_skinned_obj_ambient_light_def",
+          "runtime_record": "01372c98",
+          "numeric_fields_match_original": true,
+          "task_runtime_word": "00000000",
+          "rgba_bits": [
+            "3f23d70b",
+            "3ee66667",
+            "3e800000",
+            "3f800000"
+          ],
+          "euler_bits": null
+        }
+      ],
+      "source_player0_heading_provider": {
+        "source": "1817C0(0): original1817E4 delay-slot LW from0069EAE4",
+        "original_resolver_words_match": true,
+        "pointer": "00cde410",
+        "bounded_nonnull": true,
+        "object_generation": 4026341738,
+        "object_tag": 0,
+        "euler_xyz_bits": [
+          "3dcae0ce",
+          "4049053f",
+          "00000000"
+        ],
+        "heading_y_bits": "4049053f"
+      },
+      "groups": [
+        {
+          "mask": "1",
+          "head_global": "0064e01c",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2",
+          "head_global": "0064e018",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "4",
+          "head_global": "0064e014",
+          "head": "00bc5628",
+          "members": [
+            {
+              "wrapper": "00bc5628",
+              "owner": "00c85250",
+              "wrapper_generation": 4026341719,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026341719,
+              "light": "01ea9b30",
+              "light_type": 2,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3e800000",
+                "3e6147ae",
+                "3e6147ae",
+                "00000000"
+              ],
+              "frame": "00000000",
+              "light_game_object_ref": {
+                "pointer": "00000000",
+                "captured_generation": 0,
+                "valid": false
+              }
+            },
+            {
+              "wrapper": "00bc55c8",
+              "owner": "00c85200",
+              "wrapper_generation": 4026341717,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026341717,
+              "light": "01ea9b90",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f028f5c",
+                "3ef126e9",
+                "3ef126e9",
+                "3f800000"
+              ],
+              "frame": "01eb05e0",
+              "light_game_object_ref": {
+                "pointer": "00cde1b0",
+                "captured_generation": 4026341718,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3efffff9",
+                  "4048f5bc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb05e0",
+                "modelling_pointer": "01eb05f0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf7fffeb",
+                  "00000000",
+                  "bad1b382",
+                  "00000003",
+                  "3a4911ea",
+                  "3f60a980",
+                  "bef5767b",
+                  "00000000",
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3ab807ea",
+                  "bef57690",
+                  "bf60a96d"
+                ],
+                "dirty_root": "01eb05e0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            },
+            {
+              "wrapper": "00bc5520",
+              "owner": "00c85160",
+              "wrapper_generation": 4026341713,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026341713,
+              "light": "01ea9bf0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f000000",
+                "3ecccccd",
+                "3ecccccd",
+                "3f800000"
+              ],
+              "frame": "01eb06a0",
+              "light_game_object_ref": {
+                "pointer": "00cde080",
+                "captured_generation": 4026341716,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "40266653",
+                  "40c4829d",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb06a0",
+                "modelling_pointer": "01eb06b0"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "3f7d6a16",
+                  "80000000",
+                  "3e112b81",
+                  "00000003",
+                  "bd95ac58",
+                  "bf5b5ccc",
+                  "3f02a343",
+                  "00000000",
+                  "3df8c9af",
+                  "bf03f87d",
+                  "bf59259c",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "3f7d6a16",
+                  "80000000",
+                  "3e112b81",
+                  "00000003",
+                  "bd95ac58",
+                  "bf5b5ccc",
+                  "3f02a343",
+                  "00000000",
+                  "3df8c9af",
+                  "bf03f87d",
+                  "bf59259c",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3df8c9af",
+                  "bf03f87d",
+                  "bf59259c"
+                ],
+                "dirty_root": "01eb06a0",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 3,
+          "empty_head": false
+        },
+        {
+          "mask": "8",
+          "head_global": "0064e010",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "100",
+          "head_global": "0064e000",
+          "head": "00bc5658",
+          "members": [
+            {
+              "wrapper": "00bc5658",
+              "owner": "00c852a0",
+              "wrapper_generation": 4026341720,
+              "wrapper_flags": 0,
+              "valid": true,
+              "owner_generation": 4026341720,
+              "light": "01ea9ad0",
+              "light_type": 1,
+              "light_flags_byte2": 0,
+              "rgba_bits": [
+                "3f800000",
+                "3f3a9fbe",
+                "3e9cac09",
+                "3f800000"
+              ],
+              "frame": "01eb0520",
+              "light_game_object_ref": {
+                "pointer": "00cde2e0",
+                "captured_generation": 4026341721,
+                "valid": true,
+                "object_tag": 0,
+                "source_owner_mask": "00000001",
+                "flags_byte0c": 18,
+                "produced_euler_xyz_bits": [
+                  "3ecccc77",
+                  "401ffffc",
+                  "00000000"
+                ],
+                "frame_pointer": "01eb0520",
+                "modelling_pointer": "01eb0530"
+              },
+              "frame_state": {
+                "modelling_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_bits": [
+                  "bf4d17b6",
+                  "00000000",
+                  "bf1935d6",
+                  "00000003",
+                  "3e6ea594",
+                  "3f6bcae3",
+                  "be9fbafe",
+                  "00000000",
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000",
+                  "00000000"
+                ],
+                "world_at_bits": [
+                  "3f0d1dd8",
+                  "bec760d0",
+                  "bf3ce74e"
+                ],
+                "dirty_root": "01eb0520",
+                "dirty_root_byte3": 15,
+                "source_1a7580_would_call_1a90b0": true,
+                "world_at_is_stored_snapshot_only": true
+              }
+            }
+          ],
+          "generation_valid_members": 1,
+          "empty_head": false
+        },
+        {
+          "mask": "1000",
+          "head_global": "0064dff4",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        },
+        {
+          "mask": "2000",
+          "head_global": "0064e008",
+          "head": "00000000",
+          "members": [],
+          "generation_valid_members": 0,
+          "empty_head": true
+        }
+      ],
+      "background_owner": "00cdd110",
+      "background_owner_mask": "00001009",
+      "stored_scene_triplets": [
+        {
+          "mask": "00000001",
+          "field": "48",
+          "pointer": "01372c3c"
+        },
+        {
+          "mask": "00000100",
+          "field": "4c",
+          "pointer": "01372c5c"
+        },
+        {
+          "mask": "00000004",
+          "field": "50",
+          "pointer": "01372c4c"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-29-38_f098020.state",
+      "sha256": "74118a1d9778f949ba2a2155ae78e2733614c109ff68fafd6b831d8566cbf0ef",
+      "frame": 98020,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        33,
+        32288,
+        3104,
+        1596,
+        340,
+        21,
+        74,
+        3768
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-30-05_f099490.state",
+      "sha256": "f92096880dc5a06e9e5f2a6e61e3227bde593aab89b19b8c3b98feb3f5ac419c",
+      "frame": 99490,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        56,
+        66980,
+        4924,
+        2908,
+        420,
+        19,
+        104,
+        5528
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-30-32_f101063.state",
+      "sha256": "50e3ca3c88d9476645e4cf921edf49073c0bf826f67320172dcb947fbfd46164",
+      "frame": 101063,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        46,
+        44216,
+        4768,
+        1976,
+        316,
+        30,
+        116,
+        6044
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-30-53_f102353.state",
+      "sha256": "2582224085ac4612a8cacf3ba44f0285a994555983eb57659b044d68b8046231",
+      "frame": 102353,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        95,
+        71428,
+        5848,
+        3936,
+        548,
+        54,
+        129,
+        14832
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-31-19_f103892.state",
+      "sha256": "833df25c78e4360c13ccd7c33c5424bcdb418189ccfdd91e85f056e034a505f4",
+      "frame": 103892,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        108,
+        110372,
+        8168,
+        2288,
+        388,
+        37,
+        194,
+        8140
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-31-46_f105495.state",
+      "sha256": "c5c5abcb17a6e543365704bf89f90a99a57b14cfd82422b371a96b284689e177",
+      "frame": 105495,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        17,
+        5124,
+        1668,
+        732,
+        308,
+        29,
+        40,
+        2436
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-32-33_f108075.state",
+      "sha256": "8d5e72d8c645e8ad1650f9919e37b105d169248f8c268713cfbfe9f9c5410e58",
+      "frame": 108075,
+      "EE_pc": "001ad5fd",
+      "status": "NOT_APPLICABLE_NOT_AUTHENTICATED_ARMORY",
+      "active_mko_header_words": [
+        30,
+        45828,
+        2024,
+        3060,
+        308,
+        26,
+        40,
+        3160
+      ],
+      "reason": "active source-parsed module header differs from authenticated Armory MKO"
+    }
+  ],
+  "oracle_runs": 0,
+  "state_writes": 0,
+  "native_credit_added": 0
+}

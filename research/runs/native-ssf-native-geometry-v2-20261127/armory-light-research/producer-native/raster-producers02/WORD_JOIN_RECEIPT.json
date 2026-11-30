@@ -1,0 +1,3682 @@
+{
+  "schema": "mkar.retail-raster.producer-words.v2",
+  "status": "ORIGINAL_WORD_IDENTITY_JOINED_SEMANTIC_BINDING_CONDITIONAL",
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "bytes": 5562792,
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "program_info": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\PROGRAM_INFO.json",
+    "bytes": 767,
+    "sha256": "d0fbe33a9b8370bb323a6a5a1570e632801f4a0ea4be74039373055fceb7d1c8"
+  },
+  "pt_load_segments": [
+    {
+      "file_offset": 256,
+      "vaddr": 1048576,
+      "filesz": 5561984,
+      "memsz": 7096448,
+      "flags": 7
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1131008,
+      "flags": 7
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 2097536,
+      "flags": 7
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1867392,
+      "flags": 7
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 10242560,
+      "filesz": 0,
+      "memsz": 0,
+      "flags": 6
+    }
+  ],
+  "reginfo": [
+    {
+      "file_offset": 5562328,
+      "bytes": 24,
+      "sha256": "cb1fa08a97d8322b63e497475e672e986c1792c7df794f1b1e09eb3b3350a2d1",
+      "gp": "006540F0"
+    }
+  ],
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\join_producer_sources.py",
+    "bytes": 6952,
+    "sha256": "24369599ce492552a0d8841b9ddc5610c9000acdb56cf6aa3979bf6bc325e54a"
+  },
+  "metadata_function_count": 43,
+  "listed_instruction_count": 8424,
+  "body_rows": [
+    {
+      "entry": "00100B28",
+      "body_start": "00100B28",
+      "end_exclusive": "00100D0C",
+      "metadata_body_bytes": 484,
+      "span_bytes": 484,
+      "span_file_offset": 3112,
+      "span_sha256": "4f30eaed0d56247623a49c59f6a742950e991dc98d765ac671f24e5a10a183ca",
+      "listed_instructions": 121,
+      "listed_sequence_sha256": "4f30eaed0d56247623a49c59f6a742950e991dc98d765ac671f24e5a10a183ca",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00100b28.json",
+        "bytes": 15759,
+        "sha256": "8ec7eab2f5db5349e360364dc05adf910ebad43bc40b09e887c2b68712f603fb"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00100b28.json",
+        "bytes": 280,
+        "sha256": "8b44079731346ba982557e14f2ac51f4144b3eba41af93b978d66b7f8ab764a6"
+      }
+    },
+    {
+      "entry": "0013B8C0",
+      "body_start": "0013B8C0",
+      "end_exclusive": "0013B990",
+      "metadata_body_bytes": 208,
+      "span_bytes": 208,
+      "span_file_offset": 244160,
+      "span_sha256": "a6adcc58ecc5c9da9fedffcaad62d19a5d36a08e7d383d0ed5b1395c5513d57b",
+      "listed_instructions": 52,
+      "listed_sequence_sha256": "a6adcc58ecc5c9da9fedffcaad62d19a5d36a08e7d383d0ed5b1395c5513d57b",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0013b8c0.json",
+        "bytes": 6798,
+        "sha256": "9ddfa6dbc31ac105dc49836f642b3f6a864451563aebdd8772841c98028c3c68"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0013b8c0.json",
+        "bytes": 280,
+        "sha256": "a89e61334555d286be4e727e862fca8eee3c6f031216a2abd712c46eff119e07"
+      }
+    },
+    {
+      "entry": "0013BB60",
+      "body_start": "0013BB60",
+      "end_exclusive": "0013BD00",
+      "metadata_body_bytes": 416,
+      "span_bytes": 416,
+      "span_file_offset": 244832,
+      "span_sha256": "a3943385f55b2802d78ff79a711b2220eb3a847bc8cc4961ecac2370ca1a65e2",
+      "listed_instructions": 104,
+      "listed_sequence_sha256": "a3943385f55b2802d78ff79a711b2220eb3a847bc8cc4961ecac2370ca1a65e2",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0013bb60.json",
+        "bytes": 13612,
+        "sha256": "29f2eb5737def6a1217b015a28a097068dfa04a580ca84a13035c3f16e7e0972"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0013bb60.json",
+        "bytes": 280,
+        "sha256": "bd2c5fc3b1d4606c12b111d7ff738fe6f286d975b83250aab77745560fed7dd5"
+      }
+    },
+    {
+      "entry": "0013BD00",
+      "body_start": "0013BD00",
+      "end_exclusive": "0013BE28",
+      "metadata_body_bytes": 296,
+      "span_bytes": 296,
+      "span_file_offset": 245248,
+      "span_sha256": "de75f8647fea0def08bed3ea91001c00b7fa53ce0a4a59f80bb33e20de9fd0ee",
+      "listed_instructions": 74,
+      "listed_sequence_sha256": "de75f8647fea0def08bed3ea91001c00b7fa53ce0a4a59f80bb33e20de9fd0ee",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0013bd00.json",
+        "bytes": 9708,
+        "sha256": "c9e8f27c51e8fc92a266f6af73fc4bad5d4cabe258a0e03f1951b42957460760"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0013bd00.json",
+        "bytes": 280,
+        "sha256": "680bedc22f8792d6992f991f745ed4c38c09cd1ce6b0e5c4a8d8554af21b3941"
+      }
+    },
+    {
+      "entry": "001816E0",
+      "body_start": "001816E0",
+      "end_exclusive": "00181710",
+      "metadata_body_bytes": 48,
+      "span_bytes": 48,
+      "span_file_offset": 530400,
+      "span_sha256": "8e9bd94061c707b7a7540a8617158c7ea9885024e55b1d2034b2228d7fb720ce",
+      "listed_instructions": 12,
+      "listed_sequence_sha256": "8e9bd94061c707b7a7540a8617158c7ea9885024e55b1d2034b2228d7fb720ce",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001816e0.json",
+        "bytes": 1647,
+        "sha256": "e5a6a0f12bc82f932fe9e55709622addda94f7ce73fa616606864941b109d29b"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001816e0.json",
+        "bytes": 279,
+        "sha256": "45cb2be735b38097e62a533ef0a7cf49c220e60cdd077753edb5b2a4a67a5e5c"
+      }
+    },
+    {
+      "entry": "001A4F00",
+      "body_start": "001A4F00",
+      "end_exclusive": "001A4FB4",
+      "metadata_body_bytes": 180,
+      "span_bytes": 180,
+      "span_file_offset": 675840,
+      "span_sha256": "9002768dad2f8f67cd5c860eb4e8fbabb83ff089a7693863b1a0c194bf865b18",
+      "listed_instructions": 45,
+      "listed_sequence_sha256": "9002768dad2f8f67cd5c860eb4e8fbabb83ff089a7693863b1a0c194bf865b18",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a4f00.json",
+        "bytes": 5893,
+        "sha256": "7c5a28e34292409f71c39110c5dd255b5a32b973342b88d9a0654161ea471f85"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a4f00.json",
+        "bytes": 280,
+        "sha256": "ccb5c1c0d0930685d63987c6667e5a7fcd0e21c92351b7951e0ce4f883bc5080"
+      }
+    },
+    {
+      "entry": "001A6270",
+      "body_start": "001A6270",
+      "end_exclusive": "001A62B0",
+      "metadata_body_bytes": 64,
+      "span_bytes": 64,
+      "span_file_offset": 680816,
+      "span_sha256": "cc23ec736ddb90d14466b5dbad5011b7c6dcffec3ad762373a90bda8b0fe84b3",
+      "listed_instructions": 16,
+      "listed_sequence_sha256": "cc23ec736ddb90d14466b5dbad5011b7c6dcffec3ad762373a90bda8b0fe84b3",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a6270.json",
+        "bytes": 2154,
+        "sha256": "01e71791d73a79e7dfd37be1f4592ec217bda313e0c2efeaa1f093530dd46db9"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a6270.json",
+        "bytes": 279,
+        "sha256": "62b7e923bf7ed332008330c0653d1ab7339f9cdf2687b621f11c21f20013cb7a"
+      }
+    },
+    {
+      "entry": "001A62B0",
+      "body_start": "001A62B0",
+      "end_exclusive": "001A62F0",
+      "metadata_body_bytes": 64,
+      "span_bytes": 64,
+      "span_file_offset": 680880,
+      "span_sha256": "3fd51c2f6eb544917b162dc7e4891915dad3c0e00849bc1010577b0c4bcdf596",
+      "listed_instructions": 16,
+      "listed_sequence_sha256": "3fd51c2f6eb544917b162dc7e4891915dad3c0e00849bc1010577b0c4bcdf596",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a62b0.json",
+        "bytes": 2154,
+        "sha256": "cc566e23eb054c7d2beb96b57747b1ff58356c04d81ee6d1c354df4329267bed"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a62b0.json",
+        "bytes": 279,
+        "sha256": "5511dcf4a2000ecf1b353e917190ec065047e16403b123eb7417321f0df4ffac"
+      }
+    },
+    {
+      "entry": "001A6410",
+      "body_start": "001A6410",
+      "end_exclusive": "001A649C",
+      "metadata_body_bytes": 140,
+      "span_bytes": 140,
+      "span_file_offset": 681232,
+      "span_sha256": "4d308fe0e012e274fc02ef2d44caa0f7a7577bd0c0e7e6fa67136cef154ef313",
+      "listed_instructions": 35,
+      "listed_sequence_sha256": "4d308fe0e012e274fc02ef2d44caa0f7a7577bd0c0e7e6fa67136cef154ef313",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a6410.json",
+        "bytes": 4610,
+        "sha256": "9deae7cb126c824c2cc9249b003175214641ee0b83c580afa39c1616ff5d07b6"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a6410.json",
+        "bytes": 280,
+        "sha256": "8bc9048e0483376a7e201a604d80372ddeaae7ae0242b72c613a34f853e25378"
+      }
+    },
+    {
+      "entry": "001A65A0",
+      "body_start": "001A65A0",
+      "end_exclusive": "001A6698",
+      "metadata_body_bytes": 248,
+      "span_bytes": 248,
+      "span_file_offset": 681632,
+      "span_sha256": "bd26f5d5cefcf7da7d100775a99096b77ccb7ed2d044e3045e6d8e0fe96cde24",
+      "listed_instructions": 62,
+      "listed_sequence_sha256": "bd26f5d5cefcf7da7d100775a99096b77ccb7ed2d044e3045e6d8e0fe96cde24",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a65a0.json",
+        "bytes": 8131,
+        "sha256": "290bb5bc3c2b85f5710ea446710d6c8fa2f73677e63024a92eaf3984ee8a3513"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a65a0.json",
+        "bytes": 280,
+        "sha256": "a388b923af36a9946f760e4bb80b482a090e7e932fca96e9b1fef36565768ae1"
+      }
+    },
+    {
+      "entry": "001A68F0",
+      "body_start": "001A68F0",
+      "end_exclusive": "001A6A04",
+      "metadata_body_bytes": 276,
+      "span_bytes": 276,
+      "span_file_offset": 682480,
+      "span_sha256": "1806875d03b532f009ebb5bda0f6f8bb64c5f31134ca0929416b0bf0f19a5f2d",
+      "listed_instructions": 69,
+      "listed_sequence_sha256": "1806875d03b532f009ebb5bda0f6f8bb64c5f31134ca0929416b0bf0f19a5f2d",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a68f0.json",
+        "bytes": 8946,
+        "sha256": "07a4926d37cdf2616023667267551a9dd7aa35223886ff05d0892a1e66c46fb2"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a68f0.json",
+        "bytes": 280,
+        "sha256": "8a92422a663d8e239cd1d75b9630b0941fb01bfb377e1952be6bdbbc708910ad"
+      }
+    },
+    {
+      "entry": "001A6C30",
+      "body_start": "001A6C30",
+      "end_exclusive": "001A6D6C",
+      "metadata_body_bytes": 316,
+      "span_bytes": 316,
+      "span_file_offset": 683312,
+      "span_sha256": "5dc2e1c2ec616b6218c7fd9bbbbaece7803155021f78f17429b690a8ea5b5e3b",
+      "listed_instructions": 79,
+      "listed_sequence_sha256": "5dc2e1c2ec616b6218c7fd9bbbbaece7803155021f78f17429b690a8ea5b5e3b",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a6c30.json",
+        "bytes": 10309,
+        "sha256": "6f13088a94aa6c4861ed2cb49e51d51babd00066988b9065bcb706870305589f"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a6c30.json",
+        "bytes": 280,
+        "sha256": "8d7511bf599371e21ef652a6a7d8066df7b83e1701b29d84f4db2c3e8f4c5d3b"
+      }
+    },
+    {
+      "entry": "001A87F0",
+      "body_start": "001A87F0",
+      "end_exclusive": "001A88F8",
+      "metadata_body_bytes": 264,
+      "span_bytes": 264,
+      "span_file_offset": 690416,
+      "span_sha256": "61557feb4a30c76991f760ad221241fbff041d5adba1443794c288c7434604b2",
+      "listed_instructions": 66,
+      "listed_sequence_sha256": "61557feb4a30c76991f760ad221241fbff041d5adba1443794c288c7434604b2",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a87f0.json",
+        "bytes": 8616,
+        "sha256": "b04ee80215f013c13dd2b8606eb3ce14d84128d9d20fd15c782285fbcc3e61b3"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a87f0.json",
+        "bytes": 280,
+        "sha256": "226bfa4b0560bbcc451e1ea7f4ab2e48ffda83fd0668c7097abdb0ef7c19f4e8"
+      }
+    },
+    {
+      "entry": "001B03C0",
+      "body_start": "001B03C0",
+      "end_exclusive": "001B05E8",
+      "metadata_body_bytes": 552,
+      "span_bytes": 552,
+      "span_file_offset": 722112,
+      "span_sha256": "7ec8386e2c7d56351a7590dca60868fd463c75bddeafc4ca1a83180fa8ca52ac",
+      "listed_instructions": 138,
+      "listed_sequence_sha256": "7ec8386e2c7d56351a7590dca60868fd463c75bddeafc4ca1a83180fa8ca52ac",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b03c0.json",
+        "bytes": 18064,
+        "sha256": "9ec900ca5584e8744abb5f026a9e8cccc34219797156c5a0cf48e637329921ad"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b03c0.json",
+        "bytes": 280,
+        "sha256": "86aa21e22f074983a430d5b462956624badc0daf2a75a6334d18b7ef73e8e847"
+      }
+    },
+    {
+      "entry": "001B07B0",
+      "body_start": "001B07B0",
+      "end_exclusive": "001B1140",
+      "metadata_body_bytes": 2448,
+      "span_bytes": 2448,
+      "span_file_offset": 723120,
+      "span_sha256": "f50ef92a73050420bdb263edbb9e134d5779e988d3de78da8b9165c137829ddd",
+      "listed_instructions": 612,
+      "listed_sequence_sha256": "f50ef92a73050420bdb263edbb9e134d5779e988d3de78da8b9165c137829ddd",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b07b0.json",
+        "bytes": 80039,
+        "sha256": "1c9dab8d52902562256cbe088f70d9fdf95cfcdf20106f16c616373062a59ea8"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b07b0.json",
+        "bytes": 281,
+        "sha256": "80d4052dd6afc3848288dc67a3478708a539b76786621c057f865b010100da5b"
+      }
+    },
+    {
+      "entry": "001B1790",
+      "body_start": "001B1790",
+      "end_exclusive": "001B1DD8",
+      "metadata_body_bytes": 1608,
+      "span_bytes": 1608,
+      "span_file_offset": 727184,
+      "span_sha256": "2074f795da40dc3ebe3bc47a5250157bc9b1b9154d0c15217ae861d79fd26fe2",
+      "listed_instructions": 402,
+      "listed_sequence_sha256": "2074f795da40dc3ebe3bc47a5250157bc9b1b9154d0c15217ae861d79fd26fe2",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b1790.json",
+        "bytes": 52186,
+        "sha256": "c3d8b4140a40c513aa88f6bd4f0cc6a33045d7a04749f2432ccb91f2ecab5174"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b1790.json",
+        "bytes": 281,
+        "sha256": "72afa5ac160fcae83da73ba44d01051b3fa0143b9e175b31839516b2d937522e"
+      }
+    },
+    {
+      "entry": "001B34C0",
+      "body_start": "001B34C0",
+      "end_exclusive": "001B4FD0",
+      "metadata_body_bytes": 6748,
+      "span_bytes": 6928,
+      "span_file_offset": 734656,
+      "span_sha256": "c16c547eabab539526539389fb095b8049e328eab0ba50e28e8083ce997ae9e5",
+      "listed_instructions": 1687,
+      "listed_sequence_sha256": "b1a5f2cc418a9b14edc6a1afe5cda0e67f1080b251cb1b7095d8f887640c139a",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": false,
+      "gaps_exclusive": [
+        [
+          "001B350C",
+          "001B3510"
+        ],
+        [
+          "001B35D4",
+          "001B35D8"
+        ],
+        [
+          "001B3608",
+          "001B360C"
+        ],
+        [
+          "001B371C",
+          "001B3720"
+        ],
+        [
+          "001B3790",
+          "001B3794"
+        ],
+        [
+          "001B37CC",
+          "001B37D0"
+        ],
+        [
+          "001B37EC",
+          "001B37F0"
+        ],
+        [
+          "001B3810",
+          "001B3814"
+        ],
+        [
+          "001B3834",
+          "001B3838"
+        ],
+        [
+          "001B3890",
+          "001B3894"
+        ],
+        [
+          "001B38B0",
+          "001B38B4"
+        ],
+        [
+          "001B38BC",
+          "001B38C0"
+        ],
+        [
+          "001B38E0",
+          "001B38E4"
+        ],
+        [
+          "001B3938",
+          "001B393C"
+        ],
+        [
+          "001B395C",
+          "001B3960"
+        ],
+        [
+          "001B396C",
+          "001B3970"
+        ],
+        [
+          "001B3990",
+          "001B3994"
+        ],
+        [
+          "001B3C74",
+          "001B3C78"
+        ],
+        [
+          "001B3CA4",
+          "001B3CA8"
+        ],
+        [
+          "001B3ECC",
+          "001B3EDC"
+        ],
+        [
+          "001B3FD0",
+          "001B3FD4"
+        ],
+        [
+          "001B4338",
+          "001B4348"
+        ],
+        [
+          "001B43B4",
+          "001B43B8"
+        ],
+        [
+          "001B43D0",
+          "001B43D4"
+        ],
+        [
+          "001B4598",
+          "001B459C"
+        ],
+        [
+          "001B46C0",
+          "001B46C4"
+        ],
+        [
+          "001B46DC",
+          "001B46E0"
+        ],
+        [
+          "001B47BC",
+          "001B47C0"
+        ],
+        [
+          "001B48D4",
+          "001B48D8"
+        ],
+        [
+          "001B4B34",
+          "001B4B38"
+        ],
+        [
+          "001B4BC4",
+          "001B4BC8"
+        ],
+        [
+          "001B4C28",
+          "001B4C2C"
+        ],
+        [
+          "001B4D18",
+          "001B4D1C"
+        ],
+        [
+          "001B4D68",
+          "001B4D6C"
+        ],
+        [
+          "001B4E3C",
+          "001B4E40"
+        ],
+        [
+          "001B4E54",
+          "001B4E58"
+        ],
+        [
+          "001B4EA8",
+          "001B4EAC"
+        ],
+        [
+          "001B4ECC",
+          "001B4ED0"
+        ],
+        [
+          "001B4F64",
+          "001B4F68"
+        ]
+      ],
+      "omitted_words_all_zero": false,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b34c0.json",
+        "bytes": 219316,
+        "sha256": "f6406f26649af6e13214af84f4b5b3f1cd668dbafe1ba332768c838f03a1ccb7"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b34c0.json",
+        "bytes": 281,
+        "sha256": "f4062db0ec4794654774e490005ae29817d5e1f3f7f27f963191004824c0b457"
+      }
+    },
+    {
+      "entry": "001B7060",
+      "body_start": "001B7060",
+      "end_exclusive": "001B7160",
+      "metadata_body_bytes": 256,
+      "span_bytes": 256,
+      "span_file_offset": 749920,
+      "span_sha256": "5e6ade281418f287c96530039c3ecd5fe431aba894f280faa8a353de5882d15c",
+      "listed_instructions": 64,
+      "listed_sequence_sha256": "5e6ade281418f287c96530039c3ecd5fe431aba894f280faa8a353de5882d15c",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b7060.json",
+        "bytes": 8369,
+        "sha256": "ecafa1fb384f55bb74ed7ea64bc804700e92e19957f3eb3eb62af4602fbc495c"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b7060.json",
+        "bytes": 280,
+        "sha256": "a29f453e33a5ea465835b2ffdf70cf0960d68f2642d9cf8e13a23f352351af3f"
+      }
+    },
+    {
+      "entry": "001B7160",
+      "body_start": "001B7160",
+      "end_exclusive": "001B72AC",
+      "metadata_body_bytes": 332,
+      "span_bytes": 332,
+      "span_file_offset": 750176,
+      "span_sha256": "d39106672e52c4e6975a6272568076f35b04b022cc36a1ed2c0205ca287fe942",
+      "listed_instructions": 83,
+      "listed_sequence_sha256": "d39106672e52c4e6975a6272568076f35b04b022cc36a1ed2c0205ca287fe942",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b7160.json",
+        "bytes": 10857,
+        "sha256": "1f2e18deff09a2e26d2e8a5aff049564b3885ddc0f8fae44ef971ea6e1ffc8d1"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b7160.json",
+        "bytes": 280,
+        "sha256": "28fd17606b30b330233bbdd8900eb00b645bc191f5da3b1c7823854a281bc411"
+      }
+    },
+    {
+      "entry": "001B81F0",
+      "body_start": "001B81F0",
+      "end_exclusive": "001B9CEC",
+      "metadata_body_bytes": 6908,
+      "span_bytes": 6908,
+      "span_file_offset": 754416,
+      "span_sha256": "7a447f44ae8576481bf2b286cb905dbd0253e089236e0b7c149a1528b8473fc8",
+      "listed_instructions": 1727,
+      "listed_sequence_sha256": "7a447f44ae8576481bf2b286cb905dbd0253e089236e0b7c149a1528b8473fc8",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b81f0.json",
+        "bytes": 223941,
+        "sha256": "cfd297e44fbc4518427141a60d3fcafa22cab1f0060bcff9d3c2bade1ece7b3a"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b81f0.json",
+        "bytes": 281,
+        "sha256": "621c042a2490adbe75fa4b220d1792dfca4af36b2c187ee6494294eaecef518b"
+      }
+    },
+    {
+      "entry": "001B9CF0",
+      "body_start": "001B9CF0",
+      "end_exclusive": "001BA108",
+      "metadata_body_bytes": 84,
+      "span_bytes": 1048,
+      "span_file_offset": 761328,
+      "span_sha256": "a50d4a8fe7a883a6c5be84a9fa5d9f042be7ac21a8a56f5e53dcb49c59ee69f8",
+      "listed_instructions": 21,
+      "listed_sequence_sha256": "4a024331ab78c2df3c54f7d6d631cc26e0465894330fdd66bf362f155a335134",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": false,
+      "gaps_exclusive": [
+        [
+          "001B9D2C",
+          "001BA0F0"
+        ]
+      ],
+      "omitted_words_all_zero": false,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b9cf0.json",
+        "bytes": 2794,
+        "sha256": "1bdded2fd2f50f5ff86aec067f892aa6e3e3a2640986386f8432b2d0567c590f"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b9cf0.json",
+        "bytes": 279,
+        "sha256": "511fbb1d9c58251fc29876ad42b8de2f2ce78a0d96efb00e51edd524ea1cb2e3"
+      }
+    },
+    {
+      "entry": "001BA110",
+      "body_start": "001BA110",
+      "end_exclusive": "001BA11C",
+      "metadata_body_bytes": 12,
+      "span_bytes": 12,
+      "span_file_offset": 762384,
+      "span_sha256": "00c997ad5518f4ba859c08e9a3345c1e118564a19f4aea44c0eb57206ba78118",
+      "listed_instructions": 3,
+      "listed_sequence_sha256": "00c997ad5518f4ba859c08e9a3345c1e118564a19f4aea44c0eb57206ba78118",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001ba110.json",
+        "bytes": 470,
+        "sha256": "e4381dc0777a6e54a97006dceff7c2db4b4007095f7433c8b34d66b711df8fdf"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001ba110.json",
+        "bytes": 279,
+        "sha256": "74090a9ab212a5ec60eb2b1512d0c27fb0fd4ec595314b16830ff001b4136bc1"
+      }
+    },
+    {
+      "entry": "001C10B0",
+      "body_start": "001C10B0",
+      "end_exclusive": "001C1408",
+      "metadata_body_bytes": 856,
+      "span_bytes": 856,
+      "span_file_offset": 790960,
+      "span_sha256": "372cbbfe0f1454cd080306b0e3d9d65d6e39ca20a80be885b2b242a5b0e11b28",
+      "listed_instructions": 214,
+      "listed_sequence_sha256": "372cbbfe0f1454cd080306b0e3d9d65d6e39ca20a80be885b2b242a5b0e11b28",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001c10b0.json",
+        "bytes": 27854,
+        "sha256": "abf71f9aea9290446102de86d4ff85b761d4b8249522d6a65d343a7924ff941c"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001c10b0.json",
+        "bytes": 280,
+        "sha256": "dcdb25a3b325f97bdcf510784a9c360d71063b7bd84aa181dcbdcff176b98105"
+      }
+    },
+    {
+      "entry": "00213620",
+      "body_start": "00213620",
+      "end_exclusive": "002136C8",
+      "metadata_body_bytes": 168,
+      "span_bytes": 168,
+      "span_file_offset": 1128224,
+      "span_sha256": "f13c23f6ee2bc38ea995163a71945cdbd7e82d27c6a4f2bfe38a2d1b61968a3b",
+      "listed_instructions": 42,
+      "listed_sequence_sha256": "f13c23f6ee2bc38ea995163a71945cdbd7e82d27c6a4f2bfe38a2d1b61968a3b",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00213620.json",
+        "bytes": 5551,
+        "sha256": "1bd4dd3e4515881c0e168dbc4336747594bb2d2f3bbc74e1f1b21b665c3e8ecd"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00213620.json",
+        "bytes": 280,
+        "sha256": "c380accbb326ca4805bb6a4db644571c70625e4d2cfb65aa708bc7370f7a2eb9"
+      }
+    },
+    {
+      "entry": "002136D0",
+      "body_start": "002136D0",
+      "end_exclusive": "002139A4",
+      "metadata_body_bytes": 724,
+      "span_bytes": 724,
+      "span_file_offset": 1128400,
+      "span_sha256": "8aef75905a83d2fc27f65aab65f73f3c0b0562b2f72085c4f7a672bd3500dc75",
+      "listed_instructions": 181,
+      "listed_sequence_sha256": "8aef75905a83d2fc27f65aab65f73f3c0b0562b2f72085c4f7a672bd3500dc75",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_002136d0.json",
+        "bytes": 23623,
+        "sha256": "0b9a1d7b2f9aa4b23add7ed034b11b2e1369818affd9881d10cc17d676337ad0"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_002136d0.json",
+        "bytes": 280,
+        "sha256": "327f4be38a5921a4b499a69026457927627504b51c29639ee4cfca0fc163cb0f"
+      }
+    },
+    {
+      "entry": "00213D50",
+      "body_start": "00213D50",
+      "end_exclusive": "00213DF8",
+      "metadata_body_bytes": 168,
+      "span_bytes": 168,
+      "span_file_offset": 1130064,
+      "span_sha256": "04a06999a0e717206ce5ad0e293f1bb7364486425d44471fb0a2b10a7710e2d4",
+      "listed_instructions": 42,
+      "listed_sequence_sha256": "04a06999a0e717206ce5ad0e293f1bb7364486425d44471fb0a2b10a7710e2d4",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00213d50.json",
+        "bytes": 5551,
+        "sha256": "48c9488ad1f2c334427819f59124bf4f25f404ca2603770e710a602077738a57"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00213d50.json",
+        "bytes": 280,
+        "sha256": "33a1c71949e83ee8d75382bdb3ae42f066fa45f12f8fd5d49f2ddd51f2cb6cff"
+      }
+    },
+    {
+      "entry": "00213E00",
+      "body_start": "00213E00",
+      "end_exclusive": "00213EDC",
+      "metadata_body_bytes": 220,
+      "span_bytes": 220,
+      "span_file_offset": 1130240,
+      "span_sha256": "e4fe8df26703b0f4ca84b1d4e0efd20508bf78dd9f7e54b34907d0716b4d347c",
+      "listed_instructions": 55,
+      "listed_sequence_sha256": "e4fe8df26703b0f4ca84b1d4e0efd20508bf78dd9f7e54b34907d0716b4d347c",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00213e00.json",
+        "bytes": 7241,
+        "sha256": "8c7402b419f261f904983dcaf71b0c53a906b7896bc1aedcef67ccff77452811"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00213e00.json",
+        "bytes": 280,
+        "sha256": "f0276ec778f134fb2204fc0b7f24b18043014ee9b38efcb5cc85fc1018b8653b"
+      }
+    },
+    {
+      "entry": "0021C880",
+      "body_start": "0021C880",
+      "end_exclusive": "0021CB88",
+      "metadata_body_bytes": 776,
+      "span_bytes": 776,
+      "span_file_offset": 1165696,
+      "span_sha256": "7b25551fa5de2e1621f6865f3ee7a765fa14880a07d6b0f92626fde9a4f5fbab",
+      "listed_instructions": 194,
+      "listed_sequence_sha256": "7b25551fa5de2e1621f6865f3ee7a765fa14880a07d6b0f92626fde9a4f5fbab",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0021c880.json",
+        "bytes": 25393,
+        "sha256": "06af342d8550987dd585ca6cb0185b66374f5410d725b790883a318a1c5bcdc0"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0021c880.json",
+        "bytes": 280,
+        "sha256": "7394b08d493b4c59b715a1acca2c50bd644f5f4a8c08d9dabbe1a648d748d11f"
+      }
+    },
+    {
+      "entry": "0021D0F0",
+      "body_start": "0021D0F0",
+      "end_exclusive": "0021D704",
+      "metadata_body_bytes": 1556,
+      "span_bytes": 1556,
+      "span_file_offset": 1167856,
+      "span_sha256": "df6f8d003d5f7fa671e992f74a2ef3a9e5a3416fe71bc98551d576d4f209d7ed",
+      "listed_instructions": 389,
+      "listed_sequence_sha256": "df6f8d003d5f7fa671e992f74a2ef3a9e5a3416fe71bc98551d576d4f209d7ed",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0021d0f0.json",
+        "bytes": 50840,
+        "sha256": "31fcfca147c3f4e9d6ffa7413c1eeedec16775dbb37d03ee3a2f337a8df22e20"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0021d0f0.json",
+        "bytes": 281,
+        "sha256": "9a8bd121f49b2ae291ca707821044b1da4956883a3844878971a545b39f0b960"
+      }
+    },
+    {
+      "entry": "0021F840",
+      "body_start": "0021F840",
+      "end_exclusive": "0021F900",
+      "metadata_body_bytes": 192,
+      "span_bytes": 192,
+      "span_file_offset": 1177920,
+      "span_sha256": "588c40ec63ab288cf1b50e928ab5a77683eab6bec5b0fcf4bdf82dab6dbbd28c",
+      "listed_instructions": 48,
+      "listed_sequence_sha256": "588c40ec63ab288cf1b50e928ab5a77683eab6bec5b0fcf4bdf82dab6dbbd28c",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0021f840.json",
+        "bytes": 6324,
+        "sha256": "894bc21aca482efe6140a0279795f76a592f903d90ee6d2beb855ce2e6f04ae6"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0021f840.json",
+        "bytes": 280,
+        "sha256": "69047d9f82d795fe26b8175675a1e5780bd1b2f113a21ebb336f0feef67c01da"
+      }
+    },
+    {
+      "entry": "00229180",
+      "body_start": "00229180",
+      "end_exclusive": "00229420",
+      "metadata_body_bytes": 672,
+      "span_bytes": 672,
+      "span_file_offset": 1217152,
+      "span_sha256": "bcfcebb30e2539d5f0672985b282f5699f1f914c12f70c6f9882ffe752f87c25",
+      "listed_instructions": 168,
+      "listed_sequence_sha256": "bcfcebb30e2539d5f0672985b282f5699f1f914c12f70c6f9882ffe752f87c25",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00229180.json",
+        "bytes": 21911,
+        "sha256": "0759fb2738a59e2295569dc92482f7ece57aaf6cd114ea4e505465caa86dabc3"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00229180.json",
+        "bytes": 280,
+        "sha256": "4c92ba7e11f87d5957186563d1e37a55f5f4b8d1c5b0b6a09e1db4493de4d2b4"
+      }
+    },
+    {
+      "entry": "00229420",
+      "body_start": "00229420",
+      "end_exclusive": "002297E8",
+      "metadata_body_bytes": 968,
+      "span_bytes": 968,
+      "span_file_offset": 1217824,
+      "span_sha256": "40467217734bdad6a42fb45ae014ecbfe5bdc66121422d2a14976da566c05b6a",
+      "listed_instructions": 242,
+      "listed_sequence_sha256": "40467217734bdad6a42fb45ae014ecbfe5bdc66121422d2a14976da566c05b6a",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00229420.json",
+        "bytes": 31499,
+        "sha256": "1d9cfafc5abae5b822486aa9058be6e91653e03ca1a6ba9ca44d40d9bd029d33"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00229420.json",
+        "bytes": 280,
+        "sha256": "6e427031c78abbd37ba88fc9942975e8d702872e255a4c20b38048ae9f95b8c8"
+      }
+    },
+    {
+      "entry": "003015E0",
+      "body_start": "003015E0",
+      "end_exclusive": "00301700",
+      "metadata_body_bytes": 288,
+      "span_bytes": 288,
+      "span_file_offset": 2103008,
+      "span_sha256": "7987d57f9db65c0824cebd9f2a503b7fa1249ce5edb12e9c6999daff612dc407",
+      "listed_instructions": 72,
+      "listed_sequence_sha256": "7987d57f9db65c0824cebd9f2a503b7fa1249ce5edb12e9c6999daff612dc407",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_003015e0.json",
+        "bytes": 9450,
+        "sha256": "0a7f5d1204be6a28314870273cebfd99c59c5308f27b9a76e415ad12fe5de8e6"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_003015e0.json",
+        "bytes": 280,
+        "sha256": "91235fce9a91455eae99b8815547d1044e5bf513e765ea445dd79e70d4dd1346"
+      }
+    },
+    {
+      "entry": "00301700",
+      "body_start": "00301700",
+      "end_exclusive": "003018FC",
+      "metadata_body_bytes": 504,
+      "span_bytes": 508,
+      "span_file_offset": 2103296,
+      "span_sha256": "e1de5b6fed8457ef29ac62175ba0355fdaf806d41ba6592893f34c82e7a881bc",
+      "listed_instructions": 126,
+      "listed_sequence_sha256": "1a96e15305fac3ed166d943eecdbae0040b7fe6e5c957ccf4d80f74d92c20f55",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": false,
+      "gaps_exclusive": [
+        [
+          "003017E4",
+          "003017E8"
+        ]
+      ],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00301700.json",
+        "bytes": 16280,
+        "sha256": "fa48fc5b8b234decc8089f438c7316fc55c19929c45004ffc11773a54f9816bf"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00301700.json",
+        "bytes": 280,
+        "sha256": "e0e10091b5aea9ae19ed063ecc0a110e69f6124c26282b44316d853dcc2ebaa4"
+      }
+    },
+    {
+      "entry": "00317F00",
+      "body_start": "00317F00",
+      "end_exclusive": "00318020",
+      "metadata_body_bytes": 288,
+      "span_bytes": 288,
+      "span_file_offset": 2195456,
+      "span_sha256": "3aa4809ea48be0594d434ce36373bbfb2a0564691fc7786e404275aa8a3f6641",
+      "listed_instructions": 72,
+      "listed_sequence_sha256": "3aa4809ea48be0594d434ce36373bbfb2a0564691fc7786e404275aa8a3f6641",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00317f00.json",
+        "bytes": 9401,
+        "sha256": "044ebfbc610601abdb29f4df26bc5fc83ec40641cd350a27a35bb62e073ef66c"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00317f00.json",
+        "bytes": 280,
+        "sha256": "05bb9f710ab255239ef34ffcc3cc266124465f9f7b65824dbffb3ab87e8da1c6"
+      }
+    },
+    {
+      "entry": "00318020",
+      "body_start": "00318020",
+      "end_exclusive": "003182AC",
+      "metadata_body_bytes": 652,
+      "span_bytes": 652,
+      "span_file_offset": 2195744,
+      "span_sha256": "4207627638f726dcd0f2212135db5119bd02885774d0491a8c470ed307fb35c9",
+      "listed_instructions": 163,
+      "listed_sequence_sha256": "4207627638f726dcd0f2212135db5119bd02885774d0491a8c470ed307fb35c9",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00318020.json",
+        "bytes": 21002,
+        "sha256": "c9b5bdde0194ec94134f4f5e0bf594e74d2d4f4878fb15c858e97e55b7a219c9"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00318020.json",
+        "bytes": 280,
+        "sha256": "4c5c1d0c6c1181b13cef722e5e486fc0f98068f0fd9d94f958777ee8745058fb"
+      }
+    },
+    {
+      "entry": "0031CE60",
+      "body_start": "0031CE60",
+      "end_exclusive": "0031CF98",
+      "metadata_body_bytes": 304,
+      "span_bytes": 312,
+      "span_file_offset": 2215776,
+      "span_sha256": "5beeaea6e64ada84159f7d1e08298382a744618fc5351aefa8c34f4756eb41b4",
+      "listed_instructions": 76,
+      "listed_sequence_sha256": "f6bc1cb79de01124ea965d2d245125b190262bbc561dd08ad9af89c1c45042fa",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": false,
+      "gaps_exclusive": [
+        [
+          "0031CEFC",
+          "0031CF00"
+        ],
+        [
+          "0031CF34",
+          "0031CF38"
+        ]
+      ],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031ce60.json",
+        "bytes": 9927,
+        "sha256": "e7a210fd0b17d512807d2d562aac6f754487168628bbfd7cd6b9818bcfe3c6a0"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031ce60.json",
+        "bytes": 280,
+        "sha256": "561e9eec6d58c090b6bf9f010fee5df63428c2f46a38feeb0ed5ebdc932ad0a5"
+      }
+    },
+    {
+      "entry": "0031D230",
+      "body_start": "0031D230",
+      "end_exclusive": "0031D3A4",
+      "metadata_body_bytes": 372,
+      "span_bytes": 372,
+      "span_file_offset": 2216752,
+      "span_sha256": "92ecd82b5df1b2ff1b5b36d9adaa5851a2ef124bc745a6311d70fb1f6ddfbf2b",
+      "listed_instructions": 93,
+      "listed_sequence_sha256": "92ecd82b5df1b2ff1b5b36d9adaa5851a2ef124bc745a6311d70fb1f6ddfbf2b",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031d230.json",
+        "bytes": 12182,
+        "sha256": "a136fd4643ecc75850cbc15089e8252e13c1a84f3a91004f0697005c82771da7"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031d230.json",
+        "bytes": 280,
+        "sha256": "f0baacf327283a7835b30820e8ae282ae96f50a093e04185776c2f8f1db7e716"
+      }
+    },
+    {
+      "entry": "0031D7B0",
+      "body_start": "0031D7B0",
+      "end_exclusive": "0031DB54",
+      "metadata_body_bytes": 932,
+      "span_bytes": 932,
+      "span_file_offset": 2218160,
+      "span_sha256": "e38a675fa08dfe5ed544b6be46241ab04bf162cd6f7cad595461cbcd18476fda",
+      "listed_instructions": 233,
+      "listed_sequence_sha256": "e38a675fa08dfe5ed544b6be46241ab04bf162cd6f7cad595461cbcd18476fda",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031d7b0.json",
+        "bytes": 30410,
+        "sha256": "1498d5a8d4d6602bbe821935f9d17af3fda92dc8a1014a907d3e785cf06f77ed"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031d7b0.json",
+        "bytes": 280,
+        "sha256": "1ded8cc8986414f99eafe82e92bbf03185691a296eadd444e89c369b32df6156"
+      }
+    },
+    {
+      "entry": "0031DB60",
+      "body_start": "0031DB60",
+      "end_exclusive": "0031DC68",
+      "metadata_body_bytes": 260,
+      "span_bytes": 264,
+      "span_file_offset": 2219104,
+      "span_sha256": "5cc1333ba3e13e282827ae1285f92d1348e6859fca63b72356d9517fb427234b",
+      "listed_instructions": 65,
+      "listed_sequence_sha256": "86dab0f3db9ed9856c88acd9151359dac77c7c84328f7c0f7a1560c4880b0ee2",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": false,
+      "gaps_exclusive": [
+        [
+          "0031DBFC",
+          "0031DC00"
+        ]
+      ],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031db60.json",
+        "bytes": 8529,
+        "sha256": "ed082e52891c10507d38f756a304de78a82ff9454e5718a468a136bda4f488a0"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031db60.json",
+        "bytes": 280,
+        "sha256": "d03f062ff6d12ba4768c95ff284cdeb3f3ccc6cb60b19c2e07922f7ad2ee9bbc"
+      }
+    },
+    {
+      "entry": "00333190",
+      "body_start": "00333190",
+      "end_exclusive": "003335C4",
+      "metadata_body_bytes": 1040,
+      "span_bytes": 1076,
+      "span_file_offset": 2306704,
+      "span_sha256": "aa25ec90c3dec542e29138f38c7f6b6b6e7b23aa07c10894f2d9e82130f2cc6f",
+      "listed_instructions": 260,
+      "listed_sequence_sha256": "0e797df640fd77362e907c55366e02929e88d0c114adf0a10bcb4e67bbcdafd7",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": false,
+      "gaps_exclusive": [
+        [
+          "003333BC",
+          "003333C0"
+        ],
+        [
+          "00333414",
+          "00333418"
+        ],
+        [
+          "00333424",
+          "00333428"
+        ],
+        [
+          "00333434",
+          "00333438"
+        ],
+        [
+          "0033349C",
+          "003334A0"
+        ],
+        [
+          "003334AC",
+          "003334B0"
+        ],
+        [
+          "003334BC",
+          "003334C0"
+        ],
+        [
+          "003334CC",
+          "003334D0"
+        ],
+        [
+          "003334DC",
+          "003334E0"
+        ]
+      ],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00333190.json",
+        "bytes": 33649,
+        "sha256": "a5572aa21eda8b99bfec7d4ebe0f58e6f214a944871356ba53d25d9192c99f10"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00333190.json",
+        "bytes": 281,
+        "sha256": "5aac23cd507a75a00bbcb6f981771a812e4c0fe451cf2110c7b89e23cb599acc"
+      }
+    },
+    {
+      "entry": "003335E0",
+      "body_start": "003335E0",
+      "end_exclusive": "003337CC",
+      "metadata_body_bytes": 492,
+      "span_bytes": 492,
+      "span_file_offset": 2307808,
+      "span_sha256": "c6f2fc5fd40874d6512b45455687e3eaf172060bd54d7cf36cb6681701eb76ea",
+      "listed_instructions": 123,
+      "listed_sequence_sha256": "c6f2fc5fd40874d6512b45455687e3eaf172060bd54d7cf36cb6681701eb76ea",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_003335e0.json",
+        "bytes": 16103,
+        "sha256": "59f0fccc0f795db1890f43a21210d45e75d0370339d00bd52ff610b5ec38bb13"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_003335e0.json",
+        "bytes": 280,
+        "sha256": "3d2293f31029072c51c2f1831d6bb1b8cfb408dcea195150d9fd911fce34a66c"
+      }
+    },
+    {
+      "entry": "003337D0",
+      "body_start": "003337D0",
+      "end_exclusive": "00333908",
+      "metadata_body_bytes": 312,
+      "span_bytes": 312,
+      "span_file_offset": 2308304,
+      "span_sha256": "dad0cf181112be84464ee7a0a7f3505d36263c9ca7342bb1a639839aa188a969",
+      "listed_instructions": 78,
+      "listed_sequence_sha256": "dad0cf181112be84464ee7a0a7f3505d36263c9ca7342bb1a639839aa188a969",
+      "all_listed_words_join_original": true,
+      "contiguous_full_span": true,
+      "gaps_exclusive": [],
+      "omitted_words_all_zero": true,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_003337d0.json",
+        "bytes": 10226,
+        "sha256": "f015e5ffa2dc1ebb07b54b4ed8dc0144b48124b608672c2acdda98553b803848"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_003337d0.json",
+        "bytes": 280,
+        "sha256": "f5c2913638eb500a667f74c5bd29f03150798c54529c273cc43f8f37c2059ce9"
+      }
+    }
+  ],
+  "direct_transfer_count": 356,
+  "direct_transfers": [
+    {
+      "pc": "00100BB0",
+      "target": "00100A60",
+      "kind": "JAL",
+      "instruction_sha256": "44f53a06c8a4a6e03bcdb51aabdcc53c37fd73a321d604d2b699d00275d736d2"
+    },
+    {
+      "pc": "00100BE4",
+      "target": "00100A60",
+      "kind": "JAL",
+      "instruction_sha256": "44f53a06c8a4a6e03bcdb51aabdcc53c37fd73a321d604d2b699d00275d736d2"
+    },
+    {
+      "pc": "0013B8D8",
+      "target": "001C9D80",
+      "kind": "JAL",
+      "instruction_sha256": "bb30756ff234e438eb7e977fbe471b24d9e184f741fb7b8725373116308b015e"
+    },
+    {
+      "pc": "0013B8F4",
+      "target": "001A71D0",
+      "kind": "JAL",
+      "instruction_sha256": "56af5a0be2b74108486ecda70e4936a096ca24ae50f9609cc113ff9b12c1e2e6"
+    },
+    {
+      "pc": "0013B910",
+      "target": "001CA300",
+      "kind": "JAL",
+      "instruction_sha256": "814695dfb7372f86227624cc54386d5ea162640df5d2001791f52c71bc05f670"
+    },
+    {
+      "pc": "0013B920",
+      "target": "001CA110",
+      "kind": "JAL",
+      "instruction_sha256": "1c5581e644737ef2b9b365c5b1492dbc13bfbb833798ea10bc7128547d420bfe"
+    },
+    {
+      "pc": "0013B934",
+      "target": "001A7690",
+      "kind": "JAL",
+      "instruction_sha256": "e4c8def0c570008e62ab3cee1dac31179db420c5e13a81ce4460ebc09654d491"
+    },
+    {
+      "pc": "0013B940",
+      "target": "0013BD00",
+      "kind": "JAL",
+      "instruction_sha256": "298b8e112a9e624a316d05ec2f5ef53e5e2ec37f393e4ac55cdfcbbd4fd95cd5"
+    },
+    {
+      "pc": "0013B958",
+      "target": "0012FEE0",
+      "kind": "JAL",
+      "instruction_sha256": "3510b33d31ea15ec731143e52f657b47394f560082375a1a763ca6572828d784"
+    },
+    {
+      "pc": "0013BBD8",
+      "target": "0013BD00",
+      "kind": "JAL",
+      "instruction_sha256": "298b8e112a9e624a316d05ec2f5ef53e5e2ec37f393e4ac55cdfcbbd4fd95cd5"
+    },
+    {
+      "pc": "0013BBF8",
+      "target": "0012FEE0",
+      "kind": "JAL",
+      "instruction_sha256": "3510b33d31ea15ec731143e52f657b47394f560082375a1a763ca6572828d784"
+    },
+    {
+      "pc": "0013BD30",
+      "target": "00429D20",
+      "kind": "JAL",
+      "instruction_sha256": "4b9ebef5db86b237b682874a09845927a4d650220c7bdf6c178b4506b33a8ff5"
+    },
+    {
+      "pc": "0013BD50",
+      "target": "00130A50",
+      "kind": "JAL",
+      "instruction_sha256": "52770212cc30ddea087f0e88478b7c9820ebc016d2d2763a7596050abf14e830"
+    },
+    {
+      "pc": "00181708",
+      "target": "0012F4E0",
+      "kind": "J",
+      "instruction_sha256": "32aa6cccc2c8d0a4181e71f8f3941f6265f2e6085a40f027bf1cb8ce4c2bf3c4"
+    },
+    {
+      "pc": "001A6280",
+      "target": "001A4F00",
+      "kind": "JAL",
+      "instruction_sha256": "0b141d08f4c7a8893eb9d6809fa20164f6e2c93faf30f5e8ca66d0e17964efa6"
+    },
+    {
+      "pc": "001A6294",
+      "target": "001A7510",
+      "kind": "JAL",
+      "instruction_sha256": "04f550e98db94575572fbb2b75399dc8ba287263dd44586cf833157d5132b76c"
+    },
+    {
+      "pc": "001A62C0",
+      "target": "001A4F00",
+      "kind": "JAL",
+      "instruction_sha256": "0b141d08f4c7a8893eb9d6809fa20164f6e2c93faf30f5e8ca66d0e17964efa6"
+    },
+    {
+      "pc": "001A62D4",
+      "target": "001A7510",
+      "kind": "JAL",
+      "instruction_sha256": "04f550e98db94575572fbb2b75399dc8ba287263dd44586cf833157d5132b76c"
+    },
+    {
+      "pc": "001A644C",
+      "target": "001A7510",
+      "kind": "JAL",
+      "instruction_sha256": "04f550e98db94575572fbb2b75399dc8ba287263dd44586cf833157d5132b76c"
+    },
+    {
+      "pc": "001A6458",
+      "target": "001A4F00",
+      "kind": "JAL",
+      "instruction_sha256": "0b141d08f4c7a8893eb9d6809fa20164f6e2c93faf30f5e8ca66d0e17964efa6"
+    },
+    {
+      "pc": "001A6474",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001A6480",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001A6668",
+      "target": "001A4F00",
+      "kind": "JAL",
+      "instruction_sha256": "0b141d08f4c7a8893eb9d6809fa20164f6e2c93faf30f5e8ca66d0e17964efa6"
+    },
+    {
+      "pc": "001A667C",
+      "target": "001A3480",
+      "kind": "JAL",
+      "instruction_sha256": "c28c4621a28c1e1898d31a01144e765e2e47e7658f4b8185a4a8e11816134a08"
+    },
+    {
+      "pc": "001A69D0",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001A69DC",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001A6C70",
+      "target": "001BA110",
+      "kind": "JAL",
+      "instruction_sha256": "b796b7b3e62b7b6ae685a59447d9001a567fa443157ef50c1712d6dbec3ac5d8"
+    },
+    {
+      "pc": "001A6CA0",
+      "target": "001A68F0",
+      "kind": "JAL",
+      "instruction_sha256": "c74a49426926810cd62ce3b4545e4834c50bfb4c22d38c4d7dd6fa1f4f3a08f8"
+    },
+    {
+      "pc": "001A6CB8",
+      "target": "001A68F0",
+      "kind": "JAL",
+      "instruction_sha256": "c74a49426926810cd62ce3b4545e4834c50bfb4c22d38c4d7dd6fa1f4f3a08f8"
+    },
+    {
+      "pc": "001A6CDC",
+      "target": "001A68F0",
+      "kind": "JAL",
+      "instruction_sha256": "c74a49426926810cd62ce3b4545e4834c50bfb4c22d38c4d7dd6fa1f4f3a08f8"
+    },
+    {
+      "pc": "001A6D10",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001A6D1C",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001A6D38",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001A6D44",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001A88CC",
+      "target": "001A3480",
+      "kind": "JAL",
+      "instruction_sha256": "c28c4621a28c1e1898d31a01144e765e2e47e7658f4b8185a4a8e11816134a08"
+    },
+    {
+      "pc": "001B0420",
+      "target": "001AE080",
+      "kind": "JAL",
+      "instruction_sha256": "e9acbb051b3d7d465c3802b36fcaf6757a0ad56cbeb54b5d2e4c1807b1ce2195"
+    },
+    {
+      "pc": "001B04C0",
+      "target": "001AE080",
+      "kind": "JAL",
+      "instruction_sha256": "e9acbb051b3d7d465c3802b36fcaf6757a0ad56cbeb54b5d2e4c1807b1ce2195"
+    },
+    {
+      "pc": "001B0530",
+      "target": "001AE080",
+      "kind": "JAL",
+      "instruction_sha256": "e9acbb051b3d7d465c3802b36fcaf6757a0ad56cbeb54b5d2e4c1807b1ce2195"
+    },
+    {
+      "pc": "001B0818",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B0824",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B0834",
+      "target": "001ADAD0",
+      "kind": "JAL",
+      "instruction_sha256": "efc8afa7e38a649a144cb34f0535f247141df202456f52a2ca3a812141d3b67e"
+    },
+    {
+      "pc": "001B08F4",
+      "target": "001C3EF0",
+      "kind": "JAL",
+      "instruction_sha256": "6f4822badebc13f9a63017ad6ae880ab968eab4d22f1c541da0bf7ed0d8c0aaf"
+    },
+    {
+      "pc": "001B0904",
+      "target": "001AE080",
+      "kind": "JAL",
+      "instruction_sha256": "e9acbb051b3d7d465c3802b36fcaf6757a0ad56cbeb54b5d2e4c1807b1ce2195"
+    },
+    {
+      "pc": "001B0B44",
+      "target": "001C10B0",
+      "kind": "JAL",
+      "instruction_sha256": "d2a15d296ed6a5a3eff15b78e34428dd62830eb034d839b705a50369cfd06104"
+    },
+    {
+      "pc": "001B0E60",
+      "target": "001A3910",
+      "kind": "JAL",
+      "instruction_sha256": "2553bd61d195f98f031e80765aac561e7f8288305c51989a4701128fd8273c01"
+    },
+    {
+      "pc": "001B0F0C",
+      "target": "001A3910",
+      "kind": "JAL",
+      "instruction_sha256": "2553bd61d195f98f031e80765aac561e7f8288305c51989a4701128fd8273c01"
+    },
+    {
+      "pc": "001B0FD0",
+      "target": "001A3910",
+      "kind": "JAL",
+      "instruction_sha256": "2553bd61d195f98f031e80765aac561e7f8288305c51989a4701128fd8273c01"
+    },
+    {
+      "pc": "001B107C",
+      "target": "001A3910",
+      "kind": "JAL",
+      "instruction_sha256": "2553bd61d195f98f031e80765aac561e7f8288305c51989a4701128fd8273c01"
+    },
+    {
+      "pc": "001B1818",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1824",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1848",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1854",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1944",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1950",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B198C",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1998",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B19D4",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B19E0",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1A04",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1A10",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1A40",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1A4C",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1A90",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1A9C",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1AD0",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1ADC",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1B20",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1B2C",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1B44",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1B50",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1B7C",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1B88",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1BC8",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1BD4",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1C38",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1C44",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1C88",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1C94",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1CB8",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1CC4",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1CFC",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1D08",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1D34",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1D40",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B1D84",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B1D90",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B34F4",
+      "target": "001B1790",
+      "kind": "JAL",
+      "instruction_sha256": "6a45f987fb283d9b8604b07fbc98ce036148561f72128c0d4d8eae1bf6a9a48e"
+    },
+    {
+      "pc": "001B35EC",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B35F8",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B3640",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B364C",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B3818",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B3824",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B38C4",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B38D0",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B3974",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B3980",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B3998",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B39A4",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B3D84",
+      "target": "001B1DE0",
+      "kind": "JAL",
+      "instruction_sha256": "848b388fe2deb5488d216e29838ee774a18d05184e4e0fb3a189f0540aa0a8cd"
+    },
+    {
+      "pc": "001B4378",
+      "target": "001B33C0",
+      "kind": "JAL",
+      "instruction_sha256": "a04302c0a8bee4feafd1745185c8a03d7411dd94c52e049850e5d7cdba8d743f"
+    },
+    {
+      "pc": "001B457C",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B4588",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B4C18",
+      "target": "0010D0D8",
+      "kind": "JAL",
+      "instruction_sha256": "8c739e8f21b6b9e2a4090111859b062c439c467cf5bb247631eb54b2260fb55e"
+    },
+    {
+      "pc": "001B4C48",
+      "target": "0010D0D8",
+      "kind": "JAL",
+      "instruction_sha256": "8c739e8f21b6b9e2a4090111859b062c439c467cf5bb247631eb54b2260fb55e"
+    },
+    {
+      "pc": "001B4CB4",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B4CC0",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B4D08",
+      "target": "001C15A0",
+      "kind": "JAL",
+      "instruction_sha256": "e0f786bbcf4ebf37af530aca417b9541430487f3a227e460c55c0023a38b2d1a"
+    },
+    {
+      "pc": "001B4E20",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B4E2C",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B4E8C",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B4E98",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B4F08",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "001B4F14",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "001B7238",
+      "target": "001AE080",
+      "kind": "JAL",
+      "instruction_sha256": "e9acbb051b3d7d465c3802b36fcaf6757a0ad56cbeb54b5d2e4c1807b1ce2195"
+    },
+    {
+      "pc": "001B7270",
+      "target": "001AF0E0",
+      "kind": "JAL",
+      "instruction_sha256": "fc1a6b1ca85acfa7ef2392cd92d0c01cd9c8d3c1f1cbcd61828a6c57eed63316"
+    },
+    {
+      "pc": "001B727C",
+      "target": "001AF0E0",
+      "kind": "JAL",
+      "instruction_sha256": "fc1a6b1ca85acfa7ef2392cd92d0c01cd9c8d3c1f1cbcd61828a6c57eed63316"
+    },
+    {
+      "pc": "001B8578",
+      "target": "0010D0D8",
+      "kind": "JAL",
+      "instruction_sha256": "8c739e8f21b6b9e2a4090111859b062c439c467cf5bb247631eb54b2260fb55e"
+    },
+    {
+      "pc": "001B8580",
+      "target": "001AF060",
+      "kind": "JAL",
+      "instruction_sha256": "8db2351847e2ccd1961cb1e633c38d33ed1b970ab507e49489f4b48efc80621d"
+    },
+    {
+      "pc": "001B8588",
+      "target": "001011F8",
+      "kind": "JAL",
+      "instruction_sha256": "642ee6f4c5d8c80e84fa063facce5943ccfbfffa8ddd6b4d1685a1e5ccff4655"
+    },
+    {
+      "pc": "001B86D4",
+      "target": "001B7DE0",
+      "kind": "JAL",
+      "instruction_sha256": "f327401bda3578505dddab4ce1900e377d229d5ee36a7f49f5b0ad56c1bc412b"
+    },
+    {
+      "pc": "001B8710",
+      "target": "00100370",
+      "kind": "JAL",
+      "instruction_sha256": "ce2cd0040826b51b2992d8f47a843ffd6a553782cd490c9cc8a9b67adf0a7206"
+    },
+    {
+      "pc": "001B8740",
+      "target": "00100370",
+      "kind": "JAL",
+      "instruction_sha256": "ce2cd0040826b51b2992d8f47a843ffd6a553782cd490c9cc8a9b67adf0a7206"
+    },
+    {
+      "pc": "001B8764",
+      "target": "00100370",
+      "kind": "JAL",
+      "instruction_sha256": "ce2cd0040826b51b2992d8f47a843ffd6a553782cd490c9cc8a9b67adf0a7206"
+    },
+    {
+      "pc": "001B8788",
+      "target": "00100370",
+      "kind": "JAL",
+      "instruction_sha256": "ce2cd0040826b51b2992d8f47a843ffd6a553782cd490c9cc8a9b67adf0a7206"
+    },
+    {
+      "pc": "001B87A0",
+      "target": "00100370",
+      "kind": "JAL",
+      "instruction_sha256": "ce2cd0040826b51b2992d8f47a843ffd6a553782cd490c9cc8a9b67adf0a7206"
+    },
+    {
+      "pc": "001B87AC",
+      "target": "00102478",
+      "kind": "JAL",
+      "instruction_sha256": "97d71b6d600a9fe6a04786b53bbe318b34acb713480f22391210b8b679b72218"
+    },
+    {
+      "pc": "001B87C0",
+      "target": "00102810",
+      "kind": "JAL",
+      "instruction_sha256": "fb679fe548e492aa80a78844101258316f6da5bf9320448172a9aa8214e4eac9"
+    },
+    {
+      "pc": "001B87CC",
+      "target": "00101290",
+      "kind": "JAL",
+      "instruction_sha256": "745945c1ed70c856a6c42ffddff2918fc99552daeadbd604bbf7e133726f77c0"
+    },
+    {
+      "pc": "001B882C",
+      "target": "00100628",
+      "kind": "JAL",
+      "instruction_sha256": "3eaba7509675ed2a0709d1eaa97aaa7aa10a733be22f9f8dbbdc12fb65be1f64"
+    },
+    {
+      "pc": "001B8870",
+      "target": "00100628",
+      "kind": "JAL",
+      "instruction_sha256": "3eaba7509675ed2a0709d1eaa97aaa7aa10a733be22f9f8dbbdc12fb65be1f64"
+    },
+    {
+      "pc": "001B88CC",
+      "target": "00100B28",
+      "kind": "JAL",
+      "instruction_sha256": "22e41db9ef426858e5dd5d272001d0f09951aca98748bb733a5d2214698a89c6"
+    },
+    {
+      "pc": "001B8928",
+      "target": "001020E0",
+      "kind": "JAL",
+      "instruction_sha256": "b39bfa37f76223c28f38676839373f6c8cfda4815b333a43cfaad31e544251c0"
+    },
+    {
+      "pc": "001B8984",
+      "target": "00100B28",
+      "kind": "JAL",
+      "instruction_sha256": "22e41db9ef426858e5dd5d272001d0f09951aca98748bb733a5d2214698a89c6"
+    },
+    {
+      "pc": "001B89E0",
+      "target": "001020E0",
+      "kind": "JAL",
+      "instruction_sha256": "b39bfa37f76223c28f38676839373f6c8cfda4815b333a43cfaad31e544251c0"
+    },
+    {
+      "pc": "001B8FB0",
+      "target": "0010D0D8",
+      "kind": "JAL",
+      "instruction_sha256": "8c739e8f21b6b9e2a4090111859b062c439c467cf5bb247631eb54b2260fb55e"
+    },
+    {
+      "pc": "001B8FC0",
+      "target": "001C2CC0",
+      "kind": "JAL",
+      "instruction_sha256": "cc85f13d9700df3f2ab801ef114be1f1448f299dfa9112dc62904dc18e379500"
+    },
+    {
+      "pc": "001B8FD4",
+      "target": "00102478",
+      "kind": "JAL",
+      "instruction_sha256": "97d71b6d600a9fe6a04786b53bbe318b34acb713480f22391210b8b679b72218"
+    },
+    {
+      "pc": "001B8FE4",
+      "target": "001027A8",
+      "kind": "JAL",
+      "instruction_sha256": "5d0f5b047d50d11680a6a7a4fd5d9b2d0b6d89a98a0e91f99cbaa485917d1b44"
+    },
+    {
+      "pc": "001B8FF0",
+      "target": "00101290",
+      "kind": "JAL",
+      "instruction_sha256": "745945c1ed70c856a6c42ffddff2918fc99552daeadbd604bbf7e133726f77c0"
+    },
+    {
+      "pc": "001B9B7C",
+      "target": "0010D0D8",
+      "kind": "JAL",
+      "instruction_sha256": "8c739e8f21b6b9e2a4090111859b062c439c467cf5bb247631eb54b2260fb55e"
+    },
+    {
+      "pc": "001B9B94",
+      "target": "001022C0",
+      "kind": "JAL",
+      "instruction_sha256": "69a4d96e58f273bf77299e4809304063f02093475e9d9b426aace0c281ce226e"
+    },
+    {
+      "pc": "001B9BA0",
+      "target": "00101290",
+      "kind": "JAL",
+      "instruction_sha256": "745945c1ed70c856a6c42ffddff2918fc99552daeadbd604bbf7e133726f77c0"
+    },
+    {
+      "pc": "001B9BE0",
+      "target": "001AED80",
+      "kind": "JAL",
+      "instruction_sha256": "95e566a19448047672604c96139a9bce97611a863d0f40dd12f98e7c1eabaa32"
+    },
+    {
+      "pc": "001B9BF4",
+      "target": "001C2DF0",
+      "kind": "JAL",
+      "instruction_sha256": "5b8cc0508d6145b731a0ca2c6746f7dd551673254d93b66898d72a31c54af65d"
+    },
+    {
+      "pc": "001B9C6C",
+      "target": "001B7160",
+      "kind": "JAL",
+      "instruction_sha256": "dc986ff6a14b9b50c2b82a8cc7f20020c27a98fd2a4f19bb38c296f3c7649d4a"
+    },
+    {
+      "pc": "001B9CA8",
+      "target": "001B7710",
+      "kind": "JAL",
+      "instruction_sha256": "a0e8e1587bad4617c1ef2ec405df081245e976ca69fac4f74ffbb9f2c89d6713"
+    },
+    {
+      "pc": "00213640",
+      "target": "001A6A20",
+      "kind": "JAL",
+      "instruction_sha256": "60f83e3d67cb895ad3e39d3b6690e5c55363f3ca6c16ab4466cc727e3e502ece"
+    },
+    {
+      "pc": "00213678",
+      "target": "001CBDA0",
+      "kind": "JAL",
+      "instruction_sha256": "79ba329321f001624dbfa9fb15080cea20903ea72621cf7423609d3d723ad793"
+    },
+    {
+      "pc": "002136A8",
+      "target": "001CBDD0",
+      "kind": "JAL",
+      "instruction_sha256": "69a368928a6c7f65525730bfaca8c6cf5f731ea7c1b1f323f67db8a8b689d84b"
+    },
+    {
+      "pc": "00213718",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "00213730",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "00213748",
+      "target": "0019F330",
+      "kind": "JAL",
+      "instruction_sha256": "4babb2e645177840081dc08b73d507b7b963c1855ff40f974cf1e123042a2517"
+    },
+    {
+      "pc": "00213774",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "002137D4",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "00213828",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "00213844",
+      "target": "0019F330",
+      "kind": "JAL",
+      "instruction_sha256": "4babb2e645177840081dc08b73d507b7b963c1855ff40f974cf1e123042a2517"
+    },
+    {
+      "pc": "0021386C",
+      "target": "0019F330",
+      "kind": "JAL",
+      "instruction_sha256": "4babb2e645177840081dc08b73d507b7b963c1855ff40f974cf1e123042a2517"
+    },
+    {
+      "pc": "00213888",
+      "target": "0019F330",
+      "kind": "JAL",
+      "instruction_sha256": "4babb2e645177840081dc08b73d507b7b963c1855ff40f974cf1e123042a2517"
+    },
+    {
+      "pc": "00213898",
+      "target": "0019F330",
+      "kind": "JAL",
+      "instruction_sha256": "4babb2e645177840081dc08b73d507b7b963c1855ff40f974cf1e123042a2517"
+    },
+    {
+      "pc": "002138A8",
+      "target": "0019F330",
+      "kind": "JAL",
+      "instruction_sha256": "4babb2e645177840081dc08b73d507b7b963c1855ff40f974cf1e123042a2517"
+    },
+    {
+      "pc": "002138B8",
+      "target": "0019F330",
+      "kind": "JAL",
+      "instruction_sha256": "4babb2e645177840081dc08b73d507b7b963c1855ff40f974cf1e123042a2517"
+    },
+    {
+      "pc": "00213924",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "0021396C",
+      "target": "001A27B0",
+      "kind": "JAL",
+      "instruction_sha256": "ee297a7bcca237e035838972812da7e7ff12ff666c93a178d935d93566c0ecbb"
+    },
+    {
+      "pc": "00213D70",
+      "target": "001A6A20",
+      "kind": "JAL",
+      "instruction_sha256": "60f83e3d67cb895ad3e39d3b6690e5c55363f3ca6c16ab4466cc727e3e502ece"
+    },
+    {
+      "pc": "00213DA8",
+      "target": "001CA1F0",
+      "kind": "JAL",
+      "instruction_sha256": "568b16ebb123bff769c67c59a7347ceb0f78af64dc2511f44a5ac4898d9b9241"
+    },
+    {
+      "pc": "00213DD8",
+      "target": "001CA250",
+      "kind": "JAL",
+      "instruction_sha256": "3f9e626570e4a4a0a91ace28fecbf49f009bb76ee0b9dfa9d5718cb211cff5fe"
+    },
+    {
+      "pc": "00213E38",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "00213E50",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "00213E74",
+      "target": "0019F330",
+      "kind": "JAL",
+      "instruction_sha256": "4babb2e645177840081dc08b73d507b7b963c1855ff40f974cf1e123042a2517"
+    },
+    {
+      "pc": "00213E90",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "00213EB4",
+      "target": "001A27B0",
+      "kind": "JAL",
+      "instruction_sha256": "ee297a7bcca237e035838972812da7e7ff12ff666c93a178d935d93566c0ecbb"
+    },
+    {
+      "pc": "0021C8FC",
+      "target": "0021F900",
+      "kind": "JAL",
+      "instruction_sha256": "894eefe048e3f93c101176ed4b87d1fc5ea7226dc6e630ed3cc3efa9a820e64b"
+    },
+    {
+      "pc": "0021C90C",
+      "target": "003356C0",
+      "kind": "JAL",
+      "instruction_sha256": "3b564d8eb45eb71f49546e783c32277eca478b25fb9094938c0f48dc7afe071e"
+    },
+    {
+      "pc": "0021C928",
+      "target": "0013A380",
+      "kind": "JAL",
+      "instruction_sha256": "1595450f6f49088d3a8b82909c2ad51f813fd8c4c31103783e88b225214a2683"
+    },
+    {
+      "pc": "0021CA00",
+      "target": "001A0420",
+      "kind": "JAL",
+      "instruction_sha256": "e77d2852d75a5a6ed12a8490e3f962ca816b7a7bbed97e057d261094f3635cd1"
+    },
+    {
+      "pc": "0021CA08",
+      "target": "001A7510",
+      "kind": "JAL",
+      "instruction_sha256": "04f550e98db94575572fbb2b75399dc8ba287263dd44586cf833157d5132b76c"
+    },
+    {
+      "pc": "0021CA24",
+      "target": "001A62B0",
+      "kind": "JAL",
+      "instruction_sha256": "3b0ed56255c782e21608cfa383630d4f52f1eae92b83a6cf56a6a129a376e150"
+    },
+    {
+      "pc": "0021CA3C",
+      "target": "001A6270",
+      "kind": "JAL",
+      "instruction_sha256": "374c94727e81be148935634199fd67f2600852fdfcf220a86f14323b5331f59a"
+    },
+    {
+      "pc": "0021CA50",
+      "target": "001A64A0",
+      "kind": "JAL",
+      "instruction_sha256": "44ee55f4f41222fca20531451be279be6782fa415241565cfddc18dbb1920247"
+    },
+    {
+      "pc": "0021CADC",
+      "target": "001A0420",
+      "kind": "JAL",
+      "instruction_sha256": "e77d2852d75a5a6ed12a8490e3f962ca816b7a7bbed97e057d261094f3635cd1"
+    },
+    {
+      "pc": "0021CAE4",
+      "target": "001A7510",
+      "kind": "JAL",
+      "instruction_sha256": "04f550e98db94575572fbb2b75399dc8ba287263dd44586cf833157d5132b76c"
+    },
+    {
+      "pc": "0021CAF8",
+      "target": "0021E590",
+      "kind": "JAL",
+      "instruction_sha256": "b84637de5f9c8b35142074788cae7edc0ccb6a5bba382e125df30034c14b7ed1"
+    },
+    {
+      "pc": "0021CB14",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0021CB24",
+      "target": "0021CB90",
+      "kind": "JAL",
+      "instruction_sha256": "33dae028cfb0ce49ed70ca4447c239359d9b50fa7509e36af9fd26f35139cfcd"
+    },
+    {
+      "pc": "0021CB38",
+      "target": "001A94D0",
+      "kind": "JAL",
+      "instruction_sha256": "bcc67f532149c1700c4be85a0ed9fce7d20fca7b120b17415178520165fa5b66"
+    },
+    {
+      "pc": "0021CB4C",
+      "target": "0021CD20",
+      "kind": "JAL",
+      "instruction_sha256": "cb0c1f00f264bcbe5c2fb1b5109daeb49f78ee660b50b04a52afa6f74ae65fcb"
+    },
+    {
+      "pc": "0021CB54",
+      "target": "0021F900",
+      "kind": "JAL",
+      "instruction_sha256": "894eefe048e3f93c101176ed4b87d1fc5ea7226dc6e630ed3cc3efa9a820e64b"
+    },
+    {
+      "pc": "0021D178",
+      "target": "00131250",
+      "kind": "JAL",
+      "instruction_sha256": "2ea406d0d9ca4ecbc1792016ec4037d4f20a22f797866a2ea0062720a1b90385"
+    },
+    {
+      "pc": "0021D1D8",
+      "target": "0021F900",
+      "kind": "JAL",
+      "instruction_sha256": "894eefe048e3f93c101176ed4b87d1fc5ea7226dc6e630ed3cc3efa9a820e64b"
+    },
+    {
+      "pc": "0021D1FC",
+      "target": "001A3A90",
+      "kind": "JAL",
+      "instruction_sha256": "fc26eecdb914c6673c6382726c2bb9635eb22818043d72befd45b3fa0e9af69f"
+    },
+    {
+      "pc": "0021D21C",
+      "target": "00158000",
+      "kind": "JAL",
+      "instruction_sha256": "504c79d013a06643fa5e4a4269e55aee714de8892558fd5434f972c9dc2c491c"
+    },
+    {
+      "pc": "0021D228",
+      "target": "00157C10",
+      "kind": "JAL",
+      "instruction_sha256": "633f5480c75996f77c5d9e63c1778d438813e43c6c75469b1b85861e6585bede"
+    },
+    {
+      "pc": "0021D238",
+      "target": "00156C70",
+      "kind": "JAL",
+      "instruction_sha256": "4bfb08ced189fea41b8595d2d5ec83d55dd13e644cb02658c447fb4a01a002f0"
+    },
+    {
+      "pc": "0021D2C4",
+      "target": "001A0420",
+      "kind": "JAL",
+      "instruction_sha256": "e77d2852d75a5a6ed12a8490e3f962ca816b7a7bbed97e057d261094f3635cd1"
+    },
+    {
+      "pc": "0021D2CC",
+      "target": "001A7510",
+      "kind": "JAL",
+      "instruction_sha256": "04f550e98db94575572fbb2b75399dc8ba287263dd44586cf833157d5132b76c"
+    },
+    {
+      "pc": "0021D2E8",
+      "target": "001A62B0",
+      "kind": "JAL",
+      "instruction_sha256": "3b0ed56255c782e21608cfa383630d4f52f1eae92b83a6cf56a6a129a376e150"
+    },
+    {
+      "pc": "0021D300",
+      "target": "001A6270",
+      "kind": "JAL",
+      "instruction_sha256": "374c94727e81be148935634199fd67f2600852fdfcf220a86f14323b5331f59a"
+    },
+    {
+      "pc": "0021D314",
+      "target": "001A64A0",
+      "kind": "JAL",
+      "instruction_sha256": "44ee55f4f41222fca20531451be279be6782fa415241565cfddc18dbb1920247"
+    },
+    {
+      "pc": "0021D3CC",
+      "target": "001A0420",
+      "kind": "JAL",
+      "instruction_sha256": "e77d2852d75a5a6ed12a8490e3f962ca816b7a7bbed97e057d261094f3635cd1"
+    },
+    {
+      "pc": "0021D3D4",
+      "target": "001A7510",
+      "kind": "JAL",
+      "instruction_sha256": "04f550e98db94575572fbb2b75399dc8ba287263dd44586cf833157d5132b76c"
+    },
+    {
+      "pc": "0021D3E8",
+      "target": "0021E590",
+      "kind": "JAL",
+      "instruction_sha256": "b84637de5f9c8b35142074788cae7edc0ccb6a5bba382e125df30034c14b7ed1"
+    },
+    {
+      "pc": "0021D460",
+      "target": "0021E590",
+      "kind": "JAL",
+      "instruction_sha256": "b84637de5f9c8b35142074788cae7edc0ccb6a5bba382e125df30034c14b7ed1"
+    },
+    {
+      "pc": "0021D4D0",
+      "target": "0021E590",
+      "kind": "JAL",
+      "instruction_sha256": "b84637de5f9c8b35142074788cae7edc0ccb6a5bba382e125df30034c14b7ed1"
+    },
+    {
+      "pc": "0021D53C",
+      "target": "0021E590",
+      "kind": "JAL",
+      "instruction_sha256": "b84637de5f9c8b35142074788cae7edc0ccb6a5bba382e125df30034c14b7ed1"
+    },
+    {
+      "pc": "0021D5A8",
+      "target": "0021E590",
+      "kind": "JAL",
+      "instruction_sha256": "b84637de5f9c8b35142074788cae7edc0ccb6a5bba382e125df30034c14b7ed1"
+    },
+    {
+      "pc": "0021D5C4",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0021D5E0",
+      "target": "0021E450",
+      "kind": "JAL",
+      "instruction_sha256": "d13308a511ae8e584e4ffab7dbcdbbfa7c0236c45a256e4c8e46df6f465c606a"
+    },
+    {
+      "pc": "0021D60C",
+      "target": "0021E210",
+      "kind": "JAL",
+      "instruction_sha256": "2c0c4c1856c01128151b0f091fa9d50d4e0b03387285dcc4ac577a5a830b9cd9"
+    },
+    {
+      "pc": "0021D6B0",
+      "target": "0021E730",
+      "kind": "JAL",
+      "instruction_sha256": "4ac547d6f8531dfd2658a1977abe2c0007a85e733f4e6d9d8088ad8263e965ee"
+    },
+    {
+      "pc": "0021D6C4",
+      "target": "0021CD20",
+      "kind": "JAL",
+      "instruction_sha256": "cb0c1f00f264bcbe5c2fb1b5109daeb49f78ee660b50b04a52afa6f74ae65fcb"
+    },
+    {
+      "pc": "0021D6CC",
+      "target": "0021F900",
+      "kind": "JAL",
+      "instruction_sha256": "894eefe048e3f93c101176ed4b87d1fc5ea7226dc6e630ed3cc3efa9a820e64b"
+    },
+    {
+      "pc": "0021F84C",
+      "target": "001AE080",
+      "kind": "JAL",
+      "instruction_sha256": "e9acbb051b3d7d465c3802b36fcaf6757a0ad56cbeb54b5d2e4c1807b1ce2195"
+    },
+    {
+      "pc": "002291AC",
+      "target": "0019F1E0",
+      "kind": "JAL",
+      "instruction_sha256": "f3678bce10491994094c8ebf1b1f9588f44c88dfa4fb7064ef0523b9bbbcafb6"
+    },
+    {
+      "pc": "00229200",
+      "target": "001DBA60",
+      "kind": "JAL",
+      "instruction_sha256": "69d9ba26a968974fb77cc706f8b602645e4b2265ca188268db3e081cf292cbf9"
+    },
+    {
+      "pc": "00229214",
+      "target": "001A2610",
+      "kind": "JAL",
+      "instruction_sha256": "b5cf8aee9b0ba29dc7f8556a9a61744bf0a3dd35a7d79bbfaa6b2c8c75e0ab9d"
+    },
+    {
+      "pc": "00229270",
+      "target": "001A4580",
+      "kind": "JAL",
+      "instruction_sha256": "7a6218ff57c35631e9fc83eecdb54591a25353152cb85414cbafcc40674bf272"
+    },
+    {
+      "pc": "00229288",
+      "target": "001A4580",
+      "kind": "JAL",
+      "instruction_sha256": "7a6218ff57c35631e9fc83eecdb54591a25353152cb85414cbafcc40674bf272"
+    },
+    {
+      "pc": "002292A8",
+      "target": "0019F1E0",
+      "kind": "JAL",
+      "instruction_sha256": "f3678bce10491994094c8ebf1b1f9588f44c88dfa4fb7064ef0523b9bbbcafb6"
+    },
+    {
+      "pc": "002292E8",
+      "target": "00229420",
+      "kind": "JAL",
+      "instruction_sha256": "38783b5e6c1efd9333449155c82f5a328543c469bdbd476814ec235f3b5d61ac"
+    },
+    {
+      "pc": "00229310",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "0022931C",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "0022932C",
+      "target": "001A9720",
+      "kind": "JAL",
+      "instruction_sha256": "eb295808af59261ee666eaf7db6741d7b14c7019b8156ac5643aeee552394b32"
+    },
+    {
+      "pc": "0022933C",
+      "target": "001A85A0",
+      "kind": "JAL",
+      "instruction_sha256": "b909fa5cfbc3f1ef3189dbe95fee6413ca20757e906145b97d9dea4d1e85acd5"
+    },
+    {
+      "pc": "00229350",
+      "target": "001A98A0",
+      "kind": "JAL",
+      "instruction_sha256": "b76a51e7d66a1c287a7cf4d7429e80bf7395d71b7604213d8889edc56244929e"
+    },
+    {
+      "pc": "0022935C",
+      "target": "001A9940",
+      "kind": "JAL",
+      "instruction_sha256": "ddc224b4f8c84fa5c74183a891692d9929e3a25c7948e1afc43b9a25d3e03009"
+    },
+    {
+      "pc": "002293EC",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "002293F8",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "0022943C",
+      "target": "0019F1E0",
+      "kind": "JAL",
+      "instruction_sha256": "f3678bce10491994094c8ebf1b1f9588f44c88dfa4fb7064ef0523b9bbbcafb6"
+    },
+    {
+      "pc": "00229484",
+      "target": "001DBA60",
+      "kind": "JAL",
+      "instruction_sha256": "69d9ba26a968974fb77cc706f8b602645e4b2265ca188268db3e081cf292cbf9"
+    },
+    {
+      "pc": "00229494",
+      "target": "0019F380",
+      "kind": "JAL",
+      "instruction_sha256": "a3ec7c9f55bff6237bb4fa8f98815e481d29ed80989c8c1bbbc8c7a74a43edc2"
+    },
+    {
+      "pc": "002294E0",
+      "target": "001A87F0",
+      "kind": "JAL",
+      "instruction_sha256": "73c5cb7add58d5517874d1e5c736d84d404ea56d0c9f82024e25125dee36d3b0"
+    },
+    {
+      "pc": "002295C0",
+      "target": "001A85A0",
+      "kind": "JAL",
+      "instruction_sha256": "b909fa5cfbc3f1ef3189dbe95fee6413ca20757e906145b97d9dea4d1e85acd5"
+    },
+    {
+      "pc": "002295E8",
+      "target": "001A85A0",
+      "kind": "JAL",
+      "instruction_sha256": "b909fa5cfbc3f1ef3189dbe95fee6413ca20757e906145b97d9dea4d1e85acd5"
+    },
+    {
+      "pc": "00229604",
+      "target": "0019F1E0",
+      "kind": "JAL",
+      "instruction_sha256": "f3678bce10491994094c8ebf1b1f9588f44c88dfa4fb7064ef0523b9bbbcafb6"
+    },
+    {
+      "pc": "00229614",
+      "target": "001A85A0",
+      "kind": "JAL",
+      "instruction_sha256": "b909fa5cfbc3f1ef3189dbe95fee6413ca20757e906145b97d9dea4d1e85acd5"
+    },
+    {
+      "pc": "00229668",
+      "target": "001A2610",
+      "kind": "JAL",
+      "instruction_sha256": "b5cf8aee9b0ba29dc7f8556a9a61744bf0a3dd35a7d79bbfaa6b2c8c75e0ab9d"
+    },
+    {
+      "pc": "00229678",
+      "target": "001A85A0",
+      "kind": "JAL",
+      "instruction_sha256": "b909fa5cfbc3f1ef3189dbe95fee6413ca20757e906145b97d9dea4d1e85acd5"
+    },
+    {
+      "pc": "0022968C",
+      "target": "0010D0D8",
+      "kind": "JAL",
+      "instruction_sha256": "8c739e8f21b6b9e2a4090111859b062c439c467cf5bb247631eb54b2260fb55e"
+    },
+    {
+      "pc": "002296AC",
+      "target": "001A2610",
+      "kind": "JAL",
+      "instruction_sha256": "b5cf8aee9b0ba29dc7f8556a9a61744bf0a3dd35a7d79bbfaa6b2c8c75e0ab9d"
+    },
+    {
+      "pc": "002296C0",
+      "target": "001A85A0",
+      "kind": "JAL",
+      "instruction_sha256": "b909fa5cfbc3f1ef3189dbe95fee6413ca20757e906145b97d9dea4d1e85acd5"
+    },
+    {
+      "pc": "002296D0",
+      "target": "001A2610",
+      "kind": "JAL",
+      "instruction_sha256": "b5cf8aee9b0ba29dc7f8556a9a61744bf0a3dd35a7d79bbfaa6b2c8c75e0ab9d"
+    },
+    {
+      "pc": "002296E4",
+      "target": "001A85A0",
+      "kind": "JAL",
+      "instruction_sha256": "b909fa5cfbc3f1ef3189dbe95fee6413ca20757e906145b97d9dea4d1e85acd5"
+    },
+    {
+      "pc": "002296F4",
+      "target": "001A2610",
+      "kind": "JAL",
+      "instruction_sha256": "b5cf8aee9b0ba29dc7f8556a9a61744bf0a3dd35a7d79bbfaa6b2c8c75e0ab9d"
+    },
+    {
+      "pc": "00229708",
+      "target": "001A85A0",
+      "kind": "JAL",
+      "instruction_sha256": "b909fa5cfbc3f1ef3189dbe95fee6413ca20757e906145b97d9dea4d1e85acd5"
+    },
+    {
+      "pc": "00229718",
+      "target": "0022C5D0",
+      "kind": "JAL",
+      "instruction_sha256": "7dd61b095de4bcf06e2a79a746e28c283875e29c6815519c4956464f9e9f945e"
+    },
+    {
+      "pc": "00229724",
+      "target": "001A27B0",
+      "kind": "JAL",
+      "instruction_sha256": "ee297a7bcca237e035838972812da7e7ff12ff666c93a178d935d93566c0ecbb"
+    },
+    {
+      "pc": "0022973C",
+      "target": "001A27B0",
+      "kind": "JAL",
+      "instruction_sha256": "ee297a7bcca237e035838972812da7e7ff12ff666c93a178d935d93566c0ecbb"
+    },
+    {
+      "pc": "0022975C",
+      "target": "002297F0",
+      "kind": "JAL",
+      "instruction_sha256": "271f2aff972bf2422648a68332edbe7a8d18aed4f3fa4bf68643cdca4adca3c5"
+    },
+    {
+      "pc": "0022976C",
+      "target": "001A85A0",
+      "kind": "JAL",
+      "instruction_sha256": "b909fa5cfbc3f1ef3189dbe95fee6413ca20757e906145b97d9dea4d1e85acd5"
+    },
+    {
+      "pc": "00229788",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "00229794",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "002297BC",
+      "target": "0019F510",
+      "kind": "JAL",
+      "instruction_sha256": "f1b6e1a116cb303e521aae0ee68c31dd2590663b098ab73360f930ad0e2231c1"
+    },
+    {
+      "pc": "002297C8",
+      "target": "0019F460",
+      "kind": "JAL",
+      "instruction_sha256": "5c0d2fbe4c92a7fbdbeefae7a1c0eb8f18be6cb4cadee7327d10c39a0b230b57"
+    },
+    {
+      "pc": "003015F4",
+      "target": "001A27B0",
+      "kind": "JAL",
+      "instruction_sha256": "ee297a7bcca237e035838972812da7e7ff12ff666c93a178d935d93566c0ecbb"
+    },
+    {
+      "pc": "00301604",
+      "target": "001A2610",
+      "kind": "JAL",
+      "instruction_sha256": "b5cf8aee9b0ba29dc7f8556a9a61744bf0a3dd35a7d79bbfaa6b2c8c75e0ab9d"
+    },
+    {
+      "pc": "00301620",
+      "target": "001A2610",
+      "kind": "JAL",
+      "instruction_sha256": "b5cf8aee9b0ba29dc7f8556a9a61744bf0a3dd35a7d79bbfaa6b2c8c75e0ab9d"
+    },
+    {
+      "pc": "0030163C",
+      "target": "001A2610",
+      "kind": "JAL",
+      "instruction_sha256": "b5cf8aee9b0ba29dc7f8556a9a61744bf0a3dd35a7d79bbfaa6b2c8c75e0ab9d"
+    },
+    {
+      "pc": "0030164C",
+      "target": "001A2610",
+      "kind": "JAL",
+      "instruction_sha256": "b5cf8aee9b0ba29dc7f8556a9a61744bf0a3dd35a7d79bbfaa6b2c8c75e0ab9d"
+    },
+    {
+      "pc": "00301658",
+      "target": "0022C540",
+      "kind": "JAL",
+      "instruction_sha256": "a94e22963328511382153c739039347a5b201b033c7e69f117cdc2abd9f4b32b"
+    },
+    {
+      "pc": "00301678",
+      "target": "001A8680",
+      "kind": "JAL",
+      "instruction_sha256": "562137c552a3289b5a33609b9416241769dfafa0f531bfe84a5aebe9fcc13c5f"
+    },
+    {
+      "pc": "003016C4",
+      "target": "001A98A0",
+      "kind": "JAL",
+      "instruction_sha256": "b76a51e7d66a1c287a7cf4d7429e80bf7395d71b7604213d8889edc56244929e"
+    },
+    {
+      "pc": "00301750",
+      "target": "0019C320",
+      "kind": "JAL",
+      "instruction_sha256": "97a99dc52868036a103110e96f180828a897cf9a149ec684c9495e5f7d941388"
+    },
+    {
+      "pc": "00301778",
+      "target": "0019C140",
+      "kind": "JAL",
+      "instruction_sha256": "42fe0e2663e69ba9f6e1925e08a00a0a770b86dad937c01922a935bd3ac72718"
+    },
+    {
+      "pc": "00301784",
+      "target": "00199480",
+      "kind": "JAL",
+      "instruction_sha256": "96496f00d4e1daf9764059b688090c4659b32c1576d6932d9594eec955f19d6a"
+    },
+    {
+      "pc": "003017CC",
+      "target": "001DEB10",
+      "kind": "JAL",
+      "instruction_sha256": "14f9ff8dcdf7849dd2e9f67372f4389b12d409713b6f8065fc811d0a66933429"
+    },
+    {
+      "pc": "00301828",
+      "target": "00301A00",
+      "kind": "JAL",
+      "instruction_sha256": "ab0f3271ecacc070cb5998ed9a1ed954146ba8d539fe9d485526949882240732"
+    },
+    {
+      "pc": "00301840",
+      "target": "0013F440",
+      "kind": "JAL",
+      "instruction_sha256": "02c16f7b1a243e59d7d9778436a8e613d7e5f2529db17402043e6b3ea37cd66a"
+    },
+    {
+      "pc": "00301854",
+      "target": "0013DAF0",
+      "kind": "JAL",
+      "instruction_sha256": "13f753ff58fb1a040a8bec3f81995ce9f089447fb9ff790f51b0244a1cd64aae"
+    },
+    {
+      "pc": "0030186C",
+      "target": "00218DC0",
+      "kind": "JAL",
+      "instruction_sha256": "520a561bc93d21d3feab341001529de559ca50eadc76e5e622f87c2b7e1e5953"
+    },
+    {
+      "pc": "00301878",
+      "target": "00333120",
+      "kind": "JAL",
+      "instruction_sha256": "ad24ccb4d6239e814e0f9093c72a91c3053c1fcad1a3fddc4b984c2a49741288"
+    },
+    {
+      "pc": "00301884",
+      "target": "001263E0",
+      "kind": "JAL",
+      "instruction_sha256": "5ab88511f0d2d68726a8e73af82599cc3423d2467f35422db54c1fecce32cbb5"
+    },
+    {
+      "pc": "003018A8",
+      "target": "001C9910",
+      "kind": "JAL",
+      "instruction_sha256": "12c26120e2e8a67119afc5b9d3b40468b4c03eb54304ae130e3e6b91104fe27f"
+    },
+    {
+      "pc": "00317F0C",
+      "target": "003335D0",
+      "kind": "JAL",
+      "instruction_sha256": "96bfce538a9a3597003f9979d3e7ba22e1e355d24ba9ac3bdbebd3170ab94eba"
+    },
+    {
+      "pc": "00317F14",
+      "target": "001C5110",
+      "kind": "JAL",
+      "instruction_sha256": "c503533ce602928c649ba6cc07b6a80333aa096ea7bd69cefcb57505ec137487"
+    },
+    {
+      "pc": "00317F1C",
+      "target": "001C6740",
+      "kind": "JAL",
+      "instruction_sha256": "a48d52bb1accac0306e29c8341417951c85bed436addaebfbe9734f1fa0377ba"
+    },
+    {
+      "pc": "00317F30",
+      "target": "001C6A20",
+      "kind": "JAL",
+      "instruction_sha256": "2b2877cc0f5c98b7b34b83b494a33cacd0e0fffc5a7e0fd11dab9e456bc4a814"
+    },
+    {
+      "pc": "00317F48",
+      "target": "001C6900",
+      "kind": "JAL",
+      "instruction_sha256": "a7595dec2d7effd65ab65601ba6c45d0ffee257c9bae37f62e09a0cdc0dd1e6e"
+    },
+    {
+      "pc": "00317F50",
+      "target": "001C60B0",
+      "kind": "JAL",
+      "instruction_sha256": "8cc6008290bf7bdd672e15214f50a0dc0c02a2f7816d3e60e79ba58ee8a4f88f"
+    },
+    {
+      "pc": "00317F68",
+      "target": "001C6900",
+      "kind": "JAL",
+      "instruction_sha256": "a7595dec2d7effd65ab65601ba6c45d0ffee257c9bae37f62e09a0cdc0dd1e6e"
+    },
+    {
+      "pc": "00317F78",
+      "target": "001D25A0",
+      "kind": "JAL",
+      "instruction_sha256": "0e0967d568793c253e737e5f242847703457c94760a17ab18bee2083738f0eb7"
+    },
+    {
+      "pc": "00317F8C",
+      "target": "001D2540",
+      "kind": "JAL",
+      "instruction_sha256": "d033d31687a41d71e0eccb49334788b0c1c38c7b6bfc303edb4863ccbd1f4e37"
+    },
+    {
+      "pc": "00317F9C",
+      "target": "001D2540",
+      "kind": "JAL",
+      "instruction_sha256": "d033d31687a41d71e0eccb49334788b0c1c38c7b6bfc303edb4863ccbd1f4e37"
+    },
+    {
+      "pc": "00317FB4",
+      "target": "00318020",
+      "kind": "JAL",
+      "instruction_sha256": "6a47880c5da641a97bfe022538f85515a1c9091377af87cd11fb4f925887d3c4"
+    },
+    {
+      "pc": "00317FCC",
+      "target": "00318020",
+      "kind": "JAL",
+      "instruction_sha256": "6a47880c5da641a97bfe022538f85515a1c9091377af87cd11fb4f925887d3c4"
+    },
+    {
+      "pc": "00317FE4",
+      "target": "00318020",
+      "kind": "JAL",
+      "instruction_sha256": "6a47880c5da641a97bfe022538f85515a1c9091377af87cd11fb4f925887d3c4"
+    },
+    {
+      "pc": "00317FFC",
+      "target": "00318020",
+      "kind": "JAL",
+      "instruction_sha256": "6a47880c5da641a97bfe022538f85515a1c9091377af87cd11fb4f925887d3c4"
+    },
+    {
+      "pc": "0031804C",
+      "target": "001D5810",
+      "kind": "JAL",
+      "instruction_sha256": "a6993076cf08ebcb8e82189b3f8c14fc7e027dd1984c355bdbe3cff7830d0a49"
+    },
+    {
+      "pc": "003180EC",
+      "target": "001C5110",
+      "kind": "JAL",
+      "instruction_sha256": "c503533ce602928c649ba6cc07b6a80333aa096ea7bd69cefcb57505ec137487"
+    },
+    {
+      "pc": "00318100",
+      "target": "001C6740",
+      "kind": "JAL",
+      "instruction_sha256": "a48d52bb1accac0306e29c8341417951c85bed436addaebfbe9734f1fa0377ba"
+    },
+    {
+      "pc": "0031811C",
+      "target": "001C6A20",
+      "kind": "JAL",
+      "instruction_sha256": "2b2877cc0f5c98b7b34b83b494a33cacd0e0fffc5a7e0fd11dab9e456bc4a814"
+    },
+    {
+      "pc": "00318134",
+      "target": "001C6900",
+      "kind": "JAL",
+      "instruction_sha256": "a7595dec2d7effd65ab65601ba6c45d0ffee257c9bae37f62e09a0cdc0dd1e6e"
+    },
+    {
+      "pc": "0031814C",
+      "target": "001D4F70",
+      "kind": "JAL",
+      "instruction_sha256": "d41e2f2347d712ca5972ef2f84937c46d8ed0b660b4c9c42e3ee644129be877f"
+    },
+    {
+      "pc": "00318160",
+      "target": "001D4F70",
+      "kind": "JAL",
+      "instruction_sha256": "d41e2f2347d712ca5972ef2f84937c46d8ed0b660b4c9c42e3ee644129be877f"
+    },
+    {
+      "pc": "00318174",
+      "target": "001D4F70",
+      "kind": "JAL",
+      "instruction_sha256": "d41e2f2347d712ca5972ef2f84937c46d8ed0b660b4c9c42e3ee644129be877f"
+    },
+    {
+      "pc": "00318188",
+      "target": "001D4F70",
+      "kind": "JAL",
+      "instruction_sha256": "d41e2f2347d712ca5972ef2f84937c46d8ed0b660b4c9c42e3ee644129be877f"
+    },
+    {
+      "pc": "003181A8",
+      "target": "001D4F70",
+      "kind": "JAL",
+      "instruction_sha256": "d41e2f2347d712ca5972ef2f84937c46d8ed0b660b4c9c42e3ee644129be877f"
+    },
+    {
+      "pc": "003181BC",
+      "target": "001D5260",
+      "kind": "JAL",
+      "instruction_sha256": "1974f6314e8702df7dc24cacc353a775ae632491afcc43e3dd2e850b83beed3f"
+    },
+    {
+      "pc": "003181C4",
+      "target": "001C60B0",
+      "kind": "JAL",
+      "instruction_sha256": "8cc6008290bf7bdd672e15214f50a0dc0c02a2f7816d3e60e79ba58ee8a4f88f"
+    },
+    {
+      "pc": "003181E4",
+      "target": "001C6900",
+      "kind": "JAL",
+      "instruction_sha256": "a7595dec2d7effd65ab65601ba6c45d0ffee257c9bae37f62e09a0cdc0dd1e6e"
+    },
+    {
+      "pc": "003181F0",
+      "target": "001D5680",
+      "kind": "JAL",
+      "instruction_sha256": "cf6097fba87308be48579695a4be69fc0c3522567008d41b6e4cb282ee273862"
+    },
+    {
+      "pc": "00318208",
+      "target": "001D56B0",
+      "kind": "JAL",
+      "instruction_sha256": "09b8f012a77de78617e621cba31e56e085db3dcc1ecb1add81545859450f66f6"
+    },
+    {
+      "pc": "00318218",
+      "target": "001D5760",
+      "kind": "JAL",
+      "instruction_sha256": "dfb41c50f2a4f9a08032ec22830ac749c3327144c80cc627182eb453d7cefc7a"
+    },
+    {
+      "pc": "0031822C",
+      "target": "001D5760",
+      "kind": "JAL",
+      "instruction_sha256": "dfb41c50f2a4f9a08032ec22830ac749c3327144c80cc627182eb453d7cefc7a"
+    },
+    {
+      "pc": "0031823C",
+      "target": "001D5760",
+      "kind": "JAL",
+      "instruction_sha256": "dfb41c50f2a4f9a08032ec22830ac749c3327144c80cc627182eb453d7cefc7a"
+    },
+    {
+      "pc": "0031824C",
+      "target": "001D5760",
+      "kind": "JAL",
+      "instruction_sha256": "dfb41c50f2a4f9a08032ec22830ac749c3327144c80cc627182eb453d7cefc7a"
+    },
+    {
+      "pc": "0031825C",
+      "target": "001D5760",
+      "kind": "JAL",
+      "instruction_sha256": "dfb41c50f2a4f9a08032ec22830ac749c3327144c80cc627182eb453d7cefc7a"
+    },
+    {
+      "pc": "00318270",
+      "target": "001C51A0",
+      "kind": "JAL",
+      "instruction_sha256": "a2acdcbfc8b8bc15c8f21914f6bcf6d0b41fa172c4755f1babd52e150d87203f"
+    },
+    {
+      "pc": "0031CE84",
+      "target": "0031CE60",
+      "kind": "JAL",
+      "instruction_sha256": "c76be2f06005a9447264e5fc63364f6bc2546dd904431c1221da72cab94a464f"
+    },
+    {
+      "pc": "0031CED0",
+      "target": "002EC5C0",
+      "kind": "JAL",
+      "instruction_sha256": "af501e076bbaa06787891d51de19313a61d2d5794c7d05baf10de30f80113172"
+    },
+    {
+      "pc": "0031CEEC",
+      "target": "00210A30",
+      "kind": "JAL",
+      "instruction_sha256": "703d887b71eb43a3c896a20e7072cd5971765c76c89835ba0a1aa2662e226aa8"
+    },
+    {
+      "pc": "0031CF00",
+      "target": "00210930",
+      "kind": "JAL",
+      "instruction_sha256": "f6e81ca4614c9b9451a74cadf2725b86492de88a13bcf24e5653c232c0e9e12e"
+    },
+    {
+      "pc": "0031CF44",
+      "target": "002EC5B0",
+      "kind": "JAL",
+      "instruction_sha256": "486d6abd2018835d982a3d0bae892681f1a2d437103102e55a75233aeab0825a"
+    },
+    {
+      "pc": "0031CF68",
+      "target": "0013F6E0",
+      "kind": "JAL",
+      "instruction_sha256": "229a2c78f782ffd29e0539a12fb2540aa1fe438b192dafeea0901054fee64bf5"
+    },
+    {
+      "pc": "0031CF70",
+      "target": "0031D7B0",
+      "kind": "JAL",
+      "instruction_sha256": "0a080dc8d9e69f24f289aaaf6679621fdac81b0b866abdf60a659f6a2b7e6404"
+    },
+    {
+      "pc": "0031D28C",
+      "target": "001C9520",
+      "kind": "JAL",
+      "instruction_sha256": "eb542e16ef56dd3e41a2985ec2c19050d32a7c40f56e1db6c86e770c1a05efc8"
+    },
+    {
+      "pc": "0031D298",
+      "target": "001A62F0",
+      "kind": "JAL",
+      "instruction_sha256": "819d29fc31ae02cfc1c869b2c2d750399a38937e98bc9c5fa62e2188bc68c95b"
+    },
+    {
+      "pc": "0031D2B0",
+      "target": "001C9520",
+      "kind": "JAL",
+      "instruction_sha256": "eb542e16ef56dd3e41a2985ec2c19050d32a7c40f56e1db6c86e770c1a05efc8"
+    },
+    {
+      "pc": "0031D2BC",
+      "target": "001A62F0",
+      "kind": "JAL",
+      "instruction_sha256": "819d29fc31ae02cfc1c869b2c2d750399a38937e98bc9c5fa62e2188bc68c95b"
+    },
+    {
+      "pc": "0031D2DC",
+      "target": "00181900",
+      "kind": "JAL",
+      "instruction_sha256": "3c0edb7907502434f27e20bbd370af6e43ddb548a7382902343edce96866a10f"
+    },
+    {
+      "pc": "0031D2E8",
+      "target": "001A7580",
+      "kind": "JAL",
+      "instruction_sha256": "2192358db484757ee8617fe1c14a5d8f3ba43d36ce41611e9a10f01564ebf253"
+    },
+    {
+      "pc": "0031D37C",
+      "target": "0031D3B0",
+      "kind": "JAL",
+      "instruction_sha256": "ab3ac51afa1b1d67cbe00a0ec8ce7d0f4cfc4e9912122b8c9aef5da8087b20d4"
+    },
+    {
+      "pc": "0031D7D0",
+      "target": "001A7580",
+      "kind": "JAL",
+      "instruction_sha256": "2192358db484757ee8617fe1c14a5d8f3ba43d36ce41611e9a10f01564ebf253"
+    },
+    {
+      "pc": "0031D7F0",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031D8B0",
+      "target": "001B05F0",
+      "kind": "JAL",
+      "instruction_sha256": "8c19322e9d58e7e7c9f7005ed61cafacb8c3b7de80aa5e84ba10ee3590bf9c61"
+    },
+    {
+      "pc": "0031D8C0",
+      "target": "001B05F0",
+      "kind": "JAL",
+      "instruction_sha256": "8c19322e9d58e7e7c9f7005ed61cafacb8c3b7de80aa5e84ba10ee3590bf9c61"
+    },
+    {
+      "pc": "0031D8E4",
+      "target": "0021F110",
+      "kind": "JAL",
+      "instruction_sha256": "b85d9768ced49d1b3f8d035680739f149c44325b07accd927a7062ed0048e7e1"
+    },
+    {
+      "pc": "0031D908",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031D928",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031D948",
+      "target": "0021F540",
+      "kind": "JAL",
+      "instruction_sha256": "7ca660ed966004d73451c0567aea4fe2626984f4a0403a038e5eabdb7178dceb"
+    },
+    {
+      "pc": "0031D958",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031D964",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031D9C0",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031D9D0",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031DA8C",
+      "target": "0021F110",
+      "kind": "JAL",
+      "instruction_sha256": "b85d9768ced49d1b3f8d035680739f149c44325b07accd927a7062ed0048e7e1"
+    },
+    {
+      "pc": "0031DAB0",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031DAD0",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031DAF0",
+      "target": "0021F4A0",
+      "kind": "JAL",
+      "instruction_sha256": "8b6e2502b07681fcff17ee45577de29fd327429d9d61a57e75771153f927eab9"
+    },
+    {
+      "pc": "0031DB00",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031DB0C",
+      "target": "00126FC0",
+      "kind": "JAL",
+      "instruction_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c"
+    },
+    {
+      "pc": "0031DC18",
+      "target": "0031D230",
+      "kind": "JAL",
+      "instruction_sha256": "4c3041ca3ce6428439f87076418a2f03b208ff596e5a61aa8a63fda990cb67cb"
+    },
+    {
+      "pc": "00333208",
+      "target": "001D70F0",
+      "kind": "JAL",
+      "instruction_sha256": "6836d1a813a0d2b2da10f64b77447d7aa33f3614868c029befc482431c5235dc"
+    },
+    {
+      "pc": "00333258",
+      "target": "0030E6F0",
+      "kind": "JAL",
+      "instruction_sha256": "537fa147957f9c309542f91b2a623e37413f3dba713236e526a08821413f446d"
+    },
+    {
+      "pc": "00333268",
+      "target": "0030E6F0",
+      "kind": "JAL",
+      "instruction_sha256": "537fa147957f9c309542f91b2a623e37413f3dba713236e526a08821413f446d"
+    },
+    {
+      "pc": "003333CC",
+      "target": "001D7150",
+      "kind": "JAL",
+      "instruction_sha256": "ef169faaae273ea57b52723ad4a122c0e54eee62e98da7028c3bc0140172bb86"
+    },
+    {
+      "pc": "003333F4",
+      "target": "00185350",
+      "kind": "JAL",
+      "instruction_sha256": "4d61382fa3da10692e4fd5069c3369d2f581de8c70c12258850b841c1e7bd9ee"
+    },
+    {
+      "pc": "00333438",
+      "target": "0030E6F0",
+      "kind": "JAL",
+      "instruction_sha256": "537fa147957f9c309542f91b2a623e37413f3dba713236e526a08821413f446d"
+    },
+    {
+      "pc": "0033346C",
+      "target": "00185350",
+      "kind": "JAL",
+      "instruction_sha256": "4d61382fa3da10692e4fd5069c3369d2f581de8c70c12258850b841c1e7bd9ee"
+    },
+    {
+      "pc": "00333478",
+      "target": "0030E6F0",
+      "kind": "JAL",
+      "instruction_sha256": "537fa147957f9c309542f91b2a623e37413f3dba713236e526a08821413f446d"
+    },
+    {
+      "pc": "0033348C",
+      "target": "0030E6F0",
+      "kind": "JAL",
+      "instruction_sha256": "537fa147957f9c309542f91b2a623e37413f3dba713236e526a08821413f446d"
+    },
+    {
+      "pc": "003334F4",
+      "target": "00185350",
+      "kind": "JAL",
+      "instruction_sha256": "4d61382fa3da10692e4fd5069c3369d2f581de8c70c12258850b841c1e7bd9ee"
+    },
+    {
+      "pc": "0033351C",
+      "target": "00185350",
+      "kind": "JAL",
+      "instruction_sha256": "4d61382fa3da10692e4fd5069c3369d2f581de8c70c12258850b841c1e7bd9ee"
+    },
+    {
+      "pc": "00333544",
+      "target": "00185350",
+      "kind": "JAL",
+      "instruction_sha256": "4d61382fa3da10692e4fd5069c3369d2f581de8c70c12258850b841c1e7bd9ee"
+    },
+    {
+      "pc": "0033356C",
+      "target": "00185350",
+      "kind": "JAL",
+      "instruction_sha256": "4d61382fa3da10692e4fd5069c3369d2f581de8c70c12258850b841c1e7bd9ee"
+    },
+    {
+      "pc": "003336D0",
+      "target": "003337D0",
+      "kind": "JAL",
+      "instruction_sha256": "063fa2a6c60de3e1875c72d19390655c49ccc98404897c6d31a4cac2eda33a64"
+    },
+    {
+      "pc": "003337FC",
+      "target": "001AE080",
+      "kind": "JAL",
+      "instruction_sha256": "e9acbb051b3d7d465c3802b36fcaf6757a0ad56cbeb54b5d2e4c1807b1ce2195"
+    }
+  ],
+  "supplemental_original_spans": [
+    {
+      "start": "001AFBC4",
+      "end_exclusive": "001AFCF8",
+      "span_bytes": 308,
+      "span_sha256": "e797d35b1346666c518cf6235c18322b5a921d41c429283d338be574e7dbf523",
+      "span_file_offset": 720068,
+      "listed_instructions": 77,
+      "listed_sequence_sha256": "e797d35b1346666c518cf6235c18322b5a921d41c429283d338be574e7dbf523",
+      "omitted_zero_word_pcs": [],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\alpha-test-switch.private.objdump.txt",
+        "bytes": 2780,
+        "sha256": "50086e6b92737abc5630d28d5c4037998670a3923abe1953175882802e51e16c"
+      }
+    },
+    {
+      "start": "001AF0E0",
+      "end_exclusive": "001AFDA8",
+      "span_bytes": 3272,
+      "span_sha256": "998fa57fb27267a27eabcb6e78362c251fea5a67621288e5b81e9bdac9f537b1",
+      "span_file_offset": 717280,
+      "listed_instructions": 818,
+      "listed_sequence_sha256": "998fa57fb27267a27eabcb6e78362c251fea5a67621288e5b81e9bdac9f537b1",
+      "omitted_zero_word_pcs": [],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\render-state-setter-span.private.objdump.txt",
+        "bytes": 27639,
+        "sha256": "12dafb28bbd180a6f17084be5903e20f406b2a0ebaec7f75559dffc37eefe416"
+      }
+    },
+    {
+      "start": "00213EE0",
+      "end_exclusive": "00213FC0",
+      "span_bytes": 224,
+      "span_sha256": "8e3cc4b4f408c9d95d502e5af3c74707a9f7ca74a4325648e668be63ab977d03",
+      "span_file_offset": 1130464,
+      "listed_instructions": 42,
+      "listed_sequence_sha256": "9f78cbf5e1dc95fd98d60e850501ddfa59d8e0c405b488836b18b04ab2980fd8",
+      "omitted_zero_word_pcs": [
+        "00213EE8",
+        "00213EEC",
+        "00213F34",
+        "00213F38",
+        "00213F3C",
+        "00213F48",
+        "00213F4C",
+        "00213F94",
+        "00213F98",
+        "00213F9C",
+        "00213FA8",
+        "00213FAC",
+        "00213FB8",
+        "00213FBC"
+      ],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\atomic-plugin-callback-span.private.objdump.txt",
+        "bytes": 1589,
+        "sha256": "25bfa76592d3aeb5ba6e3d8b1e944a42bcd93d690d2437f367977f8b7e5f5715"
+      }
+    },
+    {
+      "start": "001B9CF0",
+      "end_exclusive": "001BA108",
+      "span_bytes": 1048,
+      "span_sha256": "a50d4a8fe7a883a6c5be84a9fa5d9f042be7ac21a8a56f5e53dcb49c59ee69f8",
+      "span_file_offset": 761328,
+      "listed_instructions": 262,
+      "listed_sequence_sha256": "a50d4a8fe7a883a6c5be84a9fa5d9f042be7ac21a8a56f5e53dcb49c59ee69f8",
+      "omitted_zero_word_pcs": [],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\device-system-dispatch.private.objdump.txt",
+        "bytes": 8780,
+        "sha256": "2b97262c59ee17636f9cfe0da01dc65b33a526962dca69615c4f576c72d7e9f8"
+      }
+    },
+    {
+      "start": "001B34C0",
+      "end_exclusive": "001B4FD0",
+      "span_bytes": 6928,
+      "span_sha256": "c16c547eabab539526539389fb095b8049e328eab0ba50e28e8083ce997ae9e5",
+      "span_file_offset": 734656,
+      "listed_instructions": 1724,
+      "listed_sequence_sha256": "c797b220264ce12f7d6d42f74b10508356d8cea5a0af3c0eeda447e99edfe5fc",
+      "omitted_zero_word_pcs": [
+        "001B3698",
+        "001B369C",
+        "001B36A0",
+        "001B36DC",
+        "001B36E0",
+        "001B36E4",
+        "001B3B04",
+        "001B3B08"
+      ],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\device-raster-create.private.objdump.txt",
+        "bytes": 58272,
+        "sha256": "4227f177176640daad2ffec273650015b9cf76d5ca210cf0d8d7430a1e11f096"
+      }
+    }
+  ],
+  "data_ranges": [
+    {
+      "label": "standard_device_index_callback_pairs28",
+      "vaddr": "005A4050",
+      "bytes": 224,
+      "file_offset": 4866384,
+      "sha256": "c040b952feb9bb0bfda134e7a1b1dcee3c7f98b2299d6473cd1956a83d64b8a7"
+    },
+    {
+      "label": "static_device_object",
+      "vaddr": "005A4130",
+      "bytes": 64,
+      "file_offset": 4866608,
+      "sha256": "73d1f9cfc25a5655867dbb875412e4c8935610157910a16e51d32f8558369c4d"
+    },
+    {
+      "label": "device_system_dispatch23",
+      "vaddr": "005FD160",
+      "bytes": 92,
+      "file_offset": 5231200,
+      "sha256": "807df2635b94a85904eb2cd7604603deb234dd5a530952f173ef61e2ad7d990f"
+    },
+    {
+      "label": "initial_sourceover_alpha",
+      "vaddr": "005A4010",
+      "bytes": 4,
+      "file_offset": 4866320,
+      "sha256": "d16a7ad80717a9e74a2a28d29899854f2faa6b889f774043e6a25b6f020ff3a7"
+    },
+    {
+      "label": "main_rgb_only_framebuffer_mask",
+      "vaddr": "0064C690",
+      "bytes": 4,
+      "file_offset": 5556112,
+      "sha256": "e3820096cb82366b860b8a4e668453a7aaaf423af03bdf289fa308ea03a79332"
+    },
+    {
+      "label": "alpha_comparison_dispatch",
+      "vaddr": "005FCED0",
+      "bytes": 36,
+      "file_offset": 5230544,
+      "sha256": "3e652aea751a1d354fb0a07a68c2f5b83dd915d8ecb6c87ed2016fa3ab9ee2ad"
+    },
+    {
+      "label": "blend_table",
+      "vaddr": "005A3FC0",
+      "bytes": 144,
+      "file_offset": 4866240,
+      "sha256": "4ced2642a98600b860ba09f7d42940c2507075a71841cb2eab1afe1b65a4f2ff"
+    },
+    {
+      "label": "blend_index_map",
+      "vaddr": "005E4BD0",
+      "bytes": 44,
+      "file_offset": 5131472,
+      "sha256": "c4109d0cba1fb45c0076d12464dd17e4eb2bfbf4367465f2e8ce527427976442"
+    },
+    {
+      "label": "object_node_definition",
+      "vaddr": "005E4B90",
+      "bytes": 64,
+      "file_offset": 5131408,
+      "sha256": "e83bc029c0bf90047a9069119beae97858d7ce61a120494e8800eeeb508f1770"
+    }
+  ],
+  "negative_controls": {
+    "changed_private_instruction_identity_rejected": true,
+    "omitted_objdump_zero_words_explicit": true
+  },
+  "retained_preflight_failure": {
+    "status": "INITIAL_STATIC_PAIR_ADDRESS_ASSERTION_FAILED",
+    "reason": "First controller draft asserted index4 callback pair at5A4068; original table there isindex20. Corrected actual pair5A4098 indexes4\u21921B34C0. No input or original table changed."
+  },
+  "limits": {
+    "native_edits": 0,
+    "oracle_runs": 0,
+    "model_calls": 0,
+    "original_vu_comparisons": 0,
+    "complete_native_source_raster_binding": false
+  },
+  "live_owned_process_handles": []
+}

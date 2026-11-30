@@ -1,0 +1,54 @@
+{
+  "schema": "mkar.local-model.owner-attach-liveness.v1",
+  "status": "PRE_FIX_ISSUES_STRUCTURALLY_ADDRESSED_BY_POSTFIX_SOURCE_TEST_RESULTS_PARENT_OWNED",
+  "utc": "2026-11-30T20:32:29.702824+00:00",
+  "review": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\SCENE_LIGHT_OWNERS_INDEPENDENT_REVIEW.json",
+    "sha256": "99ae7006520716c41cd482ebaf86b0846d46dab8dc9644cfcd78cc02d8822f3f"
+  },
+  "model_artifacts": {
+    "REQUEST.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\REQUEST.json",
+      "sha256": "302d7260a3e9e1a4eccf9c2135baa14ec71113504c3b62338074fa8d56a4cad7"
+    },
+    "INPUT_MANIFEST.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\INPUT_MANIFEST.json",
+      "sha256": "54488008552140e9723d732e83f42cc40d51a1f84abef26608cf3f5240508b21"
+    },
+    "INDEPENDENT_CHECK.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\INDEPENDENT_CHECK.json",
+      "sha256": "4e8a7d27ae08b0d653b25cce098b03ea7fa2e2ba83f5dd2c061a0a5f37c4cddf"
+    },
+    "PRE_SERVER_STATE.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\PRE_SERVER_STATE.json",
+      "sha256": "42b3d1b67bfb3b3395a4f8518ca330c491bc2c09c473ef4b5b5ae055955cdf1d"
+    },
+    "POST_SERVER_STATE.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\POST_SERVER_STATE.json",
+      "sha256": "5add917a32dca18a092b0c315e5764436010a073fd77e424464daee336a77d78"
+    },
+    "STREAM.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\STREAM.txt",
+      "sha256": "350ac8c4426354ff07ff607f70b65195c914598981ca937b8bc9ac16dc1c0671"
+    },
+    "FINAL.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\FINAL.txt",
+      "sha256": "a07c65d1cc38ce6fc545426831bb1700351bff017ffeed9a313d023ea8b0facc"
+    },
+    "POSTFIX_SOURCE_EXCERPT.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\POSTFIX_SOURCE_EXCERPT.txt",
+      "sha256": "95f493f1bc6fd783b02de3def2b2873d75ab2c33ea7ad1c74ccd5b41c98fb675"
+    }
+  },
+  "request_count": 1,
+  "retries": 0,
+  "model_claims_as_authority": false,
+  "completion": {
+    "server_running": true,
+    "model_status": "idle",
+    "queue": 0,
+    "active_request": null,
+    "config_unchanged": true
+  },
+  "preservation": "Read-only review; coordinator made no canonical edit, build/test/oracle run, config or inference change."
+}

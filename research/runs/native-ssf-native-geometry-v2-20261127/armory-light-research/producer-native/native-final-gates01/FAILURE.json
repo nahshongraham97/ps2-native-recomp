@@ -1,0 +1,6 @@
+{
+  "status": "FAIL_REPORTING_AUDIT_COMMENT_FALSE_POSITIVE",
+  "stage": "production token scan",
+  "literal": "// - Global module count tracking: Xbox 0x005c761c, PS2 -23604($gp)",
+  "scope": "An existing original-address provenance comment was matched as executable GP access. Baseline, components, mutants, protection, ledger and acceptance-open checks had passed. Native sources unchanged. Preserve failed driver; second driver verifies exact historical comment against HEAD before excluding that one comment line."
+}

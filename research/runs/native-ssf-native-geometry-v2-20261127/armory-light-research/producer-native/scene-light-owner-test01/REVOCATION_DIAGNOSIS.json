@@ -1,0 +1,40 @@
+{
+  "schema": "mkar.scene-light-owner.revocation-diagnosis.v1",
+  "status": "TEST_DID_NOT_REVOKE_SESSION_SOURCE_GATE_NOT_WEAKENED",
+  "actual_debug_observation": {
+    "session_use_count_before_reset": 2,
+    "session_expired_after_public_pointer_reset": false,
+    "continuation_returned": true,
+    "continued": true,
+    "failure_kind": 0,
+    "world_unchanged": true
+  },
+  "cause": "initialize_native_retail_game_session stores NativeRetailGameRecordReset with a strong Session member; resetting startup.game_session alone leaves it live.",
+  "test_correction": "Revoking fixture drops game_record_reset then game_session, and explicitly asserts weak Session expiration.",
+  "source_fix": "After adopting returned scheduler token, stage_world validates Session/world plus owned/common native lifetime identity before continued publication; failure closes token or retains it for explicit cleanup retry.",
+  "same_id_control": "Native TickProvider removes/readds same-ID same-kind owned light while World/Session remain valid; continuation must refuse and cancel callback without touching replacement.",
+  "debug_receipt": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\scene-light-owner-test01\\revocation-debug01\\RECEIPT.json",
+    "bytes": 6936,
+    "sha256": "173cc680a2b277d7a1f860092a20dfecbb22d97de535e084f035e1a996461f7f"
+  },
+  "debug_log": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\scene-light-owner-test01\\revocation-debug01\\debug-runtime01.log",
+    "bytes": 313,
+    "sha256": "391c8cd0359d20e529805e4b4ea77d9f8158642fa0c916c41d5543cb164da2d1"
+  },
+  "debug_libraries_unchanged": true,
+  "frozen_sources": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\scene-light-owner-test01\\SOURCE_FREEZE_POSTATTACH_FIX01.json",
+    "bytes": 874,
+    "sha256": "72e9d12590e49378fc34289d276c5486980a3ccc3d93bb503d410a8a0ad4c866"
+  },
+  "prior_run02": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\scene-light-owner-test01\\revocation-debug01\\native-light-owners-run02.log",
+    "bytes": 130,
+    "sha256": "5469ba84d1e49deff3383c13a14c07c304f3402ba409a6ef351e9a82212a7306"
+  },
+  "private_executables_not_for_publication": true,
+  "original_program_comparisons": 0,
+  "canonical_builds_by_agent": 0
+}

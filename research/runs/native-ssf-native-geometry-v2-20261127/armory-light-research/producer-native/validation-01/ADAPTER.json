@@ -1,0 +1,48 @@
+{
+  "original": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py",
+  "original_sha256": "3667fb40da442fb8d14590ddb745b7b976f879fa48fc98bf86ffd0d279d9a4cb",
+  "changes": [
+    {
+      "before": "REPO / \"research\" / \"test_vectors\" / \"_temp_empty.json\"",
+      "after": "Path('D:\\\\Codex\\\\work\\\\mkar-retail-light-producers-20261130\\\\validation-01\\\\temp\\\\_temp_empty.json')",
+      "start": 15880
+    },
+    {
+      "before": "REPO / \"research\" / \"test_vectors\" / \"_temp_placeholder.json\"",
+      "after": "Path('D:\\\\Codex\\\\work\\\\mkar-retail-light-producers-20261130\\\\validation-01\\\\temp\\\\_temp_placeholder.json')",
+      "start": 16004
+    },
+    {
+      "before": "REPO / \"research\" / \"test_vectors\" / \"_temp_bad_vec.json\"",
+      "after": "Path('D:\\\\Codex\\\\work\\\\mkar-retail-light-producers-20261130\\\\validation-01\\\\temp\\\\_temp_bad_vec.json')",
+      "start": 17118
+    },
+    {
+      "before": "scratch = FORK_ROOT / \"build/oracle-telemetry\"",
+      "after": "scratch = Path('D:\\\\Codex\\\\work\\\\mkar-retail-light-producers-20261130\\\\validation-01\\\\temp')",
+      "start": 29371
+    },
+    {
+      "before": "temp_root = (FORK_ROOT / \"b/check-temp\").resolve()",
+      "after": "temp_root = Path('D:\\\\Codex\\\\work\\\\mkar-retail-light-producers-20261130\\\\validation-01\\\\temp').resolve()",
+      "start": 45542
+    },
+    {
+      "before": "temp_root.is_relative_to(FORK_ROOT.resolve()) and temp_root != FORK_ROOT.resolve()",
+      "after": "temp_root.is_relative_to(Path('D:\\\\Codex\\\\work\\\\mkar-retail-light-producers-20261130\\\\validation-01')) and temp_root != Path('D:\\\\Codex\\\\work\\\\mkar-retail-light-producers-20261130\\\\validation-01')",
+      "start": 45658
+    },
+    {
+      "before": "dir=FORK_ROOT / \"build/oracle-telemetry\"",
+      "after": "dir=Path('D:\\\\Codex\\\\work\\\\mkar-retail-light-producers-20261130\\\\validation-01\\\\temp')",
+      "start": 55019
+    },
+    {
+      "before": "dir=REPO / \"external/forks/ps2-native-recomp/build/oracle-telemetry\"",
+      "after": "dir=Path('D:\\\\Codex\\\\work\\\\mkar-retail-light-producers-20261130\\\\validation-01\\\\temp')",
+      "start": 69586
+    }
+  ],
+  "AST_reversed_exact": true,
+  "scope": "Only disposable path expressions and their matching containment boundary use D; all semantic checks/assertions unchanged."
+}

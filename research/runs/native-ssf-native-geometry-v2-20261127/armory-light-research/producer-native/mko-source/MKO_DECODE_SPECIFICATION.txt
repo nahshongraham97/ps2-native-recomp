@@ -1,0 +1,44 @@
+Bounded offline MK Armageddon input contract — Armory source record extraction
+
+Use the existing unchanged mkoasm/MKOReader offline. This note records the original2170E0/216D80/2163C0 consumers and independently checks the reader's metadata. It is not a new shipping parser or script execution route. The input has no magic/version word; MKA mode and the named authenticated script section must be supplied explicitly. All words in this PS2 script are little endian.
+
+Authority and container
+Original ELF SHA a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f. PAK ff51cdff04e6487460ef3c3a1db309a68ced43e4c4bfd084fa965cb41c8c227a, member0 armory.ssf offset2048 size2928640 SHA0e91a4f4c5cffc4fb4d41b1246b1756c961c1b77afc76dc03442386251bc7feb. Original ELF scene2 row5A0A30 selects group60C650. Its named catalogue row60C668 descriptor5B2E28 identifies armory.mko and exactly matches outerSSF section1 type2 offset220000hex size50528. Absolute PAK offset220800hex. MKO SHAef477b4b6b375d98f91cbded1dd67213cf7b7c866de16c2d754c74f4a0281c44. All22 catalogue section extents matched. SSF outer name fields are sentinels, so names come from this original ELF catalogue, not signature guesses or human labels.
+
+Header:8 unsigned32 words,32bytes
++00 function_count=44.
++04 declared_function_code_bytes=39884, copied to native-module field60 by2170E0.
++08 names_data_bytes=3144.
++0C string_data_bytes=1180.
++10 type_schema_bytes=308.
++14 default_variable_ID=29. This is a ONE-BASED variable ID, not index29 and not byteoffset29; it selects zero-based variable index28, armory_data.
++18 variable_count=59.
++1C declared_variable_data_bytes=2808.
+Source2170E0 copies these to fields50/60/54/58/5C/64/68/6C respectively. Pointer-bearing module fields are native ownership in any portable implementation, never serialized addresses.
+
+Variable-length tables
+The header is followed by function_count*4 bytes of index slots. Original2170E0 overwrites these slots with descriptor pointers. Never use their serialized values as runtime pointers. Each function descriptor consists of5words then link_count words: name_offset_one_based, code_offset_words, declared_word2, local_descriptor_word3, link_count, links[]. Thus row stride is20+4*link_count, not fixed20.
+After all function descriptors are variable_count*4 bytes of variable index slots, also overwritten by2170E0. Each variable row has5words then link_count words: name_offset_one_based, type_descriptor_offset_one_based, payload_offset_words, element_count, link_count, links[]. Row stride is20+4*link_count. Every count/stride/addition/multiplication must be checked against the exact50528B input before allocation or access.
+Names follow the final variable row: offset3192 size3144. String data:6336 size1180. Type schemas:7516 size308. Variable data:7824 size2808. Code:10632 size39884. Final12bytes after50516 are zero padding in this input. Source code base is variable_base+declared_variable_data_bytes. The tool's functions_base10628 plus GetFunctionOffset's added4 yields the same true starts; do not mistake that tool adjustment for an extra runtime function header.
+
+Names/type schemas/payloads
+A nonzero name offset is one based into names data; the name must terminate within that region. A nonzero type descriptor offset is one based into type schemas. A type descriptor starts with a32bit source type ID, then an8bit field count and that many8bit field codes. Elements are consecutive4B fields. Required semantic bytes=field_count*4*element_count, with overflow/bounds checks. Selected light/scene/config variables agree with both the existing reader and original schema extents. The final unused scratch variable does not: the tool reports8B while its3float schema/source code boundary allows12B. Preserve both observations and refuse if that variable becomes required; this bounded extraction does not globally reinterpret it. Some scratch clone payload prefixes differ from their descriptor ordinal; keep those IDs and do not claim25810 range-query admission for them. Selected variables1..28 do have exact prefix ordinal+1 matches.
+A type descriptor offset0 is an external symbol:216D80 resolves it by name using215ED0. g_game_info is such a declaration. No fabricated global value is allowed; a required unbound external must fail by name.
+
+Relocation rules supported by original216D80
+Field code06: zero staysnull. A nonzero native-code token uses high8bits as function-set ID and low24bits as ONE-BASED function ordinal. Search the original5ACEA0 table with count at5FEA20; ordinal-1 must be within that set's count. Do not confuse mkoasm generic function labels, which display a zero-based number, with this raw token. Unknown tokens must be refused by a portable converter rather than left callable. Char2 token0100004E ->set1 ordinal78 ->table5AA994 ->1514B0. Skinned direction token0100004D ->set1 ordinal77 ->5AA990 ->151550. Runtime assets should use proved typed behavior enums instead of these tokens.
+Field code85: zero isnull. Otherwise low31bits select a zero-based local link ordinal in the containing variable row. The selected link's low31bits are a one-based target variable ID, checked against1..variable_count. That target is external when its type offset iszero; otherwise payload address is variable_base+target.payload_offset_words*4. Keep link and value high bits as provenance; no sign-based native-pointer interpretation. This input's relevant references use80000000|ordinal and80000000|targetID.
+Field code04: zero isnull. Otherwise the value is a one-based local string-link ordinal: source loads row+10hex+value*4, which is links[value-1], and adds that offset to string_data base. Validate the link ordinal, string offset and terminator. Other field codes are not implicitly pointers; preserve bits unless their source consumer is separately proved.
+
+Default scene join
+Default variable ID29 ->zero-based index28 armory_data atMKO26EChex,188bytes. Its+A8 field is encoded80000004. Local link4=8000001C ->variable ID28 ->index27 armory_levels at2610hex,216bytes. Its schema is27fields,2elements, stride6Chex.151C50 stores the pointer directly as current entry: initial entry index0.149450's index<count-1 guard admits only index0 here; the second serialized entry is an all-zero sentinel, not a second playable camera/level.
+Entry0+48=80000000 ->local link0=80000006 ->ID6 armory_bgnd_lights, three null slots.
+Entry0+4C=80000001 ->local link1=80000008 ->ID8 armory_bgnd_spec_lights,[null,bgnd_spec_light,null].
+Entry0+50=80000002 ->local link2=80000007 ->ID7 armory_char_lights,[char_ambient,char_light1,char_light2].
+151DC0 registers these to groups mask1/100hex/4 respectively. The+48 pointer exists even though its slots areempty. Therefore the actual BACKGROUND owner mask follows1009, not the absent-pointer1000 branch. Common groups8 and1000 remain independent required context; do not substitute the excluded character/specular groups for them.
+
+Selected light schemas
+Source typeID144:7fields/28bytes, recordtag1 ambient. Source typeID145:10fields/40bytes, recordtag3 directional. Both store tag at00,native task token04,source game-object mask08,RGBA at0C..18. Directional EulerXYZ at1C..24.128140 maps recordtag1 to Rw subtype2 and tag3 to Rw subtype1, then copiesRGBA with1CB4D0, binds/updates frames for directionals, attaches to the world and clears low2lightflags to0. Light creation does not enable it;13F6E0 group activation does. Exact bits/ranges are in ARMORY_TYPED_MKO_DATA.json. No camera/fog/raster labels are inferred for the other scene fields.
+
+Current limits
+This source-data join does not establish common group8/1000 contents at the actual draw, full script execution, registered native task resumption timing, player-owner providers, postbinding raster overrides, or hardware/VU equivalence. The portable asset must retain these as explicit unbound requirements. The zero serialized armoryBgndDataTable is a mutable handle table and does not prove runtime descriptor absence.

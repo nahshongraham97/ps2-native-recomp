@@ -12,6 +12,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <memory>
+#include <limits>
 #include <new>
 #include <span>
 #include <stdexcept>
@@ -41,6 +42,8 @@ namespace {
 void check(bool v, const char* why) {
     if (!v) throw std::runtime_error(why);
 }
+
+void verify_light_mutation_boundaries(NativeRetailWorld&);
 
 enum class Later { refuse, transfer, allow };
 Later later{Later::refuse};
@@ -156,6 +159,7 @@ int main() {
             auto concrete_world = world_mgr->resolve_world(*world1, wf);
             check(bool(concrete_world), "resolve concrete world 1");
             check(concrete_world->owner_session() == fix.startup.game_session.get(), "world inherits session");
+            verify_light_mutation_boundaries(*concrete_world);
 
             // Stage 5 [native-design-check]: Multiple World Creation & Distinct Handle Identity
             auto world2 = world_mgr->create_world(wf);
@@ -194,3 +198,59 @@ int main() {
         return 1;
     }
 }
+
+namespace {
+void verify_light_mutation_boundaries(NativeRetailWorld& world) {
+    RetailRendererWorldFailure failure;
+    check(world.add_light({10, RetailWorldLightType::ambient, {.25f,.5f,.75f}, {}, false}, failure),
+        "light fixture first owner");
+    check(world.prepend_light({20, RetailWorldLightType::directional, {.1f,.2f,.3f}, {0,0,1}, false}, failure) &&
+          world.prepend_light({30, RetailWorldLightType::ambient, {.5f,.5f,.5f}, {}, false}, failure),
+        "retail light attachment uses world-list front");
+    check(world.lights().size()==3 && world.lights()[0].id==30 && world.lights()[1].id==20 &&
+          world.lights()[2].id==10, "world prepend preserves reverse creation order");
+    const auto* stable_middle=&world.lights()[1];
+    const RetailWorldLight refreshed{20,RetailWorldLightType::directional,{.5f,.25f,.125f},{1,0,0},true};
+    fail_after=0;
+    const bool updated=world.update_light(refreshed,failure);
+    fail_after=-1;
+    check(updated && &world.lights()[1]==stable_middle && world.lights()[1].id==20 &&
+          world.lights()[1].color[0]==.5f && world.lights()[1].direction.x==1 &&
+          world.lights()[1].enabled && world.lights()[0].id==30 && world.lights()[2].id==10,
+          "live light refresh is allocation-free and preserves owner and order");
+    check(!world.add_light(refreshed,failure) && failure.kind==RetailRendererWorldError::reentrant,
+          "light refresh does not weaken duplicate insertion refusal");
+    auto invalid=refreshed;invalid.color[0]=std::numeric_limits<float>::quiet_NaN();
+    check(!world.update_light(invalid,failure) && world.lights()[1].color[0]==.5f,
+          "invalid light update cannot publish partial color");
+    invalid=refreshed;invalid.type=RetailWorldLightType::ambient;
+    check(!world.update_light(invalid,failure) && world.lights()[1].type==RetailWorldLightType::directional,
+          "light update preserves native owner kind");
+    invalid=refreshed;invalid.id=99;
+    check(!world.update_light(invalid,failure) && world.lights().size()==3,
+          "light update never invents a missing owner");
+    bool wrong_thread_refused=false;
+    std::thread([&] {
+        RetailRendererWorldFailure thread_failure;
+        wrong_thread_refused=!world.update_light(refreshed,thread_failure) &&
+            thread_failure.kind==RetailRendererWorldError::wrong_thread;
+    }).join();
+    check(wrong_thread_refused && &world.lights()[1]==stable_middle,
+          "foreign-thread light refresh leaves owner unchanged");
+    while(world.lights().size()<world.lights().capacity()) {
+        check(world.add_light({1000+world.lights().size(),RetailWorldLightType::ambient,
+            {0,0,0},{},false},failure),"fill native light capacity before allocation cut");
+    }
+    const auto prior=world.lights();
+    fail_after=0;
+    const bool inserted=world.prepend_light({999,RetailWorldLightType::ambient,{1,1,1},{},false},failure);
+    fail_after=-1;
+    check(!inserted && failure.kind==RetailRendererWorldError::allocation &&
+          world.lights().size()==prior.size(),"failed light front insertion rolls back ownership");
+    for(std::size_t i=0;i<prior.size();++i)
+        check(world.lights()[i].id==prior[i].id && world.lights()[i].enabled==prior[i].enabled,
+              "failed front insertion preserves light order and activation");
+    world.clear_lights();
+    check(world.lights().empty(),"light fixture owner teardown");
+}
+} // namespace

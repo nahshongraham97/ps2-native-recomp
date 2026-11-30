@@ -1,0 +1,52 @@
+{
+  "status": "BOUNDED_ROOT_FRAME_CONSUMPTION_SOURCE_AND_SAVED_POLICY_EVIDENCE",
+  "source_bodies": 10,
+  "original_words": 1350,
+  "span_gaps": 0,
+  "missing_listed_delays": 0,
+  "authenticated_states": 6,
+  "root_directionals": 18,
+  "root_copy_bytes": 64,
+  "all_parent_null_root_self_child_null": true,
+  "all_stored_world_already_equals_model": true,
+  "numeric_policy_rates": [
+    {
+      "policy": "host_binary32_round_nearest_each_op_CVT_truncate",
+      "at_exact": 0,
+      "at_total": 18,
+      "fixed_initial_Euler_exact": 6,
+      "fixed_initial_Euler_total": 12
+    },
+    {
+      "policy": "host_binary32_round_nearest_each_op_CVT_nearest_even",
+      "at_exact": 0,
+      "at_total": 18,
+      "fixed_initial_Euler_exact": 6,
+      "fixed_initial_Euler_total": 12
+    },
+    {
+      "policy": "protected_runtime_fp_integer_policy_CVT_truncate",
+      "at_exact": 18,
+      "at_total": 18,
+      "fixed_initial_Euler_exact": 12,
+      "fixed_initial_Euler_total": 12
+    }
+  ],
+  "numeric_authority": "Bounded protected-runtime-policy agreement with actual saved finite values; no general hardware equivalence.",
+  "unchanged_portable_asset_sha256": "c8365d1faed8cacd86ca0ee92f810e2bff348e65bc452af2ae958d259ae7cf0c",
+  "ambient_source_mask_retained": 3,
+  "ambient_owner_mask_consumption": "ignored by original128140tag1",
+  "source_input_pins": {
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\INTAKE_RESULT.json": "68340bb6cada145bf861e24d3bf169a50d4686b1b9f25b8cbabf134782a49caf",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\ARMORY_LIGHT_CONTEXT_RESULT.json": "24a06a1e2b780325003659c54e2a2b9fb2d05b96d1b621d7624cae4e61f6b8c8",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\PRODUCER_ABI_RECEIPT.json": "08a3f041695ffaf5abee626cdf3548d443616974fe6c783ec9ae95ac5bb4c6b1",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\EULER_PRODUCER_CONTRACT.json": "b8cd0228a136de71e4a78885ad33142ef2aed9e8400017453914b60183eb18e0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\fpu.hpp": "c318a2e548f8b8473719c4cde9b414980c75ca53ac9ec52781b72c1792099c5c"
+  },
+  "oracle_runs": 0,
+  "runtime_processes": 0,
+  "savedstate_mutations": 0,
+  "canonical_edits": 0,
+  "native_credit_added": 0,
+  "live_process_handles": []
+}

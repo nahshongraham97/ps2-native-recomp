@@ -1,0 +1,2385 @@
+{
+  "status": "ALL_SELECTED_MKO_CONSUMER_LISTED_WORDS_JOIN_ORIGINAL_ELF",
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "pt_loads": [
+    {
+      "offset": 256,
+      "vaddr": 1048576,
+      "filesz": 5561984,
+      "memsz": 7096448
+    },
+    {
+      "offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1131008
+    },
+    {
+      "offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 2097536
+    },
+    {
+      "offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1867392
+    },
+    {
+      "offset": 5562240,
+      "vaddr": 10242560,
+      "filesz": 0,
+      "memsz": 0
+    }
+  ],
+  "bodies": [
+    {
+      "entry": "00130700",
+      "listing": "ins_00130700.json",
+      "listing_sha256": "64ae554c8ca5db0dd49128b289d358884e6025fc8fa3670d649b84909c201a28",
+      "metadata": "meta_00130700.json",
+      "metadata_sha256": "bdc99fcdf764ea4eae7e321c1a6115d9119a66f9d3b3d43252d96c7da67140f9",
+      "listed_words": 86,
+      "start": "00130700",
+      "end_exclusive": "00130858",
+      "span_sha256": "7343a58e6d20fc7355f145e0f24bc9e6ed0125f57d09d3990f17d759233166e2",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "00130714",
+          "instruction": "beq s1,zero,0x00130840",
+          "delay_pc": "00130718",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00130720",
+          "instruction": "beql v0,zero,0x00130744",
+          "delay_pc": "00130724",
+          "delay_listed": true,
+          "delay_original_hex": "0400308e"
+        },
+        {
+          "pc": "00130730",
+          "instruction": "bne v1,v0,0x00130740",
+          "delay_pc": "00130734",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00130738",
+          "instruction": "b 0x00130844",
+          "delay_pc": "0013073c",
+          "delay_listed": true,
+          "delay_original_hex": "2d102002"
+        },
+        {
+          "pc": "00130758",
+          "instruction": "bne v0,zero,0x00130838",
+          "delay_pc": "0013075c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00130764",
+          "instruction": "beq a0,zero,0x001307b0",
+          "delay_pc": "00130768",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013076c",
+          "instruction": "beq a0,zero,0x001307b0",
+          "delay_pc": "00130770",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00130778",
+          "instruction": "beq v1,zero,0x00130788",
+          "delay_pc": "0013077c",
+          "delay_listed": true,
+          "delay_original_hex": "0400228e"
+        },
+        {
+          "pc": "00130780",
+          "instruction": "b 0x00130790",
+          "delay_pc": "00130784",
+          "delay_listed": true,
+          "delay_original_hex": "040062ac"
+        },
+        {
+          "pc": "00130790",
+          "instruction": "beq v0,zero,0x001307a0",
+          "delay_pc": "00130794",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001307b4",
+          "instruction": "beq a0,zero,0x00130800",
+          "delay_pc": "001307b8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001307c4",
+          "instruction": "bne v0,zero,0x00130800",
+          "delay_pc": "001307c8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001307d4",
+          "instruction": "bne v0,v1,0x00130800",
+          "delay_pc": "001307d8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001307dc",
+          "instruction": "beq a0,zero,0x00130800",
+          "delay_pc": "001307e0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001307e4",
+          "instruction": "beq v1,zero,0x00130800",
+          "delay_pc": "001307e8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001307f4",
+          "instruction": "jalr v0",
+          "delay_pc": "001307f8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00130824",
+          "instruction": "beq v0,zero,0x00130830",
+          "delay_pc": "00130828",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00130838",
+          "instruction": "bne s0,zero,0x0013071c",
+          "delay_pc": "0013083c",
+          "delay_listed": true,
+          "delay_original_hex": "2d880002"
+        },
+        {
+          "pc": "00130850",
+          "instruction": "jr ra",
+          "delay_pc": "00130854",
+          "delay_listed": true,
+          "delay_original_hex": "3000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00150f30",
+      "listing": "ins_00150f30.json",
+      "listing_sha256": "921b11fc6dcdcf2b53d5dea540d79a5fba52461a8b262f909ac18c1968231a69",
+      "metadata": "meta_00150f30.json",
+      "metadata_sha256": "d111ff1cf66b9051473c53b133d05b76acca7eb3afc522d2e64e400729b711d4",
+      "listed_words": 3,
+      "start": "00150f30",
+      "end_exclusive": "00150f3c",
+      "span_sha256": "eee6268733dc654ebcfb15275bbfd94a99f162f751c9ea988ac05e0ade225762",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "00150f34",
+          "instruction": "j 0x00128140",
+          "delay_pc": "00150f38",
+          "delay_listed": true,
+          "delay_original_hex": "2d300000"
+        }
+      ]
+    },
+    {
+      "entry": "00150f40",
+      "listing": "ins_00150f40.json",
+      "listing_sha256": "4617bae5da810ad57285255d75c2cdcac510fd09876e6ed5bdad9804c34ddf0b",
+      "metadata": "meta_00150f40.json",
+      "metadata_sha256": "61bab05afc13243f89af705070250e60a4d9d7a73b14886959f78d1bf74d552b",
+      "listed_words": 101,
+      "start": "00150f40",
+      "end_exclusive": "001510d4",
+      "span_sha256": "cf5202e0189ce2270d06adce793009fee912afbc934e1e30452555557dca883d",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "00150f70",
+          "instruction": "beq v0,zero,0x00151010",
+          "delay_pc": "00150f74",
+          "delay_listed": true,
+          "delay_original_hex": "4c00a0af"
+        },
+        {
+          "pc": "00150f88",
+          "instruction": "jal 0x001817c0",
+          "delay_pc": "00150f8c",
+          "delay_listed": true,
+          "delay_original_hex": "2d200000"
+        },
+        {
+          "pc": "00150f9c",
+          "instruction": "jal 0x001817c0",
+          "delay_pc": "00150fa0",
+          "delay_listed": true,
+          "delay_original_hex": "c1050146"
+        },
+        {
+          "pc": "00150fc4",
+          "instruction": "bc1tl 0x00150fe4",
+          "delay_pc": "00150fc8",
+          "delay_listed": true,
+          "delay_original_hex": "1c0001c6"
+        },
+        {
+          "pc": "00151018",
+          "instruction": "jal 0x00128140",
+          "delay_pc": "0015101c",
+          "delay_listed": true,
+          "delay_original_hex": "2d300000"
+        },
+        {
+          "pc": "00151024",
+          "instruction": "bne s0,zero,0x00151034",
+          "delay_pc": "00151028",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0015102c",
+          "instruction": "b 0x001510b0",
+          "delay_pc": "00151030",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "00151048",
+          "instruction": "jal 0x0012dda0",
+          "delay_pc": "0015104c",
+          "delay_listed": true,
+          "delay_original_hex": "4c00a827"
+        },
+        {
+          "pc": "00151050",
+          "instruction": "beql v0,zero,0x001510b0",
+          "delay_pc": "00151054",
+          "delay_listed": true,
+          "delay_original_hex": "2d100002"
+        },
+        {
+          "pc": "0015105c",
+          "instruction": "beq v0,zero,0x001510ac",
+          "delay_pc": "00151060",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0015106c",
+          "instruction": "beq s0,zero,0x0015108c",
+          "delay_pc": "00151070",
+          "delay_listed": true,
+          "delay_original_hex": "100040ac"
+        },
+        {
+          "pc": "00151084",
+          "instruction": "b 0x0015109c",
+          "delay_pc": "00151088",
+          "delay_listed": true,
+          "delay_original_hex": "100043ac"
+        },
+        {
+          "pc": "001510cc",
+          "instruction": "jr ra",
+          "delay_pc": "001510d0",
+          "delay_listed": true,
+          "delay_original_hex": "5000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "001514b0",
+      "listing": "ins_001514b0.json",
+      "listing_sha256": "34aadf0f1877d2f76377897b371b03775221f87b22e554cb27cc8ed993708a28",
+      "metadata": "meta_001514b0.json",
+      "metadata_sha256": "d400d3611153d755c24e4e54a0315abaf963dc4f997bf7ee3b8ecf108e964a78",
+      "listed_words": 39,
+      "start": "001514b0",
+      "end_exclusive": "00151550",
+      "span_sha256": "e60d4299d0eafe2011d71a946d4222ec22f04315a2a9367c7497c15c15c7514c",
+      "omitted_span_words": [
+        {
+          "address": "00151534",
+          "original_hex": "00000000"
+        }
+      ],
+      "branch_delays": [
+        {
+          "pc": "001514c0",
+          "instruction": "beql v0,zero,0x001514d0",
+          "delay_pc": "001514c4",
+          "delay_listed": true,
+          "delay_original_hex": "80bf023c"
+        },
+        {
+          "pc": "001514c8",
+          "instruction": "b 0x001514dc",
+          "delay_pc": "001514cc",
+          "delay_listed": true,
+          "delay_original_hex": "f40054c4"
+        },
+        {
+          "pc": "001514d4",
+          "instruction": "b 0x00151544",
+          "delay_pc": "001514d8",
+          "delay_listed": true,
+          "delay_original_hex": "1000bfdf"
+        },
+        {
+          "pc": "001514e8",
+          "instruction": "bne v0,zero,0x00151538",
+          "delay_pc": "001514ec",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001514f0",
+          "instruction": "jal 0x001817c0",
+          "delay_pc": "001514f4",
+          "delay_listed": true,
+          "delay_original_hex": "2d200000"
+        },
+        {
+          "pc": "00151508",
+          "instruction": "jal 0x0013c540",
+          "delay_pc": "0015150c",
+          "delay_listed": true,
+          "delay_original_hex": "149e848f"
+        },
+        {
+          "pc": "00151524",
+          "instruction": "jalr v0",
+          "delay_pc": "00151528",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0015152c",
+          "instruction": "b 0x001514e0",
+          "delay_pc": "00151530",
+          "delay_listed": true,
+          "delay_original_hex": "149e828f"
+        },
+        {
+          "pc": "00151548",
+          "instruction": "jr ra",
+          "delay_pc": "0015154c",
+          "delay_listed": true,
+          "delay_original_hex": "2000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00151550",
+      "listing": "ins_00151550.json",
+      "listing_sha256": "0a655b9c73c113fd28efa2fe263bbd72de974c538607662803343e9a2d55790e",
+      "metadata": "meta_00151550.json",
+      "metadata_sha256": "8bff335e6a3edbf7add204e9dee48f08bb79a2f1526e24358a0885593bdc94a1",
+      "listed_words": 43,
+      "start": "00151550",
+      "end_exclusive": "00151600",
+      "span_sha256": "9d9539c16c03170cbc86a9162c5cb0180810f70563afc450a53d0b98d2d0a5b0",
+      "omitted_span_words": [
+        {
+          "address": "001515e4",
+          "original_hex": "00000000"
+        }
+      ],
+      "branch_delays": [
+        {
+          "pc": "00151560",
+          "instruction": "beql v0,zero,0x00151570",
+          "delay_pc": "00151564",
+          "delay_listed": true,
+          "delay_original_hex": "80bf023c"
+        },
+        {
+          "pc": "00151568",
+          "instruction": "b 0x0015157c",
+          "delay_pc": "0015156c",
+          "delay_listed": true,
+          "delay_original_hex": "f40054c4"
+        },
+        {
+          "pc": "00151574",
+          "instruction": "b 0x001515f4",
+          "delay_pc": "00151578",
+          "delay_listed": true,
+          "delay_original_hex": "1000bfdf"
+        },
+        {
+          "pc": "00151588",
+          "instruction": "bne v0,zero,0x001515e8",
+          "delay_pc": "0015158c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00151590",
+          "instruction": "jal 0x001817c0",
+          "delay_pc": "00151594",
+          "delay_listed": true,
+          "delay_original_hex": "2d200000"
+        },
+        {
+          "pc": "001515b8",
+          "instruction": "jal 0x0013c540",
+          "delay_pc": "001515bc",
+          "delay_listed": true,
+          "delay_original_hex": "149e848f"
+        },
+        {
+          "pc": "001515d4",
+          "instruction": "jalr v0",
+          "delay_pc": "001515d8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001515dc",
+          "instruction": "b 0x00151580",
+          "delay_pc": "001515e0",
+          "delay_listed": true,
+          "delay_original_hex": "149e828f"
+        },
+        {
+          "pc": "001515f8",
+          "instruction": "jr ra",
+          "delay_pc": "001515fc",
+          "delay_listed": true,
+          "delay_original_hex": "2000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "001817c0",
+      "listing": "ins_001817c0.json",
+      "listing_sha256": "8e5f7cd3bd4b13cbabea551df6266dfa0e5e9c5fb82f5c77398b02db95b74cc2",
+      "metadata": "meta_001817c0.json",
+      "metadata_sha256": "fb5d0110063d54ed1c2ab5935878bae0fbb79fab35953b786b8a908f02936cf9",
+      "listed_words": 10,
+      "start": "001817c0",
+      "end_exclusive": "001817e8",
+      "span_sha256": "095213ba3f2c1b5526b28f2f8cd612e0f66b2f2973007c00f4a6d9b8aeee0105",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "001817e0",
+          "instruction": "jr ra",
+          "delay_pc": "001817e4",
+          "delay_listed": true,
+          "delay_original_hex": "0000428c"
+        }
+      ]
+    },
+    {
+      "entry": "002062a0",
+      "listing": "ins_002062a0.json",
+      "listing_sha256": "1d9d2bfdba819b8ffdd729efa4e9bab1e9f32726424437264595751b1e8a2b2a",
+      "metadata": "meta_002062a0.json",
+      "metadata_sha256": "21cd773ad30860636862166ffa3a0e929554d6cf7bbb9183404e74fb9ddecfd7",
+      "listed_words": 201,
+      "start": "002062a0",
+      "end_exclusive": "002065c4",
+      "span_sha256": "c60ce66bc49f9af483989e53faf121fa41faf827414737015435f50dbcec7808",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "002062d0",
+          "instruction": "beq v0,v1,0x002062f4",
+          "delay_pc": "002062d4",
+          "delay_listed": true,
+          "delay_original_hex": "04001124"
+        },
+        {
+          "pc": "002062d8",
+          "instruction": "bnel a2,zero,0x002062e8",
+          "delay_pc": "002062dc",
+          "delay_listed": true,
+          "delay_original_hex": "01000324"
+        },
+        {
+          "pc": "002062e0",
+          "instruction": "b 0x002062f4",
+          "delay_pc": "002062e4",
+          "delay_listed": true,
+          "delay_original_hex": "01001124"
+        },
+        {
+          "pc": "002062e8",
+          "instruction": "bnel a2,v1,0x002062f8",
+          "delay_pc": "002062ec",
+          "delay_listed": true,
+          "delay_original_hex": "08000324"
+        },
+        {
+          "pc": "002062f8",
+          "instruction": "bnel v0,v1,0x00206374",
+          "delay_pc": "002062fc",
+          "delay_listed": true,
+          "delay_original_hex": "4c04878c"
+        },
+        {
+          "pc": "00206300",
+          "instruction": "beq a1,zero,0x00206330",
+          "delay_pc": "00206304",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0020630c",
+          "instruction": "beql s3,zero,0x00206324",
+          "delay_pc": "00206310",
+          "delay_listed": true,
+          "delay_original_hex": "2d980000"
+        },
+        {
+          "pc": "0020631c",
+          "instruction": "bnel a2,v1,0x00206324",
+          "delay_pc": "00206320",
+          "delay_listed": true,
+          "delay_original_hex": "2d980000"
+        },
+        {
+          "pc": "00206328",
+          "instruction": "b 0x00206398",
+          "delay_pc": "0020632c",
+          "delay_listed": true,
+          "delay_original_hex": "5400708c"
+        },
+        {
+          "pc": "00206340",
+          "instruction": "beql s3,zero,0x00206358",
+          "delay_pc": "00206344",
+          "delay_listed": true,
+          "delay_original_hex": "2d980000"
+        },
+        {
+          "pc": "00206350",
+          "instruction": "bnel a2,v1,0x00206358",
+          "delay_pc": "00206354",
+          "delay_listed": true,
+          "delay_original_hex": "2d980000"
+        },
+        {
+          "pc": "0020636c",
+          "instruction": "b 0x00206398",
+          "delay_pc": "00206370",
+          "delay_listed": true,
+          "delay_original_hex": "0000708c"
+        },
+        {
+          "pc": "00206378",
+          "instruction": "beql s3,zero,0x00206390",
+          "delay_pc": "0020637c",
+          "delay_listed": true,
+          "delay_original_hex": "2d980000"
+        },
+        {
+          "pc": "00206388",
+          "instruction": "bnel a2,v1,0x00206390",
+          "delay_pc": "0020638c",
+          "delay_listed": true,
+          "delay_original_hex": "2d980000"
+        },
+        {
+          "pc": "00206398",
+          "instruction": "beql s3,zero,0x002063bc",
+          "delay_pc": "0020639c",
+          "delay_listed": true,
+          "delay_original_hex": "1800838c"
+        },
+        {
+          "pc": "002063b0",
+          "instruction": "bnel a2,v1,0x002063c8",
+          "delay_pc": "002063b4",
+          "delay_listed": true,
+          "delay_original_hex": "08000324"
+        },
+        {
+          "pc": "002063c8",
+          "instruction": "bne v0,v1,0x0020645c",
+          "delay_pc": "002063cc",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "002063d0",
+          "instruction": "beq a1,zero,0x00206408",
+          "delay_pc": "002063d4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "002063dc",
+          "instruction": "beql a0,zero,0x002063f4",
+          "delay_pc": "002063e0",
+          "delay_listed": true,
+          "delay_original_hex": "2d200000"
+        },
+        {
+          "pc": "002063ec",
+          "instruction": "bnel v1,v0,0x002063f4",
+          "delay_pc": "002063f0",
+          "delay_listed": true,
+          "delay_original_hex": "2d200000"
+        },
+        {
+          "pc": "002063f8",
+          "instruction": "jal 0x0013a710",
+          "delay_pc": "002063fc",
+          "delay_listed": true,
+          "delay_original_hex": "7000a627"
+        },
+        {
+          "pc": "00206400",
+          "instruction": "b 0x00206420",
+          "delay_pc": "00206404",
+          "delay_listed": true,
+          "delay_original_hex": "7000a2c7"
+        },
+        {
+          "pc": "00206414",
+          "instruction": "jal 0x0013a710",
+          "delay_pc": "00206418",
+          "delay_listed": true,
+          "delay_original_hex": "7000a627"
+        },
+        {
+          "pc": "00206454",
+          "instruction": "jal 0x00150f40",
+          "delay_pc": "00206458",
+          "delay_listed": true,
+          "delay_original_hex": "18a340e4"
+        },
+        {
+          "pc": "00206464",
+          "instruction": "jal 0x002f9380",
+          "delay_pc": "00206468",
+          "delay_listed": true,
+          "delay_original_hex": "b0e48424"
+        },
+        {
+          "pc": "0020646c",
+          "instruction": "jal 0x002f8f10",
+          "delay_pc": "00206470",
+          "delay_listed": true,
+          "delay_original_hex": "2d204000"
+        },
+        {
+          "pc": "00206478",
+          "instruction": "beq s4,zero,0x002064c8",
+          "delay_pc": "0020647c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00206480",
+          "instruction": "jal 0x002f9210",
+          "delay_pc": "00206484",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "0020648c",
+          "instruction": "jal 0x002f8ee0",
+          "delay_pc": "00206490",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "002064a0",
+          "instruction": "jal 0x00210fd0",
+          "delay_pc": "002064a4",
+          "delay_listed": true,
+          "delay_original_hex": "2d304002"
+        },
+        {
+          "pc": "002064b8",
+          "instruction": "jal 0x002f96b0",
+          "delay_pc": "002064bc",
+          "delay_listed": true,
+          "delay_original_hex": "02020524"
+        },
+        {
+          "pc": "002064c0",
+          "instruction": "jal 0x002fc2b0",
+          "delay_pc": "002064c4",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "002064d0",
+          "instruction": "jal 0x002f9380",
+          "delay_pc": "002064d4",
+          "delay_listed": true,
+          "delay_original_hex": "c0e48424"
+        },
+        {
+          "pc": "002064d8",
+          "instruction": "jal 0x002f8f10",
+          "delay_pc": "002064dc",
+          "delay_listed": true,
+          "delay_original_hex": "2d204000"
+        },
+        {
+          "pc": "002064e4",
+          "instruction": "beq s4,zero,0x00206534",
+          "delay_pc": "002064e8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "002064ec",
+          "instruction": "jal 0x002f9210",
+          "delay_pc": "002064f0",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "002064f8",
+          "instruction": "jal 0x002f8ee0",
+          "delay_pc": "002064fc",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "0020650c",
+          "instruction": "jal 0x00210fd0",
+          "delay_pc": "00206510",
+          "delay_listed": true,
+          "delay_original_hex": "2d304002"
+        },
+        {
+          "pc": "00206524",
+          "instruction": "jal 0x002f96b0",
+          "delay_pc": "00206528",
+          "delay_listed": true,
+          "delay_original_hex": "02020524"
+        },
+        {
+          "pc": "0020652c",
+          "instruction": "jal 0x002fc2b0",
+          "delay_pc": "00206530",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "0020653c",
+          "instruction": "jal 0x002f9380",
+          "delay_pc": "00206540",
+          "delay_listed": true,
+          "delay_original_hex": "d0e48424"
+        },
+        {
+          "pc": "00206544",
+          "instruction": "jal 0x002f8f10",
+          "delay_pc": "00206548",
+          "delay_listed": true,
+          "delay_original_hex": "2d204000"
+        },
+        {
+          "pc": "00206550",
+          "instruction": "beql s1,zero,0x002065a4",
+          "delay_pc": "00206554",
+          "delay_listed": true,
+          "delay_original_hex": "6000bfdf"
+        },
+        {
+          "pc": "00206558",
+          "instruction": "jal 0x002f9210",
+          "delay_pc": "0020655c",
+          "delay_listed": true,
+          "delay_original_hex": "2d202002"
+        },
+        {
+          "pc": "00206564",
+          "instruction": "jal 0x002f8ee0",
+          "delay_pc": "00206568",
+          "delay_listed": true,
+          "delay_original_hex": "2d202002"
+        },
+        {
+          "pc": "00206578",
+          "instruction": "jal 0x00210fd0",
+          "delay_pc": "0020657c",
+          "delay_listed": true,
+          "delay_original_hex": "2d384000"
+        },
+        {
+          "pc": "00206590",
+          "instruction": "jal 0x002f96b0",
+          "delay_pc": "00206594",
+          "delay_listed": true,
+          "delay_original_hex": "02020524"
+        },
+        {
+          "pc": "00206598",
+          "instruction": "jal 0x002fc2b0",
+          "delay_pc": "0020659c",
+          "delay_listed": true,
+          "delay_original_hex": "2d202002"
+        },
+        {
+          "pc": "002065bc",
+          "instruction": "jr ra",
+          "delay_pc": "002065c0",
+          "delay_listed": true,
+          "delay_original_hex": "8000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00215120",
+      "listing": "ins_00215120.json",
+      "listing_sha256": "3c82fb161f1ad5bc4c49d7919bf2ab593b0731e0d587063aa9e02ef9a5c26f68",
+      "metadata": "meta_00215120.json",
+      "metadata_sha256": "6b2782485bf9220e8b57b2977b80f60a780454a0707f3ea5091a146a29474d16",
+      "listed_words": 23,
+      "start": "00215120",
+      "end_exclusive": "0021517c",
+      "span_sha256": "f413ac307b67e8c47a12c7b5bef72ac747e3b49f4553fc0b6b65cec541428d83",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "00215134",
+          "instruction": "beql a0,zero,0x0021515c",
+          "delay_pc": "00215138",
+          "delay_listed": true,
+          "delay_original_hex": "2d200002"
+        },
+        {
+          "pc": "00215140",
+          "instruction": "beq v0,zero,0x00215150",
+          "delay_pc": "00215144",
+          "delay_listed": true,
+          "delay_original_hex": "1d000592"
+        },
+        {
+          "pc": "00215150",
+          "instruction": "jal 0x002170e0",
+          "delay_pc": "00215154",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0021515c",
+          "instruction": "jal 0x003de190",
+          "delay_pc": "00215160",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00215174",
+          "instruction": "jr ra",
+          "delay_pc": "00215178",
+          "delay_listed": true,
+          "delay_original_hex": "2000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00215180",
+      "listing": "ins_00215180.json",
+      "listing_sha256": "8692d76c234ac4da65e7df5b4ad478375b113731f08e73021964d6c419340d68",
+      "metadata": "meta_00215180.json",
+      "metadata_sha256": "63eadb150dbada660e2d900cf3c228a3d549118220075383ec2590d75edfaaae",
+      "listed_words": 69,
+      "start": "00215180",
+      "end_exclusive": "00215294",
+      "span_sha256": "c629dcea3fd6fa03ff06ec98e810cbe71b576f458b1dee99cf089b34e2d974ee",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "002151ac",
+          "instruction": "bne a2,zero,0x002151cc",
+          "delay_pc": "002151b0",
+          "delay_listed": true,
+          "delay_original_hex": "2d80a000"
+        },
+        {
+          "pc": "002151b4",
+          "instruction": "jal 0x0019c080",
+          "delay_pc": "002151b8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "002151bc",
+          "instruction": "beql v0,zero,0x002151d0",
+          "delay_pc": "002151c0",
+          "delay_listed": true,
+          "delay_original_hex": "14a7938f"
+        },
+        {
+          "pc": "002151c4",
+          "instruction": "b 0x00215270",
+          "delay_pc": "002151c8",
+          "delay_listed": true,
+          "delay_original_hex": "7000bfdf"
+        },
+        {
+          "pc": "002151d0",
+          "instruction": "beql s3,zero,0x00215208",
+          "delay_pc": "002151d4",
+          "delay_listed": true,
+          "delay_original_hex": "2d202002"
+        },
+        {
+          "pc": "002151e8",
+          "instruction": "jal 0x001dba60",
+          "delay_pc": "002151ec",
+          "delay_listed": true,
+          "delay_original_hex": "14a782af"
+        },
+        {
+          "pc": "00215208",
+          "instruction": "jal 0x0019c430",
+          "delay_pc": "0021520c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00215214",
+          "instruction": "jal 0x0019bfa0",
+          "delay_pc": "00215218",
+          "delay_listed": true,
+          "delay_original_hex": "2d20a002"
+        },
+        {
+          "pc": "00215220",
+          "instruction": "jal 0x0019c320",
+          "delay_pc": "00215224",
+          "delay_listed": true,
+          "delay_original_hex": "2d202002"
+        },
+        {
+          "pc": "0021524c",
+          "instruction": "jal 0x003ddc90",
+          "delay_pc": "00215250",
+          "delay_listed": true,
+          "delay_original_hex": "2c0093ae"
+        },
+        {
+          "pc": "0021525c",
+          "instruction": "jal 0x001df378",
+          "delay_pc": "00215260",
+          "delay_listed": true,
+          "delay_original_hex": "3f000624"
+        },
+        {
+          "pc": "0021528c",
+          "instruction": "jr ra",
+          "delay_pc": "00215290",
+          "delay_listed": true,
+          "delay_original_hex": "8000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "002152a0",
+      "listing": "ins_002152a0.json",
+      "listing_sha256": "ef77ff3a6d4af4a8a65b9418d4aa800cd5abe40b1393d851616294273768eba8",
+      "metadata": "meta_002152a0.json",
+      "metadata_sha256": "f11bd294a24bacd6540f37f05551ef65bd1137267b8803200bcca2a13ebf762b",
+      "listed_words": 63,
+      "start": "002152a0",
+      "end_exclusive": "0021539c",
+      "span_sha256": "5c78291e914194096252e21ceca27c7de1c276e4e4c04baea6c3f012bb99b7b8",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "002152cc",
+          "instruction": "beq s0,zero,0x002152f0",
+          "delay_pc": "002152d0",
+          "delay_listed": true,
+          "delay_original_hex": "2d88e000"
+        },
+        {
+          "pc": "002152d8",
+          "instruction": "bnel s2,v0,0x002152e8",
+          "delay_pc": "002152dc",
+          "delay_listed": true,
+          "delay_original_hex": "4000108e"
+        },
+        {
+          "pc": "002152e0",
+          "instruction": "b 0x002152f4",
+          "delay_pc": "002152e4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "002152e8",
+          "instruction": "bnel s0,zero,0x002152d8",
+          "delay_pc": "002152ec",
+          "delay_listed": true,
+          "delay_original_hex": "4400028e"
+        },
+        {
+          "pc": "002152f4",
+          "instruction": "beql s0,zero,0x00215338",
+          "delay_pc": "002152f8",
+          "delay_listed": true,
+          "delay_original_hex": "2d206002"
+        },
+        {
+          "pc": "00215300",
+          "instruction": "beql v0,zero,0x0021532c",
+          "delay_pc": "00215304",
+          "delay_listed": true,
+          "delay_original_hex": "2d100002"
+        },
+        {
+          "pc": "0021530c",
+          "instruction": "beq v0,zero,0x00215328",
+          "delay_pc": "00215310",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00215318",
+          "instruction": "jal 0x001deb10",
+          "delay_pc": "0021531c",
+          "delay_listed": true,
+          "delay_original_hex": "2d286002"
+        },
+        {
+          "pc": "00215320",
+          "instruction": "bne v0,zero,0x00215334",
+          "delay_pc": "00215324",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0021532c",
+          "instruction": "b 0x0021537c",
+          "delay_pc": "00215330",
+          "delay_listed": true,
+          "delay_original_hex": "0ca780af"
+        },
+        {
+          "pc": "00215338",
+          "instruction": "jal 0x0026ec40",
+          "delay_pc": "0021533c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00215340",
+          "instruction": "beql v0,zero,0x0021535c",
+          "delay_pc": "00215344",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "00215354",
+          "instruction": "jal 0x00215180",
+          "delay_pc": "00215358",
+          "delay_listed": true,
+          "delay_original_hex": "01000624"
+        },
+        {
+          "pc": "0021535c",
+          "instruction": "beq v0,zero,0x00215378",
+          "delay_pc": "00215360",
+          "delay_listed": true,
+          "delay_original_hex": "2d180000"
+        },
+        {
+          "pc": "00215368",
+          "instruction": "jal 0x0019c140",
+          "delay_pc": "0021536c",
+          "delay_listed": true,
+          "delay_original_hex": "2d284000"
+        },
+        {
+          "pc": "00215394",
+          "instruction": "jr ra",
+          "delay_pc": "00215398",
+          "delay_listed": true,
+          "delay_original_hex": "6000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "002162e0",
+      "listing": "ins_002162e0.json",
+      "listing_sha256": "ee611e126a21e965087658283a559809547f7940ddcaeb9f98380d75189e528a",
+      "metadata": "meta_002162e0.json",
+      "metadata_sha256": "f97e74756dfb67917d7e3c7c63e2c0e0d9740aaf4da48b36a118d099f090485b",
+      "listed_words": 34,
+      "start": "002162e0",
+      "end_exclusive": "00216368",
+      "span_sha256": "b37009918bf3710407a8012c73581ad35fefbd5e651e81b1a1dde0e2d3998a04",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "002162e8",
+          "instruction": "bnel v0,zero,0x00216360",
+          "delay_pc": "002162ec",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "00216300",
+          "instruction": "beql at,zero,0x00216314",
+          "delay_pc": "00216304",
+          "delay_listed": true,
+          "delay_original_hex": "fcffa68c"
+        },
+        {
+          "pc": "0021630c",
+          "instruction": "b 0x00216360",
+          "delay_pc": "00216310",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216314",
+          "instruction": "beql a2,zero,0x00216360",
+          "delay_pc": "00216318",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "00216324",
+          "instruction": "beql at,zero,0x00216338",
+          "delay_pc": "00216328",
+          "delay_listed": true,
+          "delay_original_hex": "7000838c"
+        },
+        {
+          "pc": "00216330",
+          "instruction": "b 0x00216360",
+          "delay_pc": "00216334",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216350",
+          "instruction": "beql v0,a1,0x00216360",
+          "delay_pc": "00216354",
+          "delay_listed": true,
+          "delay_original_hex": "0c00628c"
+        },
+        {
+          "pc": "00216358",
+          "instruction": "b 0x00216360",
+          "delay_pc": "0021635c",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "00216360",
+          "instruction": "jr ra",
+          "delay_pc": "00216364",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        }
+      ]
+    },
+    {
+      "entry": "002163c0",
+      "listing": "ins_002163c0.json",
+      "listing_sha256": "a1b50bcb5ed6687f0930bb5cb09f70089f6ff19934ab60a28f94ec3ed040aec2",
+      "metadata": "meta_002163c0.json",
+      "metadata_sha256": "4378a7db0b41b6146eb13c5852f22ca5b295f51d15bc2ffd08a544e575d3d538",
+      "listed_words": 40,
+      "start": "002163c0",
+      "end_exclusive": "00216460",
+      "span_sha256": "e1bc05af783b4d0a6f2971992e6bd5fb86718dc22aaf298365f80c1f4887f96e",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "002163c8",
+          "instruction": "beql v0,zero,0x0021640c",
+          "delay_pc": "002163cc",
+          "delay_listed": true,
+          "delay_original_hex": "6800828c"
+        },
+        {
+          "pc": "00216410",
+          "instruction": "bnel at,zero,0x00216458",
+          "delay_pc": "00216414",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "00216418",
+          "instruction": "bnel a1,zero,0x0021642c",
+          "delay_pc": "0021641c",
+          "delay_listed": true,
+          "delay_original_hex": "7000838c"
+        },
+        {
+          "pc": "00216424",
+          "instruction": "b 0x00216458",
+          "delay_pc": "00216428",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0021643c",
+          "instruction": "beql v0,zero,0x00216458",
+          "delay_pc": "00216440",
+          "delay_listed": true,
+          "delay_original_hex": "0800628c"
+        },
+        {
+          "pc": "00216450",
+          "instruction": "b 0x00216458",
+          "delay_pc": "00216454",
+          "delay_listed": true,
+          "delay_original_hex": "21104300"
+        },
+        {
+          "pc": "00216458",
+          "instruction": "jr ra",
+          "delay_pc": "0021645c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        }
+      ]
+    },
+    {
+      "entry": "00216c90",
+      "listing": "ins_00216c90.json",
+      "listing_sha256": "c953c250b52c3ecc23490f5da08308d46bb3333a6fea23c56117783140a48f20",
+      "metadata": "meta_00216c90.json",
+      "metadata_sha256": "31f9ed67c938102f22e3d294f253cd13088fe6f6aad17fd4d8eb7a2f919193d2",
+      "listed_words": 57,
+      "start": "00216c90",
+      "end_exclusive": "00216d80",
+      "span_sha256": "e2411cf7c88ea41a3446eae54464c607cbe235138919bb7b4c1fd7e0b8210c1b",
+      "omitted_span_words": [
+        {
+          "address": "00216ccc",
+          "original_hex": "00000000"
+        },
+        {
+          "address": "00216d1c",
+          "original_hex": "00000000"
+        },
+        {
+          "address": "00216d34",
+          "original_hex": "00000000"
+        }
+      ],
+      "branch_delays": [
+        {
+          "pc": "00216c9c",
+          "instruction": "beq at,zero,0x00216d78",
+          "delay_pc": "00216ca0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216cbc",
+          "instruction": "bne t2,zero,0x00216cd0",
+          "delay_pc": "00216cc0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216cc4",
+          "instruction": "b 0x00216d68",
+          "delay_pc": "00216cc8",
+          "delay_listed": true,
+          "delay_original_hex": "0400c624"
+        },
+        {
+          "pc": "00216ce8",
+          "instruction": "beq a1,zero,0x00216d48",
+          "delay_pc": "00216cec",
+          "delay_listed": true,
+          "delay_original_hex": "ffffea24"
+        },
+        {
+          "pc": "00216cfc",
+          "instruction": "bne a3,t0,0x00216d38",
+          "delay_pc": "00216d00",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216d0c",
+          "instruction": "bne a3,zero,0x00216d20",
+          "delay_pc": "00216d10",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216d14",
+          "instruction": "b 0x00216d50",
+          "delay_pc": "00216d18",
+          "delay_listed": true,
+          "delay_original_hex": "2d380000"
+        },
+        {
+          "pc": "00216d2c",
+          "instruction": "b 0x00216d50",
+          "delay_pc": "00216d30",
+          "delay_listed": true,
+          "delay_original_hex": "0000e78c"
+        },
+        {
+          "pc": "00216d40",
+          "instruction": "bne a3,zero,0x00216cf8",
+          "delay_pc": "00216d44",
+          "delay_listed": true,
+          "delay_original_hex": "0c006b25"
+        },
+        {
+          "pc": "00216d70",
+          "instruction": "bnel a3,zero,0x00216cbc",
+          "delay_pc": "00216d74",
+          "delay_listed": true,
+          "delay_original_hex": "0000ca8c"
+        },
+        {
+          "pc": "00216d78",
+          "instruction": "jr ra",
+          "delay_pc": "00216d7c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        }
+      ]
+    },
+    {
+      "entry": "00216d80",
+      "listing": "ins_00216d80.json",
+      "listing_sha256": "780c4bcae1997d2352b5d2882ed16d1a92f8364026ce8f357d8674d298742ad6",
+      "metadata": "meta_00216d80.json",
+      "metadata_sha256": "ca27282908e1f83a94e02b04439bf523c7bb67269a5a966fda44d14711a13941",
+      "listed_words": 172,
+      "start": "00216d80",
+      "end_exclusive": "00217040",
+      "span_sha256": "96d927bd7db90e76846a3bf4211ee4fd830bd1bb724c2a67eb043c7792eb5751",
+      "omitted_span_words": [
+        {
+          "address": "00216f2c",
+          "original_hex": "00000000"
+        },
+        {
+          "address": "00216f3c",
+          "original_hex": "00000000"
+        },
+        {
+          "address": "00216f9c",
+          "original_hex": "00000000"
+        },
+        {
+          "address": "00216fb4",
+          "original_hex": "00000000"
+        }
+      ],
+      "branch_delays": [
+        {
+          "pc": "00216da0",
+          "instruction": "bne v1,zero,0x00217020",
+          "delay_pc": "00216da4",
+          "delay_listed": true,
+          "delay_original_hex": "2d808000"
+        },
+        {
+          "pc": "00216dac",
+          "instruction": "beq a0,zero,0x00216e08",
+          "delay_pc": "00216db0",
+          "delay_listed": true,
+          "delay_original_hex": "2d980000"
+        },
+        {
+          "pc": "00216dc8",
+          "instruction": "bne v1,zero,0x00216df0",
+          "delay_pc": "00216dcc",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216de0",
+          "instruction": "jal 0x00215ed0",
+          "delay_pc": "00216de4",
+          "delay_listed": true,
+          "delay_original_hex": "21204300"
+        },
+        {
+          "pc": "00216dfc",
+          "instruction": "bne v1,zero,0x00216db8",
+          "delay_pc": "00216e00",
+          "delay_listed": true,
+          "delay_original_hex": "04005226"
+        },
+        {
+          "pc": "00216e08",
+          "instruction": "beq a0,zero,0x00217018",
+          "delay_pc": "00216e0c",
+          "delay_listed": true,
+          "delay_original_hex": "2d600000"
+        },
+        {
+          "pc": "00216e44",
+          "instruction": "beq t0,zero,0x00217000",
+          "delay_pc": "00216e48",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216e6c",
+          "instruction": "beq s1,zero,0x00217000",
+          "delay_pc": "00216e70",
+          "delay_listed": true,
+          "delay_original_hex": "2190af01"
+        },
+        {
+          "pc": "00216e78",
+          "instruction": "beq t0,zero,0x00216ff0",
+          "delay_pc": "00216e7c",
+          "delay_listed": true,
+          "delay_original_hex": "2d780000"
+        },
+        {
+          "pc": "00216e88",
+          "instruction": "beq t5,a3,0x00216f40",
+          "delay_pc": "00216e8c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216e90",
+          "instruction": "beq t5,a2,0x00216ed0",
+          "delay_pc": "00216e94",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216e98",
+          "instruction": "beq t5,a1,0x00216ea8",
+          "delay_pc": "00216e9c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216ea0",
+          "instruction": "b 0x00216fe0",
+          "delay_pc": "00216ea4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216eac",
+          "instruction": "beq t5,zero,0x00216fe0",
+          "delay_pc": "00216eb0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216ec8",
+          "instruction": "b 0x00216fe0",
+          "delay_pc": "00216ecc",
+          "delay_listed": true,
+          "delay_original_hex": "00004dae"
+        },
+        {
+          "pc": "00216ed4",
+          "instruction": "beq t5,zero,0x00216fe0",
+          "delay_pc": "00216ed8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216f0c",
+          "instruction": "beq t5,zero,0x00216f30",
+          "delay_pc": "00216f10",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216f24",
+          "instruction": "b 0x00216fe0",
+          "delay_pc": "00216f28",
+          "delay_listed": true,
+          "delay_original_hex": "00004dae"
+        },
+        {
+          "pc": "00216f34",
+          "instruction": "b 0x00216fe0",
+          "delay_pc": "00216f38",
+          "delay_listed": true,
+          "delay_original_hex": "00004dae"
+        },
+        {
+          "pc": "00216f44",
+          "instruction": "beq t5,zero,0x00216fe0",
+          "delay_pc": "00216f48",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216f64",
+          "instruction": "beq t3,zero,0x00216fc8",
+          "delay_pc": "00216f68",
+          "delay_listed": true,
+          "delay_original_hex": "ff006d32"
+        },
+        {
+          "pc": "00216f7c",
+          "instruction": "bne s3,t8,0x00216fb8",
+          "delay_pc": "00216f80",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216f8c",
+          "instruction": "bne s3,zero,0x00216fa0",
+          "delay_pc": "00216f90",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216f94",
+          "instruction": "b 0x00216fd0",
+          "delay_pc": "00216f98",
+          "delay_listed": true,
+          "delay_original_hex": "2d680000"
+        },
+        {
+          "pc": "00216fac",
+          "instruction": "b 0x00216fd0",
+          "delay_pc": "00216fb0",
+          "delay_listed": true,
+          "delay_original_hex": "0000ad8d"
+        },
+        {
+          "pc": "00216fc0",
+          "instruction": "bne s3,zero,0x00216f78",
+          "delay_pc": "00216fc4",
+          "delay_listed": true,
+          "delay_original_hex": "0c00ad25"
+        },
+        {
+          "pc": "00216fd0",
+          "instruction": "beq t5,zero,0x00216fe0",
+          "delay_pc": "00216fd4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00216fe8",
+          "instruction": "bne t5,zero,0x00216e80",
+          "delay_pc": "00216fec",
+          "delay_listed": true,
+          "delay_original_hex": "04005226"
+        },
+        {
+          "pc": "00216ff4",
+          "instruction": "bne s1,zero,0x00216e78",
+          "delay_pc": "00216ff8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0021700c",
+          "instruction": "bne t0,zero,0x00216e34",
+          "delay_pc": "00217010",
+          "delay_listed": true,
+          "delay_original_hex": "0400ce25"
+        },
+        {
+          "pc": "00217038",
+          "instruction": "jr ra",
+          "delay_pc": "0021703c",
+          "delay_listed": true,
+          "delay_original_hex": "6000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00217040",
+      "listing": "ins_00217040.json",
+      "listing_sha256": "06335695e48aba9cff4832fc856536ae46afc761123828a8170cbe0c665a4970",
+      "metadata": "meta_00217040.json",
+      "metadata_sha256": "267ed21d1d658ab42cbdbf54784f920a7e16c0253ddeac07d8764a73c0ac4be7",
+      "listed_words": 37,
+      "start": "00217040",
+      "end_exclusive": "002170d4",
+      "span_sha256": "b7ffa2153f28b5b83c49df7d8235713a87814c73c5cbf168afd08367429b643c",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "0021706c",
+          "instruction": "beq v0,zero,0x002170c8",
+          "delay_pc": "00217070",
+          "delay_listed": true,
+          "delay_original_hex": "2d380000"
+        },
+        {
+          "pc": "00217084",
+          "instruction": "bnel v0,v1,0x002170b8",
+          "delay_pc": "00217088",
+          "delay_listed": true,
+          "delay_original_hex": "0100e724"
+        },
+        {
+          "pc": "00217094",
+          "instruction": "bnel v0,zero,0x002170a4",
+          "delay_pc": "00217098",
+          "delay_listed": true,
+          "delay_original_hex": "0400c28c"
+        },
+        {
+          "pc": "0021709c",
+          "instruction": "b 0x002170b0",
+          "delay_pc": "002170a0",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "002170b0",
+          "instruction": "b 0x002170cc",
+          "delay_pc": "002170b4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "002170bc",
+          "instruction": "bne v0,zero,0x00217080",
+          "delay_pc": "002170c0",
+          "delay_listed": true,
+          "delay_original_hex": "0c00c624"
+        },
+        {
+          "pc": "002170cc",
+          "instruction": "jr ra",
+          "delay_pc": "002170d0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        }
+      ]
+    },
+    {
+      "entry": "002170e0",
+      "listing": "ins_002170e0.json",
+      "listing_sha256": "5b6179e2e9867a7d400bf97f94683823aaad5683381ea0874af654251cd3c4ed",
+      "metadata": "meta_002170e0.json",
+      "metadata_sha256": "fba3028789bfcb5a8a61639e694b0d8af89147b15335558371b662ad52ce9f89",
+      "listed_words": 102,
+      "start": "002170e0",
+      "end_exclusive": "00217278",
+      "span_sha256": "05794a0ab6f4ae1e7e8cfa7d2df8619d4766a7d04258797a0da9a45ceb6e1aba",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "002170f0",
+          "instruction": "beq s0,zero,0x00217108",
+          "delay_pc": "002170f4",
+          "delay_listed": true,
+          "delay_original_hex": "2d400000"
+        },
+        {
+          "pc": "002170fc",
+          "instruction": "beql v1,zero,0x0021710c",
+          "delay_pc": "00217100",
+          "delay_listed": true,
+          "delay_original_hex": "0000068d"
+        },
+        {
+          "pc": "00217178",
+          "instruction": "beq a2,zero,0x002171b8",
+          "delay_pc": "0021717c",
+          "delay_listed": true,
+          "delay_original_hex": "2148e400"
+        },
+        {
+          "pc": "002171ac",
+          "instruction": "bne a0,zero,0x00217184",
+          "delay_pc": "002171b0",
+          "delay_listed": true,
+          "delay_original_hex": "2148e600"
+        },
+        {
+          "pc": "002171c8",
+          "instruction": "beq a0,zero,0x00217208",
+          "delay_pc": "002171cc",
+          "delay_listed": true,
+          "delay_original_hex": "21482301"
+        },
+        {
+          "pc": "002171fc",
+          "instruction": "bne v1,zero,0x002171d4",
+          "delay_pc": "00217200",
+          "delay_listed": true,
+          "delay_original_hex": "2148c400"
+        },
+        {
+          "pc": "00217244",
+          "instruction": "beq a1,zero,0x00217258",
+          "delay_pc": "00217248",
+          "delay_listed": true,
+          "delay_original_hex": "900003ae"
+        },
+        {
+          "pc": "00217250",
+          "instruction": "b 0x00217268",
+          "delay_pc": "00217254",
+          "delay_listed": true,
+          "delay_original_hex": "780003ae"
+        },
+        {
+          "pc": "00217258",
+          "instruction": "jal 0x00216d80",
+          "delay_pc": "0021725c",
+          "delay_listed": true,
+          "delay_original_hex": "2d200002"
+        },
+        {
+          "pc": "00217260",
+          "instruction": "jal 0x00216c90",
+          "delay_pc": "00217264",
+          "delay_listed": true,
+          "delay_original_hex": "2d200002"
+        },
+        {
+          "pc": "00217270",
+          "instruction": "jr ra",
+          "delay_pc": "00217274",
+          "delay_listed": true,
+          "delay_original_hex": "3000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00234b80",
+      "listing": "ins_00234b80.json",
+      "listing_sha256": "7885388ef4ac19ab7c883e9b72952b845516d9303951ff7b8350dbb5adb0af25",
+      "metadata": "meta_00234b80.json",
+      "metadata_sha256": "4f67d415376054eaa58efeb28f2d7354fd1e30f62e3276b70c3fb016657cdb09",
+      "listed_words": 12,
+      "start": "00234b80",
+      "end_exclusive": "00234bb0",
+      "span_sha256": "a0a54bfc7d06fddbc787714f3875317bdc69783fab732ce4e8253aef69e2a83d",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "00234b94",
+          "instruction": "jal 0x00292be0",
+          "delay_pc": "00234b98",
+          "delay_listed": true,
+          "delay_original_hex": "0400448c"
+        },
+        {
+          "pc": "00234ba8",
+          "instruction": "jr ra",
+          "delay_pc": "00234bac",
+          "delay_listed": true,
+          "delay_original_hex": "1000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00239f80",
+      "listing": "ins_00239f80.json",
+      "listing_sha256": "43d7c23bda043418591247ecfdbcfedb004b30b6f5ba2e0a2c8fa67c88ad0bf9",
+      "metadata": "meta_00239f80.json",
+      "metadata_sha256": "26fd662a95f294a82597d1255001f24b2bcb1cb9af3872f62b8195fce8f639dc",
+      "listed_words": 10,
+      "start": "00239f80",
+      "end_exclusive": "00239fa8",
+      "span_sha256": "09cdac1be28ee6d4d42831b98b0f926dc21d93d366af4175c1c115b326d2f4a9",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "00239f8c",
+          "instruction": "jal 0x00150f30",
+          "delay_pc": "00239f90",
+          "delay_listed": true,
+          "delay_original_hex": "0400448c"
+        },
+        {
+          "pc": "00239fa0",
+          "instruction": "jr ra",
+          "delay_pc": "00239fa4",
+          "delay_listed": true,
+          "delay_original_hex": "1000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "0026ec40",
+      "listing": "ins_0026ec40.json",
+      "listing_sha256": "c85cc37e133d770f2f52f3f6fb5276ea0c3639f6e620907285575d820ff763f9",
+      "metadata": "meta_0026ec40.json",
+      "metadata_sha256": "140fa258932ac1024323c39aaf6a8c6cee691f56147499f9209aaa59e52a8cfb",
+      "listed_words": 27,
+      "start": "0026ec40",
+      "end_exclusive": "0026ecac",
+      "span_sha256": "ec0b66bc49f675e74fce5bad0c55aaad9e74a1f6a7db2f77d557c9adb19dfec0",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "0026ec60",
+          "instruction": "beq s0,zero,0x0026ec90",
+          "delay_pc": "0026ec64",
+          "delay_listed": true,
+          "delay_original_hex": "0c005124"
+        },
+        {
+          "pc": "0026ec6c",
+          "instruction": "jal 0x001deb10",
+          "delay_pc": "0026ec70",
+          "delay_listed": true,
+          "delay_original_hex": "2d284002"
+        },
+        {
+          "pc": "0026ec74",
+          "instruction": "bnel v0,zero,0x0026ec84",
+          "delay_pc": "0026ec78",
+          "delay_listed": true,
+          "delay_original_hex": "0c003126"
+        },
+        {
+          "pc": "0026ec7c",
+          "instruction": "b 0x0026ec94",
+          "delay_pc": "0026ec80",
+          "delay_listed": true,
+          "delay_original_hex": "2d100002"
+        },
+        {
+          "pc": "0026ec88",
+          "instruction": "bnel s0,zero,0x0026ec6c",
+          "delay_pc": "0026ec8c",
+          "delay_listed": true,
+          "delay_original_hex": "0000048e"
+        },
+        {
+          "pc": "0026eca4",
+          "instruction": "jr ra",
+          "delay_pc": "0026eca8",
+          "delay_listed": true,
+          "delay_original_hex": "4000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "0026f070",
+      "listing": "ins_0026f070.json",
+      "listing_sha256": "48dec8ca10ac6847018139ec72d199f6db67c628ac2ca67725969666976793a8",
+      "metadata": "meta_0026f070.json",
+      "metadata_sha256": "071400d9667f906a3488c9095ced6c6a144546a209fa9e63f1e5f5a369478694",
+      "listed_words": 31,
+      "start": "0026f070",
+      "end_exclusive": "0026f0ec",
+      "span_sha256": "d22689247a93f537abd39e830a4c9ac773fba2d3ec3925b2f7e110f46ecb06ac",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "0026f084",
+          "instruction": "beql a0,s0,0x0026f0e0",
+          "delay_pc": "0026f088",
+          "delay_listed": true,
+          "delay_original_hex": "1000bfdf"
+        },
+        {
+          "pc": "0026f08c",
+          "instruction": "beql a0,zero,0x0026f0bc",
+          "delay_pc": "0026f090",
+          "delay_listed": true,
+          "delay_original_hex": "0000028e"
+        },
+        {
+          "pc": "0026f094",
+          "instruction": "jal 0x003de4c0",
+          "delay_pc": "0026f098",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0026f0a0",
+          "instruction": "beql a0,zero,0x0026f0b8",
+          "delay_pc": "0026f0a4",
+          "delay_listed": true,
+          "delay_original_hex": "a8a880af"
+        },
+        {
+          "pc": "0026f0a8",
+          "instruction": "jal 0x00219280",
+          "delay_pc": "0026f0ac",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0026f0c0",
+          "instruction": "jal 0x002209e0",
+          "delay_pc": "0026f0c4",
+          "delay_listed": true,
+          "delay_original_hex": "01000524"
+        },
+        {
+          "pc": "0026f0cc",
+          "instruction": "jal 0x00219290",
+          "delay_pc": "0026f0d0",
+          "delay_listed": true,
+          "delay_original_hex": "2d284000"
+        },
+        {
+          "pc": "0026f0e4",
+          "instruction": "jr ra",
+          "delay_pc": "0026f0e8",
+          "delay_listed": true,
+          "delay_original_hex": "2000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "0028fc70",
+      "listing": "ins_0028fc70.json",
+      "listing_sha256": "fea98e81fde6327334e114f2b60331b773411526fc57d2812e46914320928da8",
+      "metadata": "meta_0028fc70.json",
+      "metadata_sha256": "4871c29797dba18143591dc7129e24c0ad2c206d581f0e936ba748370bd09abb",
+      "listed_words": 74,
+      "start": "0028fc70",
+      "end_exclusive": "0028fd98",
+      "span_sha256": "0de529b80e90fefc30ccf6fc03b6d6b9ce68af8146c562cfbeb2d308dcfec818",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "0028fc84",
+          "instruction": "bne a0,zero,0x0028fc94",
+          "delay_pc": "0028fc88",
+          "delay_listed": true,
+          "delay_original_hex": "2d80a000"
+        },
+        {
+          "pc": "0028fc8c",
+          "instruction": "b 0x0028fc98",
+          "delay_pc": "0028fc90",
+          "delay_listed": true,
+          "delay_original_hex": "02001124"
+        },
+        {
+          "pc": "0028fca0",
+          "instruction": "jal 0x002f9380",
+          "delay_pc": "0028fca4",
+          "delay_listed": true,
+          "delay_original_hex": "b0a28424"
+        },
+        {
+          "pc": "0028fcac",
+          "instruction": "beq s2,zero,0x0028fcdc",
+          "delay_pc": "0028fcb0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0028fcb4",
+          "instruction": "jal 0x002fb720",
+          "delay_pc": "0028fcb8",
+          "delay_listed": true,
+          "delay_original_hex": "2d204002"
+        },
+        {
+          "pc": "0028fccc",
+          "instruction": "jal 0x002f96b0",
+          "delay_pc": "0028fcd0",
+          "delay_listed": true,
+          "delay_original_hex": "02020524"
+        },
+        {
+          "pc": "0028fcd4",
+          "instruction": "jal 0x002fba10",
+          "delay_pc": "0028fcd8",
+          "delay_listed": true,
+          "delay_original_hex": "2d204002"
+        },
+        {
+          "pc": "0028fce4",
+          "instruction": "jal 0x002f9380",
+          "delay_pc": "0028fce8",
+          "delay_listed": true,
+          "delay_original_hex": "c0a28424"
+        },
+        {
+          "pc": "0028fcf0",
+          "instruction": "beql s1,zero,0x0028fd24",
+          "delay_pc": "0028fcf4",
+          "delay_listed": true,
+          "delay_original_hex": "c00000c6"
+        },
+        {
+          "pc": "0028fcf8",
+          "instruction": "jal 0x002fb720",
+          "delay_pc": "0028fcfc",
+          "delay_listed": true,
+          "delay_original_hex": "2d202002"
+        },
+        {
+          "pc": "0028fd10",
+          "instruction": "jal 0x002f96b0",
+          "delay_pc": "0028fd14",
+          "delay_listed": true,
+          "delay_original_hex": "02020524"
+        },
+        {
+          "pc": "0028fd18",
+          "instruction": "jal 0x002fba10",
+          "delay_pc": "0028fd1c",
+          "delay_listed": true,
+          "delay_original_hex": "2d202002"
+        },
+        {
+          "pc": "0028fd78",
+          "instruction": "jal 0x00150f40",
+          "delay_pc": "0028fd7c",
+          "delay_listed": true,
+          "delay_original_hex": "84e340e4"
+        },
+        {
+          "pc": "0028fd90",
+          "instruction": "jr ra",
+          "delay_pc": "0028fd94",
+          "delay_listed": true,
+          "delay_original_hex": "4000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00292b60",
+      "listing": "ins_00292b60.json",
+      "listing_sha256": "7b5f13ea765e83302323438f7b2914356a512e54bbf910d69ec9e4dbd58295d3",
+      "metadata": "meta_00292b60.json",
+      "metadata_sha256": "a21d9cc5997c99d0ab078ccc5744f78f8431c996d4c3f9a74688547f34707e8c",
+      "listed_words": 32,
+      "start": "00292b60",
+      "end_exclusive": "00292be0",
+      "span_sha256": "e8a39443580aa630368c9f529515fb8f38b8829204393036e0f59360dba2566c",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "00292b78",
+          "instruction": "jal 0x00128140",
+          "delay_pc": "00292b7c",
+          "delay_listed": true,
+          "delay_original_hex": "049f8527"
+        },
+        {
+          "pc": "00292b84",
+          "instruction": "beql s0,zero,0x00292bcc",
+          "delay_pc": "00292b88",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "00292ba0",
+          "instruction": "beq s0,zero,0x00292bb8",
+          "delay_pc": "00292ba4",
+          "delay_listed": true,
+          "delay_original_hex": "c80000e6"
+        },
+        {
+          "pc": "00292ba8",
+          "instruction": "jal 0x00130ce0",
+          "delay_pc": "00292bac",
+          "delay_listed": true,
+          "delay_original_hex": "2d200002"
+        },
+        {
+          "pc": "00292bb0",
+          "instruction": "b 0x00292bc0",
+          "delay_pc": "00292bb4",
+          "delay_listed": true,
+          "delay_original_hex": "2d204000"
+        },
+        {
+          "pc": "00292bc0",
+          "instruction": "jal 0x0013c540",
+          "delay_pc": "00292bc4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00292bd8",
+          "instruction": "jr ra",
+          "delay_pc": "00292bdc",
+          "delay_listed": true,
+          "delay_original_hex": "3000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00292be0",
+      "listing": "ins_00292be0.json",
+      "listing_sha256": "2895cfebe354feeef0c946666b285265247bd447bf3594213e0b21271d8aecc5",
+      "metadata": "meta_00292be0.json",
+      "metadata_sha256": "1997d9442e56b0b35d00f8b1d4abe160033a230e5598df7e036aa19196642bbd",
+      "listed_words": 73,
+      "start": "00292be0",
+      "end_exclusive": "00292d04",
+      "span_sha256": "bda8040bd67863d652eaf026f779ee9ff94357a2adf246cfa629540d55fb93ea",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "00292c04",
+          "instruction": "jal 0x00128140",
+          "delay_pc": "00292c08",
+          "delay_listed": true,
+          "delay_original_hex": "0000b07f"
+        },
+        {
+          "pc": "00292c10",
+          "instruction": "beql s1,zero,0x00292ce8",
+          "delay_pc": "00292c14",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "00292c2c",
+          "instruction": "jal 0x0012dda0",
+          "delay_pc": "00292c30",
+          "delay_listed": true,
+          "delay_original_hex": "5c00a827"
+        },
+        {
+          "pc": "00292c38",
+          "instruction": "bnel s0,zero,0x00292c70",
+          "delay_pc": "00292c3c",
+          "delay_listed": true,
+          "delay_original_hex": "5c00a58f"
+        },
+        {
+          "pc": "00292c40",
+          "instruction": "beql s1,zero,0x00292ce8",
+          "delay_pc": "00292c44",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "00292c4c",
+          "instruction": "beq v0,zero,0x00292c64",
+          "delay_pc": "00292c50",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00292c5c",
+          "instruction": "jalr v0",
+          "delay_pc": "00292c60",
+          "delay_listed": true,
+          "delay_original_hex": "2d202002"
+        },
+        {
+          "pc": "00292c68",
+          "instruction": "b 0x00292ce8",
+          "delay_pc": "00292c6c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00292c70",
+          "instruction": "jal 0x0012dad0",
+          "delay_pc": "00292c74",
+          "delay_listed": true,
+          "delay_original_hex": "1c000424"
+        },
+        {
+          "pc": "00292c78",
+          "instruction": "beql s1,zero,0x00292c98",
+          "delay_pc": "00292c7c",
+          "delay_listed": true,
+          "delay_original_hex": "5c00a28f"
+        },
+        {
+          "pc": "00292c90",
+          "instruction": "b 0x00292ca4",
+          "delay_pc": "00292c94",
+          "delay_listed": true,
+          "delay_original_hex": "140043ac"
+        },
+        {
+          "pc": "00292ca4",
+          "instruction": "beql s3,zero,0x00292cc4",
+          "delay_pc": "00292ca8",
+          "delay_listed": true,
+          "delay_original_hex": "5c00a28f"
+        },
+        {
+          "pc": "00292cbc",
+          "instruction": "b 0x00292cd0",
+          "delay_pc": "00292cc0",
+          "delay_listed": true,
+          "delay_original_hex": "0c0043ac"
+        },
+        {
+          "pc": "00292cdc",
+          "instruction": "jal 0x0012fee0",
+          "delay_pc": "00292ce0",
+          "delay_listed": true,
+          "delay_original_hex": "180052ac"
+        },
+        {
+          "pc": "00292cfc",
+          "instruction": "jr ra",
+          "delay_pc": "00292d00",
+          "delay_listed": true,
+          "delay_original_hex": "6000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "0031e7a0",
+      "listing": "ins_0031e7a0.json",
+      "listing_sha256": "6909e740d236e92bb42f5d13cd270d168739ce3a525a58f4fd98f036c51de2c9",
+      "metadata": "meta_0031e7a0.json",
+      "metadata_sha256": "f6abdcbe943676c16254ad1d2e9d842bcfcbc99179d377d0c583cd9437a52ca4",
+      "listed_words": 67,
+      "start": "0031e7a0",
+      "end_exclusive": "0031e8ac",
+      "span_sha256": "c1176eecc82b80a05ef38ef3455198cd22cf804a1ca9100a1e7afd58ed7527ff",
+      "omitted_span_words": [],
+      "branch_delays": [
+        {
+          "pc": "0031e7b0",
+          "instruction": "beql v0,zero,0x0031e89c",
+          "delay_pc": "0031e7b4",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "0031e7bc",
+          "instruction": "jal 0x00128140",
+          "delay_pc": "0031e7c0",
+          "delay_listed": true,
+          "delay_original_hex": "2d300000"
+        },
+        {
+          "pc": "0031e7c8",
+          "instruction": "beq s0,zero,0x0031e898",
+          "delay_pc": "0031e7cc",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0031e7e4",
+          "instruction": "jal 0x0012dda0",
+          "delay_pc": "0031e7e8",
+          "delay_listed": true,
+          "delay_original_hex": "2c00a827"
+        },
+        {
+          "pc": "0031e7ec",
+          "instruction": "bne v0,zero,0x0031e824",
+          "delay_pc": "0031e7f0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0031e7f4",
+          "instruction": "beql s0,zero,0x0031e89c",
+          "delay_pc": "0031e7f8",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "0031e800",
+          "instruction": "beq v0,zero,0x0031e818",
+          "delay_pc": "0031e804",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0031e810",
+          "instruction": "jalr v0",
+          "delay_pc": "0031e814",
+          "delay_listed": true,
+          "delay_original_hex": "2d200002"
+        },
+        {
+          "pc": "0031e81c",
+          "instruction": "b 0x0031e89c",
+          "delay_pc": "0031e820",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0031e824",
+          "instruction": "beql s0,zero,0x0031e844",
+          "delay_pc": "0031e828",
+          "delay_listed": true,
+          "delay_original_hex": "18ac838f"
+        },
+        {
+          "pc": "0031e83c",
+          "instruction": "b 0x0031e850",
+          "delay_pc": "0031e840",
+          "delay_listed": true,
+          "delay_original_hex": "b40064ac"
+        },
+        {
+          "pc": "0031e854",
+          "instruction": "beql a0,zero,0x0031e878",
+          "delay_pc": "0031e858",
+          "delay_listed": true,
+          "delay_original_hex": "2c00a38f"
+        },
+        {
+          "pc": "0031e870",
+          "instruction": "b 0x0031e884",
+          "delay_pc": "0031e874",
+          "delay_listed": true,
+          "delay_original_hex": "0c0064ac"
+        },
+        {
+          "pc": "0031e888",
+          "instruction": "jal 0x0012fee0",
+          "delay_pc": "0031e88c",
+          "delay_listed": true,
+          "delay_original_hex": "2d200002"
+        },
+        {
+          "pc": "0031e890",
+          "instruction": "b 0x0031e89c",
+          "delay_pc": "0031e894",
+          "delay_listed": true,
+          "delay_original_hex": "2d100002"
+        },
+        {
+          "pc": "0031e8a4",
+          "instruction": "jr ra",
+          "delay_pc": "0031e8a8",
+          "delay_listed": true,
+          "delay_original_hex": "3000bd27"
+        }
+      ]
+    }
+  ],
+  "unique_bodies": 24,
+  "listed_words": 1406,
+  "omitted_span_words": 9,
+  "missing_listed_delays": 0,
+  "prior_frozen_light_source": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\SOURCE_WORD_JOINS.json",
+    "sha256": "d166a145bf9fd12afc49ed501b92557f4339644daed3947e11bc7c459cc4e8e1"
+  },
+  "limits": "Complete returnedbodylistings withspan gaps explicit. Identity+control/dataflow evidence, not runtimeexecution orhardware/numeric equivalence. Frozenpriorrootunchanged.",
+  "oracle_runs": 0,
+  "native_credit_added": 0
+}

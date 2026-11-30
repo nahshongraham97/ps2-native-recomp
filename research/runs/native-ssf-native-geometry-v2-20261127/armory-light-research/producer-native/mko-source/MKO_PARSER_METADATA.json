@@ -1,0 +1,1123 @@
+{
+  "data_base": 7824,
+  "functions_base": 10628,
+  "header": [
+    44,
+    39884,
+    3144,
+    1180,
+    308,
+    29,
+    59,
+    2808
+  ],
+  "variables": [
+    {
+      "index": 0,
+      "name": "g_game_info",
+      "unknown": 0,
+      "offset_words": 632,
+      "offset_bytes": 2528,
+      "elements": 0,
+      "size": 0,
+      "links": []
+    },
+    {
+      "index": 1,
+      "name": "armory_char_light1",
+      "unknown": 1,
+      "offset_words": 2,
+      "offset_bytes": 8,
+      "elements": 1,
+      "size": 40,
+      "links": []
+    },
+    {
+      "index": 2,
+      "name": "armory_char_light2",
+      "unknown": 1,
+      "offset_words": 13,
+      "offset_bytes": 52,
+      "elements": 1,
+      "size": 40,
+      "links": []
+    },
+    {
+      "index": 3,
+      "name": "armory_char_ambient_light",
+      "unknown": 17,
+      "offset_words": 24,
+      "offset_bytes": 96,
+      "elements": 1,
+      "size": 28,
+      "links": []
+    },
+    {
+      "index": 4,
+      "name": "armory_bgnd_spec_light",
+      "unknown": 1,
+      "offset_words": 32,
+      "offset_bytes": 128,
+      "elements": 1,
+      "size": 40,
+      "links": []
+    },
+    {
+      "index": 5,
+      "name": "armory_bgnd_lights",
+      "unknown": 29,
+      "offset_words": 43,
+      "offset_bytes": 172,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 6,
+      "name": "armory_char_lights",
+      "unknown": 29,
+      "offset_words": 47,
+      "offset_bytes": 188,
+      "elements": 1,
+      "size": 12,
+      "links": [
+        -2147483644,
+        -2147483646,
+        -2147483645
+      ]
+    },
+    {
+      "index": 7,
+      "name": "armory_bgnd_spec_lights",
+      "unknown": 29,
+      "offset_words": 51,
+      "offset_bytes": 204,
+      "elements": 1,
+      "size": 12,
+      "links": [
+        -2147483643
+      ]
+    },
+    {
+      "index": 8,
+      "name": "armory_skinned_obj_light_def",
+      "unknown": 1,
+      "offset_words": 55,
+      "offset_bytes": 220,
+      "elements": 1,
+      "size": 40,
+      "links": []
+    },
+    {
+      "index": 9,
+      "name": "armory_skinned_obj_ambient_light_def",
+      "unknown": 17,
+      "offset_words": 66,
+      "offset_bytes": 264,
+      "elements": 1,
+      "size": 28,
+      "links": []
+    },
+    {
+      "index": 10,
+      "name": "skinned_obj_light_list",
+      "unknown": 29,
+      "offset_words": 74,
+      "offset_bytes": 296,
+      "elements": 1,
+      "size": 12,
+      "links": [
+        -2147483638
+      ]
+    },
+    {
+      "index": 11,
+      "name": "armory_particles",
+      "unknown": 37,
+      "offset_words": 78,
+      "offset_bytes": 312,
+      "elements": 2,
+      "size": 8,
+      "links": [
+        920
+      ]
+    },
+    {
+      "index": 12,
+      "name": "armoryBgndDataTable",
+      "unknown": 45,
+      "offset_words": 81,
+      "offset_bytes": 324,
+      "elements": 1,
+      "size": 68,
+      "links": []
+    },
+    {
+      "index": 13,
+      "name": "armory_globals",
+      "unknown": 69,
+      "offset_words": 99,
+      "offset_bytes": 396,
+      "elements": 1,
+      "size": 52,
+      "links": []
+    },
+    {
+      "index": 14,
+      "name": "armory_arc_to_conveyor_data",
+      "unknown": 89,
+      "offset_words": 113,
+      "offset_bytes": 452,
+      "elements": 1,
+      "size": 68,
+      "links": []
+    },
+    {
+      "index": 15,
+      "name": "armoryColumnBoneList",
+      "unknown": 113,
+      "offset_words": 131,
+      "offset_bytes": 524,
+      "elements": 19,
+      "size": 76,
+      "links": []
+    },
+    {
+      "index": 16,
+      "name": "armory_column_a_break_callback_player_pos",
+      "unknown": 121,
+      "offset_words": 151,
+      "offset_bytes": 604,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 17,
+      "name": "armory_column_a_break_callback_pos",
+      "unknown": 121,
+      "offset_words": 155,
+      "offset_bytes": 620,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 18,
+      "name": "armory_column_b_break_callback_player_pos",
+      "unknown": 121,
+      "offset_words": 159,
+      "offset_bytes": 636,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 19,
+      "name": "armory_column_b_break_callback_pos",
+      "unknown": 121,
+      "offset_words": 163,
+      "offset_bytes": 652,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 20,
+      "name": "armory_column_c_break_callback_player_pos",
+      "unknown": 121,
+      "offset_words": 167,
+      "offset_bytes": 668,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 21,
+      "name": "armory_column_c_break_callback_pos",
+      "unknown": 121,
+      "offset_words": 171,
+      "offset_bytes": 684,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 22,
+      "name": "armory_column_d_break_callback_player_pos",
+      "unknown": 121,
+      "offset_words": 175,
+      "offset_bytes": 700,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 23,
+      "name": "armory_column_d_break_callback_pos",
+      "unknown": 121,
+      "offset_words": 179,
+      "offset_bytes": 716,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 24,
+      "name": "armory_breakable_info",
+      "unknown": 129,
+      "offset_words": 183,
+      "offset_bytes": 732,
+      "elements": 4,
+      "size": 848,
+      "links": [
+        936,
+        940,
+        960,
+        964,
+        968,
+        972,
+        976,
+        980,
+        1000,
+        1004,
+        1008,
+        1012,
+        1016,
+        1020,
+        1040,
+        1044,
+        1048,
+        1052,
+        1056,
+        1060,
+        1080,
+        1084,
+        1088,
+        1092
+      ]
+    },
+    {
+      "index": 25,
+      "name": "armory_breakable_instances",
+      "unknown": 189,
+      "offset_words": 396,
+      "offset_bytes": 1584,
+      "elements": 4,
+      "size": 320,
+      "links": [
+        1096,
+        1100,
+        1104,
+        1108,
+        1112,
+        1116,
+        1120,
+        1124
+      ]
+    },
+    {
+      "index": 26,
+      "name": "armory_breakable",
+      "unknown": 217,
+      "offset_words": 477,
+      "offset_bytes": 1908,
+      "elements": 1,
+      "size": 8,
+      "links": [
+        -2147483623,
+        -2147483622
+      ]
+    },
+    {
+      "index": 27,
+      "name": "armory_levels",
+      "unknown": 225,
+      "offset_words": 480,
+      "offset_bytes": 1920,
+      "elements": 2,
+      "size": 216,
+      "links": [
+        -2147483642,
+        -2147483640,
+        -2147483641
+      ]
+    },
+    {
+      "index": 28,
+      "name": "armory_data",
+      "unknown": 257,
+      "offset_words": 535,
+      "offset_bytes": 2140,
+      "elements": 1,
+      "size": 188,
+      "links": [
+        1128,
+        1140,
+        1160,
+        -2147483636,
+        -2147483620,
+        -2147483621
+      ]
+    },
+    {
+      "index": 29,
+      "name": "startup_armory_level_center",
+      "unknown": 121,
+      "offset_words": 583,
+      "offset_bytes": 2332,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 30,
+      "name": "armory_cleanup_ang",
+      "unknown": 121,
+      "offset_words": 587,
+      "offset_bytes": 2348,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 31,
+      "name": "armory_cleanup_ang_clone",
+      "unknown": 121,
+      "offset_words": 591,
+      "offset_bytes": 2364,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 32,
+      "name": "armory_check_for_crusher_fatality_victimPos",
+      "unknown": 121,
+      "offset_words": 595,
+      "offset_bytes": 2380,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 33,
+      "name": "armory_check_for_crusher_fatality_attackerPos",
+      "unknown": 121,
+      "offset_words": 599,
+      "offset_bytes": 2396,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 34,
+      "name": "armory_check_for_crusher_fatality_btwnVect",
+      "unknown": 121,
+      "offset_words": 603,
+      "offset_bytes": 2412,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 35,
+      "name": "armory_check_for_crusher_fatality_deathTrapVect",
+      "unknown": 121,
+      "offset_words": 607,
+      "offset_bytes": 2428,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 36,
+      "name": "armory_check_for_crusher_fatality_deathTrapVect_clone",
+      "unknown": 121,
+      "offset_words": 611,
+      "offset_bytes": 2444,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 37,
+      "name": "armory_launch_victim_onto_conveyor_conveyorPos",
+      "unknown": 121,
+      "offset_words": 615,
+      "offset_bytes": 2460,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 38,
+      "name": "armory_launch_victim_onto_conveyor_conveyorPos_clone",
+      "unknown": 121,
+      "offset_words": 619,
+      "offset_bytes": 2476,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 39,
+      "name": "armory_crusher_fatality_camera_cut_camPos",
+      "unknown": 121,
+      "offset_words": 623,
+      "offset_bytes": 2492,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 40,
+      "name": "armory_crusher_fatality_camera_cut_camAt",
+      "unknown": 121,
+      "offset_words": 627,
+      "offset_bytes": 2508,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 41,
+      "name": "armory_crusher_fatality_camera_cut_temp",
+      "unknown": 121,
+      "offset_words": 631,
+      "offset_bytes": 2524,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 42,
+      "name": "p_splat_guy_pfx_splatGuyAng",
+      "unknown": 121,
+      "offset_words": 635,
+      "offset_bytes": 2540,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 43,
+      "name": "p_splat_guy_pfx_angVel",
+      "unknown": 121,
+      "offset_words": 639,
+      "offset_bytes": 2556,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 44,
+      "name": "armory_setup_lava_death_trap_level_center",
+      "unknown": 121,
+      "offset_words": 643,
+      "offset_bytes": 2572,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 45,
+      "name": "armory_check_for_ringout_zero_pos",
+      "unknown": 121,
+      "offset_words": 647,
+      "offset_bytes": 2588,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 46,
+      "name": "armory_check_for_ringout_zero_pos_clone",
+      "unknown": 121,
+      "offset_words": 651,
+      "offset_bytes": 2604,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 47,
+      "name": "armory_check_for_ringout_to_zero_vect",
+      "unknown": 121,
+      "offset_words": 655,
+      "offset_bytes": 2620,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 48,
+      "name": "armory_check_for_ringout_plyr_pos",
+      "unknown": 121,
+      "offset_words": 659,
+      "offset_bytes": 2636,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 49,
+      "name": "armory_check_for_ringout_opponent_pos",
+      "unknown": 121,
+      "offset_words": 663,
+      "offset_bytes": 2652,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 50,
+      "name": "armory_check_for_ringout_to_opponent_vect",
+      "unknown": 121,
+      "offset_words": 667,
+      "offset_bytes": 2668,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 51,
+      "name": "armory_do_ring_out_zero_pos",
+      "unknown": 121,
+      "offset_words": 671,
+      "offset_bytes": 2684,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 52,
+      "name": "armory_do_ring_out_zero_pos_clone",
+      "unknown": 121,
+      "offset_words": 675,
+      "offset_bytes": 2700,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 53,
+      "name": "armory_do_ring_out_dest_vect",
+      "unknown": 121,
+      "offset_words": 679,
+      "offset_bytes": 2716,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 54,
+      "name": "armory_do_ring_out_victim_pos",
+      "unknown": 121,
+      "offset_words": 683,
+      "offset_bytes": 2732,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 55,
+      "name": "armory_do_ring_out_victim_vel",
+      "unknown": 121,
+      "offset_words": 687,
+      "offset_bytes": 2748,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 56,
+      "name": "armory_do_ring_out_plyr_vel",
+      "unknown": 121,
+      "offset_words": 691,
+      "offset_bytes": 2764,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 57,
+      "name": "armory_start_fatality_flame_pfx_victim_pos",
+      "unknown": 121,
+      "offset_words": 695,
+      "offset_bytes": 2780,
+      "elements": 1,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 58,
+      "name": "armory_level_start_v3",
+      "unknown": 121,
+      "offset_words": 699,
+      "offset_bytes": 2796,
+      "elements": 1,
+      "size": 8,
+      "links": []
+    }
+  ],
+  "functions": [
+    {
+      "index": 0,
+      "name": "armory_column_a_break_callback",
+      "offset_bytes": 4,
+      "size": 2084,
+      "links": [
+        -2147483630,
+        -2147483631,
+        -2147483635
+      ]
+    },
+    {
+      "index": 1,
+      "name": "armory_column_b_break_callback",
+      "offset_bytes": 2092,
+      "size": 2084,
+      "links": [
+        -2147483628,
+        -2147483629,
+        -2147483635
+      ]
+    },
+    {
+      "index": 2,
+      "name": "armory_column_c_break_callback",
+      "offset_bytes": 4180,
+      "size": 2100,
+      "links": [
+        -2147483626,
+        -2147483627,
+        -2147483635
+      ]
+    },
+    {
+      "index": 3,
+      "name": "armory_column_d_break_callback",
+      "offset_bytes": 6284,
+      "size": 2100,
+      "links": [
+        -2147483624,
+        -2147483625,
+        -2147483635
+      ]
+    },
+    {
+      "index": 4,
+      "name": "startup_armory",
+      "offset_bytes": 8388,
+      "size": 3192,
+      "links": [
+        -2147483637,
+        0,
+        12,
+        24,
+        44,
+        64,
+        80,
+        -2147483635,
+        96,
+        112,
+        128,
+        144,
+        160,
+        176,
+        192,
+        208,
+        224,
+        -2147483632,
+        252,
+        280,
+        296,
+        -2147483620,
+        -2147483618
+      ]
+    },
+    {
+      "index": 5,
+      "name": "armory_cleanup",
+      "offset_bytes": 11584,
+      "size": 340,
+      "links": [
+        -2147483617,
+        -2147483616
+      ]
+    },
+    {
+      "index": 6,
+      "name": "armory_fade_breakable_column",
+      "offset_bytes": 11928,
+      "size": 16,
+      "links": []
+    },
+    {
+      "index": 7,
+      "name": "p_armory_fade_breakable_column",
+      "offset_bytes": 11948,
+      "size": 544,
+      "links": []
+    },
+    {
+      "index": 8,
+      "name": "armory_check_for_crusher_fatality",
+      "offset_bytes": 12496,
+      "size": 872,
+      "links": [
+        -2147483612,
+        -2147483611,
+        -2147483615,
+        -2147483614,
+        -2147483613
+      ]
+    },
+    {
+      "index": 9,
+      "name": "p_armory_deathtrap_attacker",
+      "offset_bytes": 13372,
+      "size": 32,
+      "links": []
+    },
+    {
+      "index": 10,
+      "name": "armory_do_crusher_fatality",
+      "offset_bytes": 13408,
+      "size": 1092,
+      "links": [
+        312,
+        324,
+        336,
+        348,
+        360,
+        372
+      ]
+    },
+    {
+      "index": 11,
+      "name": "armory_launch_victim_onto_conveyor",
+      "offset_bytes": 14504,
+      "size": 1912,
+      "links": [
+        -2147483610,
+        -2147483609,
+        -2147483633
+      ]
+    },
+    {
+      "index": 12,
+      "name": "armory_crusher_fatality_camera_cut",
+      "offset_bytes": 16420,
+      "size": 848,
+      "links": [
+        -2147483608,
+        -2147483607
+      ]
+    },
+    {
+      "index": 13,
+      "name": "armory_fatality_player_explode",
+      "offset_bytes": 17272,
+      "size": 60,
+      "links": []
+    },
+    {
+      "index": 14,
+      "name": "p_splat_guy_pfx",
+      "offset_bytes": 17336,
+      "size": 1208,
+      "links": [
+        -2147483604,
+        -2147483605,
+        384,
+        416,
+        448,
+        480
+      ]
+    },
+    {
+      "index": 15,
+      "name": "armory_get_new_dummy_obj",
+      "offset_bytes": 18548,
+      "size": 128,
+      "links": []
+    },
+    {
+      "index": 16,
+      "name": "p_armory_crusher_fatality_nis",
+      "offset_bytes": 18680,
+      "size": 840,
+      "links": [
+        -2147483635,
+        512,
+        -2147483647,
+        520,
+        528,
+        536,
+        544,
+        552
+      ]
+    },
+    {
+      "index": 17,
+      "name": "p_armory_fade_to_black",
+      "offset_bytes": 19524,
+      "size": 16,
+      "links": []
+    },
+    {
+      "index": 18,
+      "name": "p_armory_fade_from_black",
+      "offset_bytes": 19544,
+      "size": 16,
+      "links": []
+    },
+    {
+      "index": 19,
+      "name": "armory_player_snd_req_for_player_with_obj",
+      "offset_bytes": 19564,
+      "size": 288,
+      "links": []
+    },
+    {
+      "index": 20,
+      "name": "armory_crusher_fatality_land",
+      "offset_bytes": 19856,
+      "size": 52,
+      "links": []
+    },
+    {
+      "index": 21,
+      "name": "armory_crusher_fatality_victim_starts_running",
+      "offset_bytes": 19912,
+      "size": 52,
+      "links": []
+    },
+    {
+      "index": 22,
+      "name": "squish",
+      "offset_bytes": 19968,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 23,
+      "name": "armory_start_lava_pfx",
+      "offset_bytes": 19984,
+      "size": 1044,
+      "links": [
+        560,
+        572,
+        -2147483635
+      ]
+    },
+    {
+      "index": 24,
+      "name": "armory_start_crusher_steam_pfx",
+      "offset_bytes": 21032,
+      "size": 332,
+      "links": [
+        584,
+        600
+      ]
+    },
+    {
+      "index": 25,
+      "name": "armory_start_torch_pfx",
+      "offset_bytes": 21368,
+      "size": 980,
+      "links": [
+        616,
+        628,
+        -2147483635
+      ]
+    },
+    {
+      "index": 26,
+      "name": "p_furnace_flames",
+      "offset_bytes": 22352,
+      "size": 540,
+      "links": [
+        640,
+        656
+      ]
+    },
+    {
+      "index": 27,
+      "name": "armory_start_furnace_pfx",
+      "offset_bytes": 22896,
+      "size": 16,
+      "links": []
+    },
+    {
+      "index": 28,
+      "name": "reload_armory",
+      "offset_bytes": 22916,
+      "size": 12,
+      "links": []
+    },
+    {
+      "index": 29,
+      "name": "armory_wall_hider_startup",
+      "offset_bytes": 22932,
+      "size": 896,
+      "links": [
+        -2147483635
+      ]
+    },
+    {
+      "index": 30,
+      "name": "armory_hide_crusher_fx",
+      "offset_bytes": 23832,
+      "size": 84,
+      "links": []
+    },
+    {
+      "index": 31,
+      "name": "armory_intro_cam_begin",
+      "offset_bytes": 23920,
+      "size": 192,
+      "links": [
+        -2147483635
+      ]
+    },
+    {
+      "index": 32,
+      "name": "armory_intro_cam_end",
+      "offset_bytes": 24116,
+      "size": 72,
+      "links": [
+        -2147483635
+      ]
+    },
+    {
+      "index": 33,
+      "name": "armory_setup_lava_death_trap",
+      "offset_bytes": 24192,
+      "size": 2252,
+      "links": [
+        -2147483620,
+        -2147483603
+      ]
+    },
+    {
+      "index": 34,
+      "name": "armory_check_for_ringout",
+      "offset_bytes": 26448,
+      "size": 1036,
+      "links": [
+        -2147483602,
+        -2147483601,
+        -2147483599,
+        -2147483600,
+        -2147483598,
+        -2147483597
+      ]
+    },
+    {
+      "index": 35,
+      "name": "armory_do_ring_out",
+      "offset_bytes": 27488,
+      "size": 5584,
+      "links": [
+        -2147483596,
+        -2147483595,
+        -2147483647,
+        -2147483591,
+        -2147483619,
+        -2147483593,
+        -2147483594,
+        -2147483620,
+        -2147483592
+      ]
+    },
+    {
+      "index": 36,
+      "name": "armory_camera_cut_1",
+      "offset_bytes": 33076,
+      "size": 180,
+      "links": []
+    },
+    {
+      "index": 37,
+      "name": "armory_load_reaction_scripts",
+      "offset_bytes": 33260,
+      "size": 16,
+      "links": []
+    },
+    {
+      "index": 38,
+      "name": "armory_reaction_override_handler",
+      "offset_bytes": 33280,
+      "size": 376,
+      "links": []
+    },
+    {
+      "index": 39,
+      "name": "armory_start_fatality_flame_pfx",
+      "offset_bytes": 33660,
+      "size": 3656,
+      "links": [
+        -2147483634,
+        -2147483647,
+        -2147483590,
+        672,
+        680,
+        688,
+        696,
+        704,
+        712,
+        720,
+        732,
+        744,
+        760,
+        776,
+        792,
+        808,
+        828,
+        848,
+        868
+      ]
+    },
+    {
+      "index": 40,
+      "name": "armory_kill_fatality_pfx",
+      "offset_bytes": 37320,
+      "size": 640,
+      "links": [
+        -2147483634
+      ]
+    },
+    {
+      "index": 41,
+      "name": "armory_level_start",
+      "offset_bytes": 37964,
+      "size": 996,
+      "links": [
+        -2147483589
+      ]
+    },
+    {
+      "index": 42,
+      "name": "p_armory_break_column_nis",
+      "offset_bytes": 38964,
+      "size": 904,
+      "links": [
+        -2147483635,
+        888,
+        896,
+        904,
+        912
+      ]
+    },
+    {
+      "index": 43,
+      "name": "mk_fight_bridge",
+      "offset_bytes": 39872,
+      "size": 12,
+      "links": []
+    }
+  ]
+}

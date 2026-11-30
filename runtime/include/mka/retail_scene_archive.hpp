@@ -66,6 +66,8 @@ struct RetailSsfSceneSelection {
     std::optional<RetailSsfSkinBindingSelection> skin_binding;
     // Required explicit native raster binding; never inferred from material IDs.
     std::optional<RetailArmoryRasterState> armory_raster;
+    std::optional<RetailArmorySourceRasterDescriptor> armory_source_raster;
+    std::optional<std::uint64_t> armory_object_light_mask;
 };
 struct RetailDecodedSsfScene {
     RetailSsfGeometryData geometry;

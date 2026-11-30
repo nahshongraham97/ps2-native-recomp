@@ -1,6 +1,6 @@
 # Repository and Local Checkout Layout
 
-**Current compiled R192 route:** The familiar parent launchers/launch_r192_hooks.bat (also called by launch_ps2recomp.bat) selects external/forks/ps2-native-recomp-r192-closure/build/r192-compiled-konquest/out/ps2run.exe, SHA-256 8823021a23e2a3fdd3b2dc4ca0c8eac9e7359beb3e5bce489b965587a0c2479b. It links its own AOT library and sealed compiled modules with no EE/VU live compiler. The latest Konquest recording passes 22,785 new frames / all 1,519 checkpoints; all 14 saved-state probes pass 90 new frames. Code/assets/keys are local to the build; normal play mounts the SAME original R192 persistent card and uses its existing quick-state directory. No replacement card is created. The original 8AB43BDA executable/launcher remain protected comparison evidence. Physical A/V, independent held-out paths and final native-port acceptance remain OPEN. See [the existing R192 record, section 6](research/runs/r192-hooks-playable-run-20261125/RUN.md).
+**Current playable R192 route:** The parent launchers/launch_r192_hooks.bat (also called by launch_ps2recomp.bat) calls the unchanged original external/forks/ps2-native-recomp/build/r192-hooks/out/launch_r192_hooks.bat and ps2run.exe (SHA-256 8ab43bda05e7a621b946883f3195a583f0c2455f0351bf8608282cd3e97b4617). Its linked base AOT code and all3569 precompiled EE cache DLLs remain available; every cached DLL was verified byte-identical to the preserved compiled package. EE/VU Live remain enabled for misses. The SAME original persistent card and quick-save directory in build/r192-hooks/game/disc are retained, with no protected card/save/executable/original-launcher modification; verification runs use disposable headless copies. The separate compiled882302... package is preserved but is no longer the default route. AOT closure remains frozen, OPEN and not required for the native port. Native Phase6 continues on main in both existing repositories under the latest owner direction; the ledger records20 verified owners,2 transformed and236 credited native after withdrawing two false legacy raster bindings; no new native credit is awarded. Final native-only acceptance remains OPEN.
 
 **Audited & Consolidated: 2026-11-24 (Phase 2).**
 This document defines the physical directory layout, repository boundaries, Phase 2 move map, and the relationship between the parent integration repository, the consolidated active fork, and the separate playable oracle dataset.
@@ -39,9 +39,9 @@ This document defines the physical directory layout, repository boundaries, Phas
             │   └── build/
             │       ├── r192-hooks/              # ACTIVE PLAYABLE RECOMP BUILD & ORACLE (8ab43bda...; persistent card armageddon.ps2)
             │       └── oracle-telemetry/        # Git-ignored destination for oracle parity manifests & telemetry
-            └── ps2-native-recomp-backup-20261110/    # Protected duplicate of oracle game tree (3,249 shared files SHA-256 identical)
+            └── ps2-native-recomp-backup-20261110/    # Protected historical backup; not the R192 gameplay oracle (dated 3,249-file parity claim)
 # (Historical Phase 3 removal log lists 41 checkouts; present relocation archive hashes are recorded, but no before-removal manifest proves completeness.)
-            └── ps2-native-recomp-backup-20261110/    # Protected duplicate of oracle game tree (3,249 shared files SHA-256 identical)
+            └── ps2-native-recomp-backup-20261110/    # Protected historical backup; not the R192 gameplay oracle (dated 3,249-file parity claim)
 ```
 
 ---
@@ -54,7 +54,7 @@ This document defines the physical directory layout, repository boundaries, Phas
 | **Kombat Practice historical snapshot** | `../../milestone_build_kombat_practice` | `../../milestone_build_kombat_practice` (unchanged) | **Retain (Oracle Lineage)**: Hook-enabled descendant (`8B763DCC...`) sharing `cd33a7f..67612aa` |
 | **Active Native Port Fork** | Pre-consolidation active worktree under `external/forks/` | `external/forks/ps2-native-recomp` | **Active Primary Fork**: Promoted to standalone primary `.git` tracking `origin/main` |
 | **Legacy Fork Checkout** | `external/forks/ps2-native-recomp` (`3f015562`) | Relocated protected inputs -> `private-inputs/legacy-mkarmageddon-20261118/` | **Removed (Phase 3)**: present archive contains 982 hashed files; completeness/origin before deletion unproved without a prior manifest |
-| **Protected Duplicate Backup** | `external/forks/ps2-native-recomp-backup-20261110` | `external/forks/ps2-native-recomp-backup-20261110` | **Protected Duplicate**: Retained until owner approves cleanup (`3,249` files SHA-256 identical to oracle) |
+| **Protected Duplicate Backup** | `external/forks/ps2-native-recomp-backup-20261110` | `external/forks/ps2-native-recomp-backup-20261110` | **Protected historical backup**: Retained unchanged; the R192 gameplay oracle is `build/r192-hooks/`. The `3,249`-file parity claim belongs to the dated audit. |
 | **Phase Review / Clean Worktrees (`clean-*-22`, `ps2-native-recomp-*`)** | `external/forks/*` (40 sibling MKA worktrees per `checkout_inventory.json`) | Removed in Phase 3 (`phase3_checkout_removal_log.json`) | **Removed (Phase 3)**: The Phase 3 removal log and checkout audit record protected holdings and historical gaps |
 | **External Tool / Reference Mirrors** | `../../Armageddon-backup/forks/*` (64 external repos per `checkout_inventory.json`) | `../forks/*` (sibling to `armageddon-reimplementation`) | **Read-Only External References**: `ghidra`, `pcsx2`, `PS2Recomp`, `parallel-gs`, etc.; never edit |
 

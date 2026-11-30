@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "argv": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_headless_entry_run.exe"
+  ],
+  "exit": 0,
+  "deadline_seconds": 90,
+  "seconds": 2.8558038999908604,
+  "executable_sha256": "180a99f88dc2a54ba4eb33fc3ed03c1c95200aeb5982be082266f5793449fe2f",
+  "uncompressed_log_sha256": "6f4c7239331162982c89811dbb50c21069230873e563da1b9c6bcc690e64cac8",
+  "log_sha256": "6f4c7239331162982c89811dbb50c21069230873e563da1b9c6bcc690e64cac8",
+  "log_stream_order": "stdout_stderr_interleaved",
+  "source_commit": "c794e29091276449458964bfb93f65203f980ed8",
+  "tracked_status": "M AGENTS.md\n M HANDOFF.md\n M NATIVE_PORT_EXECUTION_CONTRACT.md\n M PORT_STATUS.md\n M README.md\n M ROADMAP.md\n M TASK_BOARD.md\n M cmake/native_game.cmake\n M research/runs/native-ssf-native-geometry-v2-20261127.json\n M runtime/include/mka/retail_armory_lighting.hpp\n M runtime/include/mka/retail_renderer_world.hpp\n M runtime/include/mka/retail_scene_archive.hpp\n M runtime/include/mka/retail_scene_owners.hpp\n M runtime/include/mka/retail_ssf_texture.hpp\n M runtime/src/native/retail_armory_lighting.cpp\n M runtime/src/native/retail_first_scene_continuations.cpp\n M runtime/src/native/retail_renderer_cameras.cpp\n M runtime/src/native/retail_renderer_world.cpp\n M runtime/src/native/retail_scene_archive.cpp\n M runtime/src/native/retail_ssf_texture.cpp\n M tests/test_retail_renderer_world.cpp\n M tools/research/verify_native_ssf_animation.py",
+  "source_manifest_sha256": "d5a1375799a050f62242d90cee6c6581c5d75f8db3c59b796901b505e4245539",
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "cache_sha256": "7e57038b100852bcdccaed9000600ef0504a79816e47ea57dd24b81ef6adfadb",
+  "runner_sha256": "8f480fa98bf6be0eea66493c06cbac83ac15621018441a5c80cca3ca25cd5af2",
+  "process_temp": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\check-temp",
+  "phase": "headless",
+  "game_run": false,
+  "visible_window": false,
+  "audio_endpoint": false,
+  "acceptance": "OPEN"
+}

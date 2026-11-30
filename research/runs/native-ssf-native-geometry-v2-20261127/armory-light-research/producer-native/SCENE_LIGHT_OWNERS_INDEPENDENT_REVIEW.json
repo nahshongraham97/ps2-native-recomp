@@ -1,0 +1,156 @@
+{
+  "schema": "mkar.scene-light-owners.independent-review.v1",
+  "status": "PRE_FIX_ISSUES_STRUCTURALLY_ADDRESSED_BY_POSTFIX_SOURCE_TEST_RESULTS_PARENT_OWNED",
+  "utc": "2026-11-30T20:31:16.326222+00:00",
+  "initial_reviewed_identity": {
+    "owners_header_sha256": "ac49157527e2ece40d915c0078abb69e8ea914126f3ba48b096690b3537b2a4d",
+    "owners_source_sha256": "0cec45146ee2515b1ee1766280b40f6fd681b25aa5fae93010ce7c9d99dbf801",
+    "snapshot": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\reviewed_owner_source.cpp.snapshot"
+  },
+  "findings": [
+    {
+      "priority": "P2",
+      "title": "Revalidate liveness after successful tick attach",
+      "evidence": "owners.cpp228initialaccess;232providerattach;233nonnullcheck;234tokenadoption;236continuedtrue. Provider header57..60forbidsinline callback only. World132..138access requires retainedSession; expiredSession failsnamedowner.",
+      "trigger": "Live owner enters continue; valid attach implementation releases last externalSession reference without inlinecallback and returns validsubscription. Owner returns true/continued and retains ticktoken although world/Session is now unavailable.",
+      "effect": "False successful continuation and committed scheduler attachment to revoked world.",
+      "requested_boundary": "Post-provider world/Session revalidation with transactional subscription handling; engineering is already implementing a check/test. No implementation prescribed by this review.",
+      "status": "REPORTED_PRE_FIX; POSTFIX_SOURCE_CHECKED"
+    },
+    {
+      "priority": "P2",
+      "title": "Closed controller blocks same-World replacement while old handle survives",
+      "evidence": "World514locks prior and515rejects any different prior evenifclosed;scene_lights527reportsclosedpriorunbound;owner.close304marksclosed/resetsworld but doesnotclear Worldweakslot.",
+      "trigger": "BindA;closeA;retainclosedA handle;createB sameWorld;bindB.",
+      "effect": "New binding rejectsinvalid_handle until alloldA references expire.",
+      "scope_qualification": "Source-proven API lifetime edge if same-World replacement afterclose is supported; no current full-scene replacement trigger or gameplay regression claimed.",
+      "completion_still_has_original_prior_predicate": false,
+      "status": "REPORTED_PRE_FIX; POSTFIX_SOURCE_CHECKED"
+    }
+  ],
+  "verified_boundaries": [
+    {
+      "area": "Weak callbacks and explicitclose",
+      "evidence": "header49..60weakowner and subscription destructor invalidation contract; owners232weak_from_this;289..304close Busyguard and retainedtoken on providerclosefalse; no strong callback cycle is introduced by shown owner."
+    },
+    {
+      "area": "Provider reentry",
+      "evidence": "owners53..58rejectbusy; public update/activate/deactivate/setcolor/continue/close useBusy. Testsframes137..139exercise activate reentry. Frameproviders are explicitlysideeffect-free wrtowner/world, so violating that contract was not treated as a defect."
+    },
+    {
+      "area": "Staged frame/player updates",
+      "evidence": "prepare153rechecks world afterframecallbacks before insertion; update255..270stages,271checks world,275publishes then276commitsownerstate. Failurebeforepublication leavesoldnativeownedvalues. No post-provider GPU/runtime execution claimed."
+    },
+    {
+      "area": "Publication and construction rollback",
+      "evidence": "Current Worldupdate477..494validates and is allocation-free/callback-free; ownerpublish173..183rollsback preceding entries if boundaryrefuses. Constructor206..214removespartialinsertions. Hypothetical rollbackrefusal between callback-free same-thread updates was not promoted to a concrete issue."
+    },
+    {
+      "area": "Source end-of-draw deactivation",
+      "evidence": "Portableassetcontract ordering_and_lifetime:13F6E0 nullmask deactivatesgroups. Renderer2310..2320scope callsowner.deactivate;2449explicitfinishnormalpath;scope destructorattemptserrorpathcleanup. Owner185..190disablesowned+explicitcommon,leavesunrelatedworldlightsuntouched."
+    }
+  ],
+  "test_limits": [
+    "Existingconstructedproviders/frame/player/scheduler tests were read only; no test was compiled or run by coordinator.",
+    "Session-revocation attach test was absent in the initially reviewed testfile; engineering is adding one.",
+    "No production scheduler cadence, source numeric provider, originalEE/VU behavior or gameplay acceptance is established."
+  ],
+  "current_identity": {
+    "owners_header": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_light_owners.hpp",
+      "sha256": "ac49157527e2ece40d915c0078abb69e8ea914126f3ba48b096690b3537b2a4d",
+      "line_count": 125
+    },
+    "owners_source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_light_owners.cpp",
+      "sha256": "9c73e0c7a633bc73b78e23c051d2d0ac8f3b52559276c8286c06ad95568e054c",
+      "line_count": 324
+    },
+    "world_source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "sha256": "cb331f2f91bab22e05964978d1476236d551c84a8529c1771c2a602c4749e1e4",
+      "line_count": 779
+    },
+    "cameras_source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+      "sha256": "6ee418f75fad3bdfffe5fa5aa3bde204c88453ca36da6e08c8acd9e09b93ccf2",
+      "line_count": 2634
+    },
+    "session_source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp",
+      "sha256": "4c554a696d86c32935cb8b4443a4b448a091fe1a06c1183995ebe1c095338d53",
+      "line_count": 216
+    }
+  },
+  "owner_source_changed_during_engineering": true,
+  "model_crosscheck": {
+    "folder": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01",
+    "status": "POST_ATTACH_SNAPSHOT_FINDING_ACCEPTED_MODEL_RECONSTRUCTED_CODE_NOT_AUTHORITY",
+    "request_count": 1,
+    "retries": 0,
+    "stream_sha256": "350ac8c4426354ff07ff607f70b65195c914598981ca937b8bc9ac16dc1c0671",
+    "core_claim_independently_verified": true,
+    "no_retry": true,
+    "current_source_claim": false
+  },
+  "completion": {
+    "server_running": true,
+    "model_status": "idle",
+    "queue": 0,
+    "active_request": null,
+    "config_unchanged": true
+  },
+  "preservation": "No canonical edits, compiler/test/oracle execution, newproviderpolicy, model/context/config changes or overlapping modelrequest.",
+  "updated_utc": "2026-11-30T20:32:29.702824+00:00",
+  "postfix_source_review": {
+    "inputs": [
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_light_owners.cpp",
+        "sha256": "9c73e0c7a633bc73b78e23c051d2d0ac8f3b52559276c8286c06ad95568e054c",
+        "line_count": 324,
+        "ranges": [
+          [
+            227,
+            250
+          ],
+          [
+            302,
+            318
+          ]
+        ]
+      },
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+        "sha256": "cb331f2f91bab22e05964978d1476236d551c84a8529c1771c2a602c4749e1e4",
+        "line_count": 779,
+        "ranges": [
+          [
+            510,
+            522
+          ]
+        ]
+      }
+    ],
+    "excerpt": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\owner-attach-liveness-review-01\\POSTFIX_SOURCE_EXCERPT.txt",
+    "excerpt_sha256": "95f493f1bc6fd783b02de3def2b2873d75ab2c33ea7ad1c74ccd5b41c98fb675",
+    "findings": [
+      {
+        "prior_issue": "Post-attach liveness",
+        "status": "ADDRESSED_IN_REVIEWED_SOURCE",
+        "evidence": "owners236attach,238adopts token,242world_accessbefore249continuedtrue;244closes token or245retainscleanupfailure;232..235handlepriorpendingtoken."
+      },
+      {
+        "prior_issue": "Closed prior weak World binding",
+        "status": "ADDRESSED_IN_REVIEWED_SOURCE",
+        "evidence": "world515..516nowblocksreplacementonlywhenprior&&!prior->closed()&&prior!=owner."
+      }
+    ],
+    "limits": [
+      "No compile or test run performed.",
+      "No original scheduler cadence or numeric provider equivalence established.",
+      "Findings are scoped to the pinned post-fix source."
+    ]
+  },
+  "native_credit_added": 0,
+  "oracle_runs": 0
+}

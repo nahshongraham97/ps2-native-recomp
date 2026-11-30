@@ -147,6 +147,10 @@ def main():
             "test_native_retail_mka_interpolation": ("tests/test_retail_mka_interpolation.cpp", [[]]),
             "test_native_retail_mka_binding": ("tests/test_retail_mka_binding.cpp", [[]]),
             "test_native_retail_mka_selectors": ("tests/test_retail_mka_selectors.cpp", [[]]),
+            "test_native_retail_scene_lighting": ("tests/test_retail_scene_lighting.cpp", [["{original_volume}"]]),
+            "test_native_retail_source_raster": ("tests/test_retail_source_raster.cpp", [[]]),
+            "test_native_retail_light_producers_gpu": ("tests/test_retail_light_producers_gpu.cpp", [["{original_volume}", "{output}"]]),
+            "test_native_retail_directional_light_frame": ("tests/test_retail_directional_light_frame.cpp", [[]]),
         }
         need(family["target"] in allowed and family["fixture"] == allowed[family["target"]][0] and family["argv"] in allowed[family["target"]][1],
              "only inspected animation/GPU fixture argv; all generated fixture files receive D: output")
@@ -155,6 +159,19 @@ def main():
                 ("SSF_ARMORY_LIGHT_INPUT_READY", "SSF_ARMORY_LIT_GPU_PASS"),
                 ("SSF_ARMORY_LIT_GPU_READY", "SSF_ARMORY_LIT_GPU_PASS"),
             }, "only inspected Armory lighting readiness/positive marker tuples")
+        if family["target"] in {
+                "test_native_retail_scene_lighting",
+                "test_native_retail_source_raster",
+                "test_native_retail_light_producers_gpu",
+                "test_native_retail_directional_light_frame"}:
+            expected_markers = {
+                "test_native_retail_scene_lighting": ("NATIVE_LIGHTING_ASSET_INPUT_READY", "PASS_NATIVE_SCENE_LIGHTING"),
+                "test_native_retail_source_raster": ("SOURCE_RASTER_VECTOR_READY", "native_factory_vectors"),
+                "test_native_retail_light_producers_gpu": ("SOURCE_LIGHT_PRODUCER_INPUT_READY", "PASS_NATIVE_RETAIL_LIGHT_PRODUCERS_GPU"),
+                "test_native_retail_directional_light_frame": ("RETAIL_DIRECTIONAL_FRAME_READY", "RETAIL_DIRECTIONAL_FRAME_PASS"),
+            }
+            need((family["ready_marker"], family["positive_assertion"]) == expected_markers[family["target"]],
+                 "only inspected native light/raster marker tuples")
         fixture_text = fixture.read_text(encoding="utf-8")
         need(family["ready_marker"] in fixture_text and family["positive_assertion"] in fixture_text,
              "positive/readiness markers present in original immutable fixture")
@@ -178,6 +195,13 @@ def main():
     original_volume = args.original_volume.resolve()
     pak = original_volume / "MKDA.PAK"
     need(pak.is_file() and sha(pak) == PAK_SHA256, "authenticated original PAK")
+    if any(family["target"] in {"test_native_retail_scene_lighting", "test_native_retail_light_producers_gpu"}
+           for family in families.values()):
+        lighting_asset = original_volume / "armory.lit"
+        need(lighting_asset.is_file() and
+             sha(lighting_asset) == "c8365d1faed8cacd86ca0ee92f810e2bff348e65bc452af2ae958d259ae7cf0c",
+             "authenticated unchanged native Armory lighting asset")
+        need(str(lighting_asset) in artifact_pins, "native lighting asset joins immutable build/fixture pins")
     cache = (binary / "CMakeCache.txt").read_text()
     compiler = Path(re.search(r"^CMAKE_CXX_COMPILER:[^=]+=(.*)$", cache, re.M)[1]).resolve()
     ninja = Path(re.search(r"^CMAKE_MAKE_PROGRAM:[^=]+=(.*)$", cache, re.M)[1]).resolve()

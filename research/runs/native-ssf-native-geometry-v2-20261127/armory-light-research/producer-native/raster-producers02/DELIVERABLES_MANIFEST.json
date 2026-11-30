@@ -1,0 +1,592 @@
+{
+  "schema": "mkar.armory.raster-producers.delivery.v1",
+  "status": "ASSIGNED_IMPLEMENTATION_FROZEN_SOURCE_AND_NATIVE_FACTORY_VECTORS_COMPLETE",
+  "authored_receipts_controllers_and_logs": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\SOURCE_RASTER_CONTRACT.json",
+      "bytes": 7293,
+      "sha256": "c4f6ed7e11e47dfb43bca0b48298068445579651ff5b96a996cd8b926372bd97"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\WORD_JOIN_RECEIPT.json",
+      "bytes": 122017,
+      "sha256": "be1df4237877f6bc4613a4ff706dd808df55e365fd3ca1c34bf6ba36fab747bf"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\DEPTH_SOURCE_PAIR_JOINS.json",
+      "bytes": 10004,
+      "sha256": "851db113721fbb2dfe274cdb01741956958d7bfed55ebb44aeaf1d0dd0a93f89"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\SOURCE_RASTER_VECTORS.json",
+      "bytes": 6101,
+      "sha256": "ce7a8936f5864bb98dc0c3ddf974c09380527461fd3820136f2bcff91a748f49"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\NATIVE_SOURCE_FREEZE.json",
+      "bytes": 2023,
+      "sha256": "30c3b05267570c2eaba331275446442cb97715d41aa5f25adbb988c67f33a70d"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-build01.log",
+      "bytes": 1405,
+      "sha256": "13d760beee6973e78fbab2b630bce54ce9c88ac62bccb07cdfa4c087b0ec9d4e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\join_producer_sources.py",
+      "bytes": 6952,
+      "sha256": "24369599ce492552a0d8841b9ddc5610c9000acdb56cf6aa3979bf6bc325e54a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\derive_source_raster_contract.py",
+      "bytes": 11772,
+      "sha256": "03e44084bf45b98efd5b69403a17ab7bdf5660f6583bd9e75e7be94428170186"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\run_small_matching.py",
+      "bytes": 8411,
+      "sha256": "750d3ad7592468a25fa83a20f6c9b2dafa5995ea4382e9db11ce5e6d78c07f0b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\matching-small-01\\RESULT.json",
+      "bytes": 41766,
+      "sha256": "595db48729f2de5d7e29a1bdce35ad4b2c495cb570adb8b9931ccc80f36d1a88"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native_source_raster_vectors.cpp",
+      "bytes": 2372,
+      "sha256": "ea322adb40ea9195881ab7c3e59dd842f612e8b7c0edd4d7e533571ebfc0cbe5"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\run_native_source_vectors.py",
+      "bytes": 1961,
+      "sha256": "ba6efa5bb477eefcc9df700acd32a37912972cc79d839340e23f826679ba4586"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-factory-vectors01\\RESULT.json",
+      "bytes": 3146,
+      "sha256": "c94a8526880d58c492ba7ec6404f378f06a18c57d85e12043acb98e0ff03c4e9"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-factory-vectors01\\compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-factory-vectors01\\run.log",
+      "bytes": 80,
+      "sha256": "e2cbe9cd2be42c304450a5fe804b1b6df560bb53488aacc4774689a7ffbf36a7"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\REFERENCE_PINS.json",
+      "bytes": 3051,
+      "sha256": "db2b0e475f9a30ead5c1004844772dc2367d136bb5ef04b2a66f1d171c9295bc"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\scan_device_setup.py",
+      "bytes": 518,
+      "sha256": "cb17b86a7f3cb29308e8373416d6100fab119b6a32ead2a86559453f7e3b2a39"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\DEVICE_SETUP_IMMEDIATE_HITS.json",
+      "bytes": 17405,
+      "sha256": "569d43a0d3bb0264f62c05a3098ad2ac34855fc5bac7570b443202309b956c06"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\scan_extended_raster.py",
+      "bytes": 1126,
+      "sha256": "cfda59597f64b6aacf0ec3976ff752ca98a70089263c8759f619d462358237cd"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\RAW_EXTENDED_REFERENCES.json",
+      "bytes": 8573,
+      "sha256": "0cf6707c5ef6571239e7eee0bd6657bf58a7a3bc198b64104c52f65b5bb50749"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\finalize_raster_delivery.py",
+      "bytes": 2370,
+      "sha256": "8044a0387dc2ac48d40e4d13afce44992aa840b39f81ea8726b1ae2c8f3cac2f"
+    }
+  ],
+  "native_frozen_sources": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_lighting.hpp",
+      "bytes": 2791,
+      "sha256": "638bb4da4f21c4a0dccbfc070299cb4288254ce7619507885c6783898b9a66a0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+      "bytes": 8469,
+      "sha256": "8de07716254fee1350c53dd0d4275a3f77d06a82620bf50173600ed1e0925f98"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_texture.hpp",
+      "bytes": 1628,
+      "sha256": "7179cef4bd3276f4fd4f40c25cd05fe348997a1f43ba7a823955c092987d3729"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_ssf_texture.cpp",
+      "bytes": 9549,
+      "sha256": "e3e2e64f31088c8b5d63bc091bebf908529f6696e9db22aa3778381cacab1820"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_archive.hpp",
+      "bytes": 4660,
+      "sha256": "0bdd65ab55797aca69399f7c4dcf51ee2b8110b83893e29a958d2d2b4810585e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_archive.cpp",
+      "bytes": 36605,
+      "sha256": "339fba3db044040ec75a8fa61ca8ef40a8272a18f2162b0e41064cad0b431bec"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+      "bytes": 133841,
+      "sha256": "a46369254066b6372df6fc3dde1fc7d4731cdd4f5815d69718f5a0b63b3b3566"
+    }
+  ],
+  "private_original_evidence_inventory": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00100b28.json",
+      "bytes": 15759,
+      "sha256": "8ec7eab2f5db5349e360364dc05adf910ebad43bc40b09e887c2b68712f603fb"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0013b8c0.json",
+      "bytes": 6798,
+      "sha256": "9ddfa6dbc31ac105dc49836f642b3f6a864451563aebdd8772841c98028c3c68"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0013bb60.json",
+      "bytes": 13612,
+      "sha256": "29f2eb5737def6a1217b015a28a097068dfa04a580ca84a13035c3f16e7e0972"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0013bd00.json",
+      "bytes": 9708,
+      "sha256": "c9e8f27c51e8fc92a266f6af73fc4bad5d4cabe258a0e03f1951b42957460760"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001816e0.json",
+      "bytes": 1647,
+      "sha256": "e5a6a0f12bc82f932fe9e55709622addda94f7ce73fa616606864941b109d29b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a4f00.json",
+      "bytes": 5893,
+      "sha256": "7c5a28e34292409f71c39110c5dd255b5a32b973342b88d9a0654161ea471f85"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a6270.json",
+      "bytes": 2154,
+      "sha256": "01e71791d73a79e7dfd37be1f4592ec217bda313e0c2efeaa1f093530dd46db9"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a62b0.json",
+      "bytes": 2154,
+      "sha256": "cc566e23eb054c7d2beb96b57747b1ff58356c04d81ee6d1c354df4329267bed"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a6410.json",
+      "bytes": 4610,
+      "sha256": "9deae7cb126c824c2cc9249b003175214641ee0b83c580afa39c1616ff5d07b6"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a65a0.json",
+      "bytes": 8131,
+      "sha256": "290bb5bc3c2b85f5710ea446710d6c8fa2f73677e63024a92eaf3984ee8a3513"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a68f0.json",
+      "bytes": 8946,
+      "sha256": "07a4926d37cdf2616023667267551a9dd7aa35223886ff05d0892a1e66c46fb2"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a6c30.json",
+      "bytes": 10309,
+      "sha256": "6f13088a94aa6c4861ed2cb49e51d51babd00066988b9065bcb706870305589f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001a87f0.json",
+      "bytes": 8616,
+      "sha256": "b04ee80215f013c13dd2b8606eb3ce14d84128d9d20fd15c782285fbcc3e61b3"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b03c0.json",
+      "bytes": 18064,
+      "sha256": "9ec900ca5584e8744abb5f026a9e8cccc34219797156c5a0cf48e637329921ad"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b07b0.json",
+      "bytes": 80039,
+      "sha256": "1c9dab8d52902562256cbe088f70d9fdf95cfcdf20106f16c616373062a59ea8"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b1790.json",
+      "bytes": 52186,
+      "sha256": "c3d8b4140a40c513aa88f6bd4f0cc6a33045d7a04749f2432ccb91f2ecab5174"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b34c0.json",
+      "bytes": 219316,
+      "sha256": "f6406f26649af6e13214af84f4b5b3f1cd668dbafe1ba332768c838f03a1ccb7"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b7060.json",
+      "bytes": 8369,
+      "sha256": "ecafa1fb384f55bb74ed7ea64bc804700e92e19957f3eb3eb62af4602fbc495c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b7160.json",
+      "bytes": 10857,
+      "sha256": "1f2e18deff09a2e26d2e8a5aff049564b3885ddc0f8fae44ef971ea6e1ffc8d1"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b81f0.json",
+      "bytes": 223941,
+      "sha256": "cfd297e44fbc4518427141a60d3fcafa22cab1f0060bcff9d3c2bade1ece7b3a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b9cf0.json",
+      "bytes": 2794,
+      "sha256": "1bdded2fd2f50f5ff86aec067f892aa6e3e3a2640986386f8432b2d0567c590f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001ba110.json",
+      "bytes": 470,
+      "sha256": "e4381dc0777a6e54a97006dceff7c2db4b4007095f7433c8b34d66b711df8fdf"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001c10b0.json",
+      "bytes": 27854,
+      "sha256": "abf71f9aea9290446102de86d4ff85b761d4b8249522d6a65d343a7924ff941c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00213620.json",
+      "bytes": 5551,
+      "sha256": "1bd4dd3e4515881c0e168dbc4336747594bb2d2f3bbc74e1f1b21b665c3e8ecd"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_002136d0.json",
+      "bytes": 23623,
+      "sha256": "0b9a1d7b2f9aa4b23add7ed034b11b2e1369818affd9881d10cc17d676337ad0"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00213d50.json",
+      "bytes": 5551,
+      "sha256": "48c9488ad1f2c334427819f59124bf4f25f404ca2603770e710a602077738a57"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00213e00.json",
+      "bytes": 7241,
+      "sha256": "8c7402b419f261f904983dcaf71b0c53a906b7896bc1aedcef67ccff77452811"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0021c880.json",
+      "bytes": 25393,
+      "sha256": "06af342d8550987dd585ca6cb0185b66374f5410d725b790883a318a1c5bcdc0"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0021d0f0.json",
+      "bytes": 50840,
+      "sha256": "31fcfca147c3f4e9d6ffa7413c1eeedec16775dbb37d03ee3a2f337a8df22e20"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0021f840.json",
+      "bytes": 6324,
+      "sha256": "894bc21aca482efe6140a0279795f76a592f903d90ee6d2beb855ce2e6f04ae6"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00229180.json",
+      "bytes": 21911,
+      "sha256": "0759fb2738a59e2295569dc92482f7ece57aaf6cd114ea4e505465caa86dabc3"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00229420.json",
+      "bytes": 31499,
+      "sha256": "1d9cfafc5abae5b822486aa9058be6e91653e03ca1a6ba9ca44d40d9bd029d33"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_003015e0.json",
+      "bytes": 9450,
+      "sha256": "0a7f5d1204be6a28314870273cebfd99c59c5308f27b9a76e415ad12fe5de8e6"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00301700.json",
+      "bytes": 16280,
+      "sha256": "fa48fc5b8b234decc8089f438c7316fc55c19929c45004ffc11773a54f9816bf"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00317f00.json",
+      "bytes": 9401,
+      "sha256": "044ebfbc610601abdb29f4df26bc5fc83ec40641cd350a27a35bb62e073ef66c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00318020.json",
+      "bytes": 21002,
+      "sha256": "c9b5bdde0194ec94134f4f5e0bf594e74d2d4f4878fb15c858e97e55b7a219c9"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031ce60.json",
+      "bytes": 9927,
+      "sha256": "e7a210fd0b17d512807d2d562aac6f754487168628bbfd7cd6b9818bcfe3c6a0"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031d230.json",
+      "bytes": 12182,
+      "sha256": "a136fd4643ecc75850cbc15089e8252e13c1a84f3a91004f0697005c82771da7"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031d7b0.json",
+      "bytes": 30410,
+      "sha256": "1498d5a8d4d6602bbe821935f9d17af3fda92dc8a1014a907d3e785cf06f77ed"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031db60.json",
+      "bytes": 8529,
+      "sha256": "ed082e52891c10507d38f756a304de78a82ff9454e5718a468a136bda4f488a0"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00333190.json",
+      "bytes": 33649,
+      "sha256": "a5572aa21eda8b99bfec7d4ebe0f58e6f214a944871356ba53d25d9192c99f10"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_003335e0.json",
+      "bytes": 16103,
+      "sha256": "59f0fccc0f795db1890f43a21210d45e75d0370339d00bd52ff610b5ec38bb13"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_003337d0.json",
+      "bytes": 10226,
+      "sha256": "f015e5ffa2dc1ebb07b54b4ed8dc0144b48124b608672c2acdda98553b803848"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00100b28.json",
+      "bytes": 280,
+      "sha256": "8b44079731346ba982557e14f2ac51f4144b3eba41af93b978d66b7f8ab764a6"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0013b8c0.json",
+      "bytes": 280,
+      "sha256": "a89e61334555d286be4e727e862fca8eee3c6f031216a2abd712c46eff119e07"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0013bb60.json",
+      "bytes": 280,
+      "sha256": "bd2c5fc3b1d4606c12b111d7ff738fe6f286d975b83250aab77745560fed7dd5"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0013bd00.json",
+      "bytes": 280,
+      "sha256": "680bedc22f8792d6992f991f745ed4c38c09cd1ce6b0e5c4a8d8554af21b3941"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001816e0.json",
+      "bytes": 279,
+      "sha256": "45cb2be735b38097e62a533ef0a7cf49c220e60cdd077753edb5b2a4a67a5e5c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a4f00.json",
+      "bytes": 280,
+      "sha256": "ccb5c1c0d0930685d63987c6667e5a7fcd0e21c92351b7951e0ce4f883bc5080"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a6270.json",
+      "bytes": 279,
+      "sha256": "62b7e923bf7ed332008330c0653d1ab7339f9cdf2687b621f11c21f20013cb7a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a62b0.json",
+      "bytes": 279,
+      "sha256": "5511dcf4a2000ecf1b353e917190ec065047e16403b123eb7417321f0df4ffac"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a6410.json",
+      "bytes": 280,
+      "sha256": "8bc9048e0483376a7e201a604d80372ddeaae7ae0242b72c613a34f853e25378"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a65a0.json",
+      "bytes": 280,
+      "sha256": "a388b923af36a9946f760e4bb80b482a090e7e932fca96e9b1fef36565768ae1"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a68f0.json",
+      "bytes": 280,
+      "sha256": "8a92422a663d8e239cd1d75b9630b0941fb01bfb377e1952be6bdbbc708910ad"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a6c30.json",
+      "bytes": 280,
+      "sha256": "8d7511bf599371e21ef652a6a7d8066df7b83e1701b29d84f4db2c3e8f4c5d3b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001a87f0.json",
+      "bytes": 280,
+      "sha256": "226bfa4b0560bbcc451e1ea7f4ab2e48ffda83fd0668c7097abdb0ef7c19f4e8"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b03c0.json",
+      "bytes": 280,
+      "sha256": "86aa21e22f074983a430d5b462956624badc0daf2a75a6334d18b7ef73e8e847"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b07b0.json",
+      "bytes": 281,
+      "sha256": "80d4052dd6afc3848288dc67a3478708a539b76786621c057f865b010100da5b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b1790.json",
+      "bytes": 281,
+      "sha256": "72afa5ac160fcae83da73ba44d01051b3fa0143b9e175b31839516b2d937522e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b34c0.json",
+      "bytes": 281,
+      "sha256": "f4062db0ec4794654774e490005ae29817d5e1f3f7f27f963191004824c0b457"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b7060.json",
+      "bytes": 280,
+      "sha256": "a29f453e33a5ea465835b2ffdf70cf0960d68f2642d9cf8e13a23f352351af3f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b7160.json",
+      "bytes": 280,
+      "sha256": "28fd17606b30b330233bbdd8900eb00b645bc191f5da3b1c7823854a281bc411"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b81f0.json",
+      "bytes": 281,
+      "sha256": "621c042a2490adbe75fa4b220d1792dfca4af36b2c187ee6494294eaecef518b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b9cf0.json",
+      "bytes": 279,
+      "sha256": "511fbb1d9c58251fc29876ad42b8de2f2ce78a0d96efb00e51edd524ea1cb2e3"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001ba110.json",
+      "bytes": 279,
+      "sha256": "74090a9ab212a5ec60eb2b1512d0c27fb0fd4ec595314b16830ff001b4136bc1"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001c10b0.json",
+      "bytes": 280,
+      "sha256": "dcdb25a3b325f97bdcf510784a9c360d71063b7bd84aa181dcbdcff176b98105"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00213620.json",
+      "bytes": 280,
+      "sha256": "c380accbb326ca4805bb6a4db644571c70625e4d2cfb65aa708bc7370f7a2eb9"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_002136d0.json",
+      "bytes": 280,
+      "sha256": "327f4be38a5921a4b499a69026457927627504b51c29639ee4cfca0fc163cb0f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00213d50.json",
+      "bytes": 280,
+      "sha256": "33a1c71949e83ee8d75382bdb3ae42f066fa45f12f8fd5d49f2ddd51f2cb6cff"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00213e00.json",
+      "bytes": 280,
+      "sha256": "f0276ec778f134fb2204fc0b7f24b18043014ee9b38efcb5cc85fc1018b8653b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0021c880.json",
+      "bytes": 280,
+      "sha256": "7394b08d493b4c59b715a1acca2c50bd644f5f4a8c08d9dabbe1a648d748d11f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0021d0f0.json",
+      "bytes": 281,
+      "sha256": "9a8bd121f49b2ae291ca707821044b1da4956883a3844878971a545b39f0b960"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0021f840.json",
+      "bytes": 280,
+      "sha256": "69047d9f82d795fe26b8175675a1e5780bd1b2f113a21ebb336f0feef67c01da"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00229180.json",
+      "bytes": 280,
+      "sha256": "4c92ba7e11f87d5957186563d1e37a55f5f4b8d1c5b0b6a09e1db4493de4d2b4"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00229420.json",
+      "bytes": 280,
+      "sha256": "6e427031c78abbd37ba88fc9942975e8d702872e255a4c20b38048ae9f95b8c8"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_003015e0.json",
+      "bytes": 280,
+      "sha256": "91235fce9a91455eae99b8815547d1044e5bf513e765ea445dd79e70d4dd1346"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00301700.json",
+      "bytes": 280,
+      "sha256": "e0e10091b5aea9ae19ed063ecc0a110e69f6124c26282b44316d853dcc2ebaa4"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00317f00.json",
+      "bytes": 280,
+      "sha256": "05bb9f710ab255239ef34ffcc3cc266124465f9f7b65824dbffb3ab87e8da1c6"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00318020.json",
+      "bytes": 280,
+      "sha256": "4c5c1d0c6c1181b13cef722e5e486fc0f98068f0fd9d94f958777ee8745058fb"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031ce60.json",
+      "bytes": 280,
+      "sha256": "561e9eec6d58c090b6bf9f010fee5df63428c2f46a38feeb0ed5ebdc932ad0a5"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031d230.json",
+      "bytes": 280,
+      "sha256": "f0baacf327283a7835b30820e8ae282ae96f50a093e04185776c2f8f1db7e716"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031d7b0.json",
+      "bytes": 280,
+      "sha256": "1ded8cc8986414f99eafe82e92bbf03185691a296eadd444e89c369b32df6156"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031db60.json",
+      "bytes": 280,
+      "sha256": "d03f062ff6d12ba4768c95ff284cdeb3f3ccc6cb60b19c2e07922f7ad2ee9bbc"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00333190.json",
+      "bytes": 281,
+      "sha256": "5aac23cd507a75a00bbcb6f981771a812e4c0fe451cf2110c7b89e23cb599acc"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_003335e0.json",
+      "bytes": 280,
+      "sha256": "3d2293f31029072c51c2f1831d6bb1b8cfb408dcea195150d9fd911fce34a66c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_003337d0.json",
+      "bytes": 280,
+      "sha256": "f5c2913638eb500a667f74c5bd29f03150798c54529c273cc43f8f37c2059ce9"
+    }
+  ],
+  "explicit_exclusions": [
+    "small_raster_candidates.private.c and all matching drafts remain private outside committed trees",
+    "matching objects, compiler binaries, vectors.exe and static libraries",
+    "original ELF/payload/image/mask/rawbody bytes and private objdump/listings unless separately reviewed by source checkpoint owner"
+  ],
+  "limits": [
+    "No original VU/GS program comparisons; zero oracle/model calls.",
+    "Matching0/18; native factory23checks PASS does not establish wholefunction/nativeGPU/gameplay equivalence.",
+    "Only bounded explicit source raster opt-in implemented; actual live descriptor ownership after MKO mutations remains root integration obligation.",
+    "Exact GS quantization/filtering/interpolation equivalence remains OPEN."
+  ],
+  "live_owned_process_handles": []
+}

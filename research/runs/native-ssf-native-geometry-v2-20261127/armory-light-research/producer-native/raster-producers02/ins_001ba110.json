@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "address": "001ba110",
+      "bytes": "5a00023c",
+      "instruction": "lui v0,0x5a",
+      "comment": null
+    },
+    {
+      "address": "001ba114",
+      "bytes": "0800e003",
+      "instruction": "jr ra",
+      "comment": null
+    },
+    {
+      "address": "001ba118",
+      "bytes": "30414224",
+      "instruction": "_addiu v0,v0,0x4130",
+      "comment": null
+    }
+  ],
+  "offset": 0,
+  "limit": 2000,
+  "total": 3,
+  "has_more": false
+}

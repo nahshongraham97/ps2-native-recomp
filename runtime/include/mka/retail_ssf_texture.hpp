@@ -16,6 +16,8 @@ struct RetailSsfTextureFailure {
     RetailSsfTextureError kind{RetailSsfTextureError::none};
     const char* operation{""};
 };
+// Source raster alpha capability, retained before conversion to host RGBA8.
+enum class RetailSsfTextureAlphaClass { unknown,rgb,rgba };
 struct RetailSsfTextureData {
     std::string name;
     std::uint32_t width{}, height{}, sampler_metadata{};
@@ -23,6 +25,7 @@ struct RetailSsfTextureData {
     // A rendering/effect policy is a separate caller obligation.
     std::vector<std::uint8_t> indices, rgba_raw_alpha;
     std::size_t backing_offset{}, backing_bytes{}, pixel_header{}, palette_header{};
+    RetailSsfTextureAlphaClass source_alpha_class{RetailSsfTextureAlphaClass::unknown};
 };
 // Decodes the source3015E0/229180/229420 mode2 PAL8+CT32-transfer profile.
 // payload_offset_in_section establishes serialized128-byte alignment. It is

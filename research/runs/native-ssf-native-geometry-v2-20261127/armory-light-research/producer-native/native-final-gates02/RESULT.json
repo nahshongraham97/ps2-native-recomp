@@ -1,0 +1,171 @@
+{
+  "status": "PASS_DIAGNOSTIC_COMPONENT_CLOSEOUT_GATES",
+  "checks": [
+    {
+      "name": "cpu-raster",
+      "argv": [
+        "tools/acceptance/check_acceptance.py",
+        "--audit-cpu-raster",
+        "--checkout",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-final-gates02\\cpu-raster.log",
+        "sha256": "1aea746f419d4bc8003889678a8144f056c85bd9b34953016ed31ca3967ef8d9",
+        "bytes": 82
+      }
+    },
+    {
+      "name": "acceptance-open",
+      "argv": [
+        "tools/acceptance/check_acceptance.py"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-final-gates02\\acceptance-open.log",
+        "sha256": "e5c7ecbb7df9f75cf4d6cf629f36512daafc42a77bd1fab84bd6f66fec7bf457",
+        "bytes": 76
+      }
+    },
+    {
+      "name": "sync",
+      "argv": [
+        "tools/research/sync_verify.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-final-gates02\\sync.log",
+        "sha256": "0cf2a0eabb215ab426d8f85738777abb799c70c9f31b9e3f640e2725c06f7f37",
+        "bytes": 80
+      }
+    }
+  ],
+  "compiled_source_pins": 1029,
+  "focused_source_pins": 1590,
+  "focused_artifact_pins": 2289,
+  "baseline_targets": 59,
+  "baseline_variants": 65,
+  "clients": 28,
+  "source_plants": 18,
+  "positive_controls": 4,
+  "earlier_plant_groups": 25,
+  "production_files_audited": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_lighting.hpp",
+      "sha256": "e2bce192d00fc31c99eb7ff789d8a88111d35307b6b7cba46091d1b22da38981",
+      "bytes": 2985
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_directional_light_frame.hpp",
+      "sha256": "1dad017a61e7a5937c6d4bb8c133312a1687d01f972e6ecdbba8196210ef099d",
+      "bytes": 2254
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "sha256": "ee95b6c0fd4dadf788365011ce3bb4cd5c002dd223d5b53c56d374298500a23f",
+      "bytes": 17594
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_archive.hpp",
+      "sha256": "37bdb5cc7886412af3478656ddb4a4afa1a887da77a91f4bcb15aed61d6f425a",
+      "bytes": 4719
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_light_owners.hpp",
+      "sha256": "75311391500b4a1e01da170c28f2591b59ff8d42f254242f7f2b1ae588a9e48c",
+      "bytes": 6163
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_lighting.hpp",
+      "sha256": "a552914fc89423c17e2b533279861ca0a2c4678f4c42020943c7b0daa0151c0a",
+      "bytes": 2397
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_owners.hpp",
+      "sha256": "edb22e470699d02f2d44ab499b8ea2a214184726fcdc3cdc2c9bc0b6ef2a23ae",
+      "bytes": 3222
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_texture.hpp",
+      "sha256": "7179cef4bd3276f4fd4f40c25cd05fe348997a1f43ba7a823955c092987d3729",
+      "bytes": 1628
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+      "sha256": "8de07716254fee1350c53dd0d4275a3f77d06a82620bf50173600ed1e0925f98",
+      "bytes": 8469
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_directional_light_frame.cpp",
+      "sha256": "8f92e9bbb88a92134d9749fb990884c4ba569af7e87ec0bd54cf146494cf2743",
+      "bytes": 7534
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_continuations.cpp",
+      "sha256": "cf533e3dd5a8796f61e920bd59a018f84bcd77c181b87677bb982883950be9fe",
+      "bytes": 18026
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+      "sha256": "6ee418f75fad3bdfffe5fa5aa3bde204c88453ca36da6e08c8acd9e09b93ccf2",
+      "bytes": 135326
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "sha256": "1389066847d36ccac2b8e1dbf79c30a20f079ff5f3c69a2ed23c9f7fbd0f1225",
+      "bytes": 37729
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_archive.cpp",
+      "sha256": "f876625c1f8e376cb6ffbcd402d32d04ecb5790d4175c6435c13bb648c9684ed",
+      "bytes": 36990
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_light_owners.cpp",
+      "sha256": "e1ad95f013bb664459f702d759428a468dbbc235050fe1a6a9e436844dd2b56a",
+      "bytes": 23053
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_lighting.cpp",
+      "sha256": "4b6bf388367609dbbb87ba8735beea784a9b03ae842db7c93420e1780968ee32",
+      "bytes": 9415
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_ssf_texture.cpp",
+      "sha256": "e3e2e64f31088c8b5d63bc091bebf908529f6696e9db22aa3778381cacab1820",
+      "bytes": 9549
+    }
+  ],
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "ledger_delta": {
+    "verified_owners": 0,
+    "transformed": 0,
+    "native": 0
+  },
+  "whole_game_acceptance": "OPEN",
+  "retail_draw_admission": "OPEN_FORCED_VISIBILITY_IS_DIAGNOSTIC",
+  "original_vu_equivalence": "NOT_VERIFIED",
+  "validation": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\validation-01\\RESULT.json",
+    "sha256": "40efd41172f849343e56d61145df8eb0e973203c7785d3b00913bf0ad6b945ad",
+    "bytes": 4250
+  },
+  "protection": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-final-gates02\\PROTECTION.json",
+    "sha256": "08cfe2878e61ebf4f2d4d4f13925a3a9f687dcaf306bbed4cbd6d27a01b5abe1",
+    "bytes": 350
+  },
+  "driver": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native_final_gates02.py",
+    "sha256": "9cc584ad63d98d6687b43c177cd3d88978d9d95dd76c93cbe1cc2642b718d2e4",
+    "bytes": 8820
+  }
+}

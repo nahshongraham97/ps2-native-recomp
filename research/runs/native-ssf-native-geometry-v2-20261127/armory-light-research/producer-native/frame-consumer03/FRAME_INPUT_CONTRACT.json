@@ -1,0 +1,39 @@
+{
+  "status": "UNPARENTED_ROOT_FRAME_REFRESH_SOURCE_PROVED_SAVED_NUMERIC_SCOPE_BOUNDED",
+  "word_evidence": "WORD_JOINS.json:10 complete bodies,1350 original words,zero span gaps,zero missing delay slots",
+  "chain": [
+    {"function": "001a7100", "meaning": "Frame init writes parent+4=0, child+98=0, next+9C=0 and root+A0=self; initializes model+10 and world+50 separately."},
+    {"function": "001a71d0", "meaning": "Successful frame allocation calls1A7100; new tag3 light constructor uses1A71D0 before1AA0B0 frame attachment."},
+    {"function": "0013c540", "meaning": "The proved ordinary manual-Euler light branch quantizes object F0/F4/F8, calls157C10 on object+28 modellingmatrix pointer, then calls1A7510 on object+24 frame. Unsupported branches remain outside this contract."},
+    {"function": "001a7510", "pcs": "1A7510..1A7574", "meaning": "Reads frame+A0 root. Sets rootbyte3|3 and framebyte3|0C, queuing root if prior root low2bits were0. Marks dirty; does not refresh LTM."},
+    {"function": "001d2670", "pcs": "1D2684/2690;1D28F8..1D2910", "meaning": "Loads light type byte+1 and attached frame pointer+4. Nonnull frame is passed to1A7580; return+20 is the at-basis pointer, return+30 translation pointer."},
+    {"function": "001a7580", "pcs": "1A7590..1A75AC", "meaning": "Loads frame+A0 root then rootbyte3. If bit0 is set calls1A90B0(root). Returns original requested frame+50 after call. BEQL1A759C's delay computes frame+50 on clean path; dirty path computes same after call."},
+    {"function": "001a90b0", "pcs": "1A90CC..1A9104", "meaning": "If rootbyte3&4, copies exactly64 bytes root+10 to root+50: eight iterations, two LW/SW each. The pointer increment in BGTZ1A9100 delay executes on final iteration too. No floating arithmetic occurs."},
+    {"function": "001a90b0", "pcs": "1A9108..1A91D0", "meaning": "Child+98 zero skips all child composition/recursion. Finally rootbyte3=originalFlags&FA. For observed0F this produces0A. Parented/child paths are retained in complete listing but not admitted by this root-only contract."},
+    {"function": "001d2670", "pcs": "1D2978..1D29C0", "meaning": "Type1 directional branch reads the three raw floats at returned worldmatrix+20,+24,+28 into lighting data; no vector normalization or sign change occurs at this boundary."}
+  ],
+  "required_native_owner_inputs": [
+    "A validated source directional definition and distinct live native light/frame owner.",
+    "Original authored Euler inputs followed by the source-derived quantization and polynomial frame producer, or a separately measured numeric equivalent. Preserve produced values and update order.",
+    "For this admitted slice the owner frame has no parent, root identity is itself, and child subtree is empty. Fresh directional-at is exactly current modelling-at after a model-to-world copy.",
+    "If hierarchy/unsupported flags are present, require separately proved composition or refuse. Do not silently apply this root-only copy to parented frames.",
+    "Callback updates require captured initial PRODUCED EulerY, live source-corresponding P0 heading and actual task resumption. No elapsed-time or display-rate assumption is authorized."
+  ],
+  "saved_measurement": {
+    "authenticated_states": 6,
+    "directional_observations": 18,
+    "all_parent_zero_root_self_child_zero": true,
+    "all_root_flags_before": "0f",
+    "all_source_projected_root_flags_after": "0a",
+    "all_stored_LTM_already_equals_model": true,
+    "fresh_AT_authority": "Source-projected copy of current saved modelling-at, rather than an assumption that dirty stored LTM was fresh.",
+    "host_nearest_each_op_CVT_truncate": "0/18 AT exact;6/12 fixed initial Euler exact. Retained mismatches, including char1AT1ULP and rawEuler1ULP differences.",
+    "host_nearest_each_op_CVT_nearest_even": "0/18 AT exact;6/12 fixed initial Euler exact. Retained counterexample to treatingCVT.W.S as hostnearest.",
+    "protected_runtime_integer_fp_policy_CVT_truncate": "18/18 AT exact from saved producedEuler;12/12 fixed initialEuler exact from source rawrecords. Policy source is pinned protected fpu.hpp. These are bounded observed values, not an all-input hardware-equivalence proof.",
+    "dynamic_char2_scope": "AT computed from saved producedEuler is compared. Reconstructing each saved callback/task schedule or captured task-local offset is not claimed."
+  },
+  "portable_authored_mask_distinction": "MKARLIT1 u64 source_owner_mask retains original recordword+8 for every definition, including ambient value3. Original128140 tag1 ambient does not consume that word into a frame/gameobject owner mask. Native ambient construction ignores this retained metadata; do not rewrite the portable source field to0.",
+  "numeric_limits": "Original words/constants/order plus18 saved finiteAT observations constrain the candidate. General exceptional inputs, COP1 edges, MADD accumulator semantics and parented transforms remain outside this measured slice. Because storedworld already equalsmodel in these snapshots, savedvalues alone cannot falsify skippingdirtyrefresh; the joinedsourcecontrolflow establishes that requiredcopy.",
+  "oracle_runs": 0,
+  "native_credit_added": 0
+}

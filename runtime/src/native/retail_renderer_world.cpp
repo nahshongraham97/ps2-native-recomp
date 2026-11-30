@@ -1,4 +1,5 @@
 #include "mka/retail_renderer_world.hpp"
+#include "mka/retail_scene_light_owners.hpp"
 #include "mka/retail_game_session.hpp"
 #include "retail_main_control.hpp"
 #ifdef _WIN32
@@ -19,7 +20,37 @@
 
 namespace mka::retail {
 
+struct NativeRetailWorldLightRecord final {
+    explicit NativeRetailWorldLightRecord(std::uint64_t value) noexcept : id(value) {}
+    std::uint64_t id;
+};
+
 namespace {
+
+bool valid_world_light(const RetailWorldLight& light, RetailRendererWorldFailure& f) noexcept {
+    if(light.type!=RetailWorldLightType::ambient&&light.type!=RetailWorldLightType::directional){
+        f.kind=RetailRendererWorldError::invalid_handle;
+        f.operation="0412 point or unknown light type unsupported";return false;
+    }
+    if (light.id == 0 ||
+        !std::isfinite(light.color[0]) || !std::isfinite(light.color[1]) || !std::isfinite(light.color[2]) ||
+        light.color[0] < 0.0f || light.color[1] < 0.0f || light.color[2] < 0.0f) {
+        f.kind = RetailRendererWorldError::invalid_handle;
+        f.operation = "0412 valid light id and finite non-negative color required";
+        return false;
+    }
+    if (light.type == RetailWorldLightType::directional) {
+        const float len2 = light.direction.x * light.direction.x +
+                           light.direction.y * light.direction.y +
+                           light.direction.z * light.direction.z;
+        if (!std::isfinite(len2) || len2 <= 1e-12f) {
+            f.kind = RetailRendererWorldError::invalid_handle;
+            f.operation = "0412 directional light requires finite non-zero direction";
+            return false;
+        }
+    }
+    return true;
+}
 
 template<class T, class Create>
 std::shared_ptr<T> heap_object(
@@ -417,28 +448,16 @@ void NativeRetailWorld::clear_bsp_sectors() noexcept {
 }
 
 bool NativeRetailWorld::add_light(RetailWorldLight light, RetailRendererWorldFailure& f) noexcept {
-    if(!access_world(f))return false;
-    if(light.type!=RetailWorldLightType::ambient&&light.type!=RetailWorldLightType::directional){
-        f.kind=RetailRendererWorldError::invalid_handle;
-        f.operation="0412 point or unknown light type unsupported";return false;
-    }
-    if (light.id == 0 ||
-        !std::isfinite(light.color[0]) || !std::isfinite(light.color[1]) || !std::isfinite(light.color[2]) ||
-        light.color[0] < 0.0f || light.color[1] < 0.0f || light.color[2] < 0.0f) {
-        f.kind = RetailRendererWorldError::invalid_handle;
-        f.operation = "0412 valid light id and finite non-negative color required";
-        return false;
-    }
-    if (light.type == RetailWorldLightType::directional) {
-        const float len2 = light.direction.x * light.direction.x +
-                           light.direction.y * light.direction.y +
-                           light.direction.z * light.direction.z;
-        if (!std::isfinite(len2) || len2 <= 1e-12f) {
-            f.kind = RetailRendererWorldError::invalid_handle;
-            f.operation = "0412 directional light requires finite non-zero direction";
-            return false;
-        }
-    }
+    return insert_light(light, false, f);
+}
+
+bool NativeRetailWorld::prepend_light(RetailWorldLight light, RetailRendererWorldFailure& f) noexcept {
+    return insert_light(light, true, f);
+}
+
+bool NativeRetailWorld::insert_light(RetailWorldLight light, bool prepend,
+    RetailRendererWorldFailure& f) noexcept {
+    if (!access_world(f) || !valid_world_light(light, f)) return false;
     for (const auto& existing : lights_) {
         if (existing.id == light.id) {
             f.kind = RetailRendererWorldError::reentrant;
@@ -447,7 +466,18 @@ bool NativeRetailWorld::add_light(RetailWorldLight light, RetailRendererWorldFai
         }
     }
     try {
-        lights_.push_back(light);
+        auto record=std::make_shared<NativeRetailWorldLightRecord>(light.id);
+        // Ignore any handle supplied in the aggregate: each insertion owns a
+        // new native lifetime. Finish both allocations before publication.
+        light.identity=NativeRetailWorldLightHandle(record);
+        light_records_.push_back(std::move(record));
+        try {
+            if (prepend) lights_.insert(lights_.begin(), light);
+            else lights_.push_back(light);
+        } catch (...) {
+            light_records_.pop_back();
+            throw;
+        }
         return true;
     } catch (const std::bad_alloc&) {
         f.kind = RetailRendererWorldError::allocation;
@@ -459,6 +489,28 @@ bool NativeRetailWorld::add_light(RetailWorldLight light, RetailRendererWorldFai
     return false;
 }
 
+bool NativeRetailWorld::update_light(RetailWorldLight light, RetailRendererWorldFailure& f) noexcept {
+    if (!access_world(f) || !valid_world_light(light, f)) return false;
+    const auto it = std::find_if(lights_.begin(), lights_.end(),
+        [id = light.id](const RetailWorldLight& existing) { return existing.id == id; });
+    if (it == lights_.end()) {
+        f.kind = RetailRendererWorldError::invalid_handle;
+        f.operation = "0412 light update id not found";
+        return false;
+    }
+    if (it->type != light.type) {
+        f.kind = RetailRendererWorldError::invalid_handle;
+        f.operation = "0412 light update cannot change native owner kind";
+        return false;
+    }
+    // The source color/frame refresh changes an existing light, never its list
+    // position. Assignment is allocation-free and publishes only validated data.
+    const auto identity=it->identity;
+    *it = light;
+    it->identity=identity;
+    return true;
+}
+
 bool NativeRetailWorld::remove_light(std::uint64_t id, RetailRendererWorldFailure& f) noexcept {
     if(!access_world(f))return false;
     const auto it = std::find_if(lights_.begin(), lights_.end(),
@@ -468,13 +520,47 @@ bool NativeRetailWorld::remove_light(std::uint64_t id, RetailRendererWorldFailur
         f.operation = "0412 light id not found";
         return false;
     }
+    const auto record=std::find_if(light_records_.begin(),light_records_.end(),
+        [id](const auto& entry){return entry->id==id;});
+    if(record==light_records_.end()){
+        f.kind=RetailRendererWorldError::invalid_handle;
+        f.operation="0412 light lifetime record missing";return false;
+    }
     lights_.erase(it);
+    light_records_.erase(record);
     return true;
+}
+
+bool NativeRetailWorld::bind_scene_lights(
+    const std::shared_ptr<NativeRetailSceneLightOwners>& owner,
+    RetailRendererWorldFailure& f) noexcept {
+    if (!access_world(f)) return false;
+    const auto prior=scene_lights_.lock();
+    if (!owner || owner->closed() || !owner->same_world(this) ||
+        (prior && !prior->closed() && prior!=owner)) {
+        f.kind=RetailRendererWorldError::invalid_handle;
+        f.operation="0412 one explicit scene lighting controller required";return false;
+    }
+    scene_lights_=owner;
+    return true;
+}
+
+std::shared_ptr<NativeRetailSceneLightOwners> NativeRetailWorld::scene_lights(
+    RetailRendererWorldFailure& f) const noexcept {
+    if (!access_world(f)) return {};
+    const auto owner=scene_lights_.lock();
+    if (!owner || owner->closed()) {
+        f.kind=RetailRendererWorldError::invalid_handle;
+        f.operation="0412 source scene lighting controller is unbound";
+        return {};
+    }
+    return owner;
 }
 
 void NativeRetailWorld::clear_lights() noexcept {
     if(std::this_thread::get_id()!=thread_||retired_)return;
     lights_.clear();
+    light_records_.clear();
 }
 
 struct NativeRetailWorldRecord final {

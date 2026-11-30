@@ -1,0 +1,46 @@
+{
+  "status": "PASS_NATIVE_WORLD_LIGHT_MUTATION_COMPONENT_ONLY",
+  "head": "c794e29091276449458964bfb93f65203f980ed8",
+  "source_dirty": true,
+  "source_sha256": {
+    "runtime/include/mka/retail_renderer_world.hpp": "39d648c581996f40940f9491cb8b8dec4befde1d38d0000f6c5fd50a027698ea",
+    "runtime/src/native/retail_renderer_world.cpp": "3581d388c9a36a33a6492800d11864c566de38d8d97e6dae49f2883a65d66270",
+    "tests/test_retail_renderer_world.cpp": "7aca02c2dea6b8f926127e6a1d2ea3bcf58a319b7cf58805d377ed1450c7d584"
+  },
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_world.exe",
+    "sha256": "b41b6f301e3c73420c891c308f325d64bd7a716b5b76ffb5328649b329283162",
+    "bytes": 3886592
+  },
+  "build_log": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\world-light-mutation-build-01.log",
+    "sha256": "cdfe92e9f3ca2b4ccaaf5e4c1db39ac358c9d42eff71e9a6dee9df6331c9c162",
+    "bytes": 43474
+  },
+  "configure_log": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\configure-01.log",
+    "sha256": "837efa18b45bd4852e4d17bf79ef89e998093dcff128161c613aa41405064376",
+    "bytes": 924
+  },
+  "run_log": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\world-light-mutation-run-01.log",
+    "sha256": "db89bb0b9c59bc03d5db229d87b83839c94902824d7c78b5180234538f52abca",
+    "bytes": 82
+  },
+  "run_argv": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_world.exe"
+  ],
+  "run_cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup",
+  "frames": 0,
+  "audio": "NO_ENDPOINT_OR_GAME_RUN",
+  "checks": [
+    "world prepend reverses creation order",
+    "allocation-free existing-owner refresh preserves identity and order",
+    "duplicate insertion still refused",
+    "nonfinite/kind-change/missing-ID update refuses without partial publication",
+    "foreign-thread refresh refuses",
+    "front-insertion allocation cut preserves owner list and activation",
+    "cleanup removes all fixture lights"
+  ],
+  "scope": "Native owner mutation boundary. ActualMKO ingestion, source activation groups, source per-frame rotation and real-light GPU are still unbound; no new ownership/credit."
+}

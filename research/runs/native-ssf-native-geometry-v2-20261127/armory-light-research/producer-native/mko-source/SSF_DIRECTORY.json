@@ -1,0 +1,4286 @@
+{
+  "pak": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\mkda.pak",
+    "sha256": "ff51cdff04e6487460ef3c3a1db309a68ced43e4c4bfd084fa965cb41c8c227a"
+  },
+  "member": {
+    "index": 0,
+    "name": "\\ps2dvd\\art\\armory.ssf",
+    "offset": 2048,
+    "size": 2928640,
+    "sha256": "0E91A4F4C5CFFC4FB4D41B1246B1756C961C1B77AFC76DC03442386251BC7FEB"
+  },
+  "sections": [
+    {
+      "index": 0,
+      "type": 1,
+      "offset": 2048,
+      "size": 2225408,
+      "name": "armory.sec",
+      "sha256": "6af77834fac7a8e6a3b66d2e8f0f07ce10be6ba1653657941f4be9c71fc16215",
+      "signature": "2043455304000000030000009101000053000000a604000000f5210006000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 6,
+          "offset": 2560,
+          "size": 1408,
+          "name": "ARMORY_COLLISION",
+          "sha256": "c300beef13140300b040bb3533562a23a9ffb2e3313552175d105c934ffa35b0",
+          "signature": "9a99993e00000000000000000000000008000000000000000000000000000000"
+        },
+        {
+          "index": 1,
+          "type": 4,
+          "offset": 3968,
+          "size": 977792,
+          "name": "BACKGROUND",
+          "sha256": "3c0441d1c9d0dcb200f0825891b3e372a9b5d191f2003375052894c95bc6de00",
+          "signature": "00000000290000001000000028eb0e00ffff0318010000000c000000ffff0318"
+        },
+        {
+          "index": 2,
+          "type": 4,
+          "offset": 981760,
+          "size": 18560,
+          "name": "ARMORY_ROCKS",
+          "sha256": "6beb67e68ca219db2be4953e6a2d07d8f019163cc96a7db657b3f1d2a788bc0e",
+          "signature": "2a0000002a000000100000000c480000ffff0318010000000c000000ffff0318"
+        },
+        {
+          "index": 3,
+          "type": 4,
+          "offset": 1000320,
+          "size": 37248,
+          "name": "ARMORY_BREAKABLECOLUMN_1",
+          "sha256": "0f3e2bdb0d70b8aaa78aa8f49e0b7c4f3f09ff1e1c2dfb504869a65b76ed7925",
+          "signature": "2b000000310000001000000045910000ffff0318010000000c000000ffff0318"
+        },
+        {
+          "index": 4,
+          "type": 4,
+          "offset": 1037568,
+          "size": 10496,
+          "name": "WEAPON",
+          "sha256": "594b25e6f8154fc759035a3889ca5c24505f9779cbc0fb2458201029998b9da2",
+          "signature": "320000003200000010000000cd280000ffff0318010000000c000000ffff0318"
+        },
+        {
+          "index": 5,
+          "type": 4,
+          "offset": 1048064,
+          "size": 7296,
+          "name": "WEAPON_TR",
+          "sha256": "62837758937c4fddd38aa49ceb6601815e961bd7b7471df162939ac28ef15c74",
+          "signature": "330000003300000010000000351c0000ffff0318010000000c000000ffff0318"
+        },
+        {
+          "index": 6,
+          "type": 4,
+          "offset": 1055360,
+          "size": 2560,
+          "name": "WEAPON_RF",
+          "sha256": "efe006c158597488693ccf32101e8bec3a357507569bc1af54169624db4ce111",
+          "signature": "34000000330000001000000079090000ffff0318010000000c000000ffff0318"
+        },
+        {
+          "index": 7,
+          "type": 2,
+          "offset": 1057920,
+          "size": 5888,
+          "name": "ARMORY_BLAST",
+          "sha256": "aa53295bc4cabfb1f2d4384aa922761f4638ffe63db5f59245a82ec27e7e82fb",
+          "signature": "000000000040000000400000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 8,
+          "type": 2,
+          "offset": 1063808,
+          "size": 5888,
+          "name": "ARMORY_EMBER",
+          "sha256": "1993e5f359f8408da1bcecadabd9da5a6fffb8f83566e588d782ec5a0de7ebcd",
+          "signature": "000000000040000000400000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 9,
+          "type": 2,
+          "offset": 1069696,
+          "size": 5888,
+          "name": "ARMORY_SMOKEPUFF",
+          "sha256": "870f4def477826f5867b00747d20033248c270f43477a02fc57b690885460ecc",
+          "signature": "000000000040000000400000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 10,
+          "type": 2,
+          "offset": 1075584,
+          "size": 2048,
+          "name": "ARMORY_LAVA_GLOP",
+          "sha256": "6298229538e1e5a1bb7d0336a618de417811ebb880c54326f744f0448169459b",
+          "signature": "000000000010000000100000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 11,
+          "type": 2,
+          "offset": 1077632,
+          "size": 2816,
+          "name": "ARMORY_HUTARO_GLOB",
+          "sha256": "6a3c23a9cf8d0196abca48f69f82cb2bb4486c2da5317661490efeb331ea0aa7",
+          "signature": "000000000020000000200000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 12,
+          "type": 2,
+          "offset": 1080448,
+          "size": 18176,
+          "name": "ARMORY_SMOKE",
+          "sha256": "b78a890d6108f66135f5c4f0ef571a3d82e2bf0fb13b5080e274864bd1ba5e4c",
+          "signature": "000000000080000000800000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 13,
+          "type": 2,
+          "offset": 1098624,
+          "size": 18176,
+          "name": "ARMORY_SKINNMEAT2",
+          "sha256": "3be4676d7f16fa87ba421c4945479fe7225f208e01bf52a0a97b27996c53b48f",
+          "signature": "000000000080000000800000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 14,
+          "type": 2,
+          "offset": 1116800,
+          "size": 67328,
+          "name": "ARMORY_MEATPIECE_PFX",
+          "sha256": "7d59d159323259a3996fac3113afa46455f7285a88dc1cd12802b7213f4ab50f",
+          "signature": "000000000000010000000100000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 15,
+          "type": 2,
+          "offset": 1184128,
+          "size": 5888,
+          "name": "ARMORY_BLEED",
+          "sha256": "e05f733e94c75cc91a85dde693414ad771e9adc170246b5ad394d4c12319d180",
+          "signature": "000000000040000000400000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 16,
+          "type": 2,
+          "offset": 1190016,
+          "size": 67328,
+          "name": "ARMORY_BEETLEBRICK_SHARD01",
+          "sha256": "ca3fcea212648c8f2f85ca3617583cb2186d6ae53e59f4fab11322030b96b82f",
+          "signature": "000000000000010000000100000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 17,
+          "type": 2,
+          "offset": 1257344,
+          "size": 18176,
+          "name": "ARMORY_BLOODSPLAT",
+          "sha256": "8d0658045e14b8625071c3b1f497d4d5b79759e9811e1261a8b0a61abc50f6b3",
+          "signature": "000000000080000000800000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 18,
+          "type": 2,
+          "offset": 1275520,
+          "size": 640,
+          "name": "JNY_WINDOW01",
+          "sha256": "b3cc16185699f47f8d6991b4eab9b3c185c324467215795ed32948afbaea43a9",
+          "signature": "000000000004000000040000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 19,
+          "type": 2,
+          "offset": 1276160,
+          "size": 896,
+          "name": "JNY_WINDOW02",
+          "sha256": "5d6db8617989223608dbf652ec9f51e3d4b926a06783293e001a5e1e491f2ab7",
+          "signature": "000000000010000000040000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 20,
+          "type": 2,
+          "offset": 1277056,
+          "size": 640,
+          "name": "JNY_WINDOW03",
+          "sha256": "21b2c6be726c744c9c4d3b82449f76e3d97e1c71eb1780b3afcc9eb2ace9e442",
+          "signature": "000000000004000000040000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 21,
+          "type": 2,
+          "offset": 1277696,
+          "size": 896,
+          "name": "JNY_WINDOW04",
+          "sha256": "458b10d4cd3b20d23d2e60990d9e1257b91d6be3335c661e96a0d5bd74da1e2c",
+          "signature": "000000000004000000100000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 22,
+          "type": 2,
+          "offset": 1278592,
+          "size": 1664,
+          "name": "JNY_WINDOW05",
+          "sha256": "eff3fe9e68f645310f43afebd5f846d9f178113ab6773b73397ca1b9824d8a63",
+          "signature": "000000000010000000100000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 23,
+          "type": 2,
+          "offset": 1280256,
+          "size": 896,
+          "name": "JNY_WINDOW06",
+          "sha256": "ab34e06edce345cf9a6c9f6f26229c8a451fea34df49eccf55e771e2bb31f72e",
+          "signature": "000000000004000000100000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 24,
+          "type": 2,
+          "offset": 1281152,
+          "size": 640,
+          "name": "JNY_WINDOW07",
+          "sha256": "92010e8f808bf7e706de0e5a512d0536cff2268766cfe32b32f318b32532e123",
+          "signature": "000000000004000000040000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 25,
+          "type": 2,
+          "offset": 1281792,
+          "size": 896,
+          "name": "JNY_WINDOW08",
+          "sha256": "86f5dcd53a37aa6da61fa6bff16c556247afe477f77b227bf654f36be5e7f46c",
+          "signature": "000000000010000000040000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 26,
+          "type": 2,
+          "offset": 1282688,
+          "size": 640,
+          "name": "JNY_WINDOW09",
+          "sha256": "7ffbba9bfdade8871d57432448772b8df1e77ca273281505b94c70aa4dc87636",
+          "signature": "000000000004000000040000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 27,
+          "type": 2,
+          "offset": 1283328,
+          "size": 5888,
+          "name": "MAP_BUTTON",
+          "sha256": "69414b440ba56a4e70996a38257e44fd9a0c2ef9f9c9f19ec43086e9292acd67",
+          "signature": "000000000080000000200000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 28,
+          "type": 2,
+          "offset": 1289216,
+          "size": 3840,
+          "name": "OK_BUTTON",
+          "sha256": "0a356ecd0ee892b471e546aeea67c4fdc1a71bdd52b0a5e7b1789028fb5f9c98",
+          "signature": "000000000040000000200000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 29,
+          "type": 2,
+          "offset": 1293056,
+          "size": 5888,
+          "name": "BUTTONCANCEL",
+          "sha256": "0af5902c006e181192fb2d9e1d70a478dc0a1d394e0887f527d11bc90a78bb2e",
+          "signature": "000000000080000000200000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 30,
+          "type": 2,
+          "offset": 1298944,
+          "size": 9984,
+          "name": "RETURN_BUTTON",
+          "sha256": "100181699382692f5576d774d1cdf508f121de58db97769429cd03c03c79200f",
+          "signature": "000000000000010000200000000100000008000000ffff031850533200011100"
+        },
+        {
+          "index": 31,
+          "type": 3,
+          "offset": 1308928,
+          "size": 5888,
+          "name": "ARMORY_000",
+          "sha256": "5ce29e0d098bddc9cf7da8e5d8dd6f56ea763abedf02aa53c38e2fc5db377a62",
+          "signature": "000000000b415f666972655f70685f4140000000400000000100000008000000"
+        },
+        {
+          "index": 32,
+          "type": 3,
+          "offset": 1314816,
+          "size": 18176,
+          "name": "ARMORY_001",
+          "sha256": "a0b940313edd37402b059c689faf2abaf831cd23c01c7eb5d352150e0002c267",
+          "signature": "0000000006415f6c61766180000000800000000100000008000000ffff031850"
+        },
+        {
+          "index": 33,
+          "type": 3,
+          "offset": 1332992,
+          "size": 5888,
+          "name": "ARMORY_002",
+          "sha256": "2c2d0724d52d07c0627e5730ddfff8756e4019e24f55b2c2be12c30b046f7993",
+          "signature": "0000000007415f737465616d40000000400000000100000008000000ffff0318"
+        },
+        {
+          "index": 34,
+          "type": 3,
+          "offset": 1338880,
+          "size": 18176,
+          "name": "ARMORY_003",
+          "sha256": "3b8c323de97b73dcabb5f894fc6ef2e0031709ed3dbacd9e79f72d69ec418d88",
+          "signature": "0000000010415f4d6f74655f456467655f646565708000000080000000010000"
+        },
+        {
+          "index": 35,
+          "type": 3,
+          "offset": 1357056,
+          "size": 18176,
+          "name": "ARMORY_004",
+          "sha256": "0331d6d11cf877b73ba8475740a3dd4b7914947c23dc721a9ebf6bdc9c116804",
+          "signature": "0000000009415f5661744641434580000000800000000100000008000000ffff"
+        },
+        {
+          "index": 36,
+          "type": 3,
+          "offset": 1375232,
+          "size": 9984,
+          "name": "ARMORY_005",
+          "sha256": "52dbb27ae891426f6ff2399f07122251672e2205fd5de0eb97c7d39e72fe403d",
+          "signature": "000000000e415f4d6f74655f456467655f565380000000400000000100000008"
+        },
+        {
+          "index": 37,
+          "type": 3,
+          "offset": 1385216,
+          "size": 18176,
+          "name": "ARMORY_006",
+          "sha256": "92b21bbe497fd8acd603cf2b59de84e5fbc026f76b2e7330bfc6c39edfa24ec0",
+          "signature": "0000000009415f4d6574616c5f3180000000800000000100000008000000ffff"
+        },
+        {
+          "index": 38,
+          "type": 3,
+          "offset": 1403392,
+          "size": 2816,
+          "name": "ARMORY_007",
+          "sha256": "6f2f203f8594674333af6e87ef5d87200ee5e152802fa1e7a66667832369f402",
+          "signature": "000000000a7a6f6e655f677265656e20000000200000000100000008000000ff"
+        },
+        {
+          "index": 39,
+          "type": 3,
+          "offset": 1406208,
+          "size": 5888,
+          "name": "ARMORY_008",
+          "sha256": "ca55ad30fccbd7d4296735785fbfb6a108d8bf358b5e24755887009f25e694ec",
+          "signature": "000000000e415f77616c6c5f4675726e61636540000000400000000100000008"
+        },
+        {
+          "index": 40,
+          "type": 3,
+          "offset": 1412096,
+          "size": 18176,
+          "name": "ARMORY_009",
+          "sha256": "8dc72f9cc1cb463923b6e1594f8b76a4e97debec5c27d6cd0286c66aa9c85ebf",
+          "signature": "0000000007415f427269636b80000000800000000100000008000000ffff0318"
+        },
+        {
+          "index": 41,
+          "type": 3,
+          "offset": 1430272,
+          "size": 9984,
+          "name": "ARMORY_010",
+          "sha256": "b3181f42306c5b5e44856807db9939cafcc7062e29382365e19cebf402901f45",
+          "signature": "000000000b415f4152434873746f6e6580000000400000000100000008000000"
+        },
+        {
+          "index": 42,
+          "type": 3,
+          "offset": 1440256,
+          "size": 18176,
+          "name": "ARMORY_011",
+          "sha256": "ad3a1847f9009eb53d1da68ea3427d53f2da42cbfeff14aa034aa9f9d8b41e0e",
+          "signature": "0000000006415f77616c6c80000000800000000100000008000000ffff031850"
+        },
+        {
+          "index": 43,
+          "type": 3,
+          "offset": 1458432,
+          "size": 18176,
+          "name": "ARMORY_012",
+          "sha256": "7140bf7fd814970803d45fadae1aa98da1d48179fe84980619e5307d01313a48",
+          "signature": "000000000a415f77616c6c5f546f7080000000800000000100000008000000ff"
+        },
+        {
+          "index": 44,
+          "type": 3,
+          "offset": 1476608,
+          "size": 5888,
+          "name": "ARMORY_013",
+          "sha256": "c931cf06bb28411db37992b62254f14e7849f5459f85bafc348b803390ff64c4",
+          "signature": "000000000c415f737465656c447261696e400000004000000001000000080000"
+        },
+        {
+          "index": 45,
+          "type": 3,
+          "offset": 1482496,
+          "size": 18176,
+          "name": "ARMORY_014",
+          "sha256": "5f3cfc2a8551697bb27b652f13fc5eff797b578a67ad65bae1bab03e1543b61d",
+          "signature": "000000000b415f477265795f54696c6580000000800000000100000008000000"
+        },
+        {
+          "index": 46,
+          "type": 3,
+          "offset": 1500672,
+          "size": 18176,
+          "name": "ARMORY_015",
+          "sha256": "92627715a48b0b082561eff5d984df26acdb4a00674da9569ee44a5e4a3a060e",
+          "signature": "000000000d415f67656e657261746f7230318000000080000000010000000800"
+        },
+        {
+          "index": 47,
+          "type": 3,
+          "offset": 1518848,
+          "size": 18176,
+          "name": "ARMORY_016",
+          "sha256": "d8f85f894209e93879038fcbf96f4cd88c2c41d7598e407c63d60591110b7e6f",
+          "signature": "0000000010415f434f4c554d4e5f572d6772696d658000000080000000010000"
+        },
+        {
+          "index": 48,
+          "type": 3,
+          "offset": 1537024,
+          "size": 9984,
+          "name": "ARMORY_017",
+          "sha256": "919b4ee46c64699f83ea45bd9fff69c80937632f69d0e16a8b6dca4596e7da9f",
+          "signature": "000000000c415f4d6574616c5f4245414d800000004000000001000000080000"
+        },
+        {
+          "index": 49,
+          "type": 3,
+          "offset": 1547008,
+          "size": 18176,
+          "name": "ARMORY_018",
+          "sha256": "8481ea337740fb2a2c080de1d5b1c69e38626ac12af0ac5ea168cc40d40c5a1d",
+          "signature": "000000000d415f666c6f6f725f67726174658000000080000000010000000800"
+        },
+        {
+          "index": 50,
+          "type": 3,
+          "offset": 1565184,
+          "size": 9984,
+          "name": "ARMORY_019",
+          "sha256": "14dc04c7b3719764b4f2926f1648a3d8e25a3ae4c3d108dd6b608229ada3989d",
+          "signature": "000000000d415f4d6574616c5f6172656e618000000040000000010000000800"
+        },
+        {
+          "index": 51,
+          "type": 3,
+          "offset": 1575168,
+          "size": 18176,
+          "name": "ARMORY_020",
+          "sha256": "c32f0a718aed1fca2877613dab57d01ddc4a18d80fb0c82bf900ead7e16fe189",
+          "signature": "0000000008415f486f7070657280000000800000000100000008000000ffff03"
+        },
+        {
+          "index": 52,
+          "type": 3,
+          "offset": 1593344,
+          "size": 18176,
+          "name": "ARMORY_021",
+          "sha256": "d70f2e836bbd974f1fa7b57abf378634c14879522f4011f4d642b418060c3d39",
+          "signature": "0000000006415f4761746580000000800000000100000008000000ffff031850"
+        },
+        {
+          "index": 53,
+          "type": 3,
+          "offset": 1611520,
+          "size": 18176,
+          "name": "ARMORY_022",
+          "sha256": "fe679ad24ef71b8c757e0746096cf119ef4d4348b6cfa396a46b189ca2300120",
+          "signature": "0000000006415f706f737480000000800000000100000008000000ffff031850"
+        },
+        {
+          "index": 54,
+          "type": 3,
+          "offset": 1629696,
+          "size": 67328,
+          "name": "ARMORY_023",
+          "sha256": "0cf047b3a9275eb6fa8aa6560c4ea3b599d38b6a861900573e9aa7203394540f",
+          "signature": "000000000d415f73746f6e655f666c6f6f720001000000010000010000000800"
+        },
+        {
+          "index": 55,
+          "type": 3,
+          "offset": 1697024,
+          "size": 9984,
+          "name": "ARMORY_024",
+          "sha256": "a3f922f2b538984381e00675ba25b35d3a2259614c02e1d8eddcc88c44f6dd5f",
+          "signature": "0000000011415f4d6574616c5f4245414d5f676c6f7780000000400000000100"
+        },
+        {
+          "index": 56,
+          "type": 3,
+          "offset": 1707008,
+          "size": 18176,
+          "name": "ARMORY_025",
+          "sha256": "73c27f0ea7b08b09c15f474ef2488a4de7fb47855dc7e132ca438ffa3d4f63ba",
+          "signature": "000000000e415f436f6c756d6e5f536b756c6c80000000800000000100000008"
+        },
+        {
+          "index": 57,
+          "type": 3,
+          "offset": 1725184,
+          "size": 18176,
+          "name": "ARMORY_026",
+          "sha256": "10552c92c8e7012e41d04f357f5a49e11fd0b6efad7e179b5b273c6c13fc4267",
+          "signature": "0000000009415f6365696c696e6780000000800000000100000008000000ffff"
+        },
+        {
+          "index": 58,
+          "type": 3,
+          "offset": 1743360,
+          "size": 67328,
+          "name": "ARMORY_027",
+          "sha256": "1f708446dde6399bb426dc9b82a36b4f64f73aa437c80e2db642399fefefe9a1",
+          "signature": "000000000c415f73746f6e655f70617468000100000001000001000000080000"
+        },
+        {
+          "index": 59,
+          "type": 3,
+          "offset": 1810688,
+          "size": 67328,
+          "name": "ARMORY_028",
+          "sha256": "274f3cfa23ce18fecfcf72d1752baed29a294da57c89bd7d3f8fe9c1a277bdda",
+          "signature": "0000000006415f6c6f676f00010000000100000100000008000000ffff031850"
+        },
+        {
+          "index": 60,
+          "type": 3,
+          "offset": 1878016,
+          "size": 18176,
+          "name": "ARMORY_029",
+          "sha256": "e2634cd54217856ffa4f020086442eecbaae8bcd32263213948a0a77a08d1d7b",
+          "signature": "000000000e61725f736b756c6c5f626c6f636b80000000800000000100000008"
+        },
+        {
+          "index": 61,
+          "type": 3,
+          "offset": 1896192,
+          "size": 5888,
+          "name": "ARMORY_030",
+          "sha256": "98ed00e922812874a54db11a1bec048c2af9911d92e02fd5bc8cec9b68d67588",
+          "signature": "0000000007415f726f636b7340000000400000000100000008000000ffff0318"
+        },
+        {
+          "index": 62,
+          "type": 3,
+          "offset": 1902080,
+          "size": 18176,
+          "name": "ARMORY_031",
+          "sha256": "c0a257b80f137e47228d366e59fae7f62eed66839e6a3cff7c15658e99b7c78e",
+          "signature": "000000000e415f636f6c756d6e66696c6c657280000000800000000100000008"
+        },
+        {
+          "index": 63,
+          "type": 3,
+          "offset": 1920256,
+          "size": 5888,
+          "name": "ARMORY_032",
+          "sha256": "adc2a60ee0c39838475347373b6835669473780b1d63deca3be4a681aa2121fa",
+          "signature": "00000000085a6f6e655f72656440000000400000000100000008000000ffff03"
+        },
+        {
+          "index": 64,
+          "type": 3,
+          "offset": 1926144,
+          "size": 3840,
+          "name": "ARMORY_033",
+          "sha256": "723ca2dfd35e3fbd1a709dd409057b9417d4641861717b03a5a91524eac478a9",
+          "signature": "0000000007415f636861696e80000000100000000100000008000000ffff0318"
+        },
+        {
+          "index": 65,
+          "type": 3,
+          "offset": 1929984,
+          "size": 18176,
+          "name": "ARMORY_034",
+          "sha256": "5e19f9afb1a4715baa2369d7979cc54e6eb9b12b81a32deedb24faceaaedba93",
+          "signature": "000000000d41726d6f72795f68616d6d65728000000080000000010000000800"
+        },
+        {
+          "index": 66,
+          "type": 3,
+          "offset": 1948160,
+          "size": 2816,
+          "name": "ARMORY_035",
+          "sha256": "0fd69802b60459a4bc802b53d7dd2e1c1b9af392585c1e4bcb815c606e0b5f83",
+          "signature": "0000000007415f736861667420000000200000000100000008000000ffff0318"
+        },
+        {
+          "index": 67,
+          "type": 3,
+          "offset": 1950976,
+          "size": 18176,
+          "name": "ARMORY_036",
+          "sha256": "192521078b9aa1ef6dcb5e4d09be09ee8b456d695fa28a040fc95ed35046012d",
+          "signature": "000000000c415f70696769726f6e5f5556800000008000000001000000080000"
+        },
+        {
+          "index": 68,
+          "type": 3,
+          "offset": 1969152,
+          "size": 18176,
+          "name": "ARMORY_037",
+          "sha256": "4e5d2f122f603288c215f3e451502f771e2e2173f21411ddf13d417bf36106e8",
+          "signature": "0000000008415f726f6c6c657280000000800000000100000008000000ffff03"
+        },
+        {
+          "index": 69,
+          "type": 3,
+          "offset": 1987328,
+          "size": 18176,
+          "name": "ARMORY_038",
+          "sha256": "3ab31447ea254cff32bd43870734f8d5b7a86c7e4b0f4fbc4673861ee9d5a458",
+          "signature": "0000000006415f62656c7480000000800000000100000008000000ffff031850"
+        },
+        {
+          "index": 70,
+          "type": 3,
+          "offset": 2005504,
+          "size": 18176,
+          "name": "ARMORY_039",
+          "sha256": "3906023b736bc067ac936e84dc49bfe884d3ce58c0cfc902e6c43d9c24acab15",
+          "signature": "0000000009415f70696769726f6e80000000800000000100000008000000ffff"
+        },
+        {
+          "index": 71,
+          "type": 3,
+          "offset": 2023680,
+          "size": 18176,
+          "name": "ARMORY_040",
+          "sha256": "32efd20ab65c27d1c7cf61702e7f8d573e15e4aad05615dc223aa0c08ffc8b19",
+          "signature": "000000000e415f636f6e7665796f7262656c7480000000800000000100000008"
+        },
+        {
+          "index": 72,
+          "type": 3,
+          "offset": 2041856,
+          "size": 34560,
+          "name": "ARMORY_041",
+          "sha256": "cb81c2357c534e1204d87e50920183b4b11d9dad192baf4866cdb1ed0741b02b",
+          "signature": "000000000a726f6c6c65725f67757980000000000100000100000008000000ff"
+        },
+        {
+          "index": 73,
+          "type": 3,
+          "offset": 2076416,
+          "size": 5888,
+          "name": "ARMORY_SMALL_PEBBLES_000",
+          "sha256": "67ed4910da284034b1aef8456f157016ab9658eabd6fcbf2b1595b741733784c",
+          "signature": "0000000007415f726f636b7340000000400000000100000008000000ffff0318"
+        },
+        {
+          "index": 74,
+          "type": 3,
+          "offset": 2082304,
+          "size": 18176,
+          "name": "ARMORY_BREAKABLECOLUMN_1_000",
+          "sha256": "311027e02fc72d59b76447e20eceb8438cbeb50e379c775b8d10569b8c78bc69",
+          "signature": "0000000010415f434f4c554d4e5f572d6772696d658000000080000000010000"
+        },
+        {
+          "index": 75,
+          "type": 3,
+          "offset": 2100480,
+          "size": 5888,
+          "name": "ARMORY_BREAKABLECOLUMN_1_001",
+          "sha256": "0db8e322381a8df6428874c3966e8cb6888ccce8f9da22ce810078f92d801e59",
+          "signature": "0000000007415f726f636b7340000000400000000100000008000000ffff0318"
+        },
+        {
+          "index": 76,
+          "type": 3,
+          "offset": 2106368,
+          "size": 9984,
+          "name": "ARMORY_BREAKABLECOLUMN_1_002",
+          "sha256": "6c9d894294299f2779d3304121f12579d6eef237960d01cd7467fd1109717ddb",
+          "signature": "000000000c415f4d6574616c5f4245414d800000004000000001000000080000"
+        },
+        {
+          "index": 77,
+          "type": 3,
+          "offset": 2116352,
+          "size": 18176,
+          "name": "ARMORY_BREAKABLECOLUMN_1_003",
+          "sha256": "f24cfd5a479aac5ee509ac4e0a4f1a3d4ef7dff1064354d7d4b6df01b9cd24de",
+          "signature": "0000000009415f4d6574616c5f3180000000800000000100000008000000ffff"
+        },
+        {
+          "index": 78,
+          "type": 3,
+          "offset": 2134528,
+          "size": 18176,
+          "name": "ARMORY_BREAKABLECOLUMN_1_004",
+          "sha256": "bcc1b5109401292959d0c21e9056cc4df6a1100ed52c9e9b3c975d7b8edf70e1",
+          "signature": "000000000e61725f736b756c6c5f626c6f636b80000000800000000100000008"
+        },
+        {
+          "index": 79,
+          "type": 3,
+          "offset": 2152704,
+          "size": 18176,
+          "name": "ARMORY_BREAKABLECOLUMN_1_005",
+          "sha256": "30e78e3f248be7e20ef95b9e387b715bf0b96c1052d78e90bf31c312487ef252",
+          "signature": "0000000009415f70696769726f6e80000000800000000100000008000000ffff"
+        },
+        {
+          "index": 80,
+          "type": 3,
+          "offset": 2170880,
+          "size": 18176,
+          "name": "ARMORY_BREAKABLECOLUMN_1_006",
+          "sha256": "00cfb209ec5c576bac97f7322eba6d4c47d603b248f53b9efcfceabbf30cf654",
+          "signature": "000000000e415f436f6c756d6e5f536b756c6c80000000800000000100000008"
+        },
+        {
+          "index": 81,
+          "type": 3,
+          "offset": 2189056,
+          "size": 18176,
+          "name": "ARMORY_ARMORY_HAMMER_000",
+          "sha256": "c0aee7ec6a2c1b0aac16677551dd082f2e9600c94e32f77623c66fa19ff8be75",
+          "signature": "000000000d41726d6f72795f68616d6d65728000000080000000010000000800"
+        },
+        {
+          "index": 82,
+          "type": 3,
+          "offset": 2207232,
+          "size": 18176,
+          "name": "ARMORY_ARMORY_HAMMER_TR_000",
+          "sha256": "d152de0445ffa04d1cb9f2ec40acdeb076c59e0b2259f47ac1e3b446849853c6",
+          "signature": "000000000c68616d6d65725f747261696c800000008000000001000000080000"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type": 2,
+      "offset": 2228224,
+      "size": 50528,
+      "name": "armory.mko",
+      "sha256": "ef477b4b6b375d98f91cbded1dd67213cf7b7c866de16c2d754c74f4a0281c44",
+      "signature": "2c000000cc9b0000480c00009c040000340100001d0000003b000000f80a0000",
+      "is_sec": false
+    },
+    {
+      "index": 2,
+      "type": 2,
+      "offset": 2279424,
+      "size": 25536,
+      "name": "armory_fx.mko",
+      "sha256": "0f458f4c92f275c997c8343385619afafc6d7686ec6163477b49653400128163",
+      "signature": "39000000303100005c11000030070000480000005b0000005b000000b4080000",
+      "is_sec": false
+    },
+    {
+      "index": 3,
+      "type": 2,
+      "offset": 2306048,
+      "size": 24928,
+      "name": "armory_hammer.mko",
+      "sha256": "b0739576066150d82628a6e03bd4f98afcdf1f5c884deb5c363ed301e1168d4f",
+      "signature": "3d0000007c2a0000940d000028030000200100003a00000044000000e4160000",
+      "is_sec": false
+    },
+    {
+      "index": 4,
+      "type": 2,
+      "offset": 2332672,
+      "size": 16128,
+      "name": "konquest_strings_eng.mko",
+      "sha256": "4694b71a2f4f2aa9e22e5ce4523aa0eac19f0747c057bfc2a3586822bdefe509",
+      "signature": "00000000000000000c000000903400000800000001000000010000000c050000",
+      "is_sec": false
+    },
+    {
+      "index": 5,
+      "type": 2,
+      "offset": 2349056,
+      "size": 17760,
+      "name": "konquest_strings_spa.mko",
+      "sha256": "77a5ff649c781f16b658a2441d2f102b866ef5340be5abcdaa3a6d32bda11044",
+      "signature": "00000000000000000c000000fc3a00000800000001000000010000000c050000",
+      "is_sec": false
+    },
+    {
+      "index": 6,
+      "type": 2,
+      "offset": 2367488,
+      "size": 18688,
+      "name": "konquest_strings_ger.mko",
+      "sha256": "91c6ac9c3f5df0f49d32c93b48bd49470540d77b14273a734aec84ae353acd1b",
+      "signature": "00000000000000000c000000803e00000800000001000000010000000c050000",
+      "is_sec": false
+    },
+    {
+      "index": 7,
+      "type": 2,
+      "offset": 2387968,
+      "size": 17440,
+      "name": "konquest_strings_fre.mko",
+      "sha256": "cafefc03c78b2c85932432841febb149323d82b8ca18a4245e3cd56164dbf02c",
+      "signature": "00000000000000000c000000b03900000800000001000000010000000c050000",
+      "is_sec": false
+    },
+    {
+      "index": 8,
+      "type": 2,
+      "offset": 2406400,
+      "size": 17792,
+      "name": "konquest_strings_ita.mko",
+      "sha256": "b7786a88be965ccafe50f90d6187f43455d56b6dd84f828e6135202da1087395",
+      "signature": "00000000000000000c0000001c3b00000800000001000000010000000c050000",
+      "is_sec": false
+    },
+    {
+      "index": 9,
+      "type": 1,
+      "offset": 2424832,
+      "size": 1408,
+      "name": "Armory_intro_2_art.sec",
+      "sha256": "f3ff37071a41fed5ee144a29aac324cce14816470fbf28a326f771172d958e72",
+      "signature": "2043455304000000030000000412000001000000130000000005000007000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 7,
+          "offset": 128,
+          "size": 1204,
+          "name": "ARMORY_INTRO_2_NSB",
+          "sha256": "b96a5069efbd3202acd4ece17772173fa4273e1b94a07be0d2b257f8cf72396e",
+          "signature": "beba01c00c000000b404000002000000010000001c0000002c000000bbd43255"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type": 1,
+      "offset": 2426880,
+      "size": 1664,
+      "name": "armory_pillar_art.sec",
+      "sha256": "fbdafc0fcbe8db57cb681cfd062572e5af3818dab29ad975cbdb160e3eb12426",
+      "signature": "204345530400000003000000fb11000001000000120000008006000007000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 7,
+          "offset": 128,
+          "size": 1520,
+          "name": "ARMORY_PILLAR_NSB",
+          "sha256": "f8025a193889adeb9df4ac733324977f299ea7e8cbae52b7e6481ab364804ee7",
+          "signature": "beba01c00c000000f005000004000000010000001c0000003c00000043ee37b5"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "type": 1,
+      "offset": 2428928,
+      "size": 1664,
+      "name": "armory_pillar_2_art.sec",
+      "sha256": "b97592527583b4462849eeffd1fe9fbe6570caf866a70744bc4f23fd9744d47e",
+      "signature": "204345530400000003000000ff11000001000000140000008006000007000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 7,
+          "offset": 128,
+          "size": 1512,
+          "name": "ARMORY_PILLAR_2_NSB",
+          "sha256": "2e40ceea52ba94f5f94b3ddafed3384ca7c3c41b7b1ce665663b7e4e37259ba4",
+          "signature": "beba01c00c000000e805000004000000010000001c0000003c00000043ee37b5"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "type": 1,
+      "offset": 2430976,
+      "size": 1664,
+      "name": "armory_pillar_3_art.sec",
+      "sha256": "a1466f6ecff5f96ee93c8eaead3a0f7a4de8b86918eeecb89e2bb8daae241268",
+      "signature": "2043455304000000030000000112000001000000140000008006000007000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 7,
+          "offset": 128,
+          "size": 1512,
+          "name": "ARMORY_PILLAR_3_NSB",
+          "sha256": "3882fd10d30068f09f10ee54745d0ace9ff409befd8b532ec756b300e34b0745",
+          "signature": "beba01c00c000000e805000004000000010000001c0000003c00000043ee37b5"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "type": 1,
+      "offset": 2433024,
+      "size": 1792,
+      "name": "armory_pillar_4_art.sec",
+      "sha256": "e87e88632840ed98eded08e7663c83382997e32da6092e649c07d478867391b2",
+      "signature": "2043455304000000030000000312000001000000140000000007000007000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 7,
+          "offset": 128,
+          "size": 1608,
+          "name": "ARMORY_PILLAR_4_NSB",
+          "sha256": "f930a61fbb0644c89aa3c3d7343d98649390819be1c6607b1b9f3e749db6e87b",
+          "signature": "beba01c00c0000004806000004000000010000001c0000003c00000043ee37b5"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "type": 1,
+      "offset": 2435072,
+      "size": 8448,
+      "name": "Armory_fatality_art.sec",
+      "sha256": "fb38b3f1cbbfcd46fd057e73c11ba172141149fb5f4487dc054c102d85e858b7",
+      "signature": "204345530400000003000000fd11000002000000280000000021000007000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 7,
+          "offset": 128,
+          "size": 8248,
+          "name": "ARMORY_FATALITY_NSB",
+          "sha256": "196d28256fdfe50b92660887ad3f0b874f4c8725d87f916db13f178f134b0530",
+          "signature": "beba01c00c0000003820000006000000010000001c0000004c000000bbd43255"
+        },
+        {
+          "index": 1,
+          "type": 7,
+          "offset": 8376,
+          "size": 32,
+          "name": "ARMORY_FATALITY_SND",
+          "sha256": "45d623c3336d0f14024a22724e6a7315679b49ea152b3e2f313c8c625c00c68e",
+          "signature": "221909001e190900fb180900111909007a19b6007b19b6007c19b6007d19b600"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "type": 3,
+      "offset": 2445312,
+      "size": 62080,
+      "name": "armory_anims.sec",
+      "sha256": "032fc76af3bc5c8cfcef69b4b312e85f61d68bb6d332b6609e0e140491ca8abb",
+      "signature": "2043455304000000030000006c03000023000000a902000080f2000005000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 5,
+          "offset": 1272,
+          "size": 7800,
+          "name": "BGND_ANI_1__GN_AERIAL_2B_LOOP",
+          "sha256": "1c8d6876b281d7844f2184f6ebf50d5e85a9dd1e96db89abc1b627c5c87358a7",
+          "signature": "4d4b410b474e5f61657269616c5f32625f6c6f6f702e6d00680000001c000000"
+        },
+        {
+          "index": 1,
+          "type": 5,
+          "offset": 9072,
+          "size": 2504,
+          "name": "BGND_ANI_2__R_AIR_ROTATE_LOOP_2",
+          "sha256": "7d8175086e7794a35b2263fffcc20dc586088178d2e626ac626fbec3436d8f8d",
+          "signature": "4d4b410b525f6169725f726f746174655f6c6f6f705f3200200000001d000000"
+        },
+        {
+          "index": 2,
+          "type": 5,
+          "offset": 11576,
+          "size": 50400,
+          "name": "BGND_ANI_3__BF_ARMORY_1",
+          "sha256": "0b9814e46f07594356070bd76ab66b1e7a59dcc9617c970ae9ab9ba848e312da",
+          "signature": "4d4b410b42465f41726d6f72795f312e6d6b610000000000d80100001c000000"
+        },
+        {
+          "index": 3,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_4__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 4,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 5,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_6__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 6,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_7__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 7,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_8__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 8,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_9__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 9,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_10__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 10,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_11__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 11,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_12__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 12,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_13__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 13,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_14__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 14,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_15__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 15,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_16__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 16,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_17__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 17,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_18__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 18,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_19__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 19,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_20__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 20,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_21__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 21,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_22__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 22,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_23__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 23,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_24__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 24,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_25__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 25,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_26__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 26,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_27__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 27,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_28__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 28,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_29__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 29,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_ANI_30__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 30,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_INTRO_ANI_1__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 31,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_INTRO_ANI_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 32,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_INTRO_ANI_3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 33,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_INTRO_ANI_4__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 34,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BGND_INTRO_ANI_5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "type": 3,
+      "offset": 2508800,
+      "size": 278400,
+      "name": "armory_hammer_anims.sec",
+      "sha256": "a5469bb4733e7938a8da008daeab7bda8fca2f4f1b19fb686de3deaf0c913b0f",
+      "signature": "204345530400000003000000be02000098000000810d0000803f040005000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 5,
+          "offset": 5920,
+          "size": 6436,
+          "name": "STANCE__TH_STANCE_2",
+          "sha256": "ffada3be60f663f78031a3d792b1c37f854e4dcea44037ccd58c96684bb9687c",
+          "signature": "4d4b410b54485f7374616e63655f322e6d6b610000000000680000001e000000"
+        },
+        {
+          "index": 1,
+          "type": 5,
+          "offset": 12356,
+          "size": 3836,
+          "name": "STEP_FORWARD__TH_STEPFORWARD_2",
+          "sha256": "991ac220973ec9479d5471f0f27b589905fd4fe1e41bbbdaef2806fd030ad18e",
+          "signature": "4d4b410b54485f73746570666f72776172645f322e6d6b00190000001d000000"
+        },
+        {
+          "index": 2,
+          "type": 5,
+          "offset": 16192,
+          "size": 3828,
+          "name": "STEP_BACKWARD__TH_STEPBACKWARD_2",
+          "sha256": "fbb3cdea61b5394b1bace4569431802c5c9a805b8df14dfb02de58618228057c",
+          "signature": "4d4b410b54485f737465706261636b776172645f322e6d00190000001d000000"
+        },
+        {
+          "index": 3,
+          "type": 5,
+          "offset": 20020,
+          "size": 4028,
+          "name": "STEP_LEFT__TH_STEPLEFT_2",
+          "sha256": "946be731f4d8c4a7f943ab0139ae5db6d51ed7e29e4c9af0008885f213b62648",
+          "signature": "4d4b410b54485f737465706c6566745f322e6d6b61000000190000001d000000"
+        },
+        {
+          "index": 4,
+          "type": 5,
+          "offset": 24048,
+          "size": 3988,
+          "name": "STEP_RIGHT__TH_STEPRIGHT_2",
+          "sha256": "f218dfba350f3ce4c24f436239b930bdf8d18acfc6389f491baf51d3b0568f52",
+          "signature": "4d4b410b54485f7374657072696768745f322e6d6b610000190000001d000000"
+        },
+        {
+          "index": 5,
+          "type": 5,
+          "offset": 28036,
+          "size": 3628,
+          "name": "WALK_FORWARD__TH_WALKFORWARD_2",
+          "sha256": "9ab74e598f912d1b549281c708dc4a39befb4fd2b6e57331a4ab3ac3706d0de1",
+          "signature": "4d4b410b54485f77616c6b666f72776172645f322e6d6b00280000001d000000"
+        },
+        {
+          "index": 6,
+          "type": 5,
+          "offset": 31664,
+          "size": 3532,
+          "name": "WALK_BACKWARD__TH_WALKBACKWARD_2",
+          "sha256": "536708d36774109d7bcd946ca3c3ce20ab70e2ffa2367e845d54fa8028dc5fe0",
+          "signature": "4d4b410b54485f77616c6b6261636b776172645f322e6d00280000001d000000"
+        },
+        {
+          "index": 7,
+          "type": 5,
+          "offset": 35196,
+          "size": 3812,
+          "name": "WALK_LEFT__TH_WALKLEFT_2",
+          "sha256": "5014d819ed807e8dd0da80386710c749ec3347d63ec9a59d3e2fac616703f640",
+          "signature": "4d4b410b54485f77616c6b6c6566745f322e6d6b61000000280000001d000000"
+        },
+        {
+          "index": 8,
+          "type": 5,
+          "offset": 39008,
+          "size": 3708,
+          "name": "WALK_RIGHT__TH_WALKRIGHT_2",
+          "sha256": "00700d0151fb59d1fdce8ce45a1047b0a14aee7274cc474e9b96497effba2741",
+          "signature": "4d4b410b54485f77616c6b72696768745f322e6d6b610000280000001d000000"
+        },
+        {
+          "index": 9,
+          "type": 5,
+          "offset": 42716,
+          "size": 2096,
+          "name": "WEAPON_BLOCK_INTO__KT_BLOCK_A_INTO",
+          "sha256": "cdc621f901ccf50f786b5924182c2714cf9bb7865ce460ddfbac609cb2ef92ff",
+          "signature": "4d4b410b4b545f626c6f636b5f415f696e746f2e6d6b61000b0000001e000000"
+        },
+        {
+          "index": 10,
+          "type": 5,
+          "offset": 44812,
+          "size": 1328,
+          "name": "WEAPON_BLOCK_LOOP__KT_BLOCK_A_LOOP",
+          "sha256": "cf7a0488efd41b4d7b56634486a7566aef3156807aa245ac134703eeffbf669a",
+          "signature": "4d4b410b4b545f626c6f636b5f415f6c6f6f702e6d6b6100290000001e000000"
+        },
+        {
+          "index": 11,
+          "type": 5,
+          "offset": 46140,
+          "size": 1524,
+          "name": "WEAPON_BLOCK_HIT__KT_BLOCK_A_HIT",
+          "sha256": "fbd2a40e1e3b3b0a3ccd6fddcb2f57bc7730c045bdbc79069ace708ed6a15a26",
+          "signature": "4d4b410b4b545f626c6f636b5f415f6869742e6d6b6100000b0000001b000000"
+        },
+        {
+          "index": 12,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "WEAPON_BLOCK_OUT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 13,
+          "type": 5,
+          "offset": 47664,
+          "size": 2192,
+          "name": "WEAPON_DUCK_BLOCK_INTO__KT_DUCKBLOCK_A_INTO",
+          "sha256": "7d5af5174da18f4571a9e1ef086322f67d4ab408fd5972a9baef2ccfe11a160a",
+          "signature": "4d4b410b4b545f6475636b626c6f636b5f415f696e746f000a0000001f000000"
+        },
+        {
+          "index": 14,
+          "type": 5,
+          "offset": 49856,
+          "size": 1232,
+          "name": "WEAPON_DUCK_BLOCK_LOOP__KT_DUCKBLOCK_A_LOOP",
+          "sha256": "8516ab3ff7a85c9fb26a9ca98416e64c9d4c8b532a8c2a835f4c9090e7f4e898",
+          "signature": "4d4b410b4b545f6475636b626c6f636b5f415f6c6f6f7000290000001e000000"
+        },
+        {
+          "index": 15,
+          "type": 5,
+          "offset": 51088,
+          "size": 1512,
+          "name": "WEAPON_DUCK_BLOCK_HIT__KT_DUCKBLOCK_A_HIT",
+          "sha256": "6d31571ba9f2851e9df2e4a9fbbf0b75d5c4bbeacbed4d3b25b7eefb0fa6fa9d",
+          "signature": "4d4b410b4b545f6475636b626c6f636b5f415f6869742e000a0000001f000000"
+        },
+        {
+          "index": 16,
+          "type": 5,
+          "offset": 52600,
+          "size": 2024,
+          "name": "WEAPON_DUCK_BLOCK_OUT__KT_DUCKBLOCK_A_OUT",
+          "sha256": "ca1200acedcacb6d37610d1284dfbe1040e25416b65888a0198b037ccf4abc88",
+          "signature": "4d4b410b4b545f6475636b626c6f636b5f415f6f75742e000a0000001f000000"
+        },
+        {
+          "index": 17,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BLOCK__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 18,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "BLOCK_HIT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 19,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "DUCK__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 20,
+          "type": 5,
+          "offset": 54624,
+          "size": 3840,
+          "name": "DUCK_STANCE__TH_DUCKSTANCE",
+          "sha256": "4033b8febdad45f9592fa2a2d90c59046b66bb536cbef13d4da8f828ac564c0b",
+          "signature": "4d4b410b54485f6475636b7374616e63652e6d6b610000004d0000001d000000"
+        },
+        {
+          "index": 21,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "DUCK_BLOCK__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 22,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "JUMP_UP__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 23,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "SPECIAL1__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 24,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "SPECIAL2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 25,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "SPECIAL3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 26,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "SPECIAL4__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 27,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "SPECIAL5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 28,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "SPECIAL6__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 29,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "SPECIAL7__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 30,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "VICTORY_INTO__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 31,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "VICTORY_LOOP__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 32,
+          "type": 5,
+          "offset": 58464,
+          "size": 5924,
+          "name": "ATTACK1__TH_ATTACK_1",
+          "sha256": "76bbbbd4f8170afabde2ae33fd189d53c115be6f80af10557a790e8931219a2b",
+          "signature": "4d4b410b54485f61747461636b5f312e6d6b6100000000002e0000001d000000"
+        },
+        {
+          "index": 33,
+          "type": 5,
+          "offset": 64388,
+          "size": 6764,
+          "name": "ATTACK2__TH_ATTACK_3",
+          "sha256": "267572c0243d4d6b346b0487f07b71b49f6d1db3dc4e717e787abee6fe091360",
+          "signature": "4d4b410b54485f61747461636b5f332e6d6b610000000000300000001d000000"
+        },
+        {
+          "index": 34,
+          "type": 5,
+          "offset": 71152,
+          "size": 6140,
+          "name": "ATTACK3__TH_ATTACK_5",
+          "sha256": "2758b37f65160bb0dae935967337a9c29f1a6f555b1c32a5f1ea3883545ddf0c",
+          "signature": "4d4b410b54485f61747461636b5f352e6d6b6100000000002c0000001d000000"
+        },
+        {
+          "index": 35,
+          "type": 5,
+          "offset": 77292,
+          "size": 5476,
+          "name": "ATTACK4__TH_ATTACK_7",
+          "sha256": "7f6e95645407bdc6214597463d9a0167e3281edfa63e97065760f396ffcf2edd",
+          "signature": "4d4b410b54485f61747461636b5f372e6d6b610000000000270000001d000000"
+        },
+        {
+          "index": 36,
+          "type": 5,
+          "offset": 82768,
+          "size": 5228,
+          "name": "ATTACK5__TH_ATTACK_8",
+          "sha256": "2df50fa3b27a22445a22309babb02c5eda83ac55cd028123318e1017eca01cc8",
+          "signature": "4d4b410b54485f61747461636b5f382e6d6b610000000000270000001d000000"
+        },
+        {
+          "index": 37,
+          "type": 5,
+          "offset": 87996,
+          "size": 5228,
+          "name": "ATTACK6__TH_ATTACK_10",
+          "sha256": "683dee72ae67c18a7c2155627016f1792d55e08aea947611cbc04c3af8a6e72b",
+          "signature": "4d4b410b54485f61747461636b5f31302e6d6b6100000000210000001d000000"
+        },
+        {
+          "index": 38,
+          "type": 5,
+          "offset": 93224,
+          "size": 5836,
+          "name": "ATTACK7__TH_ATTACK_16",
+          "sha256": "38ed0afdcd013a20cdd5045013a672c8c7c3c1ed937c59f05f677e17fdf980d1",
+          "signature": "4d4b410b54485f61747461636b5f31362e6d6b6100000000260000001d000000"
+        },
+        {
+          "index": 39,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK8__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 40,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK9__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 41,
+          "type": 5,
+          "offset": 99060,
+          "size": 4904,
+          "name": "ATTACK10__TH_2ND_ATTACK_1",
+          "sha256": "1061c270581334f4882c0a77316ed2c0d40bb8c682657f010cc190db67f62653",
+          "signature": "4d4b410b54485f324e445f61747461636b5f312e6d6b6100220000001c000000"
+        },
+        {
+          "index": 42,
+          "type": 5,
+          "offset": 103964,
+          "size": 5428,
+          "name": "ATTACK11__TH_2ND_ATTACK_2",
+          "sha256": "8050c320ffe47b9e7fdbbb83e5d28cae4032b4a0b15b2e09d2f8e7a258df203b",
+          "signature": "4d4b410b54485f324e445f61747461636b5f322e6d6b6100260000001d000000"
+        },
+        {
+          "index": 43,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK12__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 44,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK13__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 45,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK14__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 46,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK15__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 47,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK16__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 48,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK17__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 49,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK18__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 50,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK19__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 51,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "ATTACK20__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 52,
+          "type": 5,
+          "offset": 109392,
+          "size": 5252,
+          "name": "DUCK_ATTACK1__TH_DUCKATTACK_2",
+          "sha256": "026bbb57a28039d83adce07cda2437de261da1f55724be0907b7eb0f78327dda",
+          "signature": "4d4b410b54485f6475636b61747461636b5f322e6d6b6100230000001c000000"
+        },
+        {
+          "index": 53,
+          "type": 5,
+          "offset": 114644,
+          "size": 6148,
+          "name": "DUCK_ATTACK2__TH_DUCKATTACK_3",
+          "sha256": "2e0d57dda950849dc1103d89af0d1e9cd21abf86854d9181da69bee3e315425b",
+          "signature": "4d4b410b54485f6475636b61747461636b5f332e6d6b6100260000001c000000"
+        },
+        {
+          "index": 54,
+          "type": 5,
+          "offset": 120792,
+          "size": 5788,
+          "name": "DUCK_ATTACK3__TH_DUCKATTACK_5",
+          "sha256": "4fa815792179f315a1aa1e38ef410971963c36af4d9b6636770ee592305446b9",
+          "signature": "4d4b410b54485f6475636b61747461636b5f352e6d6b6100260000001c000000"
+        },
+        {
+          "index": 55,
+          "type": 5,
+          "offset": 126580,
+          "size": 5828,
+          "name": "DUCK_ATTACK4__TH_DUCKATTACK_6",
+          "sha256": "1daa1c3a13e38f7765bead0b067e5511d00267335df340de3fafbff362b173f9",
+          "signature": "4d4b410b54485f6475636b61747461636b5f362e6d6b6100290000001c000000"
+        },
+        {
+          "index": 56,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "DUCK_ATTACK5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 57,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT1__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 58,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 59,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 60,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT4__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 61,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 62,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT6__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 63,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT7__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 64,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT8__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 65,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT9__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 66,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT10__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 67,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT11__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 68,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT12__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 69,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT13__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 70,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT14__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 71,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT15__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 72,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT16__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 73,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT17__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 74,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT18__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 75,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT19__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 76,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "REACT20__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 77,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "WEAPON_REST__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 78,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_1__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 79,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 80,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 81,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_8__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 82,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_9__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 83,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_10__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 84,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_11__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 85,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_12__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 86,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_13__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 87,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_14__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 88,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_15__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 89,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_PUNCH_16__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 90,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_ELBOW_1__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 91,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_ELBOW_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 92,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_2ND_PUNCH_1__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 93,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_2ND_PUNCH_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 94,
+          "type": 5,
+          "offset": 132408,
+          "size": 4680,
+          "name": "AC_KICK_1__AC_KICK_1",
+          "sha256": "6bfdaf6aa34bd7a10a9fcc7aa4811fdef658f39717934e3bfc981b85eb5a884f",
+          "signature": "4d4b410b41435f6b69636b5f312e6d6b6100000000000000270000001c000000"
+        },
+        {
+          "index": 95,
+          "type": 5,
+          "offset": 137088,
+          "size": 5088,
+          "name": "AC_KICK_2__AC_KICK_2",
+          "sha256": "d926e0e7d5c203176ee845c54cc8da3505fd2a5036d10ab64bd23f682e3488a7",
+          "signature": "4d4b410b41435f6b69636b5f322e6d6b6100000000000000290000001c000000"
+        },
+        {
+          "index": 96,
+          "type": 5,
+          "offset": 142176,
+          "size": 4716,
+          "name": "AC_KICK_3__AC_KICK_3",
+          "sha256": "e63c25e8d20d365fde2e06548cdb0c08f997032d2169a1e9035118f77e1798e8",
+          "signature": "4d4b410b41435f6b69636b5f332e6d6b6100000000000000290000001c000000"
+        },
+        {
+          "index": 97,
+          "type": 5,
+          "offset": 146892,
+          "size": 5688,
+          "name": "AC_KICK_4__AC_KICK_4",
+          "sha256": "c4d34596be491c7c6c533558f2a674bba21001d9337fae29a928ac83c71adde5",
+          "signature": "4d4b410b41435f6b69636b5f342e6d6b6100000000000000260000001c000000"
+        },
+        {
+          "index": 98,
+          "type": 5,
+          "offset": 152580,
+          "size": 4960,
+          "name": "AC_KICK_5__AC_KICK_5",
+          "sha256": "e2c2a724c55787c459e197e2099b9952918bb9de2b1667ddef4713330bc8597a",
+          "signature": "4d4b410b41435f6b69636b5f352e6d6b6100000000000000260000001c000000"
+        },
+        {
+          "index": 99,
+          "type": 5,
+          "offset": 157540,
+          "size": 4512,
+          "name": "AC_KICK_6__AC_KICK_6",
+          "sha256": "50c5733fe936f7f79ff68e1b7c1e1111e1454db7eabe082a4453f16ac9394539",
+          "signature": "4d4b410b41435f6b69636b5f362e6d6b61000000000000001e0000001c000000"
+        },
+        {
+          "index": 100,
+          "type": 5,
+          "offset": 162052,
+          "size": 4768,
+          "name": "AC_KICK_7__AC_KICK_7",
+          "sha256": "4366841c0330851033430c4a01d6fae1def5ca6c1cb18dd19cf2b72bed73af09",
+          "signature": "4d4b410b41435f6b69636b5f372e6d6b61000000000000001e0000001c000000"
+        },
+        {
+          "index": 101,
+          "type": 5,
+          "offset": 166820,
+          "size": 4960,
+          "name": "AC_KICK_8__AC_KICK_8",
+          "sha256": "22c078faaf9dfc242a0b4ce331c6ffed50be544707ac43c5fa893763b1219681",
+          "signature": "4d4b410b41435f6b69636b5f382e6d6b6100000000000000280000001c000000"
+        },
+        {
+          "index": 102,
+          "type": 5,
+          "offset": 171780,
+          "size": 5152,
+          "name": "AC_KICK_9__AC_KICK_9",
+          "sha256": "9e995fc501a295459b25f7127440fd7a6c1e7dfd27d7dd51a3df36f377256cf5",
+          "signature": "4d4b410b41435f6b69636b5f392e6d6b6100000000000000280000001c000000"
+        },
+        {
+          "index": 103,
+          "type": 5,
+          "offset": 176932,
+          "size": 6096,
+          "name": "AC_KICK_10__AC_KICK_10",
+          "sha256": "2714cff7cde0b97641bf7c95e8ceb5dc4e83a2a01cf14ee9fc83b53e64036f89",
+          "signature": "4d4b410b41435f6b69636b5f31302e6d6b61000000000000340000001c000000"
+        },
+        {
+          "index": 104,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_UPPERCUT_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 105,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_KNOCKDOWN_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 106,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_1_BOTH__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 107,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_1_OUT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 108,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_3_BOTH__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 109,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_3_OUT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 110,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_4_BOTH__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 111,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_4_OUT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 112,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_5_IN__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 113,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_5_BOTH__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 114,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_5_OUT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 115,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_6_IN__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 116,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_6_BOTH__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 117,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_6_OUT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 118,
+          "type": 5,
+          "offset": 183028,
+          "size": 2664,
+          "name": "AC_THROW_7_IN__AC_THW_7_MISS",
+          "sha256": "f58cd7a20182b37bda21f97bf7e70d1847896afa4cc88724f5e29426e5d0605b",
+          "signature": "4d4b410b41435f5448575f375f6d6973732e6d6b610000001a0000001c000000"
+        },
+        {
+          "index": 119,
+          "type": 5,
+          "offset": 185692,
+          "size": 7456,
+          "name": "AC_THROW_7_BOTH__AC_THW_7_BOTH",
+          "sha256": "42d04755150cb9c0bf951bbeca3c969d913d7dc874aa6caf5b6f1ba706f9d7fb",
+          "signature": "4d4b410b41435f5448575f375f626f74682e6d6b610000001d00000038000000"
+        },
+        {
+          "index": 120,
+          "type": 5,
+          "offset": 193148,
+          "size": 3104,
+          "name": "AC_THROW_7_OUT__AC_THW_7_OUT",
+          "sha256": "8e84a2083e0068edf212c319fed4b13be45fd7f4f920cf8d85cd44e0eb20240a",
+          "signature": "4d4b410b41435f5448575f375f6f75742e6d6b6100000000300000001c000000"
+        },
+        {
+          "index": 121,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_8_BOTH__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 122,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_8_OUT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 123,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_9_IN__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 124,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_9_BOTH__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 125,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_9_OUT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 126,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_10_IN__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 127,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_10_BOTH__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 128,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_THROW_10_OUT__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 129,
+          "type": 5,
+          "offset": 196252,
+          "size": 6384,
+          "name": "AC_BIGATTACK_1__AC_BIGATTACK_1",
+          "sha256": "f4d63a5c57e8efd666d653c44f79cdb49174ff0b02c4b8ef5d4b96eaff6ce679",
+          "signature": "4d4b410b41435f62696761747461636b5f312e6d6b610000370000001c000000"
+        },
+        {
+          "index": 130,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_BIGATTACK_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 131,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_BIGATTACK_3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 132,
+          "type": 5,
+          "offset": 202636,
+          "size": 5416,
+          "name": "AC_BIGATTACK_4__AC_BIGATTACK_4",
+          "sha256": "0150b4616f47f883fb5c6fef09b75360c1e774035918b6ce54a3c11a1b9aa552",
+          "signature": "4d4b410b41435f62696761747461636b5f342e6d6b610000280000001c000000"
+        },
+        {
+          "index": 133,
+          "type": 5,
+          "offset": 208052,
+          "size": 5792,
+          "name": "AC_BIGATTACK_5__AC_BIGATTACK_5",
+          "sha256": "a5d80a127e140274b7c1054c060503a803f5b8378f388c19fac3dd132960ba60",
+          "signature": "4d4b410b41435f62696761747461636b5f352e6d6b610000280000001c000000"
+        },
+        {
+          "index": 134,
+          "type": 5,
+          "offset": 213844,
+          "size": 5488,
+          "name": "AC_BIGATTACK_6__AC_BIGATTACK_6",
+          "sha256": "0472bf1b17b453d516647cb7a9263402009174366b9cfc78c480e5f60ef38252",
+          "signature": "4d4b410b41435f62696761747461636b5f362e6d6b610000290000001c000000"
+        },
+        {
+          "index": 135,
+          "type": 5,
+          "offset": 219332,
+          "size": 5576,
+          "name": "AC_BIGATTACK_7__AC_BIGATTACK_7",
+          "sha256": "59ff1f13a4043a023827b256f1590f984848a84fffb09b49cf7d671b17a28302",
+          "signature": "4d4b410b41435f62696761747461636b5f372e6d6b6100002d0000001c000000"
+        },
+        {
+          "index": 136,
+          "type": 5,
+          "offset": 224908,
+          "size": 6032,
+          "name": "AC_BIGATTACK_ENDER_1__AC_BIGATTACK_ENDER_1",
+          "sha256": "e0770d79c6a3f43209e698bc6f8f38720ce8410f6c984fa4ab43a91c282efff5",
+          "signature": "4d4b410b41435f62696761747461636b5f656e6465725f003b0000001c000000"
+        },
+        {
+          "index": 137,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_BIGATTACK_ENDER_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 138,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_BICYCLE_INTO__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 139,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_BICYCLE_LOOP__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 140,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_STOMP_INTO__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 141,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_STOMP_LOOP__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 142,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "AC_STOMP_STOMP__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 143,
+          "type": 5,
+          "offset": 230940,
+          "size": 5000,
+          "name": "WAKEUP_BACK_6_LOW__WUP_FACEUP_HEADAWAY_KICK_LOW_2",
+          "sha256": "42c175bf3a22bb156efdd3f02232e8539b375ecc9c25afe30c1c33b61036c6cb",
+          "signature": "4d4b410b5755505f6661636575705f686561646177617900310000001c000000"
+        },
+        {
+          "index": 144,
+          "type": 5,
+          "offset": 235940,
+          "size": 5048,
+          "name": "WAKEUP_BACK_6_MED__WUP_FACEUP_HEADAWAY_KICK_MID_2",
+          "sha256": "084c6c9cc9f1835f25e4cda9503cd3edaaa1527bb9ea4ca50cf721e691cbdd5f",
+          "signature": "4d4b410b5755505f6661636575705f686561646177617900310000001c000000"
+        },
+        {
+          "index": 145,
+          "type": 5,
+          "offset": 240988,
+          "size": 5264,
+          "name": "WAKEUP_BACK_6_HI__WUP_FACEUP_HEADAWAY_PUNCH_HIGH_1",
+          "sha256": "4650143264b7609f8436b5bbfbe540d679f0d4c59677676c25ee231e8c5f6b98",
+          "signature": "4d4b410b5755505f6661636575705f686561646177617900350000001c000000"
+        },
+        {
+          "index": 146,
+          "type": 5,
+          "offset": 246252,
+          "size": 5552,
+          "name": "WAKEUP_FRONT_6_LOW__WUP_FACEDOWN_HEADAWAY_KICK_LOW_3",
+          "sha256": "e382e542f566934bdaee1965c3cc1d3ab8cb7dd0ebd7bb322641b29c6f3d2f5d",
+          "signature": "4d4b410b5755505f66616365646f776e5f68656164617700360000001c000000"
+        },
+        {
+          "index": 147,
+          "type": 5,
+          "offset": 251804,
+          "size": 5632,
+          "name": "WAKEUP_FRONT_6_MED__WUP_FACEDOWN_HEADAWAY_KICK_MID_3",
+          "sha256": "e3e8a71dde5ce066a199b584a832445341037d097b668cdb2b7727cf8d4a92f9",
+          "signature": "4d4b410b5755505f66616365646f776e5f68656164617700360000001c000000"
+        },
+        {
+          "index": 148,
+          "type": 5,
+          "offset": 257436,
+          "size": 4884,
+          "name": "WAKEUP_FRONT_6_HI__WUP_FACEDOWN_HEADAWAY_PUNCH_HIGH_2",
+          "sha256": "690a56d59312ba1df8c5596bfe269a8ecfc081351bdf0627959bfbaf0983d41f",
+          "signature": "4d4b410b5755505f66616365646f776e5f68656164617700330000001c000000"
+        },
+        {
+          "index": 149,
+          "type": 5,
+          "offset": 262320,
+          "size": 5288,
+          "name": "WAKEUP_FRONT_12_LOW__WUP_FACEDOWN_KICK_LOW_3",
+          "sha256": "d48611ac2c23a790a9fbd6aa12b377103f19eb4c6cff70092fbee5da490fc0a2",
+          "signature": "4d4b410b5755505f66616365646f776e5f6b69636b5f6c00310000001c000000"
+        },
+        {
+          "index": 150,
+          "type": 5,
+          "offset": 267608,
+          "size": 5408,
+          "name": "WAKEUP_FRONT_12_MED__WUP_FACEDOWN_KICK_MID_2",
+          "sha256": "466b838145383d934ddfa83a10c587f25e025ac628851da564d4369dfdc5f380",
+          "signature": "4d4b410b5755505f66616365646f776e5f6b69636b5f6d00310000001c000000"
+        },
+        {
+          "index": 151,
+          "type": 5,
+          "offset": 273016,
+          "size": 5272,
+          "name": "WAKEUP_FRONT_12_HI__WUP_FACEDOWN_PUNCH_HIGH_2",
+          "sha256": "e616bfec76126100eeff8c1505f4a5e669f6b1c58cccd71969b59610aa1d65bb",
+          "signature": "4d4b410b5755505f66616365646f776e5f70756e63685f00320000001c000000"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "type": 3,
+      "offset": 2787328,
+      "size": 20096,
+      "name": "armory_pillar_anims.sec",
+      "sha256": "5ffa26b3d64bceaf108137ba4e575e95ab5881f6ff2c1b6307b90a6fa485d420",
+      "signature": "204345530400000003000000fa1100002200000042020000804e000005000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 5,
+          "offset": 1152,
+          "size": 18824,
+          "name": "NIS_ANI_1__AC_BREAK_1_JV",
+          "sha256": "8fe74c41395cdfabd626c45be11698f6aa411cab70b117f41772a5c0c7ee23ba",
+          "signature": "4d4b410b41435f627265616b5f315f4a562e6d6b610000005b00000022000000"
+        },
+        {
+          "index": 1,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 2,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 3,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_4__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 4,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 5,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_6__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 6,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_7__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 7,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_8__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 8,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_9__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 9,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_10__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 10,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_11__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 11,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_12__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 12,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_13__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 13,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_14__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 14,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_15__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 15,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_16__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 16,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_17__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 17,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_18__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 18,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_19__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 19,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_20__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 20,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_21__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 21,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_22__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 22,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_23__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 23,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_24__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 24,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_25__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 25,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_26__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 26,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_27__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 27,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_28__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 28,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_29__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 29,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_30__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 30,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_31__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 31,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_32__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 32,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_33__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 33,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_34__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "type": 3,
+      "offset": 2807808,
+      "size": 23296,
+      "name": "armory_pillar_2_anims.sec",
+      "sha256": "25ad4f2c2697f9a8a51f1b3fca294b9505e0890fd49bae99455e21c92d97706d",
+      "signature": "204345530400000003000000fe1100002200000042020000005b000005000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 5,
+          "offset": 1152,
+          "size": 22112,
+          "name": "NIS_ANI_1__AC_BREAK_2_JV",
+          "sha256": "6b9ffd6bf9d5f0e0280c61b4422bb76f9b0df851ac3cc498dac2cb061f4d2ebf",
+          "signature": "4d4b410b41435f627265616b5f325f4a562e6d6b610000006500000022000000"
+        },
+        {
+          "index": 1,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 2,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 3,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_4__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 4,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 5,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_6__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 6,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_7__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 7,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_8__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 8,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_9__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 9,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_10__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 10,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_11__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 11,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_12__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 12,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_13__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 13,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_14__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 14,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_15__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 15,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_16__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 16,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_17__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 17,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_18__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 18,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_19__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 19,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_20__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 20,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_21__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 21,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_22__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 22,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_23__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 23,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_24__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 24,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_25__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 25,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_26__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 26,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_27__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 27,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_28__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 28,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_29__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 29,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_30__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 30,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_31__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 31,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_32__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 32,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_33__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 33,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_34__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "type": 3,
+      "offset": 2832384,
+      "size": 21760,
+      "name": "armory_pillar_3_anims.sec",
+      "sha256": "69608e2f70b779897fbcf3859a6e88634642bf11e51aa1186314aa67d5e52230",
+      "signature": "2043455304000000030000000012000022000000420200000055000005000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 5,
+          "offset": 1152,
+          "size": 20576,
+          "name": "NIS_ANI_1__AC_BREAK_3_JV",
+          "sha256": "4a1103486fd48328a5087ba1d20450b8278f973926416609d9dbe9347ef26b03",
+          "signature": "4d4b410b41435f627265616b5f335f4a562e6d6b610000006500000022000000"
+        },
+        {
+          "index": 1,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 2,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 3,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_4__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 4,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 5,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_6__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 6,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_7__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 7,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_8__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 8,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_9__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 9,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_10__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 10,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_11__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 11,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_12__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 12,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_13__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 13,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_14__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 14,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_15__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 15,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_16__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 16,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_17__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 17,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_18__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 18,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_19__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 19,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_20__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 20,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_21__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 21,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_22__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 22,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_23__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 23,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_24__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 24,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_25__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 25,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_26__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 26,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_27__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 27,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_28__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 28,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_29__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 29,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_30__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 30,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_31__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 31,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_32__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 32,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_33__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 33,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_34__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "type": 3,
+      "offset": 2854912,
+      "size": 19456,
+      "name": "armory_pillar_4_anims.sec",
+      "sha256": "2cd628ceb2c407fe675f5f3b4a777721f4e286aaf82b529142f4d335a259d9dd",
+      "signature": "204345530400000003000000021200002200000042020000004c000005000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 5,
+          "offset": 1152,
+          "size": 18280,
+          "name": "NIS_ANI_1__AC_BREAK_4_JV",
+          "sha256": "821da36a5cc97603cb195b459f007075e6accf731de6bb6a7b35df03829fc699",
+          "signature": "4d4b410b41435f627265616b5f345f4a562e6d6b610000005c00000022000000"
+        },
+        {
+          "index": 1,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 2,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 3,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_4__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 4,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 5,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_6__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 6,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_7__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 7,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_8__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 8,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_9__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 9,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_10__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 10,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_11__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 11,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_12__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 12,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_13__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 13,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_14__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 14,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_15__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 15,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_16__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 16,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_17__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 17,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_18__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 18,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_19__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 19,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_20__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 20,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_21__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 21,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_22__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 22,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_23__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 23,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_24__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 24,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_25__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 25,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_26__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 26,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_27__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 27,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_28__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 28,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_29__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 29,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_30__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 30,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_31__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 31,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_32__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 32,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_33__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 33,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_34__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "type": 3,
+      "offset": 2875392,
+      "size": 51584,
+      "name": "Armory_fatality_anims.sec",
+      "sha256": "ef18191d1dc63dff179d5c1dcb4bb9ec44c8eb348462d34eef2c126761bdb8cb",
+      "signature": "204345530400000003000000fc110000220000004002000080c9000005000000",
+      "is_sec": true,
+      "entries": [
+        {
+          "index": 0,
+          "type": 5,
+          "offset": 1148,
+          "size": 50400,
+          "name": "NIS_ANI_1__BF_ARMORY_1",
+          "sha256": "0b9814e46f07594356070bd76ab66b1e7a59dcc9617c970ae9ab9ba848e312da",
+          "signature": "4d4b410b42465f41726d6f72795f312e6d6b610000000000d80100001c000000"
+        },
+        {
+          "index": 1,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_2__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 2,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_3__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 3,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_4__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 4,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_5__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 5,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_6__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 6,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_7__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 7,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_8__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 8,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_9__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 9,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_10__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 10,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_11__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 11,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_12__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 12,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_13__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 13,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_14__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 14,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_15__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 15,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_16__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 16,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_17__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 17,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_18__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 18,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_19__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 19,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_20__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 20,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_21__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 21,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_22__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 22,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_23__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 23,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_24__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 24,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_25__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 25,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_26__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 26,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_27__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 27,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_28__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 28,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_29__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 29,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_30__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 30,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_31__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 31,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_32__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 32,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_33__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        },
+        {
+          "index": 33,
+          "type": 5,
+          "offset": 0,
+          "size": 0,
+          "name": "NIS_ANI_34__NULL",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "signature": ""
+        }
+      ]
+    }
+  ]
+}

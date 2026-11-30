@@ -1,0 +1,282 @@
+{
+  "status": "EXACT_ARMORY_MKO_QUEUEKEY_COMMANDS_PROVED_ENTRY_REACHABILITY_OPEN",
+  "source_pins": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko": "ef477b4b6b375d98f91cbded1dd67213cf7b7c866de16c2d754c74f4a0281c44",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json": "c4c3d4d8875106b98bbb02fc493d013c754bc65a2a23e030c1fb1fcd241b7670",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\COMMON_1000_DIRECT_CALL_SCAN.json": "1bbdd614393ef267e6be3a1ea549ba3bf1e7d07755bc2d16c7165d3c7988861c",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_LAYOUT_JOINS.json": "b8056c8316184b91fc62a19447c14a68f6ece86f903b23c71d229e380df0deb3",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-queuekey02\\prove_mko_queue_commands.py": "d4f4f383d2194a14ed05bf9ce2f05b0933b4f98b3f9e2b94c7f71a4b3a04e8ed"
+  },
+  "parser_route": "Existing unchangedMKOReader reflection and original216C90 commandwalk reused; no alternate parser/decompiler or new source input.",
+  "function": {
+    "name": "armory_wall_hider_startup",
+    "index_zero_based": 29,
+    "id_one_based": 30,
+    "offset": 33560,
+    "bytes": 896,
+    "sha256": "e4b4b12dcb13274d6df76ef1dd6d90351350b2d446260503279294dff09ddae4",
+    "reader_metadata_sha256": "c4c3d4d8875106b98bbb02fc493d013c754bc65a2a23e030c1fb1fcd241b7670"
+  },
+  "commands": [
+    {
+      "offset_in_MKO": 33748,
+      "bytes": 12,
+      "sha256": "15730e755be6c74887b74092d46c8e9f62c465b578158ce9fb4da1b5f14798d6",
+      "raw_words": [
+        "020000e4",
+        "04790001",
+        "000000b1"
+      ],
+      "native_command": {
+        "encoded": "020000e4",
+        "set_id": 2,
+        "ordinal_one_based": 228,
+        "table_word_address": "005ab41c",
+        "table_word_original_hex": "907b2300",
+        "callee": "00237b90"
+      },
+      "argument_selector": "000000b1",
+      "source_function_index": 29,
+      "source_function_id_one_based": 30,
+      "runtime_reachability": "Functioncontainscommands; actualentry/taskreachabilityisnotestablished."
+    },
+    {
+      "offset_in_MKO": 33980,
+      "bytes": 12,
+      "sha256": "81d894159c0c21e97d7b28fd20ced696c1299b42c5100add810c4e818ba47c69",
+      "raw_words": [
+        "020000e4",
+        "04860001",
+        "000000b2"
+      ],
+      "native_command": {
+        "encoded": "020000e4",
+        "set_id": 2,
+        "ordinal_one_based": 228,
+        "table_word_address": "005ab41c",
+        "table_word_original_hex": "907b2300",
+        "callee": "00237b90"
+      },
+      "argument_selector": "000000b2",
+      "source_function_index": 29,
+      "source_function_id_one_based": 30,
+      "runtime_reachability": "Functioncontainscommands; actualentry/taskreachabilityisnotestablished."
+    }
+  ],
+  "wrapper_subset": {
+    "address": "00237b90",
+    "bytes": 16,
+    "sha256": "906719591892c38b2bc48fa4873c71dcd528a81fcddfa0cd4d2380c14578e5e8",
+    "original_words": [
+      "8f82a718",
+      "08052890",
+      "8c440004",
+      "00000000"
+    ],
+    "semantics": "LWv0,GP-58E8(global64E808) thenJ14A240,delayLWa0,+4(v0). a0is commandargumentselector.",
+    "bound": "Exactselectedentry/tailjump/delaywords; no Ghidrafunctionbodydefinitionclaim."
+  },
+  "script_call_helper": {
+    "address": "00217610",
+    "words": 65,
+    "start": "00217610",
+    "end_exclusive": "00217714",
+    "span_sha256": "6d7a6e227991017f43807fb50a3800b4ce6fce8deee00aa350681c487332005c",
+    "all_listed_words_join_original": true,
+    "semantics": "Readsfirstfunctionargument, subtracts1 toindexmodule+7Cfunctionpointertable;calleePC=module+8C+descriptorcodeoffset*4. Sourcefunction IDsareONEBASED."
+  },
+  "ordinary_direct_calls_to_wall_hider": [],
+  "ordinary_direct_script_call_count": 14,
+  "startup_direct_script_calls": [
+    {
+      "offset": 19488,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 26,
+      "target_index": 25,
+      "target_name": "armory_start_torch_pfx",
+      "sha256": "c004accd0eadcf58f2a3c4352b6285ac87ce664355c05ca1698c81002649f0e8"
+    },
+    {
+      "offset": 19500,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 28,
+      "target_index": 27,
+      "target_name": "armory_start_furnace_pfx",
+      "sha256": "800024922c86d5b3646932de0125e4ec5577921d3f59af34668f7060d4c8562d"
+    },
+    {
+      "offset": 19512,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 24,
+      "target_index": 23,
+      "target_name": "armory_start_lava_pfx",
+      "sha256": "82e7b815bae479c9832fef7a45b1736b9d4348ba01f0f1f56ce9b5f9ecc0f8be"
+    },
+    {
+      "offset": 19524,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 25,
+      "target_index": 24,
+      "target_name": "armory_start_crusher_steam_pfx",
+      "sha256": "0dafc896cac888b1013d5af94b7ce9ea060d6d944e802c78bf5bd150f37d8068"
+    },
+    {
+      "offset": 19536,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 34,
+      "target_index": 33,
+      "target_name": "armory_setup_lava_death_trap",
+      "sha256": "e2e4d75842133290140baa3d5e76929088e78eab3bde58c18f1a8a9d4a454c7b"
+    },
+    {
+      "offset": 22196,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 6,
+      "target_index": 5,
+      "target_name": "armory_cleanup",
+      "sha256": "1132ce023c2bec53da387c969c866caa2b5b437b89d30768d997d8c5ee9a6ccd"
+    }
+  ],
+  "unrelated_type56_command": {
+    "offset": 21300,
+    "native": {
+      "encoded": "01000137",
+      "set_id": 1,
+      "ordinal_one_based": 311,
+      "table_word_address": "005aad38",
+      "table_word_original_hex": "20b32300",
+      "callee": "0023b320"
+    },
+    "raw_argument_words": [
+      "deadbeef",
+      "00000038"
+    ],
+    "containing_function": "startup_armory",
+    "scope": "PatchedownerplaceholderatthissiteisnotproofitselectsBACKGROUND B1/B2. Do notsubstitutethiscommandforthewrapper237B90selectorcommands."
+  },
+  "native_producer_counterpart": "Rasteragent separatelyjoins237B90->14A240->14A180(BACKGROUNDowner6600AC,selector)->descriptorlookup/bind->13F910(descriptor,56)->13FD80. Referitscompleteoriginalreceipt; no call executionclaimedhere.",
+  "limits": [
+    "Actualentry/taskinvocationofArmoryfunctionID30isnotproved. Zeroordinarydirectcall_script_function(30) doesnotprovenativetask/indirectentryabsence.",
+    "Sourcecommandpresenceandproducermeaningdonotestablishdrawqueueenqueuevisibility. RasteragentobservedbothB1/B2atomicbyte2bit4clearinall6savedstates,so31DB60doesnotenqueueeither; anyforcedcomponentvisibilityisconstructed.",
+    "No objectclass name, scheduler wakeunits, later13FD80taskbehavior or genericdescriptor-defaultabsenceisinferred."
+  ],
+  "ordinary_direct_script_calls": [
+    {
+      "offset": 19488,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 26,
+      "target_index": 25,
+      "target_name": "armory_start_torch_pfx",
+      "sha256": "c004accd0eadcf58f2a3c4352b6285ac87ce664355c05ca1698c81002649f0e8"
+    },
+    {
+      "offset": 19500,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 28,
+      "target_index": 27,
+      "target_name": "armory_start_furnace_pfx",
+      "sha256": "800024922c86d5b3646932de0125e4ec5577921d3f59af34668f7060d4c8562d"
+    },
+    {
+      "offset": 19512,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 24,
+      "target_index": 23,
+      "target_name": "armory_start_lava_pfx",
+      "sha256": "82e7b815bae479c9832fef7a45b1736b9d4348ba01f0f1f56ce9b5f9ecc0f8be"
+    },
+    {
+      "offset": 19524,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 25,
+      "target_index": 24,
+      "target_name": "armory_start_crusher_steam_pfx",
+      "sha256": "0dafc896cac888b1013d5af94b7ce9ea060d6d944e802c78bf5bd150f37d8068"
+    },
+    {
+      "offset": 19536,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 34,
+      "target_index": 33,
+      "target_name": "armory_setup_lava_death_trap",
+      "sha256": "e2e4d75842133290140baa3d5e76929088e78eab3bde58c18f1a8a9d4a454c7b"
+    },
+    {
+      "offset": 22196,
+      "containing_function": "startup_armory",
+      "target_id_one_based": 6,
+      "target_index": 5,
+      "target_name": "armory_cleanup",
+      "sha256": "1132ce023c2bec53da387c969c866caa2b5b437b89d30768d997d8c5ee9a6ccd"
+    },
+    {
+      "offset": 22524,
+      "containing_function": "armory_cleanup",
+      "target_id_one_based": 41,
+      "target_index": 40,
+      "target_name": "armory_kill_fatality_pfx",
+      "sha256": "0b27b18e716bf2ae7d4884c582e15f10f6ab5c21609ae37b83d9520fe19ed1c8"
+    },
+    {
+      "offset": 24248,
+      "containing_function": "armory_do_crusher_fatality",
+      "target_id_one_based": 12,
+      "target_index": 11,
+      "target_name": "armory_launch_victim_onto_conveyor",
+      "sha256": "72654148f8dbb432d50b24765617664688bad338ee070a791f5e24d426ffba90"
+    },
+    {
+      "offset": 24952,
+      "containing_function": "armory_do_crusher_fatality",
+      "target_id_one_based": 17,
+      "target_index": 16,
+      "target_name": "p_armory_crusher_fatality_nis",
+      "sha256": "9a30e09920ae3e8aa5f0b9474bfb28dc52972cdd5cd98266d364312c29193fd7"
+    },
+    {
+      "offset": 30516,
+      "containing_function": "armory_crusher_fatality_land",
+      "target_id_one_based": 20,
+      "target_index": 19,
+      "target_name": "armory_player_snd_req_for_player_with_obj",
+      "sha256": "616a99dc78d451cb87155744d43fa59ab3e97e4a68dbdb4f337e6f23ec9028d8"
+    },
+    {
+      "offset": 30572,
+      "containing_function": "armory_crusher_fatality_victim_starts_running",
+      "target_id_one_based": 20,
+      "target_index": 19,
+      "target_name": "armory_player_snd_req_for_player_with_obj",
+      "sha256": "f41fa49277dd174158427d53b2ae1192f9d28a3317909a4f1733bd0177eda585"
+    },
+    {
+      "offset": 33544,
+      "containing_function": "reload_armory",
+      "target_id_one_based": 6,
+      "target_index": 5,
+      "target_name": "armory_cleanup",
+      "sha256": "131b269aaeff26f0b1f2a2caee045a5296c7e5050a8c8570ecf283b30a671232"
+    },
+    {
+      "offset": 41604,
+      "containing_function": "armory_do_ring_out",
+      "target_id_one_based": 40,
+      "target_index": 39,
+      "target_name": "armory_start_fatality_flame_pfx",
+      "sha256": "c8dd11133f158421a63dc5eceedafac4a47fc53f7b0dc27f4bb3bb4a9583ae63"
+    },
+    {
+      "offset": 48592,
+      "containing_function": "armory_level_start",
+      "target_id_one_based": 6,
+      "target_index": 5,
+      "target_name": "armory_cleanup",
+      "sha256": "817070ef3146327685230b1ccbd9dc9a5db7fb8fa17f978d0b75d1c013748dda"
+    }
+  ],
+  "original_execution_count": 0,
+  "oracle_runs": 0,
+  "canonical_edits": 0,
+  "native_credit_added": 0
+}

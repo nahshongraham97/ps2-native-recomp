@@ -1,0 +1,291 @@
+{
+  "status": "PASS_PRIVATE_TYPED_INTEGER_FRAME_CANDIDATE_AND_THREE_SOURCE_PLANTS",
+  "saved_cases": 30,
+  "constructed_zero_cases": 4,
+  "refusal_cases": 21,
+  "total_cases": 55,
+  "host_rounding_modes": [
+    "nearest",
+    "downward"
+  ],
+  "original_executions": 0,
+  "hardware_equivalence_claim": false,
+  "saved_AT_matches": 18,
+  "saved_fixed_initial_Euler_matches": 12,
+  "runs": [
+    {
+      "name": "baseline",
+      "compile_argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++20",
+        "-O2",
+        "-ffp-contract=off",
+        "-static-libgcc",
+        "-static-libstdc++",
+        "-ID:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\native-integer-candidate01\\baseline.cpp",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\integer_candidate_driver.cpp",
+        "-o",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\native-integer-candidate01\\baseline.exe"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "source_sha256": "d431afd1ed7f222bb0c538e963e61ebd6ae3eae04aac3e41352212aeee965c36",
+      "binary_sha256": "7f6421f75d41b5f8f6a807ac5f72e1ba221019dd3cb4e89d18d45ed56927c513",
+      "run_log_sha256": "5e32fc22c96fc236fea4597e268a44e288c55f2bfac35463004548296adf6fd9",
+      "mismatch_count": 0,
+      "first_mismatches": [],
+      "mutation_before": null,
+      "mutation_after": null,
+      "status": "PASS"
+    },
+    {
+      "name": "wrong-normalization-step",
+      "compile_argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++20",
+        "-O2",
+        "-ffp-contract=off",
+        "-static-libgcc",
+        "-static-libstdc++",
+        "-ID:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\native-integer-candidate01\\wrong-normalization-step.cpp",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\integer_candidate_driver.cpp",
+        "-o",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\native-integer-candidate01\\wrong-normalization-step.exe"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "source_sha256": "36cdd76f4474e663c81684de5ff24eb9cce0d7f3250fb0b889f60ef93941a35c",
+      "binary_sha256": "83db51149a21816a84c02b7ec42c18be0723ed28f3b0ccf046b2ffbeeb497dda",
+      "run_log_sha256": "fb1747beb95a53d9d42def6b561b55d8bd93d1682f1e12af657d08b29b2c3413",
+      "mismatch_count": 24,
+      "first_mismatches": [
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_char_light1:initial",
+          "expected": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000",
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "actual": "3efffffb 4048f5bd 00000000 3ab807ea bef57690 bf60a96d "
+        },
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_bgnd_spec_light:initial",
+          "expected": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000",
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "actual": "3ecccc78 401ffffc 00000000 3f0d1dd8 bec760d0 bf3ce74e "
+        },
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_18-28-12_f012355.state:armory_char_light1:initial",
+          "expected": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000",
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "actual": "3efffffb 4048f5bd 00000000 3ab807ea bef57690 bf60a96d "
+        },
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_18-28-12_f012355.state:armory_bgnd_spec_light:initial",
+          "expected": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000",
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "actual": "3ecccc78 401ffffc 00000000 3f0d1dd8 bec760d0 bf3ce74e "
+        }
+      ],
+      "mutation_before": "n[i]=mul(0x36c90fdau,",
+      "mutation_after": "n[i]=mul(0x36c90fdbu,",
+      "status": "FALSIFIED_BY_SAVED_EXPECTATIONS"
+    },
+    {
+      "name": "wrong-AT-Y-sign",
+      "compile_argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++20",
+        "-O2",
+        "-ffp-contract=off",
+        "-static-libgcc",
+        "-static-libstdc++",
+        "-ID:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\native-integer-candidate01\\wrong-AT-Y-sign.cpp",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\integer_candidate_driver.cpp",
+        "-o",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\native-integer-candidate01\\wrong-AT-Y-sign.exe"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "source_sha256": "d559e601c0823e91243b6164ff4b34d919cc3ed7111625924b435eeb707cad69",
+      "binary_sha256": "b7d36acdbd7d99feb05e978f718af0df0dea2411713be1292815ad22ad8cb565",
+      "run_log_sha256": "babc4afed4026ec1751609a7ca0e90180fb75ed840739faf5066f3d71d292820",
+      "mismatch_count": 68,
+      "first_mismatches": [
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_char_light1:produced",
+          "expected": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000",
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "actual": "3efffff9 4048f5bc 00000000 3ab807ea 3ef57690 bf60a96d "
+        },
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_char_light1:initial",
+          "expected": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000",
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "actual": "3efffff9 4048f5bc 00000000 3ab807ea 3ef57690 bf60a96d "
+        },
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_char_light2:produced",
+          "expected": [
+            "40266653",
+            "40c48544",
+            "00000000",
+            "3df839c7",
+            "bf03f87d",
+            "bf59282f"
+          ],
+          "actual": "40266653 40c48544 00000000 3df839c7 3f03f87d bf59282f "
+        },
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_bgnd_spec_light:produced",
+          "expected": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000",
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "actual": "3ecccc77 401ffffc 00000000 3f0d1dd8 3ec760d0 bf3ce74e "
+        }
+      ],
+      "mutation_before": "value(x.sine^sign_bit)",
+      "mutation_after": "value(x.sine)",
+      "status": "FALSIFIED_BY_SAVED_EXPECTATIONS"
+    },
+    {
+      "name": "wrong-multiply-rounding",
+      "compile_argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++20",
+        "-O2",
+        "-ffp-contract=off",
+        "-static-libgcc",
+        "-static-libstdc++",
+        "-ID:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\native-integer-candidate01\\wrong-multiply-rounding.cpp",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\integer_candidate_driver.cpp",
+        "-o",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\native-integer-candidate01\\wrong-multiply-rounding.exe"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "source_sha256": "941202884fe63aace2666840affcb4b0f10fa6eed61d90de73213b8934a0b3f2",
+      "binary_sha256": "092a9ad30cad86e98c712d04e785bf2e5dfe5ddaa99b356b22e9434eccb0d667",
+      "run_log_sha256": "0a61312aa02870ba210e6692757358b3823ab7eace58732ed500c2def4a7ea90",
+      "mismatch_count": 60,
+      "first_mismatches": [
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_char_light1:produced",
+          "expected": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000",
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "actual": "3efffff9 4048f5bc 00000000 3ab807eb bef57690 bf60a96e "
+        },
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_char_light1:initial",
+          "expected": [
+            "3efffff9",
+            "4048f5bc",
+            "00000000",
+            "3ab807ea",
+            "bef57690",
+            "bf60a96d"
+          ],
+          "actual": "3efffffa 4048f5bd 00000000 3ab807eb bef57690 bf60a96e "
+        },
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_char_light2:produced",
+          "expected": [
+            "40266653",
+            "40c48544",
+            "00000000",
+            "3df839c7",
+            "bf03f87d",
+            "bf59282f"
+          ],
+          "actual": "40266653 40c48544 00000000 3df839ca bf03f87d bf592830 "
+        },
+        {
+          "rounding": "nearest",
+          "case": "quick_2026-11-08_17-29-12_f017793.state:armory_bgnd_spec_light:produced",
+          "expected": [
+            "3ecccc77",
+            "401ffffc",
+            "00000000",
+            "3f0d1dd8",
+            "bec760d0",
+            "bf3ce74e"
+          ],
+          "actual": "3ecccc77 401ffffc 00000000 3f0d1dda bec760d1 bf3ce74e "
+        }
+      ],
+      "mutation_before": "if(m>>47){m>>=24;++e;}else m>>=23;",
+      "mutation_after": "if(m>>47){m+=1ull<<23;m>>=24;++e;}else{m+=1ull<<22;m>>=23;}",
+      "status": "FALSIFIED_BY_SAVED_EXPECTATIONS"
+    }
+  ],
+  "source_pins": {
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\test_native_integer_frame_candidate.py": "aa8dff46f6744ec37135a568a88a941169e98ef0dd42591f9751e7683f7dbb4a",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\directional_root_frame_integer.hpp": "dc4f8bba6e8fcf3e56dcf7ab9ae3b9de4c1648fb54abc8fee6251d892be010f9",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\directional_root_frame_integer.cpp": "f90c84ad07d250e5b3661e2efc96b0cadc1d3e942dc53920010e499850910157",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\integer_candidate_driver.cpp": "1445f211ab340f310c841fe800a24746786387be7aa3ce1327f5e8a8c2498075",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\SAVED_ROOT_FRAME_COMPARISON.json": "af5a046b4eb6544362d37a7a3458be13308acb2dd434870751bf095a40a1312d",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\NATIVE_INTEGER_CANDIDATE_CASES.json": "d060ec0e3469270e4209b3f83eb9e51d4ea17ca86c692352268456e404e34f59",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+  },
+  "retained_host_failures": "SAVED_ROOT_FRAME_COMPARISON.json retains both host binary32 policy failures,0/18AT,6/12fixedEuler each.",
+  "limit": "Finite source-integer policy agrees with retained component observations. No general original hardware authority, scheduler reconstruction, parent composition, register model or shipping fallback."
+}

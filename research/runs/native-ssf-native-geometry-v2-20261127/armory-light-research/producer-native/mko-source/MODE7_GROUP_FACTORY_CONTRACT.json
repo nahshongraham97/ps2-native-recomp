@@ -1,0 +1,45 @@
+{
+  "status": "SOURCE_JOINED_CONDITIONAL_GROUP_FACTORY_NATIVE_MODE_PRODUCER_REQUIRED",
+  "original_elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "source": "Frozen light-source/00151dc0.joined.txt; current MKO_CONSUMER_WORD_JOINS.json entry00130700",
+  "mode": {
+    "global_address": "0064dea4",
+    "read_width_bits": 32,
+    "gp_from_original_reginfo": "006540f0",
+    "gp_displacement": "-624c",
+    "loads": [
+      {"pc": "0015204c", "original_hex": "b49d838f", "condition": "BNEL152048 taken because group4 already has a generation-valid wrapper; executed branch-likely delay slot"},
+      {"pc": "00152064", "original_hex": "b49d838f", "condition": "group4 creation fallthrough"}
+    ],
+    "compare_pc": "0015206c",
+    "compare_original_hex": "1e006214",
+    "condition": "v1 == 7 enters copy factories; BNE otherwise reaches1520E8",
+    "outer_condition": "Current scene entry+50 triplet pointer must be nonzero; BEQL152038 otherwise bypasses all three factories and group4.",
+    "native_existing_candidate": "NativeGameTransitionState::snapshot().main_mode, int32; explicit set_main_mode ingress exists. Its bootstrap producer still must be bound; do not assume0 or7. NativeRetailModeState describes different interaction-history state."
+  },
+  "creation_execution_order": [
+    {"group_mask": "00000100", "source_scene_field": "4c", "call_pc": "00152024", "delay_pc": "00152028", "group_global": "0064e000"},
+    {"group_mask": "00000004", "source_scene_field": "50", "call_pc": "0015205c", "delay_pc": "00152060", "group_global": "0064e014"},
+    {"group_mask": "00000002", "source_scene_field": "50", "call_pc": "00152090", "delay_pc": "00152094", "group_global": "0064e018", "requires_mode": 7},
+    {"group_mask": "00000008", "source_scene_field": "50", "call_pc": "001520b8", "delay_pc": "001520bc", "group_global": "0064e010", "requires_mode": 7},
+    {"group_mask": "00002000", "source_scene_field": "50", "call_pc": "001520e0", "delay_pc": "001520e4", "group_global": "0064e008", "requires_mode": 7},
+    {"group_mask": "00000001", "source_scene_field": "48", "call_pc": "00152190", "delay_pc": "00152194", "group_global": "0064e01c"}
+  ],
+  "guard": {
+    "callee": "00130700",
+    "meaning": "Search group wrapper list for a nonnull owner whose owner+4 generation equals wrapper+10. Nonzero return means retain existing group owners. Zero permits creation, including a list containing only stale wrappers.",
+    "valid_return_pcs": ["0013071c", "00130728", "0013072c", "00130730", "00130738", "0013073c"],
+    "stale_wrapper_flags": "Byte wrapper+14 bit1 bypasses unlink/recycle path; bit0 suppresses the conditional virtual owner+vtable+C destruction call. Exact bits are proved; copy-on-write terminology is not established here. Do not replace this guard with merely list_head!=null."
+  },
+  "owner_semantics": [
+    "Each successful1280D0 call iterates three source slots and calls128140 per nonnull slot. Factories create distinct owners/frames/tasks even though definition values are shared; they do not alias group4 owners.",
+    "1280D0 writes0 to global0064DF00 at1280EC before the slot loop. Tag3 in group4 reads it at12846C: first directional selects object tag2004 and sets1; subsequent directional selects2005. Group100 selects2008, group1 selects2007, other groups including2/8/2000 select2002. These are original constructor tags, not proof of additional native behavior by their numbers alone.",
+    "128140 clears low2 light flags after construction/world attach. Newly created lights are not enabled merely because constructor flags were3.",
+    "1CF6D0 prepends lights to the world list;12FD80 appends wrappers in creation order. Preserve conditional group factory order and owner identity.",
+    "A task yield at1520FC occurs after mode7 factories and before BACKGROUND loading/group1. No elapsed-time/default scheduler behavior is inferred.",
+    "The portable data file contains only authored groups100/4/1 and required common8/1000. A separately bound mode7 native factory may discharge common8 using separate CHAR owners; this data file does not authorize an empty common provider."
+  ],
+  "oracle_runs": 0,
+  "runtime_mode_default_proved": false,
+  "common1000_actual_background_draw_contents_proved": false
+}

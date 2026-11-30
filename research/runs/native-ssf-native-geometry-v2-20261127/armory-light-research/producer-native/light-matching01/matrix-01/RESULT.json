@@ -1,0 +1,1434 @@
+{
+  "status": "BOUNDED_ATTEMPT_COMPLETE",
+  "schema": "mkar.retail-light.small-helper-matching.v1",
+  "elf": {
+    "path": "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10",
+    "bytes": 5562792,
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "main_gp": 6635760,
+  "source_checkpoint": {
+    "path": "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-source/SOURCE_WORD_JOINS.json",
+    "bytes": 210410,
+    "sha256": "d166a145bf9fd12afc49ed501b92557f4339644daed3947e11bc7c459cc4e8e1"
+  },
+  "originals": [
+    {
+      "address": "001CB490",
+      "file_offset": 832912,
+      "bytes": 56,
+      "sha256": "53ce70f30650e47003d6eebb1082ede34d9ebb6b7ce270e21e0150294454ecd6",
+      "metadata": {
+        "path": "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-source/meta_001cb490.json",
+        "bytes": 279,
+        "sha256": "67df6fcb96902592c8116dea99e622caebb4878205cad08b51c433ff4db5f245"
+      },
+      "listing": {
+        "path": "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-source/ins_001cb490.json",
+        "bytes": 1903,
+        "sha256": "8c651ebe7191d644c1f93b34638258bddabc29f2f5d044b3ba05732b1c2df59c"
+      }
+    },
+    {
+      "address": "001CB4D0",
+      "file_offset": 832976,
+      "bytes": 92,
+      "sha256": "439c5912a9ec8071b79968c89f05b77c9f78454d25c46d18ebf8cf75c6b2593e",
+      "metadata": {
+        "path": "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-source/meta_001cb4d0.json",
+        "bytes": 279,
+        "sha256": "457ff9b26003cb788d6ae39ae6aec9406877c32d34898ebba30e45722a80f5be"
+      },
+      "listing": {
+        "path": "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-source/ins_001cb4d0.json",
+        "bytes": 3069,
+        "sha256": "0ba93ae4ebff642de89e614845251090335a4c80b8828218d14f64d9a8937f9f"
+      }
+    }
+  ],
+  "candidate": {
+    "path": "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/light_helpers.private.c",
+    "bytes": 886,
+    "sha256": "0df504f67ac99c8fb3534922b3c945119732edc48cd089053c7c1923e559e991"
+  },
+  "controller": {
+    "path": "/opt/mkar-decomp/material-light-match/../../mkar-retail-light-producers-20261130/light-matching01/match_light_helpers.py",
+    "bytes": 8219,
+    "sha256": "301e9ff397d4db04491c799b08fc6fd91f1a2898cdc5faff365afed1aee59ef3"
+  },
+  "checker": {
+    "path": "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tools/research/compiler_matching_linux.py",
+    "bytes": 18667,
+    "sha256": "296f99c094fa972b24ae9fed1fa23a605507c944ba44bd5c3133c17d6eb17e6e"
+  },
+  "prior_color_matching": {
+    "path": "/mnt/d/Codex/work/mkar-material-light-20261130/matching/matrix-01/RESULT.json",
+    "bytes": 17176,
+    "sha256": "420a946c44fee6d85e564c1356a9d0df296628e34e7f12057c0b4b3e4e5d1edb"
+  },
+  "parent_A1_A8_decision": {
+    "path": "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/decisions/DECISION_OWNER_CORRECTIONS_20261124.json",
+    "bytes": 73977,
+    "sha256": "7e388236d773b9f5d1e359ff560e3cf5a775f53a512ee82ea9cbab3ad5b8ce7d"
+  },
+  "parent_agents": {
+    "path": "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/AGENTS.md",
+    "bytes": 30511,
+    "sha256": "b255e22fc4ce0507c24da88f63a55ccf50a24d4f05618780bc91b7f8d1306c3e"
+  },
+  "jobs": 1,
+  "cpu_affinity": [
+    0
+  ],
+  "process_checks": [
+    {
+      "utc": "2026-11-30T21:21:32.259282+00:00",
+      "windows_processes": [],
+      "command": [
+        "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "Get-Process | Where-Object { $_.ProcessName -match \"^(ps2run|pcsx2|pcsx2-qt|pcsx2-avx2)$\" } | Select-Object ProcessName,Id,Path | ConvertTo-Json -Compress"
+      ]
+    },
+    {
+      "utc": "2026-11-30T21:21:32.679377+00:00",
+      "windows_processes": [],
+      "command": [
+        "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "Get-Process | Where-Object { $_.ProcessName -match \"^(ps2run|pcsx2|pcsx2-qt|pcsx2-avx2)$\" } | Select-Object ProcessName,Id,Path | ConvertTo-Json -Compress"
+      ]
+    },
+    {
+      "utc": "2026-11-30T21:21:33.089989+00:00",
+      "windows_processes": [],
+      "command": [
+        "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "Get-Process | Where-Object { $_.ProcessName -match \"^(ps2run|pcsx2|pcsx2-qt|pcsx2-avx2)$\" } | Select-Object ProcessName,Id,Path | ConvertTo-Json -Compress"
+      ]
+    },
+    {
+      "utc": "2026-11-30T21:21:33.492524+00:00",
+      "windows_processes": [],
+      "command": [
+        "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "Get-Process | Where-Object { $_.ProcessName -match \"^(ps2run|pcsx2|pcsx2-qt|pcsx2-avx2)$\" } | Select-Object ProcessName,Id,Path | ConvertTo-Json -Compress"
+      ]
+    },
+    {
+      "utc": "2026-11-30T21:21:33.908454+00:00",
+      "windows_processes": [],
+      "command": [
+        "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "Get-Process | Where-Object { $_.ProcessName -match \"^(ps2run|pcsx2|pcsx2-qt|pcsx2-avx2)$\" } | Select-Object ProcessName,Id,Path | ConvertTo-Json -Compress"
+      ]
+    },
+    {
+      "utc": "2026-11-30T21:21:34.310871+00:00",
+      "windows_processes": [],
+      "command": [
+        "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "Get-Process | Where-Object { $_.ProcessName -match \"^(ps2run|pcsx2|pcsx2-qt|pcsx2-avx2)$\" } | Select-Object ProcessName,Id,Path | ConvertTo-Json -Compress"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "build": "3.0.1b198-051011",
+      "flags": [
+        "-O3",
+        "-sdatathreshold",
+        "8"
+      ],
+      "argv": [
+        "/opt/mkar-decomp/toolchain/bin/wibo",
+        "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b198-051011/mwccps2.exe",
+        "-c",
+        "-nostdinc",
+        "-stderr",
+        "-O3",
+        "-sdatathreshold",
+        "8",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/light_helpers.private.c",
+        "-o",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/matrix-01/3.0.1b198-051011_O3.o"
+      ],
+      "compiler": {
+        "path": "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b198-051011/mwccps2.exe",
+        "bytes": 2179584,
+        "sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184"
+      },
+      "wrapper": {
+        "path": "/opt/mkar-decomp/toolchain/bin/wibo",
+        "bytes": 7256672,
+        "sha256": "13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af"
+      },
+      "exit_code": 0,
+      "seconds": 0.19325150299999994,
+      "stdout": "",
+      "stderr": "",
+      "functions": [
+        {
+          "address": "001CB490",
+          "original_sha256": "53ce70f30650e47003d6eebb1082ede34d9ebb6b7ce270e21e0150294454ecd6",
+          "original_bytes": 56,
+          "status": "MISMATCH",
+          "emitted_bytes": 60,
+          "emitted_sha256": "2fe4836293bc53d79b23f661857feaf7dd660b6b88879f924085dc2a6df27e34",
+          "relocations": [
+            {
+              "offset": 32,
+              "kind": 4,
+              "symbol": "func_001A7510"
+            }
+          ],
+          "word_diff": [
+            {
+              "offset": 12,
+              "original": "0400828c",
+              "candidate": "2d808000"
+            },
+            {
+              "offset": 16,
+              "original": "2d808000",
+              "candidate": "14008ce4"
+            },
+            {
+              "offset": 20,
+              "original": "03004010",
+              "candidate": "0400848c"
+            },
+            {
+              "offset": 24,
+              "original": "14008ce4",
+              "candidate": "04008050"
+            },
+            {
+              "offset": 28,
+              "original": "449d060c",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 32,
+              "original": "2d204000",
+              "candidate": "449d060c"
+            },
+            {
+              "offset": 36,
+              "original": "2d100002",
+              "candidate": "00000000"
+            },
+            {
+              "offset": 40,
+              "original": "1000bfdf",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 44,
+              "original": "0000b07b",
+              "candidate": "1000bfdf"
+            },
+            {
+              "offset": 48,
+              "original": "0800e003",
+              "candidate": "0000b07b"
+            },
+            {
+              "offset": 52,
+              "original": "2000bd27",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 56,
+              "original": "",
+              "candidate": "2000bd27"
+            }
+          ]
+        },
+        {
+          "address": "001CB4D0",
+          "original_sha256": "439c5912a9ec8071b79968c89f05b77c9f78454d25c46d18ebf8cf75c6b2593e",
+          "original_bytes": 92,
+          "status": "MISMATCH",
+          "emitted_bytes": 100,
+          "emitted_sha256": "64fb99ff6143737df1596032db7337b4cb57a7c892c08e41ab19476162c10de8",
+          "relocations": [],
+          "word_diff": [
+            {
+              "offset": 0,
+              "original": "0000a3c4",
+              "candidate": "0400a3c4"
+            },
+            {
+              "offset": 4,
+              "original": "0400a2c4",
+              "candidate": "0800a2c4"
+            },
+            {
+              "offset": 8,
+              "original": "0800a1c4",
+              "candidate": "0c00a1c4"
+            },
+            {
+              "offset": 12,
+              "original": "0c00a0c4",
+              "candidate": "0000a0c4"
+            },
+            {
+              "offset": 16,
+              "original": "180083e4",
+              "candidate": "180080e4"
+            },
+            {
+              "offset": 20,
+              "original": "1c0082e4",
+              "candidate": "1c0083e4"
+            },
+            {
+              "offset": 24,
+              "original": "200081e4",
+              "candidate": "200082e4"
+            },
+            {
+              "offset": 28,
+              "original": "240080e4",
+              "candidate": "240081e4"
+            },
+            {
+              "offset": 44,
+              "original": "09000245",
+              "candidate": "0a000245"
+            },
+            {
+              "offset": 60,
+              "original": "04000045",
+              "candidate": "05000045"
+            },
+            {
+              "offset": 68,
+              "original": "01000224",
+              "candidate": "01000324"
+            },
+            {
+              "offset": 72,
+              "original": "02000010",
+              "candidate": "2d108000"
+            },
+            {
+              "offset": 76,
+              "original": "030082a0",
+              "candidate": "03000010"
+            },
+            {
+              "offset": 80,
+              "original": "030080a0",
+              "candidate": "030083a0"
+            },
+            {
+              "offset": 84,
+              "original": "0800e003",
+              "candidate": "030080a0"
+            },
+            {
+              "offset": 92,
+              "original": "",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 96,
+              "original": "",
+              "candidate": "00000000"
+            }
+          ]
+        }
+      ],
+      "object_sha256": "0814298911b40cdebdf55be71e08711acfe82ae4f69d1de9a2703b70ade106a2"
+    },
+    {
+      "build": "3.0.1b198-051011",
+      "flags": [
+        "-O4",
+        "-sdatathreshold",
+        "8"
+      ],
+      "argv": [
+        "/opt/mkar-decomp/toolchain/bin/wibo",
+        "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b198-051011/mwccps2.exe",
+        "-c",
+        "-nostdinc",
+        "-stderr",
+        "-O4",
+        "-sdatathreshold",
+        "8",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/light_helpers.private.c",
+        "-o",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/matrix-01/3.0.1b198-051011_O4.o"
+      ],
+      "compiler": {
+        "path": "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b198-051011/mwccps2.exe",
+        "bytes": 2179584,
+        "sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184"
+      },
+      "wrapper": {
+        "path": "/opt/mkar-decomp/toolchain/bin/wibo",
+        "bytes": 7256672,
+        "sha256": "13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af"
+      },
+      "exit_code": 0,
+      "seconds": 0.17866500399999996,
+      "stdout": "",
+      "stderr": "",
+      "functions": [
+        {
+          "address": "001CB490",
+          "original_sha256": "53ce70f30650e47003d6eebb1082ede34d9ebb6b7ce270e21e0150294454ecd6",
+          "original_bytes": 56,
+          "status": "MISMATCH",
+          "emitted_bytes": 60,
+          "emitted_sha256": "2fe4836293bc53d79b23f661857feaf7dd660b6b88879f924085dc2a6df27e34",
+          "relocations": [
+            {
+              "offset": 32,
+              "kind": 4,
+              "symbol": "func_001A7510"
+            }
+          ],
+          "word_diff": [
+            {
+              "offset": 12,
+              "original": "0400828c",
+              "candidate": "2d808000"
+            },
+            {
+              "offset": 16,
+              "original": "2d808000",
+              "candidate": "14008ce4"
+            },
+            {
+              "offset": 20,
+              "original": "03004010",
+              "candidate": "0400848c"
+            },
+            {
+              "offset": 24,
+              "original": "14008ce4",
+              "candidate": "04008050"
+            },
+            {
+              "offset": 28,
+              "original": "449d060c",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 32,
+              "original": "2d204000",
+              "candidate": "449d060c"
+            },
+            {
+              "offset": 36,
+              "original": "2d100002",
+              "candidate": "00000000"
+            },
+            {
+              "offset": 40,
+              "original": "1000bfdf",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 44,
+              "original": "0000b07b",
+              "candidate": "1000bfdf"
+            },
+            {
+              "offset": 48,
+              "original": "0800e003",
+              "candidate": "0000b07b"
+            },
+            {
+              "offset": 52,
+              "original": "2000bd27",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 56,
+              "original": "",
+              "candidate": "2000bd27"
+            }
+          ]
+        },
+        {
+          "address": "001CB4D0",
+          "original_sha256": "439c5912a9ec8071b79968c89f05b77c9f78454d25c46d18ebf8cf75c6b2593e",
+          "original_bytes": 92,
+          "status": "MISMATCH",
+          "emitted_bytes": 100,
+          "emitted_sha256": "64fb99ff6143737df1596032db7337b4cb57a7c892c08e41ab19476162c10de8",
+          "relocations": [],
+          "word_diff": [
+            {
+              "offset": 0,
+              "original": "0000a3c4",
+              "candidate": "0400a3c4"
+            },
+            {
+              "offset": 4,
+              "original": "0400a2c4",
+              "candidate": "0800a2c4"
+            },
+            {
+              "offset": 8,
+              "original": "0800a1c4",
+              "candidate": "0c00a1c4"
+            },
+            {
+              "offset": 12,
+              "original": "0c00a0c4",
+              "candidate": "0000a0c4"
+            },
+            {
+              "offset": 16,
+              "original": "180083e4",
+              "candidate": "180080e4"
+            },
+            {
+              "offset": 20,
+              "original": "1c0082e4",
+              "candidate": "1c0083e4"
+            },
+            {
+              "offset": 24,
+              "original": "200081e4",
+              "candidate": "200082e4"
+            },
+            {
+              "offset": 28,
+              "original": "240080e4",
+              "candidate": "240081e4"
+            },
+            {
+              "offset": 44,
+              "original": "09000245",
+              "candidate": "0a000245"
+            },
+            {
+              "offset": 60,
+              "original": "04000045",
+              "candidate": "05000045"
+            },
+            {
+              "offset": 68,
+              "original": "01000224",
+              "candidate": "01000324"
+            },
+            {
+              "offset": 72,
+              "original": "02000010",
+              "candidate": "2d108000"
+            },
+            {
+              "offset": 76,
+              "original": "030082a0",
+              "candidate": "03000010"
+            },
+            {
+              "offset": 80,
+              "original": "030080a0",
+              "candidate": "030083a0"
+            },
+            {
+              "offset": 84,
+              "original": "0800e003",
+              "candidate": "030080a0"
+            },
+            {
+              "offset": 92,
+              "original": "",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 96,
+              "original": "",
+              "candidate": "00000000"
+            }
+          ]
+        }
+      ],
+      "object_sha256": "0814298911b40cdebdf55be71e08711acfe82ae4f69d1de9a2703b70ade106a2"
+    },
+    {
+      "build": "3.0.1b205-051227",
+      "flags": [
+        "-O3",
+        "-sdatathreshold",
+        "8"
+      ],
+      "argv": [
+        "/opt/mkar-decomp/toolchain/bin/wibo",
+        "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b205-051227/mwccps2.exe",
+        "-c",
+        "-nostdinc",
+        "-stderr",
+        "-O3",
+        "-sdatathreshold",
+        "8",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/light_helpers.private.c",
+        "-o",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/matrix-01/3.0.1b205-051227_O3.o"
+      ],
+      "compiler": {
+        "path": "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b205-051227/mwccps2.exe",
+        "bytes": 2179584,
+        "sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d"
+      },
+      "wrapper": {
+        "path": "/opt/mkar-decomp/toolchain/bin/wibo",
+        "bytes": 7256672,
+        "sha256": "13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af"
+      },
+      "exit_code": 0,
+      "seconds": 0.1778286659999999,
+      "stdout": "",
+      "stderr": "",
+      "functions": [
+        {
+          "address": "001CB490",
+          "original_sha256": "53ce70f30650e47003d6eebb1082ede34d9ebb6b7ce270e21e0150294454ecd6",
+          "original_bytes": 56,
+          "status": "MISMATCH",
+          "emitted_bytes": 60,
+          "emitted_sha256": "2fe4836293bc53d79b23f661857feaf7dd660b6b88879f924085dc2a6df27e34",
+          "relocations": [
+            {
+              "offset": 32,
+              "kind": 4,
+              "symbol": "func_001A7510"
+            }
+          ],
+          "word_diff": [
+            {
+              "offset": 12,
+              "original": "0400828c",
+              "candidate": "2d808000"
+            },
+            {
+              "offset": 16,
+              "original": "2d808000",
+              "candidate": "14008ce4"
+            },
+            {
+              "offset": 20,
+              "original": "03004010",
+              "candidate": "0400848c"
+            },
+            {
+              "offset": 24,
+              "original": "14008ce4",
+              "candidate": "04008050"
+            },
+            {
+              "offset": 28,
+              "original": "449d060c",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 32,
+              "original": "2d204000",
+              "candidate": "449d060c"
+            },
+            {
+              "offset": 36,
+              "original": "2d100002",
+              "candidate": "00000000"
+            },
+            {
+              "offset": 40,
+              "original": "1000bfdf",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 44,
+              "original": "0000b07b",
+              "candidate": "1000bfdf"
+            },
+            {
+              "offset": 48,
+              "original": "0800e003",
+              "candidate": "0000b07b"
+            },
+            {
+              "offset": 52,
+              "original": "2000bd27",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 56,
+              "original": "",
+              "candidate": "2000bd27"
+            }
+          ]
+        },
+        {
+          "address": "001CB4D0",
+          "original_sha256": "439c5912a9ec8071b79968c89f05b77c9f78454d25c46d18ebf8cf75c6b2593e",
+          "original_bytes": 92,
+          "status": "MISMATCH",
+          "emitted_bytes": 100,
+          "emitted_sha256": "64fb99ff6143737df1596032db7337b4cb57a7c892c08e41ab19476162c10de8",
+          "relocations": [],
+          "word_diff": [
+            {
+              "offset": 0,
+              "original": "0000a3c4",
+              "candidate": "0400a3c4"
+            },
+            {
+              "offset": 4,
+              "original": "0400a2c4",
+              "candidate": "0800a2c4"
+            },
+            {
+              "offset": 8,
+              "original": "0800a1c4",
+              "candidate": "0c00a1c4"
+            },
+            {
+              "offset": 12,
+              "original": "0c00a0c4",
+              "candidate": "0000a0c4"
+            },
+            {
+              "offset": 16,
+              "original": "180083e4",
+              "candidate": "180080e4"
+            },
+            {
+              "offset": 20,
+              "original": "1c0082e4",
+              "candidate": "1c0083e4"
+            },
+            {
+              "offset": 24,
+              "original": "200081e4",
+              "candidate": "200082e4"
+            },
+            {
+              "offset": 28,
+              "original": "240080e4",
+              "candidate": "240081e4"
+            },
+            {
+              "offset": 44,
+              "original": "09000245",
+              "candidate": "0a000245"
+            },
+            {
+              "offset": 60,
+              "original": "04000045",
+              "candidate": "05000045"
+            },
+            {
+              "offset": 68,
+              "original": "01000224",
+              "candidate": "01000324"
+            },
+            {
+              "offset": 72,
+              "original": "02000010",
+              "candidate": "2d108000"
+            },
+            {
+              "offset": 76,
+              "original": "030082a0",
+              "candidate": "03000010"
+            },
+            {
+              "offset": 80,
+              "original": "030080a0",
+              "candidate": "030083a0"
+            },
+            {
+              "offset": 84,
+              "original": "0800e003",
+              "candidate": "030080a0"
+            },
+            {
+              "offset": 92,
+              "original": "",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 96,
+              "original": "",
+              "candidate": "00000000"
+            }
+          ]
+        }
+      ],
+      "object_sha256": "0814298911b40cdebdf55be71e08711acfe82ae4f69d1de9a2703b70ade106a2"
+    },
+    {
+      "build": "3.0.1b205-051227",
+      "flags": [
+        "-O4",
+        "-sdatathreshold",
+        "8"
+      ],
+      "argv": [
+        "/opt/mkar-decomp/toolchain/bin/wibo",
+        "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b205-051227/mwccps2.exe",
+        "-c",
+        "-nostdinc",
+        "-stderr",
+        "-O4",
+        "-sdatathreshold",
+        "8",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/light_helpers.private.c",
+        "-o",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/matrix-01/3.0.1b205-051227_O4.o"
+      ],
+      "compiler": {
+        "path": "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b205-051227/mwccps2.exe",
+        "bytes": 2179584,
+        "sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d"
+      },
+      "wrapper": {
+        "path": "/opt/mkar-decomp/toolchain/bin/wibo",
+        "bytes": 7256672,
+        "sha256": "13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af"
+      },
+      "exit_code": 0,
+      "seconds": 0.18395678699999962,
+      "stdout": "",
+      "stderr": "",
+      "functions": [
+        {
+          "address": "001CB490",
+          "original_sha256": "53ce70f30650e47003d6eebb1082ede34d9ebb6b7ce270e21e0150294454ecd6",
+          "original_bytes": 56,
+          "status": "MISMATCH",
+          "emitted_bytes": 60,
+          "emitted_sha256": "2fe4836293bc53d79b23f661857feaf7dd660b6b88879f924085dc2a6df27e34",
+          "relocations": [
+            {
+              "offset": 32,
+              "kind": 4,
+              "symbol": "func_001A7510"
+            }
+          ],
+          "word_diff": [
+            {
+              "offset": 12,
+              "original": "0400828c",
+              "candidate": "2d808000"
+            },
+            {
+              "offset": 16,
+              "original": "2d808000",
+              "candidate": "14008ce4"
+            },
+            {
+              "offset": 20,
+              "original": "03004010",
+              "candidate": "0400848c"
+            },
+            {
+              "offset": 24,
+              "original": "14008ce4",
+              "candidate": "04008050"
+            },
+            {
+              "offset": 28,
+              "original": "449d060c",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 32,
+              "original": "2d204000",
+              "candidate": "449d060c"
+            },
+            {
+              "offset": 36,
+              "original": "2d100002",
+              "candidate": "00000000"
+            },
+            {
+              "offset": 40,
+              "original": "1000bfdf",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 44,
+              "original": "0000b07b",
+              "candidate": "1000bfdf"
+            },
+            {
+              "offset": 48,
+              "original": "0800e003",
+              "candidate": "0000b07b"
+            },
+            {
+              "offset": 52,
+              "original": "2000bd27",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 56,
+              "original": "",
+              "candidate": "2000bd27"
+            }
+          ]
+        },
+        {
+          "address": "001CB4D0",
+          "original_sha256": "439c5912a9ec8071b79968c89f05b77c9f78454d25c46d18ebf8cf75c6b2593e",
+          "original_bytes": 92,
+          "status": "MISMATCH",
+          "emitted_bytes": 100,
+          "emitted_sha256": "64fb99ff6143737df1596032db7337b4cb57a7c892c08e41ab19476162c10de8",
+          "relocations": [],
+          "word_diff": [
+            {
+              "offset": 0,
+              "original": "0000a3c4",
+              "candidate": "0400a3c4"
+            },
+            {
+              "offset": 4,
+              "original": "0400a2c4",
+              "candidate": "0800a2c4"
+            },
+            {
+              "offset": 8,
+              "original": "0800a1c4",
+              "candidate": "0c00a1c4"
+            },
+            {
+              "offset": 12,
+              "original": "0c00a0c4",
+              "candidate": "0000a0c4"
+            },
+            {
+              "offset": 16,
+              "original": "180083e4",
+              "candidate": "180080e4"
+            },
+            {
+              "offset": 20,
+              "original": "1c0082e4",
+              "candidate": "1c0083e4"
+            },
+            {
+              "offset": 24,
+              "original": "200081e4",
+              "candidate": "200082e4"
+            },
+            {
+              "offset": 28,
+              "original": "240080e4",
+              "candidate": "240081e4"
+            },
+            {
+              "offset": 44,
+              "original": "09000245",
+              "candidate": "0a000245"
+            },
+            {
+              "offset": 60,
+              "original": "04000045",
+              "candidate": "05000045"
+            },
+            {
+              "offset": 68,
+              "original": "01000224",
+              "candidate": "01000324"
+            },
+            {
+              "offset": 72,
+              "original": "02000010",
+              "candidate": "2d108000"
+            },
+            {
+              "offset": 76,
+              "original": "030082a0",
+              "candidate": "03000010"
+            },
+            {
+              "offset": 80,
+              "original": "030080a0",
+              "candidate": "030083a0"
+            },
+            {
+              "offset": 84,
+              "original": "0800e003",
+              "candidate": "030080a0"
+            },
+            {
+              "offset": 92,
+              "original": "",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 96,
+              "original": "",
+              "candidate": "00000000"
+            }
+          ]
+        }
+      ],
+      "object_sha256": "0814298911b40cdebdf55be71e08711acfe82ae4f69d1de9a2703b70ade106a2"
+    },
+    {
+      "build": "3.0.1b210-060308",
+      "flags": [
+        "-O3",
+        "-sdatathreshold",
+        "8"
+      ],
+      "argv": [
+        "/opt/mkar-decomp/toolchain/bin/wibo",
+        "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b210-060308/mwccps2.exe",
+        "-c",
+        "-nostdinc",
+        "-stderr",
+        "-O3",
+        "-sdatathreshold",
+        "8",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/light_helpers.private.c",
+        "-o",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/matrix-01/3.0.1b210-060308_O3.o"
+      ],
+      "compiler": {
+        "path": "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b210-060308/mwccps2.exe",
+        "bytes": 2180096,
+        "sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7"
+      },
+      "wrapper": {
+        "path": "/opt/mkar-decomp/toolchain/bin/wibo",
+        "bytes": 7256672,
+        "sha256": "13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af"
+      },
+      "exit_code": 0,
+      "seconds": 0.1744830129999997,
+      "stdout": "",
+      "stderr": "",
+      "functions": [
+        {
+          "address": "001CB490",
+          "original_sha256": "53ce70f30650e47003d6eebb1082ede34d9ebb6b7ce270e21e0150294454ecd6",
+          "original_bytes": 56,
+          "status": "MISMATCH",
+          "emitted_bytes": 60,
+          "emitted_sha256": "2fe4836293bc53d79b23f661857feaf7dd660b6b88879f924085dc2a6df27e34",
+          "relocations": [
+            {
+              "offset": 32,
+              "kind": 4,
+              "symbol": "func_001A7510"
+            }
+          ],
+          "word_diff": [
+            {
+              "offset": 12,
+              "original": "0400828c",
+              "candidate": "2d808000"
+            },
+            {
+              "offset": 16,
+              "original": "2d808000",
+              "candidate": "14008ce4"
+            },
+            {
+              "offset": 20,
+              "original": "03004010",
+              "candidate": "0400848c"
+            },
+            {
+              "offset": 24,
+              "original": "14008ce4",
+              "candidate": "04008050"
+            },
+            {
+              "offset": 28,
+              "original": "449d060c",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 32,
+              "original": "2d204000",
+              "candidate": "449d060c"
+            },
+            {
+              "offset": 36,
+              "original": "2d100002",
+              "candidate": "00000000"
+            },
+            {
+              "offset": 40,
+              "original": "1000bfdf",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 44,
+              "original": "0000b07b",
+              "candidate": "1000bfdf"
+            },
+            {
+              "offset": 48,
+              "original": "0800e003",
+              "candidate": "0000b07b"
+            },
+            {
+              "offset": 52,
+              "original": "2000bd27",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 56,
+              "original": "",
+              "candidate": "2000bd27"
+            }
+          ]
+        },
+        {
+          "address": "001CB4D0",
+          "original_sha256": "439c5912a9ec8071b79968c89f05b77c9f78454d25c46d18ebf8cf75c6b2593e",
+          "original_bytes": 92,
+          "status": "MISMATCH",
+          "emitted_bytes": 100,
+          "emitted_sha256": "64fb99ff6143737df1596032db7337b4cb57a7c892c08e41ab19476162c10de8",
+          "relocations": [],
+          "word_diff": [
+            {
+              "offset": 0,
+              "original": "0000a3c4",
+              "candidate": "0400a3c4"
+            },
+            {
+              "offset": 4,
+              "original": "0400a2c4",
+              "candidate": "0800a2c4"
+            },
+            {
+              "offset": 8,
+              "original": "0800a1c4",
+              "candidate": "0c00a1c4"
+            },
+            {
+              "offset": 12,
+              "original": "0c00a0c4",
+              "candidate": "0000a0c4"
+            },
+            {
+              "offset": 16,
+              "original": "180083e4",
+              "candidate": "180080e4"
+            },
+            {
+              "offset": 20,
+              "original": "1c0082e4",
+              "candidate": "1c0083e4"
+            },
+            {
+              "offset": 24,
+              "original": "200081e4",
+              "candidate": "200082e4"
+            },
+            {
+              "offset": 28,
+              "original": "240080e4",
+              "candidate": "240081e4"
+            },
+            {
+              "offset": 44,
+              "original": "09000245",
+              "candidate": "0a000245"
+            },
+            {
+              "offset": 60,
+              "original": "04000045",
+              "candidate": "05000045"
+            },
+            {
+              "offset": 68,
+              "original": "01000224",
+              "candidate": "01000324"
+            },
+            {
+              "offset": 72,
+              "original": "02000010",
+              "candidate": "2d108000"
+            },
+            {
+              "offset": 76,
+              "original": "030082a0",
+              "candidate": "03000010"
+            },
+            {
+              "offset": 80,
+              "original": "030080a0",
+              "candidate": "030083a0"
+            },
+            {
+              "offset": 84,
+              "original": "0800e003",
+              "candidate": "030080a0"
+            },
+            {
+              "offset": 92,
+              "original": "",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 96,
+              "original": "",
+              "candidate": "00000000"
+            }
+          ]
+        }
+      ],
+      "object_sha256": "0814298911b40cdebdf55be71e08711acfe82ae4f69d1de9a2703b70ade106a2"
+    },
+    {
+      "build": "3.0.1b210-060308",
+      "flags": [
+        "-O4",
+        "-sdatathreshold",
+        "8"
+      ],
+      "argv": [
+        "/opt/mkar-decomp/toolchain/bin/wibo",
+        "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b210-060308/mwccps2.exe",
+        "-c",
+        "-nostdinc",
+        "-stderr",
+        "-O4",
+        "-sdatathreshold",
+        "8",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/light_helpers.private.c",
+        "-o",
+        "/mnt/d/Codex/work/mkar-retail-light-producers-20261130/light-matching01/matrix-01/3.0.1b210-060308_O4.o"
+      ],
+      "compiler": {
+        "path": "/opt/mkar-decomp/toolchain/mwcps2/3.0.1b210-060308/mwccps2.exe",
+        "bytes": 2180096,
+        "sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7"
+      },
+      "wrapper": {
+        "path": "/opt/mkar-decomp/toolchain/bin/wibo",
+        "bytes": 7256672,
+        "sha256": "13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af"
+      },
+      "exit_code": 0,
+      "seconds": 0.18421739199999987,
+      "stdout": "",
+      "stderr": "",
+      "functions": [
+        {
+          "address": "001CB490",
+          "original_sha256": "53ce70f30650e47003d6eebb1082ede34d9ebb6b7ce270e21e0150294454ecd6",
+          "original_bytes": 56,
+          "status": "MISMATCH",
+          "emitted_bytes": 60,
+          "emitted_sha256": "2fe4836293bc53d79b23f661857feaf7dd660b6b88879f924085dc2a6df27e34",
+          "relocations": [
+            {
+              "offset": 32,
+              "kind": 4,
+              "symbol": "func_001A7510"
+            }
+          ],
+          "word_diff": [
+            {
+              "offset": 12,
+              "original": "0400828c",
+              "candidate": "2d808000"
+            },
+            {
+              "offset": 16,
+              "original": "2d808000",
+              "candidate": "14008ce4"
+            },
+            {
+              "offset": 20,
+              "original": "03004010",
+              "candidate": "0400848c"
+            },
+            {
+              "offset": 24,
+              "original": "14008ce4",
+              "candidate": "04008050"
+            },
+            {
+              "offset": 28,
+              "original": "449d060c",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 32,
+              "original": "2d204000",
+              "candidate": "449d060c"
+            },
+            {
+              "offset": 36,
+              "original": "2d100002",
+              "candidate": "00000000"
+            },
+            {
+              "offset": 40,
+              "original": "1000bfdf",
+              "candidate": "2d100002"
+            },
+            {
+              "offset": 44,
+              "original": "0000b07b",
+              "candidate": "1000bfdf"
+            },
+            {
+              "offset": 48,
+              "original": "0800e003",
+              "candidate": "0000b07b"
+            },
+            {
+              "offset": 52,
+              "original": "2000bd27",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 56,
+              "original": "",
+              "candidate": "2000bd27"
+            }
+          ]
+        },
+        {
+          "address": "001CB4D0",
+          "original_sha256": "439c5912a9ec8071b79968c89f05b77c9f78454d25c46d18ebf8cf75c6b2593e",
+          "original_bytes": 92,
+          "status": "MISMATCH",
+          "emitted_bytes": 100,
+          "emitted_sha256": "64fb99ff6143737df1596032db7337b4cb57a7c892c08e41ab19476162c10de8",
+          "relocations": [],
+          "word_diff": [
+            {
+              "offset": 0,
+              "original": "0000a3c4",
+              "candidate": "0400a3c4"
+            },
+            {
+              "offset": 4,
+              "original": "0400a2c4",
+              "candidate": "0800a2c4"
+            },
+            {
+              "offset": 8,
+              "original": "0800a1c4",
+              "candidate": "0c00a1c4"
+            },
+            {
+              "offset": 12,
+              "original": "0c00a0c4",
+              "candidate": "0000a0c4"
+            },
+            {
+              "offset": 16,
+              "original": "180083e4",
+              "candidate": "180080e4"
+            },
+            {
+              "offset": 20,
+              "original": "1c0082e4",
+              "candidate": "1c0083e4"
+            },
+            {
+              "offset": 24,
+              "original": "200081e4",
+              "candidate": "200082e4"
+            },
+            {
+              "offset": 28,
+              "original": "240080e4",
+              "candidate": "240081e4"
+            },
+            {
+              "offset": 44,
+              "original": "09000245",
+              "candidate": "0a000245"
+            },
+            {
+              "offset": 60,
+              "original": "04000045",
+              "candidate": "05000045"
+            },
+            {
+              "offset": 68,
+              "original": "01000224",
+              "candidate": "01000324"
+            },
+            {
+              "offset": 72,
+              "original": "02000010",
+              "candidate": "2d108000"
+            },
+            {
+              "offset": 76,
+              "original": "030082a0",
+              "candidate": "03000010"
+            },
+            {
+              "offset": 80,
+              "original": "030080a0",
+              "candidate": "030083a0"
+            },
+            {
+              "offset": 84,
+              "original": "0800e003",
+              "candidate": "030080a0"
+            },
+            {
+              "offset": 92,
+              "original": "",
+              "candidate": "0800e003"
+            },
+            {
+              "offset": 96,
+              "original": "",
+              "candidate": "00000000"
+            }
+          ]
+        }
+      ],
+      "object_sha256": "0814298911b40cdebdf55be71e08711acfe82ae4f69d1de9a2703b70ade106a2"
+    }
+  ],
+  "controls": [
+    {
+      "name": "malformed_ELF_magic",
+      "status": "REFUSED",
+      "reason": "ELFError: Magic number does not match"
+    }
+  ],
+  "canonical_edits": 0,
+  "oracle_runs": 0,
+  "model_calls": 0,
+  "native_credit_added": 0,
+  "ownership_admissions": 0,
+  "summary": {
+    "compiler_cells": 6,
+    "compile_successes": 6,
+    "complete_function_comparisons": 12,
+    "BYTE_EXACT": 0,
+    "MISMATCH": 12,
+    "REFUSED": 0
+  },
+  "claim_limit": "Complete untrimmed original-address byte matching only. No compilerfailure counts as match. Typednative64bit layouts/owners/callee behavior and whole-game equivalence are separate; no credit."
+}

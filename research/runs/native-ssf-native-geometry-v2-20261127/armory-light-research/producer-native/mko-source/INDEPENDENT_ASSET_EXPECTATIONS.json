@@ -1,0 +1,19 @@
+{
+  "status": "INDEPENDENT_SOURCE_EXPECTATIONS_NOT_EXECUTED_NATIVE_TESTS",
+  "cases": [
+    {"name": "default_variable_namespace", "expected": {"header_field14": 29, "variable_id_one_based": 29, "variable_index_zero_based": 28, "name": "armory_data", "payload_offset_hex": "26ec", "bytes": 188}},
+    {"name": "default_scene_entry", "expected": {"target_variable_id_one_based": 28, "name": "armory_levels", "payload_offset_hex": "2610", "serialized_elements": 2, "element_stride": 108, "initial_index": 0, "additional_selectable_entries": 0}},
+    {"name": "existing_empty_background_triplet", "expected": {"pointer_present": true, "slots": [null, null, null], "background_mask": "00001009", "selected_group_masks": ["00000001", "00000008", "00001000"]}},
+    {"name": "do_not_substitute_character_lights", "expected": {"group00000004": ["armory_char_ambient_light", "armory_char_light1", "armory_char_light2"], "selected_by_background1009": false}},
+    {"name": "do_not_substitute_specular_light", "expected": {"group00000100": [null, "armory_bgnd_spec_light", null], "selected_by_background1009": false}},
+    {"name": "ambient_exact_bits", "expected": {"name": "armory_char_ambient_light", "rgb": ["3e800000", "3e6147ae", "3e6147ae"], "alpha": "00000000", "flags_after_creation": 0}},
+    {"name": "char2_initial_record_exact_bits", "expected": {"rgb": ["3f000000", "3ecccccd", "3ecccccd"], "euler": ["40266666", "40400000", "00000000"], "native_behavior": "follow_player0_game_object_yaw_with_captured_initial_offset"}},
+    {"name": "unbound_common_group_refusal", "input": {"required_masks": ["00000001", "00000008", "00001000"], "known_group1_empty": true, "provided_common_groups": []}, "expected": "NamedUnboundCommonLightGroup8/1000 refusal before actualbackgroundrender admission"},
+    {"name": "callback_captured_offset_is_stable", "scope": "constructed callbackinput-stagecheck before13C540, notauthenticrecordangles or fullframeexecution", "captured_produced_y_bits": "3f800000", "player_y_bits_by_resumption": ["3f000000", "3e800000"], "expected_pre_frame_update_y_bits": ["3fc00000", "3fa00000"], "expected": "Do notrecapture offset oraccumulate previousoutput. Eachsteprequires anactualprovidedresumption."},
+    {"name": "standalone_zero_euler_frame", "scope": "source-derived purezero/one expectation, notexecutedhardwarecomparison", "euler_bits": ["00000000", "00000000", "00000000"], "expected_at_bits": ["00000000", "80000000", "3f800000"], "expected_matrix_flags": 3, "expected": "157C10leavesEulerinput andtranslationunchanged;13C540anglewritebackis aseparateoperation."},
+    {"name": "unused_final_scratch_conflict", "input": {"required_variable": "armory_level_start_v3", "tool_extent": 8, "schema_required_extent": 12}, "expected": "Namedextentdisagreement refusal ifselected; no globalreinterpretation."},
+    {"name": "unknown_callback_behavior", "input": {"required_native_update_behavior": "unknown"}, "expected": "Namedunsupportedbehavior refusal; no encodedtasktoken reachesruntimefallback."}
+  ],
+  "forbidden_claims": ["These expectation fixtures are not actual native test executions.", "No timer/wakeunit or completeoriginalnumeric equivalence is inferred.", "A successful metadata import does not authenticate the unbound common-light context or raster state."],
+  "oracle_runs": 0
+}

@@ -2,6 +2,7 @@
 #include "mka/retail_camera_world.hpp"
 #include "mka/retail_renderer_world.hpp"
 #include "mka/retail_scene_resources.hpp"
+#include "mka/retail_scene_light_owners.hpp"
 #include "mka/retail_game_session.hpp"
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -2306,11 +2307,38 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
  auto submit_object=[&](const RetailWorldSceneObject& obj,const RetailRendererAffine& m)->bool{
   if(obj.armory_lit){
    const auto& draw=*obj.armory_lit;
+   struct SourceLightScope {
+    std::shared_ptr<NativeRetailSceneLightOwners> owner;
+    const char*& operation;
+    bool finish() noexcept {
+     if(!owner)return true;
+     RetailSceneLightOwnerFailure lf;
+     if(!owner->deactivate(lf)){operation=lf.operation;return false;}
+     owner.reset();return true;
+    }
+    ~SourceLightScope(){(void)finish();}
+   } light_scope{{},failure.operation};
+   auto object_ambient=ambient_rgb;
+   if(draw.source_raster){
+    if(!draw.source_light_mask){
+     failure.operation="Armory source object light-group mask is unbound";return false;
+    }
+    auto owner=world->scene_lights(wf);
+    if(!owner){failure.operation=wf.operation;return false;}
+    RetailSceneLightOwnerFailure lf;
+    if(!owner->activate(*draw.source_light_mask,lf)){failure.operation=lf.operation;return false;}
+    light_scope.owner=std::move(owner);
+    object_ambient={0,0,0};
+    for(const auto& light:world_lights)if(light.enabled&&!light_scope.owner->contains_light(light.id)){
+     failure.operation="Armory source draw enabled light is outside explicitly bound source groups";return false;
+    }
+    for(const auto& light:world_lights)if(light.enabled&&light.type==RetailWorldLightType::ambient)
+     for(unsigned i=0;i<3;++i)object_ambient[i]+=light.color[i];
+   }else if(draw.source_light_mask){
+    failure.operation="Armory source light mask requires its source raster policy";return false;
+   }
    if(obj.diagnostic_unlit_raw_rgba8||!obj.bone_frames.empty()||!obj.bone_matrices.empty()||!obj.inv_bind_matrices.empty()){
     failure.operation="Armory lit policy requires unskinned geometry and its separate draw binding";return false;
-   }
-   if(draw.raster.blend!=RetailArmoryBlend::opaque&&draw.raster.blend!=RetailArmoryBlend::source_over){
-    failure.operation="Armory lit unknown raster blend binding refused";return false;
    }
    const auto observed_frame=frames.observe(obj.frame,failure.frame);
    if(!observed_frame){failure.operation=failure.frame.operation;return false;}
@@ -2332,7 +2360,33 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
     {material_color.r,material_color.g,material_color.b,material_color.a},
     material_observation->surface.ambient,material_observation->surface.diffuse,draw.material.textured
    };
-   RetailArmoryLightingEnvironment environment{inverse.affine,ambient_rgb,{0,0,0},{0,0,0}};
+   auto raster=draw.raster;
+   if(draw.source_raster){
+    const auto live_texture=materials->get_texture(obj.material,material_failure);
+    if(!live_texture||draw.source_texture.empty()||!draw.source_texture.same_identity(*live_texture)){
+     failure.operation="Armory source raster texture identity changed or source alpha classification is unbound";return false;
+    }
+    // Source1A4F00/1C10B0/5818D0 produce S/z+B with S>0 for the
+    // reversed source endpoints. Native perspective depth increases with z.
+    // Inclusive GEQUAL therefore becomes LEQUAL; device quantization stays
+    // outside this finite native component contract.
+    if(cam_obs->projection_type!=1u||!std::isfinite(cam_obs->near_clip)||!std::isfinite(cam_obs->far_clip)||
+       !(cam_obs->near_clip>0.0f&&cam_obs->far_clip>cam_obs->near_clip)){
+     failure.operation="Armory source raster requires finite positive native perspective clip interval";return false;
+    }
+    RetailArmoryLightingFailure rf;
+    const auto bound=bind_retail_armory_source_raster(*draw.source_raster,material_color.a,rf);
+    if(!bound){failure.operation=rf.operation;return false;}
+    raster=*bound;
+   }
+   if(raster.blend!=RetailArmoryBlend::opaque&&raster.blend!=RetailArmoryBlend::source_over){
+    failure.operation="Armory lit unknown raster blend binding refused";return false;
+   }
+   if(raster.depth_comparison!=RetailArmoryDepthComparison::less&&
+      raster.depth_comparison!=RetailArmoryDepthComparison::less_or_equal){
+    failure.operation="Armory lit unknown native depth comparison refused";return false;
+   }
+   RetailArmoryLightingEnvironment environment{inverse.affine,object_ambient,{0,0,0},{0,0,0}};
    unsigned directional_count{};
    for(const auto& light:world_lights){
     if(!light.enabled)continue;
@@ -2356,16 +2410,25 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
    if(textured!=draw.material.textured){failure.operation="Armory lit explicit texture binding disagrees with material owner";return false;}
    auto program=armory_lit_program(*world,failure.operation);if(!program)return false;
    GLboolean previous_depth_mask{};glGetBooleanv(GL_DEPTH_WRITEMASK,&previous_depth_mask);
+   GLint previous_depth_func{};glGetIntegerv(GL_DEPTH_FUNC,&previous_depth_func);
+   const bool previous_depth_test=glIsEnabled(GL_DEPTH_TEST)==GL_TRUE;
+   GLboolean previous_color_mask[4]{};gl.boolean_i(GL_COLOR_WRITEMASK,0,previous_color_mask);
    const bool previous_blend=gl.enabled_i(GL_BLEND,0)==GL_TRUE;
    struct LitDrawState {
-    SceneGlState& state;GLboolean depth_mask;bool blend;
-    ~LitDrawState(){state.use(0);glDepthMask(depth_mask);state.alpha(blend);}
-   } lit_state{gl,previous_depth_mask,previous_blend};
-   if(!program->bind(textured,draw.raster.alpha_test_ge_one,failure.operation))return false;
+    SceneGlState& state;GLboolean depth_mask;bool blend,depth_test;GLint depth_func;std::array<GLboolean,4> color_mask;
+    ~LitDrawState(){state.use(0);glDepthMask(depth_mask);glDepthFunc(depth_func);
+     if(depth_test)glEnable(GL_DEPTH_TEST);else glDisable(GL_DEPTH_TEST);
+     state.color_mask(0,color_mask[0],color_mask[1],color_mask[2],color_mask[3]);state.alpha(blend);}
+   } lit_state{gl,previous_depth_mask,previous_blend,previous_depth_test,previous_depth_func,
+       {previous_color_mask[0],previous_color_mask[1],previous_color_mask[2],previous_color_mask[3]}};
+   if(!program->bind(textured,raster.alpha_test_ge_one,failure.operation))return false;
    // The caller's explicit raster contract owns depth writes even while blending.
    // This policy never enters the legacy translucent queue's depth-write override.
-   gl.alpha(draw.raster.blend==RetailArmoryBlend::source_over);
-   glDepthMask(draw.raster.depth_write?GL_TRUE:GL_FALSE);
+   gl.alpha(raster.blend==RetailArmoryBlend::source_over);
+   glDepthMask(raster.depth_write?GL_TRUE:GL_FALSE);
+   glDepthFunc(raster.depth_comparison==RetailArmoryDepthComparison::less_or_equal?GL_LEQUAL:GL_LESS);
+   if(raster.depth_test)glEnable(GL_DEPTH_TEST);else glDisable(GL_DEPTH_TEST);
+   gl.color_mask(0,GL_TRUE,GL_TRUE,GL_TRUE,raster.write_alpha?GL_TRUE:GL_FALSE);
    const std::array<float,16> model_col_major={
     m.right.x,m.right.y,m.right.z,0.0f,m.up.x,m.up.y,m.up.z,0.0f,
     m.at.x,m.at.y,m.at.z,0.0f,m.translation.x,m.translation.y,m.translation.z,1.0f
@@ -2383,7 +2446,7 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
    glEnd();
    if(glGetError()!=GL_NO_ERROR){failure.operation="Armory lit native triangle submission failed";return false;}
    display->record_gl_draw();stats.submitted_triangles+=obj.triangles.size()/3;
-   return true;
+   return light_scope.finish();
   }
 
   std::vector<RetailRendererAffine> palette;

@@ -1,0 +1,205 @@
+{
+  "schema": "mkar.world-light-token.independent-review.v1",
+  "status": "NO_CONCRETE_NEW_LIFETIME_DEFECT_FOUND_IN_REVIEWED_SOURCE",
+  "utc": "2026-11-30T20:42:07.042204+00:00",
+  "scope": "Read-only World insertion/update/removal token review plus owner/common identity staging. No source edits, compilation or test execution.",
+  "reviewed_inputs": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "snapshot": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\world-light-token-review-01\\world.hpp.snapshot",
+      "sha256": "ee95b6c0fd4dadf788365011ce3bb4cd5c002dd223d5b53c56d374298500a23f",
+      "line_count": 416,
+      "ranges": [
+        [
+          118,
+          147
+        ],
+        [
+          208,
+          222
+        ],
+        [
+          248,
+          260
+        ]
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "snapshot": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\world-light-token-review-01\\world.cpp.snapshot",
+      "sha256": "1389066847d36ccac2b8e1dbf79c30a20f079ff5f3c69a2ed23c9f7fbd0f1225",
+      "line_count": 804,
+      "ranges": [
+        [
+          21,
+          29
+        ],
+        [
+          450,
+          565
+        ]
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_light_owners.hpp",
+      "snapshot": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\world-light-token-review-01\\owners.hpp.snapshot",
+      "sha256": "75311391500b4a1e01da170c28f2591b59ff8d42f254242f7f2b1ae588a9e48c",
+      "line_count": 126,
+      "ranges": [
+        [
+          72,
+          88
+        ]
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_light_owners.cpp",
+      "snapshot": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\world-light-token-review-01\\owners.cpp.snapshot",
+      "sha256": "ca12ea5740c4d50666fdb97896d39914cf74a33f9249cbc1db50bb9eeeebcb00",
+      "line_count": 340,
+      "ranges": [
+        [
+          32,
+          65
+        ],
+        [
+          104,
+          122
+        ],
+        [
+          155,
+          199
+        ],
+        [
+          205,
+          241
+        ],
+        [
+          323,
+          341
+        ]
+      ]
+    }
+  ],
+  "current_input_comparison": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "reviewed_sha256": "ee95b6c0fd4dadf788365011ce3bb4cd5c002dd223d5b53c56d374298500a23f",
+      "current_sha256": "ee95b6c0fd4dadf788365011ce3bb4cd5c002dd223d5b53c56d374298500a23f",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "reviewed_sha256": "1389066847d36ccac2b8e1dbf79c30a20f079ff5f3c69a2ed23c9f7fbd0f1225",
+      "current_sha256": "1389066847d36ccac2b8e1dbf79c30a20f079ff5f3c69a2ed23c9f7fbd0f1225",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_light_owners.hpp",
+      "reviewed_sha256": "75311391500b4a1e01da170c28f2591b59ff8d42f254242f7f2b1ae588a9e48c",
+      "current_sha256": "75311391500b4a1e01da170c28f2591b59ff8d42f254242f7f2b1ae588a9e48c",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_light_owners.cpp",
+      "reviewed_sha256": "ca12ea5740c4d50666fdb97896d39914cf74a33f9249cbc1db50bb9eeeebcb00",
+      "current_sha256": "e1ad95f013bb664459f702d759428a468dbbc235050fe1a6a9e436844dd2b56a",
+      "unchanged": false
+    }
+  ],
+  "findings": [],
+  "verified_source_boundaries": [
+    {
+      "area": "Fresh insertion identity",
+      "evidence": "World458..472 validates access/value and rejects duplicate ID before allocating a fresh NativeRetailWorldLightRecord;472overwrites incoming aggregate handle. Foreign/stale supplied handles cannot select/reuse the inserted lifetime."
+    },
+    {
+      "area": "Insertion allocation rollback",
+      "evidence": "World469make_shared;473private strong recordpush;475..476lightpublication. If lightvectorpublication throws,478pop_back releases that new private strong record before outer error return482..489. Earlier allocation failures have no published light. Record and light element types introduce no user callbacks during this transaction."
+    },
+    {
+      "area": "Token ownership/no strong observer cycle",
+      "evidence": "World header123..136 handle wraps private weak_ptr plus assignedflag;257World alone retains private shared_ptr records. Owner observations/common/before/publication copies are weak handles. Retired weak handles may retain their controlblock identity but do not keep the light record object alive."
+    },
+    {
+      "area": "Update preservation",
+      "evidence": "World492..511 finds current ID/kind, snapshots actual identity508, assigns validated value509, restores actual identity510. Supplied aggregate identity cannot replace the World lifetime or ordering."
+    },
+    {
+      "area": "Remove and clear",
+      "evidence": "World514..531 prevalidates value and corresponding private record by ID, then erases value529 and strong record530. Clear560..564 clears both vectors when thread/retired guardpasses. Removing/recreating creates distinct controlblock even for identical ID/kind."
+    },
+    {
+      "area": "Same-ID ABA refusal by controllers",
+      "evidence": "Ownercommoncaptures actualidentity111..114 and rechecks157; ownedcaptures identity after successful prepend222..226. stage_world165..180compares actualidentity for every owned/common member before publication. contains_light233..238also compares identities. Close330preflights before removal331. No callbacks occur between stage checks and Worldwrites."
+    },
+    {
+      "area": "Explicit public World mutation boundary",
+      "evidence": "Worldupdate/remove remain ID-based owner APIs, not token-authenticated capabilities. updateignores incomingtoken and preservesactualtoken. Stale-controller authorization is enforced by its stage check; passing an old RetailWorldLight aggregate alone is not a capability check."
+    }
+  ],
+  "test_source_review": {
+    "same_id_cases": "tests/test_retail_scene_light_owners.cpp449..480 covers owned/common remove+reinsert samekind, distinctidentity, containsfalse and activation/update/color/deactivate/close refusals with unchangedreplacement snapshot.",
+    "allocation_cases": "tests425..447 fault-cut construction and compare world values/order/identity to baseline; no result from these tests is claimed here.",
+    "remaining_parent_gate": "Parent reported owner unitrun02 failure on new Session-revocation assertion; engineering is debugging whether reset truly releases Session. This review does not diagnose or clear that test failure.",
+    "gpu_scope": "Parent-reported GPU run02 status is not independently rerun or promoted to token/unit acceptance here."
+  },
+  "limits": [
+    "Source-only review with no new tests run.",
+    "No exact EE arithmetic, provider scheduling, original-program or gameplay acceptance claim.",
+    "No claim public World mutation is identity-capability authenticated.",
+    "No hypothetical callback/global allocator behavior beyond stated native owner/provider contracts promoted to a defect."
+  ],
+  "model_state": {
+    "ps": [
+      {
+        "type": "llm",
+        "modelKey": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+        "format": "gguf",
+        "displayName": "Huihui Qwythos 9B Claude Mythos 5 1M Abliterated I1",
+        "publisher": "mradermacher",
+        "path": "mradermacher/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-i1-GGUF/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated.i1-Q4_K_S.gguf",
+        "sizeBytes": 5488555104,
+        "indexedModelIdentifier": "mradermacher/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-i1-GGUF/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated.i1-Q4_K_S.gguf",
+        "deviceIdentifier": null,
+        "paramsString": "9B",
+        "architecture": "qwen35",
+        "quantization": {
+          "name": "Q4_K_S",
+          "bits": 4
+        },
+        "identifier": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+        "ttlMs": null,
+        "lastUsedTime": 1796070583935,
+        "vision": false,
+        "trainedForToolUse": true,
+        "maxContextLength": 1048576,
+        "contextLength": 750080,
+        "status": "idle",
+        "queued": 0,
+        "parallel": 1,
+        "engineConfigFileEnabled": false
+      }
+    ],
+    "server_status": "The server is running on port 1234.",
+    "queue": 0,
+    "active_request": null,
+    "model_requests_issued": 0,
+    "mcp_config_sha256": "cede7a135e1f0ae127a77ccd0fbeefff5f61cacd406f98d2a6a86354ce126dc3"
+  },
+  "preservation": "No canonical edit, build/test/oracle run, model/config/token/sampler/context change, reserved-model access or overlapping modelclient.",
+  "native_credit_added": 0,
+  "oracle_runs": 0,
+  "original_program_executions": 0,
+  "updated_utc": "2026-11-30T20:42:49.306012+00:00",
+  "postreview_delta": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_light_owners.cpp",
+    "sha256": "e1ad95f013bb664459f702d759428a468dbbc235050fe1a6a9e436844dd2b56a",
+    "snapshot": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\world-light-token-review-01\\owners.cpp.postreview.snapshot",
+    "delta": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\world-light-token-review-01\\OWNERS_POSTREVIEW_DELTA.txt",
+    "only_change": "Post-tick-attach world_access check replaced by stage_world at258; all originally reviewed token staging/World paths unchanged.",
+    "independent_assessment": "This strengthens callback-return validation by checking captured owned/common identities as well as worldaccess before markingcontinued. No new issue in this one-line source change.",
+    "numeric_or_runtime_claim": false
+  },
+  "completion_current_scope": "World and headers unchanged; owner current e1ad95f0 difference independently reviewed as a stronger identity preflight."
+}

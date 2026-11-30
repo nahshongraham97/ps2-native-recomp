@@ -1,0 +1,1228 @@
+{
+  "schema": "mkar.armory.raster-saved-context.v1",
+  "status": "BOUNDED_SAVED_BACKGROUND_DESCRIPTOR_PROOF_ACTUAL_DRAW_ADMISSION_OPEN",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ORIGINAL_WORD_JOIN.json",
+    "bytes": 28021,
+    "sha256": "7d6de1864486e7fe5cd68cb16d1294ab9066c46de3da83f1cf1e832f9e9a49a2"
+  },
+  "observations": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\BACKGROUND_DESCRIPTOR_OBSERVATIONS.json",
+    "bytes": 1950699,
+    "sha256": "135d12e555c02bc6e2e4854123dff15a7da7d263a6038a1c03989c81bf9d4397"
+  },
+  "source_context": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\ARMORY_LIGHT_CONTEXT_RESULT.json",
+    "bytes": 133299,
+    "sha256": "24a06a1e2b780325003659c54e2a2b9fb2d05b96d1b621d7624cae4e61f6b8c8"
+  },
+  "producer_ABI": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\PRODUCER_ABI_RECEIPT.json",
+    "bytes": 2042,
+    "sha256": "08a3f041695ffaf5abee626cdf3548d443616974fe6c783ec9ae95ac5bb4c6b1"
+  },
+  "existing_native_raster_contract": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\SOURCE_RASTER_CONTRACT.json",
+    "bytes": 7293,
+    "sha256": "c4f6ed7e11e47dfb43bca0b48298068445579651ff5b96a996cd8b926372bd97"
+  },
+  "profile": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile-selection-02\\ASSET_PROFILE.txt",
+    "bytes": 16181,
+    "sha256": "26124bebae538aa969522e32bf7e1201145cc9e182063fe45ec6ef31d169b5f8"
+  },
+  "mko_scan": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\COMMON_1000_DIRECT_CALL_SCAN.json",
+    "bytes": 645207,
+    "sha256": "1bbdd614393ef267e6be3a1ea549ba3bf1e7d07755bc2d16c7165d3c7988861c"
+  },
+  "mko_commands": [
+    {
+      "offset_in_mko": 33748,
+      "bytes": 12,
+      "raw_native_code": "020000e4",
+      "callee": "00237b90",
+      "function": "armory_wall_hider_startup",
+      "raw_sha256": "15730e755be6c74887b74092d46c8e9f62c465b578158ce9fb4da1b5f14798d6",
+      "arguments_hex": "b1000000"
+    },
+    {
+      "offset_in_mko": 33980,
+      "bytes": 12,
+      "raw_native_code": "020000e4",
+      "callee": "00237b90",
+      "function": "armory_wall_hider_startup",
+      "raw_sha256": "81d894159c0c21e97d7b28fd20ced696c1299b42c5100add810c4e818ba47c69",
+      "arguments_hex": "b2000000"
+    }
+  ],
+  "source_semantics": [
+    {
+      "chain": "BACKGROUND owner/clump",
+      "proof": "301840 calls 13F440. 13F470 stores the incoming clump at returned owner+1C. 301850..301870 stores the owner into clump+DAT64C5F4. 1C9934..1C9968 walks the clump+8 list, passing atomic=node-40 to the callback. All observed atomic+3C and clump-owner backlinks agree."
+    },
+    {
+      "chain": "Actual descriptor identity",
+      "proof": "13BB80 loads DAT64C5FC; 13BB88 adds the atomic. 13BB60 attaches the descriptor at atomic plugin+8. 31D7D8..31D7E0 reads this same pointer. All 12 selected descriptors backlink their atomic at +14 and BACKGROUND owner at +1C."
+    },
+    {
+      "chain": "Conditional wall-hider setup",
+      "proof": "MKO offsets 33748/33980 contain 020000E4, source set2 ordinal228, targeting 237B90 with selectors B1/B2. 237B94 jumps to 14A240, with delay-slot LW a0,arg+4. 14A244 jumps to 14A180, with delay-slot LW a1,6600AC. 14A1D4 calls 13BA20(owner,selector); 14A1E0 calls 13B670(owner,selector). 13B670 matches descriptor+C & FFF. 14A1F8 calls 13F910 with delay-slot a1=38hex; 13F96C/13F970 store descriptor+10. 14A200 then calls 13FD80(descriptor). This proves command meaning and conditional producer behavior; actual native/task entry reachability remains OPEN."
+    },
+    {
+      "chain": "Draw eligibility contradiction",
+      "proof": "13FD88 loads the atomic from descriptor+14; 13FD8C..13FD94 clears atomic byte2 bit4. 31DBC8 loads node-3E, which is atomic+2. 31DBCC ANDI4 and 31DBD0 BEQ zero skip to 31DC20, bypassing enqueue. All six snapshots have B1 byte2=0 and B2 byte2=1. Neither is draw eligible through this producer."
+    },
+    {
+      "chain": "Queue key consumer",
+      "proof": "When eligible, 31DBF8 loads a1 from descriptor+10 in a delay slot. 31DC18 calls 31D230(a0=atomic,a1=key,f12=bias). 31D378 stores the key at queue+10; 31D37C calls 31D3B0. Signed SLT at 31D3C4/31D428 compares keys; equal keys use C.LE.S depth. 31CE60 visits +8 subtree, node, then +4 subtree, ordering integer keys ascending. 31D7B0 compares descriptor type only to12 at 31D8D4..31D8DC and 31DA7C..31DA84. Key56 does not select that local type12 override, but inherited pass state at its queue position remains unproved."
+    },
+    {
+      "chain": "Material/raster observations",
+      "proof": "306750 reads atomic+18 geometry and geometry+20/+24 material list/count; 1CC2D0 indexes the material pointer array. 2136D0 stores streamed bias at material plugin+10 and selector at +24. 31B0A8/31B0F0 reads bias and selects the zero branch. All selected materials have bias bits0, selector89hex, RGBA bytes255, and raster format byte25 on the retained texture/raster chain. The existing 1B1790 producer and 31AB64..31AB88 low-nibble1/5 test classify25 as alpha capable. These stored observations do not prove execution of 31AAD0 at capture."
+    }
+  ],
+  "selected": [
+    {
+      "state": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_17-29-12_f017793.state",
+      "sha256": "97c5701c799c00f763d5a30a87b17dfe07206762923c5882f69e99d64fb67b22",
+      "frame": 17793,
+      "ee_pc": "001ad5fd",
+      "background_owner": "00cdcd80",
+      "clump": "01d9d4c0",
+      "targets": [
+        {
+          "list_index": 34,
+          "atomic": "01d531d0",
+          "atomic_flags_byte2": 1,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b2",
+            "00000000",
+            "00ca6160",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d4c0",
+          "geometry": "01d045f0",
+          "material_count": 2,
+          "descriptor": "00ca6160",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d09e90",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01ea4150",
+              "raster": "01d2cf78",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d09f08",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d29ff0",
+              "raster": "01d2d3f8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026475347,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b2",
+            "object_type": 56,
+            "atomic_backlink": "01d531d0",
+            "frame": "01d28640",
+            "owner_backlink": "00cdcd80",
+            "blend_override": "00000000"
+          }
+        },
+        {
+          "list_index": 37,
+          "atomic": "01d52ff0",
+          "atomic_flags_byte2": 0,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b1",
+            "00000000",
+            "00ca5f80",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d4c0",
+          "geometry": "01d068a0",
+          "material_count": 2,
+          "descriptor": "00ca5f80",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d09710",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01ea4150",
+              "raster": "01d2cf78",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d09788",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d29ff0",
+              "raster": "01d2d3f8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026475344,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b1",
+            "object_type": 56,
+            "atomic_backlink": "01d52ff0",
+            "frame": "01d28400",
+            "owner_backlink": "00cdcd80",
+            "blend_override": "00000000"
+          }
+        }
+      ]
+    },
+    {
+      "state": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_18-28-12_f012355.state",
+      "sha256": "06bfc314031d653449b89a4b425de1aa2b095781d29818f8ae5d1cd94fc5a4ed",
+      "frame": 12355,
+      "ee_pc": "001ad5fd",
+      "background_owner": "00cdcc50",
+      "clump": "01d9d4c0",
+      "targets": [
+        {
+          "list_index": 34,
+          "atomic": "01d54f50",
+          "atomic_flags_byte2": 1,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b2",
+            "00000000",
+            "00ca6160",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d4c0",
+          "geometry": "01d07200",
+          "material_count": 2,
+          "descriptor": "00ca6160",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d0bfd0",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2f9a8",
+              "raster": "01d909b8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d0c048",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2fc68",
+              "raster": "01d90e38",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026523667,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b2",
+            "object_type": 56,
+            "atomic_backlink": "01d54f50",
+            "frame": "01d2ded0",
+            "owner_backlink": "00cdcc50",
+            "blend_override": "00000000"
+          }
+        },
+        {
+          "list_index": 37,
+          "atomic": "01d54d70",
+          "atomic_flags_byte2": 0,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b1",
+            "00000000",
+            "00ca5f80",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d4c0",
+          "geometry": "01d094b0",
+          "material_count": 2,
+          "descriptor": "00ca5f80",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d0b850",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2f9a8",
+              "raster": "01d909b8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d0b8c8",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2fc68",
+              "raster": "01d90e38",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026523664,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b1",
+            "object_type": 56,
+            "atomic_backlink": "01d54d70",
+            "frame": "01d2dc90",
+            "owner_backlink": "00cdcc50",
+            "blend_override": "00000000"
+          }
+        }
+      ]
+    },
+    {
+      "state": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-02-51_f008330.state",
+      "sha256": "292585f9ddafc0ddf18820a89f2ab9371039e23e9e197a2777b7ee197a1943c7",
+      "frame": 8330,
+      "ee_pc": "001ad5fd",
+      "background_owner": "00cdcd80",
+      "clump": "01d9d4c0",
+      "targets": [
+        {
+          "list_index": 34,
+          "atomic": "01d53a50",
+          "atomic_flags_byte2": 1,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b2",
+            "00000000",
+            "00ca6160",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d4c0",
+          "geometry": "01d04d70",
+          "material_count": 2,
+          "descriptor": "00ca6160",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d0c090",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2d2f8",
+              "raster": "01d30ab8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d0c108",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2d5b8",
+              "raster": "01d30f38",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026524042,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b2",
+            "object_type": 56,
+            "atomic_backlink": "01d53a50",
+            "frame": "01d2bdf0",
+            "owner_backlink": "00cdcd80",
+            "blend_override": "00000000"
+          }
+        },
+        {
+          "list_index": 37,
+          "atomic": "01d53870",
+          "atomic_flags_byte2": 0,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b1",
+            "00000000",
+            "00ca5f80",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d4c0",
+          "geometry": "01d07020",
+          "material_count": 2,
+          "descriptor": "00ca5f80",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d0b910",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2d2f8",
+              "raster": "01d30ab8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d0b988",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2d5b8",
+              "raster": "01d30f38",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026524039,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b1",
+            "object_type": 56,
+            "atomic_backlink": "01d53870",
+            "frame": "01d2bbb0",
+            "owner_backlink": "00cdcd80",
+            "blend_override": "00000000"
+          }
+        }
+      ]
+    },
+    {
+      "state": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-13-16_f043759.state",
+      "sha256": "a9788058767e0a7d50c784a603079631d5c29c4f45fbac52b3c2a0f6827534d0",
+      "frame": 43759,
+      "ee_pc": "001ad5fd",
+      "background_owner": "00cdc9f0",
+      "clump": "01d9d580",
+      "targets": [
+        {
+          "list_index": 34,
+          "atomic": "01d51ab0",
+          "atomic_flags_byte2": 1,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b2",
+            "00000000",
+            "00ca5f80",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d580",
+          "geometry": "01d036b0",
+          "material_count": 2,
+          "descriptor": "00ca5f80",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d09b10",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d295e8",
+              "raster": "01d2cd38",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d09b88",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d298a8",
+              "raster": "01d2d1b8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026463917,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b2",
+            "object_type": 56,
+            "atomic_backlink": "01d51ab0",
+            "frame": "01d27710",
+            "owner_backlink": "00cdc9f0",
+            "blend_override": "00000000"
+          }
+        },
+        {
+          "list_index": 37,
+          "atomic": "01d518d0",
+          "atomic_flags_byte2": 0,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b1",
+            "00000000",
+            "00ca5da0",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d580",
+          "geometry": "01d05960",
+          "material_count": 2,
+          "descriptor": "00ca5da0",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d09390",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d295e8",
+              "raster": "01d2cd38",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d09408",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d298a8",
+              "raster": "01d2d1b8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026463914,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b1",
+            "object_type": 56,
+            "atomic_backlink": "01d518d0",
+            "frame": "01d274d0",
+            "owner_backlink": "00cdc9f0",
+            "blend_override": "00000000"
+          }
+        }
+      ]
+    },
+    {
+      "state": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-21-51_f072144.state",
+      "sha256": "5bbf0603b336fe5860ef98ed49000074a292116d0ae3c7ef1e10ec4a6c9e6eaa",
+      "frame": 72144,
+      "ee_pc": "001ad5fd",
+      "background_owner": "00cdcd80",
+      "clump": "01d9d4c0",
+      "targets": [
+        {
+          "list_index": 34,
+          "atomic": "01d52d60",
+          "atomic_flags_byte2": 1,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b2",
+            "00000000",
+            "00ca6160",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d4c0",
+          "geometry": "01d056f0",
+          "material_count": 2,
+          "descriptor": "00ca6160",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d0a538",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2b9e0",
+              "raster": "01d90b68",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d0a5b0",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2bca0",
+              "raster": "01d90fe8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026402439,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b2",
+            "object_type": 56,
+            "atomic_backlink": "01d52d60",
+            "frame": "01d295c0",
+            "owner_backlink": "00cdcd80",
+            "blend_override": "00000000"
+          }
+        },
+        {
+          "list_index": 37,
+          "atomic": "01d52b80",
+          "atomic_flags_byte2": 0,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b1",
+            "00000000",
+            "00ca5f80",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d4c0",
+          "geometry": "01d079a0",
+          "material_count": 2,
+          "descriptor": "00ca5f80",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d09db8",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2b9e0",
+              "raster": "01d90b68",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d09e30",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d2bca0",
+              "raster": "01d90fe8",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026402436,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b1",
+            "object_type": 56,
+            "atomic_backlink": "01d52b80",
+            "frame": "01d29380",
+            "owner_backlink": "00cdcd80",
+            "blend_override": "00000000"
+          }
+        }
+      ]
+    },
+    {
+      "state": "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states\\quick_2026-11-08_19-29-15_f096669.state",
+      "sha256": "c85438d9caf33b308237d79a5f95b8c82bbcf1fd5ffddce7abc49169ced5135a",
+      "frame": 96669,
+      "ee_pc": "001ad5fd",
+      "background_owner": "00cdd110",
+      "clump": "01d9d400",
+      "targets": [
+        {
+          "list_index": 34,
+          "atomic": "01d56760",
+          "atomic_flags_byte2": 1,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b2",
+            "00000000",
+            "00ca6340",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d400",
+          "geometry": "01d0bf90",
+          "material_count": 2,
+          "descriptor": "00ca6340",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d0f728",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d31c08",
+              "raster": "01d35198",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d0f7a0",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d31ec8",
+              "raster": "01d35618",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026341410,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b2",
+            "object_type": 56,
+            "atomic_backlink": "01d56760",
+            "frame": "01d2f4b0",
+            "owner_backlink": "00cdd110",
+            "blend_override": "00000000"
+          }
+        },
+        {
+          "list_index": 37,
+          "atomic": "01d56580",
+          "atomic_flags_byte2": 0,
+          "source_31db60_render_bit_set": false,
+          "atomic_plugin_words": [
+            "000000b1",
+            "00000000",
+            "00ca6160",
+            "00000087"
+          ],
+          "clump_backlink": "01d9d400",
+          "geometry": "01d0e240",
+          "material_count": 2,
+          "descriptor": "00ca6160",
+          "materials": [
+            {
+              "index": 0,
+              "material": "01d0efa8",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d31c08",
+              "raster": "01d35198",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            },
+            {
+              "index": 1,
+              "material": "01d0f020",
+              "source_plugin_words": [
+                "00000000",
+                "00000000",
+                "ffffffff",
+                "40a00000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000000",
+                "00000089"
+              ],
+              "material_selector": "00000089",
+              "bias_bits": "00000000",
+              "rgba_bytes": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "texture": "01d31ec8",
+              "raster": "01d35618",
+              "raster_format_byte": 37,
+              "source_texture_alpha_class": "rgba"
+            }
+          ],
+          "descriptor_inputs": {
+            "vtable": "0059fd30",
+            "generation": 4026341407,
+            "flags_byte8": 0,
+            "raster_flags_byte9": 0,
+            "source_atomic_flags": "000000b1",
+            "object_type": 56,
+            "atomic_backlink": "01d56580",
+            "frame": "01d2f270",
+            "owner_backlink": "00cdd110",
+            "blend_override": "00000000"
+          }
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "authenticated_states": 6,
+    "background_atomics_per_state": 107,
+    "selected_atomics_per_state": 2,
+    "selected_descriptor_observations": 12,
+    "selected_material_observations": 24,
+    "listed_functions": 23,
+    "listed_words": 2728,
+    "supplemental_spans": 2,
+    "supplemental_listed_words": 166
+  },
+  "corrected_claims": [
+    "Descriptor42 is a constructor value only; actual selected B1/B2 descriptor type is56 in all six snapshots.",
+    "Explicit component visibility and placement do not prove an actual drawn5818D0 path or retail raster state.",
+    "An MKO function name or command presence does not establish its actual native/task entry binding.",
+    "Runtime list indices34/37 are not serialized asset indices72/69. Unique source IDs B2/B1 associate the admitted selectors with the profile; full geometry byte comparison was not performed here."
+  ],
+  "actual_snapshot_inputs": {
+    "descriptor_raster_flags": 0,
+    "blend_override": 0,
+    "queue_key": 56,
+    "material_bias_bits": "00000000",
+    "material_alpha": 255,
+    "source_raster_format_byte": "25",
+    "source_alpha_class": "alpha_capable",
+    "atomic_render_eligibility": false,
+    "source_BACKGROUND_mask": "1009"
+  },
+  "remaining_binding": [
+    "Bind the actual entry/continuation invoking armory_wall_hider_startup, ONEBASED functionID30, and the later wall-hider visibility updates.",
+    "Prove the actual object becomes render eligible and its selected5818D0 draw reaches the material bridge. These snapshots establish ineligibility only.",
+    "Bind inherited pass state at eligible queue position56, including earlier callbacks and external mutations, before asserting retail depth/alpha/blend defaults.",
+    "Do not admit queue key56 using constructor default42 or force the active bit to fit a component fixture.",
+    "Stored RGBA/texture observations do not replace a source-bound actual31AAD0 pipeline context."
+  ],
+  "limits": {
+    "original_runs": 0,
+    "replays": 0,
+    "state_writes": 0,
+    "canonical_edits": 0,
+    "original_VU_comparisons": 0,
+    "native_credit_added": 0
+  },
+  "live_owned_process_handles": [],
+  "independent_MKO_command_join": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-queuekey02\\MKO_QUEUEKEY_COMMAND_RECEIPT.json",
+    "bytes": 11320,
+    "sha256": "311797313da8deeba560ac194c187c605e9c8d00846bbf5f3e5a85d0133543cf"
+  }
+}

@@ -1,0 +1,15 @@
+ninja: Entering directory `D:\Codex\work\mkar-retail-light-producers-20261130\build'
+[0/2] Re-checking globbed directories...
+[1/17] AOT compile source-verified retail scalar functions to typed native C++
+[2/14] Building CXX object CMakeFiles/mka_native_retail_ssf.dir/runtime/src/native/retail_scene_lighting.cpp.obj
+[3/14] Linking CXX static library libmka_native_retail_ssf.a
+[4/14] Linking CXX executable test_native_retail_scene_lighting.exe
+[5/14] Linking CXX executable test_native_retail_source_raster.exe
+[6/14] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_scene_light_owners.cpp.obj
+[7/14] Linking CXX static library libmka_native_retail_startup.a
+[8/14] Linking CXX executable test_native_retail_directional_light_frame.exe
+[9/14] Linking CXX executable test_native_retail_renderer_world.exe
+[10/14] Building CXX object CMakeFiles/test_native_retail_light_producers_gpu.dir/tests/test_retail_light_producers_gpu.cpp.obj
+[11/14] Building CXX object CMakeFiles/test_native_retail_scene_light_owners.dir/tests/test_retail_scene_light_owners.cpp.obj
+[12/14] Linking CXX executable test_native_retail_light_producers_gpu.exe
+[13/14] Linking CXX executable test_native_retail_scene_light_owners.exe

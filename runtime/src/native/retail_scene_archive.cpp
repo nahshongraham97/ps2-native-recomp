@@ -286,9 +286,17 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
        config.render_policy!=RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8&&!armory_lit) {
         failure.kind=RetailSceneArchiveError::render_policy;failure.operation="SSF retail rendering policy remains unbound; explicit diagnostic policy required";return {};
     }
-    if(armory_lit&&(!config.armory_raster||
-       (config.armory_raster->blend!=RetailArmoryBlend::opaque&&config.armory_raster->blend!=RetailArmoryBlend::source_over))) {
-        failure.kind=RetailSceneArchiveError::render_policy;failure.operation="Armory lit explicit native raster binding required";return {};
+    if(armory_lit&&(config.armory_raster.has_value()==config.armory_source_raster.has_value())) {
+        failure.kind=RetailSceneArchiveError::render_policy;failure.operation="Armory lit requires exactly one explicit TEST or source raster binding";return {};
+    }
+    if(armory_lit&&config.armory_source_raster&&
+       (!config.armory_object_light_mask || !*config.armory_object_light_mask)) {
+        failure.kind=RetailSceneArchiveError::render_policy;
+        failure.operation="Armory source object light-group selection is unbound";return {};
+    }
+    if(armory_lit&&config.armory_raster&&
+       config.armory_raster->blend!=RetailArmoryBlend::opaque&&config.armory_raster->blend!=RetailArmoryBlend::source_over) {
+        failure.kind=RetailSceneArchiveError::render_policy;failure.operation="Armory lit unknown explicit raster blend binding";return {};
     }
     if(!resources.empty()||!resources.matches(&rasters,&textures,&materials,&frames,&world)||!base_object_id) {
         failure.kind=RetailSceneArchiveError::resource_owner;failure.operation="SSF scene requires fresh matching native owners and nonzero object ID";return {};
@@ -454,8 +462,33 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
                 RetailWorldSceneObject object;object.id=running_object_id+i;object.frame=selected_frame;
                 object.local_center=data.bound_center;object.bounding_radius=data.bound_radius;object.material=material_handles[i];
                 object.triangles=std::move(groups[i]);object.diagnostic_unlit_raw_rgba8=!armory_lit;
-                if(armory_lit){const auto& m=data.materials[i];object.armory_lit=RetailArmoryLitDraw{
-                    {m.stored_color,m.surface[0],m.surface[2],m.textured},*config.armory_raster};}
+                if(armory_lit){const auto& m=data.materials[i];
+                    auto source_raster=config.armory_source_raster;
+                    RetailArmoryRasterState raster{};
+                    if(source_raster){
+                        const auto texture=std::find_if(decoded->textures.begin(),decoded->textures.end(),[&](const auto& t){return t.name==m.texture_name;});
+                        if(texture==decoded->textures.end()){failure.kind=RetailSceneArchiveError::render_policy;failure.operation="Armory source raster actual texture classification is missing";return {};}
+                        // Keep source format capability separate from the host RGBA8 raster.
+                        source_raster->texture_alpha_class=texture->source_alpha_class;
+                        if(source_raster->depth_bias!=0.0f||m.source_extension.scalar_10!=0.0f){
+                            failure.kind=RetailSceneArchiveError::render_policy;failure.operation="Armory source raster nonzero or nonfinite material depth bias is unsupported";return {};
+                        }
+                        source_raster->depth_bias=m.source_extension.scalar_10;
+                        RetailArmoryLightingFailure rf;
+                        const auto bound=bind_retail_armory_source_raster(*source_raster,m.stored_color[3],rf);
+                        if(!bound){failure.kind=RetailSceneArchiveError::render_policy;failure.operation=rf.operation;return {};}
+                        raster=*bound;
+                    }else raster=*config.armory_raster;
+                    object.armory_lit=RetailArmoryLitDraw{
+                        {m.stored_color,m.surface[0],m.surface[2],m.textured},raster,source_raster};
+                    if(source_raster){
+                        RetailRendererMaterialFailure mf;
+                        const auto texture=materials.get_texture(material_handles[i],mf);
+                        if(!texture||texture->empty()){failure.kind=RetailSceneArchiveError::render_policy;failure.operation="Armory source raster live source texture owner is missing";return {};}
+                        object.armory_lit->source_texture=*texture;
+                        object.armory_lit->source_light_mask=config.armory_object_light_mask;
+                    }
+                }
                 if(data.skin) {
                     const auto& sk=*data.skin;
                     object.bone_frames.reserve(sk.bone_count);

@@ -19,6 +19,11 @@
 namespace mka::retail {
 
 NativeRetailSceneOwners::~NativeRetailSceneOwners() noexcept {
+    if (lights) {
+        RetailSceneLightOwnerFailure lf;
+        (void)lights->close(lf);
+    }
+    lights.reset();
     if (world) world->release_gpu_resources();
     if (stream_resources) {
         RetailRendererWorldFailure owned_failure;
@@ -136,7 +141,28 @@ RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
     scene->frames_rendered = 0;
 
     const auto& selected_archive=scene->config.archive_streams;
-    const auto& selected_ssf=scene->config.ssf_scene;
+    auto selected_ssf=scene->config.ssf_scene;
+    std::optional<RetailSceneLightingAsset> lighting_asset;
+    if(scene->config.lighting) {
+        if(!selected_ssf || !selected_ssf->armory_source_raster ||
+           scene->config.lighting->resource_key.empty()) {
+            f={StartupError::content,"225D40: source lighting requires explicit native asset and source SSF raster policy"};
+            return RetailStartupGate::native_failure;
+        }
+        RetailSceneLightingFailure lf;
+        lighting_asset=load_retail_scene_lighting_asset(main.startup.content,
+            scene->config.lighting->resource_key,lf);
+        if(!lighting_asset){f={StartupError::content,lf.operation};return RetailStartupGate::native_failure;}
+        if(selected_ssf->armory_object_light_mask &&
+           *selected_ssf->armory_object_light_mask!=lighting_asset->background_mask) {
+            f={StartupError::content,"225D40: source object mask disagrees with native scene lighting asset"};
+            return RetailStartupGate::native_failure;
+        }
+        selected_ssf->armory_object_light_mask=lighting_asset->background_mask;
+    } else if(selected_ssf && selected_ssf->armory_source_raster) {
+        f={StartupError::content,"225D40: source SSF raster requires native scene lighting owners"};
+        return RetailStartupGate::native_failure;
+    }
     if(selected_archive&&selected_ssf){
         f={StartupError::content,"225D40: ambiguous direct archive and SSF scene sources"};return RetailStartupGate::native_failure;
     }
@@ -252,6 +278,18 @@ RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
         scene->geometry_ingested = true;
     }
 
+    if(lighting_asset) {
+        const auto& request=*scene->config.lighting;
+        RetailSceneLightOwnerFailure lf;
+        scene->lights=NativeRetailSceneLightOwners::create(world,*lighting_asset,
+            request.first_world_light_id,request.common_groups,request.bindings,lf);
+        if(!scene->lights){f={StartupError::content,lf.operation};return RetailStartupGate::native_failure;}
+        if(!world->bind_scene_lights(scene->lights,wf)) {
+            f={StartupError::memory_owners,wf.operation};return RetailStartupGate::native_failure;
+        }
+        // The original scene task yields after light creation. Loading does
+        // not invent its resumption time or call a player-follow task inline.
+    }
     if(scene->config.hud && !world->set_hud_submission(*scene->config.hud,wf)) {
         f={StartupError::content,wf.operation};return RetailStartupGate::native_failure;
     }
@@ -336,6 +374,12 @@ bool continue_scene_reset_at_125d60(NativeRetailMainState& main, StartupFailure&
         return false;
     }
     // Explicit close refuses a wrong context without dropping the old scene.
+    if(main.scene && main.scene->lights) {
+        RetailSceneLightOwnerFailure lf;
+        if(!main.scene->lights->close(lf)) {
+            f={StartupError::memory_owners,lf.operation};return false;
+        }
+    }
     if(main.scene && main.scene->world) {
         RetailRendererWorldFailure wf;
         if(!main.scene->world->release_gpu_resources(wf)) {

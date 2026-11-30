@@ -1,0 +1,11 @@
+{
+  "status": "PRESERVED_OVERBROAD_UNSELECTED_GROUP_ASSERTION_FAILURE",
+  "failed_controller": "finalize_saved_light_context.FAILED-UNSELECTED-2000.py",
+  "failure": "AssertionError at all(groups[k]['empty_head'] for k in ('1','2','8','1000','2000'))",
+  "actual_counterexample": "quick_2026-11-08_18-28-12_f012355.state: group2000 head00BC3D08 has2 generation-valid owners",
+  "correction": "Only selected groups1/8/1000 are asserted empty for BACKGROUNDmask1009. Unselected group2000 observations remain fully retained in ARMORY_LIGHT_CONTEXT_RESULT.json.",
+  "prior_full_context_result_was_accurate": true,
+  "false_compact_result_published": false,
+  "oracle_runs": 0,
+  "state_mutations": 0
+}

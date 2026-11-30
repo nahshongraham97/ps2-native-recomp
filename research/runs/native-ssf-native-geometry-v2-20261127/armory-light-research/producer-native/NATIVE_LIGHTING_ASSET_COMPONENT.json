@@ -1,0 +1,70 @@
+{
+  "status": "PASS_NATIVE_LIGHTING_ASSET_COMPONENT_ONLY",
+  "head": "c794e29091276449458964bfb93f65203f980ed8",
+  "dirty_source": true,
+  "source": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_lighting.hpp",
+      "sha256": "a552914fc89423c17e2b533279861ca0a2c4678f4c42020943c7b0daa0151c0a",
+      "bytes": 2397
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_lighting.cpp",
+      "sha256": "c7d55c2e1af7bd167a95af9f089ec37fc239504a691ef2042929635b2ad2000a",
+      "bytes": 9355
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_scene_lighting.cpp",
+      "sha256": "862da145198242d8dc8057f38990675a1a6ef6f183bfeb96524a6cf2f637924a",
+      "bytes": 13606
+    }
+  ],
+  "fixture": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\canonical-01\\armory.lit",
+    "sha256": "c8365d1faed8cacd86ca0ee92f810e2bff348e65bc452af2ae958d259ae7cf0c",
+    "bytes": 551
+  },
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_scene_lighting.exe",
+    "sha256": "f54ddeca5b5bc80943e41b2366c44d7816f92350e33e3447ef9d61e8e132bd88",
+    "bytes": 1590272
+  },
+  "build_log": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-lighting-asset-build02.log",
+    "sha256": "1ad53debe2e138c811547d2a7ecb6bdce767cd03b6afc01599335f8f7d5bfa71",
+    "bytes": 2633
+  },
+  "run_log": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-lighting-asset-run02.log",
+    "sha256": "39bd132a07f650df8c0c46796e9597564242d7d6f87d6277c096dc42190ac9c9",
+    "bytes": 135
+  },
+  "argv": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_scene_lighting.exe",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\canonical-01"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-retail-light-producers-20261130",
+  "frames": 0,
+  "audio": "NO_ENDPOINT_OR_GAME_RUN",
+  "checks": 743,
+  "allocation_failures": 9,
+  "preserved_failure": {
+    "source": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\before-authored-mask-test-fix\\test_retail_scene_lighting.cpp",
+      "sha256": "4af775bf06435733bd2a778a6f4d18466fecaf108eddeb536096a22eb4b2b233",
+      "bytes": 13545
+    },
+    "build": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-lighting-asset-build01.log",
+      "sha256": "6e69e98c74b53e75395702f675defab3b9f60c9ae9da9b450380e6102e2d09d5",
+      "bytes": 3056
+    },
+    "run": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\native-lighting-asset-run01.log",
+      "sha256": "d26ec5d7eea39dc61cc716302093a7d894aaa9d5803640ff07321a6c566fc616",
+      "bytes": 94
+    },
+    "reason": "Test confused retained authored ambient mask3 with producer-consumed object mask. Decoder/export unchanged; owner must ignore ambient mask."
+  },
+  "scope": "Native data ingestion, independently source-derived values and malformed/allocation cleanup. No native group owner, actual update task, numeric frame equivalence or real-light GPU acceptance yet."
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/ps2dev/ps2sdk/master/common/include/gs_gp.h",
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ps2sdk_gs_gp.h",
+    "bytes": 14129,
+    "sha256": "3e93c3d7a16028bbae8894c07423964b263328b44a0c43bab3ec92c725b778a4",
+    "scope": "Independent primary header field packing/enum cross-check, not retail draw producer evidence."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/ps2dev/ps2sdk/master/ee/libgs/include/libgs.h",
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ps2sdk_libgs.h",
+    "bytes": 58122,
+    "sha256": "8c6cd527a666504b00acda8aba312bf2d333f9506554a966e7588a33db2ff65e",
+    "scope": "Independent primary header field packing/enum cross-check, not retail draw producer evidence."
+  },
+  {
+    "argv": [
+      "wsl",
+      "-d",
+      "MKAR-Decomp",
+      "--",
+      "/opt/mkar-decomp/toolchain/bin/mipsel-none-elf-objdump",
+      "-d",
+      "--start-address=1768388",
+      "--stop-address=1768696",
+      "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10"
+    ],
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\alpha-test-switch.private.objdump.txt",
+    "bytes": 2780,
+    "sha256": "50086e6b92737abc5630d28d5c4037998670a3923abe1953175882802e51e16c",
+    "scope": "Original instruction words, objdump orientation to supplement split Ghidra listing; manual original opcode semantics required."
+  },
+  {
+    "argv": [
+      "wsl",
+      "-d",
+      "MKAR-Decomp",
+      "--",
+      "/opt/mkar-decomp/toolchain/bin/mipsel-none-elf-objdump",
+      "-d",
+      "--start-address=1765600",
+      "--stop-address=1768872",
+      "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10"
+    ],
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\render-state-setter-span.private.objdump.txt",
+    "bytes": 27639,
+    "sha256": "12dafb28bbd180a6f17084be5903e20f406b2a0ebaec7f75559dffc37eefe416",
+    "scope": "Original instruction words, objdump orientation to supplement split Ghidra listing; manual original opcode semantics required."
+  },
+  {
+    "argv": [
+      "wsl",
+      "-d",
+      "MKAR-Decomp",
+      "--",
+      "/opt/mkar-decomp/toolchain/bin/mipsel-none-elf-objdump",
+      "-d",
+      "--start-address=2178784",
+      "--stop-address=2179008",
+      "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10"
+    ],
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\atomic-plugin-callback-span.private.objdump.txt",
+    "bytes": 1589,
+    "sha256": "25bfa76592d3aeb5ba6e3d8b1e944a42bcd93d690d2437f367977f8b7e5f5715",
+    "scope": "Original instruction words, objdump orientation to supplement split Ghidra listing; manual original opcode semantics required."
+  }
+]

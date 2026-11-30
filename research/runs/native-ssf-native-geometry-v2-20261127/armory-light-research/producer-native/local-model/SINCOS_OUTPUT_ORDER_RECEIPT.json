@@ -1,0 +1,81 @@
+{
+  "schema": "mkar.local-model.sincos-output-order.v1",
+  "status": "INDEPENDENT_OUTPUT_ORDER_VERIFIED_MODEL_CORRECTION_REMAINS_UNRESOLVED_NO_FURTHER_RETRY",
+  "utc": "2026-11-30T19:35:23.356596+00:00",
+  "request_count": 2,
+  "requests": "One bounded source question and one exact correction, sequential only.",
+  "first_review": {
+    "REQUEST.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-01\\REQUEST.json",
+      "sha256": "f2beb72b55e5e24c0c63f1bae9b7ab67596246b7ab8c733dd18076087ab8fa52"
+    },
+    "INPUT_MANIFEST.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-01\\INPUT_MANIFEST.json",
+      "sha256": "c1e8aa2aaa3ca72cdcdef3dc1702103be0024e255be67576ab55f4a8ac8ca765"
+    },
+    "INDEPENDENT_SOURCE_REFERENCE.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-01\\INDEPENDENT_SOURCE_REFERENCE.json",
+      "sha256": "3e383e9a688396fd7d5bf913cd6fb33bdd36bbe622736b2c37b4f45f1e0dea62"
+    },
+    "INDEPENDENT_CHECK.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-01\\INDEPENDENT_CHECK.json",
+      "sha256": "c2c9a55cec322a7e947fd1e43c12c3fcc0af91a2f42a51037c62526473f664f9"
+    },
+    "STREAM.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-01\\STREAM.txt",
+      "sha256": "b7cedda1c5a0e0c90b3a7afb592b0a2843a7d8a871f97a92a56d944f3c4b33cc"
+    },
+    "FINAL.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-01\\FINAL.txt",
+      "sha256": "064cd166b4093cb3a4c344c8ee2ec649eadcf069966d9fc4d1018d4330744173"
+    }
+  },
+  "correction": {
+    "REQUEST.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-02\\REQUEST.json",
+      "sha256": "289a487cac833644a8261a86abc7c145cb7634685d9fd6713231d4de3c3888ee"
+    },
+    "INDEPENDENT_CHECK.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-02\\INDEPENDENT_CHECK.json",
+      "sha256": "9d135fa3b1b670af853133c484e342bb80bab2e2ad8b2e1d12402dc184e96bb4"
+    },
+    "STREAM.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-02\\STREAM.txt",
+      "sha256": "5bdc6b46e601915c1366493a9eed8eaf6307f2cd2d8db753cd3bf116eaba9a4c"
+    },
+    "FINAL.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-02\\FINAL.txt",
+      "sha256": "6e2f23d5b45caef5e89b62fb339d5d81a1e2ccca70d128ca73f004b776997717"
+    },
+    "POST_SERVER_STATE.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\sincos-output-order-review-02\\POST_SERVER_STATE.json",
+      "sha256": "69e9242fc007a077e2795773f1ddf62ecf853351033b384c3c9e14183be903a8"
+    }
+  },
+  "independent_conclusion": {
+    "output_a1": "Sine-form odd polynomial f0. Store first at26DE44 (line74), wordE4A00000, base5/a1,ft0.",
+    "output_a0": "Cosine-form even polynomial f1, conditionallysignadjusted. Store second at26DE4C (line76), wordE4810000, base4/a0,ft1.",
+    "sequence": [
+      "26DE3C/line72 ADD.S f1,f2,f1 executes as BEQ26DE38 delay on both paths.",
+      "26DE40/line73 optional NEG.S f1,f1.",
+      "26DE44/line74 SWC1 f0,0(a1).",
+      "26DE48/line75 JRra.",
+      "26DE4C/line76 SWC1 f1,0(a0) in JRdelay; then return control."
+    ],
+    "polynomial_anchors": [
+      "26DDB4/line38 f7=f8*f8",
+      "26DE34/line70 f0*=f8 makes odd form",
+      "26DE3C/line72 completes1+evenform;26DE40 optionalnegates"
+    ]
+  },
+  "completion": {
+    "server_running": true,
+    "model": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+    "model_status": "idle",
+    "queue": 0,
+    "active_request": null,
+    "source_unchanged": true,
+    "mcp_config_unchanged": true
+  },
+  "preservation": "No canonical edit, model/config/token/sampler/context change, reserved-model access, CVT.W.S rounding interpretation, implementation or oracle run."
+}

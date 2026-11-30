@@ -1,0 +1,11 @@
+{
+  "status": "PREFLIGHT_REFUSED_NO_MUTANTS_EXECUTED",
+  "reason": "Raster positive marker was escaped in C++ JSON output literal; raw marker was not present verbatim in fixture source.",
+  "correction": "Use the plaintext native_factory_vectors output key already present in both immutable fixture source and successful stdout.",
+  "assertions_changed": false,
+  "native_sources_changed": false,
+  "verification_tool_changed": true,
+  "source_plants_executed": 0,
+  "component_results_unchanged": true,
+  "next": "Fresh source snapshots/full regression after checker-only marker correction, then rerun hardened source plants."
+}

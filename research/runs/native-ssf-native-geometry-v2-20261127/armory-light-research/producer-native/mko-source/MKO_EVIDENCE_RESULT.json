@@ -1,0 +1,116 @@
+{
+  "status": "BOUNDED_MKO_SOURCE_DATA_SCHEMA_READY_COMMON_CONTEXT_OPEN",
+  "key_artifacts": {
+    "ARMORY_TYPED_MKO_DATA.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\ARMORY_TYPED_MKO_DATA.json",
+      "sha256": "0e5779761bb8a23cb4b17db6dffa8d9cb5b1716ac5a2a611ab6550ec3a8d3944"
+    },
+    "PORTABLE_LIGHTING_ASSET_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\PORTABLE_LIGHTING_ASSET_CONTRACT.json",
+      "sha256": "0685f41edf3a339bf669610eca880b69edc27bb08177274cb7de2d30f6471653"
+    },
+    "MKO_DECODE_SPECIFICATION.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_DECODE_SPECIFICATION.txt",
+      "sha256": "84effcbb9d0da68e213090ab15fa22ad358e4c7efa5664d7a3673f4a6c6d35b8"
+    },
+    "EULER_PRODUCER_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\EULER_PRODUCER_CONTRACT.json",
+      "sha256": "b8cd0228a136de71e4a78885ad33142ef2aed9e8400017453914b60183eb18e0"
+    },
+    "INDEPENDENT_ASSET_EXPECTATIONS.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\INDEPENDENT_ASSET_EXPECTATIONS.json",
+      "sha256": "39121a7b9ab25d90f5632e0521fc2051cdcbfeb506404aef5b6f1e423d6a08d1"
+    },
+    "MKO_LAYOUT_JOINS.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_LAYOUT_JOINS.json",
+      "sha256": "b8056c8316184b91fc62a19447c14a68f6ece86f903b23c71d229e380df0deb3"
+    },
+    "MKO_CONSUMER_WORD_JOINS.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_CONSUMER_WORD_JOINS.json",
+      "sha256": "49dd8efc1020cc205d8956136f4bc0bb6db4f12ec8183fb45716bcf42484a4d1"
+    },
+    "INTAKE.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\INTAKE.json",
+      "sha256": "d989dda658b777970cd85f6ab21aa094ff9ae96ecf6363e783e6b2c43839d589"
+    },
+    "ELF_SSF_NAME_JOINS.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\ELF_SSF_NAME_JOINS.json",
+      "sha256": "625b94934bd6fb3ce302e0caa42a867103750d110ddaf08bc0af7653ea3770e5"
+    },
+    "COMMON_1000_DIRECT_CALL_SCAN.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\COMMON_1000_DIRECT_CALL_SCAN.json",
+      "sha256": "1bbdd614393ef267e6be3a1ea549ba3bf1e7d07755bc2d16c7165d3c7988861c"
+    },
+    "MODE7_GROUP_FACTORY_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MODE7_GROUP_FACTORY_CONTRACT.json",
+      "sha256": "1a65689f4810fe750c305e3b23f3e04d7e6f0783fb40d2fb21918b7920e05a00"
+    },
+    "export_portable_armory_lighting.py": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+      "sha256": "0b95a09b034f5e34e7719fd015bfb1984e7b35a93095b1f1880ae28822b856b2"
+    },
+    "check_portable_armory_export.py": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\check_portable_armory_export.py",
+      "sha256": "9b6f3ca1e5b7db40f3467d736e635294bd302284631f67c4f9e51e84b168ce90"
+    },
+    "portable-output/canonical-01/EXPORT_RECEIPT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\canonical-01\\EXPORT_RECEIPT.json",
+      "sha256": "c8234ba40854c3588c112b270572ab6a4fbc0cc98ee426bcb262863cb2311e92"
+    },
+    "portable-output/controls-01/RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\RESULT.json",
+      "sha256": "3a259396f90186a4bd9d0f9b81ccd0515df0c70bb661ec7c8258173f9a257cb2"
+    }
+  },
+  "original_mko_sha256": "ef477b4b6b375d98f91cbded1dd67213cf7b7c866de16c2d754c74f4a0281c44",
+  "mko_bytes": 50528,
+  "function_count": 44,
+  "variable_count": 59,
+  "original_consumer_bodies": 24,
+  "listed_original_words": 1406,
+  "omitted_span_words": 9,
+  "missing_listed_delays": 0,
+  "source_tool_extent_agreement_typed_variables": 57,
+  "inspected_typed_variables": 58,
+  "default_variable": {
+    "one_based_id": 29,
+    "zero_based_index": 28,
+    "name": "armory_data"
+  },
+  "scene_entry": {
+    "initial_index": 0,
+    "serialized_entries": 2,
+    "second_entry": "zero sentinel"
+  },
+  "known_background_data": "MKOgroup1existswiththreeNULLslots;sourceBACKGROUNDmask1009 selects1/8/1000. Character/specular groups4/100 are not substitutes.",
+  "common1000_result": "AuthenticatedmainMKOcode structuralwalk resolves2009nativecommands;zero directcalls tofive known1000creatorwrappers. NestednativeFX/otherMKO/taskclosure isOPEN; this is not groupabsence proof.",
+  "limitations": [
+    "Commongroups8/1000 actualdrawcontents andlifetimes remain unbound.",
+    "Finalunusedscratchvariable tool8B/schema12B conflict retainedandrefusedifrequired; no globally reinterpretedextent.",
+    "GeneralCOP1/VU numeric equivalence, CVT.W.S edgeauthority, postbindingrasterstates andcompletecamera fieldsemantics remainOPEN.",
+    "TypedcallbackrequiresinitialPRODUCEDEulerY offset, actualnativeP0heading owner andsource taskresumption; no inventedwakeunits.",
+    "Nativeportableassetroutecanreuseofflineexistingparser; no parser/interpreter/runtimeencodedtokenfallback is proposed."
+  ],
+  "portable_export": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\canonical-01\\armory.lit",
+    "bytes": 551,
+    "sha256": "c8365d1faed8cacd86ca0ee92f810e2bff348e65bc452af2ae958d259ae7cf0c",
+    "independent_controls": 16,
+    "all_refused_before_output_directory": true,
+    "group_execution_order": [
+      "100",
+      "4",
+      "1"
+    ],
+    "required_common": [
+      "8",
+      "1000"
+    ]
+  },
+  "frozen_light_source_unchanged": true,
+  "tool_source_changes": [],
+  "oracle_runs": 0,
+  "canonical_edits": 0,
+  "native_credit_added": 0,
+  "live_process_handles": []
+}

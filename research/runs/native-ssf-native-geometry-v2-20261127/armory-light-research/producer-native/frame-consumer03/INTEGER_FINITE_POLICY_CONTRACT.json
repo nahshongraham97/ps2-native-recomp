@@ -1,0 +1,51 @@
+{
+  "status": "EXPLICIT_BOUNDED_TYPED_NATIVE_RENDER_MATH_COMPONENT_POLICY",
+  "policy_name": "RetailDirectionalLightFramePolicy::bounded_truncating_binary32",
+  "default_installation": false,
+  "source_authority": {
+    "retail_operations": "Original13C540 quantization;26DD20 polynomial;157C10 AT;1A7580/1A90B0 root-copy consumption. WORD_JOINS.json pins10bodies/1350words with no gaps/missing delays.",
+    "arithmetic_implementation": "Pinned protected runtime/include/ps2/fpu.hpp scalar fp::mul/add and bounded CVT integer conversions. The authored candidate contains only ordinary scalar integer render math, no include/dependency on that namespace or runtime.",
+    "important_distinction": "Selected finite policy is fp::mul/add style, without fp::ee::mul's optional Booth-product adjustment. Finite sample agreement does not select a universal hardware model or prove EE multiplier exceptional/edge behavior.",
+    "conversion_manual": "Existing light-frame02/CVT_MANUAL_PIN.json pins EE instruction manual page356, CVT.W.S toward0 and exponent>9D saturation. This boundary refuses saturation instead of reproducing it.",
+    "source_PI": "Original15159C LUI4049 and1515A0 ORI0FDB build40490FDB;1515AC SUB precedes1515B0 ADD. Both words are in original joined00151550."
+  },
+  "finite_arithmetic_semantics": {
+    "representation": "IEEE binary32 bit values in typed float fields, with integer-only operations between ingress/egress bit_cast. Host FE rounding mode is not a dependency.",
+    "multiply": "For normal operands form exact24x24 significand product in u64, choose normalization by productbit47, shift24 or23 without rounding, combine XORsign and summed exponents. Zero returns XORsignedzero. No host multiply/FMA is used.",
+    "addition": "Magnitude-sort operands, align one-guard-bit significands with diff>25 yieldingzero smaller contribution. Add/subtract by signs, normalize cancellation or carry, discard guardbit without rounding. Exact cancellation gives+0; bothzero returns signAND. No host ADD/reassociation is used.",
+    "integer_conversion": "Biasedexponent<=126 gives0; admitted exponent127..157 shifts the24bit significand, then applies unsignedtwo's-complement sign. No saturating conversion or hostfloat-to-int cast. Masklow20 after initial quantization; polynomial phase masks/folds are applied in original order.",
+    "small_integer_to_float": "Only0..1048575 values are converted, by leading-bit placement into binary32. These integer values are exactly representable.",
+    "polynomial": "Source constants/order retained; separate integer multiply/add operations. AT=(sinY*cosX,-sinX,cosY*cosX); Z affects retained normalizedEuler but not this AT projection. Right/up/MADD are not implemented.",
+    "internal_defensive_pack": "The finite candidate's defensive overflow output is unreachable under admitted ingress/bounded polynomial operations. It does not authorize exceptional arithmetic or a generic floating service."
+  },
+  "admitted_domain_and_refusals": [
+    "Policy must be explicitly bounded_truncating_binary32; unknown enum refuses unbound_frame. Provider is not default-constructible and nothing installs it automatically.",
+    "Topology must be an unparented root without children. The four-argument root-projection API fixes that contract; explicit-topology overload refuses unsupported hierarchies by name.",
+    "NaN, infinity and nonzero subnormal Euler inputs refuse invalid_value. Both signedzero inputs are allowed at the pre13C540 authored stage.",
+    "Authored/pre-update input is bounded before scalar multiplication. Scaled conversion must have biasedexponent<158, excluding every signed32 saturation case. Thenlow20 produces finite nonnegative normalizedEuler.",
+    "normalized_snapshot inputs are nonnegative, non-subnormal and no larger than integer-policy(36C90FDA*1048575). This is a source-corresponding range contract; caller still authenticates the snapshot stage. Negativezero is refused at this stage.",
+    "Player heading and captured offset must satisfy the normalized-source range. Follow performs ADD(yaw,offset); opposed performs ADD(SUB(yaw,40490FDB),offset). Composition does not itself quantize; actual owner task update calls the pre13C540 evaluator once.",
+    "No velocity/scale branches, parent composition, task scheduling, original flags/register state, allocation owner policy or exceptional fallback is supplied by this render-math boundary."
+  ],
+  "canonical_API": {
+    "files": ["runtime/include/mka/retail_directional_light_frame.hpp", "runtime/src/native/retail_directional_light_frame.cpp", "tests/test_retail_directional_light_frame.cpp"],
+    "function": "evaluate_retail_directional_light_frame(euler, RetailDirectionalLightEulerStage::{authored,normalized_snapshot}, policy, failure)",
+    "adapter": "NativeRetailBoundedSceneLightFrameProvider(explicit policy), evaluate(pre-updateEuler), compose_player_yaw(playerYaw,capturedOffset,opposed,failure)",
+    "stage_semantics": "authored means immediatelybefore13C540, including task-writtenY plus retainedX/Z on actual updates. normalized_snapshot only projects AT without anotherquantization. Observe/activate/fixedticks must not synthesize updates."
+  },
+  "measured_scope": {
+    "authenticated_saved_states": 6,
+    "saved_directional_observations": 18,
+    "unique_normalized_input_triples": 6,
+    "fixed_initial_Euler_observations": 12,
+    "unique_fixed_authored_input_triples": 2,
+    "integer_policy_matches": "18/18 AT and12/12 fixed initialEuler. Both ordinaryhost policies remain0/18 AT and6/12 fixedEuler in SAVED_ROOT_FRAME_COMPARISON.json.",
+    "private_candidate": "55cases in nearest/downward hostmodes;30savedcases,4constructedzerocases,21domainrefusals;3sourceplants caught.",
+    "canonical_unit": "362checks, nearest/downward hostmodes; fiveimmutable-fixture sourceplants caught. CANONICAL_FRAME_TEST_RESULT.json pins source/compiler/fixture/binaries/logs.",
+    "plant_driver_failure": "canonical-source-plants01 retains one wrong predicted assertion-name failure. Host ADD was caught by an earlier real input check. Fresh02 corrected driverexpectation only; source andfixture unchanged."
+  },
+  "general_hardware_equivalence": "OPEN",
+  "original_program_executions": 0,
+  "original_instruction_comparisons": 0,
+  "native_credit_added": 0
+}

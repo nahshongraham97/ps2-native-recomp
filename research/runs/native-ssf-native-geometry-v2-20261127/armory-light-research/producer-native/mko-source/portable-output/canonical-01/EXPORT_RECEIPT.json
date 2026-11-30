@@ -1,0 +1,218 @@
+{
+  "status": "OFFLINE_SOURCE_JOINED_EXPORT_COMMON_CONTEXT_REQUIRED",
+  "format": "MKARLIT1",
+  "typed_sha256": "0e5779761bb8a23cb4b17db6dffa8d9cb5b1716ac5a2a611ab6550ec3a8d3944",
+  "mko_sha256": "ef477b4b6b375d98f91cbded1dd67213cf7b7c866de16c2d754c74f4a0281c44",
+  "parser_metadata_sha256": "c4c3d4d8875106b98bbb02fc493d013c754bc65a2a23e030c1fb1fcd241b7670",
+  "selected_source_ranges": [
+    {
+      "name": "armory_char_light1",
+      "offset": 7832,
+      "bytes": 40,
+      "sha256": "36aaeb99fb28974371c820fdc7c0c65810da04812ec9bb7c199a1f9f9c502747"
+    },
+    {
+      "name": "armory_char_light2",
+      "offset": 7876,
+      "bytes": 40,
+      "sha256": "d3e1b69c89c93c715296b910596f3a5bb42f187a71051cae722c12cf61d4eefd"
+    },
+    {
+      "name": "armory_char_ambient_light",
+      "offset": 7920,
+      "bytes": 28,
+      "sha256": "0256ca61350bbf3b29b4beaa78dfc4205e9d36c609537d4671364aad23b09957"
+    },
+    {
+      "name": "armory_bgnd_spec_light",
+      "offset": 7952,
+      "bytes": 40,
+      "sha256": "459c79bd832338256da5108f62864a69c98933c6d20f653d34487607630d71aa"
+    },
+    {
+      "name": "armory_skinned_obj_light_def",
+      "offset": 8044,
+      "bytes": 40,
+      "sha256": "201f81bb11f5c6fbf7722cadc7f6541993a4281ea08eed1ba3c5a27c4a211fc5"
+    },
+    {
+      "name": "armory_skinned_obj_ambient_light_def",
+      "offset": 8088,
+      "bytes": 28,
+      "sha256": "609837805b5df180886e59df7a1ccbdaf28f618823539115f7620281557b5147"
+    },
+    {
+      "name": "armory_data",
+      "offset": 9964,
+      "bytes": 188,
+      "sha256": "124bbd07522052af334ca5eaa2f0c33bf1ce83a226433808b9ddba7737dfed37"
+    },
+    {
+      "name": "armory_levels",
+      "offset": 9744,
+      "bytes": 216,
+      "sha256": "77d54e430fea6a6572380d7fd2f4d6073e1ae8bc33c421f96dad0421e2a35122"
+    },
+    {
+      "name": "armory_bgnd_spec_lights",
+      "offset": 8028,
+      "bytes": 12,
+      "sha256": "f52db31332534833414abd5e870f78c810b8ebbe5b134bbf599506beecfd1b93"
+    },
+    {
+      "name": "armory_char_lights",
+      "offset": 8012,
+      "bytes": 12,
+      "sha256": "7a23dab8ede7ca5a09a2a16474a223c129e57194a59e9a06e3c74bfeb1940995"
+    },
+    {
+      "name": "armory_bgnd_lights",
+      "offset": 7996,
+      "bytes": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+    }
+  ],
+  "definitions": [
+    {
+      "key": "armory_char_light1",
+      "kind": 2,
+      "behavior": 0,
+      "source_owner_mask": 1,
+      "rgba_bits": [
+        1057132380,
+        1055991529,
+        1055991529,
+        1065353216
+      ],
+      "euler_bits": [
+        1056964608,
+        1078523330,
+        0
+      ]
+    },
+    {
+      "key": "armory_char_light2",
+      "kind": 2,
+      "behavior": 1,
+      "source_owner_mask": 1,
+      "rgba_bits": [
+        1056964608,
+        1053609165,
+        1053609165,
+        1065353216
+      ],
+      "euler_bits": [
+        1076258406,
+        1077936128,
+        0
+      ]
+    },
+    {
+      "key": "armory_char_ambient_light",
+      "kind": 1,
+      "behavior": 0,
+      "source_owner_mask": 3,
+      "rgba_bits": [
+        1048576000,
+        1046562734,
+        1046562734,
+        0
+      ],
+      "euler_bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "armory_bgnd_spec_light",
+      "kind": 2,
+      "behavior": 0,
+      "source_owner_mask": 1,
+      "rgba_bits": [
+        1065353216,
+        1060806590,
+        1050455049,
+        1065353216
+      ],
+      "euler_bits": [
+        1053609165,
+        1075838976,
+        0
+      ]
+    },
+    {
+      "key": "armory_skinned_obj_light_def",
+      "kind": 2,
+      "behavior": 2,
+      "source_owner_mask": 1,
+      "rgba_bits": [
+        1053609165,
+        1051931444,
+        1050253722,
+        1065353216
+      ],
+      "euler_bits": [
+        1053575611,
+        1075838976,
+        0
+      ]
+    },
+    {
+      "key": "armory_skinned_obj_ambient_light_def",
+      "kind": 1,
+      "behavior": 0,
+      "source_owner_mask": 3,
+      "rgba_bits": [
+        1059313419,
+        1055286887,
+        1048576000,
+        1065353216
+      ],
+      "euler_bits": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "mask": 256,
+      "refs": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "mask": 4,
+      "refs": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "mask": 1,
+      "refs": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "required_common": [
+    8,
+    4096
+  ],
+  "output_bytes": 551,
+  "output_sha256": "c8365d1faed8cacd86ca0ee92f810e2bff348e65bc452af2ae958d259ae7cf0c",
+  "creation_flags": 0,
+  "caveats": [
+    "Raw initial Euler requires the separately source-derived frame producer.",
+    "Mode7 may create separate CHAR owners for groups2/8/2000, only when absent; runtime mode is required.",
+    "Common1000 and conditional common8 context remain explicit requirements.",
+    "No oracle, instruction comparison, or numeric hardware-equivalence claim."
+  ]
+}

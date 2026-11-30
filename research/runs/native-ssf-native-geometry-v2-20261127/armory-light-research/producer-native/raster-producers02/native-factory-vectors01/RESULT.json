@@ -1,0 +1,66 @@
+{
+  "schema": "mkar.armory.source-raster.native-factory-vectors.v1",
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "bytes": 13824,
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\run_native_source_vectors.py",
+    "bytes": 1961,
+    "sha256": "ba6efa5bb477eefcc9df700acd32a37912972cc79d839340e23f826679ba4586"
+  },
+  "source": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native_source_raster_vectors.cpp",
+    "bytes": 2372,
+    "sha256": "ea322adb40ea9195881ab7c3e59dd842f612e8b7c0edd4d7e533571ebfc0cbe5"
+  },
+  "library_before": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\libmka_native_retail_ssf.a",
+    "bytes": 308360,
+    "sha256": "69530e08ab31ad57ca82eb2650e1e2b158f9ec44466299ba9a3c8fdc84c68f56"
+  },
+  "argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-std=gnu++20",
+    "-O3",
+    "-DNDEBUG",
+    "-static-libgcc",
+    "-static-libstdc++",
+    "-IC:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native_source_raster_vectors.cpp",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\libmka_native_retail_ssf.a",
+    "-o",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-factory-vectors01\\vectors.exe"
+  ],
+  "compile_exit": 0,
+  "compile_log": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-factory-vectors01\\compile.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original_program_comparisons": 0,
+  "scope": "Typed native raster factory only; separate source equation vectors, no original VU/GS execution and no GPU pixel claim",
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-factory-vectors01\\vectors.exe",
+    "bytes": 70656,
+    "sha256": "4fb7873fa9dd860f978cafe364813bd5edcc50c60b86096c8af2a8cd9f4c9c30"
+  },
+  "run_exit": 0,
+  "run_log": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\native-factory-vectors01\\run.log",
+    "bytes": 80,
+    "sha256": "e2cbe9cd2be42c304450a5fe804b1b6df560bb53488aacc4774689a7ffbf36a7"
+  },
+  "result": {
+    "status": "PASS",
+    "native_factory_vectors": 23,
+    "original_program_comparisons": 0
+  },
+  "library_after": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\libmka_native_retail_ssf.a",
+    "bytes": 308360,
+    "sha256": "69530e08ab31ad57ca82eb2650e1e2b158f9ec44466299ba9a3c8fdc84c68f56"
+  },
+  "library_unchanged": true
+}

@@ -1,0 +1,228 @@
+{
+  "schema": "mkar.armory.source-raster.equation-vectors.v1",
+  "depth_order": [
+    {
+      "near": 0.05,
+      "far": 10.0,
+      "source_scale": 3292.557373046875,
+      "source_shift": -322.703125,
+      "camera_z": [
+        0.05,
+        0.7071067811865476,
+        10.0
+      ],
+      "source_depth_before_FTOI": [
+        65528.4443359375,
+        4333.67616685442,
+        6.5526123046875
+      ],
+      "native_normalized_depth": [
+        2.220446049250313e-16,
+        0.9339591174686889,
+        1.0000000000000002
+      ],
+      "tie_passes_inclusive": true,
+      "GS_GEQUAL_equals_native_LEQUAL_for_selected_pairs": true
+    },
+    {
+      "near": 0.1,
+      "far": 100.0,
+      "source_scale": 6558.748046875,
+      "source_shift": -59.03515625,
+      "camera_z": [
+        0.1,
+        3.1622776601683795,
+        100.0
+      ],
+      "source_depth_before_FTOI": [
+        65528.4453125,
+        2015.0230864805803,
+        6.552324218750002
+      ],
+      "native_normalized_depth": [
+        0.0,
+        0.9693465699682844,
+        0.9999999999999999
+      ],
+      "tie_passes_inclusive": true,
+      "GS_GEQUAL_equals_native_LEQUAL_for_selected_pairs": true
+    },
+    {
+      "near": 1.0,
+      "far": 16.0,
+      "source_scale": 69890.015625,
+      "source_shift": -4361.5703125,
+      "camera_z": [
+        1.0,
+        4.0,
+        16.0
+      ],
+      "source_depth_before_FTOI": [
+        65528.4453125,
+        13110.93359375,
+        6.5556640625
+      ],
+      "native_normalized_depth": [
+        0.0,
+        0.8,
+        1.0
+      ],
+      "tie_passes_inclusive": true,
+      "GS_GEQUAL_equals_native_LEQUAL_for_selected_pairs": true
+    }
+  ],
+  "source_alpha_classification": [
+    {
+      "source_format": "2504",
+      "raster_format_byte": "25",
+      "alpha_capable": true,
+      "scope": "Producer equation vector; native decoder currently admits22504/PAL8 only"
+    },
+    {
+      "source_format": "4504",
+      "raster_format_byte": "45",
+      "alpha_capable": true,
+      "scope": "Producer equation vector; native decoder currently admits22504/PAL8 only"
+    },
+    {
+      "source_format": "2104",
+      "raster_format_byte": "21",
+      "alpha_capable": true,
+      "scope": "Producer equation vector; native decoder currently admits22504/PAL8 only"
+    },
+    {
+      "source_format": "4104",
+      "raster_format_byte": "41",
+      "alpha_capable": true,
+      "scope": "Producer equation vector; native decoder currently admits22504/PAL8 only"
+    },
+    {
+      "source_format": "0604",
+      "raster_format_byte": "06",
+      "alpha_capable": false,
+      "scope": "Producer equation vector; native decoder currently admits22504/PAL8 only"
+    }
+  ],
+  "raster_factory": [
+    {
+      "texture_alpha": false,
+      "live_material_alpha": 0,
+      "blend": "source_over",
+      "alpha_test_ge_one": false,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    },
+    {
+      "texture_alpha": false,
+      "live_material_alpha": 1,
+      "blend": "source_over",
+      "alpha_test_ge_one": false,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    },
+    {
+      "texture_alpha": false,
+      "live_material_alpha": 128,
+      "blend": "source_over",
+      "alpha_test_ge_one": false,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    },
+    {
+      "texture_alpha": false,
+      "live_material_alpha": 254,
+      "blend": "source_over",
+      "alpha_test_ge_one": false,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    },
+    {
+      "texture_alpha": false,
+      "live_material_alpha": 255,
+      "blend": "opaque",
+      "alpha_test_ge_one": false,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    },
+    {
+      "texture_alpha": true,
+      "live_material_alpha": 0,
+      "blend": "source_over",
+      "alpha_test_ge_one": true,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    },
+    {
+      "texture_alpha": true,
+      "live_material_alpha": 1,
+      "blend": "source_over",
+      "alpha_test_ge_one": true,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    },
+    {
+      "texture_alpha": true,
+      "live_material_alpha": 128,
+      "blend": "source_over",
+      "alpha_test_ge_one": true,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    },
+    {
+      "texture_alpha": true,
+      "live_material_alpha": 254,
+      "blend": "source_over",
+      "alpha_test_ge_one": true,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    },
+    {
+      "texture_alpha": true,
+      "live_material_alpha": 255,
+      "blend": "source_over",
+      "alpha_test_ge_one": true,
+      "depth_test": true,
+      "depth_write": true,
+      "depth_comparison": "less_or_equal",
+      "write_alpha": false
+    }
+  ],
+  "zero_alpha_reduction": {
+    "source_compare": "alpha>=1",
+    "source_fail": "framebuffer_only",
+    "framebuffer_alpha_writable": false,
+    "blend": "source_over",
+    "failed_alpha_byte": 0,
+    "rgb_delta_exactly_zero": true,
+    "depth_write_on_failure": false,
+    "native_discard_observationally_equivalent": true,
+    "excluded": [
+      "alpha writes enabled",
+      "custom blend",
+      "destination alpha test",
+      "ATE disabled"
+    ]
+  },
+  "limits": [
+    "Constructed finite vectors derived from source equations; no original VU/GS run or native GPU measurement here.",
+    "Equal source-quantized depths from unequal native floating depths can differ; exact GS integer quantization/interpolation equivalence remains OPEN."
+  ]
+}

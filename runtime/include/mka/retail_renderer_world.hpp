@@ -24,6 +24,7 @@ namespace mka::retail {
 class NativeRetailRendererWorldModule;
 struct NativeRetailWorldRecord;
 struct NativeRetailWorldGpuResources;
+struct NativeRetailWorldLightRecord;
 
 enum class RetailRendererWorldError {
     none,
@@ -110,9 +111,29 @@ struct RetailWorldSceneObject {
     std::optional<RetailArmoryLitDraw> armory_lit;
 };
 
+class NativeRetailSceneLightOwners;
+
 enum class RetailWorldLightType : std::uint32_t {
     ambient = 1,
     directional = 2
+};
+
+// Native lifetime identity, separate from a caller's numeric lookup key.
+// Removing and recreating the same ID never revives a retired light handle.
+class NativeRetailWorldLightHandle final {
+public:
+    NativeRetailWorldLightHandle() noexcept = default;
+    bool empty() const noexcept { return !assigned_; }
+    bool same_identity(const NativeRetailWorldLightHandle& other) const noexcept {
+        return assigned_ && other.assigned_ &&
+            !record_.owner_before(other.record_) && !other.record_.owner_before(record_);
+    }
+private:
+    friend class NativeRetailWorld;
+    explicit NativeRetailWorldLightHandle(const std::shared_ptr<NativeRetailWorldLightRecord>& record) noexcept
+        : record_(record), assigned_(true) {}
+    std::weak_ptr<NativeRetailWorldLightRecord> record_;
+    bool assigned_{false};
 };
 
 struct RetailWorldLight {
@@ -121,6 +142,7 @@ struct RetailWorldLight {
     std::array<float, 3> color{1.0f, 1.0f, 1.0f};
     RetailRendererPoint3 direction{0.0f, 0.0f, -1.0f};
     bool enabled{true};
+    NativeRetailWorldLightHandle identity;
 };
 
 // Host shader owner retained by the world's existing context-bound retirement task.
@@ -189,9 +211,16 @@ public:
     void clear_bsp_sectors() noexcept;
     const std::vector<RetailWorldBspSector>& bsp_sectors() const noexcept { return bsp_sectors_; }
     bool add_light(RetailWorldLight light, RetailRendererWorldFailure& f) noexcept;
+    // Retail world attachment prepends; existing explicit fixture insertion stays append-only.
+    bool prepend_light(RetailWorldLight light, RetailRendererWorldFailure& f) noexcept;
+    // Refresh an existing native owner without changing its kind, identity or list order.
+    bool update_light(RetailWorldLight light, RetailRendererWorldFailure& f) noexcept;
     bool remove_light(std::uint64_t id, RetailRendererWorldFailure& f) noexcept;
     void clear_lights() noexcept;
     const std::vector<RetailWorldLight>& lights() const noexcept { return lights_; }
+    bool bind_scene_lights(const std::shared_ptr<NativeRetailSceneLightOwners>&,
+        RetailRendererWorldFailure&) noexcept;
+    std::shared_ptr<NativeRetailSceneLightOwners> scene_lights(RetailRendererWorldFailure&) const noexcept;
     const std::vector<RetailWorldGpuTextureEntry>& gpu_texture_cache() const noexcept;
     std::shared_ptr<NativeRetailWorldGpuProgramResource> gpu_lit_program(RetailRendererWorldFailure&) const noexcept;
     bool retain_gpu_lit_program(std::shared_ptr<NativeRetailWorldGpuProgramResource>,RetailRendererWorldFailure&) noexcept;
@@ -215,6 +244,7 @@ private:
     explicit NativeRetailWorld(const std::shared_ptr<NativeRetailGameSession>&,
         std::weak_ptr<NativeRetailRendererCore>) noexcept;
     bool access_world(RetailRendererWorldFailure&) const noexcept;
+    bool insert_light(RetailWorldLight, bool prepend, RetailRendererWorldFailure&) noexcept;
     void retire_world() noexcept;
     std::weak_ptr<NativeRetailGameSession> session_;
     std::weak_ptr<NativeRetailRendererCore> core_;
@@ -224,6 +254,10 @@ private:
     std::vector<RetailWorldBspSector> bsp_sectors_;
     std::int32_t bsp_root_sector_{-1};
     std::vector<RetailWorldLight> lights_;
+    std::vector<std::shared_ptr<NativeRetailWorldLightRecord>> light_records_;
+    // The scene owns the controller; the controller retains the world.
+    // A weak edge prevents a world/controller ownership cycle.
+    std::weak_ptr<NativeRetailSceneLightOwners> scene_lights_;
     std::shared_ptr<NativeRetailWorldGpuResources> gpu_;
     video::MovieGpuRetirementRegistration gpu_registration_;
     std::optional<RetailHudSubmission> hud_;

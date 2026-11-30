@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE_DERIVED_OFFLINE_ASSET_CONTRACT_COMMON_CONTEXT_OPEN",
+  "schema": "mkar.armory.scene-lighting-asset.v1",
+  "authoring_route": "Use unchanged existing MKOReader offline with the original-word/layout joins. Runtime consumes native owned values and behavior enums; never copy the GPL parser, guest addresses, encoded task IDs, raw variable references, or a script interpreter into the shipping target.",
+  "authority": {
+    "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "pak_sha256": "ff51cdff04e6487460ef3c3a1db309a68ced43e4c4bfd084fa965cb41c8c227a",
+    "ssf_sha256": "0e91a4f4c5cffc4fb4d41b1246b1756c961c1b77afc76dc03442386251bc7feb",
+    "mko_sha256": "ef477b4b6b375d98f91cbded1dd67213cf7b7c866de16c2d754c74f4a0281c44",
+    "original_scene_index": 2,
+    "scene_entry_index": 0,
+    "default_variable_id_one_based": 29,
+    "default_variable_index_zero_based": 28,
+    "default_variable_name": "armory_data"
+  },
+  "portable_fields": {
+    "source_owner_mask_semantics": "MKARLIT1 retains original recordword+8 as u64 metadata, including ambient authoredvalue3. Original128140tag1 does not consume this field into a gameobject/frameowner; nativeambient construction ignores it. Authoredrecordmask and consumedownermask are distinct; do not rewrite portableambientmetadata to0.",
+    "light_definitions": "Stable native keys; ambient/directional enum; exact finite RGBA binary32 bit values; source owner mask retained; initial Euler XYZ bits for directional definitions; typed update behavior; native lifetime owner identity. Creation flags are0 after source dispatcher, not enabled=true.",
+    "groups": "Ordered three optional native definition keys for each authored scene light triplet. Preserve null slots and distinguish an existing empty triplet from an absent triplet pointer.",
+    "background_owner_light_mask": "0x1009, only after the original BACKGROUND owner/clump association and current entry+48 pointer-presence join. Child atomic raster flags are a separate owner.",
+    "common_group_bindings": "Explicit required providers for masks0x8 and0x1000; no default empty provider. Group0x1 is proved empty from this MKO. Groups0x100 and0x4 are authored but not selected by mask0x1009.",
+    "provenance": "Separate authoring receipt retains original file ranges, table IDs and encoded source words. Those tokens are evidence, not runtime lookup fields."
+  },
+  "source_scene_groups": [
+    {"mask": "00000100", "name": "armory_bgnd_spec_lights", "slots": [null, "armory_bgnd_spec_light", null]},
+    {"mask": "00000004", "name": "armory_char_lights", "slots": ["armory_char_ambient_light", "armory_char_light1", "armory_char_light2"]},
+    {"mask": "00000001", "name": "armory_bgnd_lights", "slots": [null, null, null]}
+  ],
+  "typed_update_behaviors": [
+    {"definitions": ["armory_char_light1", "armory_char_ambient_light", "armory_bgnd_spec_light", "armory_skinned_obj_ambient_light_def"], "behavior": "fixed_source_record", "requirements": "Source-selected owner/frame/group remains explicit."},
+    {"definitions": ["armory_char_light2"], "behavior": "follow_player0_game_object_yaw_with_captured_initial_offset", "requirements": "Bind a typed provider corresponding to source1817C0(0) game-object EulerY. Original1514B0 captures lightY once after initial13C540 angle production, not rawrecordY; each actual task resumption writes playerY+capturedoffset and calls13C540. No invented seconds/frame rate or timer."},
+    {"definitions": ["armory_skinned_obj_light_def"], "behavior": "follow_player0_game_object_yaw_minus_source_pi_with_captured_initial_offset", "requirements": "Original151550 uses (playerY-sourcePI)+capturedoffset on actual task resumption. Offset is captured after initial13C540 production. Preserve source operation order and frame lifetime. Unbound provider refuses if selected."}
+  ],
+  "frame_contract": "New directional records use a native frame corresponding to the source-created root frame. Preserve original Euler inputs; derive world-at through the source13C540 angle reduction plus157C10/26DD20 polynomial frame producer, or another separately verified equivalent. Do not use normalized directions or substitute std::sin/cos without verification. Existing parented-frame updates require observed world-at. Missing frame producer is an explicit binding error.",
+  "ordering_and_lifetime": [
+    "1280D0 visits the three record slots in order. Source1CF6D0 prepends each light to the world list, so world-consumer iteration is reverse creation order;12FD80 appends group wrappers in record order.",
+    "127CC0 updates existing ambient/directional owners in place. Preserve owner identity and registration order; do not clear/readd or sort by key.",
+    "13F6E0 sets/clears only low2light flag bits for selected groups before draw; preserving upper bits is part of the source contract. End-of-draw null mask deactivates groups through the same policy.",
+    "Ambient creation can succeed while128140 returnszero. Portable APIs must return explicit typed outcomes/owners, not infer failure from the legacy return alone."
+  ],
+  "required_refusals": [
+    "UnboundCommonLightGroup8 or UnboundCommonLightGroup1000 blocks actual BACKGROUND lighting admission.",
+    "Unknown source light tag, unsupported point/spot paths, unknown included callback or selected callback without a typed owner/yaw/scheduler binding fails by name.",
+    "The unused final scratch variable armory_level_start_v3 has tool8B/schema12B extent disagreement. Retain the record and refuse if required; do not globally reinterpret or silently truncate it.",
+    "Camera, raster, fog and other scene-configuration fields have not been semantically admitted by this lighting asset; retain raw authoring evidence and require their own producer proof.",
+    "The serialized zero armoryBgndDataTable is a mutable owner table, not proof of runtime raster-descriptor absence or default state."
+  ],
+  "independent_expectations": "ARMORY_TYPED_MKO_DATA.json and MKO_LAYOUT_JOINS.json supply exact bytes, ranges, binary32 bits and symbolic joins. This contract does not claim hardware/original-VU equivalence or whole-game acceptance.",
+  "oracle_runs": 0,
+  "native_credit_added": 0
+}

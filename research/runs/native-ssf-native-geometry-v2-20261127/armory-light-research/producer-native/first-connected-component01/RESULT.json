@@ -1,0 +1,79 @@
+{
+  "status": "PASS_FIRST_CONNECTED_COMPONENT_PRE_CALLBACK_REVOCATION_FIX",
+  "gpu_checks": 6231,
+  "background_depth_pixels": 42,
+  "scoped_spec_changed_pixels": 42,
+  "frame_checks": 362,
+  "saved_AT_observations": 18,
+  "fixed_initial_euler_observations": 12,
+  "owner_allocation_cuts": 16,
+  "oracle_runs": 0,
+  "audio": "NO_ENDPOINT_OR_GAME_RUN",
+  "native_gpu": true,
+  "scope": "Authenticated Armory atomic69/material137, actual native-light asset, source background1009 with explicitly supplied bounded mode4 common inputs; source group100 is a separately labelled component selection control. Native camera/object placement and manual continuation. Not retail first-scene/full-frame equivalence.",
+  "limits": [
+    "General numerical/hardware equivalence remains open; bounded integer policy only.",
+    "Actual scheduler/scene-yield/player native producers and mode7 factories remain unbound.",
+    "Review found post-tick-attach Session revocation gap; first passing component does not cover it. Separate fix/test in progress.",
+    "No new admission/native credit. Full baseline/new hardened source plants pending."
+  ],
+  "preserved_artifacts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\first-connected-component01\\native-light-frame-run01.log",
+      "sha256": "fe33129d6247ceccc0870d04a774894d8e4c3349ea5f5c9d22a40826530070cd",
+      "bytes": 131
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\first-connected-component01\\native-light-gpu-run01.log",
+      "sha256": "1930806a7c854f386a16ca15f8a970552506758fb60717a8c9f06513d2abab5d",
+      "bytes": 166
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\first-connected-component01\\native-light-owners-run01.log",
+      "sha256": "380b719f513f0a8b63be66341e27aca2c7688b80a7f0b9450570d3ad6dbe5146",
+      "bytes": 132
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\first-connected-component01\\native-producer-build01.log",
+      "sha256": "ce46cf7204a5addd189bc80f41306d47ca3420c57b05601b10adc90d9ad6da13",
+      "bytes": 2990
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\first-connected-component01\\test_native_retail_directional_light_frame.exe",
+      "sha256": "7711899361aea46feb774dddf2ace3e54dd7c1990529e325ffa65e7d16bfdade",
+      "bytes": 768512
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\first-connected-component01\\test_native_retail_light_producers_gpu.exe",
+      "sha256": "110159423e0dedd192a29774e1e0427756b268fbd588fa020065b6360d4f0b34",
+      "bytes": 4399104
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\first-connected-component01\\test_native_retail_scene_light_owners.exe",
+      "sha256": "43acb5923bf06929c0e1ef69d40a4b9c47a3735866ffa00f59d7b43c88f17768",
+      "bytes": 3962368
+    }
+  ],
+  "frames": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-producer-run01\\authentic-background.depth",
+      "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e",
+      "bytes": 12288
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-producer-run01\\authentic-background.rgba",
+      "sha256": "0058eec1d1bc989996841e31d6fb62d99a6b3e26c854f9604e2d010dc9439be3",
+      "bytes": 12288
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-producer-run01\\scoped-authored-spec-control.depth",
+      "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e",
+      "bytes": 12288
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-producer-run01\\scoped-authored-spec-control.rgba",
+      "sha256": "86c2ffbf938dede241747da72b4b22f3c7307f6310e9be3217068588c4f7e24f",
+      "bytes": 12288
+    }
+  ]
+}

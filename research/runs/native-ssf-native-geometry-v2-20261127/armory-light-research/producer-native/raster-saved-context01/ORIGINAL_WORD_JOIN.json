@@ -1,0 +1,689 @@
+{
+  "status": "LISTED_ORIGINAL_WORDS_JOINED",
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "bytes": 5562792,
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "pt_load_segments": [
+    {
+      "file_offset": 256,
+      "vaddr": 1048576,
+      "filesz": 5561984,
+      "memsz": 7096448
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1131008
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 2097536
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1867392
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 10242560,
+      "filesz": 0,
+      "memsz": 0
+    }
+  ],
+  "functions": [
+    {
+      "entry": "0013f440",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_0013f440.json",
+        "bytes": 2292,
+        "sha256": "5c81c87cbafbdf71dcdd49c7e28024cc937501a0512419064359ba03c1683148"
+      },
+      "listed_words": 17,
+      "listed_sequence_sha256": "1c608f3b4776b76898ba66d5e180eb888b2ba3baf3fce0ad4550b370918cbd6a",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_0013f440.json",
+        "bytes": 279,
+        "sha256": "cefe69231ed0aaac7c862a9d4e3aad1f8e8f16c766ae776be91a19633dc0e1a9"
+      },
+      "start": "0013f440",
+      "end_exclusive": "0013f484",
+      "span_bytes": 68,
+      "span_sha256": "1c608f3b4776b76898ba66d5e180eb888b2ba3baf3fce0ad4550b370918cbd6a",
+      "file_offset": 259392,
+      "metadata_body_bytes": 68,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "001c9910",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_001c9910.json",
+        "bytes": 4353,
+        "sha256": "78475fc28a9a4bd9b0817a0fc2a478528b947b42f2bfed99f3006f798001a926"
+      },
+      "listed_words": 33,
+      "listed_sequence_sha256": "b2ed2e5aaba898dacc205d56b48b3faa44a9b2ec591b61f08ea11f252716c84f",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_001c9910.json",
+        "bytes": 280,
+        "sha256": "9b82b405c7e796d0953eaebdb2bd47f2d40d49f5844b6fff30a45a5b97383ccf"
+      },
+      "start": "001c9910",
+      "end_exclusive": "001c9994",
+      "span_bytes": 132,
+      "span_sha256": "b2ed2e5aaba898dacc205d56b48b3faa44a9b2ec591b61f08ea11f252716c84f",
+      "file_offset": 825872,
+      "metadata_body_bytes": 132,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "001cc2d0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_001cc2d0.json",
+        "bytes": 725,
+        "sha256": "2d73b239efed49d27c60ff263f626fece13fb3c26fa2f1018098e0408376b6fd"
+      },
+      "listed_words": 5,
+      "listed_sequence_sha256": "8bdd9f7f005bc2079ce69c56859cbd45d7fc85f32db40ed1be7dc78c17036412",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_001cc2d0.json",
+        "bytes": 279,
+        "sha256": "bdc6a51e1d93a02c4aaaaf5ca95257e6957eeaaf83df50db87d08f31fc40bd2f"
+      },
+      "start": "001cc2d0",
+      "end_exclusive": "001cc2e4",
+      "span_bytes": 20,
+      "span_sha256": "8bdd9f7f005bc2079ce69c56859cbd45d7fc85f32db40ed1be7dc78c17036412",
+      "file_offset": 836560,
+      "metadata_body_bytes": 20,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "00301700",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_00301700.json",
+        "bytes": 16280,
+        "sha256": "fa48fc5b8b234decc8089f438c7316fc55c19929c45004ffc11773a54f9816bf"
+      },
+      "listed_words": 126,
+      "listed_sequence_sha256": "1a96e15305fac3ed166d943eecdbae0040b7fe6e5c957ccf4d80f74d92c20f55",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_00301700.json",
+        "bytes": 280,
+        "sha256": "e0e10091b5aea9ae19ed063ecc0a110e69f6124c26282b44316d853dcc2ebaa4"
+      },
+      "start": "00301700",
+      "end_exclusive": "003018fc",
+      "span_bytes": 508,
+      "span_sha256": "e1de5b6fed8457ef29ac62175ba0355fdaf806d41ba6592893f34c82e7a881bc",
+      "file_offset": 2103296,
+      "metadata_body_bytes": 504,
+      "listed_covers_contiguous_span": false,
+      "omitted_pcs": [
+        "003017e4"
+      ],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0013bb60",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0013bb60.json",
+        "bytes": 13612,
+        "sha256": "29f2eb5737def6a1217b015a28a097068dfa04a580ca84a13035c3f16e7e0972"
+      },
+      "listed_words": 104,
+      "listed_sequence_sha256": "a3943385f55b2802d78ff79a711b2220eb3a847bc8cc4961ecac2370ca1a65e2",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0013bb60.json",
+        "bytes": 280,
+        "sha256": "bd2c5fc3b1d4606c12b111d7ff738fe6f286d975b83250aab77745560fed7dd5"
+      },
+      "start": "0013bb60",
+      "end_exclusive": "0013bd00",
+      "span_bytes": 416,
+      "span_sha256": "a3943385f55b2802d78ff79a711b2220eb3a847bc8cc4961ecac2370ca1a65e2",
+      "file_offset": 244832,
+      "metadata_body_bytes": 416,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0013bd00",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0013bd00.json",
+        "bytes": 9708,
+        "sha256": "c9e8f27c51e8fc92a266f6af73fc4bad5d4cabe258a0e03f1951b42957460760"
+      },
+      "listed_words": 74,
+      "listed_sequence_sha256": "de75f8647fea0def08bed3ea91001c00b7fa53ce0a4a59f80bb33e20de9fd0ee",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0013bd00.json",
+        "bytes": 280,
+        "sha256": "680bedc22f8792d6992f991f745ed4c38c09cd1ce6b0e5c4a8d8554af21b3941"
+      },
+      "start": "0013bd00",
+      "end_exclusive": "0013be28",
+      "span_bytes": 296,
+      "span_sha256": "de75f8647fea0def08bed3ea91001c00b7fa53ce0a4a59f80bb33e20de9fd0ee",
+      "file_offset": 245248,
+      "metadata_body_bytes": 296,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0031d7b0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031d7b0.json",
+        "bytes": 30410,
+        "sha256": "1498d5a8d4d6602bbe821935f9d17af3fda92dc8a1014a907d3e785cf06f77ed"
+      },
+      "listed_words": 233,
+      "listed_sequence_sha256": "e38a675fa08dfe5ed544b6be46241ab04bf162cd6f7cad595461cbcd18476fda",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031d7b0.json",
+        "bytes": 280,
+        "sha256": "1ded8cc8986414f99eafe82e92bbf03185691a296eadd444e89c369b32df6156"
+      },
+      "start": "0031d7b0",
+      "end_exclusive": "0031db54",
+      "span_bytes": 932,
+      "span_sha256": "e38a675fa08dfe5ed544b6be46241ab04bf162cd6f7cad595461cbcd18476fda",
+      "file_offset": 2218160,
+      "metadata_body_bytes": 932,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0031ce60",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031ce60.json",
+        "bytes": 9927,
+        "sha256": "e7a210fd0b17d512807d2d562aac6f754487168628bbfd7cd6b9818bcfe3c6a0"
+      },
+      "listed_words": 76,
+      "listed_sequence_sha256": "f6bc1cb79de01124ea965d2d245125b190262bbc561dd08ad9af89c1c45042fa",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031ce60.json",
+        "bytes": 280,
+        "sha256": "561e9eec6d58c090b6bf9f010fee5df63428c2f46a38feeb0ed5ebdc932ad0a5"
+      },
+      "start": "0031ce60",
+      "end_exclusive": "0031cf98",
+      "span_bytes": 312,
+      "span_sha256": "5beeaea6e64ada84159f7d1e08298382a744618fc5351aefa8c34f4756eb41b4",
+      "file_offset": 2215776,
+      "metadata_body_bytes": 304,
+      "listed_covers_contiguous_span": false,
+      "omitted_pcs": [
+        "0031cefc",
+        "0031cf34"
+      ],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0031aad0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_0031aad0.json",
+        "bytes": 47177,
+        "sha256": "88f44404a816d7ec66a425ded3dc56307098126e505e4c31fb6702b23a4f3eb1"
+      },
+      "listed_words": 361,
+      "listed_sequence_sha256": "eef733db5ca80856b1296fcbf38113523307a3c40eb3fb4db7d2c85cd64160cd",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_0031aad0.json",
+        "bytes": 281,
+        "sha256": "616141014119117e8d1bc5cf08e7ec0448c864de52881d25334de19a53afba15"
+      },
+      "start": "0031aad0",
+      "end_exclusive": "0031b074",
+      "span_bytes": 1444,
+      "span_sha256": "eef733db5ca80856b1296fcbf38113523307a3c40eb3fb4db7d2c85cd64160cd",
+      "file_offset": 2206672,
+      "metadata_body_bytes": 1444,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0031b080",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_0031b080.json",
+        "bytes": 10153,
+        "sha256": "e2cddbc98594ef6314e42d87bf79ffdd9f3e09b6c30c9a9f5f87e59732b671ea"
+      },
+      "listed_words": 77,
+      "listed_sequence_sha256": "3e02ddd6c5aa47eae51a64724f6666c6dbdb51c82669c7f785c471d4cf9b79e0",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_0031b080.json",
+        "bytes": 280,
+        "sha256": "6c83da1e5da922ded6380fded70de7742285efcce9211a185c6b8761249983b0"
+      },
+      "start": "0031b080",
+      "end_exclusive": "0031b1b4",
+      "span_bytes": 308,
+      "span_sha256": "3e02ddd6c5aa47eae51a64724f6666c6dbdb51c82669c7f785c471d4cf9b79e0",
+      "file_offset": 2208128,
+      "metadata_body_bytes": 308,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "00306750",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_00306750.json",
+        "bytes": 5803,
+        "sha256": "111e5c51173049e29ec7e6dbb59683c1e7a69a93c7b20561a5a3af28274c0e5d"
+      },
+      "listed_words": 42,
+      "listed_sequence_sha256": "8ebab16d09eafcb42892ad82ce90c8ee78589cb8e4dda5c798423e5acc300c50",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\meta_00306750.json",
+        "bytes": 292,
+        "sha256": "da87fb28951f03fd0f963fbce196a3d9f32393c6ff515a3061af9161f7a1ab70"
+      },
+      "start": "00306750",
+      "end_exclusive": "003067f8",
+      "span_bytes": 168,
+      "span_sha256": "8ebab16d09eafcb42892ad82ce90c8ee78589cb8e4dda5c798423e5acc300c50",
+      "file_offset": 2123856,
+      "metadata_body_bytes": 168,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0013f910",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_0013f910.json",
+        "bytes": 6305,
+        "sha256": "732b8b6a0ae1819e6b74566851039a8581c45fc5d3a6a11bec1a99514575cc7b"
+      },
+      "listed_words": 48,
+      "listed_sequence_sha256": "b6c47ef735f32ab788547e53da98196909cf5f26eca69212c273287fec50b0d6",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_0013f910.json",
+        "bytes": 280,
+        "sha256": "761d670eb28c032faa4893fb3301690a55744eeded7bea6f55ea37765abf6562"
+      },
+      "start": "0013f910",
+      "end_exclusive": "0013f9d0",
+      "span_bytes": 192,
+      "span_sha256": "b6c47ef735f32ab788547e53da98196909cf5f26eca69212c273287fec50b0d6",
+      "file_offset": 260624,
+      "metadata_body_bytes": 192,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0013f9d0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_0013f9d0.json",
+        "bytes": 11787,
+        "sha256": "8689c4ecad24e9ad8be2676f5777a2ef91f56fc2b111b479c0071f645c5c2e97"
+      },
+      "listed_words": 90,
+      "listed_sequence_sha256": "d58bef97374fa95d4fa946e8f075e91ead38781ef59f62a07a031a56fb02c42d",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_0013f9d0.json",
+        "bytes": 280,
+        "sha256": "c63ae4db5a1151dc5867c0d8e6589b44dc7bea38276682cda51e9334739e2b98"
+      },
+      "start": "0013f9d0",
+      "end_exclusive": "0013fb38",
+      "span_bytes": 360,
+      "span_sha256": "d58bef97374fa95d4fa946e8f075e91ead38781ef59f62a07a031a56fb02c42d",
+      "file_offset": 260816,
+      "metadata_body_bytes": 360,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0013ba20",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_0013ba20.json",
+        "bytes": 5135,
+        "sha256": "a70aad2386556b7ee026378848d7f6c98fe828de9126ca93e68c5b7952c9c556"
+      },
+      "listed_words": 39,
+      "listed_sequence_sha256": "c1afc5978c9431d9bf79ec97145a035216931cb5a82687c4f5f545bda8617a7a",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_0013ba20.json",
+        "bytes": 280,
+        "sha256": "df4ff9a991011a363433235994aeca6b5b4762f3882eaee2e9f289ac4611d56c"
+      },
+      "start": "0013ba20",
+      "end_exclusive": "0013babc",
+      "span_bytes": 156,
+      "span_sha256": "c1afc5978c9431d9bf79ec97145a035216931cb5a82687c4f5f545bda8617a7a",
+      "file_offset": 244512,
+      "metadata_body_bytes": 156,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0013b670",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_0013b670.json",
+        "bytes": 3315,
+        "sha256": "9ea062341aa1d69e9f45c92e0f4924297f83f3e170a0947992fa5410eaf5179d"
+      },
+      "listed_words": 25,
+      "listed_sequence_sha256": "0757d202ce84b317be64873962c9449e1dbff269d62ec35b8281628b1ab0c682",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_0013b670.json",
+        "bytes": 280,
+        "sha256": "a3334f018ca25db4d130998bd6f1519f4b1c84f41edfdc1a8c095a4d8b59ae26"
+      },
+      "start": "0013b670",
+      "end_exclusive": "0013b6d4",
+      "span_bytes": 100,
+      "span_sha256": "0757d202ce84b317be64873962c9449e1dbff269d62ec35b8281628b1ab0c682",
+      "file_offset": 243568,
+      "metadata_body_bytes": 100,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0013fd80",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_0013fd80.json",
+        "bytes": 1106,
+        "sha256": "53b449e5635c908925518f52ba8a81076d3b3dd4f1de321c8c59c9c6e1825973"
+      },
+      "listed_words": 8,
+      "listed_sequence_sha256": "e72cb22e0cbedc901c958576981492754defed7e9e424bb2dcfb213d85c45298",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_0013fd80.json",
+        "bytes": 279,
+        "sha256": "6ea04726796f38f6b7740526e98e385ee1a0ebf9bf5c44e9af90900eb0baba61"
+      },
+      "start": "0013fd80",
+      "end_exclusive": "0013fda0",
+      "span_bytes": 32,
+      "span_sha256": "e72cb22e0cbedc901c958576981492754defed7e9e424bb2dcfb213d85c45298",
+      "file_offset": 261760,
+      "metadata_body_bytes": 32,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0031d3b0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_0031d3b0.json",
+        "bytes": 31730,
+        "sha256": "9ca58851ccb33e0ae2641f15916f68c68b435bf80907320112836716c803032c"
+      },
+      "listed_words": 245,
+      "listed_sequence_sha256": "7d20b141a4a0c731a0a51e593e4d987840d07ec44a1d3b66eb89ae82ae750e26",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_0031d3b0.json",
+        "bytes": 280,
+        "sha256": "84643c6348945e9601b633dc87fc3c4834408347e0f0062c49a0c631bb5d0b81"
+      },
+      "start": "0031d3b0",
+      "end_exclusive": "0031d7ac",
+      "span_bytes": 1020,
+      "span_sha256": "14df23457d7015e29e925927d852cd40d1988972e223f40a46d43076e08386dd",
+      "file_offset": 2217136,
+      "metadata_body_bytes": 980,
+      "listed_covers_contiguous_span": false,
+      "omitted_pcs": [
+        "0031d534",
+        "0031d54c",
+        "0031d5cc",
+        "0031d5e4",
+        "0031d5fc",
+        "0031d65c",
+        "0031d6a4",
+        "0031d6bc",
+        "0031d73c",
+        "0031d754"
+      ],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0021fa00",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_0021fa00.json",
+        "bytes": 38240,
+        "sha256": "16b63499ceafc16d4df978192253bd9895b95e99f272df308bd811e8dc8475ae"
+      },
+      "listed_words": 295,
+      "listed_sequence_sha256": "fbfcaa3ae05d84ac6c013c18350eeac08a7a1105c8df821128cad05ab8c6f568",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_0021fa00.json",
+        "bytes": 281,
+        "sha256": "9b5bfedc2ac548c0e794915c4233fd166124858600e4f884770628335c544fd7"
+      },
+      "start": "0021fa00",
+      "end_exclusive": "0021fe9c",
+      "span_bytes": 1180,
+      "span_sha256": "fbfcaa3ae05d84ac6c013c18350eeac08a7a1105c8df821128cad05ab8c6f568",
+      "file_offset": 1178368,
+      "metadata_body_bytes": 1180,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0031cca0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\ins_0031cca0.json",
+        "bytes": 11699,
+        "sha256": "984714d8ce65e3c26839ec4777503c41ab0dc5049f0394381b2e442c7fa1dd07"
+      },
+      "listed_words": 89,
+      "listed_sequence_sha256": "41136dc99f04f99872fb782cd9eef89261a973c3db181ea353606c6afefc6fb9",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\meta_0031cca0.json",
+        "bytes": 280,
+        "sha256": "6e29740aa5ce7313c9ad094f851f44e20f69afdf1378b9853d7d1718156217ee"
+      },
+      "start": "0031cca0",
+      "end_exclusive": "0031ce04",
+      "span_bytes": 356,
+      "span_sha256": "41136dc99f04f99872fb782cd9eef89261a973c3db181ea353606c6afefc6fb9",
+      "file_offset": 2215328,
+      "metadata_body_bytes": 356,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0031db60",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031db60.json",
+        "bytes": 8529,
+        "sha256": "ed082e52891c10507d38f756a304de78a82ff9454e5718a468a136bda4f488a0"
+      },
+      "listed_words": 65,
+      "listed_sequence_sha256": "86dab0f3db9ed9856c88acd9151359dac77c7c84328f7c0f7a1560c4880b0ee2",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031db60.json",
+        "bytes": 280,
+        "sha256": "d03f062ff6d12ba4768c95ff284cdeb3f3ccc6cb60b19c2e07922f7ad2ee9bbc"
+      },
+      "start": "0031db60",
+      "end_exclusive": "0031dc68",
+      "span_bytes": 264,
+      "span_sha256": "5cc1333ba3e13e282827ae1285f92d1348e6859fca63b72356d9517fb427234b",
+      "file_offset": 2219104,
+      "metadata_body_bytes": 260,
+      "listed_covers_contiguous_span": false,
+      "omitted_pcs": [
+        "0031dbfc"
+      ],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "0031d230",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_0031d230.json",
+        "bytes": 12182,
+        "sha256": "a136fd4643ecc75850cbc15089e8252e13c1a84f3a91004f0697005c82771da7"
+      },
+      "listed_words": 93,
+      "listed_sequence_sha256": "92ecd82b5df1b2ff1b5b36d9adaa5851a2ef124bc745a6311d70fb1f6ddfbf2b",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_0031d230.json",
+        "bytes": 280,
+        "sha256": "f0baacf327283a7835b30820e8ae282ae96f50a093e04185776c2f8f1db7e716"
+      },
+      "start": "0031d230",
+      "end_exclusive": "0031d3a4",
+      "span_bytes": 372,
+      "span_sha256": "92ecd82b5df1b2ff1b5b36d9adaa5851a2ef124bc745a6311d70fb1f6ddfbf2b",
+      "file_offset": 2216752,
+      "metadata_body_bytes": 372,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "002136d0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_002136d0.json",
+        "bytes": 23623,
+        "sha256": "0b9a1d7b2f9aa4b23add7ed034b11b2e1369818affd9881d10cc17d676337ad0"
+      },
+      "listed_words": 181,
+      "listed_sequence_sha256": "8aef75905a83d2fc27f65aab65f73f3c0b0562b2f72085c4f7a672bd3500dc75",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_002136d0.json",
+        "bytes": 280,
+        "sha256": "327f4be38a5921a4b499a69026457927627504b51c29639ee4cfca0fc163cb0f"
+      },
+      "start": "002136d0",
+      "end_exclusive": "002139a4",
+      "span_bytes": 724,
+      "span_sha256": "8aef75905a83d2fc27f65aab65f73f3c0b0562b2f72085c4f7a672bd3500dc75",
+      "file_offset": 1128400,
+      "metadata_body_bytes": 724,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    },
+    {
+      "entry": "001b1790",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\ins_001b1790.json",
+        "bytes": 52186,
+        "sha256": "c3d8b4140a40c513aa88f6bd4f0cc6a33045d7a04749f2432ccb91f2ecab5174"
+      },
+      "listed_words": 402,
+      "listed_sequence_sha256": "2074f795da40dc3ebe3bc47a5250157bc9b1b9154d0c15217ae861d79fd26fe2",
+      "all_listed_words_match_ELF": true,
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-producers02\\meta_001b1790.json",
+        "bytes": 281,
+        "sha256": "72afa5ac160fcae83da73ba44d01051b3fa0143b9e175b31839516b2d937522e"
+      },
+      "start": "001b1790",
+      "end_exclusive": "001b1dd8",
+      "span_bytes": 1608,
+      "span_sha256": "2074f795da40dc3ebe3bc47a5250157bc9b1b9154d0c15217ae861d79fd26fe2",
+      "file_offset": 727184,
+      "metadata_body_bytes": 1608,
+      "listed_covers_contiguous_span": true,
+      "omitted_pcs": [],
+      "omitted_words_all_zero": true
+    }
+  ],
+  "listed_words": 2728,
+  "supplemental_original_spans": [
+    {
+      "start": "00237b60",
+      "end_exclusive": "00237c80",
+      "span_bytes": 288,
+      "span_sha256": "b6c7de22274e81835bca702ca8ba30824c7b3521490d851fef1ebd75de37a9a9",
+      "file_offset": 1277024,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\237b60-237c80.private.objdump.txt",
+        "bytes": 2272,
+        "sha256": "dec6899cc95c3ba5cef970dc1a4d92cda393f107e048801fa49d4b18a1cec625"
+      },
+      "listed_words": 62,
+      "omitted_zero_pcs": [
+        "00237bd4",
+        "00237bd8",
+        "00237bdc",
+        "00237bf8",
+        "00237bfc",
+        "00237c14",
+        "00237c18",
+        "00237c1c",
+        "00237c38",
+        "00237c3c"
+      ],
+      "function_boundary_claim": false
+    },
+    {
+      "start": "0014a180",
+      "end_exclusive": "0014a320",
+      "span_bytes": 416,
+      "span_sha256": "bc3185be1d6c315c2c6d2bb628e77b957ee8957da90a78e0b41c0a654cc45161",
+      "file_offset": 303744,
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\14a180-14a320.private.objdump.txt",
+        "bytes": 3573,
+        "sha256": "d00309244ace47f0853639f84e504f24ad74654c5a47ef74581aa0c806ecfaa4"
+      },
+      "listed_words": 104,
+      "omitted_zero_pcs": [],
+      "function_boundary_claim": false
+    }
+  ],
+  "source_parser": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\INTAKE_RESULT.json",
+    "bytes": 94896,
+    "sha256": "68340bb6cada145bf861e24d3bf169a50d4686b1b9f25b8cbabf134782a49caf"
+  },
+  "producer_ABI": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\saved-light-context01\\PRODUCER_ABI_RECEIPT.json",
+    "bytes": 2042,
+    "sha256": "08a3f041695ffaf5abee626cdf3548d443616974fe6c783ec9ae95ac5bb4c6b1"
+  }
+}

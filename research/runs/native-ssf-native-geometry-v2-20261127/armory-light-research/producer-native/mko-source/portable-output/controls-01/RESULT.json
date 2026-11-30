@@ -1,0 +1,433 @@
+{
+  "status": "PASS_CANONICAL_AND_16_REFUSALS",
+  "canonical_bytes": 551,
+  "canonical_sha256": "c8365d1faed8cacd86ca0ee92f810e2bff348e65bc452af2ae958d259ae7cf0c",
+  "independently_decoded_definitions": [
+    {
+      "key": "armory_char_light1",
+      "kind": 2,
+      "behavior": 0,
+      "mask": 1,
+      "rgba_bits": [
+        1057132380,
+        1055991529,
+        1055991529,
+        1065353216
+      ],
+      "euler_bits": [
+        1056964608,
+        1078523330,
+        0
+      ]
+    },
+    {
+      "key": "armory_char_light2",
+      "kind": 2,
+      "behavior": 1,
+      "mask": 1,
+      "rgba_bits": [
+        1056964608,
+        1053609165,
+        1053609165,
+        1065353216
+      ],
+      "euler_bits": [
+        1076258406,
+        1077936128,
+        0
+      ]
+    },
+    {
+      "key": "armory_char_ambient_light",
+      "kind": 1,
+      "behavior": 0,
+      "mask": 3,
+      "rgba_bits": [
+        1048576000,
+        1046562734,
+        1046562734,
+        0
+      ],
+      "euler_bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "armory_bgnd_spec_light",
+      "kind": 2,
+      "behavior": 0,
+      "mask": 1,
+      "rgba_bits": [
+        1065353216,
+        1060806590,
+        1050455049,
+        1065353216
+      ],
+      "euler_bits": [
+        1053609165,
+        1075838976,
+        0
+      ]
+    },
+    {
+      "key": "armory_skinned_obj_light_def",
+      "kind": 2,
+      "behavior": 2,
+      "mask": 1,
+      "rgba_bits": [
+        1053609165,
+        1051931444,
+        1050253722,
+        1065353216
+      ],
+      "euler_bits": [
+        1053575611,
+        1075838976,
+        0
+      ]
+    },
+    {
+      "key": "armory_skinned_obj_ambient_light_def",
+      "kind": 1,
+      "behavior": 0,
+      "mask": 3,
+      "rgba_bits": [
+        1059313419,
+        1055286887,
+        1048576000,
+        1065353216
+      ],
+      "euler_bits": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "execution_order_groups": [
+    [
+      256,
+      3,
+      0,
+      4,
+      0
+    ],
+    [
+      4,
+      3,
+      3,
+      1,
+      2
+    ],
+    [
+      1,
+      3,
+      0,
+      0,
+      0
+    ]
+  ],
+  "required_common": [
+    8,
+    4096
+  ],
+  "exact_eof": true,
+  "controls": [
+    {
+      "name": "rgba-bit-mismatch",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\rgba-bit-mismatch.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\rgba-bit-mismatch-must-not-exist"
+      ],
+      "error": "ValueError: RGBA bits mismatch"
+    },
+    {
+      "name": "euler-bit-mismatch",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\euler-bit-mismatch.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\euler-bit-mismatch-must-not-exist"
+      ],
+      "error": "ValueError: Euler bits mismatch"
+    },
+    {
+      "name": "raw-range-offset",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\raw-range-offset.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\raw-range-offset-must-not-exist"
+      ],
+      "error": "ValueError: record extent mismatch"
+    },
+    {
+      "name": "raw-range-hash",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\raw-range-hash.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\raw-range-hash-must-not-exist"
+      ],
+      "error": "ValueError: selected raw range mismatch"
+    },
+    {
+      "name": "unknown-tag",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\unknown-tag.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\unknown-tag-must-not-exist"
+      ],
+      "error": "ValueError: unsupported light tag"
+    },
+    {
+      "name": "unknown-callback",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\unknown-callback.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\unknown-callback-must-not-exist"
+      ],
+      "error": "ValueError: task metadata mismatch"
+    },
+    {
+      "name": "duplicate-key",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\duplicate-key.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\duplicate-key-must-not-exist"
+      ],
+      "error": "ValueError: invalid/duplicate definition key"
+    },
+    {
+      "name": "dangling-ref",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\dangling-ref.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\dangling-ref-must-not-exist"
+      ],
+      "error": "ValueError: triplet slots/nullable order mismatch"
+    },
+    {
+      "name": "removed-null-slot",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\removed-null-slot.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\removed-null-slot-must-not-exist"
+      ],
+      "error": "ValueError: triplet slots/nullable order mismatch"
+    },
+    {
+      "name": "group-mask-mutated",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\group-mask-mutated.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\group-mask-mutated-must-not-exist"
+      ],
+      "error": "ValueError: source group mask mismatch"
+    },
+    {
+      "name": "common-provider-dropped",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\common-provider-dropped.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\common-provider-dropped-must-not-exist"
+      ],
+      "error": "ValueError: required common providers changed"
+    },
+    {
+      "name": "enabled-at-creation",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\enabled-at-creation.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\enabled-at-creation-must-not-exist"
+      ],
+      "error": "ValueError: source creation flags mismatch"
+    },
+    {
+      "name": "selected-extent-disagreement",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\selected-extent-disagreement.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\selected-extent-disagreement-must-not-exist"
+      ],
+      "error": "ValueError: selected record extent refused"
+    },
+    {
+      "name": "default-var-mutated",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\default-var-mutated.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\default-var-mutated-must-not-exist"
+      ],
+      "error": "ValueError: initial scene selection mismatch"
+    },
+    {
+      "name": "reader-pin-mutated",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\reader-pin-mutated.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\reader-pin-mutated-must-not-exist"
+      ],
+      "error": "ValueError: unchanged-reader reflection pin mismatch"
+    },
+    {
+      "name": "whole-MKO-mismatch",
+      "exit_code": 1,
+      "output_directory_absent": true,
+      "args": [
+        "C:\\Python315\\python.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\export_portable_armory_lighting.py",
+        "--typed-data",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\whole-MKO-mismatch.json",
+        "--mko",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\wrong-mko.bin",
+        "--metadata",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json",
+        "--output",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\portable-output\\controls-01\\whole-MKO-mismatch-must-not-exist"
+      ],
+      "error": "ValueError: MKO pin mismatch"
+    }
+  ],
+  "oracle_runs": 0,
+  "hardware_equivalence_claim": false,
+  "source_sha256": {
+    "export_portable_armory_lighting.py": "0b95a09b034f5e34e7719fd015bfb1984e7b35a93095b1f1880ae28822b856b2",
+    "check_portable_armory_export.py": "9b6f3ca1e5b7db40f3467d736e635294bd302284631f67c4f9e51e84b168ce90"
+  }
+}

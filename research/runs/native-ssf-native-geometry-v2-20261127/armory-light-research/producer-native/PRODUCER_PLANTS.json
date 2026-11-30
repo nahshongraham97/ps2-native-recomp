@@ -1,0 +1,164 @@
+{
+  "schema": "mkar.native-ssf-animation.source-plans.v1",
+  "families": {
+    "asset": {
+      "target": "test_native_retail_scene_lighting",
+      "fixture": "tests/test_retail_scene_lighting.cpp",
+      "argv": [
+        "{original_volume}"
+      ],
+      "ready_marker": "NATIVE_LIGHTING_ASSET_INPUT_READY",
+      "positive_assertion": "PASS_NATIVE_SCENE_LIGHTING"
+    },
+    "raster": {
+      "target": "test_native_retail_source_raster",
+      "fixture": "tests/test_retail_source_raster.cpp",
+      "argv": [],
+      "ready_marker": "SOURCE_RASTER_VECTOR_READY",
+      "positive_assertion": "\"status\":\"PASS\""
+    },
+    "frame": {
+      "target": "test_native_retail_directional_light_frame",
+      "fixture": "tests/test_retail_directional_light_frame.cpp",
+      "argv": [],
+      "ready_marker": "RETAIL_DIRECTIONAL_FRAME_READY",
+      "positive_assertion": "RETAIL_DIRECTIONAL_FRAME_PASS"
+    },
+    "gpu": {
+      "target": "test_native_retail_light_producers_gpu",
+      "fixture": "tests/test_retail_light_producers_gpu.cpp",
+      "argv": [
+        "{original_volume}",
+        "{output}"
+      ],
+      "ready_marker": "SOURCE_LIGHT_PRODUCER_INPUT_READY",
+      "positive_assertion": "PASS_NATIVE_RETAIL_LIGHT_PRODUCERS_GPU"
+    }
+  },
+  "plants": [
+    {
+      "name": "unknown_native_light_magic_accepted",
+      "family": "asset",
+      "source": "runtime/src/native/retail_scene_lighting.cpp",
+      "before": "if (std::memcmp(bytes.data(),\"MKARLIT1\",8)) {",
+      "after": "if (false) {",
+      "expected_exit": 1,
+      "expected_assertion": "unknown magic/version refused"
+    },
+    {
+      "name": "unknown_light_kind_accepted",
+      "family": "asset",
+      "source": "runtime/src/native/retail_scene_lighting.cpp",
+      "before": "if (kind!=std::uint32_t(RetailWorldLightType::ambient) &&\n            kind!=std::uint32_t(RetailWorldLightType::directional)) {",
+      "after": "if (false) {",
+      "expected_exit": 1,
+      "expected_assertion": "point or unknown kind refused"
+    },
+    {
+      "name": "duplicate_native_key_accepted",
+      "family": "asset",
+      "source": "runtime/src/native/retail_scene_lighting.cpp",
+      "before": "return prior.key==light.key;",
+      "after": "return false;",
+      "expected_exit": 1,
+      "expected_assertion": "duplicate native owner key refused"
+    },
+    {
+      "name": "invalid_group_reference_accepted",
+      "family": "asset",
+      "source": "runtime/src/native/retail_scene_lighting.cpp",
+      "before": "if (index>asset.definitions.size()) {",
+      "after": "if (false) {",
+      "expected_exit": 1,
+      "expected_assertion": "definition reference outside six records refused"
+    },
+    {
+      "name": "retail_world_prepend_changed_to_append",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_world.cpp",
+      "before": "return insert_light(light, true, f);",
+      "after": "return insert_light(light, false, f);",
+      "expected_exit": 1,
+      "expected_assertion": "source creation order and reverse world attachment order"
+    },
+    {
+      "name": "light_creation_enabled_early",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_scene_light_owners.cpp",
+      "before": "r.world_at,r.enabled,r.identity};",
+      "after": "r.world_at,true,r.identity};",
+      "expected_exit": 1,
+      "expected_assertion": "creation is not activation"
+    },
+    {
+      "name": "all_source_groups_enabled",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_scene_light_owners.cpp",
+      "before": "s.publication[i].enabled=(mask&s.owned[i].group_mask)!=0;",
+      "after": "s.publication[i].enabled=mask!=0;",
+      "expected_exit": 1,
+      "expected_assertion": "Main draws source-light/source-raster Armory component"
+    },
+    {
+      "name": "source_end_of_object_deactivation_skipped",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_scene_light_owners.cpp",
+      "before": "for(auto& l:publication)l.enabled=false;",
+      "after": "for(auto& l:publication)l.enabled=l.enabled;",
+      "expected_exit": 1,
+      "expected_assertion": "source end-of-object deactivates groups"
+    },
+    {
+      "name": "owner_close_false_success",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_scene_light_owners.cpp",
+      "before": "f={};if(!state_||state_->closed)return true;auto& s=*state_;",
+      "after": "f={};return true;auto& s=*state_;",
+      "expected_exit": 1,
+      "expected_assertion": "125D60 releases native light/world and restores CPU/GL baselines"
+    },
+    {
+      "name": "source_framebuffer_alpha_writes_enabled",
+      "family": "raster",
+      "source": "runtime/src/native/retail_armory_lighting.cpp",
+      "before": "true,RetailArmoryDepthComparison::less_or_equal,false};",
+      "after": "true,RetailArmoryDepthComparison::less_or_equal,true};",
+      "expected_exit": 1,
+      "expected_assertion": "source raster vector failure"
+    },
+    {
+      "name": "source_depth_ties_rejected",
+      "family": "raster",
+      "source": "runtime/src/native/retail_armory_lighting.cpp",
+      "before": "true,RetailArmoryDepthComparison::less_or_equal,false};",
+      "after": "true,RetailArmoryDepthComparison::less,false};",
+      "expected_exit": 1,
+      "expected_assertion": "source raster vector failure"
+    },
+    {
+      "name": "stale_texture_classification_accepted",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": "if(!live_texture||draw.source_texture.empty()||!draw.source_texture.same_identity(*live_texture)){",
+      "after": "if(false){",
+      "expected_exit": 1,
+      "expected_assertion": "changed live texture refuses stale source alpha classification"
+    },
+    {
+      "name": "unrelated_enabled_light_accepted",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": "if(light.enabled&&!light_scope.owner->contains_light(light.id)){",
+      "after": "if(false){",
+      "expected_exit": 1,
+      "expected_assertion": "source draw rejects enabled light outside bound groups"
+    }
+  ],
+  "authentic_retail_binding": "Original Armory light/MKO data, explicit bounded mode4 common inputs, native asset and source raster selection. Bounded frame arithmetic/manual continuation; no game/native admission.",
+  "limits": [
+    "Compiler/link failure never counts as plant rejection. Fixtures are unchanged, independently pinned clones.",
+    "Source numeric/frame-unit plants remain separate; this plan covers native data/owner/raster/scene behavior.",
+    "Depth tie state/equation vectors are not a GPU quantization equivalence claim.",
+    "Actual task scheduler, mode7, skinned, points, ID138, activeUV and full native acceptance remain OPEN."
+  ]
+}

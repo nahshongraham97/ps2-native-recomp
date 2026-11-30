@@ -1,0 +1,1480 @@
+{
+  "status": "ORIGINAL_ELF_FRAME_CONSUMER_WORD_JOINS",
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "pt_loads": [
+    [
+      1,
+      256,
+      1048576,
+      1048576,
+      5561984,
+      7096448,
+      7,
+      128
+    ],
+    [
+      1,
+      5562240,
+      8145024,
+      8145024,
+      0,
+      1131008,
+      7,
+      128
+    ],
+    [
+      1,
+      5562240,
+      8145024,
+      8145024,
+      0,
+      2097536,
+      7,
+      128
+    ],
+    [
+      1,
+      5562240,
+      8145024,
+      8145024,
+      0,
+      1867392,
+      7,
+      128
+    ],
+    [
+      1,
+      5562240,
+      10242560,
+      10242560,
+      0,
+      0,
+      6,
+      16
+    ]
+  ],
+  "bodies": [
+    {
+      "entry": "00128140",
+      "start": "00128140",
+      "end_exclusive": "00128770",
+      "words": 396,
+      "span_sha256": "2dd893daace6c22f229f3a6daeae1a42c139caf96429ee536cb27d489c78b7bd",
+      "listing_sha256": "34dbd2cc155db450c23d0f478a625a6027c907e492e3922ac3faffaa09866475",
+      "meta_sha256": "a60e4cfc3ea3ca664e3424680dda3b046dff94f8d3e72b75c2c7b47bac9f3865",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00128178",
+          "delay_pc": "0012817c",
+          "delay_listed": true,
+          "delay_original_hex": "2da00002"
+        },
+        {
+          "pc": "00128194",
+          "delay_pc": "00128198",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0012819c",
+          "delay_pc": "001281a0",
+          "delay_listed": true,
+          "delay_original_hex": "02000424"
+        },
+        {
+          "pc": "001281a8",
+          "delay_pc": "001281ac",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001281b4",
+          "delay_pc": "001281b8",
+          "delay_listed": true,
+          "delay_original_hex": "0c002526"
+        },
+        {
+          "pc": "001281c0",
+          "delay_pc": "001281c4",
+          "delay_listed": true,
+          "delay_original_hex": "2d284002"
+        },
+        {
+          "pc": "001281c8",
+          "delay_pc": "001281cc",
+          "delay_listed": true,
+          "delay_original_hex": "02004392"
+        },
+        {
+          "pc": "001281d0",
+          "delay_pc": "001281d4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001281dc",
+          "delay_pc": "001281e0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001281f0",
+          "delay_pc": "001281f4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128200",
+          "delay_pc": "00128204",
+          "delay_listed": true,
+          "delay_original_hex": "100082ac"
+        },
+        {
+          "pc": "00128208",
+          "delay_pc": "0012820c",
+          "delay_listed": true,
+          "delay_original_hex": "2d204002"
+        },
+        {
+          "pc": "00128218",
+          "delay_pc": "0012821c",
+          "delay_listed": true,
+          "delay_original_hex": "0000828c"
+        },
+        {
+          "pc": "00128220",
+          "delay_pc": "00128224",
+          "delay_listed": true,
+          "delay_original_hex": "0200612a"
+        },
+        {
+          "pc": "00128230",
+          "delay_pc": "00128234",
+          "delay_listed": true,
+          "delay_original_hex": "049f828f"
+        },
+        {
+          "pc": "0012823c",
+          "delay_pc": "00128240",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128250",
+          "delay_pc": "00128254",
+          "delay_listed": true,
+          "delay_original_hex": "2d200000"
+        },
+        {
+          "pc": "00128260",
+          "delay_pc": "00128264",
+          "delay_listed": true,
+          "delay_original_hex": "2d200000"
+        },
+        {
+          "pc": "00128268",
+          "delay_pc": "0012826c",
+          "delay_listed": true,
+          "delay_original_hex": "0c0040ae"
+        },
+        {
+          "pc": "00128274",
+          "delay_pc": "00128278",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128280",
+          "delay_pc": "00128284",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128290",
+          "delay_pc": "00128294",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001282a0",
+          "delay_pc": "001282a4",
+          "delay_listed": true,
+          "delay_original_hex": "2400138e"
+        },
+        {
+          "pc": "001282a8",
+          "delay_pc": "001282ac",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001282b4",
+          "delay_pc": "001282b8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001282c0",
+          "delay_pc": "001282c4",
+          "delay_listed": true,
+          "delay_original_hex": "2d286002"
+        },
+        {
+          "pc": "001282cc",
+          "delay_pc": "001282d0",
+          "delay_listed": true,
+          "delay_original_hex": "80000424"
+        },
+        {
+          "pc": "001282d4",
+          "delay_pc": "001282d8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001282e0",
+          "delay_pc": "001282e4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001282ec",
+          "delay_pc": "001282f0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001282f8",
+          "delay_pc": "001282fc",
+          "delay_listed": true,
+          "delay_original_hex": "2d286002"
+        },
+        {
+          "pc": "00128304",
+          "delay_pc": "00128308",
+          "delay_listed": true,
+          "delay_original_hex": "0c002526"
+        },
+        {
+          "pc": "00128310",
+          "delay_pc": "00128314",
+          "delay_listed": true,
+          "delay_original_hex": "2d204002"
+        },
+        {
+          "pc": "0012831c",
+          "delay_pc": "00128320",
+          "delay_listed": true,
+          "delay_original_hex": "2d284002"
+        },
+        {
+          "pc": "00128340",
+          "delay_pc": "00128344",
+          "delay_listed": true,
+          "delay_original_hex": "0c0082a2"
+        },
+        {
+          "pc": "00128360",
+          "delay_pc": "00128364",
+          "delay_listed": true,
+          "delay_original_hex": "c80080e6"
+        },
+        {
+          "pc": "00128368",
+          "delay_pc": "0012836c",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "00128370",
+          "delay_pc": "00128374",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128378",
+          "delay_pc": "0012837c",
+          "delay_listed": true,
+          "delay_original_hex": "2400138e"
+        },
+        {
+          "pc": "00128380",
+          "delay_pc": "00128384",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0012838c",
+          "delay_pc": "00128390",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128398",
+          "delay_pc": "0012839c",
+          "delay_listed": true,
+          "delay_original_hex": "2d286002"
+        },
+        {
+          "pc": "001283a4",
+          "delay_pc": "001283a8",
+          "delay_listed": true,
+          "delay_original_hex": "80000424"
+        },
+        {
+          "pc": "001283ac",
+          "delay_pc": "001283b0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001283b8",
+          "delay_pc": "001283bc",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001283c4",
+          "delay_pc": "001283c8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001283d0",
+          "delay_pc": "001283d4",
+          "delay_listed": true,
+          "delay_original_hex": "2d286002"
+        },
+        {
+          "pc": "001283dc",
+          "delay_pc": "001283e0",
+          "delay_listed": true,
+          "delay_original_hex": "0c002526"
+        },
+        {
+          "pc": "001283e8",
+          "delay_pc": "001283ec",
+          "delay_listed": true,
+          "delay_original_hex": "2d204002"
+        },
+        {
+          "pc": "001283f4",
+          "delay_pc": "001283f8",
+          "delay_listed": true,
+          "delay_original_hex": "2d284002"
+        },
+        {
+          "pc": "00128418",
+          "delay_pc": "0012841c",
+          "delay_listed": true,
+          "delay_original_hex": "0c0082a2"
+        },
+        {
+          "pc": "00128438",
+          "delay_pc": "0012843c",
+          "delay_listed": true,
+          "delay_original_hex": "c80080e6"
+        },
+        {
+          "pc": "00128440",
+          "delay_pc": "00128444",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "00128448",
+          "delay_pc": "0012844c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128454",
+          "delay_pc": "00128458",
+          "delay_listed": true,
+          "delay_original_hex": "249f8227"
+        },
+        {
+          "pc": "0012845c",
+          "delay_pc": "00128460",
+          "delay_listed": true,
+          "delay_original_hex": "08201224"
+        },
+        {
+          "pc": "00128464",
+          "delay_pc": "00128468",
+          "delay_listed": true,
+          "delay_original_hex": "2c9f8227"
+        },
+        {
+          "pc": "00128470",
+          "delay_pc": "00128474",
+          "delay_listed": true,
+          "delay_original_hex": "01000224"
+        },
+        {
+          "pc": "00128478",
+          "delay_pc": "0012847c",
+          "delay_listed": true,
+          "delay_original_hex": "05201224"
+        },
+        {
+          "pc": "00128484",
+          "delay_pc": "00128488",
+          "delay_listed": true,
+          "delay_original_hex": "109e82af"
+        },
+        {
+          "pc": "0012848c",
+          "delay_pc": "00128490",
+          "delay_listed": true,
+          "delay_original_hex": "02201224"
+        },
+        {
+          "pc": "00128498",
+          "delay_pc": "0012849c",
+          "delay_listed": true,
+          "delay_original_hex": "2400138e"
+        },
+        {
+          "pc": "001284a0",
+          "delay_pc": "001284a4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001284ac",
+          "delay_pc": "001284b0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001284b8",
+          "delay_pc": "001284bc",
+          "delay_listed": true,
+          "delay_original_hex": "2d286002"
+        },
+        {
+          "pc": "001284c4",
+          "delay_pc": "001284c8",
+          "delay_listed": true,
+          "delay_original_hex": "01000424"
+        },
+        {
+          "pc": "001284cc",
+          "delay_pc": "001284d0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001284d8",
+          "delay_pc": "001284dc",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001284e4",
+          "delay_pc": "001284e8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001284f0",
+          "delay_pc": "001284f4",
+          "delay_listed": true,
+          "delay_original_hex": "2d286002"
+        },
+        {
+          "pc": "001284fc",
+          "delay_pc": "00128500",
+          "delay_listed": true,
+          "delay_original_hex": "0c002526"
+        },
+        {
+          "pc": "00128508",
+          "delay_pc": "0012850c",
+          "delay_listed": true,
+          "delay_original_hex": "2d284002"
+        },
+        {
+          "pc": "00128544",
+          "delay_pc": "00128548",
+          "delay_listed": true,
+          "delay_original_hex": "0c0082a2"
+        },
+        {
+          "pc": "00128564",
+          "delay_pc": "00128568",
+          "delay_listed": true,
+          "delay_original_hex": "f80080e6"
+        },
+        {
+          "pc": "0012856c",
+          "delay_pc": "00128570",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "00128574",
+          "delay_pc": "00128578",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128580",
+          "delay_pc": "00128584",
+          "delay_listed": true,
+          "delay_original_hex": "2d282002"
+        },
+        {
+          "pc": "0012858c",
+          "delay_pc": "00128590",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128594",
+          "delay_pc": "00128598",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001285a0",
+          "delay_pc": "001285a4",
+          "delay_listed": true,
+          "delay_original_hex": "2d282002"
+        },
+        {
+          "pc": "001285ac",
+          "delay_pc": "001285b0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001285b4",
+          "delay_pc": "001285b8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001285bc",
+          "delay_pc": "001285c0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001285c4",
+          "delay_pc": "001285c8",
+          "delay_listed": true,
+          "delay_original_hex": "2da00000"
+        },
+        {
+          "pc": "001285d0",
+          "delay_pc": "001285d4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001285e0",
+          "delay_pc": "001285e4",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "001285ec",
+          "delay_pc": "001285f0",
+          "delay_listed": true,
+          "delay_original_hex": "2d108002"
+        },
+        {
+          "pc": "001285f4",
+          "delay_pc": "001285f8",
+          "delay_listed": true,
+          "delay_original_hex": "2d206002"
+        },
+        {
+          "pc": "001285fc",
+          "delay_pc": "00128600",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128618",
+          "delay_pc": "0012861c",
+          "delay_listed": true,
+          "delay_original_hex": "2d204002"
+        },
+        {
+          "pc": "0012862c",
+          "delay_pc": "00128630",
+          "delay_listed": true,
+          "delay_original_hex": "7c00a827"
+        },
+        {
+          "pc": "00128638",
+          "delay_pc": "0012863c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0012865c",
+          "delay_pc": "00128660",
+          "delay_listed": true,
+          "delay_original_hex": "dc0022ae"
+        },
+        {
+          "pc": "00128668",
+          "delay_pc": "0012866c",
+          "delay_listed": true,
+          "delay_original_hex": "2d280000"
+        },
+        {
+          "pc": "00128674",
+          "delay_pc": "00128678",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0012868c",
+          "delay_pc": "00128690",
+          "delay_listed": true,
+          "delay_original_hex": "7c00a28f"
+        },
+        {
+          "pc": "001286a4",
+          "delay_pc": "001286a8",
+          "delay_listed": true,
+          "delay_original_hex": "100043ac"
+        },
+        {
+          "pc": "001286bc",
+          "delay_pc": "001286c0",
+          "delay_listed": true,
+          "delay_original_hex": "2c008526"
+        },
+        {
+          "pc": "001286c8",
+          "delay_pc": "001286cc",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001286d4",
+          "delay_pc": "001286d8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001286e0",
+          "delay_pc": "001286e4",
+          "delay_listed": true,
+          "delay_original_hex": "2d200002"
+        },
+        {
+          "pc": "001286e8",
+          "delay_pc": "001286ec",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001286f0",
+          "delay_pc": "001286f4",
+          "delay_listed": true,
+          "delay_original_hex": "2d204002"
+        },
+        {
+          "pc": "001286fc",
+          "delay_pc": "00128700",
+          "delay_listed": true,
+          "delay_original_hex": "2c008526"
+        },
+        {
+          "pc": "00128704",
+          "delay_pc": "00128708",
+          "delay_listed": true,
+          "delay_original_hex": "0c0000ae"
+        },
+        {
+          "pc": "00128714",
+          "delay_pc": "00128718",
+          "delay_listed": true,
+          "delay_original_hex": "100002ae"
+        },
+        {
+          "pc": "0012871c",
+          "delay_pc": "00128720",
+          "delay_listed": true,
+          "delay_original_hex": "100000ae"
+        },
+        {
+          "pc": "00128724",
+          "delay_pc": "00128728",
+          "delay_listed": true,
+          "delay_original_hex": "2d288002"
+        },
+        {
+          "pc": "0012872c",
+          "delay_pc": "00128730",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128734",
+          "delay_pc": "00128738",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "00128740",
+          "delay_pc": "00128744",
+          "delay_listed": true,
+          "delay_original_hex": "809e8527"
+        },
+        {
+          "pc": "00128768",
+          "delay_pc": "0012876c",
+          "delay_listed": true,
+          "delay_original_hex": "8000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "0013c540",
+      "start": "0013c540",
+      "end_exclusive": "0013c9f8",
+      "words": 302,
+      "span_sha256": "d34417c88c8bb9913b0dd1e8782306dd9267d6a9c596fb93f4b3d2dfc0d7cebf",
+      "listing_sha256": "5b457f728f5b749cf44d9ca18f2cc303add0fb4eeba1ea1dd13248fa6fb1c506",
+      "meta_sha256": "a7aab3a16e3a019952c26e2144ed300336321407742cf834d113525961369626",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0013c564",
+          "delay_pc": "0013c568",
+          "delay_listed": true,
+          "delay_original_hex": "0000b07f"
+        },
+        {
+          "pc": "0013c578",
+          "delay_pc": "0013c57c",
+          "delay_listed": true,
+          "delay_original_hex": "2d888000"
+        },
+        {
+          "pc": "0013c588",
+          "delay_pc": "0013c58c",
+          "delay_listed": true,
+          "delay_original_hex": "f0b48424"
+        },
+        {
+          "pc": "0013c59c",
+          "delay_pc": "0013c5a0",
+          "delay_listed": true,
+          "delay_original_hex": "a49d80c7"
+        },
+        {
+          "pc": "0013c5a8",
+          "delay_pc": "0013c5ac",
+          "delay_listed": true,
+          "delay_original_hex": "389f83af"
+        },
+        {
+          "pc": "0013c5c0",
+          "delay_pc": "0013c5c4",
+          "delay_listed": true,
+          "delay_original_hex": "2800308e"
+        },
+        {
+          "pc": "0013c5f4",
+          "delay_pc": "0013c5f8",
+          "delay_listed": true,
+          "delay_original_hex": "0c002692"
+        },
+        {
+          "pc": "0013c604",
+          "delay_pc": "0013c608",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c614",
+          "delay_pc": "0013c618",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c624",
+          "delay_pc": "0013c628",
+          "delay_listed": true,
+          "delay_original_hex": "0d002392"
+        },
+        {
+          "pc": "0013c6f4",
+          "delay_pc": "0013c6f8",
+          "delay_listed": true,
+          "delay_original_hex": "f80020e6"
+        },
+        {
+          "pc": "0013c70c",
+          "delay_pc": "0013c710",
+          "delay_listed": true,
+          "delay_original_hex": "0c002592"
+        },
+        {
+          "pc": "0013c718",
+          "delay_pc": "0013c71c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c72c",
+          "delay_pc": "0013c730",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c73c",
+          "delay_pc": "0013c740",
+          "delay_listed": true,
+          "delay_original_hex": "00cba524"
+        },
+        {
+          "pc": "0013c750",
+          "delay_pc": "0013c754",
+          "delay_listed": true,
+          "delay_original_hex": "0c002392"
+        },
+        {
+          "pc": "0013c794",
+          "delay_pc": "0013c798",
+          "delay_listed": true,
+          "delay_original_hex": "0f002392"
+        },
+        {
+          "pc": "0013c7c8",
+          "delay_pc": "0013c7cc",
+          "delay_listed": true,
+          "delay_original_hex": "0c002492"
+        },
+        {
+          "pc": "0013c7d8",
+          "delay_pc": "0013c7dc",
+          "delay_listed": true,
+          "delay_original_hex": "2d300002"
+        },
+        {
+          "pc": "0013c7f4",
+          "delay_pc": "0013c7f8",
+          "delay_listed": true,
+          "delay_original_hex": "01001224"
+        },
+        {
+          "pc": "0013c804",
+          "delay_pc": "0013c808",
+          "delay_listed": true,
+          "delay_original_hex": "0c002592"
+        },
+        {
+          "pc": "0013c814",
+          "delay_pc": "0013c818",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c820",
+          "delay_pc": "0013c824",
+          "delay_listed": true,
+          "delay_original_hex": "0c002392"
+        },
+        {
+          "pc": "0013c868",
+          "delay_pc": "0013c86c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c878",
+          "delay_pc": "0013c87c",
+          "delay_listed": true,
+          "delay_original_hex": "10012626"
+        },
+        {
+          "pc": "0013c884",
+          "delay_pc": "0013c888",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c8ac",
+          "delay_pc": "0013c8b0",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c8b4",
+          "delay_pc": "0013c8b8",
+          "delay_listed": true,
+          "delay_original_hex": "2400248e"
+        },
+        {
+          "pc": "0013c8c8",
+          "delay_pc": "0013c8cc",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c8d8",
+          "delay_pc": "0013c8dc",
+          "delay_listed": true,
+          "delay_original_hex": "01001324"
+        },
+        {
+          "pc": "0013c8f4",
+          "delay_pc": "0013c8f8",
+          "delay_listed": true,
+          "delay_original_hex": "10008426"
+        },
+        {
+          "pc": "0013c8fc",
+          "delay_pc": "0013c900",
+          "delay_listed": true,
+          "delay_original_hex": "2d208002"
+        },
+        {
+          "pc": "0013c910",
+          "delay_pc": "0013c914",
+          "delay_listed": true,
+          "delay_original_hex": "04005226"
+        },
+        {
+          "pc": "0013c91c",
+          "delay_pc": "0013c920",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c924",
+          "delay_pc": "0013c928",
+          "delay_listed": true,
+          "delay_original_hex": "94002426"
+        },
+        {
+          "pc": "0013c92c",
+          "delay_pc": "0013c930",
+          "delay_listed": true,
+          "delay_original_hex": "2d180000"
+        },
+        {
+          "pc": "0013c934",
+          "delay_pc": "0013c938",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c940",
+          "delay_pc": "0013c944",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c94c",
+          "delay_pc": "0013c950",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "0013c96c",
+          "delay_pc": "0013c970",
+          "delay_listed": true,
+          "delay_original_hex": "2d20c002"
+        },
+        {
+          "pc": "0013c97c",
+          "delay_pc": "0013c980",
+          "delay_listed": true,
+          "delay_original_hex": "01001424"
+        },
+        {
+          "pc": "0013c9a4",
+          "delay_pc": "0013c9a8",
+          "delay_listed": true,
+          "delay_original_hex": "2d204002"
+        },
+        {
+          "pc": "0013c9b4",
+          "delay_pc": "0013c9b8",
+          "delay_listed": true,
+          "delay_original_hex": "40000624"
+        },
+        {
+          "pc": "0013c9c8",
+          "delay_pc": "0013c9cc",
+          "delay_listed": true,
+          "delay_original_hex": "0400b526"
+        },
+        {
+          "pc": "0013c9f0",
+          "delay_pc": "0013c9f4",
+          "delay_listed": true,
+          "delay_original_hex": "9000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "00157c10",
+      "start": "00157c10",
+      "end_exclusive": "00157d24",
+      "words": 69,
+      "span_sha256": "06294f255afcb52c26aba6dbe828654b7a2c26e45f1672bda3d1c49abd5e90d3",
+      "listing_sha256": "f7a5874d25804bc71773b6c7ab73a3e4071632110cab75d2aee0e3de5782f9bd",
+      "meta_sha256": "8fe3dae0682c3cadca273e7329537b8e97264b36e6c75aec05cebaf90790dc9b",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00157c30",
+          "delay_pc": "00157c34",
+          "delay_listed": true,
+          "delay_original_hex": "4400a427"
+        },
+        {
+          "pc": "00157c40",
+          "delay_pc": "00157c44",
+          "delay_listed": true,
+          "delay_original_hex": "3800a527"
+        },
+        {
+          "pc": "00157c50",
+          "delay_pc": "00157c54",
+          "delay_listed": true,
+          "delay_original_hex": "4800a527"
+        },
+        {
+          "pc": "00157d1c",
+          "delay_pc": "00157d20",
+          "delay_listed": true,
+          "delay_original_hex": "5000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "001a7100",
+      "start": "001a7100",
+      "end_exclusive": "001a71cc",
+      "words": 51,
+      "span_sha256": "e51822c6598c01a5cb8e6c18fa16ab39d7399ccc315b8b3a9892a775a993f050",
+      "listing_sha256": "b744bfefb4f75b628f99c0cfd76e8cf141513922b7d54bfd657d167f2be872a9",
+      "meta_sha256": "fdc274ed4f2887140536385ac7b74f59bca28c119638e6ea156ac7a71ece1af2",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "001a71c4",
+          "delay_pc": "001a71c8",
+          "delay_listed": true,
+          "delay_original_hex": "c0368424"
+        }
+      ]
+    },
+    {
+      "entry": "001a71d0",
+      "start": "001a71d0",
+      "end_exclusive": "001a7234",
+      "words": 25,
+      "span_sha256": "7ddf0de0876d4ee2c3c3dfa3913dbc801cfe48ae13e9be788f27efba3aa9862e",
+      "listing_sha256": "2605435d6c8895efc23c1491754badcaecb87d053a0fe282dd19f2b6f8fe37a0",
+      "meta_sha256": "62d1cf1d3640eec707c5547c2e01476d3e4c51f8bdd86274b4fb91e79b35d304",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "001a71fc",
+          "delay_pc": "001a7200",
+          "delay_listed": true,
+          "delay_original_hex": "0000648c"
+        },
+        {
+          "pc": "001a7208",
+          "delay_pc": "001a720c",
+          "delay_listed": true,
+          "delay_original_hex": "2d200002"
+        },
+        {
+          "pc": "001a7210",
+          "delay_pc": "001a7214",
+          "delay_listed": true,
+          "delay_original_hex": "2d100000"
+        },
+        {
+          "pc": "001a7218",
+          "delay_pc": "001a721c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001a722c",
+          "delay_pc": "001a7230",
+          "delay_listed": true,
+          "delay_original_hex": "2000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "001a7510",
+      "start": "001a7510",
+      "end_exclusive": "001a7578",
+      "words": 26,
+      "span_sha256": "624ddc6f40f31d001aa72a3b386aa2ce2754f08918b32646261f254348ac5906",
+      "listing_sha256": "d354a1ab94ca9c29117eb6a1a15ae7d955a6539ae9d461b488d788da5246b90d",
+      "meta_sha256": "4adb392a9e9ff95865e4742b08a0ff6cb159b16f809c87cb3dc8ef126ceb43e9",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "001a751c",
+          "delay_pc": "001a7520",
+          "delay_listed": true,
+          "delay_original_hex": "a000838c"
+        },
+        {
+          "pc": "001a7570",
+          "delay_pc": "001a7574",
+          "delay_listed": true,
+          "delay_original_hex": "030083a0"
+        }
+      ]
+    },
+    {
+      "entry": "001a7580",
+      "start": "001a7580",
+      "end_exclusive": "001a75c0",
+      "words": 16,
+      "span_sha256": "0df5ab17b171f837a305d8ff49f8ab7758cec3975a3828933fbfa3525e2d325b",
+      "listing_sha256": "402ec3fc7efa2e566467fc04dd2dc48f0f5fcd247907cc9bc0bddf940bf1c633",
+      "meta_sha256": "7fed2db89b154fc7d4b53166dc1a0d2eead90e91d68a0abfdb5d8ee1cead6691",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "001a759c",
+          "delay_pc": "001a75a0",
+          "delay_listed": true,
+          "delay_original_hex": "50000226"
+        },
+        {
+          "pc": "001a75a4",
+          "delay_pc": "001a75a8",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001a75b8",
+          "delay_pc": "001a75bc",
+          "delay_listed": true,
+          "delay_original_hex": "2000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "001a90b0",
+      "start": "001a90b0",
+      "end_exclusive": "001a91f4",
+      "words": 81,
+      "span_sha256": "a50b5324d63f8ac53180027746bf87aa724579b6a0223974f8b093a20813fb92",
+      "listing_sha256": "ce5fa46abb297af9046502d3cfecb03cc5bdf99ba78da975bfbe8ac9270cdd0d",
+      "meta_sha256": "520098bf0cb0ab6021686d8d79c5d7330754e3f3a4eab058f5ca29520c9a531a",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "001a90d4",
+          "delay_pc": "001a90d8",
+          "delay_listed": true,
+          "delay_original_hex": "2da08000"
+        },
+        {
+          "pc": "001a9100",
+          "delay_pc": "001a9104",
+          "delay_listed": true,
+          "delay_original_hex": "0800c624"
+        },
+        {
+          "pc": "001a910c",
+          "delay_pc": "001a9110",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001a9120",
+          "delay_pc": "001a9124",
+          "delay_listed": true,
+          "delay_original_hex": "03007026"
+        },
+        {
+          "pc": "001a912c",
+          "delay_pc": "001a9130",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001a9158",
+          "delay_pc": "001a915c",
+          "delay_listed": true,
+          "delay_original_hex": "0800a524"
+        },
+        {
+          "pc": "001a9170",
+          "delay_pc": "001a9174",
+          "delay_listed": true,
+          "delay_original_hex": "50004724"
+        },
+        {
+          "pc": "001a9178",
+          "delay_pc": "001a917c",
+          "delay_listed": true,
+          "delay_original_hex": "50006426"
+        },
+        {
+          "pc": "001a9180",
+          "delay_pc": "001a9184",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001a9194",
+          "delay_pc": "001a9198",
+          "delay_listed": true,
+          "delay_original_hex": "50004624"
+        },
+        {
+          "pc": "001a91b4",
+          "delay_pc": "001a91b8",
+          "delay_listed": true,
+          "delay_original_hex": "2d284002"
+        },
+        {
+          "pc": "001a91c0",
+          "delay_pc": "001a91c4",
+          "delay_listed": true,
+          "delay_original_hex": "03006392"
+        },
+        {
+          "pc": "001a91ec",
+          "delay_pc": "001a91f0",
+          "delay_listed": true,
+          "delay_original_hex": "6000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "001d2670",
+      "start": "001d2670",
+      "end_exclusive": "001d2b40",
+      "words": 308,
+      "span_sha256": "d9a8a00fbfcb7970bbf15762f164252a6304f27cbbe6e8b13bb8d595d6885ca4",
+      "listing_sha256": "fa9f3984e801a719e1408039c8c9d5610c6c7620f408aaa9ab013aa7ba93bdd7",
+      "meta_sha256": "60c24dfae85c28d29a0f3bc31180f8f2e5082052c4731bd1b2a3b8b10ef1e305",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "001d2698",
+          "delay_pc": "001d269c",
+          "delay_listed": true,
+          "delay_original_hex": "18001126"
+        },
+        {
+          "pc": "001d26a0",
+          "delay_pc": "001d26a4",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001d26a8",
+          "delay_pc": "001d26ac",
+          "delay_listed": true,
+          "delay_original_hex": "74a6858f"
+        },
+        {
+          "pc": "001d27e0",
+          "delay_pc": "001d27e4",
+          "delay_listed": true,
+          "delay_original_hex": "74a683af"
+        },
+        {
+          "pc": "001d28f8",
+          "delay_pc": "001d28fc",
+          "delay_listed": true,
+          "delay_original_hex": "2d200000"
+        },
+        {
+          "pc": "001d2900",
+          "delay_pc": "001d2904",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001d290c",
+          "delay_pc": "001d2910",
+          "delay_listed": true,
+          "delay_original_hex": "30004424"
+        },
+        {
+          "pc": "001d2940",
+          "delay_pc": "001d2944",
+          "delay_listed": true,
+          "delay_original_hex": "0c00b2ac"
+        },
+        {
+          "pc": "001d294c",
+          "delay_pc": "001d2950",
+          "delay_listed": true,
+          "delay_original_hex": "74a6868f"
+        },
+        {
+          "pc": "001d2958",
+          "delay_pc": "001d295c",
+          "delay_listed": true,
+          "delay_original_hex": "00000000"
+        },
+        {
+          "pc": "001d2964",
+          "delay_pc": "001d2968",
+          "delay_listed": true,
+          "delay_original_hex": "74a6858f"
+        },
+        {
+          "pc": "001d2970",
+          "delay_pc": "001d2974",
+          "delay_listed": true,
+          "delay_original_hex": "74a6848f"
+        },
+        {
+          "pc": "001d297c",
+          "delay_pc": "001d2980",
+          "delay_listed": true,
+          "delay_original_hex": "74a6858f"
+        },
+        {
+          "pc": "001d2984",
+          "delay_pc": "001d2988",
+          "delay_listed": true,
+          "delay_original_hex": "3000bfdf"
+        },
+        {
+          "pc": "001d29e8",
+          "delay_pc": "001d29ec",
+          "delay_listed": true,
+          "delay_original_hex": "70a683af"
+        },
+        {
+          "pc": "001d2a00",
+          "delay_pc": "001d2a04",
+          "delay_listed": true,
+          "delay_original_hex": "70a683af"
+        },
+        {
+          "pc": "001d2a68",
+          "delay_pc": "001d2a6c",
+          "delay_listed": true,
+          "delay_original_hex": "70a683af"
+        },
+        {
+          "pc": "001d2b38",
+          "delay_pc": "001d2b3c",
+          "delay_listed": true,
+          "delay_original_hex": "4000bd27"
+        }
+      ]
+    },
+    {
+      "entry": "0026dd20",
+      "start": "0026dd20",
+      "end_exclusive": "0026de50",
+      "words": 76,
+      "span_sha256": "8d0bbb000a1466edfbd296a78ee7561cec25f014e47b7154a929173ef2ef47b1",
+      "listing_sha256": "bbc44d42d8091e11b311a5cdd84af9ca06f6e7b8915bb0502bc1fcfb36f64b0c",
+      "meta_sha256": "0e424be72b0e54fe8bf74d76d90275e20719b4ea1073f5cf354d38546e67fd03",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0026dd4c",
+          "delay_pc": "0026dd50",
+          "delay_listed": true,
+          "delay_original_hex": "be430800"
+        },
+        {
+          "pc": "0026dd68",
+          "delay_pc": "0026dd6c",
+          "delay_listed": true,
+          "delay_original_hex": "40300700"
+        },
+        {
+          "pc": "0026dd7c",
+          "delay_pc": "0026dd80",
+          "delay_listed": true,
+          "delay_original_hex": "02620046"
+        },
+        {
+          "pc": "0026de38",
+          "delay_pc": "0026de3c",
+          "delay_listed": true,
+          "delay_original_hex": "40100146"
+        },
+        {
+          "pc": "0026de48",
+          "delay_pc": "0026de4c",
+          "delay_listed": true,
+          "delay_original_hex": "000081e4"
+        }
+      ]
+    }
+  ],
+  "reused_source_pins": {
+    "meta_001a7580.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\meta_001a7580.json",
+      "sha256": "7fed2db89b154fc7d4b53166dc1a0d2eead90e91d68a0abfdb5d8ee1cead6691"
+    },
+    "ins_001a7580.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\ins_001a7580.json",
+      "sha256": "402ec3fc7efa2e566467fc04dd2dc48f0f5fcd247907cc9bc0bddf940bf1c633"
+    },
+    "meta_001d2670.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\meta_001d2670.json",
+      "sha256": "60c24dfae85c28d29a0f3bc31180f8f2e5082052c4731bd1b2a3b8b10ef1e305"
+    },
+    "ins_001d2670.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\ins_001d2670.json",
+      "sha256": "fa9f3984e801a719e1408039c8c9d5610c6c7620f408aaa9ab013aa7ba93bdd7"
+    },
+    "meta_0013c540.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\meta_0013c540.json",
+      "sha256": "a7aab3a16e3a019952c26e2144ed300336321407742cf834d113525961369626"
+    },
+    "ins_0013c540.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\ins_0013c540.json",
+      "sha256": "5b457f728f5b749cf44d9ca18f2cc303add0fb4eeba1ea1dd13248fa6fb1c506"
+    },
+    "meta_00157c10.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\meta_00157c10.json",
+      "sha256": "8fe3dae0682c3cadca273e7329537b8e97264b36e6c75aec05cebaf90790dc9b"
+    },
+    "ins_00157c10.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\ins_00157c10.json",
+      "sha256": "f7a5874d25804bc71773b6c7ab73a3e4071632110cab75d2aee0e3de5782f9bd"
+    },
+    "meta_0026dd20.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\meta_0026dd20.json",
+      "sha256": "0e424be72b0e54fe8bf74d76d90275e20719b4ea1073f5cf354d38546e67fd03"
+    },
+    "ins_0026dd20.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\ins_0026dd20.json",
+      "sha256": "bbc44d42d8091e11b311a5cdd84af9ca06f6e7b8915bb0502bc1fcfb36f64b0c"
+    },
+    "meta_00128140.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\meta_00128140.json",
+      "sha256": "a60e4cfc3ea3ca664e3424680dda3b046dff94f8d3e72b75c2c7b47bac9f3865"
+    },
+    "ins_00128140.json": {
+      "source": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\ins_00128140.json",
+      "sha256": "34dbd2cc155db450c23d0f478a625a6027c907e492e3922ac3faffaa09866475"
+    }
+  },
+  "total_bodies": 10,
+  "listed_words": 1350,
+  "omitted_span_words": 0,
+  "missing_listed_delays": 0
+}

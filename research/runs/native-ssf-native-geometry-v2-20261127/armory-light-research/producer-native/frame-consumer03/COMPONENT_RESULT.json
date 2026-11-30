@@ -1,0 +1,53 @@
+{
+  "status": "EXPLICIT_BOUNDED_NATIVE_FRAME_COMPONENT_AUTHORED_AND_DIRECTLY_VERIFIED",
+  "canonical_created_files": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_directional_light_frame.hpp": "1dad017a61e7a5937c6d4bb8c133312a1687d01f972e6ecdbba8196210ef099d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_directional_light_frame.cpp": "8f92e9bbb88a92134d9749fb990884c4ba569af7e87ec0bd54cf146494cf2743",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_directional_light_frame.cpp": "11980b98b48289fc2f899dc5a11bc7c95b8083ec066828317f0572bf521506be"
+  },
+  "canonical_unit_checks": 362,
+  "source_plants": 5,
+  "all_compile_exit_zero": true,
+  "baseline_exit_zero": true,
+  "all_plants_exit_one_expected_assertion": true,
+  "projected_saved_AT_matches": 18,
+  "fixed_source_initial_Euler_matches": 12,
+  "authenticated_states": 6,
+  "unique_normalized_input_triples": 6,
+  "unique_fixed_initial_input_triples": 2,
+  "private_original_candidate_unchanged": true,
+  "source_evidence_bodies": 10,
+  "source_original_words": 1350,
+  "source_span_gaps": 0,
+  "source_missing_delays": 0,
+  "key_artifacts": {
+    "FRAME_INPUT_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\FRAME_INPUT_CONTRACT.json",
+      "sha256": "db3fd4d125a1e2982de0fad5e4f02d04f84009aec1121b5b0892333065e0c6fb"
+    },
+    "INTEGER_FINITE_POLICY_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\INTEGER_FINITE_POLICY_CONTRACT.json",
+      "sha256": "0d6b532781c33c4d387ec251d7d12cc0d492eeecf14a8ad337789b4cdcfe6d2f"
+    },
+    "SAVED_ROOT_FRAME_COMPARISON.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\SAVED_ROOT_FRAME_COMPARISON.json",
+      "sha256": "af5a046b4eb6544362d37a7a3458be13308acb2dd434870751bf095a40a1312d"
+    },
+    "NATIVE_INTEGER_CANDIDATE_RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\NATIVE_INTEGER_CANDIDATE_RESULT.json",
+      "sha256": "3152019b60196c1c41e7d4a072c7a2e4177074a1fdb2c8d7fbca68f4ddb0af09"
+    },
+    "CANONICAL_FRAME_TEST_RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\frame-consumer03\\CANONICAL_FRAME_TEST_RESULT.json",
+      "sha256": "03e158a125f73c369770782f9505004e0877d6e0460bfdbd89318481f2e95150"
+    }
+  },
+  "portable_asset_sha256": "c8365d1faed8cacd86ca0ee92f810e2bff348e65bc452af2ae958d259ae7cf0c",
+  "frozen_light_source_unchanged": true,
+  "default_installation": false,
+  "CMake_or_docs_edits": false,
+  "original_execution_count": 0,
+  "general_hardware_equivalence": "OPEN",
+  "native_credit_added": 0,
+  "live_process_handles": []
+}

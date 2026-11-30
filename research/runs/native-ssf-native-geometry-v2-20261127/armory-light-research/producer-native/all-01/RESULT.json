@@ -1,0 +1,292 @@
+{
+  "status": "PASS",
+  "clients_passed": 28,
+  "clients_total": 28,
+  "seconds": 46.21350080000411,
+  "client_results": [
+    {
+      "target": "test_native_retail_renderer_allocator",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_allocator.exe",
+        "."
+      ],
+      "executable_sha256": "f3ebc00f33e5eaf5af5f82b8ceae879d10043c7b2f341790727a896a03879e63"
+    },
+    {
+      "target": "test_native_retail_renderer_core",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_core.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "executable_sha256": "e9cfd97b48a796d4257da78b666073b29e3bb42601f3e7f6392d680a36af8c8a"
+    },
+    {
+      "target": "test_native_retail_renderer_matrix",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_matrix.exe",
+        "."
+      ],
+      "executable_sha256": "1305a878f7164e58654b5657452fec66c3462bcde37e92e47e56edde9df6ba32"
+    },
+    {
+      "target": "test_native_retail_renderer_frames",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_frames.exe",
+        "."
+      ],
+      "executable_sha256": "7e9073de7a4f1393e5dc6346291241e20be7c7e93dc0761f827e099e37f5a474"
+    },
+    {
+      "target": "test_native_retail_renderer_streams",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_streams.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\all-01\\fixtures"
+      ],
+      "executable_sha256": "7064dc5e353487a21c0e9c3352873d124949110b5c5e1179fddef6343b0b0703"
+    },
+    {
+      "target": "test_native_retail_renderer_cameras",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_cameras.exe",
+        ".",
+        "research/runs/native-xbox-renderer-0405-20261122/depth-expected.tsv"
+      ],
+      "executable_sha256": "ff2c0d573a229d3c1787363533d32bcf84bd43243ba32ad5af010eaf3bd357f3"
+    },
+    {
+      "target": "test_native_retail_renderer_images",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_images.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\all-01\\fixtures",
+        "research/runs/native-xbox-renderer-0406-implementation-20261122/gamma-one-expected.json"
+      ],
+      "executable_sha256": "858c008486e7c25c70282865f7a6cc60cb85497f9715a3dbe814810f1d23e8b6"
+    },
+    {
+      "target": "test_native_retail_renderer_raster_registration",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_raster_registration.exe",
+        "."
+      ],
+      "executable_sha256": "23295d1965c7820522eef67be274370c198d7453ac30f576a7298624540287c9"
+    },
+    {
+      "target": "test_native_retail_renderer_rasters",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_rasters.exe"
+      ],
+      "executable_sha256": "e9719ef70745943f3b47f1e5fe4340a4078f24f96910a3aaff0241e8755d853c"
+    },
+    {
+      "target": "test_native_retail_renderer_textures",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_textures.exe"
+      ],
+      "executable_sha256": "3a9480add1f578b077a9e321bf4d0447d310a29113a9e0597a35d1d45152d398"
+    },
+    {
+      "target": "test_native_retail_renderer_texture_dictionaries",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_texture_dictionaries.exe"
+      ],
+      "executable_sha256": "5c23722d1e56b51807898fe47a5fce5296dddc8c00eadd1df544a1acf43a7680"
+    },
+    {
+      "target": "test_native_retail_renderer_world",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_world.exe"
+      ],
+      "executable_sha256": "3823be4ee6786f85df23d76f03da31851b2027a37b1d333703ecee0beeb08361"
+    },
+    {
+      "target": "test_native_retail_renderer_materials",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_materials.exe"
+      ],
+      "executable_sha256": "7ca7f8a26c41522412786c3804014e1f88b1c0ecf804f3f388f466521b1ffe83"
+    },
+    {
+      "target": "test_native_retail_renderer_geometry",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_renderer_geometry.exe"
+      ],
+      "executable_sha256": "c18b12a85904caeeb480631ab4dc29f9e9e02ab1c70a5462a98d5f43355c005f"
+    },
+    {
+      "target": "test_native_retail_display_movie_presentation",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_display_movie_presentation.exe"
+      ],
+      "executable_sha256": "c7f17b0a1cee6472215558265c108afeebf7bb3eb4ea3616242fd629cb00ddeb"
+    },
+    {
+      "target": "test_native_retail_first_scene_pipeline",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_first_scene_pipeline.exe"
+      ],
+      "executable_sha256": "5c906522d887d1f0789c9584510566113063f2561ec2948a237fdc2a04d9bc5d"
+    },
+    {
+      "target": "test_native_retail_archive",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_archive.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\all-01\\fixtures_archive"
+      ],
+      "executable_sha256": "2bc6ebb94694a62220d735ad585f7a41232a44633de8f367b291d836b8b73bd2"
+    },
+    {
+      "target": "test_native_retail_scene_archive",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_scene_archive.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\all-01\\fixtures_scene_archive"
+      ],
+      "executable_sha256": "a331449df197cab2098061b28261c82536bd36e8a365100c6ef0b1d770ea5011"
+    },
+    {
+      "target": "test_native_retail_archive_mode",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_archive_mode.exe",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\all-01\\fixtures_archive_mode"
+      ],
+      "executable_sha256": "eb72b95acd014c2102fb4e230862eb4c38e37cf243f8fa8455c60312bff8a838"
+    },
+    {
+      "target": "test_native_retail_hud_submission",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_hud_submission.exe",
+        "."
+      ],
+      "executable_sha256": "109bfbce7a2e27bc1ad70f84c704d09dc124a131c40b0ff91ee3e1d600b25f7b"
+    },
+    {
+      "target": "test_native_retail_ssf_bundle",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_ssf_bundle.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "executable_sha256": "b892c355d7d070bc9b65b7f334bef2bc251481af38885fbbb4a029a8388b9c08"
+    },
+    {
+      "target": "test_native_retail_ssf_texture",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_ssf_texture.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\mkda.pak"
+      ],
+      "executable_sha256": "99846abc6913610516db6cb4a962931b3eba892c4df252428aa3e65904c46fdb"
+    },
+    {
+      "target": "test_native_retail_ssf_scene",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_ssf_scene.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\all-01\\fixtures_ssf_scene"
+      ],
+      "executable_sha256": "482010a885c99b4db4a877a2ee26402b982dcae917b1d03f3ff3e9375738c838"
+    },
+    {
+      "target": "test_native_retail_ssf_animation",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_ssf_animation.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "executable_sha256": "cc92809303e418947f9789087a46633096f74fe39a7361390a84741aeb7acf79"
+    },
+    {
+      "target": "test_native_retail_mka_interpolation",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_mka_interpolation.exe"
+      ],
+      "executable_sha256": "6bddb552abf5376b7aa83eea6e8657c430be08d087c30a5cf530537da3a56251"
+    },
+    {
+      "target": "test_native_retail_mka_binding",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_mka_binding.exe"
+      ],
+      "executable_sha256": "761b270f43e3d68ea815a4abf888ad70c0c91319718ddda5e46419a5755b2163"
+    },
+    {
+      "target": "test_native_retail_mka_selectors",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_mka_selectors.exe"
+      ],
+      "executable_sha256": "f554e911f55887a1fa8212e8c833b36976963bb348eb351787643f8141701141"
+    },
+    {
+      "target": "test_native_retail_ssf_native_geometry",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\build\\test_native_retail_ssf_native_geometry.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\all-01\\fixtures_ssf_native_geometry"
+      ],
+      "executable_sha256": "1cc8f6a04f09879c12398927f506742a13b9d83a62a2c138579373117fe9a424"
+    }
+  ],
+  "source_commit": "c794e29091276449458964bfb93f65203f980ed8",
+  "tracked_status": "M AGENTS.md\n M HANDOFF.md\n M NATIVE_PORT_EXECUTION_CONTRACT.md\n M PORT_STATUS.md\n M README.md\n M ROADMAP.md\n M TASK_BOARD.md\n M cmake/native_game.cmake\n M research/runs/native-ssf-native-geometry-v2-20261127.json\n M runtime/include/mka/retail_armory_lighting.hpp\n M runtime/include/mka/retail_renderer_world.hpp\n M runtime/include/mka/retail_scene_archive.hpp\n M runtime/include/mka/retail_scene_owners.hpp\n M runtime/include/mka/retail_ssf_texture.hpp\n M runtime/src/native/retail_armory_lighting.cpp\n M runtime/src/native/retail_first_scene_continuations.cpp\n M runtime/src/native/retail_renderer_cameras.cpp\n M runtime/src/native/retail_renderer_world.cpp\n M runtime/src/native/retail_scene_archive.cpp\n M runtime/src/native/retail_ssf_texture.cpp\n M tests/test_retail_renderer_world.cpp\n M tools/research/verify_native_ssf_animation.py",
+  "phase": "all",
+  "source_manifest_sha256": "d5a1375799a050f62242d90cee6c6581c5d75f8db3c59b796901b505e4245539",
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "cache_sha256": "7e57038b100852bcdccaed9000600ef0504a79816e47ea57dd24b81ef6adfadb",
+  "runner_sha256": "8f480fa98bf6be0eea66493c06cbac83ac15621018441a5c80cca3ca25cd5af2",
+  "game_run": false,
+  "visible_window": false,
+  "audio_endpoint": false,
+  "acceptance": "OPEN"
+}
