@@ -1,0 +1,160 @@
+{
+  "status": "PASS_INDEPENDENT_READ_ONLY_RESULT_AUDIT",
+  "checked_unique_recorded_file_hashes": 3976,
+  "locked_input_pins": 3876,
+  "locked_input_bytes": 1181346717,
+  "commands": 46,
+  "unexpected_command_failures": 0,
+  "positive_count": 2,
+  "source_plant_count": 11,
+  "rows": [
+    {
+      "name": "positive_armory_light_inputs",
+      "compile_link_exit_codes": [
+        0,
+        0
+      ],
+      "run_exit": 0,
+      "ready": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "assertion": "SSF_ARMORY_LIT_GPU_PASS"
+    },
+    {
+      "name": "positive_armory_lit_gpu",
+      "compile_link_exit_codes": [
+        0,
+        0
+      ],
+      "run_exit": 0,
+      "ready": "SSF_ARMORY_LIT_GPU_READY",
+      "assertion": "SSF_ARMORY_LIT_GPU_PASS"
+    },
+    {
+      "name": "armory_normal_divisor_127",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "assertion": "Armory source negative directional dot"
+    },
+    {
+      "name": "armory_reverse_direction",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "assertion": "Armory source negative directional dot"
+    },
+    {
+      "name": "armory_drop_ambient",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "assertion": "Armory ambient coefficient and unlit partial alpha"
+    },
+    {
+      "name": "armory_drop_diffuse",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "assertion": "Armory source negative directional dot"
+    },
+    {
+      "name": "armory_prelit_255_instead_2",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "assertion": "Armory nonzero prelit and partial alpha use source double material"
+    },
+    {
+      "name": "armory_alpha_255_instead_2",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "assertion": "Armory nonzero prelit and partial alpha use source double material"
+    },
+    {
+      "name": "armory_clamp_255",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "assertion": "Armory common first-entry clamp applies to saturated prelit and alpha"
+    },
+    {
+      "name": "armory_gpu_alpha_divisor_255",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIT_GPU_READY",
+      "assertion": "Armory lit half-alpha source-over matches source alpha128 curve"
+    },
+    {
+      "name": "armory_gpu_drop_direction",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIT_GPU_READY",
+      "assertion": "Armory lit actual pixels respond to directional light"
+    },
+    {
+      "name": "armory_loader_accept_unknown_138",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "assertion": "Armory lit unknown material ID fails by name"
+    },
+    {
+      "name": "armory_gpu_reset_leak_program",
+      "compile_link_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "ready": "SSF_ARMORY_LIT_GPU_READY",
+      "assertion": "Armory lit reset deletes actual GL program"
+    }
+  ],
+  "result_sha256": "aaacbbcb7e6cbea10c279f2ad9e19630de58d9106a2e7bd698ad294b3a203e53",
+  "build_receipt_sha256": "a6150ad6a02c2ca043f89d08968aab51da2e9a71cb3caf6923662585c91e70ff",
+  "fixture_sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+  "source_changes": [],
+  "fixture_mutations": 0,
+  "oracle_runs": 0,
+  "limit": "Independent audit of named component source-plant records; no claim of hardware/original-VU numeric equivalence or whole-game acceptance."
+}

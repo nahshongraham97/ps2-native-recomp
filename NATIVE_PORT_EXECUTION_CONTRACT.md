@@ -50,6 +50,8 @@ is requested; the owner may later curate generally reusable improvements.
 
 **Animation component boundary (2026-11-29):** Directory decoding of admitted MKA v0B type 1/4/5 data and typed linked-selection request preparation are component work. The pose-only path refuses active controls and unbound request contexts refuse by name. Actual table/owner bindings,159660 task execution, recursive playback, header events/root motion and whole-function/native admission remain OPEN. Constructor-default unmirrored diagnostic GPU results do not waive these gates. New raw/build evidence uses source-bound D:\Codex storage; original inputs stay in place.
 
+**Armory lighting component boundary (2026-11-30):** The explicit unskinned5818D0 policy accepts only proved source selection and caller-bound finite light/raster data. Its authentic atomic69/material137 GPU test uses TEST lights/camera/raster; it does not establish runtime first-scene defaults, original VU execution equivalence, skinned/point/ID138/active-UV behavior, whole-function admission or gameplay. Unsupported inputs refuse by name. Source-derived CPU/GPU component tests and compiler/disassembly evidence grant no ownership, transformed or native credit. Preserve the diagnostic policy.
+
 ## Normal startup requires no flags
 
 The accepted game starts with zero command-line arguments. Native execution,

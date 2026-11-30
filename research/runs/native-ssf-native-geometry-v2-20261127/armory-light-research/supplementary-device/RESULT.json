@@ -1,0 +1,426 @@
+{
+  "schema": "mkar.supplementary-native-display-device-probe.v1",
+  "created_utc": "2026-11-30T18:41:01.459966+00:00",
+  "status": "SUPPLEMENTARY_DEVICE_QUERY_PASS",
+  "scope": "Supplementary separate context from SAME NativeOffscreenDisplayService::create(64,48)+acquire_context; no flags or GPU selection overrides; not exact canonical fixture context or whole game",
+  "driver": {
+    "path": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\run_probe.py",
+    "sha256": "e98e5d7265a37555fcffd6a536355a8c2cbf2d6e46977eee71ffd43323002f6b",
+    "bytes": 8062
+  },
+  "source": {
+    "path": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.cpp",
+    "sha256": "38ac584f500ed6b229b31bfcae58de3170db46339d3a26b4d5c9c0c35742059a",
+    "bytes": 2755
+  },
+  "source_inputs": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_display_service.cpp",
+      "sha256": "bea8e9249d85587d4de0260a65150da871f1779ab9d1d50545e7a2e658dcb3c6",
+      "bytes": 26315
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_display_service.hpp",
+      "sha256": "ef93e152f6d61d81627e331cf4f3c26a5fceb22bd50827092b9a7ccf38818b56",
+      "bytes": 7675
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_ssf_native_geometry.cpp",
+      "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+      "bytes": 100707
+    }
+  ],
+  "display_factory_object": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_display_service.cpp.obj",
+    "sha256": "25b975f3190d3cf242ab1019b4ae91020a9dc1d438ffc562ae90c80c84d33486",
+    "bytes": 38327
+  },
+  "read_only_link_libraries": [
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_startup.a",
+      "sha256": "0dc0c8d0a7c77edffc1eb5178928f4814378a4baa7993e9dce39c72bd6f5cd20",
+      "bytes": 5139762
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_system_art_cpu.a",
+      "sha256": "f10dd33e2f77b499d993de89293fd238cbdcc8db7d3b064d37dc9864994eb16c",
+      "bytes": 43988
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_sound_runtime.a",
+      "sha256": "8beed024e9903e4c8289c62396f487c418330906a3793c343eef7a55dec4c982",
+      "bytes": 102636
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_text_storage.a",
+      "sha256": "9dab7ba689aa8aec3e1bf48cfd94ceb58f696048c647658f3b35c030a2594411",
+      "bytes": 23504
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_save_store.a",
+      "sha256": "43a660ba31103e13839afd8cab1fc35f3f225aa06609851d292ab57a1dfc7578",
+      "bytes": 98448
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_middleware_frame.a",
+      "sha256": "1aa16c05c3e36f8eb60048eefb520f1c1b8fd6a192f13c5dda2f799bc4239fe6",
+      "bytes": 23278
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_file_paths.a",
+      "sha256": "9249b5a0620d39f6abe3f0fbac93c52d032249a6356dc5a92b43b0e73431d69b",
+      "bytes": 28682
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_crt.a",
+      "sha256": "1163d8838ca9c7eb27bc07b87840e3c5523f48ff6d912ae884c7c150ee85e4dc",
+      "bytes": 57476
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_platform.a",
+      "sha256": "78254bdd61b7d53f78927d032798091a611a75cf3dc811b796731475082e4a55",
+      "bytes": 213762
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_loading.a",
+      "sha256": "21af700377688c83b53c6508f78eab53c475427be66bb350bd376a16d19e274e",
+      "bytes": 6302
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_keyboard.a",
+      "sha256": "951623517886e1fed9d975d6ac886e413c9382f94a43fba4a03be9367085d54a",
+      "bytes": 33080
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\third_party\\sdl2\\lib\\libSDL2.dll.a",
+      "sha256": "e482193c3db358936fa40b830745a93cbe0b11d868b450879b0f5d823a5aff21",
+      "bytes": 553152
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_profile_owners.a",
+      "sha256": "0a8f787abe682c204db57314af9aa311b0ef92ab07ce9cea3e41c0c3bbdc8b77",
+      "bytes": 38866
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_memory_owners.a",
+      "sha256": "dd86a072b5cb50e159b9120c9001d10ad29a1484ef50c28bfed235d9efc1ed07",
+      "bytes": 46716
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_wave_allocation.a",
+      "sha256": "9a881fa49ad8e2a27e2b925df95a41cf155a4a9f592094f98001515c45786763",
+      "bytes": 15056
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_allocation_profile.a",
+      "sha256": "8e49c0a28562208051c400247bf6916f9526e58ec4e0476511fc8feec3c56409",
+      "bytes": 3808
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_allocation_class.a",
+      "sha256": "eddd03a39f59372790bdf341cd088c5eec4c629a9300f40bad1e48e2fd15fa3a",
+      "bytes": 19708
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_heap.a",
+      "sha256": "de0223c6ee615897a008507947edbedd1017dc7e5c0d2b550162b0411f11ff88",
+      "bytes": 45972
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_game_resource_registry.a",
+      "sha256": "0ead872c0dca35d2415c36825af726579a1bb50132439a4bb1627b2796277482",
+      "bytes": 90830
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_permanent_string_data.a",
+      "sha256": "3e86fea46671edb2662fc643801cacdc3760c5e9e23079db917d88ced7a24d5b",
+      "bytes": 46986
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_game_actions.a",
+      "sha256": "4c99980d171431e9b70a79fb90b23193aeab6b65a7f31097a7e90577ea3a3420",
+      "bytes": 145498
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_sound_resources.a",
+      "sha256": "d740fd92bee92f4553b0591a95bbfbb33d75b0fda607dd912ed2207f50be6111",
+      "bytes": 1161048
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_ssf.a",
+      "sha256": "a6f94d65c599f278399bfb65d056cd7b453743080038e9321cf8272997e9b4d9",
+      "bytes": 306984
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_archive.a",
+      "sha256": "cf1f84601b8b1697f8bcc47ac0983e0f8f2e84483c309fd787478e9103d56d88",
+      "bytes": 76442
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_typed_retail.a",
+      "sha256": "685588b1a4b58615a835b6f6fb0b4cfec91bd6a381103aaa266b6bbffb76063a",
+      "bytes": 2214
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_game_session.a",
+      "sha256": "be2a9bf0206c4e4c537c16e09b394511a3029cf5a93314300c99f348dfe4b4a0",
+      "bytes": 223858
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_retail_task_registry.a",
+      "sha256": "a5c3958a775a49cf9aac6e923800b22d34ec4857e67098bd999d86ec58af34d4",
+      "bytes": 223838
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_profile_aggregate.a",
+      "sha256": "e01746cfecc9d73b0a88d0745635cf8393cef398be4b416a55ca9f2fba841d99",
+      "bytes": 5828
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_profile_preferences.a",
+      "sha256": "cb39564f735c5ead541e235d3b07863dbda379cc6bd1967942321b4d12959b6d",
+      "bytes": 2800
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_saved_profile_child.a",
+      "sha256": "9dfede179e834609a6e3a55f9480c0f6686d2c15c4930c71976c7d15fcaa1a85",
+      "bytes": 22910
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_saved_profile_defaults.a",
+      "sha256": "edf1df0617664c29d2537bd45eeb575977b48b5cd40bb9261f5f762d224dbd47",
+      "bytes": 20704
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_media.a",
+      "sha256": "9f7c4ca903ea42ddb7416c0703976ddf6704a6a52fb10a76dc9aa1a779f3d8e3",
+      "bytes": 2337966
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_user_paths.a",
+      "sha256": "b6313d668a2d5a32e765441f421d61750c5c0cede3a1c6622bf4ad29e6f70356",
+      "bytes": 26882
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_audio_device.a",
+      "sha256": "8e2790d8667d61eea11fd4f7b19a5c08da44c716141be83bba6ee0d23fea878b",
+      "bytes": 37934
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_gpu_completion.a",
+      "sha256": "c5693f1ce776417e6996fc0882d5962ffaf6b4bce67433521fb55089be426f9d",
+      "bytes": 89898
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_art_section_data.a",
+      "sha256": "160a7cb408c8a11ef9433f85e22f1dcc0211365b1e0a450a283244617c6a01b4",
+      "bytes": 26190
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\libmka_native_content_volume.a",
+      "sha256": "93d320b49e06aa2f73073304d4800ed9bb576f0dea634dc00e3b207ed4881158",
+      "bytes": 124340
+    }
+  ],
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "bytes": 13824
+  },
+  "linker": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\ld.lld.exe",
+    "sha256": "2b75169112a886e55356b18209b66cc1e47f402b7ff36ba3c3bc899ad347cef8",
+    "bytes": 5184512
+  },
+  "ninja_read_only_tool": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+    "sha256": "e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8",
+    "bytes": 603648
+  },
+  "compile_commands": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\compile_commands.json",
+    "sha256": "c40225d092ccfd09975a874f6ada68501844d84df87e71775e98fad7ab69953a",
+    "bytes": 1259773
+  },
+  "ninja_build": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\build\\build.ninja",
+    "sha256": "45a83c1c426cd58eaa238892059792bfe9507e219581731eb9884b99c104f063",
+    "bytes": 2495055
+  },
+  "original_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\" -ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -I\"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles\\test_native_retail_ssf_native_geometry.dir\\tests\\test_retail_ssf_native_geometry.cpp.obj -c \"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_ssf_native_geometry.cpp\"",
+  "original_link_command": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\" -O3 -DNDEBUG -static-libgcc -static-libstdc++ CMakeFiles/test_native_retail_ssf_native_geometry.dir/tests/test_retail_ssf_native_geometry.cpp.obj -o test_native_retail_ssf_native_geometry.exe -Wl,--out-implib,libtest_native_retail_ssf_native_geometry.dll.a -Wl,--major-image-version,0,--minor-image-version,0 -LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib libmka_native_retail_startup.a  -lopengl32  -lgdi32  -luser32  libmka_native_retail_system_art_cpu.a  libmka_native_retail_startup.a  libmka_native_retail_system_art_cpu.a  libmka_native_retail_sound_runtime.a  libmka_native_retail_text_storage.a  libmka_native_save_store.a  libmka_native_retail_middleware_frame.a  libmka_native_retail_file_paths.a  libmka_native_retail_crt.a  libmka_native_retail_platform.a  libmka_native_retail_loading.a  libmka_native_retail_keyboard.a  \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a\"  libmka_native_retail_profile_owners.a  libmka_native_retail_memory_owners.a  libmka_native_wave_allocation.a  libmka_native_allocation_profile.a  libmka_native_allocation_class.a  libmka_native_heap.a  libmka_native_retail_game_resource_registry.a  libmka_native_permanent_string_data.a  libmka_native_game_actions.a  libmka_native_sound_resources.a  libmka_native_retail_ssf.a  libmka_native_retail_archive.a  libmka_native_typed_retail.a  libmka_native_retail_game_session.a  libmka_native_retail_task_registry.a  -lpthread  libmka_native_profile_aggregate.a  libmka_native_profile_preferences.a  libmka_native_saved_profile_child.a  libmka_native_saved_profile_defaults.a  libmka_native_media.a  -lopengl32  -lgdi32  -luser32  libmka_native_user_paths.a  -lbcrypt  libmka_native_audio_device.a  -lshell32  -lole32  -luuid  libmka_native_gpu_completion.a  libmka_native_art_section_data.a  libmka_native_content_volume.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd .\"",
+  "recipe_query": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+    "-C",
+    "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+    "-t",
+    "commands",
+    "test_native_retail_ssf_native_geometry.exe"
+  ],
+  "compile_argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+    "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+    "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+    "-isystem",
+    "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+    "-O3",
+    "-DNDEBUG",
+    "-std=gnu++20",
+    "-o",
+    "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.obj",
+    "-c",
+    "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.cpp"
+  ],
+  "link_argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-O3",
+    "-DNDEBUG",
+    "-static-libgcc",
+    "-static-libstdc++",
+    "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.obj",
+    "-o",
+    "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.exe",
+    "-Wl,--out-implib,D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.dll.a",
+    "-Wl,--major-image-version,0,--minor-image-version,0",
+    "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+    "libmka_native_retail_startup.a",
+    "-lopengl32",
+    "-lgdi32",
+    "-luser32",
+    "libmka_native_retail_system_art_cpu.a",
+    "libmka_native_retail_startup.a",
+    "libmka_native_retail_system_art_cpu.a",
+    "libmka_native_retail_sound_runtime.a",
+    "libmka_native_retail_text_storage.a",
+    "libmka_native_save_store.a",
+    "libmka_native_retail_middleware_frame.a",
+    "libmka_native_retail_file_paths.a",
+    "libmka_native_retail_crt.a",
+    "libmka_native_retail_platform.a",
+    "libmka_native_retail_loading.a",
+    "libmka_native_retail_keyboard.a",
+    "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+    "libmka_native_retail_profile_owners.a",
+    "libmka_native_retail_memory_owners.a",
+    "libmka_native_wave_allocation.a",
+    "libmka_native_allocation_profile.a",
+    "libmka_native_allocation_class.a",
+    "libmka_native_heap.a",
+    "libmka_native_retail_game_resource_registry.a",
+    "libmka_native_permanent_string_data.a",
+    "libmka_native_game_actions.a",
+    "libmka_native_sound_resources.a",
+    "libmka_native_retail_ssf.a",
+    "libmka_native_retail_archive.a",
+    "libmka_native_typed_retail.a",
+    "libmka_native_retail_game_session.a",
+    "libmka_native_retail_task_registry.a",
+    "-lpthread",
+    "libmka_native_profile_aggregate.a",
+    "libmka_native_profile_preferences.a",
+    "libmka_native_saved_profile_child.a",
+    "libmka_native_saved_profile_defaults.a",
+    "libmka_native_media.a",
+    "-lopengl32",
+    "-lgdi32",
+    "-luser32",
+    "libmka_native_user_paths.a",
+    "-lbcrypt",
+    "libmka_native_audio_device.a",
+    "-lshell32",
+    "-lole32",
+    "-luuid",
+    "libmka_native_gpu_completion.a",
+    "libmka_native_art_section_data.a",
+    "libmka_native_content_volume.a",
+    "-lkernel32",
+    "-luser32",
+    "-lgdi32",
+    "-lwinspool",
+    "-lshell32",
+    "-lole32",
+    "-loleaut32",
+    "-luuid",
+    "-lcomdlg32",
+    "-ladvapi32"
+  ],
+  "canonical_writes": false,
+  "oracle_or_model_executions": 0,
+  "inherited_cpu_affinity_mask": 1,
+  "process_check": {
+    "argv": [
+      "powershell.exe",
+      "-NoProfile",
+      "-Command",
+      "Get-Process | Where-Object { $_.ProcessName -match \"^(ps2run|pcsx2|pcsx2-qt|pcsx2-avx2)$\" } | Select-Object ProcessName,Id,Path | ConvertTo-Json -Compress"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "inherited_graphics_environment": {},
+  "compile": {
+    "exit_code": 0,
+    "log": {
+      "path": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "link": {
+    "exit_code": 0,
+    "log": {
+      "path": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\link.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "shared_inputs_unchanged_after_link": true,
+  "object": {
+    "path": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.obj",
+    "sha256": "bfc8959e4ffbb6873493262b68b2eddd753592088d3e8f607d7f7fdf389fa4fe",
+    "bytes": 4721
+  },
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.exe",
+    "sha256": "8dd390db918faa0be960ae201e0285dd6c4e37bfc2733a0f5e6aedd9bb9658ad",
+    "bytes": 555008
+  },
+  "run": {
+    "argv": [
+      "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.exe"
+    ],
+    "exit_code": 0,
+    "output": {
+      "path": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\DEVICE.txt",
+      "sha256": "4a74e36a5fc47d94dfc875db115f2774ebe4e5e2332fac1cacfdceae06f3d151",
+      "bytes": 480
+    }
+  },
+  "device": {
+    "GL_VENDOR": "ATI Technologies Inc.",
+    "GL_RENDERER": "AMD Radeon RX 6800 XT",
+    "GL_VERSION": "4.6.0 Compatibility Profile Context 26.11.2.261112",
+    "GL_ERROR": "0",
+    "CONTEXT_CURRENT": "1",
+    "TARGET_WIDTH": "64",
+    "TARGET_HEIGHT": "48",
+    "PIXEL_FORMAT": "14",
+    "PIXEL_FORMAT_DESCRIBED": "1",
+    "PFD_GENERIC_FORMAT": "0",
+    "PFD_GENERIC_ACCELERATED": "0",
+    "GLSL_ENTRY_MODULE": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\u0206089.inf_amd64_5593d468e2fdf941\\B026794\\atio6axx.dll",
+    "CONTEXT_RELEASED": "1"
+  },
+  "loaded_glsl_entry_module": {
+    "path": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\u0206089.inf_amd64_5593d468e2fdf941\\B026794\\atio6axx.dll",
+    "sha256": "6387756f433f856a7ae07a4138ae54854de86bbf77f722f96f618bf15da19fb3",
+    "bytes": 64288416
+  },
+  "device_interpretation": {
+    "software_renderer_name_detected": false,
+    "statement": "Driver-reported renderer strings and actual pixel-format flags. These do not measure GPU execution or identify a different existing context.",
+    "hardware_claim": "Hardware-name identity may be reported from strings; no separate physical GPU execution measurement."
+  }
+}

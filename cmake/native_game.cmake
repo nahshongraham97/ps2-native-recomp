@@ -446,6 +446,7 @@ target_link_libraries(test_native_retail_archive PRIVATE mka_native_retail_archi
 add_library(mka_native_retail_ssf STATIC EXCLUDE_FROM_ALL
     runtime/src/native/retail_ssf_bundle.cpp
     runtime/src/native/retail_ssf_geometry.cpp
+    runtime/src/native/retail_armory_lighting.cpp
     runtime/src/native/retail_ssf_texture.cpp
     runtime/src/native/retail_ssf_animation.cpp
     runtime/src/native/retail_ssf_skin_binding.cpp

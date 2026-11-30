@@ -1,5 +1,6 @@
 #pragma once
 #include "mka/retail_renderer_core.hpp"
+#include "mka/retail_armory_lighting.hpp"
 #include "mka/retail_camera_world.hpp"
 #include "mka/retail_renderer_frames.hpp"
 #include "mka/retail_renderer_materials.hpp"
@@ -88,6 +89,8 @@ struct RetailWorldTriangleVertex {
     RetailRendererPoint3 normal{0.0f, 0.0f, 1.0f};
     std::array<std::uint16_t, 4> bone_indices{0, 0, 0, 0};
     std::array<float, 4> bone_weights{0.0f, 0.0f, 0.0f, 0.0f};
+    std::optional<std::array<std::int8_t, 3>> quantized_normal;
+    std::optional<std::array<std::uint8_t,4>> stored_color;
 };
 
 struct RetailWorldSceneObject {
@@ -104,6 +107,7 @@ struct RetailWorldSceneObject {
     bool visible{true};
     // Explicit native asset-preview policy; never inferred from retail flags.
     bool diagnostic_unlit_raw_rgba8{false};
+    std::optional<RetailArmoryLitDraw> armory_lit;
 };
 
 enum class RetailWorldLightType : std::uint32_t {
@@ -117,6 +121,15 @@ struct RetailWorldLight {
     std::array<float, 3> color{1.0f, 1.0f, 1.0f};
     RetailRendererPoint3 direction{0.0f, 0.0f, -1.0f};
     bool enabled{true};
+};
+
+// Host shader owner retained by the world's existing context-bound retirement task.
+// A failed deletion retains the owner and reports failure; no name is forgotten.
+class NativeRetailWorldGpuProgramResource {
+public:
+    virtual ~NativeRetailWorldGpuProgramResource() = default;
+    virtual std::uint32_t program_id() const noexcept = 0;
+    virtual bool release_on_current_context() noexcept = 0;
 };
 
 struct RetailWorldGpuTextureEntry {
@@ -180,6 +193,8 @@ public:
     void clear_lights() noexcept;
     const std::vector<RetailWorldLight>& lights() const noexcept { return lights_; }
     const std::vector<RetailWorldGpuTextureEntry>& gpu_texture_cache() const noexcept;
+    std::shared_ptr<NativeRetailWorldGpuProgramResource> gpu_lit_program(RetailRendererWorldFailure&) const noexcept;
+    bool retain_gpu_lit_program(std::shared_ptr<NativeRetailWorldGpuProgramResource>,RetailRendererWorldFailure&) noexcept;
     bool bind_gpu_resources(std::shared_ptr<NativeProductionDisplayService>,
         std::shared_ptr<video::NativeMovieGpuRetirementOwner>, RetailRendererWorldFailure&) noexcept;
     std::shared_ptr<NativeProductionDisplayService> gpu_display(RetailRendererWorldFailure&) const noexcept;

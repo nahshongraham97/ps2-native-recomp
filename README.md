@@ -13,7 +13,7 @@ The target architecture uses AOT static C++ transformed to typed native memory a
 
 ![Porting Progress](progress.svg)
 
-**Verified Fork Commit**: [`d1650844`](https://github.com/nahshongraham97/ps2-native-recomp/commit/d1650844a4adea9992145866b94dd9f1045a6fa9) (source and evidence checkpoint)
+**Verified Fork Commit**: [`2e32b1b2`](https://github.com/nahshongraham97/ps2-native-recomp/commit/2e32b1b29252706879991a020b4b4dbb4656e20e) (source and evidence checkpoint)
 
 ### Tier 1 · Catalogued & Classified (`research/ledger/functions.csv`)
 - Bounded ownership of 15,669 callable entries · verified-renderware 8, verified-game 12, verified-other-library 0, inferred-renderware 140, inferred-game 130, inferred-other 0, unresolved 15,379.
@@ -77,4 +77,4 @@ Generation uses the user's pinned ELF, overlay captures and existing dependency 
 
 Windows verification clones must preserve LF bytes: use `git -c core.autocrlf=false clone --no-hardlinks`. For a verification checkout inside the integration repository, run that clone's pipeline with explicit `--parent-root` and `--fork-root`. The pipeline builds fresh generators and reads existing SDL2/FFmpeg dependencies; it does not copy a prior generator or generated source tree. The work-item record contains the measured clean-clone result and retained failed attempts.
 
-The material-layout correction is verified. Retail lighting remains in source recovery: typed asset selectors require distinct Armory and default Ashrah callback proofs. Custom skinned arithmetic and deferred winding passes alone do not establish their rendering policy. The SSF scene remains diagnostic and unlit; animation playback and whole-game acceptance remain open. See [live status](PORT_STATUS.md).
+The separate unskinned Armory5818D0 lighting policy passes an authentic atomic69/material137 GPU component and all11 source-defect plants with explicit TEST lights/raster. The original diagnostic unlit policy remains available. Retail light defaults, skinned lighting, points, ID138, active UV, original VU equivalence, animation playback and whole-game acceptance remain open. Ledger20/2/236 is unchanged. See [live status](PORT_STATUS.md).

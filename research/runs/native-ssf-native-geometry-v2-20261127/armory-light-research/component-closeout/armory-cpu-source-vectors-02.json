@@ -1,0 +1,21 @@
+{
+  "status": "PASS_NATIVE_SOURCE_VECTOR_COMPONENT_ONLY",
+  "cases": 9,
+  "exit_code": 0,
+  "compile": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-std=c++20",
+    "-O2",
+    "-static",
+    "-IC:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include",
+    "D:\\Codex\\work\\mkar-material-light-20261130\\armory-cpu-source-vectors-02\\test.cpp",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+    "-o",
+    "D:\\Codex\\work\\mkar-material-light-20261130\\armory-cpu-source-vectors-02\\test.exe"
+  ],
+  "vector_sha256": "ccecb134ff732ff02b3b096e6abf6ac11518183a07e2277506beb92d67fe5321",
+  "source_sha256": "5b0eebf7a088af016f563010a5a3c988d203fc15319e2d3026d85af195f9516f",
+  "binary_sha256": "8467e3a8dbd76903c9ecec5687e3a6bef678dd817362ee8d51028d6beeaf3d5e",
+  "original_vu_execution": false,
+  "native_credit_added": 0
+}

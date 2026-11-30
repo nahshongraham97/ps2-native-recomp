@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+    "--build",
+    "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+    "--target",
+    "test_native_startup_missing_bindings",
+    "-j2"
+  ],
+  "exit": 0,
+  "deadline_seconds": 90,
+  "seconds": 0.20212850000098115,
+  "executable_sha256": "84935c0b7cb09c140de0d3b042d4e93e5fac4e6371e75bf28eae3d841f79dfb3",
+  "uncompressed_log_sha256": "dd3eeba9f4b04bd26ad3febd6ea9df22320c95e72780cf8ce44e7b60c200072d",
+  "log_sha256": "dd3eeba9f4b04bd26ad3febd6ea9df22320c95e72780cf8ce44e7b60c200072d",
+  "log_stream_order": "stdout_stderr_interleaved",
+  "source_commit": "2e32b1b29252706879991a020b4b4dbb4656e20e",
+  "tracked_status": "M AGENTS.md\n M HANDOFF.md\n M PORT_STATUS.md\n M README.md\n M ROADMAP.md\n M TASK_BOARD.md\n M cmake/native_game.cmake\n M research/runs/native-ssf-native-geometry-v2-20261127.json\n M runtime/include/mka/retail_renderer_world.hpp\n M runtime/include/mka/retail_scene_archive.hpp\n M runtime/include/mka/retail_ssf_geometry.hpp\n M runtime/src/native/retail_renderer_cameras.cpp\n M runtime/src/native/retail_renderer_world.cpp\n M runtime/src/native/retail_scene_archive.cpp\n M runtime/src/native/retail_ssf_geometry.cpp\n M tests/test_retail_ssf_native_geometry.cpp\n M tools/research/verify_native_ssf_animation.py",
+  "source_manifest_sha256": "d7f53f12c5609636906c7aa9a79a898b5ada3b6892bf8603cdc4ce043bcaf000",
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "cache_sha256": "b3919c2ae27a624899cf785b4fbb0af10da9800ae5a2c3c8039f670ca7d0d4d6",
+  "runner_sha256": "8f480fa98bf6be0eea66493c06cbac83ac15621018441a5c80cca3ca25cd5af2",
+  "process_temp": "D:\\Codex\\work\\mkar-material-light-20261130\\check-temp",
+  "phase": "negative",
+  "game_run": false,
+  "visible_window": false,
+  "audio_endpoint": false,
+  "acceptance": "OPEN"
+}

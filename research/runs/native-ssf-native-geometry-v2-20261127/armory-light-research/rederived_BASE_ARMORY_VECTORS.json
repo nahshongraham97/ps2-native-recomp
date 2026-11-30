@@ -1,0 +1,1260 @@
+{
+  "status": "SOURCE_DERIVED_MATHEMATICAL_VECTORS_NOT_ORACLE_EQUIVALENCE",
+  "arithmetic_scope": "Ordered binary32 reference values for robust integer-result cases; no claim of every EE/VU product-bit or near-boundary equivalence. No guest execution.",
+  "selected_program": "005818d0",
+  "original_elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "native_credit_added": 0,
+  "constant_words": {
+    "material_scale_textured": "3b011b50",
+    "surface_scale": "437f0001",
+    "surface_inverse_scale": "3b808081",
+    "direction_normal_scale": "3c000000",
+    "vertex_material_scale": "40000000",
+    "lighting_material_scale": "437f0000",
+    "upper_clamp": "4300199a"
+  },
+  "cases": [
+    {
+      "name": "opposite_direction_front",
+      "input": {
+        "native_attributes_already_serialized": true,
+        "normal_s8": [
+          0,
+          0,
+          127
+        ],
+        "vertex_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "material_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "surface_ambient": 1.0,
+        "surface_diffuse": 1.0,
+        "ambient_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "direction_world": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "inverse_basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_scale_reciprocal": 1.0
+      },
+      "expected_gs_vertex_rgba": [
+        127,
+        127,
+        127,
+        128
+      ],
+      "terms": {
+        "P": [
+          0.5023530125617981,
+          0.5023530125617981,
+          0.5023530125617981
+        ],
+        "Pa": 0.5023530125617981,
+        "M_lighting": [
+          128.1000213623047,
+          128.1000213623047,
+          128.1000213623047
+        ],
+        "V_vertex": [
+          1.0047060251235962,
+          1.0047060251235962,
+          1.0047060251235962
+        ],
+        "Va_vertex": 1.0047060251235962,
+        "k_ambient": 1.0000001192092896,
+        "k_diffuse": 1.0000001192092896,
+        "direction_object": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "negative_direction_div128": [
+          -0.0,
+          -0.0,
+          0.0078125
+        ],
+        "dot": 0.9921875,
+        "ambient_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directional_weighted": [
+          128.10003662109375,
+          128.10003662109375,
+          128.10003662109375
+        ],
+        "preclamp": [
+          127.09925842285156,
+          127.09925842285156,
+          127.09925842285156,
+          256.2000427246094
+        ]
+      },
+      "source_pcs": [
+        "00b8-00d0",
+        "00f8",
+        "0158",
+        "0188-0198",
+        "1008-1058"
+      ]
+    },
+    {
+      "name": "opposite_direction_back",
+      "input": {
+        "native_attributes_already_serialized": true,
+        "normal_s8": [
+          0,
+          0,
+          127
+        ],
+        "vertex_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "material_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "surface_ambient": 1.0,
+        "surface_diffuse": 1.0,
+        "ambient_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "direction_world": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "inverse_basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_scale_reciprocal": 1.0
+      },
+      "expected_gs_vertex_rgba": [
+        0,
+        0,
+        0,
+        128
+      ],
+      "terms": {
+        "P": [
+          0.5023530125617981,
+          0.5023530125617981,
+          0.5023530125617981
+        ],
+        "Pa": 0.5023530125617981,
+        "M_lighting": [
+          128.1000213623047,
+          128.1000213623047,
+          128.1000213623047
+        ],
+        "V_vertex": [
+          1.0047060251235962,
+          1.0047060251235962,
+          1.0047060251235962
+        ],
+        "Va_vertex": 1.0047060251235962,
+        "k_ambient": 1.0000001192092896,
+        "k_diffuse": 1.0000001192092896,
+        "direction_object": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "negative_direction_div128": [
+          -0.0,
+          -0.0,
+          -0.0078125
+        ],
+        "dot": 0,
+        "ambient_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directional_weighted": [
+          128.10003662109375,
+          128.10003662109375,
+          128.10003662109375
+        ],
+        "preclamp": [
+          0.0,
+          0.0,
+          0.0,
+          256.2000427246094
+        ]
+      },
+      "source_pcs": [
+        "0158",
+        "1038",
+        "1058"
+      ]
+    },
+    {
+      "name": "black_prelit_zero_lighting",
+      "input": {
+        "native_attributes_already_serialized": true,
+        "normal_s8": [
+          0,
+          0,
+          127
+        ],
+        "vertex_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "material_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "surface_ambient": 1.0,
+        "surface_diffuse": 1.0,
+        "ambient_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_world": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "inverse_basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_scale_reciprocal": 1.0
+      },
+      "expected_gs_vertex_rgba": [
+        0,
+        0,
+        0,
+        128
+      ],
+      "terms": {
+        "P": [
+          0.5023530125617981,
+          0.5023530125617981,
+          0.5023530125617981
+        ],
+        "Pa": 0.5023530125617981,
+        "M_lighting": [
+          128.1000213623047,
+          128.1000213623047,
+          128.1000213623047
+        ],
+        "V_vertex": [
+          1.0047060251235962,
+          1.0047060251235962,
+          1.0047060251235962
+        ],
+        "Va_vertex": 1.0047060251235962,
+        "k_ambient": 1.0000001192092896,
+        "k_diffuse": 1.0000001192092896,
+        "direction_object": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "negative_direction_div128": [
+          -0.0,
+          -0.0,
+          0.0078125
+        ],
+        "dot": 0.9921875,
+        "ambient_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directional_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "preclamp": [
+          0.0,
+          0.0,
+          0.0,
+          256.2000427246094
+        ]
+      },
+      "source_pcs": [
+        "01a0",
+        "1040-1058",
+        "10a8",
+        "10e8"
+      ]
+    },
+    {
+      "name": "nonzero_prelit_colored_material_partial_alpha",
+      "input": {
+        "native_attributes_already_serialized": true,
+        "normal_s8": [
+          0,
+          0,
+          127
+        ],
+        "vertex_rgba": [
+          64,
+          64,
+          64,
+          128
+        ],
+        "material_rgba": [
+          255,
+          128,
+          64,
+          64
+        ],
+        "surface_ambient": 1.0,
+        "surface_diffuse": 1.0,
+        "ambient_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_world": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "inverse_basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_scale_reciprocal": 1.0
+      },
+      "expected_gs_vertex_rgba": [
+        64,
+        32,
+        16,
+        32
+      ],
+      "terms": {
+        "P": [
+          0.5023530125617981,
+          0.25216150283813477,
+          0.12608075141906738
+        ],
+        "Pa": 0.12608075141906738,
+        "M_lighting": [
+          128.1000213623047,
+          64.30118560791016,
+          32.15059280395508
+        ],
+        "V_vertex": [
+          1.0047060251235962,
+          0.5043230056762695,
+          0.25216150283813477
+        ],
+        "Va_vertex": 0.25216150283813477,
+        "k_ambient": 1.0000001192092896,
+        "k_diffuse": 1.0000001192092896,
+        "direction_object": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "negative_direction_div128": [
+          -0.0,
+          -0.0,
+          0.0078125
+        ],
+        "dot": 0.9921875,
+        "ambient_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directional_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "preclamp": [
+          64.30118560791016,
+          32.27667236328125,
+          16.138336181640625,
+          32.27667236328125
+        ]
+      },
+      "source_pcs": [
+        "0180",
+        "0190",
+        "01a0",
+        "1040",
+        "1048",
+        "10a8",
+        "10e8"
+      ]
+    },
+    {
+      "name": "nonuniform_frame_direction_z",
+      "input": {
+        "native_attributes_already_serialized": true,
+        "normal_s8": [
+          0,
+          0,
+          127
+        ],
+        "vertex_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "material_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "surface_ambient": 1.0,
+        "surface_diffuse": 1.0,
+        "ambient_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "direction_world": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "inverse_basis": [
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3333333432674408,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.20000000298023224
+          ]
+        ],
+        "frame_scale_reciprocal": 5.0
+      },
+      "expected_gs_vertex_rgba": [
+        25,
+        25,
+        25,
+        128
+      ],
+      "terms": {
+        "P": [
+          0.5023530125617981,
+          0.5023530125617981,
+          0.5023530125617981
+        ],
+        "Pa": 0.5023530125617981,
+        "M_lighting": [
+          128.1000213623047,
+          128.1000213623047,
+          128.1000213623047
+        ],
+        "V_vertex": [
+          1.0047060251235962,
+          1.0047060251235962,
+          1.0047060251235962
+        ],
+        "Va_vertex": 1.0047060251235962,
+        "k_ambient": 1.0000001192092896,
+        "k_diffuse": 1.0000001192092896,
+        "direction_object": [
+          0.0,
+          0.0,
+          -0.20000000298023224
+        ],
+        "negative_direction_div128": [
+          -0.0,
+          -0.0,
+          0.0015625000232830644
+        ],
+        "dot": 0.19843749701976776,
+        "ambient_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directional_weighted": [
+          128.10003662109375,
+          128.10003662109375,
+          128.10003662109375
+        ],
+        "preclamp": [
+          25.419851303100586,
+          25.419851303100586,
+          25.419851303100586,
+          256.2000427246094
+        ]
+      },
+      "source_pcs": [
+        "00b8-00d0",
+        "00f8",
+        "0158",
+        "1008-1058"
+      ]
+    },
+    {
+      "name": "normal_divisor_sensitive_frame_x",
+      "input": {
+        "native_attributes_already_serialized": true,
+        "normal_s8": [
+          127,
+          0,
+          0
+        ],
+        "vertex_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "material_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "surface_ambient": 1.0,
+        "surface_diffuse": 1.0,
+        "ambient_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "direction_world": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "inverse_basis": [
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.3333333432674408,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.20000000298023224
+          ]
+        ],
+        "frame_scale_reciprocal": 5.0
+      },
+      "expected_gs_vertex_rgba": [
+        63,
+        63,
+        63,
+        128
+      ],
+      "terms": {
+        "P": [
+          0.5023530125617981,
+          0.5023530125617981,
+          0.5023530125617981
+        ],
+        "Pa": 0.5023530125617981,
+        "M_lighting": [
+          128.1000213623047,
+          128.1000213623047,
+          128.1000213623047
+        ],
+        "V_vertex": [
+          1.0047060251235962,
+          1.0047060251235962,
+          1.0047060251235962
+        ],
+        "Va_vertex": 1.0047060251235962,
+        "k_ambient": 1.0000001192092896,
+        "k_diffuse": 1.0000001192092896,
+        "direction_object": [
+          -0.5,
+          0.0,
+          0.0
+        ],
+        "negative_direction_div128": [
+          0.00390625,
+          -0.0,
+          -0.0
+        ],
+        "dot": 0.49609375,
+        "ambient_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directional_weighted": [
+          128.10003662109375,
+          128.10003662109375,
+          128.10003662109375
+        ],
+        "preclamp": [
+          63.54962921142578,
+          63.54962921142578,
+          63.54962921142578,
+          256.2000427246094
+        ]
+      },
+      "source_pcs": [
+        "00f8",
+        "1008-1018",
+        "1038",
+        "1058"
+      ]
+    },
+    {
+      "name": "signed_normal_negative128",
+      "input": {
+        "native_attributes_already_serialized": true,
+        "normal_s8": [
+          -128,
+          0,
+          0
+        ],
+        "vertex_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "material_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "surface_ambient": 1.0,
+        "surface_diffuse": 1.0,
+        "ambient_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_rgb": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "direction_world": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "inverse_basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_scale_reciprocal": 1.0
+      },
+      "expected_gs_vertex_rgba": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "terms": {
+        "P": [
+          0.5023530125617981,
+          0.5023530125617981,
+          0.5023530125617981
+        ],
+        "Pa": 0.5023530125617981,
+        "M_lighting": [
+          128.1000213623047,
+          128.1000213623047,
+          128.1000213623047
+        ],
+        "V_vertex": [
+          1.0047060251235962,
+          1.0047060251235962,
+          1.0047060251235962
+        ],
+        "Va_vertex": 1.0047060251235962,
+        "k_ambient": 1.0000001192092896,
+        "k_diffuse": 1.0000001192092896,
+        "direction_object": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "negative_direction_div128": [
+          -0.0078125,
+          -0.0,
+          -0.0
+        ],
+        "dot": 1.0,
+        "ambient_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directional_weighted": [
+          128.10003662109375,
+          128.10003662109375,
+          128.10003662109375
+        ],
+        "preclamp": [
+          128.10003662109375,
+          128.10003662109375,
+          128.10003662109375,
+          256.2000427246094
+        ]
+      },
+      "source_pcs": [
+        "1000",
+        "1008-1018",
+        "1038",
+        "10a8",
+        "10e8"
+      ]
+    },
+    {
+      "name": "ambient_only",
+      "input": {
+        "native_attributes_already_serialized": true,
+        "normal_s8": [
+          0,
+          0,
+          127
+        ],
+        "vertex_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "material_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "surface_ambient": 1.0,
+        "surface_diffuse": 1.0,
+        "ambient_rgb": [
+          0.5,
+          0.25,
+          0.0
+        ],
+        "direction_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_world": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "inverse_basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_scale_reciprocal": 1.0
+      },
+      "expected_gs_vertex_rgba": [
+        64,
+        32,
+        0,
+        128
+      ],
+      "terms": {
+        "P": [
+          0.5023530125617981,
+          0.5023530125617981,
+          0.5023530125617981
+        ],
+        "Pa": 0.5023530125617981,
+        "M_lighting": [
+          128.1000213623047,
+          128.1000213623047,
+          128.1000213623047
+        ],
+        "V_vertex": [
+          1.0047060251235962,
+          1.0047060251235962,
+          1.0047060251235962
+        ],
+        "Va_vertex": 1.0047060251235962,
+        "k_ambient": 1.0000001192092896,
+        "k_diffuse": 1.0000001192092896,
+        "direction_object": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "negative_direction_div128": [
+          -0.0,
+          -0.0,
+          0.0078125
+        ],
+        "dot": 0.9921875,
+        "ambient_weighted": [
+          64.05001831054688,
+          32.02500915527344,
+          0.0
+        ],
+        "directional_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "preclamp": [
+          64.05001831054688,
+          32.02500915527344,
+          0.0,
+          256.2000427246094
+        ]
+      },
+      "source_pcs": [
+        "00a0",
+        "00c8",
+        "0140",
+        "0160",
+        "1048"
+      ]
+    },
+    {
+      "name": "source_clamp_128_1",
+      "input": {
+        "native_attributes_already_serialized": true,
+        "normal_s8": [
+          0,
+          0,
+          127
+        ],
+        "vertex_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "material_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "surface_ambient": 1.0,
+        "surface_diffuse": 1.0,
+        "ambient_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction_world": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "inverse_basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_scale_reciprocal": 1.0
+      },
+      "expected_gs_vertex_rgba": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "terms": {
+        "P": [
+          0.5023530125617981,
+          0.5023530125617981,
+          0.5023530125617981
+        ],
+        "Pa": 0.5023530125617981,
+        "M_lighting": [
+          128.1000213623047,
+          128.1000213623047,
+          128.1000213623047
+        ],
+        "V_vertex": [
+          1.0047060251235962,
+          1.0047060251235962,
+          1.0047060251235962
+        ],
+        "Va_vertex": 1.0047060251235962,
+        "k_ambient": 1.0000001192092896,
+        "k_diffuse": 1.0000001192092896,
+        "direction_object": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "negative_direction_div128": [
+          -0.0,
+          -0.0,
+          0.0078125
+        ],
+        "dot": 0.9921875,
+        "ambient_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directional_weighted": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "preclamp": [
+          256.2000427246094,
+          256.2000427246094,
+          256.2000427246094,
+          256.2000427246094
+        ]
+      },
+      "source_pcs": [
+        "0190",
+        "01a0",
+        "2870",
+        "2888",
+        "28b0",
+        "10a8",
+        "10e8"
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "name": "wrong_textured_scale",
+      "case": "nonzero_prelit_colored_material_partial_alpha",
+      "expected": [
+        64,
+        32,
+        16,
+        32
+      ],
+      "planted": [
+        128,
+        64,
+        32,
+        32
+      ],
+      "rejected": true
+    },
+    {
+      "name": "omitted_material_double",
+      "case": "nonzero_prelit_colored_material_partial_alpha",
+      "expected": [
+        64,
+        32,
+        16,
+        32
+      ],
+      "planted": [
+        32,
+        16,
+        8,
+        32
+      ],
+      "rejected": true
+    },
+    {
+      "name": "prelit_uses_lighting_coefficient",
+      "case": "nonzero_prelit_colored_material_partial_alpha",
+      "expected": [
+        64,
+        32,
+        16,
+        32
+      ],
+      "planted": [
+        128,
+        128,
+        128,
+        32
+      ],
+      "rejected": true
+    },
+    {
+      "name": "wrong_alpha_scale",
+      "case": "nonzero_prelit_colored_material_partial_alpha",
+      "expected": [
+        64,
+        32,
+        16,
+        32
+      ],
+      "planted": [
+        64,
+        32,
+        16,
+        64
+      ],
+      "rejected": true
+    },
+    {
+      "name": "alpha_uses_lighting_coefficient",
+      "case": "nonzero_prelit_colored_material_partial_alpha",
+      "expected": [
+        64,
+        32,
+        16,
+        32
+      ],
+      "planted": [
+        64,
+        32,
+        16,
+        128
+      ],
+      "rejected": true
+    },
+    {
+      "name": "normal_divisor_127",
+      "case": "normal_divisor_sensitive_frame_x",
+      "expected": [
+        63,
+        63,
+        63,
+        128
+      ],
+      "planted": [
+        64,
+        64,
+        64,
+        128
+      ],
+      "rejected": true
+    },
+    {
+      "name": "extra_frame_scale",
+      "case": "nonuniform_frame_direction_z",
+      "expected": [
+        25,
+        25,
+        25,
+        128
+      ],
+      "planted": [
+        127,
+        127,
+        127,
+        128
+      ],
+      "rejected": true
+    },
+    {
+      "name": "dropped_ambient",
+      "case": "ambient_only",
+      "expected": [
+        64,
+        32,
+        0,
+        128
+      ],
+      "planted": [
+        0,
+        0,
+        0,
+        128
+      ],
+      "rejected": true
+    },
+    {
+      "name": "reversed_direction",
+      "case": "opposite_direction_front",
+      "expected": [
+        127,
+        127,
+        127,
+        128
+      ],
+      "planted": [
+        0,
+        0,
+        0,
+        128
+      ],
+      "rejected": true
+    },
+    {
+      "name": "wrong_clamp_255",
+      "case": "source_clamp_128_1",
+      "expected": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "planted": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "rejected": true
+    }
+  ]
+}

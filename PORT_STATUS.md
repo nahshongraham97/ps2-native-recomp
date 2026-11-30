@@ -2,14 +2,14 @@
 
 **Closure branch frozen (owner direction 2026-11-26):** OPEN and not required for the native port. All3569 captured EE DLLs/all1357 historical missing-entry events are represented in the sealed package. The bounded15-pattern parameter sweep passes26424 full-state/write-order comparisons; source census and IOP integration retain explicit gaps. Preserve original r192-hooks as the playable oracle with live translation and resume native subsystem work. Failed candidates are NOT installed; normal882302... and protected inputs remain unchanged. Current credit2/236 after the source-identity correction; final native acceptance OPEN. See the existing R192 record.
 
-**Current lighting dependency:** Corrected typed material tails distinguish the actual Armory and default Ashrah callbacks from the inspected custom skinned bridge. Source-selected light/effect arithmetic and final depth/alpha state are still being recovered; the separate retail-lit policy is not implemented. Diagnostic rendering remains unchanged.
+**Current lighting dependency (2026-11-30):** The separate unskinned Armory5818D0 policy passes source-derived CPU vectors and an authentic atomic69/material137 GPU component with explicit TEST lights/camera/raster. Direction, intensity, live material and alpha/depth response each cover42 pixels; rollback, GL-state restoration and actual program/texture teardown pass. All11 source defects are rejected; baseline59targets/65variants,28clients,headless and negative gates pass. Diagnostic rendering is preserved. Skinned lighting, point lights, ID138, active UV, retail first-scene light defaults, original VU equivalence and whole-game acceptance remain OPEN. Ledger20/2/236 is unchanged. Details and retained failures belong to research/runs/native-ssf-native-geometry-v2-20261127.json.
 
 <!-- PROGRESS:START -->
 ## Native Reimplementation Progress & Multi-Tier Ledger
 
 ![Porting Progress](progress.svg)
 
-**Verified Fork Commit**: [`d1650844`](https://github.com/nahshongraham97/ps2-native-recomp/commit/d1650844a4adea9992145866b94dd9f1045a6fa9) (source and evidence checkpoint)
+**Verified Fork Commit**: [`2e32b1b2`](https://github.com/nahshongraham97/ps2-native-recomp/commit/2e32b1b29252706879991a020b4b4dbb4656e20e) (source and evidence checkpoint)
 
 ### Tier 1 · Catalogued & Classified (`research/ledger/functions.csv`)
 - Bounded ownership of 15,669 callable entries · verified-renderware 8, verified-game 12, verified-other-library 0, inferred-renderware 140, inferred-game 130, inferred-other 0, unresolved 15,379.

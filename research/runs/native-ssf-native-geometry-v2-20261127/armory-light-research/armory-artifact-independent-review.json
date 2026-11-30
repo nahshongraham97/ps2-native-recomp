@@ -1,0 +1,178 @@
+{
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10",
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "pt_load": [
+      {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      {
+        "offset": 5562240,
+        "vaddr": 8145024,
+        "filesz": 0,
+        "memsz": 1131008,
+        "flags": 7
+      },
+      {
+        "offset": 5562240,
+        "vaddr": 8145024,
+        "filesz": 0,
+        "memsz": 2097536,
+        "flags": 7
+      },
+      {
+        "offset": 5562240,
+        "vaddr": 8145024,
+        "filesz": 0,
+        "memsz": 1867392,
+        "flags": 7
+      },
+      {
+        "offset": 5562240,
+        "vaddr": 10242560,
+        "filesz": 0,
+        "memsz": 0,
+        "flags": 6
+      }
+    ]
+  },
+  "mapped_ranges": [
+    {
+      "vma": "0x57a960",
+      "mapped_offset": "0x47aa60",
+      "hardcoded_decoder_offset": "0x47aa60",
+      "mapping_agrees_for_this_input": true,
+      "header_words": [
+        "60000369",
+        "00000000",
+        "00000000",
+        "4a000000"
+      ],
+      "dma_claimed_total_bytes": 13984,
+      "span_in_filebacked_segment": true,
+      "mapped_span_sha256": "fd0131ed0fc7b1b4503944030d1b9ab7dd15345c96c9f5918d5c2a76e10fbac2"
+    },
+    {
+      "vma": "0x5818d0",
+      "mapped_offset": "0x4819d0",
+      "hardcoded_decoder_offset": "0x4819d0",
+      "mapping_agrees_for_this_input": true,
+      "header_words": [
+        "60000302",
+        "00000000",
+        "00000000",
+        "4a000000"
+      ],
+      "dma_claimed_total_bytes": 12336,
+      "span_in_filebacked_segment": true,
+      "mapped_span_sha256": "e586c8491fe21736917a89fc4b133abb038e5c047ba8bda0155de31df09d348d"
+    },
+    {
+      "vma": "0x58aff0",
+      "mapped_offset": "0x48b0f0",
+      "hardcoded_decoder_offset": "0x48b0f0",
+      "mapping_agrees_for_this_input": true,
+      "header_words": [
+        "600002d7",
+        "00000000",
+        "00000000",
+        "4a000000"
+      ],
+      "dma_claimed_total_bytes": 11648,
+      "span_in_filebacked_segment": true,
+      "mapped_span_sha256": "29ea16659a606068f52d7a22cb2ed3efead8edf84a044a92c8565b2b6267a0d8"
+    }
+  ],
+  "artifact_pins": {
+    "decode_vu1.py": "25b68087459593ae7f0ce724af50ea56ebb0e5581285743e2272e3150f0ce2d5",
+    "verify_armory_lighting.py": "88af8d86ced0a6268f10c2a23fab1e70ec479cf4d500d1d6f1cad9b66fe180cd",
+    "armory_lighting_proof.json": "d89f2da65d376e6f7e22a5e7b57c30a5ece8f37b8047b4de6f17192957e16d48"
+  },
+  "definite_static_limits": [
+    {
+      "file": "decode_vu1.py",
+      "lines": [
+        9,
+        10,
+        254,
+        263
+      ],
+      "finding": "Hardcoded mapping matches these three checked VMAs in this ELF, but function itself does not authenticate ELF/segments or validate bounds."
+    },
+    {
+      "file": "decode_vu1.py",
+      "lines": [
+        192,
+        200,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214
+      ],
+      "finding": "Outer mask allows only op11 0x3fc..0x3ff; inner tests for0x43c,0x43d,0x43e,0x43f,0x47c,...0x7bc are unreachable. Fallback has additional mappings; no semantic correctness inferred."
+    },
+    {
+      "file": "decode_vu1.py",
+      "lines": [
+        231,
+        246
+      ],
+      "finding": "Fallback op11==0x6fc first returns XITOP; later identical condition returning XTOP is unreachable. Cannot treat both labels as correct."
+    },
+    {
+      "file": "verify_armory_lighting.py",
+      "lines": [
+        221,
+        225,
+        239,
+        243,
+        247
+      ],
+      "finding": "corrupted_modulation compares different ambient input vectors; rejection is not a same-input defect comparison."
+    },
+    {
+      "file": "verify_armory_lighting.py",
+      "lines": [
+        25,
+        26,
+        34,
+        42,
+        69,
+        73,
+        114,
+        117,
+        123
+      ],
+      "finding": "f32 helper defined but unused; model mostly computes in Python binary64, so these tests are not a float32/EE/VU numerical fidelity proof."
+    },
+    {
+      "file": "decode_vu1.py",
+      "lines": [
+        259,
+        260,
+        261,
+        263,
+        266,
+        268,
+        269,
+        270,
+        275
+      ],
+      "finding": "Decoder treats DMA qwc payload as instruction pairs with one skip pattern rather than proving/executing complete VIF unpack framing; precise micro-PC/range provenance needs independent packet/MPG validation."
+    }
+  ],
+  "status": "STATIC_ARTIFACT_REVIEW_ONLY; TABLE_SEMANTICS_AND_FULL_MPG_FRAMING_UNVERIFIED"
+}

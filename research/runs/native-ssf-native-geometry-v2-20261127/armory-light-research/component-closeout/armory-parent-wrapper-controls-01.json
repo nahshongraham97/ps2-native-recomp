@@ -1,0 +1,77 @@
+{
+  "status": "PASS_FROZEN_PARENT_WRAPPER_BOUNDARIES",
+  "source_pins": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py": "38e135ff3c16cb8f373c6a6e1fecd777ec809f9f53e9f8df73ac1f134ab3885d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\run_check.py": "8f480fa98bf6be0eea66493c06cbac83ac15621018441a5c80cca3ca25cd5af2"
+  },
+  "cases": [
+    {
+      "name": "help",
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_marker": "Usage: run_check.py",
+      "stdout_sha256": "5d54a73a59e72c794bd4c3f626689f1706ff4461892e5b50bb01a27e8a987e73",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "forbidden_output": null,
+      "forbidden_output_created": false
+    },
+    {
+      "name": "inside_checkout_c_output",
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\armory-wrapper-c-output-must-never-exist",
+        "all"
+      ],
+      "exit_code": 1,
+      "expected_marker": "Task-controlled verification outputs must be under D:\\Codex",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "49c4ecb9a42ef9d44543a6991886e5f555bb634d4f658a1f48a8652436648217",
+      "forbidden_output": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\armory-wrapper-c-output-must-never-exist",
+      "forbidden_output_created": false
+    },
+    {
+      "name": "outside_checkout_c_output",
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\armory-wrapper-c-output-must-never-exist",
+        "all"
+      ],
+      "exit_code": 1,
+      "expected_marker": "Task-controlled verification outputs must be under D:\\Codex",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "49c4ecb9a42ef9d44543a6991886e5f555bb634d4f658a1f48a8652436648217",
+      "forbidden_output": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\armory-wrapper-c-output-must-never-exist",
+      "forbidden_output_created": false
+    },
+    {
+      "name": "safe_d_forwarding",
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py",
+        "D:\\Codex\\work\\mkar-material-light-20261130\\armory-parent-wrapper-controls-01\\safe-d-forwarded-unsupported-phase",
+        "armory_guard_unsupported_phase"
+      ],
+      "exit_code": 1,
+      "expected_marker": "build/client/negative/symbols required",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9bdd19e9bffb0c7708e4b51b4f82116947a063d706c6bb6b639ed2001655cfaf",
+      "forbidden_output": null,
+      "forbidden_output_created": false
+    }
+  ],
+  "safe_d_forwarding": "reached unchanged underlying unsupported-phase refusal afterDsource manifest; no build/client/game launched",
+  "oracle_runs": 0,
+  "fixture_changes": 0,
+  "source_plant_runs": 0,
+  "historical_limit": "Underlying fork runner still permits in-checkoutC outputs when called directly; the parent wrapper now rejects those before delegation."
+}

@@ -1,0 +1,25 @@
+Loading pointer scan evidence...
+Loaded 760 proven unreachable addresses and 2707 indirect candidate addresses.
+Building Xbox ledger...
+Building PS2 ledger and cross-platform map...
+Validating ledgers, board tiers, and cross-platform correspondence...
+  PASS: Verified all 73 GP accesses against retail SLUS_214.10 ELF Program Header 0.
+PASS: All validations successful:
+  Placeholder Registry: 26 registered unrecovered placeholders (Acceptance strictly OPEN)
+  Negative Link Diagnostic: undefined symbols: 0 | placeholders: 26
+  PS2 Total: 17510 | In-Scope: 15670 (Ported: 226, Donors: 0, Host-Rep: 10, Class: 2643, Open: 12791) | Stubbed: 1840
+  Xbox Total: 22579 | Donors: 0 | Candidates: 16 | Ported: 0 | Host-Rep: 0
+  Cross Map: 17519 rows, 51 role-mapped, 17 original pair signatures, 17468 unmapped
+  Verified all 73 GP accesses against retail SLUS_214.10 ELF binary.
+  Zero duplicate pairs across 226 PS2 ported and 16 Xbox candidate donor routines.
+  Zero foreign address mismatches in method tags.
+  Zero foreign address mismatches in assertion text.
+  Zero self-referential ps2: entries in donor column.
+  All source methods, test assertions, and cross-ISA signatures verified to exist on disk.
+Generated C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\research\ledger\xbox_functions.csv with 22579 rows.
+Generated C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\research\ledger\ps2_xbox_map.csv with 17519 rows.
+Generated C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\research\ledger\functions.csv with 17510 rows.
+Generating C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\progress.svg...
+Generated C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\progress.svg (3392 bytes).
+Synchronizing markdown progress blocks in README.md and TASK_BOARD.md...
+PASS: Markdown synchronization verified in README.md, TASK_BOARD.md, and PORT_STATUS.md.

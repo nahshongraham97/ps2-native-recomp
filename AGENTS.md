@@ -17,7 +17,7 @@ architecture, ownership admission or credit rules. The 5S.9 full-catalogue leaf
 cohort is capability only and cannot add to either credited tier. Apply the
 measured-pass stop rule in the execution contract before further bindings.
 
-**Exact resume:** Trace the actual asset-selected callbacks before adding retail lighting: the corrected typed material tails distinguish default Ashrah and Armory from the custom skinned bridge. Prove their light/effect arithmetic and final depth/alpha state; preserve diagnostic rendering. Main only; lighting implementation and whole-game acceptance remain open.
+**Exact resume:** Close the verified unskinned Armory5818D0 component checkpoint by syncing evidence and publishing both main branches. Next source dependencies are actual retail light/raster producers, active UV ownership and excluded material/skinned paths; none is admitted by the component test. Preserve the diagnostic policy, oracle and ledger20/2/236; whole-game acceptance remains OPEN.
 
 **Branch rule:** Every change is worked on, committed and pushed directly to main in both repositories. The only permitted side branch is the existing frozen r192-aot-closure-proof in the fork. Do not create, restore, switch to or commit on any other branch. The owner explicitly directed removal of the two merged Phase6 branches; their commits remain on main. Do not interpret historical branch records as permission to recreate them.
 

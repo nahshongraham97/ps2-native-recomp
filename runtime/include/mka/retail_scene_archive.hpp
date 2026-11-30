@@ -51,7 +51,8 @@ std::optional<RetailArchiveSceneLoadResult> load_retail_scene_streams_from_archi
 enum class RetailSsfSceneRenderPolicy {
     unbound_retail,
     diagnostic_unlit_raw_rgba8,
-    diagnostic_native_vif_unlit_raw_rgba8
+    diagnostic_native_vif_unlit_raw_rgba8,
+    retail_armory_unskinned
 };
 struct RetailSsfSceneSelection {
     std::string archive_resource_key;
@@ -63,6 +64,8 @@ struct RetailSsfSceneSelection {
     std::vector<std::size_t> texture_resource_indices;
     RetailSsfSceneRenderPolicy render_policy{RetailSsfSceneRenderPolicy::unbound_retail};
     std::optional<RetailSsfSkinBindingSelection> skin_binding;
+    // Required explicit native raster binding; never inferred from material IDs.
+    std::optional<RetailArmoryRasterState> armory_raster;
 };
 struct RetailDecodedSsfScene {
     RetailSsfGeometryData geometry;

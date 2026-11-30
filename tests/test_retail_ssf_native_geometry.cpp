@@ -1,4 +1,5 @@
 #include "mka/retail_scene_archive.hpp"
+#include "mka/retail_armory_lighting.hpp"
 #include "mka/retail_main.hpp"
 #include "mka/retail_ssf_animation.hpp"
 #include "mka/retail_game_session.hpp"
@@ -274,7 +275,7 @@ std::vector<std::byte> build_synthetic_vif_packet(
     std::uint32_t qwc_override,
     std::uint32_t extra_vif_opcode,
     bool use_unsupported_unpack,
-    bool truncate_unpack) {
+    bool truncate_unpack, bool include_normals = false) {
     std::vector<std::byte> vif;
     push_u32(vif, 0x05000000u); // STMOD
     push_u32(vif, 0x01000101u); // STCYCL 1,1
@@ -300,6 +301,15 @@ std::vector<std::byte> build_synthetic_vif_packet(
             push_u16(vif, (i == 4 || i == 5) ? 0x8000u : 0x0000u);
         }
     }
+    if (include_normals) {
+        // Signed V3_8 normals; retain all signed-byte boundaries through decoding.
+        push_u32(vif,0x6a088012u);
+        for (unsigned i=0;i<8;++i) {
+            vif.push_back(std::byte(i?0xffu:0x80u));
+            vif.push_back(std::byte(i?0x01u:0x00u));
+            vif.push_back(std::byte(i?0x81u:0x7fu));
+        }
+    }
     if (extra_vif_opcode != 0) {
         push_u32(vif, extra_vif_opcode);
     }
@@ -316,7 +326,64 @@ std::vector<std::byte> build_synthetic_vif_packet(
     return pkt;
 }
 
+void run_armory_lighting_vectors() {
+    std::puts("SSF_ARMORY_LIGHT_INPUT_READY");std::fflush(stdout);
+    const RetailRendererAffine identity{{1,0,0},{0,1,0},{0,0,1},{0,0,0}};
+    RetailArmoryLightingMaterial material{{255,255,255,255},1,1,true};
+    RetailArmoryLightingEnvironment light{identity,{0,0,0},{1,1,1},{-1,0,0}};
+    auto expect=[&](RetailArmoryLightingVertex vertex,const RetailArmoryLightingMaterial& m,
+                    const RetailArmoryLightingEnvironment& environment,std::array<std::uint8_t,4> bytes,const char* message){
+        RetailArmoryLightingFailure failure;
+        const auto result=shade_retail_armory_unskinned(vertex,m,environment,failure);
+        if(!result)std::fprintf(stderr,"Armory vector refusal: %s\n",failure.operation);
+        check(result==std::optional{bytes},message);
+    };
+    expect({{127,0,0},{0,0,0,128}},material,light,{127,127,127,128},"Armory source negative directional dot");
+    light.directional_at={1,0,0};
+    expect({{127,0,0},{0,0,0,128}},material,light,{0,0,0,128},"Armory opposite direction rejects positive-dot substitution");
+    expect({{-128,0,0},{0,0,0,128}},material,light,{128,128,128,128},"Armory signed negative128 and source upper clamp");
+    light.inverse_object_frame={{.5f,0,0},{0,1.0f/3.0f,0},{0,0,.2f},{0,0,0}};
+    light.directional_at={0,0,1};
+    expect({{0,0,-128},{0,0,0,128}},material,light,{25,25,25,128},"Armory inverse frame direction is not renormalized or inverse-scale multiplied");
+    light={identity,{0,0,0},{0,0,0},{0,0,0}};
+    expect({{0,0,0},{0,0,0,128}},material,light,{0,0,0,128},"Armory no prelit or light contributes zeroRGB");
+    material.color={128,128,128,128};
+    // 2*uploadedRGBA, not255*uploadedRGBA: partial prelit and alpha
+    // distinguish the erroneous external Python equation at identical inputs.
+    expect({{0,0,0},{64,32,16,128}},material,light,{32,16,8,64},"Armory nonzero prelit and partial alpha use source double material");
+    material.color={255,255,255,128};light.ambient={.5f,.25f,0};
+    expect({{0,0,0},{0,0,0,128}},material,light,{64,32,0,64},"Armory ambient coefficient and unlit partial alpha");
+    material.color={255,255,255,255};light.ambient={0,0,0};
+    expect({{0,0,0},{255,255,255,255}},material,light,{128,128,128,128},
+        "Armory common first-entry clamp applies to saturated prelit and alpha");
+    material.color={255,128,0,128};material.textured=false;light.ambient={0,0,0};
+    expect({{0,0,0},{32,32,32,64}},material,light,{64,32,0,32},"Armory untextured coefficient without invented255 clamp");
+    RetailSsfGeometryData geometry;geometry.is_native_ps2_vif=true;geometry.atomic_flags=5;
+    geometry.atomic_plugin_words={3,0,0,135};geometry.has_normals=geometry.has_colors=true;
+    geometry.vertices.resize(1);geometry.vertices[0].quantized_normal=std::array<std::int8_t,3>{0,0,127};
+    geometry.materials.resize(1);geometry.materials[0].source_extension.version=5;
+    geometry.materials[0].source_extension.tail_word=137;geometry.materials[0].textured=true;
+    RetailArmoryLightingFailure admission;
+    check(admit_retail_armory_geometry(geometry,admission),"Armory base geometry source admission");
+    geometry.materials[0].source_extension.tail_word=138;
+    check(!admit_retail_armory_geometry(geometry,admission)&&std::strstr(admission.operation,"unknown material ID"),
+        "Armory lit unknown material ID fails by name");
+    geometry.materials[0].source_extension.tail_word=137;geometry.materials[0].source_extension.control_bits=0x80000000u;
+    check(!admit_retail_armory_geometry(geometry,admission)&&std::strstr(admission.operation,"unknown material flags"),
+        "Armory lit unknown material flags fail by name");
+    geometry.materials[0].source_extension.control_bits=0;geometry.materials[0].source_extension.tail_word=141;
+    check(!admit_retail_armory_geometry(geometry,admission)&&std::strstr(admission.operation,"UV-matrix"),
+        "Armory lit unbound UV selection fails by name");
+    geometry.materials[0].source_extension.tail_word=137;geometry.skin=RetailSsfSkinData{};
+    check(!admit_retail_armory_geometry(geometry,admission)&&std::strstr(admission.operation,"skinned"),
+        "Armory lit skinned geometry fails by name");
+    RetailArmoryLightingFailure failure;light.directional_at.x=INFINITY;
+    check(!shade_retail_armory_unskinned({{0,0,0},{0,0,0,0}},material,light,failure)&&failure.operation[0],
+        "Armory nonfinite direction fails by name");
+}
+
 void run_unit_tests() {
+    run_armory_lighting_vectors();
     if constexpr (sizeof(std::size_t) > 4) {
         const auto wide_end = ssf_geometry_detail::bounded_chunk_end(0x20, 0xfffffff8u, std::size_t(0x100000100ull));
         check(wide_end && *wide_end == std::size_t(0x100000024ull), "64-bit bounded_chunk_end avoids u32 wrap");
@@ -324,6 +391,24 @@ void run_unit_tests() {
               "64-bit bounded_chunk_end rejects 1-byte overflow");
     }
     RetailSsfGeometryFailure f;
+    {
+        const auto packet=build_synthetic_vif_packet(6u,0u,0u,false,false,true);
+        const auto clump=make_synthetic_native_clump(packet);
+        const auto decoded=decode_retail_ssf_geometry(clump,{0,0,0},f);
+        check(decoded&&decoded->vertices.size()==8,"signed normal input decoded");
+        for(std::size_t i=0;i<decoded->vertices.size();++i) {
+            const std::array<std::int8_t,3> expected=i?std::array<std::int8_t,3>{-1,1,-127}:
+                std::array<std::int8_t,3>{-128,0,127};
+            const auto& vertex=decoded->vertices[i];
+            check(vertex.quantized_normal==std::optional{expected},"signed normal components retain exact source bits");
+            if(i==0)check(vertex.normal.x==-128.0f/127.0f&&vertex.normal.y==0.0f&&vertex.normal.z==1.0f,
+                "diagnostic float normal remains unchanged");
+        }
+        const auto absent=decode_retail_ssf_geometry(make_synthetic_native_clump(
+            build_synthetic_vif_packet(6u,0u,0u,false,false)),{0,0,0},f);
+        check(absent&&std::all_of(absent->vertices.begin(),absent->vertices.end(),[](const auto& v){return !v.quantized_normal;}),
+            "missing signed normal attribute stays explicitly absent");
+    }
     // 1. Valid synthetic 8-vertex strip with ADC break at indices 4 and 5 -> 2 + 2 = 4 triangles.
     {
         auto pkt = build_synthetic_vif_packet(6u, 0u, 0u, false, false);
@@ -622,16 +707,213 @@ void run_mkda_pak_census(const std::filesystem::path& root) {
                 g_original_materials,g_original_vectors,g_original_index_arrays,g_original_max_indices);
 }
 
+#ifdef _WIN32
+void run_armory_lit_gpu(const std::filesystem::path& original,const std::shared_ptr<NativeOffscreenDisplayService>& display) {
+    Fixture x(original);
+    check(x.renderer->construct_registered(x.f),"Armory lit persistent native Core owners constructed");
+    auto owner_frames=x.renderer->frames(x.f);auto owner_cameras=x.renderer->camera_module(x.f);
+    auto owner_rasters=x.renderer->rasters(x.f);auto owner_textures=x.renderer->textures(x.f);
+    auto owner_materials=x.renderer->materials(x.f);auto owner_worlds=x.renderer->world_module(x.f);
+    check(owner_frames&&owner_cameras&&owner_rasters&&owner_textures&&owner_materials&&owner_worlds,"Armory lit native owners available");
+    auto owner_counts=[&](){
+        RetailRendererFrameFailure ff;RetailRendererCameraFailure cf;RetailRendererRasterFailure rf;
+        const auto frame=owner_frames->observe_module(ff);const auto camera=owner_cameras->live_base_cameras(cf);
+        const auto raster=owner_rasters->live_rasters(rf);check(frame&&camera&&raster,"Armory lit actual CPU owners observable");
+        return std::array<std::size_t,7>{frame->live_base_frames,frame->dirty_roots,*camera,*raster,
+            owner_textures->active_count(),owner_materials->active_count(),owner_worlds->active_count()};
+    };
+    const auto baseline_owners=owner_counts();
+    x.main_state->scene=std::make_shared<NativeRetailSceneOwners>();
+    auto& config=x.main_state->scene->config;
+    config.viewport_width=64;config.viewport_height=48;config.near_clip=.01f;
+    config.far_clip=2000;config.display=display;config.call_show_raster=false;
+    config.clear_color={.1f,.2f,.3f,1};
+    RetailSsfSceneSelection selected;
+    selected.archive_resource_key="mkda.pak";selected.member.index=0;selected.section_index=0;
+    selected.clump_resource.name="BACKGROUND";selected.atomic_index=69;
+    selected.texture_resource_indices={41,49};selected.render_policy=RetailSsfSceneRenderPolicy::retail_armory_unskinned;
+    selected.armory_raster=RetailArmoryRasterState{true,RetailArmoryBlend::opaque,true};
+    config.ssf_scene=selected;
+    {
+        RetailRendererWorldFailure wf;const auto handle=owner_worlds->create_world(wf);
+        auto world=handle?owner_worlds->resolve_world(*handle,wf):nullptr;check(bool(world),"Armory lit rollback native World");
+        check(!world->add_light({1,static_cast<RetailWorldLightType>(3),{1,1,1},{0,0,-1},true},wf)&&
+            std::strstr(wf.operation,"point or unknown light"),"Armory lit point light input is refused by name");
+        {
+            RetailSceneResources resources(owner_rasters,owner_textures,owner_materials,owner_frames,world);
+            RetailSceneArchiveFailure failure;
+            fail_after=15;
+            const auto loaded=load_retail_ssf_scene_from_archive(x.startup.content,selected,1,
+                *owner_rasters,*owner_textures,*owner_materials,*owner_frames,*world,{},failure,resources);
+            fail_after=-1;
+            check(!loaded&&resources.empty()&&world->scene_objects().empty()&&!world->gpu_lit_program(wf),
+                "Armory lit allocation failure rolls back actual scene and GPU ownership");
+        }
+        check(owner_worlds->destroy_world(*handle,wf),"Armory lit rollback World retired");
+    }
+    check(owner_counts()==baseline_owners,"Armory lit failed load restores actual owner counts");
+    StartupFailure sf;
+    check(scene_bootstrap_required::continue_first_scene_at_225d40(*x.main_state,x.renderer,sf)==RetailStartupGate::ready,
+        "Armory lit225D40 loads authentic BACKGROUND base material groups");
+    auto& scene=*x.main_state->scene;const auto& geometry=scene.ssf_data->geometry;
+    check(geometry.atomic_plugin_words[3]==135&&scene.world->scene_objects().size()==2,
+        "Armory lit actual atomic135 and both material137 groups retained");
+    for(const auto& m:geometry.materials)check(m.source_extension.tail_word==137,"Armory lit selected source material137");
+    auto originals=scene.world->scene_objects();const auto frame=originals.front().frame;
+    const float scale=1.4f/geometry.bound_radius;const auto c=geometry.bound_center;
+    const RetailRendererMatrixValue placement{{{scale,0,0},{0,scale,0},{0,0,scale},{-c.x*scale,-.65f-c.y*scale,-c.z*scale}},0};
+    RetailRendererFrameFailure ff;
+    const auto observed=scene.frames->observe(frame,ff);check(bool(observed),"Armory lit source frame observed");
+    if(!observed->parent.empty())check(scene.frames->detach(frame,ff),"Armory lit native placement detached");
+    check(scene.frames->set_modelling(frame,placement,ff),"Armory lit fixed native test placement");
+    check(scene.frames->set_modelling(scene.camera_init->primary.frame,
+        {{{1,0,0},{0,1,0},{0,0,1},{0,0,-3}},0},ff),"Armory explicit native test camera placement");
+    const auto n=geometry.vertices.front().normal;
+    const RetailRendererPoint3 test_direction{-n.x*scale,-n.y*scale,-n.z*scale};
+    RetailRendererWorldFailure wf;
+    auto lights=[&](float intensity,bool reverse){
+        scene.world->clear_lights();const float sign=reverse?-1.0f:1.0f;
+        check(scene.world->add_light({100,RetailWorldLightType::directional,{intensity,intensity,intensity},
+            {test_direction.x*sign,test_direction.y*sign,test_direction.z*sign},true},wf),"Armory explicit TEST LIGHT binding");
+    };
+    struct Pixels {std::vector<std::uint8_t> rgba;std::vector<float> depth;};
+    std::puts("SSF_ARMORY_LIT_GPU_READY");std::fflush(stdout);
+    glAlphaFunc(GL_NEVER,.375f);glCullFace(GL_FRONT);glFrontFace(GL_CW);
+    glEnable(GL_ALPHA_TEST);glEnable(GL_CULL_FACE);
+    auto capture=[&](){
+        const bool rendered=main_binding::render_retail_frame(*x.main_state,sf);
+        if(!rendered)std::fprintf(stderr,"Armory render refusal: %s\n",sf.operation);
+        check(rendered,"Armory lit Main frame render");
+        GLint alpha_func{},cull_face{},front_face{};GLfloat alpha_reference{};
+        glGetIntegerv(GL_ALPHA_TEST_FUNC,&alpha_func);glGetFloatv(GL_ALPHA_TEST_REF,&alpha_reference);
+        glGetIntegerv(GL_CULL_FACE_MODE,&cull_face);glGetIntegerv(GL_FRONT_FACE,&front_face);
+        check(glIsEnabled(GL_ALPHA_TEST)&&glIsEnabled(GL_CULL_FACE)&&alpha_func==GL_NEVER&&alpha_reference==.375f&&
+            cull_face==GL_FRONT&&front_face==GL_CW,"Armory lit restores caller alpha and cull state");
+        RetailRendererCameraFailure cf;
+        check(scene.cameras->begin_update(scene.camera_init->primary.camera,cf),"Armory lit readback target");
+        Pixels pixels;pixels.rgba.resize(64*48*4);pixels.depth.resize(64*48);
+        glReadPixels(0,0,64,48,GL_RGBA,GL_UNSIGNED_BYTE,pixels.rgba.data());
+        glReadPixels(0,0,64,48,GL_DEPTH_COMPONENT,GL_FLOAT,pixels.depth.data());display->record_diagnostic_readback(2);
+        check(scene.cameras->end_update(scene.camera_init->primary.camera,cf),"Armory lit readback end");
+        check(glGetError()==GL_NO_ERROR,"Armory lit no GL errors");return pixels;
+    };
+    auto different=[](const Pixels& a,const Pixels& b){std::size_t count=0;
+        for(std::size_t i=0;i<a.depth.size();++i)if(a.depth[i]<.9999f&&
+            !std::equal(a.rgba.begin()+i*4,a.rgba.begin()+i*4+3,b.rgba.begin()+i*4))++count;return count;};
+    lights(.4f,false);const auto front=capture();
+    check(scene.world->add_light({101,RetailWorldLightType::directional,{1,1,1},test_direction,true},wf),
+        "Armory extra directional test input installed");
+    check(!main_binding::render_retail_frame(*x.main_state,sf)&&std::strstr(sf.operation,"multiple directional"),
+        "Armory lit unbound directional selection fails by name");
+    check(scene.world->remove_light(101,wf),"Armory extra directional test input removed");
+    const auto drawn=std::count_if(front.depth.begin(),front.depth.end(),[](float d){return d<.9999f;});
+    if(drawn<10){
+        auto low=geometry.vertices.front().position,high=low;
+        for(const auto& v:geometry.vertices){low.x=std::min(low.x,v.position.x);low.y=std::min(low.y,v.position.y);low.z=std::min(low.z,v.position.z);
+            high.x=std::max(high.x,v.position.x);high.y=std::max(high.y,v.position.y);high.z=std::max(high.z,v.position.z);}
+        const auto mm=std::minmax_element(front.depth.begin(),front.depth.end());
+        std::fprintf(stderr,"ARMORY_LIT_BOUNDS low=%g,%g,%g high=%g,%g,%g depth=%g/%g normal=%g,%g,%g\n",
+            low.x,low.y,low.z,high.x,high.y,high.z,*mm.first,*mm.second,n.x,n.y,n.z);
+        const auto debug_program=scene.world->gpu_lit_program(wf);
+        const auto debug_frame=scene.frames->observe(frame,ff);
+        std::fprintf(stderr,"ARMORY_LIT_DEBUG depth_pixels=%lld frames=%llu program=%u textures=%zu center=%g,%g,%g radius=%g scale=%g world_translation=%g,%g,%g\n",
+            static_cast<long long>(drawn),static_cast<unsigned long long>(scene.frames_rendered),debug_program?debug_program->program_id():0,
+            scene.world->gpu_texture_cache().size(),c.x,c.y,c.z,geometry.bound_radius,scale,
+            debug_frame?debug_frame->world.affine.translation.x:0,debug_frame?debug_frame->world.affine.translation.y:0,
+            debug_frame?debug_frame->world.affine.translation.z:0);
+        for(const auto& texture:scene.world->gpu_texture_cache()){
+            GLint previous{};glGetIntegerv(GL_TEXTURE_BINDING_2D,&previous);glBindTexture(GL_TEXTURE_2D,texture.gl_texture_id);
+            std::vector<unsigned char> bytes(std::size_t(texture.width)*texture.height*4);
+            glGetTexImage(GL_TEXTURE_2D,0,GL_RGBA,GL_UNSIGNED_BYTE,bytes.data());glBindTexture(GL_TEXTURE_2D,previous);
+            unsigned low=255,high=0;for(std::size_t i=3;i<bytes.size();i+=4){low=std::min(low,unsigned(bytes[i]));high=std::max(high,unsigned(bytes[i]));}
+            std::fprintf(stderr,"ARMORY_LIT_TEXTURE alpha=%u/%u size=%d/%d\n",low,high,texture.width,texture.height);
+        }
+        const auto& vertex=geometry.vertices.front();const auto& source=geometry.materials.front();RetailArmoryLightingFailure lf;
+        const auto debug_color=shade_retail_armory_unskinned({*vertex.quantized_normal,vertex.stored_color},
+            {source.stored_color,source.surface[0],source.surface[2],true},
+            {{{1/scale,0,0},{0,1/scale,0},{0,0,1/scale},{0,0,0}},{0,0,0},{.4f,.4f,.4f},test_direction},lf);
+        if(debug_color)std::fprintf(stderr,"ARMORY_LIT_CPU rgba=%u/%u/%u/%u source_alpha=%u\n",(*debug_color)[0],(*debug_color)[1],(*debug_color)[2],(*debug_color)[3],vertex.stored_color[3]);
+    }
+    check(drawn>=10,"Armory lit authentic pixels write depth");
+    lights(.4f,true);const auto back=capture();
+    check(different(front,back)>=3,"Armory lit actual pixels respond to directional light");
+    lights(.1f,false);const auto dim=capture();
+    check(different(front,dim)>=3,"Armory lit actual pixels respond to light intensity");
+    for(const auto& object:originals){RetailRendererMaterialFailure mf;
+        check(scene.materials->set_color(object.material,{128,64,255,255},mf),"Armory live native material modulation");}
+    const auto modulated=capture();
+    check(different(dim,modulated)>=3,"Armory lit actual pixels respond to material modulation");
+    for(const auto& object:originals){RetailRendererMaterialFailure mf;
+        check(scene.materials->set_color(object.material,{255,255,255,255},mf),"Armory restore native test material");}
+    const auto base=capture();
+    std::vector<RetailWorldSceneObject> overlays;
+    for(std::size_t i=0;i<originals.size();++i){
+        auto overlay=originals[i];overlay.id=1000+i;
+        auto overlay_frame=scene.frames->create_base_frame(ff);check(bool(overlay_frame),"Armory overlay frame owner");
+        scene.stream_resources->frames.push_back(*overlay_frame);auto transform=placement;
+        // A camera-relative0.9 scale preserves projected XY coverage while
+        // bringing the authentic overlay nearer to the test camera(0,0,-3).
+        transform.affine.right.x*=.9f;transform.affine.up.y*=.9f;transform.affine.at.z*=.9f;
+        transform.affine.translation.x*=.9f;transform.affine.translation.y*=.9f;
+        transform.affine.translation.z=-3.0f+.9f*(transform.affine.translation.z+3.0f);
+        check(scene.frames->set_modelling(*overlay_frame,transform,ff),"Armory overlay front placement");overlay.frame=*overlay_frame;
+        RetailRendererMaterialFailure mf;auto material=scene.materials->create_material(mf);check(bool(material),"Armory overlay native material owner");
+        scene.stream_resources->materials.push_back(*material);auto texture=scene.materials->get_texture(overlay.material,mf);
+        check(texture&&scene.materials->set_texture(*material,*texture,mf)&&scene.materials->set_color(*material,{0,255,0,64},mf),
+            "Armory overlay source partial alpha binding");
+        overlay.material=*material;overlay.armory_lit->raster={false,RetailArmoryBlend::opaque,false};
+        check(scene.world->add_scene_object(overlay,wf),"Armory overlay authentic geometry added");
+        scene.stream_resources->scene_objects.push_back(overlay.id);overlays.push_back(std::move(overlay));
+    }
+    const auto opaque_overlay=capture();
+    for(auto overlay:overlays){check(scene.world->remove_scene_object(overlay.id,wf),"Armory replace test raster binding");
+        overlay.armory_lit->raster.blend=RetailArmoryBlend::source_over;
+        check(scene.world->add_scene_object(std::move(overlay),wf),"Armory source-over binding added");}
+    const auto blended=capture();
+    check(base.depth==opaque_overlay.depth&&base.depth==blended.depth,"Armory blended layer preserves opaque depth");
+    std::size_t blended_pixels=0;
+    for(std::size_t i=0;i<base.depth.size();++i)if(base.depth[i]<.9999f){
+        bool changed=false;for(unsigned channel=0;channel<3;++channel)changed|=base.rgba[4*i+channel]!=opaque_overlay.rgba[4*i+channel];
+        if(!changed)continue;
+        for(unsigned channel=0;channel<3;++channel){const int expected=(int(base.rgba[4*i+channel])+int(opaque_overlay.rgba[4*i+channel])+1)/2;
+            check(std::abs(int(blended.rgba[4*i+channel])-expected)<=1,"Armory lit half-alpha source-over matches source alpha128 curve");}
+        ++blended_pixels;
+    }
+    check(blended_pixels>=3,"Armory lit measurable blended authentic pixels");
+    auto program=scene.world->gpu_lit_program(wf);check(program&&program->program_id(),"Armory actual cached native shader owner");
+    const GLuint program_id=program->program_id();using IsProgram=GLboolean(APIENTRY*)(GLuint);
+    const auto is_program=reinterpret_cast<IsProgram>(wglGetProcAddress("glIsProgram"));
+    check(is_program&&is_program(program_id),"Armory real GL program live");
+    std::vector<GLuint> textures;for(const auto& t:scene.world->gpu_texture_cache())textures.push_back(t.gl_texture_id);
+    const std::weak_ptr<NativeRetailWorld> retired=scene.world;
+    std::printf("SSF_ARMORY_LIT_GPU pixels=%lld direction=%zu intensity=%zu material=%zu blended=%zu\n",
+        static_cast<long long>(drawn),different(front,back),different(front,dim),different(dim,modulated),blended_pixels);
+    check(scene_bootstrap_required::continue_scene_reset_at_125d60(*x.main_state,sf),"Armory lit125D60 reset");
+    check(!is_program(program_id),"Armory lit reset deletes actual GL program");
+    for(auto texture:textures)check(glIsTexture(texture)==GL_FALSE,"Armory lit reset deletes actual GL textures");
+    check(retired.expired()&&program->program_id()==0&&glGetError()==GL_NO_ERROR,"Armory lit reset releases world and GL owners");
+    const auto after_owners=owner_counts();
+    check(after_owners==baseline_owners,"Armory lit reset restores actual CPU owner baseline");
+    std::printf("SSF_ARMORY_LIT_OWNERS before=%zu,%zu,%zu,%zu,%zu,%zu,%zu after=%zu,%zu,%zu,%zu,%zu,%zu,%zu\n",
+        baseline_owners[0],baseline_owners[1],baseline_owners[2],baseline_owners[3],baseline_owners[4],baseline_owners[5],baseline_owners[6],
+        after_owners[0],after_owners[1],after_owners[2],after_owners[3],after_owners[4],after_owners[5],after_owners[6]);
+    glDisable(GL_ALPHA_TEST);glDisable(GL_CULL_FACE);
+    std::puts("SSF_ARMORY_LIT_GPU_PASS");
+}
+#endif
+
 } // namespace
 
 int main(int argc, char** argv) try {
-    check(argc==3||(argc==4&&std::string_view(argv[3])=="--combined-only"),
-          "usage: <original_pak_root> <fresh_private_output> [--combined-only]");
-    const bool combined_only=argc==4;
+    check(argc==3||(argc==4&&(std::string_view(argv[3])=="--combined-only"||std::string_view(argv[3])=="--armory-lit-only")),
+          "usage: <original_pak_root> <fresh_private_output> [--combined-only|--armory-lit-only]");
+    const bool armory_only=argc==4&&std::string_view(argv[3])=="--armory-lit-only";
+    const bool combined_only=argc==4&&!armory_only;
     const std::filesystem::path original(argv[1]), output(argv[2]);
     std::filesystem::create_directories(output);
 
-    if(!combined_only){run_unit_tests();run_mkda_pak_census(original);}
+    if(!combined_only&&!armory_only){run_unit_tests();run_mkda_pak_census(original);}
+    if(armory_only)run_armory_lighting_vectors();
 
 #ifdef _WIN32
     // Authentic Armory rpGEOMETRYNATIVE GPU test through 225D40 -> Main -> 125D60 reset.
@@ -639,7 +921,7 @@ int main(int argc, char** argv) try {
     auto display = NativeOffscreenDisplayService::create(64, 48, df);
     check(display != nullptr && display->acquire_context(df), "acquire hidden GL context");
 
-    if(!combined_only) {
+    if(!combined_only&&!armory_only) {
     // 1. Allocation-failure rollback test via load_retail_ssf_scene_from_archive
     {
         Fixture x(original);
@@ -943,7 +1225,7 @@ int main(int argc, char** argv) try {
         std::printf("ASHRAH_BINDING_ALLOCATION_CUTS cuts=%zu success=1\n",allocation_cuts);
     }
     } // Separate legacy/ownership cases remain in the complete fixture.
-    {
+    if(!armory_only){
         Fixture x(original);
         check(x.renderer->construct_registered(x.f),"combined pre225D40 actual Core modules constructed");
         auto owner_frames=x.renderer->frames(x.f);auto owner_cameras=x.renderer->camera_module(x.f);
@@ -1149,6 +1431,30 @@ int main(int argc, char** argv) try {
         check(std::isfinite(extent)&&extent>0,"combined finite animated bounds");
         const RetailRendererPoint3 center{(low.x+high.x)*0.5f,(low.y+high.y)*0.5f,(low.z+high.z)*0.5f};
         const auto& objects=scene.world->scene_objects();
+        // Check each material group's retained source components, including
+        // the skinned character, before any GPU submission or frame placement.
+        std::size_t normal_object=0,retained_normal_vertices=0;
+        auto check_normal_groups=[&](const RetailSsfGeometryData& geometry){
+            for(std::size_t material=0;material<geometry.materials.size();++material){
+                std::vector<const RetailSsfGeometryVertex*> expected;
+                for(const auto& triangle:geometry.triangles)if(triangle.material==material)
+                    for(auto index:triangle.vertices)expected.push_back(&geometry.vertices[index]);
+                if(expected.empty())continue;
+                check(normal_object<objects.size(),"normal propagation object bounds");
+                const auto& actual=objects[normal_object++].triangles;
+                check(actual.size()==expected.size(),"normal propagation triangle order");
+                for(std::size_t i=0;i<actual.size();++i){
+                    check(expected[i]->quantized_normal&&actual[i].quantized_normal==expected[i]->quantized_normal,
+                        "connected scene retains exact signed asset normal");
+                    check(actual[i].normal==expected[i]->normal,"connected scene retains diagnostic float normal");
+                    ++retained_normal_vertices;
+                }
+            }
+        };
+        for(const auto* geometry:stage_geometries)check_normal_groups(*geometry);
+        check_normal_groups(g);
+        check(normal_object==objects.size()&&retained_normal_vertices>0,"signed normals retained for every combined asset group");
+        std::printf("SSF_SIGNED_NORMAL_PROPAGATION vertices=%zu objects=%zu\n",retained_normal_vertices,normal_object);
         RetailRendererFrameFailure ff;
         auto place=[&](const NativeRetailRendererFrameHandle& frame,const RetailRendererPoint3& c,float scale,float x,float y){
             const auto observed=scene.frames->observe(frame,ff);check(bool(observed),"combined placement frame observed");
@@ -1244,6 +1550,7 @@ int main(int argc, char** argv) try {
             int(after_session->render_suspended),int(after_session->has_world));
         std::puts("SSF_ANIMATION_COMBINED_GPU_PASS");
     }
+    if(!combined_only)run_armory_lit_gpu(original,display);
     (void)display->release_context(df);
 #endif
 

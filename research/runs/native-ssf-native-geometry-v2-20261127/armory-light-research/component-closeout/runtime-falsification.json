@@ -1,0 +1,3575 @@
+{
+  "schema": "mkar.native-ssf-animation.falsification.v2",
+  "status": "PASS_NAMED_NATIVE_CAPABILITIES_ONLY",
+  "positive_count": 2,
+  "source_plant_count": 11,
+  "source_changes": [],
+  "fixture_mutations": 0,
+  "oracle_runs": 0,
+  "native_credit_added": 0,
+  "authentic_retail_binding": "BOUNDED_SOURCE_ARMORY_BASE5818D0_TEST_LIGHT_ONLY; WHOLE_GAME_OPEN",
+  "scope": "Named source capabilities only; constructed fixtures cannot establish retail clip-to-skin binding or whole-game acceptance.",
+  "raw_receipt": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\RESULT.json",
+    "sha256": "aaacbbcb7e6cbea10c279f2ad9e19630de58d9106a2e7bd698ad294b3a203e53",
+    "bytes": 9295257
+  },
+  "locked_pin_count": 3876,
+  "locked_pin_list_sha256": "528a8084aa3bc259ea1b77f89c1539fd4ff302757ccc5d45c4c51c0a88a0e6cd",
+  "cases": [
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "positive_armory_light_inputs",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": null,
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.5997654000020702,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_light_inputs\\positive_armory_light_inputs.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_light_inputs\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.1999370000048657,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_light_inputs\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_light_inputs\\positive_armory_light_inputs.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_light_inputs\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.6427270999993198,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_light_inputs\\run.log",
+          "sha256": "aa210156aff41c2dbce0de00c4e22069af699324e1e8d8627944525c88cc9aab",
+          "bytes": 274
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\nSSF_ARMORY_LIT_GPU_READY\r\nSSF_ARMORY_LIT_GPU pixels=42 direction=42 intensity=42 material=42 blended=42\r\nSSF_ARMORY_LIT_OWNERS before=0,0,0,0,1,0,0 after=0,0,0,0,1,0,0\r\nSSF_ARMORY_LIT_GPU_PASS\r\nPASS: test_retail_ssf_native_geometry checks=240\r\n",
+        "stderr": ""
+      },
+      "expected_exit": 0,
+      "required_assertion": "SSF_ARMORY_LIT_GPU_PASS",
+      "required_ready_marker": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+        "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_light_inputs\\positive_armory_light_inputs.exe",
+        "sha256": "9fff96faad334c10241878399735e8cb280ef8ef15b9b1a77c64e1541154fff2",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_light_inputs\\positive_armory_light_inputs.exe",
+        "sha256": "9fff96faad334c10241878399735e8cb280ef8ef15b9b1a77c64e1541154fff2",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1176,
+        "sha256": "0d9cf6ce685ccab488720b3038136173fd473dc6a692705623debdb707c73be1"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "positive_armory_lit_gpu",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": null,
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.0518142000000807,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_lit_gpu\\positive_armory_lit_gpu.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_lit_gpu\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.12172129999817116,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_lit_gpu\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_lit_gpu\\positive_armory_lit_gpu.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_lit_gpu\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.24855289999686647,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_lit_gpu\\run.log",
+          "sha256": "aa210156aff41c2dbce0de00c4e22069af699324e1e8d8627944525c88cc9aab",
+          "bytes": 274
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\nSSF_ARMORY_LIT_GPU_READY\r\nSSF_ARMORY_LIT_GPU pixels=42 direction=42 intensity=42 material=42 blended=42\r\nSSF_ARMORY_LIT_OWNERS before=0,0,0,0,1,0,0 after=0,0,0,0,1,0,0\r\nSSF_ARMORY_LIT_GPU_PASS\r\nPASS: test_retail_ssf_native_geometry checks=240\r\n",
+        "stderr": ""
+      },
+      "expected_exit": 0,
+      "required_assertion": "SSF_ARMORY_LIT_GPU_PASS",
+      "required_ready_marker": "SSF_ARMORY_LIT_GPU_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+        "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+          "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+          "sha256": "6442ea96c0f7e815b30ac1998c95bdeaf39ce267ba7cfa9377de39769b157174",
+          "bytes": 165132
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+          "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+          "sha256": "6442ea96c0f7e815b30ac1998c95bdeaf39ce267ba7cfa9377de39769b157174",
+          "bytes": 165132
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_lit_gpu\\positive_armory_lit_gpu.exe",
+        "sha256": "e42e2b453595d65b54fcdfe17352aa42d093a4bb40059870756ab1608237d7b9",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\positive_armory_lit_gpu\\positive_armory_lit_gpu.exe",
+        "sha256": "e42e2b453595d65b54fcdfe17352aa42d093a4bb40059870756ab1608237d7b9",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1176,
+        "sha256": "17a00d524452473ea8f6bd93bc622844f45368011e2bfdff0c254b5c31b20df2"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_normal_divisor_127",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+          "sha256": "5b0eebf7a088af016f563010a5a3c988d203fc15319e2d3026d85af195f9516f",
+          "bytes": 6181
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\retail_armory_lighting.cpp",
+          "sha256": "5714754a85f260974eed2a3b3f4b8ec51bc60498e3dfc0d01d89a11225501c3b",
+          "bytes": 6181
+        },
+        "before": "    const std::array<float,3> direction{\n        -mul(add(add(mul(inverse.right.x,d.x),mul(inverse.up.x,d.y)),mul(inverse.at.x,d.z)),word(0x3c000000u)),\n        -mul(add(add(mul(inverse.right.y,d.x),mul(inverse.up.y,d.y)),mul(inverse.at.y,d.z)),word(0x3c000000u)),\n        -mul(add(add(mul(inverse.right.z,d.x),mul(inverse.up.z,d.y)),mul(inverse.at.z,d.z)),word(0x3c000000u))};",
+        "after": "    const std::array<float,3> direction{\n        -mul(add(add(mul(inverse.right.x,d.x),mul(inverse.up.x,d.y)),mul(inverse.at.x,d.z)),word(0x3c010204u)),\n        -mul(add(add(mul(inverse.right.y,d.x),mul(inverse.up.y,d.y)),mul(inverse.at.y,d.z)),word(0x3c010204u)),\n        -mul(add(add(mul(inverse.right.z,d.x),mul(inverse.up.z,d.y)),mul(inverse.at.z,d.z)),word(0x3c010204u))};"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.5997654000020702,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\retail_armory_lighting.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.6180977000040002,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\armory_normal_divisor_127.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.14575809999951161,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\armory_normal_divisor_127.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.13006649999442743,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\run.log",
+          "sha256": "ac309b67bf9b894588b00063ae7e88d55bf1b8bd86837de9817fc520307ab3e1",
+          "bytes": 147
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory source negative directional dot\r\nEXCEPTION: Armory source negative directional dot\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory source negative directional dot",
+      "required_ready_marker": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+        "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\retail_armory_lighting.cpp",
+          "sha256": "5714754a85f260974eed2a3b3f4b8ec51bc60498e3dfc0d01d89a11225501c3b",
+          "bytes": 6181
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\plant.obj",
+          "sha256": "d6cfd73f736026472e76c952a223a2d011a94314a668d593de0c41b877a9cdd0",
+          "bytes": 5371
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\plant.d",
+          "sha256": "df0d716004dfef579b0636dbd041da40cfb6ce1764989fa9c190ac8b0bd59b38",
+          "bytes": 109387
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\retail_armory_lighting.cpp",
+          "sha256": "5714754a85f260974eed2a3b3f4b8ec51bc60498e3dfc0d01d89a11225501c3b",
+          "bytes": 6181
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\plant.obj",
+          "sha256": "d6cfd73f736026472e76c952a223a2d011a94314a668d593de0c41b877a9cdd0",
+          "bytes": 5371
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\plant.d",
+          "sha256": "df0d716004dfef579b0636dbd041da40cfb6ce1764989fa9c190ac8b0bd59b38",
+          "bytes": 109387
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\armory_normal_divisor_127.exe",
+        "sha256": "48078a4aca826a880d80a94c0d4bb6dcfd12795225509bf2c2f84bc305d7f974",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_normal_divisor_127\\armory_normal_divisor_127.exe",
+        "sha256": "48078a4aca826a880d80a94c0d4bb6dcfd12795225509bf2c2f84bc305d7f974",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "287b08a0c3398a1baa12a86c13a9b42dcb833b60ecce7cb3cc2a2a3406274466"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_reverse_direction",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+          "sha256": "5b0eebf7a088af016f563010a5a3c988d203fc15319e2d3026d85af195f9516f",
+          "bytes": 6181
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\retail_armory_lighting.cpp",
+          "sha256": "6416417bf552a0778345d6da0662d9328afdd5d36163ca69c6e8c31d7c87ec7c",
+          "bytes": 6178
+        },
+        "before": "    const std::array<float,3> direction{\n        -mul(add(add(mul(inverse.right.x,d.x),mul(inverse.up.x,d.y)),mul(inverse.at.x,d.z)),word(0x3c000000u)),\n        -mul(add(add(mul(inverse.right.y,d.x),mul(inverse.up.y,d.y)),mul(inverse.at.y,d.z)),word(0x3c000000u)),\n        -mul(add(add(mul(inverse.right.z,d.x),mul(inverse.up.z,d.y)),mul(inverse.at.z,d.z)),word(0x3c000000u))};",
+        "after": "    const std::array<float,3> direction{\n        mul(add(add(mul(inverse.right.x,d.x),mul(inverse.up.x,d.y)),mul(inverse.at.x,d.z)),word(0x3c000000u)),\n        mul(add(add(mul(inverse.right.y,d.x),mul(inverse.up.y,d.y)),mul(inverse.at.y,d.z)),word(0x3c000000u)),\n        mul(add(add(mul(inverse.right.z,d.x),mul(inverse.up.z,d.y)),mul(inverse.at.z,d.z)),word(0x3c000000u))};"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.5997654000020702,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\retail_armory_lighting.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.611436600003799,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\armory_reverse_direction.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.14420119999704184,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\armory_reverse_direction.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.11161549999815179,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\run.log",
+          "sha256": "ac309b67bf9b894588b00063ae7e88d55bf1b8bd86837de9817fc520307ab3e1",
+          "bytes": 147
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory source negative directional dot\r\nEXCEPTION: Armory source negative directional dot\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory source negative directional dot",
+      "required_ready_marker": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+        "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\retail_armory_lighting.cpp",
+          "sha256": "6416417bf552a0778345d6da0662d9328afdd5d36163ca69c6e8c31d7c87ec7c",
+          "bytes": 6178
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\plant.obj",
+          "sha256": "7b6ff0a2ff4b149a56c9847dee1f682d46da15540d3d734071f39f21eb3fdee1",
+          "bytes": 5318
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\plant.d",
+          "sha256": "f424bd57f361668f3398a96b86052bba7c2c6ecacc0041711f79c53b57538115",
+          "bytes": 109385
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\retail_armory_lighting.cpp",
+          "sha256": "6416417bf552a0778345d6da0662d9328afdd5d36163ca69c6e8c31d7c87ec7c",
+          "bytes": 6178
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\plant.obj",
+          "sha256": "7b6ff0a2ff4b149a56c9847dee1f682d46da15540d3d734071f39f21eb3fdee1",
+          "bytes": 5318
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\plant.d",
+          "sha256": "f424bd57f361668f3398a96b86052bba7c2c6ecacc0041711f79c53b57538115",
+          "bytes": 109385
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\armory_reverse_direction.exe",
+        "sha256": "f6a99ff9e96bb32f593faf94086634d6ca9ccb3d7d8d9c18f38c2c20cfdd9da4",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_reverse_direction\\armory_reverse_direction.exe",
+        "sha256": "f6a99ff9e96bb32f593faf94086634d6ca9ccb3d7d8d9c18f38c2c20cfdd9da4",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "50a3a12c987efb1f432102ff5a6a021e4f7e62ed42782ef076a10b2b4c134478"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_drop_ambient",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+          "sha256": "5b0eebf7a088af016f563010a5a3c988d203fc15319e2d3026d85af195f9516f",
+          "bytes": 6181
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\retail_armory_lighting.cpp",
+          "sha256": "1d1e9c5eeac8f4604eeea06e406a99632915c3dbeb9a9aa3e7bce5eb559911d7",
+          "bytes": 6163
+        },
+        "before": "            value=add(add(value,ambient_term),mul(directional_term,dot));",
+        "after": "            value=add(value,mul(directional_term,dot));"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.5997654000020702,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\retail_armory_lighting.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.6160365000032471,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\armory_drop_ambient.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.1317127000002074,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\armory_drop_ambient.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.14110559999971883,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\run.log",
+          "sha256": "cdde6dd2fa47a5382949fc454dc4eb54476ae50c4448a4892351f20af8ba347b",
+          "bytes": 171
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory ambient coefficient and unlit partial alpha\r\nEXCEPTION: Armory ambient coefficient and unlit partial alpha\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory ambient coefficient and unlit partial alpha",
+      "required_ready_marker": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+        "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\retail_armory_lighting.cpp",
+          "sha256": "1d1e9c5eeac8f4604eeea06e406a99632915c3dbeb9a9aa3e7bce5eb559911d7",
+          "bytes": 6163
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\plant.obj",
+          "sha256": "d519c0cd8c785e49888e4c1c23dc7d12c297384191b7d98ee3d2c43218ca2eea",
+          "bytes": 5335
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\plant.d",
+          "sha256": "3519bc7edb18f8b467432145083cbbdd41fec7c66facf0bac7693e9c5881414b",
+          "bytes": 109375
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\retail_armory_lighting.cpp",
+          "sha256": "1d1e9c5eeac8f4604eeea06e406a99632915c3dbeb9a9aa3e7bce5eb559911d7",
+          "bytes": 6163
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\plant.obj",
+          "sha256": "d519c0cd8c785e49888e4c1c23dc7d12c297384191b7d98ee3d2c43218ca2eea",
+          "bytes": 5335
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\plant.d",
+          "sha256": "3519bc7edb18f8b467432145083cbbdd41fec7c66facf0bac7693e9c5881414b",
+          "bytes": 109375
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\armory_drop_ambient.exe",
+        "sha256": "0a41974cd4c5fad2d594eb124cfcd11a992e5066adfc329b60a63a0cef2358dd",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_ambient\\armory_drop_ambient.exe",
+        "sha256": "0a41974cd4c5fad2d594eb124cfcd11a992e5066adfc329b60a63a0cef2358dd",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "33bc04da0998f410649585368ef40fbd64d2f9a73d33b3df2135d2f4e6557bdb"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_drop_diffuse",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+          "sha256": "5b0eebf7a088af016f563010a5a3c988d203fc15319e2d3026d85af195f9516f",
+          "bytes": 6181
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\retail_armory_lighting.cpp",
+          "sha256": "1c8eddb11f5580edb5c6ceedf721e6004bc1a91fe6ea55b540a2985854502d55",
+          "bytes": 6150
+        },
+        "before": "            value=add(add(value,ambient_term),mul(directional_term,dot));",
+        "after": "            value=add(value,ambient_term);"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.5997654000020702,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\retail_armory_lighting.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.6093645000000834,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\armory_drop_diffuse.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.13913740000134567,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\armory_drop_diffuse.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.1242433000006713,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\run.log",
+          "sha256": "ac309b67bf9b894588b00063ae7e88d55bf1b8bd86837de9817fc520307ab3e1",
+          "bytes": 147
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory source negative directional dot\r\nEXCEPTION: Armory source negative directional dot\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory source negative directional dot",
+      "required_ready_marker": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+        "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\retail_armory_lighting.cpp",
+          "sha256": "1c8eddb11f5580edb5c6ceedf721e6004bc1a91fe6ea55b540a2985854502d55",
+          "bytes": 6150
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\plant.obj",
+          "sha256": "e5a59e8f9d04781e9b83f2a4c3cf8527045761569d62d0033488a8ff43a0b6dc",
+          "bytes": 5292
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\plant.d",
+          "sha256": "e4aa58e6994db82f3a7ce62b125fe566dd25aad66e9afb3276b0853ef46b749a",
+          "bytes": 109375
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\retail_armory_lighting.cpp",
+          "sha256": "1c8eddb11f5580edb5c6ceedf721e6004bc1a91fe6ea55b540a2985854502d55",
+          "bytes": 6150
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\plant.obj",
+          "sha256": "e5a59e8f9d04781e9b83f2a4c3cf8527045761569d62d0033488a8ff43a0b6dc",
+          "bytes": 5292
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\plant.d",
+          "sha256": "e4aa58e6994db82f3a7ce62b125fe566dd25aad66e9afb3276b0853ef46b749a",
+          "bytes": 109375
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\armory_drop_diffuse.exe",
+        "sha256": "107ba95b800c960b3bdabc322c45e7844462ed85eac3d4d18a9531c0c39b0cc3",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_drop_diffuse\\armory_drop_diffuse.exe",
+        "sha256": "107ba95b800c960b3bdabc322c45e7844462ed85eac3d4d18a9531c0c39b0cc3",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "a5182d62aefcb75b21c6dbe66ee700cd75c491e90ca7953b73361a4bfd50a83c"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_prelit_255_instead_2",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+          "sha256": "5b0eebf7a088af016f563010a5a3c988d203fc15319e2d3026d85af195f9516f",
+          "bytes": 6181
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\retail_armory_lighting.cpp",
+          "sha256": "c03c6fb2fd31ab5a6688f494e705d2e15608fa2733e3fcbee34288288bfb951a",
+          "bytes": 6199
+        },
+        "before": "        float value=mul(float(vertex.color[channel]),mul(uploaded,2.0f));",
+        "after": "        float value=mul(float(vertex.color[channel]),mul(uploaded,channel==3?2.0f:255.0f));"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.5997654000020702,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\retail_armory_lighting.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.641984500005492,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\armory_prelit_255_instead_2.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.12448169999697711,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\armory_prelit_255_instead_2.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.1457869000005303,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\run.log",
+          "sha256": "d10be9ee0b59c0b72c799e3d4a3fbefb3b8facbfc989aa1326706054e300d458",
+          "bytes": 203
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory nonzero prelit and partial alpha use source double material\r\nEXCEPTION: Armory nonzero prelit and partial alpha use source double material\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory nonzero prelit and partial alpha use source double material",
+      "required_ready_marker": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+        "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\retail_armory_lighting.cpp",
+          "sha256": "c03c6fb2fd31ab5a6688f494e705d2e15608fa2733e3fcbee34288288bfb951a",
+          "bytes": 6199
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\plant.obj",
+          "sha256": "42bfd9b4c9117eabcb08b90f9436c7032eb6a1f7f42d7eab37254aa405b01196",
+          "bytes": 5350
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\plant.d",
+          "sha256": "1679c6162cb70c25a56b8917f58ef30960a098fd52c49866576ff9fff9f7f172",
+          "bytes": 109391
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\retail_armory_lighting.cpp",
+          "sha256": "c03c6fb2fd31ab5a6688f494e705d2e15608fa2733e3fcbee34288288bfb951a",
+          "bytes": 6199
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\plant.obj",
+          "sha256": "42bfd9b4c9117eabcb08b90f9436c7032eb6a1f7f42d7eab37254aa405b01196",
+          "bytes": 5350
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\plant.d",
+          "sha256": "1679c6162cb70c25a56b8917f58ef30960a098fd52c49866576ff9fff9f7f172",
+          "bytes": 109391
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\armory_prelit_255_instead_2.exe",
+        "sha256": "04f129b55e772680061570bd66714e14b019009b32704c817de11314e7113634",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_prelit_255_instead_2\\armory_prelit_255_instead_2.exe",
+        "sha256": "04f129b55e772680061570bd66714e14b019009b32704c817de11314e7113634",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "0193c53f282d9d518f12a60afa8f49dacca795e9d5f65e4c396ae8e8b333e376"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_alpha_255_instead_2",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+          "sha256": "5b0eebf7a088af016f563010a5a3c988d203fc15319e2d3026d85af195f9516f",
+          "bytes": 6181
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\retail_armory_lighting.cpp",
+          "sha256": "d58d60374b7da240e3be0248a8287be319770972ae98061947c7ca074642e9df",
+          "bytes": 6199
+        },
+        "before": "        float value=mul(float(vertex.color[channel]),mul(uploaded,2.0f));",
+        "after": "        float value=mul(float(vertex.color[channel]),mul(uploaded,channel==3?255.0f:2.0f));"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.5997654000020702,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\retail_armory_lighting.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.599380800005747,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\armory_alpha_255_instead_2.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.13897300000098767,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\armory_alpha_255_instead_2.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.12304479999875184,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\run.log",
+          "sha256": "d10be9ee0b59c0b72c799e3d4a3fbefb3b8facbfc989aa1326706054e300d458",
+          "bytes": 203
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory nonzero prelit and partial alpha use source double material\r\nEXCEPTION: Armory nonzero prelit and partial alpha use source double material\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory nonzero prelit and partial alpha use source double material",
+      "required_ready_marker": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+        "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\retail_armory_lighting.cpp",
+          "sha256": "d58d60374b7da240e3be0248a8287be319770972ae98061947c7ca074642e9df",
+          "bytes": 6199
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\plant.obj",
+          "sha256": "3c94627693cdaef5d15ed5c1e2772253e0e66fe6161c3ca3171546015346ed85",
+          "bytes": 5385
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\plant.d",
+          "sha256": "9ed0de5c33e3889a3ddebd7df1fd462324f72763eb08fe8be057811f282ae299",
+          "bytes": 109389
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\retail_armory_lighting.cpp",
+          "sha256": "d58d60374b7da240e3be0248a8287be319770972ae98061947c7ca074642e9df",
+          "bytes": 6199
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\plant.obj",
+          "sha256": "3c94627693cdaef5d15ed5c1e2772253e0e66fe6161c3ca3171546015346ed85",
+          "bytes": 5385
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\plant.d",
+          "sha256": "9ed0de5c33e3889a3ddebd7df1fd462324f72763eb08fe8be057811f282ae299",
+          "bytes": 109389
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\armory_alpha_255_instead_2.exe",
+        "sha256": "437196516dc30a4522a471a84a9a2fae989cb99aab76c0fe1b9c7e896e01e950",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_alpha_255_instead_2\\armory_alpha_255_instead_2.exe",
+        "sha256": "437196516dc30a4522a471a84a9a2fae989cb99aab76c0fe1b9c7e896e01e950",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "dd6051ccd83cc5af1a5cc72bb8a99afa6e03d8454872f9be22fb355fd0b6347b"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_clamp_255",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+          "sha256": "5b0eebf7a088af016f563010a5a3c988d203fc15319e2d3026d85af195f9516f",
+          "bytes": 6181
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\retail_armory_lighting.cpp",
+          "sha256": "a5f2cc3127cbe82b6a771c39119921cd00a9aee42668644b5a975702365ce2b5",
+          "bytes": 6181
+        },
+        "before": "    const float clamp=word(0x4300199au);",
+        "after": "    const float clamp=word(0x437f0000u);"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.5997654000020702,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\retail_armory_lighting.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.6290431000015815,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\armory_clamp_255.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.13400640000327257,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\armory_clamp_255.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.12517239999579033,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\run.log",
+          "sha256": "bd8993edeb974be152d88c1d9582d9313c6e3bf62086581d55aceb92cdb54113",
+          "bytes": 209
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory common first-entry clamp applies to saturated prelit and alpha\r\nEXCEPTION: Armory common first-entry clamp applies to saturated prelit and alpha\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory common first-entry clamp applies to saturated prelit and alpha",
+      "required_ready_marker": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+        "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\retail_armory_lighting.cpp",
+          "sha256": "a5f2cc3127cbe82b6a771c39119921cd00a9aee42668644b5a975702365ce2b5",
+          "bytes": 6181
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\plant.obj",
+          "sha256": "5b2dec2f25b5c132105b0365e22333c44fc9fa0839a6100000f3d09889c7eae4",
+          "bytes": 5349
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\plant.d",
+          "sha256": "d867fe24df108116e777455e59f77ae5285ea9dc17df3d547477cdd4dcdfdb32",
+          "bytes": 109369
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\retail_armory_lighting.cpp",
+          "sha256": "a5f2cc3127cbe82b6a771c39119921cd00a9aee42668644b5a975702365ce2b5",
+          "bytes": 6181
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\plant.obj",
+          "sha256": "5b2dec2f25b5c132105b0365e22333c44fc9fa0839a6100000f3d09889c7eae4",
+          "bytes": 5349
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\plant.d",
+          "sha256": "d867fe24df108116e777455e59f77ae5285ea9dc17df3d547477cdd4dcdfdb32",
+          "bytes": 109369
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\armory_clamp_255.exe",
+        "sha256": "b3161b4aba82ef11771538575bd40fc090c14e4a866c7fef322a4fcadf3001e3",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_clamp_255\\armory_clamp_255.exe",
+        "sha256": "b3161b4aba82ef11771538575bd40fc090c14e4a866c7fef322a4fcadf3001e3",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "8ad4e8a5abe43544a007d0715243554e353fb3d51a737bfe746ccd838973511f"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_gpu_alpha_divisor_255",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+          "sha256": "0f98f9e043ffd0e3a44c3074216117f574811a97798075d6f236b3260a415ff4",
+          "bytes": 131564
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\retail_renderer_cameras.cpp",
+          "sha256": "9313a2b04b68066017410c0ff142d8a1d69680cca2215e7b48cf78db1e035d83",
+          "bytes": 131564
+        },
+        "before": " gl_FragColor=vec4(rgba.rgb/255.0,clamp(rgba.a/128.0,0.0,1.0));",
+        "after": " gl_FragColor=vec4(rgba.rgb/255.0,clamp(rgba.a/255.0,0.0,1.0));"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.0518142000000807,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\retail_renderer_cameras.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 2.4172343000027467,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\armory_gpu_alpha_divisor_255.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.12940700000035577,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\armory_gpu_alpha_divisor_255.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.25842720000218833,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\run.log",
+          "sha256": "bf09eed8df77f06ce1578866d438691f5803d896719ece3fc503c24040ec8ba7",
+          "bytes": 223
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\nSSF_ARMORY_LIT_GPU_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory lit half-alpha source-over matches source alpha128 curve\r\nEXCEPTION: Armory lit half-alpha source-over matches source alpha128 curve\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory lit half-alpha source-over matches source alpha128 curve",
+      "required_ready_marker": "SSF_ARMORY_LIT_GPU_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+        "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+          "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+          "sha256": "6442ea96c0f7e815b30ac1998c95bdeaf39ce267ba7cfa9377de39769b157174",
+          "bytes": 165132
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\retail_renderer_cameras.cpp",
+          "sha256": "9313a2b04b68066017410c0ff142d8a1d69680cca2215e7b48cf78db1e035d83",
+          "bytes": 131564
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\plant.obj",
+          "sha256": "27497bf6996ac246e4bee54150ee3f51e82913ce0238aaec25140c75a359a382",
+          "bytes": 297752
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\plant.d",
+          "sha256": "c27964972935a22da79d0a84a66078d96ee805ecaeba781117bfe62588c03e48",
+          "bytes": 149745
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+          "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+          "sha256": "6442ea96c0f7e815b30ac1998c95bdeaf39ce267ba7cfa9377de39769b157174",
+          "bytes": 165132
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\retail_renderer_cameras.cpp",
+          "sha256": "9313a2b04b68066017410c0ff142d8a1d69680cca2215e7b48cf78db1e035d83",
+          "bytes": 131564
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\plant.obj",
+          "sha256": "27497bf6996ac246e4bee54150ee3f51e82913ce0238aaec25140c75a359a382",
+          "bytes": 297752
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\plant.d",
+          "sha256": "c27964972935a22da79d0a84a66078d96ee805ecaeba781117bfe62588c03e48",
+          "bytes": 149745
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\armory_gpu_alpha_divisor_255.exe",
+        "sha256": "04b28d4b517b354722e61146e4e931e93266d441e7cfedff10f90f720a37851a",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_alpha_divisor_255\\armory_gpu_alpha_divisor_255.exe",
+        "sha256": "04b28d4b517b354722e61146e4e931e93266d441e7cfedff10f90f720a37851a",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "75ec8fc66a6127b7a3cfd383c355993576085fc0c29bc91e9a5f1f83247987f0"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_gpu_drop_direction",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+          "sha256": "0f98f9e043ffd0e3a44c3074216117f574811a97798075d6f236b3260a415ff4",
+          "bytes": 131564
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\retail_renderer_cameras.cpp",
+          "sha256": "0e2db04e253094a28e74fe4b37b5e88b7b9bcade8eb8927b517fe03265b665cb",
+          "bytes": 131560
+        },
+        "before": "     environment.directional_color=light.color;environment.directional_at=light.direction;",
+        "after": "     environment.directional_color={0,0,0};environment.directional_at=light.direction;"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.0518142000000807,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\retail_renderer_cameras.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 2.4235399999961373,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\armory_gpu_drop_direction.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.13672139999835053,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\armory_gpu_drop_direction.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.2507785999987391,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\run.log",
+          "sha256": "30527ee0f591c1a404322ae55e386f51fcd9b4cbfa0058940311c5d418ec1fb7",
+          "bytes": 203
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\nSSF_ARMORY_LIT_GPU_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory lit actual pixels respond to directional light\r\nEXCEPTION: Armory lit actual pixels respond to directional light\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory lit actual pixels respond to directional light",
+      "required_ready_marker": "SSF_ARMORY_LIT_GPU_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+        "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+          "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+          "sha256": "6442ea96c0f7e815b30ac1998c95bdeaf39ce267ba7cfa9377de39769b157174",
+          "bytes": 165132
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\retail_renderer_cameras.cpp",
+          "sha256": "0e2db04e253094a28e74fe4b37b5e88b7b9bcade8eb8927b517fe03265b665cb",
+          "bytes": 131560
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\plant.obj",
+          "sha256": "f7d594093892e09da0c419fb7224b924667a5d1a791cef3b6fb646ec83d02f40",
+          "bytes": 297768
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\plant.d",
+          "sha256": "c5d8de5544744d53713362e5ca04994305365496fd74fe5d604a8858729dc3e3",
+          "bytes": 149739
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+          "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+          "sha256": "6442ea96c0f7e815b30ac1998c95bdeaf39ce267ba7cfa9377de39769b157174",
+          "bytes": 165132
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\retail_renderer_cameras.cpp",
+          "sha256": "0e2db04e253094a28e74fe4b37b5e88b7b9bcade8eb8927b517fe03265b665cb",
+          "bytes": 131560
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\plant.obj",
+          "sha256": "f7d594093892e09da0c419fb7224b924667a5d1a791cef3b6fb646ec83d02f40",
+          "bytes": 297768
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\plant.d",
+          "sha256": "c5d8de5544744d53713362e5ca04994305365496fd74fe5d604a8858729dc3e3",
+          "bytes": 149739
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\armory_gpu_drop_direction.exe",
+        "sha256": "e1c7e5fb829bf761004868136af55b1d6ed58d366820298bb34b1c675930655f",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_drop_direction\\armory_gpu_drop_direction.exe",
+        "sha256": "e1c7e5fb829bf761004868136af55b1d6ed58d366820298bb34b1c675930655f",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "e39ba2102417a8ba23e9ec9387aa32c9ba33477c214abcb0c3e3e6cbfb826e0f"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_loader_accept_unknown_138",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_armory_lighting.cpp",
+          "sha256": "5b0eebf7a088af016f563010a5a3c988d203fc15319e2d3026d85af195f9516f",
+          "bytes": 6181
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\retail_armory_lighting.cpp",
+          "sha256": "da75fc3cefc40648510150c807d87d1b2c886e54223e0b2904bb2a8b9f198ab8",
+          "bytes": 6208
+        },
+        "before": "                    if(extension.tail_word!=137u&&extension.tail_word!=141u) {",
+        "after": "                    if(extension.tail_word!=137u&&extension.tail_word!=141u&&extension.tail_word!=138u) {"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.5997654000020702,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\retail_armory_lighting.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.6060164000009536,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\armory_loader_accept_unknown_138.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.15690059999906225,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\armory_loader_accept_unknown_138.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.12585780000517843,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\run.log",
+          "sha256": "c0b0f294beed79fafd13ec4acf11140a849f40a425354ed6027245b08dfd849f",
+          "bytes": 159
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory lit unknown material ID fails by name\r\nEXCEPTION: Armory lit unknown material ID fails by name\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory lit unknown material ID fails by name",
+      "required_ready_marker": "SSF_ARMORY_LIGHT_INPUT_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+        "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\retail_armory_lighting.cpp",
+          "sha256": "da75fc3cefc40648510150c807d87d1b2c886e54223e0b2904bb2a8b9f198ab8",
+          "bytes": 6208
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\plant.obj",
+          "sha256": "6ebf246ca7ba7019f46bb557667e4f2250bcc2d20adc3a3ee7f341ffccc0b738",
+          "bytes": 5387
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\plant.d",
+          "sha256": "461b35307a75dfaf7055dd8eb97df6f5d297d39fca047b91be9c0f0d7a2b7a81",
+          "bytes": 109401
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.obj",
+          "sha256": "842c4c5a431e3909a3c7dfcc0737b061e26d069ed1e261487391e24134085d8e",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_light_inputs\\fixture.d",
+          "sha256": "e7f772e15b1031e05777c748687699a1c3b04e85d0b70c5a53ab59e8710300d1",
+          "bytes": 165142
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\retail_armory_lighting.cpp",
+          "sha256": "da75fc3cefc40648510150c807d87d1b2c886e54223e0b2904bb2a8b9f198ab8",
+          "bytes": 6208
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\plant.obj",
+          "sha256": "6ebf246ca7ba7019f46bb557667e4f2250bcc2d20adc3a3ee7f341ffccc0b738",
+          "bytes": 5387
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\plant.d",
+          "sha256": "461b35307a75dfaf7055dd8eb97df6f5d297d39fca047b91be9c0f0d7a2b7a81",
+          "bytes": 109401
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\armory_loader_accept_unknown_138.exe",
+        "sha256": "02b4aa37702b61a983a1c56dc2e024a740d7eb9e09e5669ca0a49538fcb12119",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_loader_accept_unknown_138\\armory_loader_accept_unknown_138.exe",
+        "sha256": "02b4aa37702b61a983a1c56dc2e024a740d7eb9e09e5669ca0a49538fcb12119",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "78bcdf35f36a11d9ff43f174648a1b42e591b31302a45cb21c91cf489eb8edba"
+      }
+    },
+    {
+      "schema": "mkar.native-ssf-animation.falsification.v2",
+      "name": "armory_gpu_reset_leak_program",
+      "status": "PASS_EXPECTED_ASSERTION",
+      "source_mutation": {
+        "source": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+          "sha256": "0f98f9e043ffd0e3a44c3074216117f574811a97798075d6f236b3260a415ff4",
+          "bytes": 131564
+        },
+        "clone": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\retail_renderer_cameras.cpp",
+          "sha256": "96744027cad85bbf01e62d9a0462f224d4ecfab6c0c469c467282743b6c31e1a",
+          "bytes": 131538
+        },
+        "before": "   delete_program_(program_);if(glGetError()!=GL_NO_ERROR)return false;program_=0;",
+        "after": "   if(glGetError()!=GL_NO_ERROR)return false;program_=0;"
+      },
+      "build": [
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 3.0518142000000807,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+            "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+            "-ID:/Codex/work/mkar-material-light-20261130/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+            "-isystem",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+            "-O3",
+            "-DNDEBUG",
+            "-std=gnu++20",
+            "-MD",
+            "-MT",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\plant.obj",
+            "-MF",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\plant.d",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\plant.obj",
+            "-c",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\retail_renderer_cameras.cpp",
+            "-iquote",
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 2.4590697000021464,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+            "-O3",
+            "-DNDEBUG",
+            "-static-libgcc",
+            "-static-libstdc++",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\plant.obj",
+            "-o",
+            "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\armory_gpu_reset_leak_program.exe",
+            "-Wl,--out-implib,D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\isolated.dll.a",
+            "-Wl,--major-image-version,0,--minor-image-version,0",
+            "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+            "libmka_native_retail_startup.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_startup.a",
+            "libmka_native_retail_system_art_cpu.a",
+            "libmka_native_retail_sound_runtime.a",
+            "libmka_native_retail_text_storage.a",
+            "libmka_native_save_store.a",
+            "libmka_native_retail_middleware_frame.a",
+            "libmka_native_retail_file_paths.a",
+            "libmka_native_retail_crt.a",
+            "libmka_native_retail_platform.a",
+            "libmka_native_retail_loading.a",
+            "libmka_native_retail_keyboard.a",
+            "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+            "libmka_native_retail_profile_owners.a",
+            "libmka_native_retail_memory_owners.a",
+            "libmka_native_wave_allocation.a",
+            "libmka_native_allocation_profile.a",
+            "libmka_native_allocation_class.a",
+            "libmka_native_heap.a",
+            "libmka_native_retail_game_resource_registry.a",
+            "libmka_native_permanent_string_data.a",
+            "libmka_native_game_actions.a",
+            "libmka_native_sound_resources.a",
+            "libmka_native_retail_ssf.a",
+            "libmka_native_retail_archive.a",
+            "libmka_native_typed_retail.a",
+            "libmka_native_retail_game_session.a",
+            "libmka_native_retail_task_registry.a",
+            "-lpthread",
+            "libmka_native_profile_aggregate.a",
+            "libmka_native_profile_preferences.a",
+            "libmka_native_saved_profile_child.a",
+            "libmka_native_saved_profile_defaults.a",
+            "libmka_native_media.a",
+            "-lopengl32",
+            "-lgdi32",
+            "-luser32",
+            "libmka_native_user_paths.a",
+            "-lbcrypt",
+            "libmka_native_audio_device.a",
+            "-lshell32",
+            "-lole32",
+            "-luuid",
+            "libmka_native_gpu_completion.a",
+            "libmka_native_art_section_data.a",
+            "libmka_native_content_volume.a",
+            "-lkernel32",
+            "-luser32",
+            "-lgdi32",
+            "-lwinspool",
+            "-lshell32",
+            "-lole32",
+            "-loleaut32",
+            "-luuid",
+            "-lcomdlg32",
+            "-ladvapi32"
+          ],
+          "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\build",
+          "exit_code": 0,
+          "timed_out": false,
+          "seconds": 0.14702560000296216,
+          "log": {
+            "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\link.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\armory_gpu_reset_leak_program.exe",
+          "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+          "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\fixtures",
+          "--armory-lit-only"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\cwd",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.27478420000261394,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\run.log",
+          "sha256": "5c7aa7345caa671acb77c85269a13e45aad2ba5047e423105ddae2c5136e8574",
+          "bytes": 260
+        },
+        "stdout": "SSF_ARMORY_LIGHT_INPUT_READY\r\nSSF_ARMORY_LIT_GPU_READY\r\nSSF_ARMORY_LIT_GPU pixels=42 direction=42 intensity=42 material=42 blended=42\r\n",
+        "stderr": "FAIL ssf_native_geometry: Armory lit reset deletes actual GL program\r\nEXCEPTION: Armory lit reset deletes actual GL program\r\n"
+      },
+      "expected_exit": 1,
+      "required_assertion": "Armory lit reset deletes actual GL program",
+      "required_ready_marker": "SSF_ARMORY_LIT_GPU_READY",
+      "fixture_source": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+        "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+        "bytes": 100707
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+        "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+        "bytes": 363123
+      },
+      "artifacts_before_link": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+          "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+          "sha256": "6442ea96c0f7e815b30ac1998c95bdeaf39ce267ba7cfa9377de39769b157174",
+          "bytes": 165132
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\retail_renderer_cameras.cpp",
+          "sha256": "96744027cad85bbf01e62d9a0462f224d4ecfab6c0c469c467282743b6c31e1a",
+          "bytes": 131538
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\plant.obj",
+          "sha256": "1eeb525a8db03015af25ff3573da9c4f7452fe7e088871b3a6d6b135bf218a79",
+          "bytes": 297736
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\plant.d",
+          "sha256": "cdf4098c03e9d2063a5517d8673d1ac602069293a6fbc6a74dc460b00a2f522a",
+          "bytes": 149747
+        }
+      ],
+      "artifacts_after_run": [
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\test_retail_ssf_native_geometry.cpp",
+          "sha256": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb",
+          "bytes": 100707
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.obj",
+          "sha256": "3a482c5698fac1a35564e646b671f819a23c9ea0a9206101bf51a0ebe8c5f4ff",
+          "bytes": 363123
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\fixture_armory_lit_gpu\\fixture.d",
+          "sha256": "6442ea96c0f7e815b30ac1998c95bdeaf39ce267ba7cfa9377de39769b157174",
+          "bytes": 165132
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\retail_renderer_cameras.cpp",
+          "sha256": "96744027cad85bbf01e62d9a0462f224d4ecfab6c0c469c467282743b6c31e1a",
+          "bytes": 131538
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\plant.obj",
+          "sha256": "1eeb525a8db03015af25ff3573da9c4f7452fe7e088871b3a6d6b135bf218a79",
+          "bytes": 297736
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\plant.d",
+          "sha256": "cdf4098c03e9d2063a5517d8673d1ac602069293a6fbc6a74dc460b00a2f522a",
+          "bytes": 149747
+        }
+      ],
+      "binary_before_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\armory_gpu_reset_leak_program.exe",
+        "sha256": "0888008918a940dcb58a472d62ee021e0d475856174f54f95a9fb061888566ea",
+        "bytes": 4461056
+      },
+      "binary_after_run": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\armory_gpu_reset_leak_program\\armory_gpu_reset_leak_program.exe",
+        "sha256": "0888008918a940dcb58a472d62ee021e0d475856174f54f95a9fb061888566ea",
+        "bytes": 4461056
+      },
+      "actual_dependency_closure_summary": {
+        "count": 1177,
+        "sha256": "c308086ba5d293aa7f56d398a5da25f5c360abb07cd2c1926c8228808732c34e"
+      }
+    }
+  ]
+}

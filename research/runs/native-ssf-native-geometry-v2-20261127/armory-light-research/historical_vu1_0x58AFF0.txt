@@ -1,0 +1,1451 @@
+VMA 0x58aff0: DMA w0=0x600002d7 VIF w3=0x4a000000 -> 727 qwords (1454 VU insns)
+  0000: 000002ff 01cd03f8 | NOP                                | LQ.xyz vf13, 1016(vi0)
+  0008: 0040006b 018303f9 | MAXi.z vf1, vf0                    | LQ.xy vf3, 1017(vi0)
+  0010: 018003ab 01c703f0 | MAXi.xy vf14, vf0                  | LQ.xyz vf7, 1008(vi0)
+  0018: 004000eb 01c203f1 | MAXi.z vf3, vf0                    | LQ.xyz vf2, 1009(vi0)
+  0020: 00400103 01cc03f2 | ADDw.z vf4, vf0, vf0               | LQ.xyz vf12, 1010(vi0)
+  0028: 018d1b68 01c603f3 | SUB.xy vf13, vf3, vf13             | LQ.xyz vf6, 1011(vi0)
+  0030: 0027005a 8000033c | MULz.w vf1, vf0, vf7               | NOP
+  0038: 0022009a 8000033c | MULz.w vf2, vf0, vf2               | NOP
+  0040: 002c00da 8000033c | MULz.w vf3, vf0, vf12              | NOP
+  0048: 8026011a 3f000000 | [I] MULz.w vf4, vf0, vf6           | LOI 0.5 (0x3f000000)
+  0050: 00200a1e 8000033c | ADDi.w vf8, vf1                    | NOP
+  0058: 0020119e 100103e6 | ADDi.w vf6, vf2                    | IADDIU vi1, vi0, 998
+  0060: 002019de 01c50fff | ADDi.w vf7, vf3                    | LQ.xyz vf5, -1(vi1)
+  0068: 0020235e 01c90ffd | ADDi.w vf13, vf4                   | LQ.xyz vf9, -3(vi1)
+  0070: 01883847 01e80ffc | SUBw.xy vf1, vf7, vf8              | LQ.xyzw vf8, -4(vi1)
+  0078: 01861087 01ca0ffe | SUBw.xy vf2, vf2, vf6              | LQ.xyz vf10, -2(vi1)
+  0080: 018760c7 81c70b7c | SUBw.xy vf3, vf12, vf7             | MR32.xyz vf7, vf1
+  0088: 018d3107 01c603fb | SUBw.xy vf4, vf6, vf13             | LQ.xyz vf6, 1019(vi0)
+  0090: 01c843db 81c80b7c | MULw.xyz vf15, vf8, vf8            | MR32.xyz vf8, vf1
+  0098: 01c84b1b 81c90b7c | MULw.xyz vf12, vf9, vf8            | MR32.xyz vf9, vf1
+  00a0: 81c8549b 437f0000 | [I] MULw.xyz vf18, vf10, vf8       | LOI 255.0 (0x437f0000)
+  00a8: 81c0319e 3c000000 | [I] ADDi.xyz vf6, vf6              | LOI 0.0078125 (0x3c000000)
+  00b0: 0020035e 8000033c | ADDi.w vf13, vf0                   | NOP
+  00b8: 01c979bc 8000033c | MULAx.xyz vf15, vf9                | NOP
+  00c0: 01c960bd 81ca0b7c | MADDAy.xyz vf12, vf9               | MR32.xyz vf10, vf1
+  00c8: 01c731ea 81cb0b7c | MULq.xyz vf7, vf6                  | MR32.xyz vf11, vf1
+  00d0: 01c8322a 8000033c | MULq.xyz vf8, vf6                  | NOP
+  00d8: 01c9940a 8000033c | MADDz.xyz vf16, vf18, vf9          | NOP
+  00e0: 01ca326a 01d103f7 | MULq.xyz vf9, vf6                  | LQ.xyz vf17, 1015(vi0)
+  00e8: 01cb79bc 81ca0b7c | MULAx.xyz vf15, vf11               | MR32.xyz vf10, vf1
+  00f0: 01cb60bd 81f40b7c | MADDAy.xyz vf12, vf11              | MR32.xyzw vf20, vf1
+  00f8: 01cd841b 8000033c | MULw.xyz vf16, vf16, vf13          | NOP
+  0100: 01cb94ca 8000033c | MADDz.xyz vf19, vf18, vf11         | NOP
+  0108: 0191086a 8000033c | MULq.xy vf1, vf1                   | NOP
+  0110: 01d479bc 81cb0b7c | MULAx.xyz vf15, vf20               | MR32.xyz vf11, vf1
+  0118: 01d460bd 81f50b7c | MADDAy.xyz vf12, vf20              | MR32.xyzw vf21, vf1
+  0120: 01cd9cdb 8000033c | MULw.xyz vf19, vf19, vf13          | NOP
+  0128: 01d4948a 8000033c | MADDz.xyz vf18, vf18, vf20         | NOP
+  0130: 019110aa 8000033c | MULq.xy vf2, vf2                   | NOP
+  0138: 01d579bc 8000033c | MULAx.xyz vf15, vf21               | NOP
+  0140: 01d560bd 8000033c | MADDAy.xyz vf12, vf21              | NOP
+  0148: 01cd931b 8000033c | MULw.xyz vf12, vf18, vf13          | NOP
+  0150: 01d5294a 8000033c | MADDz.xyz vf5, vf5, vf21           | NOP
+  0158: 003401ec 8000033c | MULi.w vf7, vf0                    | NOP
+  0160: 003501ac 8000033c | MULi.w vf6, vf0                    | NOP
+  0168: 019118ea 8000033c | MULq.xy vf3, vf3                   | NOP
+  0170: 01cd2bdb 8000033c | MULw.xyz vf15, vf5, vf13           | NOP
+  0178: 01d1212a 8000033c | MULq.xyz vf4, vf4                  | NOP
+  0180: 00263b6f 8000033c | MINI.w vf13, vf7, vf6              | NOP
+  0188: 01ca316a 014a03fc | MULq.xyz vf5, vf6                  | LQ.xz vf10, 1020(vi0)
+  0190: 01d0046c 8000033c | MULi.xyz vf17, vf0                 | NOP
+  0198: 81d3042c 3f000000 | [I] MULi.xyz vf16, vf0             | LOI 0.5 (0x3f000000)
+  01a0: 80206b5d 3b808081 | [I] MADDq.w vf13, vf13             | LOI 0.003921568859368563 (0x3b808081)
+  01a8: 0140549e 8000033c | ADDi.xz vf18, vf10                 | NOP
+  01b0: 01cb31aa 8000033c | MULq.xyz vf6, vf6                  | NOP
+  01b8: 01110280 8000033c | ADDx.x vf10, vf0, vf17             | NOP
+  01c0: 01cd421b 8000033c | MULw.xyz vf8, vf8, vf13            | NOP
+  01c8: 01cd4a5b 8000033c | MULw.xyz vf9, vf9, vf13            | NOP
+  01d0: 01d239d8 8000033c | MULx.xyz vf7, vf7, vf18            | NOP
+  01d8: 00900280 8000033c | ADDx.y vf10, vf0, vf16             | NOP
+  01e0: 01d2421a 8000033c | MULz.xyz vf8, vf8, vf18            | NOP
+  01e8: 01d24a5a 8000033c | MULz.xyz vf9, vf9, vf18            | NOP
+  01f0: 004c0280 8000033c | ADDx.z vf10, vf0, vf12             | NOP
+  01f8: 002f0298 8000033c | MULx.w vf10, vf0, vf15             | NOP
+  0200: 011102c1 8000033c | ADDy.x vf11, vf0, vf17             | NOP
+  0208: 009002c1 8000033c | ADDy.y vf11, vf0, vf16             | NOP
+  0210: 004c02c1 8000033c | ADDy.z vf11, vf0, vf12             | NOP
+  0218: 002f02d9 8000033c | MULy.w vf11, vf0, vf15             | NOP
+  0220: 01110302 004e02d1 | ADDz.x vf12, vf0, vf17             | LQ.z vf14, 721(vi0)
+  0228: 00900302 8000033c | ADDz.y vf12, vf0, vf16             | NOP
+  0230: 004c0302 8000033c | ADDz.z vf12, vf0, vf12             | NOP
+  0238: 002f031a 8000033c | MULz.w vf12, vf0, vf15             | NOP
+  0240: 01ce6b68 8000033c | SUB.xyz vf13, vf13, vf14           | NOP
+  0248: 000002ff 800206bc | NOP                                | L40(op11=0x6bc, d=0, it=2, is=0)
+  0250: 000002ff 08231001 | NOP                                | ILW.w vi3, 1(vi2)
+  0258: 000002ff 10041002 | NOP                                | IADDIU vi4, vi2, 4098
+  0260: 000002ff 8000043e | NOP                                | SQRT Q, vf0x
+  0268: 000002ff 804e043d | NOP                                | SQI.z vf0, (vi14++)
+  0270: 800002ff 4300199a | [I] NOP                            | LOI 128.10000610351562 (0x4300199a)
+  0278: 000002ff 50030032 | NOP                                | IBEQ vi3, vi0, 0x0410
+  0280: 0020015e 10010080 | ADDi.w vf5, vf0                    | IADDIU vi1, vi0, 128
+  0288: 000002ff 80032170 | NOP                                | IADD vi5, vi4, vi3
+  0290: 000002ff 81ef237c | NOP                                | MR32.xyzw vf15, vf4
+  0298: 000002ff 80037bfc | NOP                                | MOVE.0 vf3, vf15
+  02a0: 000002ff 01f31800 | NOP                                | LQ.xyzw vf19, 0(vi3)
+  02a8: 000002ff 01f01801 | NOP                                | LQ.xyzw vf16, 1(vi3)
+  02b0: 000002ff 01f21802 | NOP                                | LQ.xyzw vf18, 2(vi3)
+  02b8: 000002ff 01d11803 | NOP                                | LQ.xyz vf17, 3(vi3)
+  02c0: 000002ff 80311bfd | NOP                                | LQI.w vf17, (vi3++)
+  02c8: 000002ff 80237bfc | NOP                                | MOVE.w vf3, vf15
+  02d0: 000002ff 03e39800 | NOP                                | SQ.xyzw vf19, 0(vi3)
+  02d8: 000002ff 03e38001 | NOP                                | SQ.xyzw vf16, 1(vi3)
+  02e0: 000002ff 03e39002 | NOP                                | SQ.xyzw vf18, 2(vi3)
+  02e8: 000002ff 03e38803 | NOP                                | SQ.xyzw vf17, 3(vi3)
+  02f0: 000002ff 80437bfc | NOP                                | MOVE.z vf3, vf15
+  02f8: 000002ff 01f31800 | NOP                                | LQ.xyzw vf19, 0(vi3)
+  0300: 000002ff 01f21801 | NOP                                | LQ.xyzw vf18, 1(vi3)
+  0308: 000002ff 01f11802 | NOP                                | LQ.xyzw vf17, 2(vi3)
+  0310: 000002ff 01d01803 | NOP                                | LQ.xyz vf16, 3(vi3)
+  0318: 000002ff 80301bfd | NOP                                | LQI.w vf16, (vi3++)
+  0320: 000002ff 80637bfc | NOP                                | MOVE.zw vf3, vf15
+  0328: 000002ff 50042819 | NOP                                | IBEQ vi4, vi5, 0x03f8
+  0330: 000002ff 03e39800 | NOP                                | SQ.xyzw vf19, 0(vi3)
+  0338: 000002ff 81ef237c | NOP                                | MR32.xyzw vf15, vf4
+  0340: 000002ff 03e39001 | NOP                                | SQ.xyzw vf18, 1(vi3)
+  0348: 000002ff 03e38802 | NOP                                | SQ.xyzw vf17, 2(vi3)
+  0350: 000002ff 03e38003 | NOP                                | SQ.xyzw vf16, 3(vi3)
+  0358: 000002ff 80037bfc | NOP                                | MOVE.0 vf3, vf15
+  0360: 000002ff 01f31800 | NOP                                | LQ.xyzw vf19, 0(vi3)
+  0368: 000002ff 01f01801 | NOP                                | LQ.xyzw vf16, 1(vi3)
+  0370: 000002ff 01f21802 | NOP                                | LQ.xyzw vf18, 2(vi3)
+  0378: 000002ff 01d11803 | NOP                                | LQ.xyz vf17, 3(vi3)
+  0380: 000002ff 80311bfd | NOP                                | LQI.w vf17, (vi3++)
+  0388: 000002ff 80237bfc | NOP                                | MOVE.w vf3, vf15
+  0390: 000002ff 03e39800 | NOP                                | SQ.xyzw vf19, 0(vi3)
+  0398: 000002ff 03e38001 | NOP                                | SQ.xyzw vf16, 1(vi3)
+  03a0: 000002ff 03e39002 | NOP                                | SQ.xyzw vf18, 2(vi3)
+  03a8: 000002ff 03e38803 | NOP                                | SQ.xyzw vf17, 3(vi3)
+  03b0: 000002ff 80437bfc | NOP                                | MOVE.z vf3, vf15
+  03b8: 000002ff 01f31800 | NOP                                | LQ.xyzw vf19, 0(vi3)
+  03c0: 000002ff 01f21801 | NOP                                | LQ.xyzw vf18, 1(vi3)
+  03c8: 000002ff 01f11802 | NOP                                | LQ.xyzw vf17, 2(vi3)
+  03d0: 000002ff 01d01803 | NOP                                | LQ.xyz vf16, 3(vi3)
+  03d8: 000002ff 80301bfd | NOP                                | LQI.w vf16, (vi3++)
+  03e0: 000002ff 80637bfc | NOP                                | MOVE.zw vf3, vf15
+  03e8: 000002ff 52042fe9 | NOP                                | IBNE vi4, vi5, 0x0338
+  03f0: 000002ff 03e39800 | NOP                                | SQ.xyzw vf19, 0(vi3)
+  03f8: 000002ff 03e39001 | NOP                                | SQ.xyzw vf18, 1(vi3)
+  0400: 000002ff 03e38802 | NOP                                | SQ.xyzw vf17, 2(vi3)
+  0408: 000002ff 03e38003 | NOP                                | SQ.xyzw vf16, 3(vi3)
+  0410: 000002ff 090303ff | NOP                                | ILW.x vi3, 1023(vi0)
+  0418: 000002ff 8000033c | NOP                                | NOP
+  0420: 000002ff 8000033c | NOP                                | NOP
+  0428: 000002ff 10040040 | NOP                                | IADDIU vi4, vi0, 64
+  0430: 000002ff 800418f4 | NOP                                | IAND vi3, vi3, vi4
+  0438: 000002ff 8000033c | NOP                                | NOP
+  0440: 000002ff 5203001d | NOP                                | IBNE vi3, vi0, 0x0530
+  0448: 000002ff 8000033c | NOP                                | NOP
+  0450: 000002ff 01d01000 | NOP                                | LQ.xyz vf16, 0(vi2)
+  0458: 000002ff 8000033c | NOP                                | NOP
+  0460: 000002ff 802f0bfd | NOP                                | LQI.w vf15, (vi1++)
+  0468: 000002ff 1003100f | NOP                                | IADDIU vi3, vi2, 4111
+  0470: 000002ff 800483fc | NOP                                | MOVE.0 vf4, vf16
+  0478: 000002ff 802183fc | NOP                                | MOVE.w vf1, vf16
+  0480: 000002ff 804283fc | NOP                                | MOVE.z vf2, vf16
+  0488: 000002ff 80012070 | NOP                                | IADD vi1, vi4, vi1
+  0490: 000002ff 800208b0 | NOP                                | IADD vi2, vi1, vi2
+  0498: 000002ff 8000033c | NOP                                | NOP
+  04a0: 000002ff 50020003 | NOP                                | IBEQ vi2, vi0, 0x04c0
+  04a8: 000002ff 8000033c | NOP                                | NOP
+  04b0: 000002ff 42010149 | NOP                                | BAL vi1, 0x0f00
+  04b8: 000002ff 8000033c | NOP                                | NOP
+  04c0: 000002ff 800406bc | NOP                                | L40(op11=0x6bc, d=0, it=4, is=0)
+  04c8: 000002ff 01d02001 | NOP                                | LQ.xyz vf16, 1(vi4)
+  04d0: 000002ff 800483fc | NOP                                | MOVE.0 vf4, vf16
+  04d8: 000002ff 802283fc | NOP                                | MOVE.w vf2, vf16
+  04e0: 000002ff 804183fc | NOP                                | MOVE.z vf1, vf16
+  04e8: 000002ff 800220b0 | NOP                                | IADD vi2, vi4, vi2
+  04f0: 000002ff 80011070 | NOP                                | IADD vi1, vi2, vi1
+  04f8: 000002ff 8000033c | NOP                                | NOP
+  0500: 000002ff 50010003 | NOP                                | IBEQ vi1, vi0, 0x0520
+  0508: 000002ff 8000033c | NOP                                | NOP
+  0510: 000002ff 4201013d | NOP                                | BAL vi1, 0x0f00
+  0518: 000002ff 8000033c | NOP                                | NOP
+  0520: 000002ff 4000001b | NOP                                | B 0x0600
+  0528: 000002ff 8000033c | NOP                                | NOP
+  0530: 000002ff 01cf1000 | NOP                                | LQ.xyz vf15, 0(vi2)
+  0538: 000002ff 8000033c | NOP                                | NOP
+  0540: 000002ff 8000033c | NOP                                | NOP
+  0548: 000002ff 1001100f | NOP                                | IADDIU vi1, vi2, 4111
+  0550: 000002ff 80037bfc | NOP                                | MOVE.0 vf3, vf15
+  0558: 000002ff 80247bfc | NOP                                | MOVE.w vf4, vf15
+  0560: 000002ff 80427bfc | NOP                                | MOVE.z vf2, vf15
+  0568: 000002ff 80041930 | NOP                                | IADD vi4, vi3, vi4
+  0570: 000002ff 800220b0 | NOP                                | IADD vi2, vi4, vi2
+  0578: 000002ff 8000033c | NOP                                | NOP
+  0580: 000002ff 50020003 | NOP                                | IBEQ vi2, vi0, 0x05a0
+  0588: 000002ff 002e02d1 | NOP                                | LQ.w vf14, 721(vi0)
+  0590: 000002ff 4202031c | NOP                                | BAL vi2, 0x1e78
+  0598: 000002ff 8000033c | NOP                                | NOP
+  05a0: 000002ff 800306bc | NOP                                | L40(op11=0x6bc, d=0, it=3, is=0)
+  05a8: 000002ff 01cf1801 | NOP                                | LQ.xyz vf15, 1(vi3)
+  05b0: 000002ff 80037bfc | NOP                                | MOVE.0 vf3, vf15
+  05b8: 000002ff 80247bfc | NOP                                | MOVE.w vf4, vf15
+  05c0: 000002ff 80427bfc | NOP                                | MOVE.z vf2, vf15
+  05c8: 000002ff 80041930 | NOP                                | IADD vi4, vi3, vi4
+  05d0: 000002ff 800220b0 | NOP                                | IADD vi2, vi4, vi2
+  05d8: 000002ff 8000033c | NOP                                | NOP
+  05e0: 000002ff 50020003 | NOP                                | IBEQ vi2, vi0, 0x0600
+  05e8: 000002ff 8000033c | NOP                                | NOP
+  05f0: 000002ff 42020310 | NOP                                | BAL vi2, 0x1e78
+  05f8: 000002ff 8000033c | NOP                                | NOP
+  0600: 000002ff 100102d9 | NOP                                | IADDIU vi1, vi0, 729
+  0608: 000002ff 00ee03fa | NOP                                | LQ.yzw vf14, 1018(vi0)
+  0610: 000002ff 11020000 | NOP                                | IADDIU vi2, vi0, 0
+  0618: 000002ff 800506bc | NOP                                | L40(op11=0x6bc, d=0, it=5, is=0)
+  0620: 000002ff 090303ff | NOP                                | ILW.x vi3, 1023(vi0)
+  0628: 000002ff 80000efc | NOP                                | XTOP vi0
+  0630: 000002ff 08242800 | NOP                                | ILW.w vi4, 0(vi5)
+  0638: 000002ff 10012881 | NOP                                | IADDIU vi1, vi5, 10369
+  0640: 000002ff 10060080 | NOP                                | IADDIU vi6, vi0, 128
+  0648: 000002ff 80021170 | NOP                                | IADD vi5, vi2, vi2
+  0650: 000002ff 800618b4 | NOP                                | IAND vi2, vi3, vi6
+  0658: 000002ff 800428f5 | NOP                                | IOR vi3, vi5, vi4
+  0660: 000002ff 02e17000 | NOP                                | SQ.yzw vf14, 0(vi1)
+  0668: 000002ff 0b030800 | NOP                                | ISW.x vi1, 0(vi3)
+  0670: 000002ff 520200aa | NOP                                | IBNE vi2, vi0, 0x0bc8
+  0678: 000002ff 80000efc | NOP                                | XTOP vi0
+  0680: 000002ff 800106bc | NOP                                | L40(op11=0x6bc, d=0, it=1, is=0)
+  0688: 000002ff 01d20800 | NOP                                | LQ.xyz vf18, 0(vi1)
+  0690: 800002ff 3f000000 | [I] NOP                            | LOI 0.5 (0x3f000000)
+  0698: 000002ff 018f02e1 | NOP                                | LQ.xy vf15, 737(vi0)
+  06a0: 000002ff 019102e0 | NOP                                | LQ.xy vf17, 736(vi0)
+  06a8: 000002ff 800393fc | NOP                                | MOVE.0 vf3, vf18
+  06b0: 0020015e 019002df | ADDi.w vf5, vf0                    | LQ.xy vf16, 735(vi0)
+  06b8: 000002ff 802493fc | NOP                                | MOVE.w vf4, vf18
+  06c0: 000002ff 804293fc | NOP                                | MOVE.z vf2, vf18
+  06c8: 018003a2 800418f0 | SUBi.xy vf14, vf0                  | IADD vi3, vi3, vi4
+  06d0: 01857c9b 800218f0 | MULw.xy vf18, vf15, vf5            | IADD vi3, vi3, vi2
+  06d8: 81858c5b 43000000 | [I] MULw.xy vf17, vf17, vf5        | LOI 128.0 (0x43000000)
+  06e0: 818003e2 3c000000 | [I] SUBi.xy vf15, vf0              | LOI 0.0078125 (0x3c000000)
+  06e8: 0185841b 50030044 | MULw.xy vf16, vf16, vf5            | IBEQ vi3, vi0, 0x0910
+  06f0: 0020015e 1002080f | ADDi.w vf5, vf0                    | IADDIU vi2, vi1, 2063
+  06f8: 000002ff 80031930 | NOP                                | IADD vi4, vi3, vi3
+  0700: 000002ff 01d31001 | NOP                                | LQ.xyz vf19, 1(vi2)
+  0708: 000002ff 80032130 | NOP                                | IADD vi4, vi4, vi3
+  0710: 000002ff 80022130 | NOP                                | IADD vi4, vi4, vi2
+  0718: 000002ff 10021003 | NOP                                | IADDIU vi2, vi2, 4099
+  0720: 01c59cdb 8000033c | MULw.xyz vf19, vf19, vf5           | NOP
+  0728: 000002ff 50041032 | NOP                                | IBEQ vi4, vi2, 0x08c0
+  0730: 000002ff 8000033c | NOP                                | NOP
+  0738: 000002ff 01d41001 | NOP                                | LQ.xyz vf20, 1(vi2)
+  0740: 019381bc 8000033c | MULAx.xy vf16, vf19                | NOP
+  0748: 019388bd 8000033c | MADDAy.xy vf17, vf19               | NOP
+  0750: 019395ca 10021003 | MADDz.xy vf23, vf18, vf19          | IADDIU vi2, vi2, 4099
+  0758: 01c5a4db 8000033c | MULw.xyz vf19, vf20, vf5           | NOP
+  0760: 018f72be 5004101d | MULA.xy vf14, vf15                 | IBEQ vi4, vi2, 0x0850
+  0768: 000002ff 8000033c | NOP                                | NOP
+  0770: 018fbd69 01d41001 | MSUB.xy vf21, vf23, vf15           | LQ.xyz vf20, 1(vi2)
+  0778: 019381bc 8000033c | MULAx.xy vf16, vf19                | NOP
+  0780: 019388bd 8000033c | MADDAy.xy vf17, vf19               | NOP
+  0788: 019395ca 10021003 | MADDz.xy vf23, vf18, vf19          | IADDIU vi2, vi2, 4099
+  0790: 01c5a4db 8000033c | MULw.xyz vf19, vf20, vf5           | NOP
+  0798: 018f72be 50041008 | MULA.xy vf14, vf15                 | IBEQ vi4, vi2, 0x07e0
+  07a0: 0195a97d 084517f9 | FTOI4.xy vf21, vf21                | ILW.z vi5, -7(vi2)
+  07a8: 018fbd29 01d61001 | MSUB.xy vf20, vf23, vf15           | LQ.xyz vf22, 1(vi2)
+  07b0: 019381bc 8000033c | MULAx.xy vf16, vf19                | NOP
+  07b8: 019388bd 10021003 | MADDAy.xy vf17, vf19               | IADDIU vi2, vi2, 4099
+  07c0: 019395ca 0385a802 | MADDz.xy vf23, vf18, vf19          | SQ.xy vf21, 2(vi5)
+  07c8: 01c5b4db 8000033c | MULw.xyz vf19, vf22, vf5           | NOP
+  07d0: 018f72be 520417fa | MULA.xy vf14, vf15                 | IBNE vi4, vi2, 0x07a8
+  07d8: 0195a17d 084517f9 | FTOI4.xy vf21, vf20                | ILW.z vi5, -7(vi2)
+  07e0: 018fbd29 8000033c | MSUB.xy vf20, vf23, vf15           | NOP
+  07e8: 019381bc 8000033c | MULAx.xy vf16, vf19                | NOP
+  07f0: 019388bd 8000033c | MADDAy.xy vf17, vf19               | NOP
+  07f8: 019395ca 8000033c | MADDz.xy vf23, vf18, vf19          | NOP
+  0800: 000002ff 8000033c | NOP                                | NOP
+  0808: 018f72be 0385a802 | MULA.xy vf14, vf15                 | SQ.xy vf21, 2(vi5)
+  0810: 0195a17d 084517fc | FTOI4.xy vf21, vf20                | ILW.z vi5, -4(vi2)
+  0818: 018fbde9 8000033c | MSUB.xy vf23, vf23, vf15           | NOP
+  0820: 000002ff 0385a802 | NOP                                | SQ.xy vf21, 2(vi5)
+  0828: 0195b97d 084517ff | FTOI4.xy vf21, vf23                | ILW.z vi5, -1(vi2)
+  0830: 000002ff 8000033c | NOP                                | NOP
+  0838: 000002ff 8000033c | NOP                                | NOP
+  0840: 000002ff 40000019 | NOP                                | B 0x0910
+  0848: 000002ff 0385a802 | NOP                                | SQ.xy vf21, 2(vi5)
+  0850: 018fbd29 8000033c | MSUB.xy vf20, vf23, vf15           | NOP
+  0858: 019381bc 8000033c | MULAx.xy vf16, vf19                | NOP
+  0860: 019388bd 8000033c | MADDAy.xy vf17, vf19               | NOP
+  0868: 019395ca 8000033c | MADDz.xy vf23, vf18, vf19          | NOP
+  0870: 000002ff 8000033c | NOP                                | NOP
+  0878: 000002ff 8000033c | NOP                                | NOP
+  0880: 018f72be 8000033c | MULA.xy vf14, vf15                 | NOP
+  0888: 018fbde9 8000033c | MSUB.xy vf23, vf23, vf15           | NOP
+  0890: 000002ff 8000033c | NOP                                | NOP
+  0898: 0194a17d 084417fc | FTOI4.xy vf20, vf20                | ILW.z vi4, -4(vi2)
+  08a0: 0197b97d 084217ff | FTOI4.xy vf23, vf23                | ILW.z vi2, -1(vi2)
+  08a8: 000002ff 0384a002 | NOP                                | SQ.xy vf20, 2(vi4)
+  08b0: 000002ff 4000000b | NOP                                | B 0x0910
+  08b8: 000002ff 0382b802 | NOP                                | SQ.xy vf23, 2(vi2)
+  08c0: 000002ff 8000033c | NOP                                | NOP
+  08c8: 019381bc 8000033c | MULAx.xy vf16, vf19                | NOP
+  08d0: 019388bd 8000033c | MADDAy.xy vf17, vf19               | NOP
+  08d8: 019394ca 8000033c | MADDz.xy vf19, vf18, vf19          | NOP
+  08e0: 000002ff 8000033c | NOP                                | NOP
+  08e8: 000002ff 8000033c | NOP                                | NOP
+  08f0: 018f72be 8000033c | MULA.xy vf14, vf15                 | NOP
+  08f8: 018f9ce9 8000033c | MSUB.xy vf19, vf19, vf15           | NOP
+  0900: 0193997d 084217ff | FTOI4.xy vf19, vf19                | ILW.z vi2, -1(vi2)
+  0908: 000002ff 03829802 | NOP                                | SQ.xy vf19, 2(vi2)
+  0910: 000002ff 01d30801 | NOP                                | LQ.xyz vf19, 1(vi1)
+  0918: 000002ff 80029bfc | NOP                                | MOVE.0 vf2, vf19
+  0920: 000002ff 80259bfc | NOP                                | MOVE.w vf5, vf19
+  0928: 000002ff 80449bfc | NOP                                | MOVE.z vf4, vf19
+  0930: 000002ff 800510b0 | NOP                                | IADD vi2, vi2, vi5
+  0938: 000002ff 800410b0 | NOP                                | IADD vi2, vi2, vi4
+  0940: 000002ff 8000033c | NOP                                | NOP
+  0948: 000002ff 500200a9 | NOP                                | IBEQ vi2, vi0, 0x0e98
+  0950: 000002ff 8000033c | NOP                                | NOP
+  0958: 000002ff 80031930 | NOP                                | IADD vi4, vi3, vi3
+  0960: 000002ff 80021170 | NOP                                | IADD vi5, vi2, vi2
+  0968: 000002ff 1001080f | NOP                                | IADDIU vi1, vi1, 2063
+  0970: 000002ff 80032130 | NOP                                | IADD vi4, vi4, vi3
+  0978: 000002ff 80040930 | NOP                                | IADD vi4, vi1, vi4
+  0980: 000002ff 01d42001 | NOP                                | LQ.xyz vf20, 1(vi4)
+  0988: 000002ff 800228b0 | NOP                                | IADD vi2, vi5, vi2
+  0990: 000002ff 80041170 | NOP                                | IADD vi5, vi2, vi4
+  0998: 000002ff 10042003 | NOP                                | IADDIU vi4, vi4, 8195
+  09a0: 01c5a51b 8000033c | MULw.xyz vf20, vf20, vf5           | NOP
+  09a8: 000002ff 50052035 | NOP                                | IBEQ vi5, vi4, 0x0b58
+  09b0: 000002ff 8000033c | NOP                                | NOP
+  09b8: 000002ff 01d32001 | NOP                                | LQ.xyz vf19, 1(vi4)
+  09c0: 019481bc 8000033c | MULAx.xy vf16, vf20                | NOP
+  09c8: 019488bd 8000033c | MADDAy.xy vf17, vf20               | NOP
+  09d0: 019495ca 10042003 | MADDz.xy vf23, vf18, vf20          | IADDIU vi4, vi4, 8195
+  09d8: 01c59d1b 8000033c | MULw.xyz vf20, vf19, vf5           | NOP
+  09e0: 018f72be 5005201e | MULA.xy vf14, vf15                 | IBEQ vi5, vi4, 0x0ad8
+  09e8: 000002ff 8000033c | NOP                                | NOP
+  09f0: 018fbce9 01d52001 | MSUB.xy vf19, vf23, vf15           | LQ.xyz vf21, 1(vi4)
+  09f8: 019481bc 8000033c | MULAx.xy vf16, vf20                | NOP
+  0a00: 019488bd 8000033c | MADDAy.xy vf17, vf20               | NOP
+  0a08: 019495ca 10042003 | MADDz.xy vf23, vf18, vf20          | IADDIU vi4, vi4, 8195
+  0a10: 01c5ad1b 8000033c | MULw.xyz vf20, vf21, vf5           | NOP
+  0a18: 018f72be 50052008 | MULA.xy vf14, vf15                 | IBEQ vi5, vi4, 0x0a60
+  0a20: 0193997d 084127f9 | FTOI4.xy vf19, vf19                | ILW.z vi1, -7(vi4)
+  0a28: 018fbd69 01d62001 | MSUB.xy vf21, vf23, vf15           | LQ.xyz vf22, 1(vi4)
+  0a30: 019481bc 082227f9 | MULAx.xy vf16, vf20                | ILW.w vi2, -7(vi4)
+  0a38: 019488bd 10042003 | MADDAy.xy vf17, vf20               | IADDIU vi4, vi4, 8195
+  0a40: 019495ca 03819802 | MADDz.xy vf23, vf18, vf20          | SQ.xy vf19, 2(vi1)
+  0a48: 01c5b51b 084127f9 | MULw.xyz vf20, vf22, vf5           | ILW.z vi1, -7(vi4)
+  0a50: 018f72be 520527fa | MULA.xy vf14, vf15                 | IBNE vi5, vi4, 0x0a28
+  0a58: 0193a97d 03829802 | FTOI4.xy vf19, vf21                | SQ.xy vf19, 2(vi2)
+  0a60: 018fbd69 8000033c | MSUB.xy vf21, vf23, vf15           | NOP
+  0a68: 019481bc 082227f9 | MULAx.xy vf16, vf20                | ILW.w vi2, -7(vi4)
+  0a70: 019488bd 8000033c | MADDAy.xy vf17, vf20               | NOP
+  0a78: 019495ca 03819802 | MADDz.xy vf23, vf18, vf20          | SQ.xy vf19, 2(vi1)
+  0a80: 018f72be 084127fc | MULA.xy vf14, vf15                 | ILW.z vi1, -4(vi4)
+  0a88: 0193a97d 03829802 | FTOI4.xy vf19, vf21                | SQ.xy vf19, 2(vi2)
+  0a90: 018fbbe9 082227fc | MSUB.xy vf15, vf23, vf15           | ILW.w vi2, -4(vi4)
+  0a98: 000002ff 03819802 | NOP                                | SQ.xy vf19, 2(vi1)
+  0aa0: 000002ff 084127ff | NOP                                | ILW.z vi1, -1(vi4)
+  0aa8: 0193797d 03829802 | FTOI4.xy vf19, vf15                | SQ.xy vf19, 2(vi2)
+  0ab0: 000002ff 8000033c | NOP                                | NOP
+  0ab8: 000002ff 082427ff | NOP                                | ILW.w vi4, -1(vi4)
+  0ac0: 000002ff 03819802 | NOP                                | SQ.xy vf19, 2(vi1)
+  0ac8: 000002ff 4000001d | NOP                                | B 0x0bb8
+  0ad0: 000002ff 03849802 | NOP                                | SQ.xy vf19, 2(vi4)
+  0ad8: 018fbce9 082227fc | MSUB.xy vf19, vf23, vf15           | ILW.w vi2, -4(vi4)
+  0ae0: 019481bc 8000033c | MULAx.xy vf16, vf20                | NOP
+  0ae8: 019488bd 8000033c | MADDAy.xy vf17, vf20               | NOP
+  0af0: 019495ca 8000033c | MADDz.xy vf23, vf18, vf20          | NOP
+  0af8: 000002ff 8000033c | NOP                                | NOP
+  0b00: 018f72be 8000033c | MULA.xy vf14, vf15                 | NOP
+  0b08: 018e997d 084127fc | FTOI4.xy vf14, vf19                | ILW.z vi1, -4(vi4)
+  0b10: 018fbbe9 8000033c | MSUB.xy vf15, vf23, vf15           | NOP
+  0b18: 000002ff 03817002 | NOP                                | SQ.xy vf14, 2(vi1)
+  0b20: 018f797d 084127ff | FTOI4.xy vf15, vf15                | ILW.z vi1, -1(vi4)
+  0b28: 000002ff 8000033c | NOP                                | NOP
+  0b30: 000002ff 082427ff | NOP                                | ILW.w vi4, -1(vi4)
+  0b38: 000002ff 03827002 | NOP                                | SQ.xy vf14, 2(vi2)
+  0b40: 000002ff 03817802 | NOP                                | SQ.xy vf15, 2(vi1)
+  0b48: 000002ff 4000000d | NOP                                | B 0x0bb8
+  0b50: 000002ff 03847802 | NOP                                | SQ.xy vf15, 2(vi4)
+  0b58: 000002ff 8000033c | NOP                                | NOP
+  0b60: 019481bc 8000033c | MULAx.xy vf16, vf20                | NOP
+  0b68: 019488bd 8000033c | MADDAy.xy vf17, vf20               | NOP
+  0b70: 0194948a 8000033c | MADDz.xy vf18, vf18, vf20          | NOP
+  0b78: 000002ff 8000033c | NOP                                | NOP
+  0b80: 000002ff 8000033c | NOP                                | NOP
+  0b88: 018f72be 8000033c | MULA.xy vf14, vf15                 | NOP
+  0b90: 018f93e9 8000033c | MSUB.xy vf15, vf18, vf15           | NOP
+  0b98: 018f797d 084127ff | FTOI4.xy vf15, vf15                | ILW.z vi1, -1(vi4)
+  0ba0: 000002ff 082427ff | NOP                                | ILW.w vi4, -1(vi4)
+  0ba8: 000002ff 03817802 | NOP                                | SQ.xy vf15, 2(vi1)
+  0bb0: 000002ff 03847802 | NOP                                | SQ.xy vf15, 2(vi4)
+  0bb8: 000002ff 4000005b | NOP                                | B 0x0e98
+  0bc0: 000002ff 8000033c | NOP                                | NOP
+  0bc8: 000002ff 800106bc | NOP                                | L40(op11=0x6bc, d=0, it=1, is=0)
+  0bd0: 000002ff 01d10800 | NOP                                | LQ.xyz vf17, 0(vi1)
+  0bd8: 000002ff 018e02d2 | NOP                                | LQ.xy vf14, 722(vi0)
+  0be0: 000002ff 018f02d3 | NOP                                | LQ.xy vf15, 723(vi0)
+  0be8: 000002ff 019002d4 | NOP                                | LQ.xy vf16, 724(vi0)
+  0bf0: 000002ff 80038bfc | NOP                                | MOVE.0 vf3, vf17
+  0bf8: 000002ff 80248bfc | NOP                                | MOVE.w vf4, vf17
+  0c00: 000002ff 80428bfc | NOP                                | MOVE.z vf2, vf17
+  0c08: 000002ff 800418f0 | NOP                                | IADD vi3, vi3, vi4
+  0c10: 000002ff 800218f0 | NOP                                | IADD vi3, vi3, vi2
+  0c18: 000002ff 8051043d | NOP                                | SQI.z vf0, (vi17++)
+  0c20: 000002ff 50030014 | NOP                                | IBEQ vi3, vi0, 0x0cc8
+  0c28: 000002ff 1002080f | NOP                                | IADDIU vi2, vi1, 2063
+  0c30: 000002ff 01d41002 | NOP                                | LQ.xyz vf20, 2(vi2)
+  0c38: 0193a13e 8046a3fc | ITOF12.xy vf19, vf20               | MOVE.z vf6, vf20
+  0c40: 000002ff 10053000 | NOP                                | IADDIU vi5, vi6, 12288
+  0c48: 000002ff 8000033c | NOP                                | NOP
+  0c50: 000002ff 01d41005 | NOP                                | LQ.xyz vf20, 5(vi2)
+  0c58: 019371bc 8000033c | MULAx.xy vf14, vf19                | NOP
+  0c60: 019378bd 80031930 | MADDAy.xy vf15, vf19               | IADD vi4, vi3, vi3
+  0c68: 0180844b 00423000 | MADDw.xy vf17, vf16, vf0           | LQ.z vf2, 0(vi6)
+  0c70: 0193a13e 80032130 | ITOF12.xy vf19, vf20               | IADD vi4, vi4, vi3
+  0c78: 000002ff 80022130 | NOP                                | IADD vi4, vi4, vi2
+  0c80: 01c28d1a 8046a3fc | MULz.xyz vf20, vf17, vf2           | MOVE.z vf6, vf20
+  0c88: 019371bc 01d21008 | MULAx.xy vf14, vf19                | LQ.xyz vf18, 8(vi2)
+  0c90: 019378bd 8000033c | MADDAy.xy vf15, vf19               | NOP
+  0c98: 0180844b 00423000 | MADDw.xy vf17, vf16, vf0           | LQ.z vf2, 0(vi6)
+  0ca0: 000002ff 03c5a002 | NOP                                | SQ.xyz vf20, 2(vi5)
+  0ca8: 0193913e 10021003 | ITOF12.xy vf19, vf18               | IADDIU vi2, vi2, 4099
+  0cb0: 000002ff 10053000 | NOP                                | IADDIU vi5, vi6, 12288
+  0cb8: 000002ff 520417f9 | NOP                                | IBNE vi4, vi2, 0x0c88
+  0cc0: 01c28d1a 804693fc | MULz.xyz vf20, vf17, vf2           | MOVE.z vf6, vf18
+  0cc8: 000002ff 01d20801 | NOP                                | LQ.xyz vf18, 1(vi1)
+  0cd0: 000002ff 800293fc | NOP                                | MOVE.0 vf2, vf18
+  0cd8: 000002ff 802593fc | NOP                                | MOVE.w vf5, vf18
+  0ce0: 000002ff 804493fc | NOP                                | MOVE.z vf4, vf18
+  0ce8: 000002ff 800510b0 | NOP                                | IADD vi2, vi2, vi5
+  0cf0: 000002ff 800410b0 | NOP                                | IADD vi2, vi2, vi4
+  0cf8: 000002ff 8000033c | NOP                                | NOP
+  0d00: 000002ff 50020032 | NOP                                | IBEQ vi2, vi0, 0x0e98
+  0d08: 000002ff 8000033c | NOP                                | NOP
+  0d10: 000002ff 80031930 | NOP                                | IADD vi4, vi3, vi3
+  0d18: 000002ff 80021170 | NOP                                | IADD vi5, vi2, vi2
+  0d20: 000002ff 1001080f | NOP                                | IADDIU vi1, vi1, 2063
+  0d28: 000002ff 80032130 | NOP                                | IADD vi4, vi4, vi3
+  0d30: 000002ff 80040930 | NOP                                | IADD vi4, vi1, vi4
+  0d38: 000002ff 01f22002 | NOP                                | LQ.xyzw vf18, 2(vi4)
+  0d40: 000002ff 800228b0 | NOP                                | IADD vi2, vi5, vi2
+  0d48: 000002ff 80041170 | NOP                                | IADD vi5, vi2, vi4
+  0d50: 000002ff 10042003 | NOP                                | IADDIU vi4, vi4, 8195
+  0d58: 0192913e 8000033c | ITOF12.xy vf18, vf18               | NOP
+  0d60: 0032916b 5005201f | MAXi.w vf5, vf18                   | IBEQ vi5, vi4, 0x0e60
+  0d68: 000002ff 8000033c | NOP                                | NOP
+  0d70: 000002ff 8000033c | NOP                                | NOP
+  0d78: 019271bc 804193fc | MULAx.xy vf14, vf18                | MOVE.z vf1, vf18
+  0d80: 019278bd 01f22002 | MADDAy.xy vf15, vf18               | LQ.xyzw vf18, 2(vi4)
+  0d88: 000002ff 8000033c | NOP                                | NOP
+  0d90: 000002ff 10042003 | NOP                                | IADDIU vi4, vi4, 8195
+  0d98: 0180844b 00420800 | MADDw.xy vf17, vf16, vf0           | LQ.z vf2, 0(vi1)
+  0da0: 0192913e 8000033c | ITOF12.xy vf18, vf18               | NOP
+  0da8: 000002ff 5005200a | NOP                                | IBEQ vi5, vi4, 0x0e00
+  0db0: 0032916b 80632bfc | MAXi.w vf5, vf18                   | MOVE.zw vf3, vf5
+  0db8: 01c28cda 10020800 | MULz.xyz vf19, vf17, vf2           | IADDIU vi2, vi1, 2048
+  0dc0: 019271bc 804193fc | MULAx.xy vf14, vf18                | MOVE.z vf1, vf18
+  0dc8: 019278bd 01f22002 | MADDAy.xy vf15, vf18               | LQ.xyzw vf18, 2(vi4)
+  0dd0: 0180844b 10042003 | MADDw.xy vf17, vf16, vf0           | IADDIU vi4, vi4, 8195
+  0dd8: 000002ff 03c39802 | NOP                                | SQ.xyz vf19, 2(vi3)
+  0de0: 000002ff 00420800 | NOP                                | LQ.z vf2, 0(vi1)
+  0de8: 0192913e 03c29802 | ITOF12.xy vf18, vf18               | SQ.xyz vf19, 2(vi2)
+  0df0: 000002ff 520527f8 | NOP                                | IBNE vi5, vi4, 0x0db8
+  0df8: 0032916b 80632bfc | MAXi.w vf5, vf18                   | MOVE.zw vf3, vf5
+  0e00: 01c28cda 8000033c | MULz.xyz vf19, vf17, vf2           | NOP
+  0e08: 019271bc 10020800 | MULAx.xy vf14, vf18                | IADDIU vi2, vi1, 2048
+  0e10: 019278bd 804193fc | MADDAy.xy vf15, vf18               | MOVE.z vf1, vf18
+  0e18: 0180844b 00420800 | MADDw.xy vf17, vf16, vf0           | LQ.z vf2, 0(vi1)
+  0e20: 000002ff 03c39802 | NOP                                | SQ.xyz vf19, 2(vi3)
+  0e28: 01c28c5a 03c29802 | MULz.xyz vf17, vf17, vf2           | SQ.xyz vf19, 2(vi2)
+  0e30: 000002ff 8000033c | NOP                                | NOP
+  0e38: 000002ff 8000033c | NOP                                | NOP
+  0e40: 000002ff 80632bfc | NOP                                | MOVE.zw vf3, vf5
+  0e48: 000002ff 03c38802 | NOP                                | SQ.xyz vf17, 2(vi3)
+  0e50: 000002ff 40000008 | NOP                                | B 0x0e98
+  0e58: 000002ff 03c18802 | NOP                                | SQ.xyz vf17, 2(vi1)
+  0e60: 000002ff 8000033c | NOP                                | NOP
+  0e68: 019271bc 8000033c | MULAx.xy vf14, vf18                | NOP
+  0e70: 019278bd 804193fc | MADDAy.xy vf15, vf18               | MOVE.z vf1, vf18
+  0e78: 0180844b 00420800 | MADDw.xy vf17, vf16, vf0           | LQ.z vf2, 0(vi1)
+  0e80: 01c28c5a 80622bfc | MULz.xyz vf17, vf17, vf2           | MOVE.zw vf2, vf5
+  0e88: 000002ff 03c28802 | NOP                                | SQ.xyz vf17, 2(vi2)
+  0e90: 000002ff 03c18802 | NOP                                | SQ.xyz vf17, 2(vi1)
+  0e98: 000002ff 100102d5 | NOP                                | IADDIU vi1, vi0, 725
+  0ea0: 000002ff 00ee02de | NOP                                | LQ.yzw vf14, 734(vi0)
+  0ea8: 000002ff 80000efc | NOP                                | XTOP vi0
+  0eb0: 000002ff 800106bc | NOP                                | L40(op11=0x6bc, d=0, it=1, is=0)
+  0eb8: 000002ff 10010881 | NOP                                | IADDIU vi1, vi1, 2177
+  0ec0: 000002ff 02e17000 | NOP                                | SQ.yzw vf14, 0(vi1)
+  0ec8: 000002ff 80000efc | NOP                                | XTOP vi0
+  0ed0: 000002ff 8000033c | NOP                                | NOP
+  0ed8: 000002ff 8000033c | NOP                                | NOP
+  0ee0: 400002ff 8000033c | [E] NOP                            | NOP
+  0ee8: 000002ff 8000033c | NOP                                | NOP
+  0ef0: 000002ff 4000066a | NOP                                | B 0x0248
+  0ef8: 000002ff 8000033c | NOP                                | NOP
+  0f00: 000002ff 500400af | NOP                                | IBEQ vi4, vi0, 0x1480
+  0f08: 000002ff 8000033c | NOP                                | NOP
+  0f10: 000002ff 01cf1800 | NOP                                | LQ.xyz vf15, 0(vi3)
+  0f18: 000002ff 01d21801 | NOP                                | LQ.xyz vf18, 1(vi3)
+  0f20: 000002ff 80027bfc | NOP                                | MOVE.0 vf2, vf15
+  0f28: 01d2913c 01d312de | ITOF0.xyz vf18, vf18               | LQ.xyz vf19, 734(vi2)
+  0f30: 000002ff 01d112df | NOP                                | LQ.xyz vf17, 735(vi2)
+  0f38: 000002ff 01d612e0 | NOP                                | LQ.xyz vf22, 736(vi2)
+  0f40: 01d299bc 8000033c | MULAx.xyz vf19, vf18               | NOP
+  0f48: 01d288bd 8000033c | MADDAy.xyz vf17, vf18              | NOP
+  0f50: 01d2b48a 01d412e1 | MADDz.xyz vf18, vf22, vf18         | LQ.xyz vf20, 737(vi2)
+  0f58: 01cf99bc 8000033c | MULAx.xyz vf19, vf15               | NOP
+  0f60: 01cf88bd 8000033c | MADDAy.xyz vf17, vf15              | NOP
+  0f68: 01cfb0be 8000033c | MADDAz.xyz vf22, vf15              | NOP
+  0f70: 01c0a3cb 8000033c | MADDw.xyz vf15, vf20, vf0          | NOP
+  0f78: 01f251bc 8000033c | MULAx.xyzw vf10, vf18              | NOP
+  0f80: 01f258bd 03c39001 | MADDAy.xyzw vf11, vf18             | SQ.xyz vf18, 1(vi3)
+  0f88: 01f2658a 03c39001 | MADDz.xyzw vf22, vf12, vf18        | SQ.xyz vf18, 1(vi3)
+  0f90: 01e021bf 01f21802 | MULAw.xyzw vf4, vf0                | LQ.xyzw vf18, 2(vi3)
+  0f98: 01af10bd 8000033c | MADDAy.xyw vf2, vf15               | NOP
+  0fa0: 01ef18be 8000033c | MADDAz.xyzw vf3, vf15              | NOP
+  0fa8: 01e0b590 12042001 | MAXx.xyzw vf22, vf22, vf0          | ISUBIU vi4, vi4, 1
+  0fb0: 0192913e 8000033c | ITOF12.xy vf18, vf18               | NOP
+  0fb8: 01ef0c48 5c002086 | MADDx.xyzw vf17, vf1, vf15         | IBLEZ vi4, 0x13f0
+  0fc0: 01c039bf 10031803 | MULAw.xyz vf7, vf0                 | IADDIU vi3, vi3, 6147
+  0fc8: 000002ff 01cf1800 | NOP                                | LQ.xyz vf15, 0(vi3)
+  0fd0: 01d640bc 01d51801 | MADDAx.xyz vf8, vf22               | LQ.xyz vf21, 1(vi3)
+  0fd8: 01d648bd 018e02d4 | MADDAy.xyz vf9, vf22               | LQ.xy vf14, 724(vi0)
+  0fe0: 01d628be 81f103bc | MADDAz.xyz vf5, vf22               | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  0fe8: 01d6358b 80057bfc | MADDw.xyz vf22, vf6, vf22          | MOVE.0 vf5, vf15
+  0ff0: 01d5a93c 01d72ade | ITOF0.xyz vf21, vf21               | LQ.xyz vf23, 734(vi5)
+  0ff8: 000002ff 01d42adf | NOP                                | LQ.xyz vf20, 735(vi5)
+  1000: 018e93a8 01d32ae0 | SUB.xy vf14, vf18, vf14            | LQ.xyz vf19, 736(vi5)
+  1008: 01c5b597 8000033c | MINIw.xyz vf22, vf22, vf5          | NOP
+  1010: 01d5b9bc 8000033c | MULAx.xyz vf23, vf21               | NOP
+  1018: 01d5a0bd 8000033c | MADDAy.xyz vf20, vf21              | NOP
+  1020: 01d59d4a 01d82ae1 | MADDz.xyz vf21, vf19, vf21         | LQ.xyz vf24, 737(vi5)
+  1028: 01cfb9bc 8000033c | MULAx.xyz vf23, vf15               | NOP
+  1030: 01cfa0bd 8000033c | MADDAy.xyz vf20, vf15              | NOP
+  1038: 01cf98be 8000033c | MADDAz.xyz vf19, vf15              | NOP
+  1040: 01c0c4cb 10031803 | MADDw.xyz vf19, vf24, vf0          | IADDIU vi3, vi3, 6147
+  1048: 01f551bc 12042001 | MULAx.xyzw vf10, vf21              | ISUBIU vi4, vi4, 1
+  1050: 01f558bd 806593fc | MADDAy.xyzw vf11, vf21             | MOVE.zw vf5, vf18
+  1058: 01cfb17c 804293fc | FTOI0.xyz vf15, vf22               | MOVE.z vf2, vf18
+  1060: 01f5658a 01f21fff | MADDz.xyzw vf22, vf12, vf21        | LQ.xyzw vf18, -1(vi3)
+  1068: 01c0751c 03c3affe | ADDq.xyz vf20, vf14                | SQ.xyz vf21, -2(vi3)
+  1070: 01e021bf 03c3affe | MULAw.xyzw vf4, vf0                | SQ.xyz vf21, -2(vi3)
+  1078: 01b310bd 81d58b3c | MADDAy.xyw vf2, vf19               | MOVE.xyz vf21, vf17
+  1080: 01e0b590 03e57801 | MAXx.xyzw vf22, vf22, vf0          | SQ.xyzw vf15, 1(vi5)
+  1088: 01f318be 03e27801 | MADDAz.xyzw vf3, vf19              | SQ.xyzw vf15, 1(vi2)
+  1090: 0192913e 03c5a000 | ITOF12.xy vf18, vf18               | SQ.xyz vf20, 0(vi5)
+  1098: 01f30c48 5c002054 | MADDx.xyzw vf17, vf1, vf19         | IBLEZ vi4, 0x1340
+  10a0: 01c039bf 03c2a000 | MULAw.xyz vf7, vf0                 | SQ.xyz vf20, 0(vi2)
+  10a8: 01d640bc 01cf1800 | MADDAx.xyz vf8, vf22               | LQ.xyz vf15, 0(vi3)
+  10b0: 01d648bd 01d31801 | MADDAy.xyz vf9, vf22               | LQ.xyz vf19, 1(vi3)
+  10b8: 01d628be 018e02d4 | MADDAz.xyz vf5, vf22               | LQ.xy vf14, 724(vi0)
+  10c0: 01d6358b 81f103bc | MADDw.xyz vf22, vf6, vf22          | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  10c8: 01c06abc 80077bfc | ADDA.xyz vf13, vf0                 | MOVE.0 vf7, vf15
+  10d0: 01d9993c 01d83ade | ITOF0.xyz vf25, vf19               | LQ.xyz vf24, 734(vi7)
+  10d8: 018e93a8 01d73adf | SUB.xy vf14, vf18, vf14            | LQ.xyz vf23, 735(vi7)
+  10e0: 01c5b597 01d43ae0 | MINIw.xyz vf22, vf22, vf5          | LQ.xyz vf20, 736(vi7)
+  10e8: 01c0ace1 8000033c | MSUBq.xyz vf19, vf21               | NOP
+  10f0: 01d9c1bc 8000033c | MULAx.xyz vf24, vf25               | NOP
+  10f8: 01d9b8bd 8000033c | MADDAy.xyz vf23, vf25              | NOP
+  1100: 01d9a54a 01d93ae1 | MADDz.xyz vf21, vf20, vf25         | LQ.xyz vf25, 737(vi7)
+  1108: 01cfc1bc 8000033c | MULAx.xyz vf24, vf15               | NOP
+  1110: 01cfb8bd 8000033c | MADDAy.xyz vf23, vf15              | NOP
+  1118: 01cfa0be 10031803 | MADDAz.xyz vf20, vf15              | IADDIU vi3, vi3, 6147
+  1120: 01c0cd0b 10061000 | MADDw.xyz vf20, vf25, vf0          | IADDIU vi6, vi2, 4096
+  1128: 01f551bc 12042001 | MULAx.xyzw vf10, vf21              | ISUBIU vi4, vi4, 1
+  1130: 01f558bd 10072800 | MADDAy.xyzw vf11, vf21             | IADDIU vi7, vi5, 10240
+  1138: 01cfb17c 806593fc | FTOI0.xyz vf15, vf22               | MOVE.zw vf5, vf18
+  1140: 01f5658a 804293fc | MADDz.xyzw vf22, vf12, vf21        | MOVE.z vf2, vf18
+  1148: 01c075dc 03c3affe | ADDq.xyz vf23, vf14                | SQ.xyz vf21, -2(vi3)
+  1150: 01d3997d 03c3affe | FTOI4.xyz vf19, vf19               | SQ.xyz vf21, -2(vi3)
+  1158: 01e021bf 01f21fff | MULAw.xyzw vf4, vf0                | LQ.xyzw vf18, -1(vi3)
+  1160: 01e0b590 81d58b3c | MAXx.xyzw vf22, vf22, vf0          | MOVE.xyz vf21, vf17
+  1168: 01b410bd 03e57801 | MADDAy.xyw vf2, vf20               | SQ.xyzw vf15, 1(vi5)
+  1170: 01f418be 03e27801 | MADDAz.xyzw vf3, vf20              | SQ.xyzw vf15, 1(vi2)
+  1178: 0192913e 03c5b800 | ITOF12.xy vf18, vf18               | SQ.xyz vf23, 0(vi5)
+  1180: 01f40c48 5c00201e | MADDx.xyzw vf17, vf1, vf20         | IBLEZ vi4, 0x1278
+  1188: 01c039bf 03c2b800 | MULAw.xyz vf7, vf0                 | SQ.xyz vf23, 0(vi2)
+  1190: 01d640bc 01cf1800 | MADDAx.xyz vf8, vf22               | LQ.xyz vf15, 0(vi3)
+  1198: 01d648bd 01d41801 | MADDAy.xyz vf9, vf22               | LQ.xyz vf20, 1(vi3)
+  11a0: 01d628be 018e02d4 | MADDAz.xyz vf5, vf22               | LQ.xy vf14, 724(vi0)
+  11a8: 01d6358b 03c69803 | MADDw.xyz vf22, vf6, vf22          | SQ.xyz vf19, 3(vi6)
+  11b0: 01c06abc 80087bfc | ADDA.xyz vf13, vf0                 | MOVE.0 vf8, vf15
+  11b8: 01d9a13c 01d842de | ITOF0.xyz vf25, vf20               | LQ.xyz vf24, 734(vi8)
+  11c0: 018e93a8 01d742df | SUB.xy vf14, vf18, vf14            | LQ.xyz vf23, 735(vi8)
+  11c8: 01c5b597 01d442e0 | MINIw.xyz vf22, vf22, vf5          | LQ.xyz vf20, 736(vi8)
+  11d0: 01c0ace1 03c79803 | MSUBq.xyz vf19, vf21               | SQ.xyz vf19, 3(vi7)
+  11d8: 01d9c1bc 10031803 | MULAx.xyz vf24, vf25               | IADDIU vi3, vi3, 6147
+  11e0: 01d9b8bd 0a273803 | MADDAy.xyz vf23, vf25              | ISW.w vi7, 3(vi7)
+  11e8: 01d9a54a 01d942e1 | MADDz.xyz vf21, vf20, vf25         | LQ.xyz vf25, 737(vi8)
+  11f0: 01cfc1bc 81f103bc | MULAx.xyz vf24, vf15               | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  11f8: 01cfb8bd 0a263003 | MADDAy.xyz vf23, vf15              | ISW.w vi6, 3(vi6)
+  1200: 01cfa0be 8000033c | MADDAz.xyz vf20, vf15              | NOP
+  1208: 01c0cd0b 03c3affe | MADDw.xyz vf20, vf25, vf0          | SQ.xyz vf21, -2(vi3)
+  1210: 01f551bc 10072800 | MULAx.xyzw vf10, vf21              | IADDIU vi7, vi5, 10240
+  1218: 01f558bd 10061000 | MADDAy.xyzw vf11, vf21             | IADDIU vi6, vi2, 4096
+  1220: 01cfb17c 12042001 | FTOI0.xyz vf15, vf22               | ISUBIU vi4, vi4, 1
+  1228: 01f5658a 806593fc | MADDz.xyzw vf22, vf12, vf21        | MOVE.zw vf5, vf18
+  1230: 01c075dc 804293fc | ADDq.xyz vf23, vf14                | MOVE.z vf2, vf18
+  1238: 01d3997d 03c3affe | FTOI4.xyz vf19, vf19               | SQ.xyz vf21, -2(vi3)
+  1240: 01e021bf 01f21fff | MULAw.xyzw vf4, vf0                | LQ.xyzw vf18, -1(vi3)
+  1248: 01e0b590 03e57801 | MAXx.xyzw vf22, vf22, vf0          | SQ.xyzw vf15, 1(vi5)
+  1250: 01b410bd 03e27801 | MADDAy.xyw vf2, vf20               | SQ.xyzw vf15, 1(vi2)
+  1258: 01f418be 03c5b800 | MADDAz.xyzw vf3, vf20              | SQ.xyz vf23, 0(vi5)
+  1260: 0192913e 81d58b3c | ITOF12.xy vf18, vf18               | MOVE.xyz vf21, vf17
+  1268: 01f40c48 5a0027e4 | MADDx.xyzw vf17, vf1, vf20         | IBGTZ vi4, 0x1190
+  1270: 01c039bf 03c2b800 | MULAw.xyz vf7, vf0                 | SQ.xyz vf23, 0(vi2)
+  1278: 01d640bc 0a263003 | MADDAx.xyz vf8, vf22               | ISW.w vi6, 3(vi6)
+  1280: 01d648bd 8000033c | MADDAy.xyz vf9, vf22               | NOP
+  1288: 01d628be 018e02d4 | MADDAz.xyz vf5, vf22               | LQ.xy vf14, 724(vi0)
+  1290: 01d6358b 03c69803 | MADDw.xyz vf22, vf6, vf22          | SQ.xyz vf19, 3(vi6)
+  1298: 01c06abc 03c79803 | ADDA.xyz vf13, vf0                 | SQ.xyz vf19, 3(vi7)
+  12a0: 01c0ace1 0a273803 | MSUBq.xyz vf19, vf21               | ISW.w vi7, 3(vi7)
+  12a8: 000002ff 81f103bc | NOP                                | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  12b0: 000002ff 8000033c | NOP                                | NOP
+  12b8: 01c5b597 10072800 | MINIw.xyz vf22, vf22, vf5          | IADDIU vi7, vi5, 10240
+  12c0: 01d3997d 10061000 | FTOI4.xyz vf19, vf19               | IADDIU vi6, vi2, 4096
+  12c8: 000002ff 806593fc | NOP                                | MOVE.zw vf5, vf18
+  12d0: 018e93a8 804293fc | SUB.xy vf14, vf18, vf14            | MOVE.z vf2, vf18
+  12d8: 01c06abc 0a273803 | ADDA.xyz vf13, vf0                 | ISW.w vi7, 3(vi7)
+  12e0: 01cfb17c 03c69803 | FTOI0.xyz vf15, vf22               | SQ.xyz vf19, 3(vi6)
+  12e8: 01c08ce1 03c79803 | MSUBq.xyz vf19, vf17               | SQ.xyz vf19, 3(vi7)
+  12f0: 000002ff 0a263003 | NOP                                | ISW.w vi6, 3(vi6)
+  12f8: 01c0749c 0a252803 | ADDq.xyz vf18, vf14                | ISW.w vi5, 3(vi5)
+  1300: 000002ff 0a221003 | NOP                                | ISW.w vi2, 3(vi2)
+  1308: 01d3997d 03e57801 | FTOI4.xyz vf19, vf19               | SQ.xyzw vf15, 1(vi5)
+  1310: 000002ff 03e27801 | NOP                                | SQ.xyzw vf15, 1(vi2)
+  1318: 000002ff 03c59000 | NOP                                | SQ.xyz vf18, 0(vi5)
+  1320: 000002ff 03c29000 | NOP                                | SQ.xyz vf18, 0(vi2)
+  1328: 000002ff 03c29803 | NOP                                | SQ.xyz vf19, 3(vi2)
+  1330: 000002ff 40000029 | NOP                                | B 0x1480
+  1338: 000002ff 03c59803 | NOP                                | SQ.xyz vf19, 3(vi5)
+  1340: 01d640bc 8000033c | MADDAx.xyz vf8, vf22               | NOP
+  1348: 01d648bd 8000033c | MADDAy.xyz vf9, vf22               | NOP
+  1350: 01d628be 018e02d4 | MADDAz.xyz vf5, vf22               | LQ.xy vf14, 724(vi0)
+  1358: 01d6358b 81f103bc | MADDw.xyz vf22, vf6, vf22          | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  1360: 01c06abc 8000033c | ADDA.xyz vf13, vf0                 | NOP
+  1368: 01c0ad61 10062800 | MSUBq.xyz vf21, vf21               | IADDIU vi6, vi5, 10240
+  1370: 018e93a8 10041000 | SUB.xy vf14, vf18, vf14            | IADDIU vi4, vi2, 4096
+  1378: 01c5b597 806593fc | MINIw.xyz vf22, vf22, vf5          | MOVE.zw vf5, vf18
+  1380: 01c06abc 804293fc | ADDA.xyz vf13, vf0                 | MOVE.z vf2, vf18
+  1388: 01d2a97d 0a263003 | FTOI4.xyz vf18, vf21               | ISW.w vi6, 3(vi6)
+  1390: 01c08c61 0a242003 | MSUBq.xyz vf17, vf17               | ISW.w vi4, 3(vi4)
+  1398: 01cfb17c 0a252803 | FTOI0.xyz vf15, vf22               | ISW.w vi5, 3(vi5)
+  13a0: 000002ff 0a221003 | NOP                                | ISW.w vi2, 3(vi2)
+  13a8: 01c0759c 03c49003 | ADDq.xyz vf22, vf14                | SQ.xyz vf18, 3(vi4)
+  13b0: 000002ff 03c69003 | NOP                                | SQ.xyz vf18, 3(vi6)
+  13b8: 01d1897d 03e57801 | FTOI4.xyz vf17, vf17               | SQ.xyzw vf15, 1(vi5)
+  13c0: 000002ff 03e27801 | NOP                                | SQ.xyzw vf15, 1(vi2)
+  13c8: 000002ff 03c5b000 | NOP                                | SQ.xyz vf22, 0(vi5)
+  13d0: 000002ff 03c2b000 | NOP                                | SQ.xyz vf22, 0(vi2)
+  13d8: 000002ff 03c28803 | NOP                                | SQ.xyz vf17, 3(vi2)
+  13e0: 000002ff 40000013 | NOP                                | B 0x1480
+  13e8: 000002ff 03c58803 | NOP                                | SQ.xyz vf17, 3(vi5)
+  13f0: 01d640bc 8000033c | MADDAx.xyz vf8, vf22               | NOP
+  13f8: 01d648bd 018e02d4 | MADDAy.xyz vf9, vf22               | LQ.xy vf14, 724(vi0)
+  1400: 01d628be 81f103bc | MADDAz.xyz vf5, vf22               | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  1408: 01d6358b 8000033c | MADDw.xyz vf22, vf6, vf22          | NOP
+  1410: 018e93a8 8000033c | SUB.xy vf14, vf18, vf14            | NOP
+  1418: 01c5b597 8000033c | MINIw.xyz vf22, vf22, vf5          | NOP
+  1420: 01c06abc 8000033c | ADDA.xyz vf13, vf0                 | NOP
+  1428: 01c08c61 800003bf | MSUBq.xyz vf17, vf17               | L40(op11=0x3bf, d=0, it=0, is=0)
+  1430: 01c0749c 804293fc | ADDq.xyz vf18, vf14                | MOVE.z vf2, vf18
+  1438: 01cfb17c 806493fc | FTOI0.xyz vf15, vf22               | MOVE.zw vf4, vf18
+  1440: 000002ff 0a242003 | NOP                                | ISW.w vi4, 3(vi4)
+  1448: 01d1897d 0a221003 | FTOI4.xyz vf17, vf17               | ISW.w vi2, 3(vi2)
+  1450: 000002ff 03c49000 | NOP                                | SQ.xyz vf18, 0(vi4)
+  1458: 000002ff 03e47801 | NOP                                | SQ.xyzw vf15, 1(vi4)
+  1460: 000002ff 03e27801 | NOP                                | SQ.xyzw vf15, 1(vi2)
+  1468: 000002ff 03c28803 | NOP                                | SQ.xyz vf17, 3(vi2)
+  1470: 000002ff 03c48803 | NOP                                | SQ.xyz vf17, 3(vi4)
+  1478: 000002ff 03c29000 | NOP                                | SQ.xyz vf18, 0(vi2)
+  1480: 000002ff 802283fc | NOP                                | MOVE.w vf2, vf16
+  1488: 000002ff 8000033c | NOP                                | NOP
+  1490: 000002ff 5002008d | NOP                                | IBEQ vi2, vi0, 0x1900
+  1498: 000002ff 8000033c | NOP                                | NOP
+  14a0: 000002ff 01f11800 | NOP                                | LQ.xyzw vf17, 0(vi3)
+  14a8: 000002ff 01f21801 | NOP                                | LQ.xyzw vf18, 1(vi3)
+  14b0: 000002ff 80058bfc | NOP                                | MOVE.0 vf5, vf17
+  14b8: 01d3913c 01cf2ade | ITOF0.xyz vf19, vf18               | LQ.xyz vf15, 734(vi5)
+  14c0: 000002ff 01d22adf | NOP                                | LQ.xyz vf18, 735(vi5)
+  14c8: 0027893e 01d52ae0 | ITOF12.w vf7, vf17                 | LQ.xyz vf21, 736(vi5)
+  14d0: 0026913e 80248bfc | ITOF12.w vf6, vf18                 | MOVE.w vf4, vf17
+  14d8: 01d379bc 01d622de | MULAx.xyz vf15, vf19               | LQ.xyz vf22, 734(vi4)
+  14e0: 01d390bd 8000033c | MADDAy.xyz vf18, vf19              | NOP
+  14e8: 01d3acca 01d722df | MADDz.xyz vf19, vf21, vf19         | LQ.xyz vf23, 735(vi4)
+  14f0: 01c779bf 8000033c | MULAw.xyz vf15, vf7                | NOP
+  14f8: 01c6b58b 8000033c | MADDw.xyz vf22, vf22, vf6          | NOP
+  1500: 01c791bf 8000033c | MULAw.xyz vf18, vf7                | NOP
+  1508: 01c6bc8b 8000033c | MADDw.xyz vf18, vf23, vf6          | NOP
+  1510: 01f351bc 01d422e0 | MULAx.xyzw vf10, vf19              | LQ.xyz vf20, 736(vi4)
+  1518: 01f358bd 8000033c | MADDAy.xyzw vf11, vf19             | NOP
+  1520: 01f365ca 8000033c | MADDz.xyzw vf23, vf12, vf19        | NOP
+  1528: 01c7a9bf 01cf2ae1 | MULAw.xyz vf21, vf7                | LQ.xyz vf15, 737(vi5)
+  1530: 01c6a50b 03c39801 | MADDw.xyz vf20, vf20, vf6          | SQ.xyz vf19, 1(vi3)
+  1538: 01d1b1bc 03c39801 | MULAx.xyz vf22, vf17               | SQ.xyz vf19, 1(vi3)
+  1540: 01e0bd50 01d322e1 | MAXx.xyzw vf21, vf23, vf0          | LQ.xyz vf19, 737(vi4)
+  1548: 01d190bd 01f21802 | MADDAy.xyz vf18, vf17              | LQ.xyzw vf18, 2(vi3)
+  1550: 01d1a0be 8000033c | MADDAz.xyz vf20, vf17              | NOP
+  1558: 01c778bf 8000033c | MADDAw.xyz vf15, vf7               | NOP
+  1560: 01c69bcb 8000033c | MADDw.xyz vf15, vf19, vf6          | NOP
+  1568: 0192913e 8000033c | ITOF12.xy vf18, vf18               | NOP
+  1570: 01c039bf 8000033c | MULAw.xyz vf7, vf0                 | NOP
+  1578: 01d540bc 8000033c | MADDAx.xyz vf8, vf21               | NOP
+  1580: 01d548bd 12021001 | MADDAy.xyz vf9, vf21               | ISUBIU vi2, vi2, 1
+  1588: 01d528be 8000033c | MADDAz.xyz vf5, vf21               | NOP
+  1590: 01d5354b 5c00105f | MADDw.xyz vf21, vf6, vf21          | IBLEZ vi2, 0x1890
+  1598: 01e021bf 10031803 | MULAw.xyzw vf4, vf0                | IADDIU vi3, vi3, 6147
+  15a0: 01af10bd 01f31800 | MADDAy.xyw vf2, vf15               | LQ.xyzw vf19, 0(vi3)
+  15a8: 01ef18be 01f41801 | MADDAz.xyzw vf3, vf15              | LQ.xyzw vf20, 1(vi3)
+  15b0: 01c5ad57 8000033c | MINIw.xyz vf21, vf21, vf5          | NOP
+  15b8: 01ef0c48 018e02d4 | MADDx.xyzw vf17, vf1, vf15         | LQ.xy vf14, 724(vi0)
+  15c0: 0027993e 80059bfc | ITOF12.w vf7, vf19                 | MOVE.0 vf5, vf19
+  15c8: 01d6a13c 01d42ade | ITOF0.xyz vf22, vf20               | LQ.xyz vf20, 734(vi5)
+  15d0: 0026a13e 01d72adf | ITOF12.w vf6, vf20                 | LQ.xyz vf23, 735(vi5)
+  15d8: 01cfa97c 01d52ae0 | FTOI0.xyz vf15, vf21               | LQ.xyz vf21, 736(vi5)
+  15e0: 018e93a8 80269bfc | SUB.xy vf14, vf18, vf14            | MOVE.w vf6, vf19
+  15e8: 01d6a1bc 01d932de | MULAx.xyz vf20, vf22               | LQ.xyz vf25, 734(vi6)
+  15f0: 01d6b8bd 01da32df | MADDAy.xyz vf23, vf22              | LQ.xyz vf26, 735(vi6)
+  15f8: 01d6ad8a 81f103bc | MADDz.xyz vf22, vf21, vf22         | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  1600: 01c7a1bf 8000033c | MULAw.xyz vf20, vf7                | NOP
+  1608: 01c6ce4b 8000033c | MADDw.xyz vf25, vf25, vf6          | NOP
+  1610: 01c7b9bf 01d42ae1 | MULAw.xyz vf23, vf7                | LQ.xyz vf20, 737(vi5)
+  1618: 01c6d48b 804593fc | MADDw.xyz vf18, vf26, vf6          | MOVE.z vf5, vf18
+  1620: 01f651bc 01d832e0 | MULAx.xyzw vf10, vf22              | LQ.xyz vf24, 736(vi6)
+  1628: 01f658bd 8000033c | MADDAy.xyzw vf11, vf22             | NOP
+  1630: 01f6668a 8000033c | MADDz.xyzw vf26, vf12, vf22        | NOP
+  1638: 01c7a9bf 8000033c | MULAw.xyz vf21, vf7                | NOP
+  1640: 01c6c5cb 806493fc | MADDw.xyz vf23, vf24, vf6          | MOVE.zw vf4, vf18
+  1648: 01d3c9bc 03c3b001 | MULAx.xyz vf25, vf19               | SQ.xyz vf22, 1(vi3)
+  1650: 01e0d550 03c3b001 | MAXx.xyzw vf21, vf26, vf0          | SQ.xyz vf22, 1(vi3)
+  1658: 01d390bd 01d632e1 | MADDAy.xyz vf18, vf19              | LQ.xyz vf22, 737(vi6)
+  1660: 01d3b8be 01f21802 | MADDAz.xyz vf23, vf19              | LQ.xyzw vf18, 2(vi3)
+  1668: 01c7a0bf 8000033c | MADDAw.xyz vf20, vf7               | NOP
+  1670: 01c074dc 03e57801 | ADDq.xyz vf19, vf14                | SQ.xyzw vf15, 1(vi5)
+  1678: 01c6b3cb 03e47801 | MADDw.xyz vf15, vf22, vf6          | SQ.xyzw vf15, 1(vi4)
+  1680: 0192913e 8000033c | ITOF12.xy vf18, vf18               | NOP
+  1688: 01c039bf 8000033c | MULAw.xyz vf7, vf0                 | NOP
+  1690: 01d540bc 10031803 | MADDAx.xyz vf8, vf21               | IADDIU vi3, vi3, 6147
+  1698: 01d548bd 12021001 | MADDAy.xyz vf9, vf21               | ISUBIU vi2, vi2, 1
+  16a0: 01d528be 03c59800 | MADDAz.xyz vf5, vf21               | SQ.xyz vf19, 0(vi5)
+  16a8: 01d5354b 5c001027 | MADDw.xyz vf21, vf6, vf21          | IBLEZ vi2, 0x17e8
+  16b0: 01e021bf 03c49800 | MULAw.xyzw vf4, vf0                | SQ.xyz vf19, 0(vi4)
+  16b8: 01af10bd 01f31800 | MADDAy.xyw vf2, vf15               | LQ.xyzw vf19, 0(vi3)
+  16c0: 01ef18be 01f41801 | MADDAz.xyzw vf3, vf15              | LQ.xyzw vf20, 1(vi3)
+  16c8: 01c5ad57 81d68b3c | MINIw.xyz vf21, vf21, vf5          | MOVE.xyz vf22, vf17
+  16d0: 01ef0c48 10031803 | MADDx.xyzw vf17, vf1, vf15         | IADDIU vi3, vi3, 6147
+  16d8: 01c06abc 8000033c | ADDA.xyz vf13, vf0                 | NOP
+  16e0: 01d7a13c 80079bfc | ITOF0.xyz vf23, vf20               | MOVE.0 vf7, vf19
+  16e8: 01c0b521 01d63ade | MSUBq.xyz vf20, vf22               | LQ.xyz vf22, 734(vi7)
+  16f0: 0026a13e 01d83adf | ITOF12.w vf6, vf20                 | LQ.xyz vf24, 735(vi7)
+  16f8: 01cfa97c 01d53ae0 | FTOI0.xyz vf15, vf21               | LQ.xyz vf21, 736(vi7)
+  1700: 0027993e 8000033c | ITOF12.w vf7, vf19                 | NOP
+  1708: 01d7b1bc 018e02d4 | MULAx.xyz vf22, vf23               | LQ.xy vf14, 724(vi0)
+  1710: 01d7c0bd 80269bfc | MADDAy.xyz vf24, vf23              | MOVE.w vf6, vf19
+  1718: 01d7adca 01da32de | MADDz.xyz vf23, vf21, vf23         | LQ.xyz vf26, 734(vi6)
+  1720: 01c7b1bf 01db32df | MULAw.xyz vf22, vf7                | LQ.xyz vf27, 735(vi6)
+  1728: 018e93a8 01d932e0 | SUB.xy vf14, vf18, vf14            | LQ.xyz vf25, 736(vi6)
+  1730: 01d4a17d 01d63ae1 | FTOI4.xyz vf20, vf20               | LQ.xyz vf22, 737(vi7)
+  1738: 01c6d68b 03c3bffe | MADDw.xyz vf26, vf26, vf6          | SQ.xyz vf23, -2(vi3)
+  1740: 01c7c1bf 10082800 | MULAw.xyz vf24, vf7                | IADDIU vi8, vi5, 10240
+  1748: 01c6dc8b 804593fc | MADDw.xyz vf18, vf27, vf6          | MOVE.z vf5, vf18
+  1750: 01f751bc 81f103bc | MULAx.xyzw vf10, vf23              | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  1758: 01f758bd 03e57801 | MADDAy.xyzw vf11, vf23             | SQ.xyzw vf15, 1(vi5)
+  1760: 01f766ca 0a284003 | MADDz.xyzw vf27, vf12, vf23        | ISW.w vi8, 3(vi8)
+  1768: 01c7a9bf 10072000 | MULAw.xyz vf21, vf7                | IADDIU vi7, vi4, 8192
+  1770: 01c6ce0b 806493fc | MADDw.xyz vf24, vf25, vf6          | MOVE.zw vf4, vf18
+  1778: 01d3d1bc 03c8a003 | MULAx.xyz vf26, vf19               | SQ.xyz vf20, 3(vi8)
+  1780: 01e0dd50 03c3bffe | MAXx.xyzw vf21, vf27, vf0          | SQ.xyz vf23, -2(vi3)
+  1788: 01d390bd 01d732e1 | MADDAy.xyz vf18, vf19              | LQ.xyz vf23, 737(vi6)
+  1790: 01d3c0be 01f21fff | MADDAz.xyz vf24, vf19              | LQ.xyzw vf18, -1(vi3)
+  1798: 01c7b0bf 03e47801 | MADDAw.xyz vf22, vf7               | SQ.xyzw vf15, 1(vi4)
+  17a0: 01c074dc 0a273803 | ADDq.xyz vf19, vf14                | ISW.w vi7, 3(vi7)
+  17a8: 01c6bbcb 03c7a003 | MADDw.xyz vf15, vf23, vf6          | SQ.xyz vf20, 3(vi7)
+  17b0: 0192913e 8000033c | ITOF12.xy vf18, vf18               | NOP
+  17b8: 01c039bf 12021001 | MULAw.xyz vf7, vf0                 | ISUBIU vi2, vi2, 1
+  17c0: 01d540bc 03c59800 | MADDAx.xyz vf8, vf21               | SQ.xyz vf19, 0(vi5)
+  17c8: 01d548bd 03c49800 | MADDAy.xyz vf9, vf21               | SQ.xyz vf19, 0(vi4)
+  17d0: 01d528be 8000033c | MADDAz.xyz vf5, vf21               | NOP
+  17d8: 01d5354b 5a0017db | MADDw.xyz vf21, vf6, vf21          | IBGTZ vi2, 0x16b8
+  17e0: 01e021bf 8000033c | MULAw.xyzw vf4, vf0                | NOP
+  17e8: 01af10bd 018e02d4 | MADDAy.xyw vf2, vf15               | LQ.xy vf14, 724(vi0)
+  17f0: 01ef18be 8000033c | MADDAz.xyzw vf3, vf15              | NOP
+  17f8: 01ef0c48 81d38b3c | MADDx.xyzw vf17, vf1, vf15         | MOVE.xyz vf19, vf17
+  1800: 01c5ad57 81f103bc | MINIw.xyz vf21, vf21, vf5          | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  1808: 01c06abc 10062800 | ADDA.xyz vf13, vf0                 | IADDIU vi6, vi5, 10240
+  1810: 01c09ce1 804593fc | MSUBq.xyz vf19, vf19               | MOVE.z vf5, vf18
+  1818: 018e93a8 0a263003 | SUB.xy vf14, vf18, vf14            | ISW.w vi6, 3(vi6)
+  1820: 01cfa97c 10022000 | FTOI0.xyz vf15, vf21               | IADDIU vi2, vi4, 8192
+  1828: 01c06abc 806493fc | ADDA.xyz vf13, vf0                 | MOVE.zw vf4, vf18
+  1830: 01d5997d 0a221003 | FTOI4.xyz vf21, vf19               | ISW.w vi2, 3(vi2)
+  1838: 01c08c61 0a252803 | MSUBq.xyz vf17, vf17               | ISW.w vi5, 3(vi5)
+  1840: 000002ff 03e57801 | NOP                                | SQ.xyzw vf15, 1(vi5)
+  1848: 01c073dc 03e47801 | ADDq.xyz vf15, vf14                | SQ.xyzw vf15, 1(vi4)
+  1850: 000002ff 0a242003 | NOP                                | ISW.w vi4, 3(vi4)
+  1858: 01d1897d 03c6a803 | FTOI4.xyz vf17, vf17               | SQ.xyz vf21, 3(vi6)
+  1860: 000002ff 03c2a803 | NOP                                | SQ.xyz vf21, 3(vi2)
+  1868: 000002ff 03c57800 | NOP                                | SQ.xyz vf15, 0(vi5)
+  1870: 000002ff 03c47800 | NOP                                | SQ.xyz vf15, 0(vi4)
+  1878: 000002ff 03c58803 | NOP                                | SQ.xyz vf17, 3(vi5)
+  1880: 000002ff 4000000f | NOP                                | B 0x1900
+  1888: 000002ff 03c48803 | NOP                                | SQ.xyz vf17, 3(vi4)
+  1890: 01af10bd 018e02d4 | MADDAy.xyw vf2, vf15               | LQ.xy vf14, 724(vi0)
+  1898: 01ef18be 804493fc | MADDAz.xyzw vf3, vf15              | MOVE.z vf4, vf18
+  18a0: 01ef0c48 806293fc | MADDx.xyzw vf17, vf1, vf15         | MOVE.zw vf2, vf18
+  18a8: 000002ff 0a221003 | NOP                                | ISW.w vi2, 3(vi2)
+  18b0: 01c5ad57 0a242003 | MINIw.xyz vf21, vf21, vf5          | ISW.w vi4, 3(vi4)
+  18b8: 018e93a8 81f103bc | SUB.xy vf14, vf18, vf14            | L40(op11=0x3bc, d=xyzw, it=17, is=0)
+  18c0: 01cfa97c 8000033c | FTOI0.xyz vf15, vf21               | NOP
+  18c8: 000002ff 03e47801 | NOP                                | SQ.xyzw vf15, 1(vi4)
+  18d0: 01c073dc 03e27801 | ADDq.xyz vf15, vf14                | SQ.xyzw vf15, 1(vi2)
+  18d8: 01c06abc 03c47800 | ADDA.xyz vf13, vf0                 | SQ.xyz vf15, 0(vi4)
+  18e0: 01c08be1 03c27800 | MSUBq.xyz vf15, vf17               | SQ.xyz vf15, 0(vi2)
+  18e8: 01cf797d 8000033c | FTOI4.xyz vf15, vf15               | NOP
+  18f0: 000002ff 03c47803 | NOP                                | SQ.xyz vf15, 3(vi4)
+  18f8: 000002ff 03c27803 | NOP                                | SQ.xyz vf15, 3(vi2)
+  1900: 000002ff 804283fc | NOP                                | MOVE.z vf2, vf16
+  1908: 000002ff 8000033c | NOP                                | NOP
+  1910: 000002ff 500200aa | NOP                                | IBEQ vi2, vi0, 0x1e68
+  1918: 000002ff 8000033c | NOP                                | NOP
+  1920: 000002ff 01f01800 | NOP                                | LQ.xyzw vf16, 0(vi3)
+  1928: 000002ff 01f11801 | NOP                                | LQ.xyzw vf17, 1(vi3)
+  1930: 0026813e 800683fc | ITOF12.w vf6, vf16                 | MOVE.0 vf6, vf16
+  1938: 0027893e 01d532df | ITOF12.w vf7, vf17                 | LQ.xyz vf21, 735(vi6)
+  1940: 000002ff 8000033c | NOP                                | NOP
+  1948: 01cf893c 01d132de | ITOF0.xyz vf15, vf17               | LQ.xyz vf17, 734(vi6)
+  1950: 00273228 01d332e0 | SUB.w vf8, vf6, vf7                | LQ.xyz vf19, 736(vi6)
+  1958: 000002ff 802583fc | NOP                                | MOVE.w vf5, vf16
+  1960: 01cf89bc 01d42ade | MULAx.xyz vf17, vf15               | LQ.xyz vf20, 734(vi5)
+  1968: 01cfa8bd 804483fc | MADDAy.xyz vf21, vf15              | MOVE.z vf4, vf16
+  1970: 0028022c 01d222de | MULi.w vf8, vf0                    | LQ.xyz vf18, 734(vi4)
+  1978: 01cf9bca 8000033c | MADDz.xyz vf15, vf19, vf15         | NOP
+  1980: 01c689bf 01d82adf | MULAw.xyz vf17, vf6                | LQ.xyz vf24, 735(vi5)
+  1988: 01c7a0bf 01d922df | MADDAw.xyz vf20, vf7               | LQ.xyz vf25, 735(vi4)
+  1990: 01c895cb 8000033c | MADDw.xyz vf23, vf18, vf8          | NOP
+  1998: 01c6a9bf 8000033c | MULAw.xyz vf21, vf6                | NOP
+  19a0: 01c7c0bf 8000033c | MADDAw.xyz vf24, vf7               | NOP
+  19a8: 01c8cd4b 8000033c | MADDw.xyz vf21, vf25, vf8          | NOP
+  19b0: 01ef51bc 01d12ae0 | MULAx.xyzw vf10, vf15              | LQ.xyz vf17, 736(vi5)
+  19b8: 01ef58bd 01d622e0 | MADDAy.xyzw vf11, vf15             | LQ.xyz vf22, 736(vi4)
+  19c0: 01ef660a 8000033c | MADDz.xyzw vf24, vf12, vf15        | NOP
+  19c8: 01c699bf 8000033c | MULAw.xyz vf19, vf6                | NOP
+  19d0: 01c788bf 03c37801 | MADDAw.xyz vf17, vf7               | SQ.xyz vf15, 1(vi3)
+  19d8: 01c8b3cb 03c37801 | MADDw.xyz vf15, vf22, vf8          | SQ.xyz vf15, 1(vi3)
+  19e0: 01d0b9bc 01d432e1 | MULAx.xyz vf23, vf16               | LQ.xyz vf20, 737(vi6)
+  19e8: 01e0c4d0 01d22ae1 | MAXx.xyzw vf19, vf24, vf0          | LQ.xyz vf18, 737(vi5)
+  19f0: 01d0a8bd 01f11802 | MADDAy.xyz vf21, vf16              | LQ.xyzw vf17, 2(vi3)
+  19f8: 01d078be 01cf22e1 | MADDAz.xyz vf15, vf16              | LQ.xyz vf15, 737(vi4)
+  1a00: 01c6a0bf 8000033c | MADDAw.xyz vf20, vf6               | NOP
+  1a08: 01c790bf 8000033c | MADDAw.xyz vf18, vf7               | NOP
+  1a10: 0191893e 8000033c | ITOF12.xy vf17, vf17               | NOP
+  1a18: 01c87bcb 8000033c | MADDw.xyz vf15, vf15, vf8          | NOP
+  1a20: 01c039bf 8000033c | MULAw.xyz vf7, vf0                 | NOP
+  1a28: 01d340bc 8000033c | MADDAx.xyz vf8, vf19               | NOP
+  1a30: 01d348bd 12021001 | MADDAy.xyz vf9, vf19               | ISUBIU vi2, vi2, 1
+  1a38: 01d328be 10031803 | MADDAz.xyz vf5, vf19               | IADDIU vi3, vi3, 6147
+  1a40: 01d334cb 5c001071 | MADDw.xyz vf19, vf6, vf19          | IBLEZ vi2, 0x1dd0
+  1a48: 01e021bf 018e02d4 | MULAw.xyzw vf4, vf0                | LQ.xy vf14, 724(vi0)
+  1a50: 01af10bd 01f21800 | MADDAy.xyw vf2, vf15               | LQ.xyzw vf18, 0(vi3)
+  1a58: 01ef18be 01f41801 | MADDAz.xyzw vf3, vf15              | LQ.xyzw vf20, 1(vi3)
+  1a60: 01c59cd7 8000033c | MINIw.xyz vf19, vf19, vf5          | NOP
+  1a68: 01ef0c08 8000033c | MADDx.xyzw vf16, vf1, vf15         | NOP
+  1a70: 0026913e 800793fc | ITOF12.w vf6, vf18                 | MOVE.0 vf7, vf18
+  1a78: 0027a13e 01d73adf | ITOF12.w vf7, vf20                 | LQ.xyz vf23, 735(vi7)
+  1a80: 01d5a13c 01d43ade | ITOF0.xyz vf21, vf20               | LQ.xyz vf20, 734(vi7)
+  1a88: 01cf997c 01d33ae0 | FTOI0.xyz vf15, vf19               | LQ.xyz vf19, 736(vi7)
+  1a90: 018e8ba8 81f003bc | SUB.xy vf14, vf17, vf14            | L40(op11=0x3bc, d=xyzw, it=16, is=0)
+  1a98: 00273428 8000033c | SUB.w vf16, vf6, vf7               | NOP
+  1aa0: 01d5a1bc 8000033c | MULAx.xyz vf20, vf21               | NOP
+  1aa8: 01d5b8bd 802593fc | MADDAy.xyz vf23, vf21              | MOVE.w vf5, vf18
+  1ab0: 01d59d8a 804493fc | MADDz.xyz vf22, vf19, vf21         | MOVE.z vf4, vf18
+  1ab8: 01c6a1bf 01d52ade | MULAw.xyz vf20, vf6                | LQ.xyz vf21, 734(vi5)
+  1ac0: 0030042c 01d422de | MULi.w vf16, vf0                   | LQ.xyz vf20, 734(vi4)
+  1ac8: 000002ff 800003bf | NOP                                | L40(op11=0x3bf, d=0, it=0, is=0)
+  1ad0: 01c0769c 01db2adf | ADDq.xyz vf26, vf14                | LQ.xyz vf27, 735(vi5)
+  1ad8: 01c7a8bf 01dc22df | MADDAw.xyz vf21, vf7               | LQ.xyz vf28, 735(vi4)
+  1ae0: 01d0a64b 8000033c | MADDw.xyz vf25, vf20, vf16         | NOP
+  1ae8: 01c6b9bf 80468bfc | MULAw.xyz vf23, vf6                | MOVE.z vf6, vf17
+  1af0: 01c7d8bf 01d12ae0 | MADDAw.xyz vf27, vf7               | LQ.xyz vf17, 736(vi5)
+  1af8: 01d0e5cb 01d822e0 | MADDw.xyz vf23, vf28, vf16         | LQ.xyz vf24, 736(vi4)
+  1b00: 01f651bc 03c3b001 | MULAx.xyzw vf10, vf22              | SQ.xyz vf22, 1(vi3)
+  1b08: 01f658bd 01d42ae1 | MADDAy.xyzw vf11, vf22             | LQ.xyz vf20, 737(vi5)
+  1b10: 01f6658a 03c3b001 | MADDz.xyzw vf22, vf12, vf22        | SQ.xyz vf22, 1(vi3)
+  1b18: 01c699bf 03e67801 | MULAw.xyz vf19, vf6                | SQ.xyzw vf15, 1(vi6)
+  1b20: 01c788bf 80658bfc | MADDAw.xyz vf17, vf7               | MOVE.zw vf5, vf17
+  1b28: 01d0c3cb 03e57801 | MADDw.xyz vf15, vf24, vf16         | SQ.xyzw vf15, 1(vi5)
+  1b30: 01d2c9bc 01d53ae1 | MULAx.xyz vf25, vf18               | LQ.xyz vf21, 737(vi7)
+  1b38: 01e0b4d0 8000033c | MAXx.xyzw vf19, vf22, vf0          | NOP
+  1b40: 01d2b8bd 01f11802 | MADDAy.xyz vf23, vf18              | LQ.xyzw vf17, 2(vi3)
+  1b48: 01d278be 01cf22e1 | MADDAz.xyz vf15, vf18              | LQ.xyz vf15, 737(vi4)
+  1b50: 01c6a8bf 8000033c | MADDAw.xyz vf21, vf6               | NOP
+  1b58: 01c7a0bf 8000033c | MADDAw.xyz vf20, vf7               | NOP
+  1b60: 0191893e 8000033c | ITOF12.xy vf17, vf17               | NOP
+  1b68: 01d07bcb 8000033c | MADDw.xyz vf15, vf15, vf16         | NOP
+  1b70: 01c039bf 10031803 | MULAw.xyz vf7, vf0                 | IADDIU vi3, vi3, 6147
+  1b78: 01d340bc 03c6d000 | MADDAx.xyz vf8, vf19               | SQ.xyz vf26, 0(vi6)
+  1b80: 01d348bd 12021001 | MADDAy.xyz vf9, vf19               | ISUBIU vi2, vi2, 1
+  1b88: 01d328be 03c5d000 | MADDAz.xyz vf5, vf19               | SQ.xyz vf26, 0(vi5)
+  1b90: 01d334cb 5c00102d | MADDw.xyz vf19, vf6, vf19          | IBLEZ vi2, 0x1d00
+  1b98: 01e021bf 018e02d4 | MULAw.xyzw vf4, vf0                | LQ.xy vf14, 724(vi0)
+  1ba0: 01af10bd 01f21800 | MADDAy.xyw vf2, vf15               | LQ.xyzw vf18, 0(vi3)
+  1ba8: 01ef18be 01f61801 | MADDAz.xyzw vf3, vf15              | LQ.xyzw vf22, 1(vi3)
+  1bb0: 01c59cd7 80448bfc | MINIw.xyz vf19, vf19, vf5          | MOVE.z vf4, vf17
+  1bb8: 01ef0c08 81cf833c | MADDx.xyzw vf16, vf1, vf15         | MOVE.xyz vf15, vf16
+  1bc0: 0026913e 800a93fc | ITOF12.w vf6, vf18                 | MOVE.0 vf10, vf18
+  1bc8: 01d6b13c 802993fc | ITOF0.xyz vf22, vf22               | MOVE.w vf9, vf18
+  1bd0: 0027b13e 804793fc | ITOF12.w vf7, vf22                 | MOVE.z vf7, vf18
+  1bd8: 01c06abc 01d552de | ADDA.xyz vf13, vf0                 | LQ.xyz vf21, 734(vi10)
+  1be0: 01c07d21 01d752df | MSUBq.xyz vf20, vf15               | LQ.xyz vf23, 735(vi10)
+  1be8: 01cf997c 01d352e0 | FTOI0.xyz vf15, vf19               | LQ.xyz vf19, 736(vi10)
+  1bf0: 00273428 81f003bc | SUB.w vf16, vf6, vf7               | L40(op11=0x3bc, d=xyzw, it=16, is=0)
+  1bf8: 01d6a9bc 0a263003 | MULAx.xyz vf21, vf22               | ISW.w vi6, 3(vi6)
+  1c00: 01d6b8bd 10082800 | MADDAy.xyz vf23, vf22              | IADDIU vi8, vi5, 10240
+  1c08: 01d69d8a 01d84ade | MADDz.xyz vf22, vf19, vf22         | LQ.xyz vf24, 734(vi9)
+  1c10: 018e8ba8 01dc4adf | SUB.xy vf14, vf17, vf14            | LQ.xyz vf28, 735(vi9)
+  1c18: 01c6a9bf 01d14ae0 | MULAw.xyz vf21, vf6                | LQ.xyz vf17, 736(vi9)
+  1c20: 0030042c 01da3ade | MULi.w vf16, vf0                   | LQ.xyz vf26, 734(vi7)
+  1c28: 01c7c0bf 01dd3adf | MADDAw.xyz vf24, vf7               | LQ.xyz vf29, 735(vi7)
+  1c30: 01d8a17d 01d93ae0 | FTOI4.xyz vf24, vf20               | LQ.xyz vf25, 736(vi7)
+  1c38: 01c076dc 01d552e1 | ADDq.xyz vf27, vf14                | LQ.xyz vf21, 737(vi10)
+  1c40: 01d0d68b 01d44ae1 | MADDw.xyz vf26, vf26, vf16         | LQ.xyz vf20, 737(vi9)
+  1c48: 01c6b9bf 03c3b001 | MULAw.xyz vf23, vf6                | SQ.xyz vf22, 1(vi3)
+  1c50: 01c7e0bf 03e47801 | MADDAw.xyz vf28, vf7               | SQ.xyzw vf15, 1(vi4)
+  1c58: 01d0edcb 03c4d800 | MADDw.xyz vf23, vf29, vf16         | SQ.xyz vf27, 0(vi4)
+  1c60: 01f651bc 03c6c003 | MULAx.xyzw vf10, vf22              | SQ.xyz vf24, 3(vi6)
+  1c68: 01f658bd 0a284003 | MADDAy.xyzw vf11, vf22             | ISW.w vi8, 3(vi8)
+  1c70: 01f6658a 03c3b001 | MADDz.xyzw vf22, vf12, vf22        | SQ.xyz vf22, 1(vi3)
+  1c78: 01c699bf 80658bfc | MULAw.xyz vf19, vf6                | MOVE.zw vf5, vf17
+  1c80: 01c788bf 03c5d800 | MADDAw.xyz vf17, vf7               | SQ.xyz vf27, 0(vi5)
+  1c88: 01d0cbcb 03e57801 | MADDw.xyz vf15, vf25, vf16         | SQ.xyzw vf15, 1(vi5)
+  1c90: 01d2d1bc 03c8c003 | MULAx.xyz vf26, vf18               | SQ.xyz vf24, 3(vi8)
+  1c98: 01e0b4d0 10031803 | MAXx.xyzw vf19, vf22, vf0          | IADDIU vi3, vi3, 6147
+  1ca0: 01d2b8bd 01f11fff | MADDAy.xyz vf23, vf18              | LQ.xyzw vf17, -1(vi3)
+  1ca8: 01d278be 01cf3ae1 | MADDAz.xyz vf15, vf18              | LQ.xyz vf15, 737(vi7)
+  1cb0: 01c6a8bf 8000033c | MADDAw.xyz vf21, vf6               | NOP
+  1cb8: 01c7a0bf 8000033c | MADDAw.xyz vf20, vf7               | NOP
+  1cc0: 0191893e 8000033c | ITOF12.xy vf17, vf17               | NOP
+  1cc8: 01d07bcb 8000033c | MADDw.xyz vf15, vf15, vf16         | NOP
+  1cd0: 01c039bf 8000033c | MULAw.xyz vf7, vf0                 | NOP
+  1cd8: 01d340bc 8000033c | MADDAx.xyz vf8, vf19               | NOP
+  1ce0: 01d348bd 12021001 | MADDAy.xyz vf9, vf19               | ISUBIU vi2, vi2, 1
+  1ce8: 01d328be 10062000 | MADDAz.xyz vf5, vf19               | IADDIU vi6, vi4, 8192
+  1cf0: 01d334cb 5a0017d5 | MADDw.xyz vf19, vf6, vf19          | IBGTZ vi2, 0x1ba0
+  1cf8: 01e021bf 018e02d4 | MULAw.xyzw vf4, vf0                | LQ.xy vf14, 724(vi0)
+  1d00: 01af10bd 10042800 | MADDAy.xyw vf2, vf15               | IADDIU vi4, vi5, 10240
+  1d08: 01ef18be 0a263003 | MADDAz.xyzw vf3, vf15              | ISW.w vi6, 3(vi6)
+  1d10: 01ef0c08 81cf833c | MADDx.xyzw vf16, vf1, vf15         | MOVE.xyz vf15, vf16
+  1d18: 000002ff 8000033c | NOP                                | NOP
+  1d20: 000002ff 8000033c | NOP                                | NOP
+  1d28: 000002ff 8000033c | NOP                                | NOP
+  1d30: 01c59cd7 8000033c | MINIw.xyz vf19, vf19, vf5          | NOP
+  1d38: 000002ff 8000033c | NOP                                | NOP
+  1d40: 01c06abc 81f003bc | ADDA.xyz vf13, vf0                 | L40(op11=0x3bc, d=xyzw, it=16, is=0)
+  1d48: 01c07ca1 8000033c | MSUBq.xyz vf18, vf15               | NOP
+  1d50: 01cf997c 80428bfc | FTOI0.xyz vf15, vf19               | MOVE.z vf2, vf17
+  1d58: 000002ff 8000033c | NOP                                | NOP
+  1d60: 018e8ba8 0a252803 | SUB.xy vf14, vf17, vf14            | ISW.w vi5, 3(vi5)
+  1d68: 01c06abc 80658bfc | ADDA.xyz vf13, vf0                 | MOVE.zw vf5, vf17
+  1d70: 01d1917d 03e27801 | FTOI4.xyz vf17, vf18               | SQ.xyzw vf15, 1(vi2)
+  1d78: 01c083e1 03e57801 | MSUBq.xyz vf15, vf16               | SQ.xyzw vf15, 1(vi5)
+  1d80: 000002ff 8000033c | NOP                                | NOP
+  1d88: 01c0749c 0a221003 | ADDq.xyz vf18, vf14                | ISW.w vi2, 3(vi2)
+  1d90: 000002ff 0a252803 | NOP                                | ISW.w vi5, 3(vi5)
+  1d98: 01cf797d 03c68803 | FTOI4.xyz vf15, vf15               | SQ.xyz vf17, 3(vi6)
+  1da0: 000002ff 03c48803 | NOP                                | SQ.xyz vf17, 3(vi4)
+  1da8: 000002ff 03c29000 | NOP                                | SQ.xyz vf18, 0(vi2)
+  1db0: 000002ff 03c59000 | NOP                                | SQ.xyz vf18, 0(vi5)
+  1db8: 000002ff 03c27803 | NOP                                | SQ.xyz vf15, 3(vi2)
+  1dc0: 000002ff 40000014 | NOP                                | B 0x1e68
+  1dc8: 000002ff 03c57803 | NOP                                | SQ.xyz vf15, 3(vi5)
+  1dd0: 01af10bd 80648bfc | MADDAy.xyw vf2, vf15               | MOVE.zw vf4, vf17
+  1dd8: 01ef18be 0a242003 | MADDAz.xyzw vf3, vf15              | ISW.w vi4, 3(vi4)
+  1de0: 01ef0c08 8000033c | MADDx.xyzw vf16, vf1, vf15         | NOP
+  1de8: 01c59cd7 81f003bc | MINIw.xyz vf19, vf19, vf5          | L40(op11=0x3bc, d=xyzw, it=16, is=0)
+  1df0: 000002ff 8000033c | NOP                                | NOP
+  1df8: 000002ff 8000033c | NOP                                | NOP
+  1e00: 000002ff 8000033c | NOP                                | NOP
+  1e08: 018e8ba8 8000033c | SUB.xy vf14, vf17, vf14            | NOP
+  1e10: 01c06abc 8000033c | ADDA.xyz vf13, vf0                 | NOP
+  1e18: 01cf997c 8000033c | FTOI0.xyz vf15, vf19               | NOP
+  1e20: 01c08421 80428bfc | MSUBq.xyz vf16, vf16               | MOVE.z vf2, vf17
+  1e28: 000002ff 8000033c | NOP                                | NOP
+  1e30: 01c0745c 0a221003 | ADDq.xyz vf17, vf14                | ISW.w vi2, 3(vi2)
+  1e38: 000002ff 03e47801 | NOP                                | SQ.xyzw vf15, 1(vi4)
+  1e40: 01d0817d 03e27801 | FTOI4.xyz vf16, vf16               | SQ.xyzw vf15, 1(vi2)
+  1e48: 000002ff 03c28800 | NOP                                | SQ.xyz vf17, 0(vi2)
+  1e50: 000002ff 03c48800 | NOP                                | SQ.xyz vf17, 0(vi4)
+  1e58: 000002ff 03c28003 | NOP                                | SQ.xyz vf16, 3(vi2)
+  1e60: 000002ff 03c48003 | NOP                                | SQ.xyz vf16, 3(vi4)
+  1e68: 000002ff 48000800 | NOP                                | JR vi1
+  1e70: 000002ff 8000033c | NOP                                | NOP
+  1e78: 000002ff 5003007e | NOP                                | IBEQ vi3, vi0, 0x2270
+  1e80: 000002ff 8000033c | NOP                                | NOP
+  1e88: 000002ff 01ce0800 | NOP                                | LQ.xyz vf14, 0(vi1)
+  1e90: 000002ff 8000033c | NOP                                | NOP
+  1e98: 000002ff 8000033c | NOP                                | NOP
+  1ea0: 000002ff 01d00801 | NOP                                | LQ.xyz vf16, 1(vi1)
+  1ea8: 000002ff 800473fc | NOP                                | MOVE.0 vf4, vf14
+  1eb0: 000002ff 01d522de | NOP                                | LQ.xyz vf21, 734(vi4)
+  1eb8: 000002ff 01d422df | NOP                                | LQ.xyz vf20, 735(vi4)
+  1ec0: 01d1813c 01d022e0 | ITOF0.xyz vf17, vf16               | LQ.xyz vf16, 736(vi4)
+  1ec8: 000002ff 01d222e1 | NOP                                | LQ.xyz vf18, 737(vi4)
+  1ed0: 01cea9bc 019302d0 | MULAx.xyz vf21, vf14               | LQ.xy vf19, 720(vi0)
+  1ed8: 01cea0bd 12031801 | MADDAy.xyz vf20, vf14              | ISUBIU vi3, vi3, 1
+  1ee0: 01ce80be 8000033c | MADDAz.xyz vf16, vf14              | NOP
+  1ee8: 01c0948b 8000033c | MADDw.xyz vf18, vf18, vf0          | NOP
+  1ef0: 000002ff 8000033c | NOP                                | NOP
+  1ef8: 000002ff 8000033c | NOP                                | NOP
+  1f00: 01e021bf 8000033c | MULAw.xyzw vf4, vf0                | NOP
+  1f08: 01b210bd 8000033c | MADDAy.xyw vf2, vf18               | NOP
+  1f10: 01f218be 8000033c | MADDAz.xyzw vf3, vf18              | NOP
+  1f18: 01f20e48 8000033c | MADDx.xyzw vf25, vf1, vf18         | NOP
+  1f20: 01d1a9bc 10010803 | MULAx.xyz vf21, vf17               | IADDIU vi1, vi1, 2051
+  1f28: 01d1a0bd 019602ce | MADDAy.xyz vf20, vf17              | LQ.xy vf22, 718(vi0)
+  1f30: 01d1848a 018e02cf | MADDz.xyz vf18, vf16, vf17         | LQ.xy vf14, 719(vi0)
+  1f38: 000002ff 81f903bc | NOP                                | L40(op11=0x3bc, d=xyzw, it=25, is=0)
+  1f40: 0192b1bc 03c197fe | MULAx.xy vf22, vf18                | SQ.xyz vf18, -2(vi1)
+  1f48: 019270bd 5c001851 | MADDAy.xy vf14, vf18               | IBLEZ vi3, 0x21d8
+  1f50: 01929c0a 01f302cd | MADDz.xy vf16, vf19, vf18          | LQ.xyzw vf19, 717(vi0)
+  1f58: 01c06abc 8000033c | ADDA.xyz vf13, vf0                 | NOP
+  1f60: 01c0cc61 01d40800 | MSUBq.xyz vf17, vf25               | LQ.xyz vf20, 0(vi1)
+  1f68: 01c50383 8000033c | ADDw.xyz vf14, vf0, vf5            | NOP
+  1f70: 0193865b 8000033c | MULw.xy vf25, vf16, vf19           | NOP
+  1f78: 00539c2b 01d50801 | MAXi.z vf16, vf19                  | LQ.xyz vf21, 1(vi1)
+  1f80: 018d8c2c 8004a3fc | MULi.xy vf16, vf17                 | MOVE.0 vf4, vf20
+  1f88: 01ce717c 01d822de | FTOI0.xyz vf14, vf14               | LQ.xyz vf24, 734(vi4)
+  1f90: 01d1897d 01d722df | FTOI4.xyz vf17, vf17               | LQ.xyz vf23, 735(vi4)
+  1f98: 01d6a93c 01d522e0 | ITOF0.xyz vf22, vf21               | LQ.xyz vf21, 736(vi4)
+  1fa0: 0193842a 01db22e1 | MULq.xy vf16, vf16                 | LQ.xyz vf27, 737(vi4)
+  1fa8: 01d4c1bc 10010803 | MULAx.xyz vf24, vf20               | IADDIU vi1, vi1, 2051
+  1fb0: 01d4b8bd 03c197fb | MADDAy.xyz vf23, vf20              | SQ.xyz vf18, -5(vi1)
+  1fb8: 01d4a8be 00790ffc | MADDAz.xyz vf21, vf20              | LQ.zw vf25, -4(vi1)
+  1fc0: 01c0dc8b 019302d0 | MADDw.xyz vf18, vf27, vf0          | LQ.xy vf19, 720(vi0)
+  1fc8: 0193cec2 019402cf | ADDz.xy vf27, vf25, vf19           | LQ.xy vf20, 719(vi0)
+  1fd0: 01e021bf 12031801 | MULAw.xyzw vf4, vf0                | ISUBIU vi3, vi3, 1
+  1fd8: 00539eeb 019a02ce | MAXi.z vf27, vf19                  | LQ.xy vf26, 718(vi0)
+  1fe0: 01b210bd 8045cbfc | MADDAy.xyw vf2, vf18               | MOVE.z vf5, vf25
+  1fe8: 01f218be 0a252803 | MADDAz.xyzw vf3, vf18              | ISW.w vi5, 3(vi5)
+  1ff0: 01f20e48 8064cbfc | MADDx.xyzw vf25, vf1, vf18         | MOVE.zw vf4, vf25
+  1ff8: 01d6c1bc 0a242003 | MULAx.xyz vf24, vf22               | ISW.w vi4, 3(vi4)
+  2000: 01d6b8bd 03e47001 | MADDAy.xyz vf23, vf22              | SQ.xyzw vf14, 1(vi4)
+  2008: 01d6ac8a 03c48803 | MADDz.xyz vf18, vf21, vf22         | SQ.xyz vf17, 3(vi4)
+  2010: 000002ff 81f903bc | NOP                                | L40(op11=0x3bc, d=xyzw, it=25, is=0)
+  2018: 01c0d9fc 03e57001 | SPEC(op11=0x1fc, fd=7, fs=27, ft=0, d=xyz) | SQ.xyzw vf14, 1(vi5)
+  2020: 01c083a1 03c58803 | MSUBq.xyz vf14, vf16               | SQ.xyz vf17, 3(vi5)
+  2028: 0192d1bc 03c197fe | MULAx.xy vf26, vf18                | SQ.xyz vf18, -2(vi1)
+  2030: 0192a0bd 5c00181e | MADDAy.xy vf20, vf18               | IBLEZ vi3, 0x2128
+  2038: 01929c0a 01f302cd | MADDz.xy vf16, vf19, vf18          | LQ.xyzw vf19, 717(vi0)
+  2040: 01c06abc 10010803 | ADDA.xyz vf13, vf0                 | IADDIU vi1, vi1, 2051
+  2048: 01c0cc61 01d40ffd | MSUBq.xyz vf17, vf25               | LQ.xyz vf20, -3(vi1)
+  2050: 01c505c3 03c57000 | ADDw.xyz vf23, vf0, vf5            | SQ.xyz vf14, 0(vi5)
+  2058: 0193865b 01d50ffe | MULw.xy vf25, vf16, vf19           | LQ.xyz vf21, -2(vi1)
+  2060: 00539c2b 03c47000 | MAXi.z vf16, vf19                  | SQ.xyz vf14, 0(vi4)
+  2068: 018d8c2c 8004a3fc | MULi.xy vf16, vf17                 | MOVE.0 vf4, vf20
+  2070: 01ceb97c 01d822de | FTOI0.xyz vf14, vf23               | LQ.xyz vf24, 734(vi4)
+  2078: 01d1897d 01d722df | FTOI4.xyz vf17, vf17               | LQ.xyz vf23, 735(vi4)
+  2080: 01d6a93c 01d522e0 | ITOF0.xyz vf22, vf21               | LQ.xyz vf21, 736(vi4)
+  2088: 0193842a 01db22e1 | MULq.xy vf16, vf16                 | LQ.xyz vf27, 737(vi4)
+  2090: 01d4c1bc 03c197fb | MULAx.xyz vf24, vf20               | SQ.xyz vf18, -5(vi1)
+  2098: 01d4b8bd 8000033c | MADDAy.xyz vf23, vf20              | NOP
+  20a0: 01d4a8be 00790ffc | MADDAz.xyz vf21, vf20              | LQ.zw vf25, -4(vi1)
+  20a8: 01c0dc8b 019402cf | MADDw.xyz vf18, vf27, vf0          | LQ.xy vf20, 719(vi0)
+  20b0: 0193cec2 019302d0 | ADDz.xy vf27, vf25, vf19           | LQ.xy vf19, 720(vi0)
+  20b8: 01e021bf 12031801 | MULAw.xyzw vf4, vf0                | ISUBIU vi3, vi3, 1
+  20c0: 00539eeb 019a02ce | MAXi.z vf27, vf19                  | LQ.xy vf26, 718(vi0)
+  20c8: 01b210bd 8045cbfc | MADDAy.xyw vf2, vf18               | MOVE.z vf5, vf25
+  20d0: 01f218be 0a252803 | MADDAz.xyzw vf3, vf18              | ISW.w vi5, 3(vi5)
+  20d8: 01f20e48 8064cbfc | MADDx.xyzw vf25, vf1, vf18         | MOVE.zw vf4, vf25
+  20e0: 01d6c1bc 0a242003 | MULAx.xyz vf24, vf22               | ISW.w vi4, 3(vi4)
+  20e8: 01d6b8bd 03e47001 | MADDAy.xyz vf23, vf22              | SQ.xyzw vf14, 1(vi4)
+  20f0: 01d6ac8a 03c48803 | MADDz.xyz vf18, vf21, vf22         | SQ.xyz vf17, 3(vi4)
+  20f8: 01c0d9fc 81f903bc | SPEC(op11=0x1fc, fd=7, fs=27, ft=0, d=xyz) | L40(op11=0x3bc, d=xyzw, it=25, is=0)
+  2100: 01c083a1 03e57001 | MSUBq.xyz vf14, vf16               | SQ.xyzw vf14, 1(vi5)
+  2108: 000002ff 03c58803 | NOP                                | SQ.xyz vf17, 3(vi5)
+  2110: 0192d1bc 03c197fe | MULAx.xy vf26, vf18                | SQ.xyz vf18, -2(vi1)
+  2118: 0192a0bd 5a001fe4 | MADDAy.xy vf20, vf18               | IBGTZ vi3, 0x2040
+  2120: 01929c0a 01f302cd | MADDz.xy vf16, vf19, vf18          | LQ.xyzw vf19, 717(vi0)
+  2128: 01c06abc 03c57000 | ADDA.xyz vf13, vf0                 | SQ.xyz vf14, 0(vi5)
+  2130: 01c0cc61 00790fff | MSUBq.xyz vf17, vf25               | LQ.zw vf25, -1(vi1)
+  2138: 000002ff 8000033c | NOP                                | NOP
+  2140: 01c50503 8000033c | ADDw.xyz vf20, vf0, vf5            | NOP
+  2148: 0193865b 8000033c | MULw.xy vf25, vf16, vf19           | NOP
+  2150: 018d8c2c 8000033c | MULi.xy vf16, vf17                 | NOP
+  2158: 000002ff 8000033c | NOP                                | NOP
+  2160: 000002ff 8000033c | NOP                                | NOP
+  2168: 01cea17c 03c47000 | FTOI0.xyz vf14, vf20               | SQ.xyz vf14, 0(vi4)
+  2170: 0193842a 8000033c | MULq.xy vf16, vf16                 | NOP
+  2178: 0193ccc2 03c197fe | ADDz.xy vf19, vf25, vf19           | SQ.xyz vf18, -2(vi1)
+  2180: 00539c2b 8045cbfc | MAXi.z vf16, vf19                  | MOVE.z vf5, vf25
+  2188: 000002ff 0a252803 | NOP                                | ISW.w vi5, 3(vi5)
+  2190: 01d1897d 8064cbfc | FTOI4.xyz vf17, vf17               | MOVE.zw vf4, vf25
+  2198: 01c099fc 03e47001 | SPEC(op11=0x1fc, fd=7, fs=19, ft=0, d=xyz) | SQ.xyzw vf14, 1(vi4)
+  21a0: 01c083a1 03e57001 | MSUBq.xyz vf14, vf16               | SQ.xyzw vf14, 1(vi5)
+  21a8: 000002ff 0a242003 | NOP                                | ISW.w vi4, 3(vi4)
+  21b0: 000002ff 03c48803 | NOP                                | SQ.xyz vf17, 3(vi4)
+  21b8: 000002ff 03c58803 | NOP                                | SQ.xyz vf17, 3(vi5)
+  21c0: 000002ff 03c57000 | NOP                                | SQ.xyz vf14, 0(vi5)
+  21c8: 000002ff 40000014 | NOP                                | B 0x2270
+  21d0: 000002ff 03c47000 | NOP                                | SQ.xyz vf14, 0(vi4)
+  21d8: 01c06abc 8000033c | ADDA.xyz vf13, vf0                 | NOP
+  21e0: 01c0cc61 00790fff | MSUBq.xyz vf17, vf25               | LQ.zw vf25, -1(vi1)
+  21e8: 000002ff 8000033c | NOP                                | NOP
+  21f0: 01c50383 8000033c | ADDw.xyz vf14, vf0, vf5            | NOP
+  21f8: 0193865b 8000033c | MULw.xy vf25, vf16, vf19           | NOP
+  2200: 018d8c2c 8000033c | MULi.xy vf16, vf17                 | NOP
+  2208: 01ce717c 8000033c | FTOI0.xyz vf14, vf14               | NOP
+  2210: 0193842a 8000033c | MULq.xy vf16, vf16                 | NOP
+  2218: 0193ccc2 03c197fe | ADDz.xy vf19, vf25, vf19           | SQ.xyz vf18, -2(vi1)
+  2220: 00539c2b 8044cbfc | MAXi.z vf16, vf19                  | MOVE.z vf4, vf25
+  2228: 000002ff 0a242003 | NOP                                | ISW.w vi4, 3(vi4)
+  2230: 01d1897d 8063cbfc | FTOI4.xyz vf17, vf17               | MOVE.zw vf3, vf25
+  2238: 01c099fc 03e37001 | SPEC(op11=0x1fc, fd=7, fs=19, ft=0, d=xyz) | SQ.xyzw vf14, 1(vi3)
+  2240: 01c083a1 03e47001 | MSUBq.xyz vf14, vf16               | SQ.xyzw vf14, 1(vi4)
+  2248: 000002ff 0a231803 | NOP                                | ISW.w vi3, 3(vi3)
+  2250: 000002ff 03c38803 | NOP                                | SQ.xyz vf17, 3(vi3)
+  2258: 000002ff 03c48803 | NOP                                | SQ.xyz vf17, 3(vi4)
+  2260: 000002ff 03c47000 | NOP                                | SQ.xyz vf14, 0(vi4)
+  2268: 000002ff 03c37000 | NOP                                | SQ.xyz vf14, 0(vi3)
+  2270: 000002ff 80237bfc | NOP                                | MOVE.w vf3, vf15
+  2278: 000002ff 8000033c | NOP                                | NOP
+  2280: 000002ff 5003009d | NOP                                | IBEQ vi3, vi0, 0x2770
+  2288: 000002ff 8000033c | NOP                                | NOP
+  2290: 000002ff 01f00800 | NOP                                | LQ.xyzw vf16, 0(vi1)
+  2298: 000002ff 8000033c | NOP                                | NOP
+  22a0: 000002ff 8000033c | NOP                                | NOP
+  22a8: 000002ff 01f20801 | NOP                                | LQ.xyzw vf18, 1(vi1)
+  22b0: 000002ff 800483fc | NOP                                | MOVE.0 vf4, vf16
+  22b8: 000002ff 01d122de | NOP                                | LQ.xyz vf17, 734(vi4)
+  22c0: 0026813e 802583fc | ITOF12.w vf6, vf16                 | MOVE.w vf5, vf16
+  22c8: 0027913e 01d62ade | ITOF12.w vf7, vf18                 | LQ.xyz vf22, 734(vi5)
+  22d0: 000002ff 01d322df | NOP                                | LQ.xyz vf19, 735(vi4)
+  22d8: 000002ff 01d52adf | NOP                                | LQ.xyz vf21, 735(vi5)
+  22e0: 01c689bf 01ce22e0 | MULAw.xyz vf17, vf6                | LQ.xyz vf14, 736(vi4)
+  22e8: 01c7b58b 01d42ae0 | MADDw.xyz vf22, vf22, vf7          | LQ.xyz vf20, 736(vi5)
+  22f0: 01c699bf 8000033c | MULAw.xyz vf19, vf6                | NOP
+  22f8: 01c7adcb 8000033c | MADDw.xyz vf23, vf21, vf7          | NOP
+  2300: 01c671bf 8000033c | MULAw.xyz vf14, vf6                | NOP
+  2308: 01c7a54b 8000033c | MADDw.xyz vf21, vf20, vf7          | NOP
+  2310: 01d0b1bc 01d622e1 | MULAx.xyz vf22, vf16               | LQ.xyz vf22, 737(vi4)
+  2318: 01d4913c 01d22ae1 | ITOF0.xyz vf20, vf18               | LQ.xyz vf18, 737(vi5)
+  2320: 01d0b8bd 8000033c | MADDAy.xyz vf23, vf16              | NOP
+  2328: 01d0a8be 8000033c | MADDAz.xyz vf21, vf16              | NOP
+  2330: 01c6b0bf 8000033c | MADDAw.xyz vf22, vf6               | NOP
+  2338: 01c7948b 8000033c | MADDw.xyz vf18, vf18, vf7          | NOP
+  2340: 01d489bc 8000033c | MULAx.xyz vf17, vf20               | NOP
+  2348: 01d498bd 10010803 | MADDAy.xyz vf19, vf20              | IADDIU vi1, vi1, 2051
+  2350: 01d4738a 018f02cf | MADDz.xyz vf14, vf14, vf20         | LQ.xy vf15, 719(vi0)
+  2358: 01e021bf 019002ce | MULAw.xyzw vf4, vf0                | LQ.xy vf16, 718(vi0)
+  2360: 01b210bd 12031801 | MADDAy.xyw vf2, vf18               | ISUBIU vi3, vi3, 1
+  2368: 01f218be 019102d0 | MADDAz.xyzw vf3, vf18              | LQ.xy vf17, 720(vi0)
+  2370: 01f20cc8 03c177fe | MADDx.xyzw vf19, vf1, vf18         | SQ.xyz vf14, -2(vi1)
+  2378: 018e81bc 5c001865 | MULAx.xy vf16, vf14                | IBLEZ vi3, 0x26a8
+  2380: 018e78bd 03c177fe | MADDAy.xy vf15, vf14               | SQ.xyz vf14, -2(vi1)
+  2388: 000002ff 01f00800 | NOP                                | LQ.xyzw vf16, 0(vi1)
+  2390: 000002ff 81f303bc | NOP                                | L40(op11=0x3bc, d=xyzw, it=19, is=0)
+  2398: 000002ff 8000033c | NOP                                | NOP
+  23a0: 018e8b8a 01f40801 | MADDz.xy vf14, vf17, vf14          | LQ.xyzw vf20, 1(vi1)
+  23a8: 01c06abc 01f202cd | ADDA.xyz vf13, vf0                 | LQ.xyzw vf18, 717(vi0)
+  23b0: 01c50603 800683fc | ADDw.xyz vf24, vf0, vf5            | MOVE.0 vf6, vf16
+  23b8: 0026813e 01d132de | ITOF12.w vf6, vf16                 | LQ.xyz vf17, 734(vi6)
+  23c0: 0027a13e 802483fc | ITOF12.w vf7, vf20                 | MOVE.w vf4, vf16
+  23c8: 01c09de1 01dc22de | MSUBq.xyz vf23, vf19               | LQ.xyz vf28, 734(vi4)
+  23d0: 0192759b 01d332df | MULw.xy vf22, vf14, vf18           | LQ.xyz vf19, 735(vi6)
+  23d8: 01cec17c 01d922df | FTOI0.xyz vf14, vf24               | LQ.xyz vf25, 735(vi4)
+  23e0: 01c689bf 01d832e0 | MULAw.xyz vf17, vf6                | LQ.xyz vf24, 736(vi6)
+  23e8: 01c7e70b 01da22e0 | MADDw.xyz vf28, vf28, vf7          | LQ.xyz vf26, 736(vi4)
+  23f0: 01c699bf 8000033c | MULAw.xyz vf19, vf6                | NOP
+  23f8: 01c7cf4b 8000033c | MADDw.xyz vf29, vf25, vf7          | NOP
+  2400: 01c6c1bf 10010803 | MULAw.xyz vf24, vf6                | IADDIU vi1, vi1, 2051
+  2408: 01c7d6cb 018f02cf | MADDw.xyz vf27, vf26, vf7          | LQ.xy vf15, 719(vi0)
+  2410: 018dbd6c 8056933c | MULi.xy vf21, vf23                 | MOVE.z vf22, vf18
+  2418: 01daa13c 00790ffc | ITOF0.xyz vf26, vf20               | LQ.zw vf25, -4(vi1)
+  2420: 01d0e1bc 8055933c | MULAx.xyz vf28, vf16               | MOVE.z vf21, vf18
+  2428: 01d0e8bd 01dc32e1 | MADDAy.xyz vf29, vf16              | LQ.xyz vf28, 737(vi6)
+  2430: 01d7b97d 01d422e1 | FTOI4.xyz vf23, vf23               | LQ.xyz vf20, 737(vi4)
+  2438: 0192ad6a 12031801 | MULq.xy vf21, vf21                 | ISUBIU vi3, vi3, 1
+  2440: 01d0d8be 019002ce | MADDAz.xyz vf27, vf16              | LQ.xy vf16, 718(vi0)
+  2448: 01c6e0bf 8044cbfc | MADDAw.xyz vf28, vf6               | MOVE.z vf4, vf25
+  2450: 01c7a50b 03e47001 | MADDw.xyz vf20, vf20, vf7          | SQ.xyzw vf14, 1(vi4)
+  2458: 0192b582 0a242003 | ADDz.xy vf22, vf22, vf18           | ISW.w vi4, 3(vi4)
+  2460: 01da89bc 03c4b803 | MULAx.xyz vf17, vf26               | SQ.xyz vf23, 3(vi4)
+  2468: 01da98bd 8066cbfc | MADDAy.xyz vf19, vf26              | MOVE.zw vf6, vf25
+  2470: 01dac38a 03e67001 | MADDz.xyz vf14, vf24, vf26         | SQ.xyzw vf14, 1(vi6)
+  2478: 01e021bf 03c6b803 | MULAw.xyzw vf4, vf0                | SQ.xyz vf23, 3(vi6)
+  2480: 01b410bd 0a263003 | MADDAy.xyw vf2, vf20               | ISW.w vi6, 3(vi6)
+  2488: 01f418be 019102d0 | MADDAz.xyzw vf3, vf20              | LQ.xy vf17, 720(vi0)
+  2490: 01f40cc8 03c177fe | MADDx.xyzw vf19, vf1, vf20         | SQ.xyz vf14, -2(vi1)
+  2498: 018e81bc 5c001827 | MULAx.xy vf16, vf14                | IBLEZ vi3, 0x25d8
+  24a0: 018e78bd 03c177fe | MADDAy.xy vf15, vf14               | SQ.xyz vf14, -2(vi1)
+  24a8: 018e8b8a 01f00800 | MADDz.xy vf14, vf17, vf14          | LQ.xyzw vf16, 0(vi1)
+  24b0: 01c0b1fc 81f303bc | SPEC(op11=0x1fc, fd=7, fs=22, ft=0, d=xyz) | L40(op11=0x3bc, d=xyzw, it=19, is=0)
+  24b8: 01c0ada1 8000033c | MSUBq.xyz vf22, vf21               | NOP
+  24c0: 000002ff 01f40801 | NOP                                | LQ.xyzw vf20, 1(vi1)
+  24c8: 000002ff 800583fc | NOP                                | MOVE.0 vf5, vf16
+  24d0: 0026813e 01d12ade | ITOF12.w vf6, vf16                 | LQ.xyz vf17, 734(vi5)
+  24d8: 000002ff 03c4b000 | NOP                                | SQ.xyz vf22, 0(vi4)
+  24e0: 01c06abc 01f202cd | ADDA.xyz vf13, vf0                 | LQ.xyzw vf18, 717(vi0)
+  24e8: 01c09de1 03c6b000 | MSUBq.xyz vf23, vf19               | SQ.xyz vf22, 0(vi6)
+  24f0: 01c689bf 8000033c | MULAw.xyz vf17, vf6                | NOP
+  24f8: 01c50603 01d32adf | ADDw.xyz vf24, vf0, vf5            | LQ.xyz vf19, 735(vi5)
+  2500: 0192759b 802483fc | MULw.xy vf22, vf14, vf18           | MOVE.w vf4, vf16
+  2508: 0027a13e 01dc22de | ITOF12.w vf7, vf20                 | LQ.xyz vf28, 734(vi4)
+  2510: 018dbd6c 01d922df | MULi.xy vf21, vf23                 | LQ.xyz vf25, 735(vi4)
+  2518: 01cec17c 01da22e0 | FTOI0.xyz vf14, vf24               | LQ.xyz vf26, 736(vi4)
+  2520: 01d7b97d 01d82ae0 | FTOI4.xyz vf23, vf23               | LQ.xyz vf24, 736(vi5)
+  2528: 01c7e70b 10010803 | MADDw.xyz vf28, vf28, vf7          | IADDIU vi1, vi1, 2051
+  2530: 01c699bf 8000033c | MULAw.xyz vf19, vf6                | NOP
+  2538: 01c7cf4b 018f02cf | MADDw.xyz vf29, vf25, vf7          | LQ.xy vf15, 719(vi0)
+  2540: 01c6c1bf 00790ffc | MULAw.xyz vf24, vf6                | LQ.zw vf25, -4(vi1)
+  2548: 01c7d6cb 8056933c | MADDw.xyz vf27, vf26, vf7          | MOVE.z vf22, vf18
+  2550: 01d0e1bc 8055933c | MULAx.xyz vf28, vf16               | MOVE.z vf21, vf18
+  2558: 01d0e8bd 01dc2ae1 | MADDAy.xyz vf29, vf16              | LQ.xyz vf28, 737(vi5)
+  2560: 01daa13c 01d422e1 | ITOF0.xyz vf26, vf20               | LQ.xyz vf20, 737(vi4)
+  2568: 0192ad6a 12031801 | MULq.xy vf21, vf21                 | ISUBIU vi3, vi3, 1
+  2570: 01d0d8be 019002ce | MADDAz.xyz vf27, vf16              | LQ.xy vf16, 718(vi0)
+  2578: 01c6e0bf 8044cbfc | MADDAw.xyz vf28, vf6               | MOVE.z vf4, vf25
+  2580: 01c7a50b 03e47001 | MADDw.xyz vf20, vf20, vf7          | SQ.xyzw vf14, 1(vi4)
+  2588: 0192b582 03c4b803 | ADDz.xy vf22, vf22, vf18           | SQ.xyz vf23, 3(vi4)
+  2590: 01da89bc 0a242003 | MULAx.xyz vf17, vf26               | ISW.w vi4, 3(vi4)
+  2598: 01da98bd 8066cbfc | MADDAy.xyz vf19, vf26              | MOVE.zw vf6, vf25
+  25a0: 01dac38a 03e67001 | MADDz.xyz vf14, vf24, vf26         | SQ.xyzw vf14, 1(vi6)
+  25a8: 01e021bf 03c6b803 | MULAw.xyzw vf4, vf0                | SQ.xyz vf23, 3(vi6)
+  25b0: 01b410bd 0a263003 | MADDAy.xyw vf2, vf20               | ISW.w vi6, 3(vi6)
+  25b8: 01f418be 019102d0 | MADDAz.xyzw vf3, vf20              | LQ.xy vf17, 720(vi0)
+  25c0: 01f40cc8 03c177fe | MADDx.xyzw vf19, vf1, vf20         | SQ.xyz vf14, -2(vi1)
+  25c8: 018e81bc 5a001fdb | MULAx.xy vf16, vf14                | IBGTZ vi3, 0x24a8
+  25d0: 018e78bd 03c177fe | MADDAy.xy vf15, vf14               | SQ.xyz vf14, -2(vi1)
+  25d8: 000002ff 8000033c | NOP                                | NOP
+  25e0: 018e8b8a 81f303bc | MADDz.xy vf14, vf17, vf14          | L40(op11=0x3bc, d=xyzw, it=19, is=0)
+  25e8: 000002ff 8000033c | NOP                                | NOP
+  25f0: 000002ff 8000033c | NOP                                | NOP
+  25f8: 01c0b1fc 8000033c | SPEC(op11=0x1fc, fd=7, fs=22, ft=0, d=xyz) | NOP
+  2600: 01c0ada1 8000033c | MSUBq.xyz vf22, vf21               | NOP
+  2608: 01c50443 01f002cd | ADDw.xyz vf17, vf0, vf5            | LQ.xyzw vf16, 717(vi0)
+  2610: 01c06abc 8000033c | ADDA.xyz vf13, vf0                 | NOP
+  2618: 01c09ce1 8000033c | MSUBq.xyz vf19, vf19               | NOP
+  2620: 000002ff 03c4b000 | NOP                                | SQ.xyz vf22, 0(vi4)
+  2628: 0190759b 03c6b000 | MULw.xy vf22, vf14, vf16           | SQ.xyz vf22, 0(vi6)
+  2630: 01ce897c 8000033c | FTOI0.xyz vf14, vf17               | NOP
+  2638: 018d9d6c 00710fff | MULi.xy vf21, vf19                 | LQ.zw vf17, -1(vi1)
+  2640: 0190b582 8055833c | ADDz.xy vf22, vf22, vf16           | MOVE.z vf21, vf16
+  2648: 01d3997d 8056833c | FTOI4.xyz vf19, vf19               | MOVE.z vf22, vf16
+  2650: 0190ad6a 80448bfc | MULq.xy vf21, vf21                 | MOVE.z vf4, vf17
+  2658: 000002ff 03e47001 | NOP                                | SQ.xyzw vf14, 1(vi4)
+  2660: 000002ff 0a242003 | NOP                                | ISW.w vi4, 3(vi4)
+  2668: 01c0b1fc 80668bfc | SPEC(op11=0x1fc, fd=7, fs=22, ft=0, d=xyz) | MOVE.zw vf6, vf17
+  2670: 01c0ada1 03c49803 | MSUBq.xyz vf22, vf21               | SQ.xyz vf19, 3(vi4)
+  2678: 000002ff 03e67001 | NOP                                | SQ.xyzw vf14, 1(vi6)
+  2680: 000002ff 03c69803 | NOP                                | SQ.xyz vf19, 3(vi6)
+  2688: 000002ff 0a263003 | NOP                                | ISW.w vi6, 3(vi6)
+  2690: 000002ff 03c4b000 | NOP                                | SQ.xyz vf22, 0(vi4)
+  2698: 000002ff 4000001a | NOP                                | B 0x2770
+  26a0: 000002ff 03c6b000 | NOP                                | SQ.xyz vf22, 0(vi6)
+  26a8: 000002ff 8000033c | NOP                                | NOP
+  26b0: 018e8b8a 81f303bc | MADDz.xy vf14, vf17, vf14          | L40(op11=0x3bc, d=xyzw, it=19, is=0)
+  26b8: 000002ff 8000033c | NOP                                | NOP
+  26c0: 000002ff 8000033c | NOP                                | NOP
+  26c8: 000002ff 8000033c | NOP                                | NOP
+  26d0: 000002ff 8000033c | NOP                                | NOP
+  26d8: 000002ff 8000033c | NOP                                | NOP
+  26e0: 01c06abc 01f002cd | ADDA.xyz vf13, vf0                 | LQ.xyzw vf16, 717(vi0)
+  26e8: 01c09ca1 800003bf | MSUBq.xyz vf18, vf19               | L40(op11=0x3bf, d=0, it=0, is=0)
+  26f0: 000002ff 8000033c | NOP                                | NOP
+  26f8: 01c50443 8000033c | ADDw.xyz vf17, vf0, vf5            | NOP
+  2700: 019073db 8000033c | MULw.xy vf15, vf14, vf16           | NOP
+  2708: 018d94ec 00740fff | MULi.xy vf19, vf18                 | LQ.zw vf20, -1(vi1)
+  2710: 01ce897c 8051833c | FTOI0.xyz vf14, vf17               | MOVE.z vf17, vf16
+  2718: 01907c42 8053833c | ADDz.xy vf17, vf15, vf16           | MOVE.z vf19, vf16
+  2720: 01909cea 8043a3fc | MULq.xy vf19, vf19                 | MOVE.z vf3, vf20
+  2728: 000002ff 0a231803 | NOP                                | ISW.w vi3, 3(vi3)
+  2730: 01d2917d 03e37001 | FTOI4.xyz vf18, vf18               | SQ.xyzw vf14, 1(vi3)
+  2738: 01c089fc 8064a3fc | SPEC(op11=0x1fc, fd=7, fs=17, ft=0, d=xyz) | MOVE.zw vf4, vf20
+  2740: 01c09ba1 03e47001 | MSUBq.xyz vf14, vf19               | SQ.xyzw vf14, 1(vi4)
+  2748: 000002ff 0a242003 | NOP                                | ISW.w vi4, 3(vi4)
+  2750: 000002ff 03c39003 | NOP                                | SQ.xyz vf18, 3(vi3)
+  2758: 000002ff 03c49003 | NOP                                | SQ.xyz vf18, 3(vi4)
+  2760: 000002ff 03c37000 | NOP                                | SQ.xyz vf14, 0(vi3)
+  2768: 000002ff 03c47000 | NOP                                | SQ.xyz vf14, 0(vi4)
+  2770: 000002ff 80437bfc | NOP                                | MOVE.z vf3, vf15
+  2778: 000002ff 8000033c | NOP                                | NOP
+  2780: 000002ff 500300b5 | NOP                                | IBEQ vi3, vi0, 0x2d30
+  2788: 000002ff 8000033c | NOP                                | NOP
+  2790: 000002ff 01ef0800 | NOP                                | LQ.xyzw vf15, 0(vi1)
+  2798: 000002ff 01f70801 | NOP                                | LQ.xyzw vf23, 1(vi1)
+  27a0: 0027793e 80057bfc | ITOF12.w vf7, vf15                 | MOVE.0 vf5, vf15
+  27a8: 0026b93e 80267bfc | ITOF12.w vf6, vf23                 | MOVE.w vf6, vf15
+  27b0: 01d7b93c 01d432de | ITOF0.xyz vf23, vf23               | LQ.xyz vf20, 734(vi6)
+  27b8: 00263a28 01d92ade | SUB.w vf8, vf7, vf6                | LQ.xyz vf25, 734(vi5)
+  27c0: 000002ff 8000033c | NOP                                | NOP
+  27c8: 000002ff 8000033c | NOP                                | NOP
+  27d0: 000002ff 80447bfc | NOP                                | MOVE.z vf4, vf15
+  27d8: 0028022c 01d322de | MULi.w vf8, vf0                    | LQ.xyz vf19, 734(vi4)
+  27e0: 000002ff 01d22adf | NOP                                | LQ.xyz vf18, 735(vi5)
+  27e8: 01c7c9bf 01d032df | MULAw.xyz vf25, vf7                | LQ.xyz vf16, 735(vi6)
+  27f0: 01c6a0bf 01d422df | MADDAw.xyz vf20, vf6               | LQ.xyz vf20, 735(vi4)
+  27f8: 01c89ccb 01d12ae0 | MADDw.xyz vf19, vf19, vf8          | LQ.xyz vf17, 736(vi5)
+  2800: 4aa80500 00000000 | [ET] ADDx.yw vf20, vf0, vf8        | LQ.0 vf0, 0(vi0)
+  2808: 01c791bf 01ce32e0 | MULAw.xyz vf18, vf7                | LQ.xyz vf14, 736(vi6)
+  2810: 01c680bf 01d522e0 | MADDAw.xyz vf16, vf6               | LQ.xyz vf21, 736(vi4)
+  2818: 01c8a40b 10010803 | MADDw.xyz vf16, vf20, vf8          | IADDIU vi1, vi1, 2051
+  2820: 01c789bf 8000033c | MULAw.xyz vf17, vf7                | NOP
+  2828: 01c670bf 01ce32e1 | MADDAw.xyz vf14, vf6               | LQ.xyz vf14, 737(vi6)
+  2830: 01c8ad0b 8000033c | MADDw.xyz vf20, vf21, vf8          | NOP
+  2838: 01cf99bc 01d32ae1 | MULAx.xyz vf19, vf15               | LQ.xyz vf19, 737(vi5)
+  2840: 000002ff 8000033c | NOP                                | NOP
+  2848: 01cf80bd 01d022e1 | MADDAy.xyz vf16, vf15              | LQ.xyz vf16, 737(vi4)
+  2850: 01cfa0be 8000033c | MADDAz.xyz vf20, vf15              | NOP
+  2858: 01c798bf 8000033c | MADDAw.xyz vf19, vf7               | NOP
+  2860: 01c670bf 8000033c | MADDAw.xyz vf14, vf6               | NOP
+  2868: 01c8840b 8000033c | MADDw.xyz vf16, vf16, vf8          | NOP
+  2870: 000002ff 8000033c | NOP                                | NOP
+  2878: 000002ff 8000033c | NOP                                | NOP
+  2880: 01e021bf 8000033c | MULAw.xyzw vf4, vf0                | NOP
+  2888: 01b010bd 8000033c | MADDAy.xyw vf2, vf16               | NOP
+  2890: 01f018be 8000033c | MADDAz.xyzw vf3, vf16              | NOP
+  2898: 01f00bc8 8000033c | MADDx.xyzw vf15, vf1, vf16         | NOP
+  28a0: 01d7c9bc 12031801 | MULAx.xyz vf25, vf23               | ISUBIU vi3, vi3, 1
+  28a8: 01d790bd 019902ce | MADDAy.xyz vf18, vf23              | LQ.xy vf25, 718(vi0)
+  28b0: 01d78c0a 019702cf | MADDz.xyz vf16, vf17, vf23         | LQ.xy vf23, 719(vi0)
+  28b8: 000002ff 019202d0 | NOP                                | LQ.xy vf18, 720(vi0)
+  28c0: 000002ff 5c001877 | NOP                                | IBLEZ vi3, 0x2c80
+  28c8: 000002ff 8000033c | NOP                                | NOP
+  28d0: 0190c9bc 01f50800 | MULAx.xy vf25, vf16                | LQ.xyzw vf21, 0(vi1)
+  28d8: 0190b8bd 01f70801 | MADDAy.xy vf23, vf16               | LQ.xyzw vf23, 1(vi1)
+  28e0: 000002ff 81ef03bc | NOP                                | L40(op11=0x3bc, d=xyzw, it=15, is=0)
+  28e8: 0027a93e 8004abfc | ITOF12.w vf7, vf21                 | MOVE.0 vf4, vf21
+  28f0: 0026b93e 8025abfc | ITOF12.w vf6, vf23                 | MOVE.w vf5, vf21
+  28f8: 000002ff 01d62ade | NOP                                | LQ.xyz vf22, 734(vi5)
+  2900: 00263a28 01d922de | SUB.w vf8, vf7, vf6                | LQ.xyz vf25, 734(vi4)
+  2908: 000002ff 8000033c | NOP                                | NOP
+  2910: 000002ff 8000033c | NOP                                | NOP
+  2918: 000002ff 8046abfc | NOP                                | MOVE.z vf6, vf21
+  2920: 0028022c 01d432de | MULi.w vf8, vf0                    | LQ.xyz vf20, 734(vi6)
+  2928: 019094ca 01d222df | MADDz.xy vf19, vf18, vf16          | LQ.xyz vf18, 735(vi4)
+  2930: 01c7c9bf 01d82adf | MULAw.xyz vf25, vf7                | LQ.xyz vf24, 735(vi5)
+  2938: 01c6b0bf 01d632df | MADDAw.xyz vf22, vf6               | LQ.xyz vf22, 735(vi6)
+  2940: 01c8a50b 01d122e0 | MADDw.xyz vf20, vf20, vf8          | LQ.xyz vf17, 736(vi4)
+  2948: 01c791bf 01ce2ae0 | MULAw.xyz vf18, vf7                | LQ.xyz vf14, 736(vi5)
+  2950: 01c6c0bf 01d832e0 | MADDAw.xyz vf24, vf6               | LQ.xyz vf24, 736(vi6)
+  2958: 01c8b58b 8000033c | MADDw.xyz vf22, vf22, vf8          | NOP
+  2960: 01c789bf 8000033c | MULAw.xyz vf17, vf7                | NOP
+  2968: 01c670bf 8000033c | MADDAw.xyz vf14, vf6               | NOP
+  2970: 01c8c60b 8000033c | MADDw.xyz vf24, vf24, vf8          | NOP
+  2978: 01d5a1bc 01d422e1 | MULAx.xyz vf20, vf21               | LQ.xyz vf20, 737(vi4)
+  2980: 01d5b0bd 01ce2ae1 | MADDAy.xyz vf22, vf21              | LQ.xyz vf14, 737(vi5)
+  2988: 01d7b93c 01d632e1 | ITOF0.xyz vf23, vf23               | LQ.xyz vf22, 737(vi6)
+  2990: 01d5c0be 8000033c | MADDAz.xyz vf24, vf21              | NOP
+  2998: 01c7a0bf 03c187fe | MADDAw.xyz vf20, vf7               | SQ.xyz vf16, -2(vi1)
+  29a0: 01c670bf 01f802cd | MADDAw.xyz vf14, vf6               | LQ.xyzw vf24, 717(vi0)
+  29a8: 01c8b40b 03c187fe | MADDw.xyz vf16, vf22, vf8          | SQ.xyz vf16, -2(vi1)
+  29b0: 01c06abc 8000033c | ADDA.xyz vf13, vf0                 | NOP
+  29b8: 01c07d61 8000033c | MSUBq.xyz vf21, vf15               | NOP
+  29c0: 01989cdb 8000033c | MULw.xy vf19, vf19, vf24           | NOP
+  29c8: 01e021bf 8000033c | MULAw.xyzw vf4, vf0                | NOP
+  29d0: 01b010bd 8000033c | MADDAy.xyw vf2, vf16               | NOP
+  29d8: 01f018be 8000033c | MADDAz.xyzw vf3, vf16              | NOP
+  29e0: 01f00bc8 10010803 | MADDx.xyzw vf15, vf1, vf16         | IADDIU vi1, vi1, 2051
+  29e8: 01d7c9bc 12031801 | MULAx.xyz vf25, vf23               | ISUBIU vi3, vi3, 1
+  29f0: 018dabac 019902ce | MULi.xy vf14, vf21                 | LQ.xy vf25, 718(vi0)
+  29f8: 01d790bd 00790ffc | MADDAy.xyz vf18, vf23              | LQ.zw vf25, -4(vi1)
+  2a00: 01d78c0a 019702cf | MADDz.xyz vf16, vf17, vf23         | LQ.xy vf23, 719(vi0)
+  2a08: 000002ff 019202d0 | NOP                                | LQ.xy vf18, 720(vi0)
+  2a10: 01989c42 5c00182e | ADDz.xy vf17, vf19, vf24           | IBLEZ vi3, 0x2b88
+  2a18: 0198762a 8066cbfc | MULq.xy vf24, vf14                 | MOVE.zw vf6, vf25
+  2a20: 0190c9bc 01f60800 | MULAx.xy vf25, vf16                | LQ.xyzw vf22, 0(vi1)
+  2a28: 0190b8bd 01f70801 | MADDAy.xy vf23, vf16               | LQ.xyzw vf23, 1(vi1)
+  2a30: 0190950a 8051c33c | MADDz.xy vf20, vf18, vf16          | MOVE.z vf17, vf24
+  2a38: 01c50383 8000033c | ADDw.xyz vf14, vf0, vf5            | NOP
+  2a40: 0027b13e 8005b3fc | ITOF12.w vf7, vf22                 | MOVE.0 vf5, vf22
+  2a48: 0026b93e 8027b3fc | ITOF12.w vf6, vf23                 | MOVE.w vf7, vf22
+  2a50: 000002ff 8044b3fc | NOP                                | MOVE.z vf4, vf22
+  2a58: 01c089fc 01d32ade | SPEC(op11=0x1fc, fd=7, fs=17, ft=0, d=xyz) | LQ.xyz vf19, 734(vi5)
+  2a60: 01ce717c 01d22adf | FTOI0.xyz vf14, vf14               | LQ.xyz vf18, 735(vi5)
+  2a68: 00263a28 01d12ae0 | SUB.w vf8, vf7, vf6                | LQ.xyz vf17, 736(vi5)
+  2a70: 01c0c621 01dc3ade | MSUBq.xyz vf24, vf24               | LQ.xyz vf28, 734(vi7)
+  2a78: 01c799bf 01da3adf | MULAw.xyz vf19, vf7                | LQ.xyz vf26, 735(vi7)
+  2a80: 01ee776b 01ce3ae0 | MAXi.xyzw vf29, vf14               | LQ.xyz vf14, 736(vi7)
+  2a88: 0028022c 01db22de | MULi.w vf8, vf0                    | LQ.xyz vf27, 734(vi4)
+  2a90: 01c6e0bf 01dc22df | MADDAw.xyz vf28, vf6               | LQ.xyz vf28, 735(vi4)
+  2a98: 01d5a97d 8049cbfc | FTOI4.xyz vf21, vf21               | MOVE.z vf9, vf25
+  2aa0: 01fdee6b 10083000 | MAXi.xyzw vf25, vf29               | IADDIU vi8, vi6, 12288
+  2aa8: 01c8decb 10064800 | MADDw.xyz vf27, vf27, vf8          | IADDIU vi6, vi9, 18432
+  2ab0: 01c791bf 03c6c000 | MULAw.xyz vf18, vf7                | SQ.xyz vf24, 0(vi6)
+  2ab8: 01c6d0bf 01dd22e0 | MADDAw.xyz vf26, vf6               | LQ.xyz vf29, 736(vi4)
+  2ac0: 01c8e68b 8000033c | MADDw.xyz vf26, vf28, vf8          | NOP
+  2ac8: 01c789bf 03c6a803 | MULAw.xyz vf17, vf7                | SQ.xyz vf21, 3(vi6)
+  2ad0: 01c670bf 03c8c000 | MADDAw.xyz vf14, vf6               | SQ.xyz vf24, 0(vi8)
+  2ad8: 01c8ee0b 01ce3ae1 | MADDw.xyz vf24, vf29, vf8          | LQ.xyz vf14, 737(vi7)
+  2ae0: 01d6d9bc 01db2ae1 | MULAx.xyz vf27, vf22               | LQ.xyz vf27, 737(vi5)
+  2ae8: 01d6d0bd 81ef03bc | MADDAy.xyz vf26, vf22              | L40(op11=0x3bc, d=xyzw, it=15, is=0)
+  2af0: 01d7b93c 01da22e1 | ITOF0.xyz vf23, vf23               | LQ.xyz vf26, 737(vi4)
+  2af8: 01d6c0be 01f802cd | MADDAz.xyz vf24, vf22              | LQ.xyzw vf24, 717(vi0)
+  2b00: 01c7d8bf 03c8a803 | MADDAw.xyz vf27, vf7               | SQ.xyz vf21, 3(vi8)
+  2b08: 01c670bf 03c187fe | MADDAw.xyz vf14, vf6               | SQ.xyz vf16, -2(vi1)
+  2b10: 01c8d40b 03c187fe | MADDw.xyz vf16, vf26, vf8          | SQ.xyz vf16, -2(vi1)
+  2b18: 01c06abc 10010803 | ADDA.xyz vf13, vf0                 | IADDIU vi1, vi1, 2051
+  2b20: 01c07d61 8000033c | MSUBq.xyz vf21, vf15               | NOP
+  2b28: 0198a59b 8000033c | MULw.xy vf22, vf20, vf24           | NOP
+  2b30: 01e021bf 03e6c801 | MULAw.xyzw vf4, vf0                | SQ.xyzw vf25, 1(vi6)
+  2b38: 01b010bd 0a263003 | MADDAy.xyw vf2, vf16               | ISW.w vi6, 3(vi6)
+  2b40: 01f018be 03e8c801 | MADDAz.xyzw vf3, vf16              | SQ.xyzw vf25, 1(vi8)
+  2b48: 01f00bc8 0a284003 | MADDx.xyzw vf15, vf1, vf16         | ISW.w vi8, 3(vi8)
+  2b50: 01d799bc 019902ce | MULAx.xyz vf19, vf23               | LQ.xy vf25, 718(vi0)
+  2b58: 018dabac 12031801 | MULi.xy vf14, vf21                 | ISUBIU vi3, vi3, 1
+  2b60: 01d790bd 00790ffc | MADDAy.xyz vf18, vf23              | LQ.zw vf25, -4(vi1)
+  2b68: 01d78c0a 019702cf | MADDz.xyz vf16, vf17, vf23         | LQ.xy vf23, 719(vi0)
+  2b70: 000002ff 019202d0 | NOP                                | LQ.xy vf18, 720(vi0)
+  2b78: 0198b442 5a001fd4 | ADDz.xy vf17, vf22, vf24           | IBGTZ vi3, 0x2a20
+  2b80: 0198762a 8066cbfc | MULq.xy vf24, vf14                 | MOVE.zw vf6, vf25
+  2b88: 0190c9bc 8051c33c | MULAx.xy vf25, vf16                | MOVE.z vf17, vf24
+  2b90: 0190b8bd 03c187fe | MADDAy.xy vf23, vf16               | SQ.xyz vf16, -2(vi1)
+  2b98: 0190964a 8000033c | MADDz.xy vf25, vf18, vf16          | NOP
+  2ba0: 01d5a97d 8000033c | FTOI4.xyz vf21, vf21               | NOP
+  2ba8: 01c089fc 8000033c | SPEC(op11=0x1fc, fd=7, fs=17, ft=0, d=xyz) | NOP
+  2bb0: 01c0c621 81ef03bc | MSUBq.xyz vf24, vf24               | L40(op11=0x3bc, d=xyzw, it=15, is=0)
+  2bb8: 000002ff 8000033c | NOP                                | NOP
+  2bc0: 01c50383 8043cbfc | ADDw.xyz vf14, vf0, vf5            | MOVE.z vf3, vf25
+  2bc8: 000002ff 03c3a803 | NOP                                | SQ.xyz vf21, 3(vi3)
+  2bd0: 000002ff 03c3c000 | NOP                                | SQ.xyz vf24, 0(vi3)
+  2bd8: 01c06abc 03c6c000 | ADDA.xyz vf13, vf0                 | SQ.xyz vf24, 0(vi6)
+  2be0: 01ce717c 01f802cd | FTOI0.xyz vf14, vf14               | LQ.xyzw vf24, 717(vi0)
+  2be8: 01c07d61 03c6a803 | MSUBq.xyz vf21, vf15               | SQ.xyz vf21, 3(vi6)
+  2bf0: 0198cbdb 03e37001 | MULw.xy vf15, vf25, vf24           | SQ.xyzw vf14, 1(vi3)
+  2bf8: 018dabac 03e67001 | MULi.xy vf14, vf21                 | SQ.xyzw vf14, 1(vi6)
+  2c00: 000002ff 00790fff | NOP                                | LQ.zw vf25, -1(vi1)
+  2c08: 000002ff 8051c33c | NOP                                | MOVE.z vf17, vf24
+  2c10: 01987c42 03c187fe | ADDz.xy vf17, vf15, vf24           | SQ.xyz vf16, -2(vi1)
+  2c18: 0198762a 0a231803 | MULq.xy vf24, vf14                 | ISW.w vi3, 3(vi3)
+  2c20: 01d5a97d 0a263003 | FTOI4.xyz vf21, vf21               | ISW.w vi6, 3(vi6)
+  2c28: 01c50383 8066cbfc | ADDw.xyz vf14, vf0, vf5            | MOVE.zw vf6, vf25
+  2c30: 01c089fc 8043cbfc | SPEC(op11=0x1fc, fd=7, fs=17, ft=0, d=xyz) | MOVE.z vf3, vf25
+  2c38: 01c0c621 0a231803 | MSUBq.xyz vf24, vf24               | ISW.w vi3, 3(vi3)
+  2c40: 000002ff 0a263003 | NOP                                | ISW.w vi6, 3(vi6)
+  2c48: 01ce717c 03c3a803 | FTOI0.xyz vf14, vf14               | SQ.xyz vf21, 3(vi3)
+  2c50: 000002ff 03c6a803 | NOP                                | SQ.xyz vf21, 3(vi6)
+  2c58: 000002ff 03c3c000 | NOP                                | SQ.xyz vf24, 0(vi3)
+  2c60: 000002ff 03c6c000 | NOP                                | SQ.xyz vf24, 0(vi6)
+  2c68: 000002ff 03e37001 | NOP                                | SQ.xyzw vf14, 1(vi3)
+  2c70: 000002ff 40000018 | NOP                                | B 0x2d38
+  2c78: 000002ff 03e67001 | NOP                                | SQ.xyzw vf14, 1(vi6)
+  2c80: 0190c9bc 81ef03bc | MULAx.xy vf25, vf16                | L40(op11=0x3bc, d=xyzw, it=15, is=0)
+  2c88: 0190b8bd 03c187fe | MADDAy.xy vf23, vf16               | SQ.xyz vf16, -2(vi1)
+  2c90: 0190938a 00790fff | MADDz.xy vf14, vf18, vf16          | LQ.zw vf25, -1(vi1)
+  2c98: 000002ff 8000033c | NOP                                | NOP
+  2ca0: 000002ff 8000033c | NOP                                | NOP
+  2ca8: 000002ff 8000033c | NOP                                | NOP
+  2cb0: 01c06abc 01f202cd | ADDA.xyz vf13, vf0                 | LQ.xyzw vf18, 717(vi0)
+  2cb8: 01c07be1 800003bf | MSUBq.xyz vf15, vf15               | L40(op11=0x3bf, d=0, it=0, is=0)
+  2cc0: 0192741b 03c187fe | MULw.xy vf16, vf14, vf18           | SQ.xyz vf16, -2(vi1)
+  2cc8: 018d7bac 8050933c | MULi.xy vf14, vf15                 | MOVE.z vf16, vf18
+  2cd0: 01928402 8000033c | ADDz.xy vf16, vf16, vf18           | NOP
+  2cd8: 019274aa 8000033c | MULq.xy vf18, vf14                 | NOP
+  2ce0: 01cf797d 8000033c | FTOI4.xyz vf15, vf15               | NOP
+  2ce8: 01c50383 8063cbfc | ADDw.xyz vf14, vf0, vf5            | MOVE.zw vf3, vf25
+  2cf0: 01c081fc 8044cbfc | SPEC(op11=0x1fc, fd=7, fs=16, ft=0, d=xyz) | MOVE.z vf4, vf25
+  2cf8: 01c094a1 0a242003 | MSUBq.xyz vf18, vf18               | ISW.w vi4, 3(vi4)
+  2d00: 000002ff 0a231803 | NOP                                | ISW.w vi3, 3(vi3)
+  2d08: 01ce717c 03c47803 | FTOI0.xyz vf14, vf14               | SQ.xyz vf15, 3(vi4)
+  2d10: 000002ff 03c37803 | NOP                                | SQ.xyz vf15, 3(vi3)
+  2d18: 000002ff 03c49000 | NOP                                | SQ.xyz vf18, 0(vi4)
+  2d20: 000002ff 03c39000 | NOP                                | SQ.xyz vf18, 0(vi3)
+  2d28: 000002ff 03e47001 | NOP                                | SQ.xyzw vf14, 1(vi4)
+  2d30: 000002ff 03e37001 | NOP                                | SQ.xyzw vf14, 1(vi3)
+  2d38: 000002ff 48001000 | NOP                                | JR vi2
+  2d40: 000002ff 8000033c | NOP                                | NOP
+  2d48: 00000000 00000000 | ADDx.0 vf0, vf0, vf0               | LQ.0 vf0, 0(vi0)

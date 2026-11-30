@@ -203,7 +203,7 @@
     }
   ],
   "material_light_20261130": {
-    "status": "PARTIAL_CHECKPOINT_MATERIAL_LAYOUT_VERIFIED; RETAIL_LIT_POLICY_NOT_IMPLEMENTED",
+    "status": "VERIFIED_BOUNDED_ARMORY_LIT_COMPONENT; WHOLE_GAME_OPEN",
     "request_inputs": [
       {
         "path": "C:\\Users\\nahsh\\.codex\\attachments\\2a2638a1-e3de-4019-ae74-c48c1890b442\\Pasted text.txt",
@@ -292,6 +292,11 @@
           "path": "D:\\Codex\\work\\mkar-material-light-20261130\\finalize-record-01.log",
           "sha256": "a214deb72aba0d1597d4afd5833aa17d561d8a9f266c1e40f8bfd4111464c980"
         }
+      },
+      {
+        "stage": "publication_index_whitespace_check",
+        "reason": "Hash-preserved copied research has CRLF and a historical authored driver has an extra EOF newline. Default Git whitespace check rejected the staging attempt before commit. Preserve exact evidence bytes; command-scoped cr-at-eol,-blank-at-eof permits those forms without persistent configuration changes. Runtime source/content unchanged.",
+        "private_log": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-fork-publish-01.console.log"
       }
     ],
     "outside_scope": [
@@ -299,14 +304,17 @@
       "Remaining structural MKA refusals",
       "Gameplay-mode integration and whole-game acceptance"
     ],
-    "implementation": "Correct typed material serialization, optional vector offset, counted arrays and preserved fields are compiled and component-tested. Diagnostic native-VIF unlit policy remains unchanged. No retail-lit policy/shader/pass admission is claimed.",
+    "implementation": "Separate typed unskinned Armory5818D0 policy is connected through native archive loading, native material/light owners, CPU vertex arithmetic and a cached world-owned native GL program. Authentic BACKGROUND atomic69/material137 GPU checks pass with explicit TEST LIGHT/camera/raster inputs. Diagnostic policy stays unchanged. Active UV, unsupported IDs/flags, point lights and skinned paths refuse; full falsification/baseline/closeout pending. No whole-function admission or credit.",
     "native_credit_added": 0,
     "ownership_admissions": 0,
     "native_safety_divergences": [
       "Only proved version5/storage forms admitted; other forms fail by name.",
       "Exact bounded serialized partition and count/overflow checks replace unchecked source reads/allocation/trailing skip.",
       "Nonfinite floats are refused explicitly before native publication. Raw control/color/tail words remain integer bits.",
-      "Owned vectors use host extents and RAII. The earlier unproved4096 index cap was removed; a constructed4097 case verifies that removal."
+      "Owned vectors use host extents and RAII. The earlier unproved4096 index cap was removed; a constructed4097 case verifies that removal.",
+      "The lit policy refuses unsupported source IDs/storage/flags, active or unbound UV owners, missing quantized attributes, unbound untextured selection and nonfinite arithmetic by name.",
+      "One enabled directional light plus ambient is the bound component scope; multiple directionals, points and unknown types refuse.",
+      "Explicit caller raster policy replaces a guessed default. World-owned cached native GL program and context-bound retirement replace console upload state; OOM/error paths unwind owned resources."
     ],
     "layout_component": {
       "path": "D:\\Codex\\work\\mkar-material-light-20261130\\LAYOUT_COMPONENT_01.json",
@@ -872,69 +880,127 @@
       "sha256": "4ae5d2e90aff7b0cddc2fae2fac1cc6f286d85704e7dc067b217568355d576ea"
     },
     "gates": {
-      "full_baseline": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\baseline-02\\RESULT.json",
-        "sha256": "919327aa13add5f549098dd20697019aa80f45b0352a93abf243b15bdaa9004b"
+      "baseline-03": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/baseline-03.json",
+        "sha256": "2bfd9efc6f374b3ac60f6c40413f0839a8ac557361edef144ec0540e8935f756",
+        "bytes": 86527
       },
-      "components": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\all-01\\RESULT.json",
-        "sha256": "30eb4d39d703386acb8ed66a233a3fde04752ccdf2b54ff43b6a8a203d45c759"
+      "all-02": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/all-02.json",
+        "sha256": "7ff05b2fae4d0b5b198f0d9733021042dcf354af459dd889a3468dd987090506",
+        "bytes": 12209
       },
-      "headless": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\headless-01\\RESULT.json",
-        "sha256": "b4f8621c48480ed888d8350aad44603af47c6ce6c5473610cabfe316bdc869e1"
+      "headless-02": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/headless-02.json",
+        "sha256": "24c5d7392b9754821b5cba13a588dafefbe38087763570e4f928de7d784bb91b",
+        "bytes": 1794
       },
-      "negative": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\negative-01\\RESULT.json",
-        "sha256": "70f39161b24cfe8e112bf9b51abbf7212d98cf9a81e2584fe1735126fb185c3f"
+      "negative-02": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/negative-02.json",
+        "sha256": "b2e57a6dc45045b1a0ce16cdfcc609ef193f28af2b3127c8494741e618f74b33",
+        "bytes": 1964
       },
-      "runtime_mutations": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\falsifier-01\\RESULT.json",
-        "sha256": "bd3f96b2da481b7574af1ba6fd89f32c1d8957c8c71877019e9ac032f4b31559"
+      "gate-closeout-02": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/gate-closeout-02.json",
+        "sha256": "bff89421c0d1b963cdd35cbfc9aa8b6f32118003d61cfb0650284dbeb4d40379",
+        "bytes": 947
       },
-      "receipt_cli_fixture_controls": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\falsifier-pin-controls-02\\RESULT.json",
-        "sha256": "fadfd52959ba26ef3b6aa5e5819b753d6107687e4d37643ee56727d7e2bfaeca"
+      "armory-gpu-11": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/armory-gpu-11.json",
+        "sha256": "6db42bb244ff65c4debabf7cb717c0b81c421fb70ed3aec58548e4e0f618b610",
+        "bytes": 914
       },
-      "final_doc_code": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\FINAL_DOC_CODE_GATES.json",
-        "sha256": "9140eaa8242af1fcb0ac6c69c1e834352733f951207a3c1ba17460dbc0acc415"
+      "armory-cpu-source-vectors-02": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/armory-cpu-source-vectors-02.json",
+        "sha256": "1c9415419f888514f9ba904c942596021015b9ea23f332a591d4b26be23f0da3",
+        "bytes": 1125
       },
-      "full_existence_validation": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\validation-01\\RESULT.json",
-        "sha256": "cb33b5fdc4a20cf52c1752a029ae3163437e86bb352ff2f0b4ef460425dd8826"
+      "armory-falsifier-independent-review-01": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/armory-falsifier-independent-review-01.json",
+        "sha256": "f7b23bc4d8c4880dfe6260e05f8bb84aff253b7cddb78193945ee7910d70289b",
+        "bytes": 4399
       },
-      "ledger_regeneration": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\ledger-01.log",
-        "sha256": "5f8049d3d623dae319ead28afc4b1639a42fa85dd24699bdcbbf48e269baabfe"
+      "armory-falsifier-pin-controls-01": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/armory-falsifier-pin-controls-01.json",
+        "sha256": "82e9ce9880f2fcd1ece6d76f62878c8c9e6a6f3c5719ce377faa1abc250580bd",
+        "bytes": 8944
       },
-      "ledger_sync": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\sync-01.log",
-        "sha256": "f782dadbcd967971816dc99102b5c286bd4c72f3914a2db85380a724177ba806"
+      "armory-parent-wrapper-controls-01": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/armory-parent-wrapper-controls-01.json",
+        "sha256": "8198e4437624334357112c0b70c3531e075103569dd05d129871b7bde5768e89",
+        "bytes": 4059
       },
-      "protection": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\PROTECTION_RESULT.json",
-        "sha256": "ba0753af401c4f26ab9e7e85450737fc9bab94de44baeee608344ce59d2796a8"
+      "validation-03": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/validation-03.json",
+        "sha256": "c4df98354805f5fc91f0bcf275a59d6dc838342d18a8991ae21d4f015d012b46",
+        "bytes": 4250
+      },
+      "armory-protection-01": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/armory-protection-01.json",
+        "sha256": "82d2600ad063d070207efd71259e1163c5e196d688c81d809b5acdda70a70bb4",
+        "bytes": 633
+      },
+      "armory-focused-build-01/BUILD.json": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/armory-focused-build-01-BUILD.json",
+        "sha256": "a6150ad6a02c2ca043f89d08968aab51da2e9a71cb3caf6923662585c91e70ff",
+        "bytes": 679383
+      },
+      "all-02/SOURCE_FILES.json": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/all-02-SOURCE_FILES.json",
+        "sha256": "d7f53f12c5609636906c7aa9a79a898b5ada3b6892bf8603cdc4ce043bcaf000",
+        "bytes": 114451
+      },
+      "baseline-03/SOURCES_BEFORE.json": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/baseline-03-SOURCES_BEFORE.json",
+        "sha256": "168d0825471a333ba47c01e89bf9b4a0686845b7146508caa095b1a35f4c4f8c",
+        "bytes": 124152
+      },
+      "prototype-refresh-03/VERIFICATION.json": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/prototype-refresh-03-VERIFICATION.json",
+        "sha256": "f8a9097342ce082e70ac80539eadecd3b53619b84051113cf2cd08a548cf2e0c",
+        "bytes": 124609
+      },
+      "runtime_falsification": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/runtime-falsification.json",
+        "sha256": "fbf5f2d4c1983cb5db073907a126d5df6448810a714344047a44697bf2bbe989"
+      },
+      "final_closeout": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/final-gates.json",
+        "sha256": "7ec39ddca3efe888551bf97deb5f0381ff5232aca5cfc2cb1e93e4dfbd04ec8a"
       }
     },
     "mutation_scope": {
-      "positive_families": 7,
-      "runtime_source_plants": 45,
+      "positive_families": 2,
+      "runtime_source_plants": 11,
       "fixture_mutations": 0,
-      "scope": "Earlier retained animation capabilities plus material-field layout. NOT the requested retail-lit lighting/normal/modulation/pass/GL-reset defects."
+      "all_compiled_and_linked": true,
+      "all_named_assertions": true,
+      "full_raw_receipt": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-falsifier-01\\RESULT.json",
+        "sha256": "aaacbbcb7e6cbea10c279f2ad9e19630de58d9106a2e7bd698ad294b3a203e53",
+        "bytes": 9295257
+      },
+      "scope": "8 CPU source mutations and3 GPU source mutations; bounded Armory base path only."
     },
     "not_verified": [
-      "Retail-lit policy, complete shader arithmetic/normal transforms and source-effect admission for Armory plus Ashrah.",
-      "Combined retail-lit GPU light/modulation/alpha/depth checks and requested lighting falsification suite.",
-      "Whole-function equivalence, new ownership/native admission, gameplay integration and whole-game acceptance.",
-      "Track5 linked players/tables/scheduler integration",
-      "Remaining structural MKA refusals",
-      "Gameplay-mode integration and whole-game acceptance"
+      "Original VU execution/equivalence: existing private reference refuses LQ at entry,0 pairs/0 vectors compared.",
+      "Retail first-scene light/raster producers and defaults; explicit TEST data are used.",
+      "Skinned Ashrah, point lights, material138, active57A960 UV and source-specific deferred effects remain refused/unbound.",
+      "Exact exceptional PS2 float behavior, near-threshold rounding, filtered texture/interpolation and full GS raster equivalence.",
+      "Full107-atomic/282-material lighting, whole-function admission, live native gameplay and whole-game acceptance.",
+      "Actual linked animation tables/players/tasks, header events/root motion and remaining structural animation refusals."
     ],
     "contradictions": [
       "Earlier decoder and its synthetic fixture both placed the uncounted optional vector one word late. Original2136D0 and the independent authentic suffix audit disprove that layout.",
       "Earlier material-reader prefix evidence does not cover the full epilogue; this checkpoint records complete-body and split-body coverage separately.",
-      "A generic source-over two-pass assumption cannot stand in for the observed original deferred forward/reverse material path. No retail-lit implementation has been published."
+      "A generic source-over two-pass assumption cannot stand in for the observed original deferred forward/reverse material path. No retail-lit implementation has been published.",
+      "Per-vertex prelit/alpha coefficient is2P, not255P; the latter RGB coefficient is for ambient/directional contributions.",
+      "Common setup2870..28B0 proves clamp128.100006 before admitted cold-entry kernels;28B8 is not its producer.",
+      "The supplied corrupted_modulation plant changes its light inputs versus the reference and is not a same-input rejection.",
+      "Already-native VIF attributes bypass CPU normal/RGB repacking; do not apply309760/30AF40 again.",
+      "Earlier current in-progress/unimplemented text is superseded by this bounded verified component. Historical material-only receipts remain explicitly dated.",
+      "Normal-retention initial file hashes described an unbuilt intermediate snapshot; current hashes and actual baseline are recorded separately.",
+      "First fresh validation attempt correctly rejected stale prototype receipt source pins; fresh existing-prototype regression and receipt refresh precede passing retry. No credit or test assertions were relaxed."
     ],
     "discarded_orientation_hypotheses": [
       "1CFCA0 is a texture-filter helper, not blend state.",
@@ -942,12 +1008,13 @@
       "GP-5AF8 is FOGCOL, not ALPHA.",
       "Initial microprogram table values are not draw-selection evidence."
     ],
-    "next": "Recover source-selected unskinned/skinned lighting arithmetic and deferred material/effect/depth states before adding the separate lit policy. Preserve diagnostic rendering and all animation/open acceptance boundaries.",
+    "next": "Publish this bounded unskinned Armory5818D0 component checkpoint on both main branches. Remaining source dependencies: retail light/raster producers, active UV ownership, excluded materials/skinned paths and gameplay integration. Full acceptance stays OPEN.",
     "prototype_evidence_refresh": {
       "reason": "Current dependency/source pins and same two admitted prototype regressions; no new transform.",
       "verification": {
-        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\prototype-refresh-02\\VERIFICATION.json",
-        "sha256": "a03256035875b10683b91bb42816a893112b96e12a8a4385714fca83d7657aeb"
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\prototype-refresh-03\\VERIFICATION.json",
+        "sha256": "f8a9097342ce082e70ac80539eadecd3b53619b84051113cf2cd08a548cf2e0c",
+        "bytes": 124609
       },
       "previous": [
         {
@@ -969,6 +1036,10 @@
             "receipt_sha256": "96ab071e9f7fc86facdefeeea3a30d394de8bd2533536adea6b4cd54560a7b18",
             "external_build_dir": "D:\\Codex\\work\\mkar-animation-refusals-20261129\\build"
           }
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\prototype-refresh-02\\VERIFICATION.json",
+          "sha256": "a03256035875b10683b91bb42816a893112b96e12a8a4385714fca83d7657aeb"
         }
       ]
     },
@@ -1028,7 +1099,7 @@
       "correction": "213620 is the registration entry.213630 is interior.2136D0 complete return/epilogue is covered separately by the new full-body word join. Original prior bytes/hashes are retained, not erased."
     },
     "source_recovery_in_progress": {
-      "status": "SOURCE_RECOVERY_OPEN_NO_RETAIL_LIT_IMPLEMENTATION",
+      "status": "HISTORICAL_SOURCE_ONLY_CHECKPOINT_SUPERSEDED_BY_CURRENT_OWNER_SCOPE",
       "typed_asset_selector_profile": {
         "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile-selection-01\\ASSET_PROFILE_RECEIPT.json",
         "sha256": "58e2b569c9c417fe639d0036f542a94441cc0f370d0dce7b2371109bd18c55f1"
@@ -1082,6 +1153,474 @@
         "path": "D:\\Codex\\work\\mkar-material-light-20261130\\profile-selection-02\\ASSET_PROFILE_RECEIPT.json",
         "sha256": "eb93e9dabe994170707a5eb1cf966e8c9c31baf34c69f34e9b7c7c7222ef9d69"
       }
+    },
+    "normal_attribute_retention": {
+      "status": "COMPILED_COMPONENT_VERIFIED",
+      "purpose": "Retain exact signed normal components into native scene vertices so source-selected lighting can use raw integers or1/128 without reconstructing from diagnostic /127. Diagnostic rendering arithmetic is unchanged.",
+      "source_evidence": [
+        "D:\\Codex\\work\\mkar-skinned-light-proof\\WORD_JOIN.json"
+      ],
+      "files": {
+        "runtime/include/mka/retail_ssf_geometry.hpp": "ca6899dc7ef2cbf50cb118fe6a8af000d4ee8dda6a45674f6969a2df4f2a8d19",
+        "runtime/include/mka/retail_renderer_world.hpp": "5ea89dcc5467f25c9e0b2217715c625610888c239f5fcea169a3262c4580fded",
+        "runtime/src/native/retail_ssf_geometry.cpp": "64bee29f0aaeeec027d247ccde976066e0384e94703cf3a61706a3f69521542e",
+        "runtime/src/native/retail_scene_archive.cpp": "ed1b1cf1dbbca827a018ce7e30153ade329125a2623d7a51ebd92dbd7a5dda7f",
+        "tests/test_retail_ssf_native_geometry.cpp": "6222a83e495fdd4e4ac5b811b8d58f240f2c63db59fdf1b0043d00a6384fb7bb"
+      },
+      "retail_lit_policy": "BOUNDED_UNSKINNED5818D0_IMPLEMENTED",
+      "native_credit_added": 0,
+      "initial_unbuilt_snapshot": {
+        "status": "IMPLEMENTED_UNBUILT",
+        "files": {
+          "runtime/include/mka/retail_ssf_geometry.hpp": "ca6899dc7ef2cbf50cb118fe6a8af000d4ee8dda6a45674f6969a2df4f2a8d19",
+          "runtime/include/mka/retail_renderer_world.hpp": "2135541f7c00a81dd6641c3ad49d04b3cc3c31bd5a9b2af603a040f993c3ac0a",
+          "runtime/src/native/retail_ssf_geometry.cpp": "64bee29f0aaeeec027d247ccde976066e0384e94703cf3a61706a3f69521542e",
+          "runtime/src/native/retail_scene_archive.cpp": "966dcbe251393b32a8b0b0e1f3ad41e31222545cc0542c23ab91e7315e70cca3",
+          "tests/test_retail_ssf_native_geometry.cpp": "0ae6f138967c2b45fd145277163a5cad4f5b6c56b92944ce9132ffc64eca81fa"
+        },
+        "retail_lit_policy": "NOT_IMPLEMENTED"
+      },
+      "component": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/all-02.json",
+        "sha256": "7ff05b2fae4d0b5b198f0d9733021042dcf354af459dd889a3468dd987090506",
+        "bytes": 12209
+      }
+    },
+    "current_owner_scope": {
+      "inputs": [
+        {
+          "path": "C:\\Users\\nahsh\\.codex\\attachments\\d1054ff6-ab2e-4156-a8b5-8745dfb70569\\Pasted text.txt",
+          "sha256": "be72d6903187fae0f01c1f94a1a22fdb2e242a4b871a6e39683da6378a857b03"
+        },
+        {
+          "path": "C:\\Users\\nahsh\\.codex\\attachments\\c8105451-c157-4f12-aa53-1df305ed00d6\\Pasted text.txt",
+          "sha256": "e351489c30b39bc2b7695c3a15143cb9cc216ac3d755910ef878cecb795393a3"
+        }
+      ],
+      "objective": "New explicit retail-lit policy for native unskinned Armory5818D0. Preserve diagnostic rendering. Skinned Ashrah/point lights/ID138/active unverifiedUV excluded; no credit.",
+      "published_research_artifacts": [
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/historical_decode_vu1.py",
+          "sha256": "25b68087459593ae7f0ce724af50ea56ebb0e5581285743e2272e3150f0ce2d5",
+          "bytes": 14074,
+          "source": "D:\\Codex\\work\\mkar-armory-light-proof\\decode_vu1.py",
+          "status": "SUPERSEDED_HISTORICAL_NOT_IMPLEMENTATION_AUTHORITY"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/historical_verify_armory_lighting.py",
+          "sha256": "88af8d86ced0a6268f10c2a23fab1e70ec479cf4d500d1d6f1cad9b66fe180cd",
+          "bytes": 11984,
+          "source": "D:\\Codex\\work\\mkar-armory-light-proof\\verify_armory_lighting.py",
+          "status": "SUPERSEDED_HISTORICAL_NOT_IMPLEMENTATION_AUTHORITY"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/historical_armory_lighting_proof.json",
+          "sha256": "d89f2da65d376e6f7e22a5e7b57c30a5ece8f37b8047b4de6f17192957e16d48",
+          "bytes": 1905,
+          "source": "D:\\Codex\\work\\mkar-armory-light-proof\\armory_lighting_proof.json",
+          "status": "SUPERSEDED_HISTORICAL_NOT_IMPLEMENTATION_AUTHORITY"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/historical_vu1_0x5818D0.txt",
+          "sha256": "fc15c2637477fc31d50eecfb841fcfef9d3c1149c891075151acdad0832b7c6b",
+          "bytes": 122531,
+          "source": "D:\\Codex\\work\\mkar-armory-light-proof\\vu1_0x5818D0.txt",
+          "status": "SUPERSEDED_HISTORICAL_NOT_IMPLEMENTATION_AUTHORITY"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/historical_vu1_0x57A960.txt",
+          "sha256": "f1a83b505008d441f0054c4be1a7242de471b78c55384ec6377303f9759bc9f0",
+          "bytes": 141432,
+          "source": "D:\\Codex\\work\\mkar-armory-light-proof\\vu1_0x57A960.txt",
+          "status": "SUPERSEDED_HISTORICAL_NOT_IMPLEMENTATION_AUTHORITY"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/historical_vu1_0x58AFF0.txt",
+          "sha256": "619ab57b96df3834c64e29c93d8b6d5d1f18a328e5f554360fcb604f4f858fd5",
+          "bytes": 117865,
+          "source": "D:\\Codex\\work\\mkar-armory-light-proof\\vu1_0x58AFF0.txt",
+          "status": "SUPERSEDED_HISTORICAL_NOT_IMPLEMENTATION_AUTHORITY"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/rederived_BASE_ARMORY_TYPED_CONTRACT.txt",
+          "sha256": "468850e897d126ef3c2511ade76458d05907398423f6ab126a1a8a6c3afb00c2",
+          "bytes": 13296,
+          "source": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\BASE_ARMORY_TYPED_CONTRACT.txt",
+          "status": "SOURCE_DERIVED_NOT_ORACLE_EQUIVALENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/rederived_BASE_ARMORY_VECTORS.json",
+          "sha256": "ccecb134ff732ff02b3b096e6abf6ac11518183a07e2277506beb92d67fe5321",
+          "bytes": 24393,
+          "source": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\BASE_ARMORY_VECTORS.json",
+          "status": "SOURCE_DERIVED_NOT_ORACLE_EQUIVALENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/rederived_BASE_ARMORY_SOURCE_JOINS.json",
+          "sha256": "8e0128fff952e1365cd2cd467f136164ea661397d8ac8dd0f29e11c06d56b089",
+          "bytes": 461215,
+          "source": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\BASE_ARMORY_SOURCE_JOINS.json",
+          "status": "SOURCE_DERIVED_NOT_ORACLE_EQUIVALENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/rederived_derive_base_vectors.py",
+          "sha256": "fbb43e6f2cc70ff1a4dd3afdccb0614f907eaefafa8634381b42badc604f6c53",
+          "bytes": 5520,
+          "source": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\derive_base_vectors.py",
+          "status": "SOURCE_DERIVED_NOT_ORACLE_EQUIVALENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/armory-artifact-independent-review.json",
+          "sha256": "1bf7b5a92fc5e7653c14bef8eb5d147f78576d6479706bf0e6c5e9043ae94f34",
+          "bytes": 4990,
+          "source": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-artifact-independent-review.json",
+          "status": "SOURCE_DERIVED_NOT_ORACLE_EQUIVALENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/RESULT.json",
+          "sha256": "9320128e83e5d152c69a5231eac4d196baf3ffaf9f09f0a5dc8d1d1321e4cc9e",
+          "bytes": 107709,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\matrix-02\\RESULT.json",
+          "status": "SIX_FULL_BODY_MISMATCHES_INTERIOR_NOT_APPLICABLE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/BOUNDED_REPORT.md",
+          "sha256": "d1e4489df26a61cc37d4c7f70345fabf9b177fdaf7ff98fd6e4b04bda231e363",
+          "bytes": 5335,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\BOUNDED_REPORT.md",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/console.log",
+          "sha256": "221befcd25c7b10345b9321d54c6d0093e95997a6a6dcbd406180b2dc71e2735",
+          "bytes": 995,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\console-matrix02.log",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/run_matrix.py",
+          "sha256": "06a75c0b666243a5bded3f7c32292393031d8845053d2fc09c829be8253c64f4",
+          "bytes": 13881,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\run_matrix.py",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/validate_receipt.py",
+          "sha256": "f8395705fa76f04ab8cc3f527fb551410a2a169be924b7ad5400d416ce128c77",
+          "bytes": 2870,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\validate_receipt.py",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/run_matrix.failed-gp.py",
+          "sha256": "51a82d3c044236278dcbb0554dab3c2d444190c062372c5659406ff249faf918",
+          "bytes": 13198,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\run_matrix.failed-gp.py",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/FAILURE_initial_gp.json",
+          "sha256": "fc1c6bfbd3c74bb3c72869ef399835b1e15bcd6eedbb8977d394a3be5cab9299",
+          "bytes": 837,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\matrix-01\\FAILURE.json",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/FAILURE_wrapper.json",
+          "sha256": "b6d9bcb5a2d4650e1ffa0db7f0d10883a33b46296d6953a81ab4f61b03192813",
+          "bytes": 1157,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\WRAPPER_FAILURE.json",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/matching_source_pilot_paragraph.txt",
+          "sha256": "989ce3dd0f8f7f0dcff8a74d2b74f58968d0f72a13777eea96538216a60ebee8",
+          "bytes": 1240,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\matching_source_pilot_paragraph.txt",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/PRIVATE_INPUTS_MANIFEST.json",
+          "sha256": "c09660f95ab3d9010826c4d6977f4a6367c4c5836961643d8bb34a83fd3d1214",
+          "bytes": 3165,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\compiler-light-01\\DELIVERABLES.json",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-helpers/RESULT_SUMMARY.json",
+          "sha256": "8613fafc39895d45144591a7ebe4c4f8514542b99d86faba04e3ef3cc8a3dfd4",
+          "bytes": 12163,
+          "source": "D:\\Codex\\work\\mkar-material-light-20261130\\matching\\matrix-01\\RESULT.json",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-helpers/matching_driver.py",
+          "sha256": "557cf5814c7c730411375b9e8dbb51a55e0758e110f69610173df8f97b8877a2",
+          "bytes": 4441,
+          "source": "D:\\Codex\\work\\mkar-material-light-20261130\\matching_driver.py",
+          "status": "AUTHORED_CONTROLLER_PRIVATE_DRAFT_REQUIRED"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/supplementary-device/RESULT.json",
+          "sha256": "b1b1e04043517da003bb073f0a20cd84af67051e16fd4432a8d74e619945675e",
+          "bytes": 21973,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\RESULT.json",
+          "status": "SUPPLEMENTARY_SEPARATE_CONTEXT_DEVICE_QUERY"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/supplementary-device/DEVICE.txt",
+          "sha256": "4a74e36a5fc47d94dfc875db115f2774ebe4e5e2332fac1cacfdceae06f3d151",
+          "bytes": 480,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\DEVICE.txt",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/supplementary-device/DEVICE_SCOPE.md",
+          "sha256": "859802eb5cffdf788e9958ea6a0e8164ba21f40543f15031d9570a2d7fd8168c",
+          "bytes": 2001,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\DEVICE_SCOPE.md",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/supplementary-device/run_probe.py",
+          "sha256": "e98e5d7265a37555fcffd6a536355a8c2cbf2d6e46977eee71ffd43323002f6b",
+          "bytes": 8062,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\run_probe.py",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/supplementary-device/device_probe.cpp",
+          "sha256": "38ac584f500ed6b229b31bfcae58de3170db46339d3a26b4d5c9c0c35742059a",
+          "bytes": 2755,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\device_probe.cpp",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/supplementary-device/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\compile.log",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/supplementary-device/link.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "source": "D:\\Codex\\work\\mkar-skinned-light-proof\\gl-device-01\\link.log",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/offline-feasibility/RESULT.json",
+          "sha256": "e33357582329514e8c9d0292d56536e85667460001042c0ede6021fcc3c63f08",
+          "bytes": 5688,
+          "source": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\RESULT.json",
+          "status": "REFERENCE_REFUSED_ZERO_ORIGINAL_COMPARISONS"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/offline-feasibility/INPUT_SCOPE.json",
+          "sha256": "8f8da0dc12be986c06b31f0e767667f3d943c91a6c41bede88b2524303edbb72",
+          "bytes": 2551,
+          "source": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\INPUT_SCOPE.json",
+          "status": "CONSTRUCTED_PARTIAL_INPUT_NOT_COMPLETE_INVOCATION"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/offline-feasibility/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "source": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\compile.log",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/offline-feasibility/run.log",
+          "sha256": "2de526e7e3dd99d1499b2040f4ed9f635c5a1500cd227b66f623659b590dba75",
+          "bytes": 119,
+          "source": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\run.log",
+          "status": "REDACTED_EXACT_NAMED_REFUSAL_ZERO_RESULTS"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/offline-feasibility/PRIVATE_CONTROLLER_PROVENANCE.json",
+          "sha256": "c9875ffe326585b1f71e9b83a8183560ad1f75bab9478a23a4cba1cdd6ccddd0",
+          "bytes": 1265,
+          "source": "authored closeout package",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/closeout-package-index.json",
+          "sha256": "16b86555c00ff818278642e388379c0bb01fa5b69622d10959e2c5a517189e30",
+          "bytes": 14513,
+          "source": "authored closeout package",
+          "status": "AUTHORED_BOUNDED_EVIDENCE"
+        },
+        {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/offline-feasibility/PRE_COMPILE_SIZE_CHECK.json",
+          "sha256": "3c39be7149fbe57c3f41e96cbd6240200ab9c55eddeaea6bdc990b4e35dfea6f",
+          "bytes": 346,
+          "source": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-01\\PRE_COMPILE_SIZE_CHECK.json",
+          "status": "PRECOMPILE_SIZE_ASSERTION_NO_COMPILER_OR_REFERENCE_PROCESS"
+        }
+      ],
+      "corrected_external_claims": [
+        "Per-vertex prelit/alpha coefficient is2P, not255P; the latter RGB coefficient is for ambient/directional contributions.",
+        "Common setup2870..28B0 proves clamp128.100006 before admitted cold-entry kernels;28B8 is not its producer.",
+        "The supplied corrupted_modulation plant changes its light inputs versus the reference and is not a same-input rejection.",
+        "Already-native VIF attributes bypass CPU normal/RGB repacking; do not apply309760/30AF40 again."
+      ],
+      "verification": "PASS: source-derived9 CPU vectors, authentic unskinned atomic69/material137 GPU component,11 compiled source mutants,5 forged-input controls,4 parent-wrapper controls,59targets/65variants,28clients,headless/negative and25 validation plant groups. No original VU equivalence or native credit.",
+      "cpu_probe": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-cpu-probe-01\\RESULT.json",
+        "sha256": "3870a2a36e86fde1dc57e47a1b513700c0099ad5c9d2273578a35a112a26f4ab"
+      },
+      "native_credit_added": 0,
+      "lit_gpu_component": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-gpu-11\\RESULT.json",
+        "sha256": "6db42bb244ff65c4debabf7cb717c0b81c421fb70ed3aec58548e4e0f618b610"
+      },
+      "offline_vu_comparison": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/offline-feasibility/RESULT.json",
+        "sha256": "e33357582329514e8c9d0292d56536e85667460001042c0ede6021fcc3c63f08",
+        "status": "REFUSED_EXISTING_REFERENCE_UNSUPPORTED_LQ; ZERO_ORIGINAL_INSTRUCTION_PAIRS_AND_LIGHTING_COMPARISONS",
+        "completed_instruction_pairs": 0,
+        "completed_lighting_vectors": 0,
+        "limits": [
+          "reference lower LQ opcode(major0) at original0000",
+          "reference admits only entry0 and PCs<=0360; pervertexArmory0F90/1DD0 and setup2870 are outside it",
+          "reference upper arithmetic whitelist lacks required Armory multiply/MADD variants and FTOI0; numeric rounding beyond exactdyadic domain is refused",
+          "existing phase4 CLI only accepts authenticated save-state directory/overlays; no Armory typed vertex/kernel bounded entry-stop hook"
+        ],
+        "scope": "One test-only offline feasibility attempt; original program/payload unchanged, partial constructed input ABI, no oracle or production interpreter.",
+        "retained_precompile_failure": {
+          "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/offline-feasibility/PRE_COMPILE_SIZE_CHECK.json",
+          "sha256": "3c39be7149fbe57c3f41e96cbd6240200ab9c55eddeaea6bdc990b4e35dfea6f",
+          "status": "PRECOMPILE_SIZE_ASSERTION_NO_COMPILER_OR_REFERENCE_PROCESS"
+        }
+      },
+      "retained_failed_attempts": [
+        "normal-retention-01/RESULT.json omitted required fresh output argument; usage rejection, not game failure.",
+        "armory-gpu-01/02/03/04/05/06: selected horizontal plane was edge-on to TEST camera; source geometry and alpha remained intact; failed depth assertions retained.",
+        "armory-gpu-07: translated sparse overlay lacked measured projected overlap; replaced TEST overlay transform with camera-relative0.9 scale preserving XY silhouette, without changing authentic vertices.",
+        "armory-gpu-10: negative fixture used native directional enum2 rather than unsupported enum3; corrected after checking native enum declaration."
+      ],
+      "bounded_compiler_uploader_normal": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-uploader-normal/RESULT.json",
+        "sha256": "9320128e83e5d152c69a5231eac4d196baf3ffaf9f09f0a5dc8d1d1321e4cc9e",
+        "uploader": "001D2670 complete1232byte/308word source joined;0/6 exact, six strict complete-body MISMATCH results.",
+        "interior": "00318588..0031860C inclusive instruction PCs = [00318588,00318610),136bytes34words; standalone matching NOT_APPLICABLE.",
+        "constructed_probe": "Six compiler cells and three host scalar vectors passed; no original EE/block/full-function execution comparison.",
+        "retained_failures": [
+          "Initial precompile GP-section assertion",
+          "Enclosing shell exit failure after durable completed child receipt"
+        ],
+        "private_drafts": "All actual matching C remains private outside repository; publication provides hashes/controllers only."
+      },
+      "bounded_compiler_initial_helpers": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/compiler-helpers/RESULT_SUMMARY.json",
+        "sha256": "8613fafc39895d45144591a7ebe4c4f8514542b99d86faba04e3ef3cc8a3dfd4",
+        "statuses": {
+          "MISMATCH": 6,
+          "REFUSED": 12
+        },
+        "limitation": "001CFD00/001CFE10 each6 defined/local symbol placement refusals; do not count as mismatches or general matching no-go."
+      },
+      "supplementary_native_device": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/supplementary-device/RESULT.json",
+        "sha256": "b1b1e04043517da003bb073f0a20cd84af67051e16fd4432a8d74e619945675e",
+        "vendor": "ATI Technologies Inc.",
+        "renderer": "AMD Radeon RX 6800 XT",
+        "version": "4.6.0 Compatibility Profile Context 26.11.2.261112",
+        "scope": "Same default NativeOffscreenDisplayService::create(64,48)+acquire factory, supplementary separate context; not the exact canonical GPU fixture context or a measured physical-GPU-work claim.",
+        "shared_inputs_unchanged": true,
+        "context_released": true
+      },
+      "research_closeout_package": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/closeout-package-index.json",
+        "sha256": "16b86555c00ff818278642e388379c0bb01fa5b69622d10959e2c5a517189e30",
+        "native_credit_added": 0
+      },
+      "component_evidence_index": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/INDEX.json",
+        "sha256": "e014912a6b6d65d68254949ddbd1c7e3201a96e05b806c6bb5f6d944a73b02cc"
+      },
+      "measured_gpu": {
+        "authentic_atomic": 69,
+        "material_id": 137,
+        "pixels": 42,
+        "direction": 42,
+        "intensity": 42,
+        "live_material": 42,
+        "half_alpha_blend": 42,
+        "opaque_depth_preserved": true,
+        "GL_state_restored": true,
+        "actual_program_and_texture_deletion": true,
+        "CPU_owner_baseline_restored": true,
+        "allocation_failure_rollback": true,
+        "lights_camera_raster": "EXPLICIT_TEST_INPUTS_NOT_RETAIL_DEFAULTS",
+        "scene_route": "225D40 -> Main ->125D60"
+      },
+      "source_vector_comparison": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/component-closeout/armory-cpu-source-vectors-02.json",
+        "sha256": "1c9415419f888514f9ba904c942596021015b9ea23f332a591d4b26be23f0da3",
+        "bytes": 1125
+      },
+      "local_model_review": {
+        "source": {
+          "path": "D:\\Codex\\work\\mkar-material-light-20261130\\local-reporting-limits-review-01\\INDEPENDENT_CHECK.json",
+          "sha256": "fa361071e9059ff7dd8075a9ebc7f3a4248bb4f8de03862899a250d2ed0e0379",
+          "bytes": 6639
+        },
+        "scope": "Auxiliary reporting review only. Accepted claims independently joined to saved CPU/GPU records; unsupported full-fidelity and same-input-equivalence claims rejected. Correct model idle,queue0,settings/config unchanged at completion."
+      }
+    },
+    "material_layout_gates_historical": {
+      "full_baseline": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\baseline-02\\RESULT.json",
+        "sha256": "919327aa13add5f549098dd20697019aa80f45b0352a93abf243b15bdaa9004b"
+      },
+      "components": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\all-01\\RESULT.json",
+        "sha256": "30eb4d39d703386acb8ed66a233a3fde04752ccdf2b54ff43b6a8a203d45c759"
+      },
+      "headless": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\headless-01\\RESULT.json",
+        "sha256": "b4f8621c48480ed888d8350aad44603af47c6ce6c5473610cabfe316bdc869e1"
+      },
+      "negative": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\negative-01\\RESULT.json",
+        "sha256": "70f39161b24cfe8e112bf9b51abbf7212d98cf9a81e2584fe1735126fb185c3f"
+      },
+      "runtime_mutations": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\falsifier-01\\RESULT.json",
+        "sha256": "bd3f96b2da481b7574af1ba6fd89f32c1d8957c8c71877019e9ac032f4b31559"
+      },
+      "receipt_cli_fixture_controls": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\falsifier-pin-controls-02\\RESULT.json",
+        "sha256": "fadfd52959ba26ef3b6aa5e5819b753d6107687e4d37643ee56727d7e2bfaeca"
+      },
+      "final_doc_code": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\FINAL_DOC_CODE_GATES.json",
+        "sha256": "9140eaa8242af1fcb0ac6c69c1e834352733f951207a3c1ba17460dbc0acc415"
+      },
+      "full_existence_validation": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\validation-01\\RESULT.json",
+        "sha256": "cb33b5fdc4a20cf52c1752a029ae3163437e86bb352ff2f0b4ef460425dd8826"
+      },
+      "ledger_regeneration": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\ledger-01.log",
+        "sha256": "5f8049d3d623dae319ead28afc4b1639a42fa85dd24699bdcbbf48e269baabfe"
+      },
+      "ledger_sync": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\sync-01.log",
+        "sha256": "f782dadbcd967971816dc99102b5c286bd4c72f3914a2db85380a724177ba806"
+      },
+      "protection": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\PROTECTION_RESULT.json",
+        "sha256": "ba0753af401c4f26ab9e7e85450737fc9bab94de44baeee608344ce59d2796a8"
+      }
+    },
+    "mutation_scope_historical": {
+      "positive_families": 7,
+      "runtime_source_plants": 45,
+      "fixture_mutations": 0,
+      "scope": "Earlier retained animation capabilities plus material-field layout. NOT the requested retail-lit lighting/normal/modulation/pass/GL-reset defects."
     }
   }
 }

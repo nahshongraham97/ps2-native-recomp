@@ -1,0 +1,75 @@
+BASE UNSKINNED ARMORY — IMPLEMENTATION CONTRACT FROM ORIGINAL WORDS
+Status: SOURCE-DERIVED bounded component contract. No native implementation/admission, GPU execution, oracle run or gameplay equivalence is claimed by this subtask. Root integrates these authored artifacts and pins into the canonical run record.
+Current admission scope per parent owner update: base5818D0 only, atomic selector135(87), material selector137(89), plus material141(8D) only when its optional effect is separately proved inactive. Material138, other IDs, skinned, point lights and active57A960 UV are outside this admission and must refuse by name. Preserve all requested assets/materials and fail the whole combined request when one required active path is unsupported.
+
+Evidence
+BASE_ARMORY_SOURCE_JOINS.json pins ELF a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f with actual file-backed PT_LOAD mapping p_offset100,p_vaddr100000,p_filesz54DE80. It independently joins28 CPU function listings to original bytes and selected original VU pairs. The saved Ghidra program identifies r5900:LE:32:default/MIPS-R5900. Split body ranges/gaps are enumerated; a listed-word count is not a contiguous full-body claim. The two original MPG streams5818D0 and57A960 are reconstructed directly from original VIF commands and compared against every byte of their saved static images; only5818D0 is admitted here.
+BASE_ARMORY_VECTORS.json contains9 independently derived mathematical vectors and10 source-defect distinctions. They are robust binary32/integer-result cases, not an EE/VU oracle or proof of all multiply/accumulate bits near conversion boundaries. No external supplied test script was executed or adopted as authority.
+
+A. Actual asset callback chain
+333190 atomic selector87/88 assigns GP AC00; material89/91 assigns GP ABF4; material8D first calls185350 then assigns same ABF4.317F00 creates AC00 and binds its atomic begin callback3182B0 using1D2540(selector1); that setter writes node private+10. ABF4 comes from318020(0).318020 default/type0 binds material callback31AAD0 through1D5760(selector4); that setter writes material private+0C. Type1/2/3 instead bind3196E0/319F20/3189F0. Thus ArmoryABF4 does not use304730,304EB0 or3189F0.3335E0 dispatches the actual atomic begin callback then each selected material callback.
+3182B0 tests original geometry flag01000000. If set, it skips31B1C0 CPU instancing. Authentic measured Armory geometryflags0101003F set this flag, so the already serialized native VIF integerRGBA/signed normal bytes are the VU inputs. Do NOT run309760's0.5039 RGB reduction or30AF40's127-normal packing again. Those routines belong to the bypassed generic instancing branch. The report preserves their source solely to make the rejected re-quantization hypothesis reviewable.
+31AAD0 calls31B080(context,3D5).31B080 uploads q981 metadata then q982/983/984 matrix rows right/up/pos. A null first type5-effect matrix pointer selects original5818D0; nonnull selects57A960. Selection depends on actual bound matrix state, not materialcontrol10000000 alone. The material141 optional rates currently measured for lava are first-layer(0,3CA3D70A,0,0) and(3A83126F,0,0,0); this makes active UV a real required behavior when its maintenance context is present. Do not mark it inactive merely because the native renderer never installed the producer.
+
+B. Typed inputs for base shader
+Use host-owned inputs, with source addresses only as historical evidence:
+- Native serialized vertex position, signed8 normal components N=(Nx,Ny,Nz), and unsigned8 prelitRGBA C. Preserve signed normal bytes exactly, including-128; no normalization or re-quantization.
+- MaterialRGBA bytes; three surface floats in original source order. Ambient uses surface[0]; diffuse uses surface[2]. surface[1] does not enter this bounded RGB equation.
+- Source-selected ambientRGB, directionalRGB and directional frame vector L. These are actual light records when bound, or explicitly named TEST LIGHT inputs when retail default producers have not been authenticated. Never silently default to a made-up retail ambient/directional light.
+- Native frame matrix and source flags; produce the same inverse-basis vectors I0,I1,I2 used by the source. Directional vector placement is object space: I0*Lx + I1*Ly + I2*Lz. Do not transform N to world then normalize it as a substitute.
+- Source raster state, UV-effect activity and pipeline selection remain explicit policy inputs. Unsupported IDs/effects/lights refuse. This report does not infer final depth/blend policy from materialcontrol.
+
+C. Frame producer and scale
+3182B0:318594..3185A0 calls1A07A0(destination context+20, atomic-frame matrix).1A07A0 uses the matrix's source flag branches: orthonormal flag(mask3)==3 uses transposed3x3 basis and translation=-frameTranslation times that inverse basis; general branch calls19FD60.19FD60 computes adjugate/determinant inverse and inverse translation. It uses reciprocal determinant except a zero determinant substitutes1.0 before multiplying cofactors. Its original141 words are joined; native acceptance may explicitly refuse unsupported degenerate frame state, but cannot silently normalize the matrix.
+3182B0:3185A4..31860C computes h=sqrt(I2.x^2+I2.y^2+I2.z^2) and g=1/h when h>0, otherwise retains h; orthonormal source flag path supplies h=g=1.1D2670 emits q996..998 basis rows with W=h and q999 translation with W=g. These W scales support position/radius paths. The directional light calculation DOES NOT multiply by g and DOES NOT renormalize transformed L. For a diagonal frame(2,3,5), I rows are(.5,0,0),(0,1/3,0),(0,0,.2); source directional Lz=-1,Nz127 gives nDot=.1984375 and final white diffuse byte25. An extra factor g=5 wrongly yields127.
+1D2670 emits q1000 ambientRGBA, q1001 directional0 color/type, q1002 directional frame-vector data; additional point slots are outside admitted scope.318980 filters source light flagbit2 and subtype1;302260 filters flagbit1 and subtype2. Unbound world/instance light selection and multiple-record composition remain named production blockers. Source numeric limits do not become native host capacity limits.
+
+D. Exact ordered base equation
+Float constants are bit patterns, not rounded decimal replacements:
+K=3B011B50; U=3B808081; S=437F0001; J=437F0000(255); H=3C000000(1/128); TWO=40000000; CL=4300199A(128.100006103515625).
+31AAD0:31AD78..31ADB4 chooses K for textured RGB, U for untextured RGB and calls1CFD00. Alpha always uses K in1CFD00. Current admitted Armory is textured; unsupported texture state must refuse explicitly.
+1CFD00 emits P.rgb = materialRGB_byte * K, P.a = materialA_byte * K, preserving float bits.1CFE10 emits F.xyz = surface.xyz*S, F.w=caller coefficient bits. The VU equation uses F.x and F.z only here.
+The VU init ordered operations are:
+1.00A0: W.rgb = P.rgb*J. This is the temporary light-color coefficient, not the vertex coefficient.
+2.00C8: ambientTemporary.rgb = W.rgb*ambientRGB.
+3.00D8: directionalTemporary.rgb = W.rgb*directionalRGB.
+4.00B8,00C0,00D0: D = (I0*Lx + I1*Ly) + I2*Lz, preserving source ordered MULA/MADDA/MADD.
+5.00B0 establishes vf13.w=H.00F8: D = D*H.0158 negates D.
+6.0140: ka = F.x*U; kd = F.z*U.0160 ambientWeighted = ambientTemporary*ka.0170 directionalWeighted = directionalTemporary*kd.
+7.0180 lower reloads materialRGBA from q1019 into vf20.0190 lower installs immediate TWO.01A0 upper MULi.xyzw consumes the PRIOR immediate TWO and computes V=2*P; its lower437F0000 installs255 for subsequent pairs. Reading the lower immediate as the same pair's upper input is a defect.
+8.0188/0190/0198 place negative D.x,D.y,D.z into vf16.z/vf17.z/vf18.z. Pervertex1008/1010/1018 computes d=(Nx*(-D.x)+Ny*(-D.y))+Nz*(-D.z);1038 applies max(d,0). Inputs N are the preserved signed VIF bytes converted ITOF0.
+9.1040: vertexBaseRGBA=C*V.1048 adds ambientWeighted, whose W is explicitlyzero by01A8.1058 adds directionalWeighted*max(d,0). Directional type-word W is an integer discriminator; its bit pattern is not a native float light-alpha value and contributes no admitted alpha term.
+10.ClampRGBA=min(resultRGBA,CL) lane-wise, then FTOI0. In particular alpha is C.a*(2*P.a), followed by the same clamp and conversion. It is NOT C.a*(255*P.a). RGB is not globally clamped belowzero by this source sequence; current admitted positive light/color domain avoids negative conversion behavior.
+Equivalent typed RGB formula (preserve ordered arithmetic in implementation):
+  R = C.rgb*(2*P.rgb)
+  R += (255*P.rgb * ambientRGB) * (surface[0]*S*U)
+  R += (255*P.rgb * directionalRGB) * (surface[2]*S*U) * max(dot(N,-(I0*Lx+I1*Ly+I2*Lz)/128),0)
+  A = C.a*(2*P.a)
+  output = FTOI0(min((R,A),CL)).
+No additional g,1/127,normalized normal, normalized transformed light, generic two-directional summation, or point contribution is admitted.
+
+E. First-entry clamp proof — no stale vf8.w assumption
+The common setup function is2870, not28B8. Original pairs:
+  2870 lower3C000000 upper800002FF: LOI H, NOP upper.
+  2888 lower4300199A upper802002DE: MULi.w vf11,vf00 consumes H and sets vf11.w=1/128; lower installs CL.
+  28B0 lower800210B0 upper0020021E: MULi.w vf8,vf00 consumes CL and sets vf8.w=CL in the indirect-return delay slot.
+Cold entry0 reaches01A8 after material/light initialization. The light-type aggregate&81 selects no-direction01B8 or lit0358. Source parameter bit0 selects the two variants inside each group. The four first-entry setup call sites are01F8,02A8,0398,0490; EACH BALs to2870 before its pervertex kernel. Their respective return destinations feed source copy/point-presence selection then0588,0A08,0F90 or1DD0 families. For admitted no-point state,2EC0 reads the two point discriminator words aszero and returns i4=0 before point arithmetic.
+All admitted kernels use this same vf8.w before conversion: no-light/prelit kernels include0620/06A0/0728/08D8/0978 and0AA8/0B50/0C00/0DE0/0EC0 clamps; directed kernels include10A8/1130/11E8/12A0/12F8/1350/1448/1500 and1EE0/1FC0/2118/21F8 clamps. Complete selected original pairs are retained in the JSON. First normal-loop output10A8->10E8 and alternate1EE0->1F00 explicitly clamp before FTOI0.28B8 later loads GIFtag pieces into vf14.yzw and kicks geometry; it does not initialize vf8.w. A live capture's previous vf8 value cannot prove cold-entry behavior.
+
+F. Independent implementation vectors and source plants
+All values below are expected source GS vertex bytes before texture MODULATE. GPU fragment comparisons must apply source texture*vertex/128 and preserve the separate GSalpha128-full convention.
+- Front/back directional: N=(0,0,127),blackprelit,white material/dir,identityI,L=(0,0,-1)/(0,0,+1):127/0 RGB, alpha128.
+- Zero light and blackprelit:RGB0,alpha128.
+- Nonzero prelit+colored material+partialalpha: C=(64,64,64,128),M=(255,128,64,64),noRGB lights:RGBA(64,32,16,32).
+- Nonuniform diagonal frame(2,3,5),N=(0,0,127),Lz=-1:whiteRGB25,alpha128. Apply g erroneously and this becomes127.
+- Same frame,N=(127,0,0),Lx=-1:whiteRGB63. Wrong divisor127 produces64.
+- N=(-128,0,0),Lx=+1,identity:whiteRGB128,alpha128.
+- Ambient(.5,.25,0),blackprelit,white material,dirRGB0:RGBA(64,32,0,128).
+- C=(255,255,255,255),white material,noRGB light:RGBA(128,128,128,128). A255 clamp gives255s.
+BASE_ARMORY_VECTORS.json and derive_base_vectors.py retain9 vectors and10 mathematical defect controls. Eight mandatory GPU source defects can be selected from wrong textured scale, omitted material double, vertex coefficient mistakenly255P, alpha coefficient mistakenly255Pa, divisor127, extra inverse-frame scale, dropped ambient and clamp255. Reversed direction and wrong alpha upload scale are extra controls. Root must connect these to actual production-source/GPU mutations; a changed fixture or passing standalone math script does not discharge the8-GPU-control requirement.
+
+G. External evidence corrections / non-admitted follow-up
+The supplied external verify_armory_lighting.py used prelit*255P and alpha*255Pa; its blackprelit/fullalpha vectors masked those dataflow errors. Its untextured test overrides clamp255 without the admitted source state proof. Treat that report as superseded historical evidence, never oracle equivalence. The provided decoder contains self-questioning opcode comments; use original words and independently reviewed semantics, not its output as authority.
+Our initial generic-instancing hypothesis is corrected above: authentic geometrynativebit bypasses CPU repacking, and original VIF attributes remain the inputs. No source/model changed as a result of that rejected hypothesis.
+185350/1850B0/184940/1D7500 prove tracked optional matrix displacement and the existing NativeMaterialGameStep/NativeMaterialMaintenance/NativeMatFxBinding provide native owners.122AD0 proves step1.0 or1.2 by GAME rate, not wall-clockseconds. However activating57A960 plus live tick/owner binding is outside current admission. Preserve its source notes and refuse actual active UV until the owner expands/finishes that slice.
+Current root implementation can use an explicit TEST LIGHT, base IDs and source frame context for bounded GPU component verification. Actual retail light defaults, full effects, broader materials/modes and native-only gameplay acceptance remain OPEN. No new ownership/transformed/native credit.

@@ -495,6 +495,7 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                                     const auto sx=static_cast<std::int8_t>(std::to_integer<std::uint8_t>(bytes[dp_off+vi*3+0]));
                                     const auto sy=static_cast<std::int8_t>(std::to_integer<std::uint8_t>(bytes[dp_off+vi*3+1]));
                                     const auto sz=static_cast<std::int8_t>(std::to_integer<std::uint8_t>(bytes[dp_off+vi*3+2]));
+                                    batch[vi].v.quantized_normal=std::array{sx,sy,sz};
                                     batch[vi].v.normal={float(sx)/127.0f,float(sy)/127.0f,float(sz)/127.0f};
                                 }
                             } else if(vnvl==0x64u&&usn==0&&(addr==0x013u||addr==0x004u||addr==0x001u)) {

@@ -1,0 +1,77 @@
+{
+  "status": "PASS_COMPONENT_CLOSEOUT_GATES",
+  "checks": [
+    {
+      "name": "cpu-raster",
+      "argv": [
+        "tools/acceptance/check_acceptance.py",
+        "--audit-cpu-raster",
+        "--checkout",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-final-gates-01\\cpu-raster.log",
+        "sha256": "dd95ca3e749d90607840be73f121b0f2be6890d27aafb5d57d1334915f2cddf9"
+      }
+    },
+    {
+      "name": "acceptance-open",
+      "argv": [
+        "tools/acceptance/check_acceptance.py"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-final-gates-01\\acceptance-open.log",
+        "sha256": "e5c7ecbb7df9f75cf4d6cf629f36512daafc42a77bd1fab84bd6f66fec7bf457"
+      }
+    },
+    {
+      "name": "sync",
+      "argv": [
+        "tools/research/sync_verify.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-final-gates-01\\sync.log",
+        "sha256": "0cf2a0eabb215ab426d8f85738777abb799c70c9f31b9e3f640e2725c06f7f37"
+      }
+    }
+  ],
+  "compiled_source_pins": 1018,
+  "focused_source_pins": 1579,
+  "baseline_targets": 59,
+  "baseline_variants": 65,
+  "clients": 28,
+  "source_plants": 11,
+  "positive_controls": 2,
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "ledger_delta": {
+    "verified_owners": 0,
+    "transformed": 0,
+    "native": 0
+  },
+  "whole_game_acceptance": "OPEN",
+  "original_vu_equivalence": "NOT_VERIFIED",
+  "retail_light_defaults": "NOT_VERIFIED",
+  "validation": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\validation-03\\RESULT.json",
+    "sha256": "c4df98354805f5fc91f0bcf275a59d6dc838342d18a8991ae21d4f015d012b46"
+  },
+  "protection": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-protection-01\\PROTECTION_RESULT.json",
+    "sha256": "82d2600ad063d070207efd71259e1163c5e196d688c81d809b5acdda70a70bb4"
+  },
+  "free_bytes": 838876901376,
+  "driver": {
+    "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory_final_gates01.py",
+    "sha256": "3aadc8ee13501e98f7a554f7770d3a1d194327e7533f6457152f71c3c14e5de0"
+  }
+}

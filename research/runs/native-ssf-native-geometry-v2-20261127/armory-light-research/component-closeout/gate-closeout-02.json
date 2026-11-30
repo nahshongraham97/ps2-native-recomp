@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "phase": "headless",
+      "argv": [
+        "python",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py",
+        "D:\\Codex\\work\\mkar-material-light-20261130\\headless-02",
+        "headless"
+      ],
+      "exit_code": 0,
+      "seconds": 5.0330638000014005,
+      "output": "D:\\Codex\\work\\mkar-material-light-20261130\\headless-02"
+    },
+    {
+      "phase": "negative",
+      "argv": [
+        "python",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py",
+        "D:\\Codex\\work\\mkar-material-light-20261130\\negative-02",
+        "negative"
+      ],
+      "exit_code": 0,
+      "seconds": 1.792948999995133,
+      "output": "D:\\Codex\\work\\mkar-material-light-20261130\\negative-02"
+    }
+  ]
+}

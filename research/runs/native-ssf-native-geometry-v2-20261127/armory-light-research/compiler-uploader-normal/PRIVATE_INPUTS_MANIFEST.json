@@ -1,0 +1,82 @@
+{
+  "schema": "mkar.armory.compiler-authored-deliverables.v1",
+  "status": "VALIDATED_BOUNDED_ATTEMPT_NOT_EQUIVALENCE",
+  "files": [
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/run_matrix.py",
+      "sha256": "06a75c0b666243a5bded3f7c32292393031d8845053d2fc09c829be8253c64f4",
+      "bytes": 13881
+    },
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/run_matrix.failed-gp.py",
+      "sha256": "51a82d3c044236278dcbb0554dab3c2d444190c062372c5659406ff249faf918",
+      "bytes": 13198
+    },
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/validate_receipt.py",
+      "sha256": "f8395705fa76f04ab8cc3f527fb551410a2a169be924b7ad5400d416ce128c77",
+      "bytes": 2870
+    },
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/BOUNDED_REPORT.md",
+      "sha256": "d1e4489df26a61cc37d4c7f70345fabf9b177fdaf7ff98fd6e4b04bda231e363",
+      "bytes": 5335
+    },
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/matching_source_pilot_paragraph.txt",
+      "sha256": "989ce3dd0f8f7f0dcff8a74d2b74f58968d0f72a13777eea96538216a60ebee8",
+      "bytes": 1240
+    },
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/matrix-01/FAILURE.json",
+      "sha256": "fc1c6bfbd3c74bb3c72869ef399835b1e15bcd6eedbb8977d394a3be5cab9299",
+      "bytes": 837
+    },
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/WRAPPER_FAILURE.json",
+      "sha256": "b6d9bcb5a2d4650e1ffa0db7f0d10883a33b46296d6953a81ab4f61b03192813",
+      "bytes": 1157
+    },
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/matrix-02/RESULT.json",
+      "sha256": "9320128e83e5d152c69a5231eac4d196baf3ffaf9f09f0a5dc8d1d1321e4cc9e",
+      "bytes": 107709
+    }
+  ],
+  "private_draft_hashes": [
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/uploader_candidate.c",
+      "sha256": "cc9052f596977a9c48423ce72944b814437996f2f0ad9835bd598970bcd369e5",
+      "bytes": 2871,
+      "publication_allowed": false
+    },
+    {
+      "path": "/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/normal_scale_probe.c",
+      "sha256": "6d18d279e58c4529af0e268f7761d3188e8e512e22a72afdfa18db2d4c9a85f5",
+      "bytes": 1874,
+      "publication_allowed": false
+    }
+  ],
+  "exclude": [
+    "ALL C compiler draft/probe contents",
+    "original binary words/listings",
+    "compiler binaries",
+    "objects",
+    "native probe executable",
+    "private disassembly"
+  ],
+  "result": {
+    "whole_function_exact_matches": 0,
+    "whole_function_attempts": 6,
+    "constructed_kernel_compile_attempts": 6,
+    "counts_are_not_original_compiler_identity_or_native_admission": true
+  },
+  "full_function_claim": "0/6 exact; six untrimmed MISMATCH results",
+  "interior_claim": "standalone original matching NOT_APPLICABLE; six constructed compile passes and three host scalar vectors only",
+  "retained_failures": [
+    "matrix-01/FAILURE.json",
+    "WRAPPER_FAILURE.json"
+  ],
+  "credit_added": 0,
+  "canonical_edits": false
+}

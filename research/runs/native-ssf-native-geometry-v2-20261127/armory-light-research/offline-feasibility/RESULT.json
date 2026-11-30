@@ -1,0 +1,104 @@
+{
+  "status": "EXISTING_REFERENCE_REJECTS_ARMORY_AT_FIRST_LOWER_OPCODE",
+  "scope": "one private offline compile/run of unchanged independent phase4 reference on original unchanged5818D0 bytes; no equation copy, no guest game/oracle process",
+  "source_inputs": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\phase4_vu_reference.hpp",
+      "sha256": "44e60a7fd4dd912f4180eaa5fc7fa2d1f09b164832d751be233133543dcbf198",
+      "bytes": 17854
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\cpu.hpp",
+      "sha256": "98c526abab1051a79e15315c21ccf8b8aa30b1c4b371cd757ae583f8199e4492",
+      "bytes": 1961
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\vu_micro.cpp",
+      "sha256": "f18a826652e141e621a68038ea94b80d26b873692eabc634d3b99a59379ce4ed",
+      "bytes": 7863
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\vu-source\\005818d0.static-image.bin",
+      "sha256": "6d61ac69b3748058aa07c64d685da354e9abb4319c14cdf3e65c34268a4a8663",
+      "bytes": 16384
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\vu-source\\005818d0.written.bin",
+      "sha256": "1a2efcda950b5b703e06a434d995b1dae76a3db292ad4bf4e6bf56d4aa1a7517",
+      "bytes": 16384
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\BASE_ARMORY_VECTORS.json",
+      "sha256": "ccecb134ff732ff02b3b096e6abf6ac11518183a07e2277506beb92d67fe5321",
+      "bytes": 24393
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\BASE_ARMORY_SOURCE_JOINS.json",
+      "sha256": "8e0128fff952e1365cd2cd467f136164ea661397d8ac8dd0f29e11c06d56b089",
+      "bytes": 461215
+    }
+  ],
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "bytes": 13824
+  },
+  "authored_harness": {
+    "path": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\try_reference.cpp",
+    "sha256": "eaa6a0b260e71c5c8c693b9275297c6dcc0801d35f6a5ddd1c8aac78053a8966",
+    "bytes": 1072
+  },
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\try_reference.exe",
+    "sha256": "d924c5e2c3287affda8612b57ff468a22a2caa493ec45845964850ba64ce3a66",
+    "bytes": 100864
+  },
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-IC:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include",
+        "-IC:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src",
+        "-IC:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests",
+        "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\try_reference.cpp",
+        "-o",
+        "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\try_reference.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\try_reference.exe",
+        "D:\\Codex\\work\\mkar-material-light-20261130\\vu-source\\005818d0.static-image.bin",
+        "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\known-light-inputs.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "REFERENCE_REFUSED phase4_reference:unsupported_lower_opcode pc=0000 operands=[original words omitted from publication]\n",
+      "stderr": ""
+    }
+  ],
+  "runtime_source_changes": [],
+  "oracle_process_runs": 0,
+  "production_interpreter_added": false,
+  "completed_instruction_pairs": 0,
+  "completed_lighting_vectors": 0,
+  "opcode_coverage": "upper SUBw.w decodes before lowerLQ refusal; no pair commits and no color result returned",
+  "missing_hooks": [
+    "reference lower LQ opcode(major0) at original0000",
+    "reference admits only entry0 and PCs<=0360; pervertexArmory0F90/1DD0 and setup2870 are outside it",
+    "reference upper arithmetic whitelist lacks required Armory multiply/MADD variants and FTOI0; numeric rounding beyond exactdyadic domain is refused",
+    "existing phase4 CLI only accepts authenticated save-state directory/overlays; no Armory typed vertex/kernel bounded entry-stop hook"
+  ],
+  "conclusion": "Existing hooks cannot compare native Armory math without extending independently verified reference instructions, entry/range hooks and complete typed invocation ABI; stopped after this attempt. No native/original equivalence result.",
+  "private_original_receipt": {
+    "path": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\RESULT.json",
+    "sha256": "4500bb4ac003c05b258ac1fe552e953296a63155da4dba65491bee155ce2103d",
+    "bytes": 5374
+  },
+  "publication_transform": "Original instruction-pair literal omitted and operand-word literals redacted; no payload/input binary or executable copied. Exact private receipt identity retained."
+}

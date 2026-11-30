@@ -1,0 +1,134 @@
+{
+  "case": {
+    "name": "opposite_direction_front",
+    "input": {
+      "native_attributes_already_serialized": true,
+      "normal_s8": [
+        0,
+        0,
+        127
+      ],
+      "vertex_rgba": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "material_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "surface_ambient": 1.0,
+      "surface_diffuse": 1.0,
+      "ambient_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction_rgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "direction_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "inverse_basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "frame_scale_reciprocal": 1.0
+    },
+    "expected_gs_vertex_rgba": [
+      127,
+      127,
+      127,
+      128
+    ],
+    "terms": {
+      "P": [
+        0.5023530125617981,
+        0.5023530125617981,
+        0.5023530125617981
+      ],
+      "Pa": 0.5023530125617981,
+      "M_lighting": [
+        128.1000213623047,
+        128.1000213623047,
+        128.1000213623047
+      ],
+      "V_vertex": [
+        1.0047060251235962,
+        1.0047060251235962,
+        1.0047060251235962
+      ],
+      "Va_vertex": 1.0047060251235962,
+      "k_ambient": 1.0000001192092896,
+      "k_diffuse": 1.0000001192092896,
+      "direction_object": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "negative_direction_div128": [
+        -0.0,
+        -0.0,
+        0.0078125
+      ],
+      "dot": 0.9921875,
+      "ambient_weighted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "directional_weighted": [
+        128.10003662109375,
+        128.10003662109375,
+        128.10003662109375
+      ],
+      "preclamp": [
+        127.09925842285156,
+        127.09925842285156,
+        127.09925842285156,
+        256.2000427246094
+      ]
+    },
+    "source_pcs": [
+      "00b8-00d0",
+      "00f8",
+      "0158",
+      "0188-0198",
+      "1008-1058"
+    ]
+  },
+  "seeded_qwords": [
+    996,
+    997,
+    998,
+    999,
+    1000,
+    1001,
+    1002,
+    1019,
+    1020
+  ],
+  "other_memory": "zero; non-light packet/vertex ABI unbound; never claimed a complete invocation",
+  "normal_and_vertex_rgba": "retained in case input; no vertex buffer ABI guessed"
+}

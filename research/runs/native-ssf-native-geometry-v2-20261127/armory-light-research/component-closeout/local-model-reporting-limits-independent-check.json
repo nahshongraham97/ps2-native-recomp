@@ -1,0 +1,143 @@
+{
+  "status": "CORE_REPORTING_LIMITS_ACCEPTED_UNSUPPORTED_FIDELITY_CLAIMS_REJECTED",
+  "utc": "2026-11-30T18:51:21.344716+00:00",
+  "request_count": 1,
+  "request_session_id": 39738,
+  "accepted": [
+    {
+      "claim": "Saved nativeCPU receipt records nine source-derived vector cases passing, without originalVU execution.",
+      "evidence": [
+        "CPU RESULT2..4,16..20",
+        "CPU test.log1"
+      ]
+    },
+    {
+      "claim": "Saved GPU record is component-only with explicit TEST LIGHTS, authentic Armory atomic69/material137 and unauthenticated retail light defaults.",
+      "evidence": [
+        "GPU RESULT2,9,14..15",
+        "GPU test.log1..6"
+      ]
+    },
+    {
+      "claim": "Source-subtask status does not erase later recorded native CPU/GPU execution.",
+      "evidence": [
+        "Contract2 original-subtask scope",
+        "CPU RESULT2..4",
+        "GPU RESULT2,9"
+      ]
+    },
+    {
+      "claim": "Original EE/VU same-input equivalence and whole-game acceptance are not established by the supplied evidence.",
+      "evidence": [
+        "CPU RESULT19 original_vu_execution=false",
+        "Contract7 limits numericfidelity",
+        "GPU RESULT14",
+        "Contract75 broader acceptanceOPEN"
+      ]
+    },
+    {
+      "claim": "These component receipts award zero native credit.",
+      "evidence": [
+        "CPU RESULT20",
+        "GPU RESULT15"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "claim": "The hidden-window component runs at full fidelity.",
+      "reason": "No full-fidelity or originalEE/VU differential evidence is supplied. Native component passage is narrower; contract7 explicitly excludes all multiply/accumulate boundary proof."
+    },
+    {
+      "claim": "Contract60 is the floating-point fidelity bound.",
+      "reason": "Contract60 states expected GS vertex-byte domain before texture modulation. Actual floating-point fidelity limitation is contract7."
+    },
+    {
+      "claim": "No extra native credit beyond the nine vector cases.",
+      "reason": "Any implication that nine vector cases grant native credit is unsupported. Both receipt native_credit_added fields are0."
+    },
+    {
+      "claim": "The contract pins prior components into a canonical run record.",
+      "reason": "Contract2 says root integrates artifacts into the canonical record; these excerpts do not independently establish that publication/join."
+    }
+  ],
+  "qualification": [
+    "Hidden-window is parent-supplied context; visibility configuration was not independently read in this task.",
+    "These saved records were reviewed, not rerun; no current source/binary runtime acceptance is established.",
+    "No statement is made that other evidence exists or does not exist elsewhere.",
+    "Hashes pin saved identities; they alone do not prove source semantics or fidelity."
+  ],
+  "independent_summary": [
+    "Native CPU: saved9-vector compiled/tested component; no originalVU execution.",
+    "GPU: saved explicit-test-light component pass with42 named pixels; retail defaults unproved.",
+    "OriginalEE/VU same-input numerical equivalence and full-game acceptance: not established by this evidence set."
+  ],
+  "inputs_current": [
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-cpu-source-vectors-02\\RESULT.json",
+      "snapshot_sha256": "1c9415419f888514f9ba904c942596021015b9ea23f332a591d4b26be23f0da3",
+      "current_sha256": "1c9415419f888514f9ba904c942596021015b9ea23f332a591d4b26be23f0da3",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-cpu-source-vectors-02\\test.log",
+      "snapshot_sha256": "13679638afe8e74f7540808a3f507efb5340f72f8cf8c0ce5621cff0212176e6",
+      "current_sha256": "13679638afe8e74f7540808a3f507efb5340f72f8cf8c0ce5621cff0212176e6",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-gpu-11\\RESULT.json",
+      "snapshot_sha256": "6db42bb244ff65c4debabf7cb717c0b81c421fb70ed3aec58548e4e0f618b610",
+      "current_sha256": "6db42bb244ff65c4debabf7cb717c0b81c421fb70ed3aec58548e4e0f618b610",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-light-20261130\\armory-gpu-11\\test.log",
+      "snapshot_sha256": "aa210156aff41c2dbce0de00c4e22069af699324e1e8d8627944525c88cc9aab",
+      "current_sha256": "aa210156aff41c2dbce0de00c4e22069af699324e1e8d8627944525c88cc9aab",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\BASE_ARMORY_TYPED_CONTRACT.txt",
+      "snapshot_sha256": "468850e897d126ef3c2511ade76458d05907398423f6ab126a1a8a6c3afb00c2",
+      "current_sha256": "468850e897d126ef3c2511ade76458d05907398423f6ab126a1a8a6c3afb00c2",
+      "unchanged": true
+    }
+  ],
+  "stream_sha256": "8825dc75d234bf238bbd25a3caf8a96c45ded8d10163a79f09eae3f397fce020",
+  "model_final_sha256": "5b4c9641e8792c04ad0844e068f1f557551d47efc79aed589a90f04d70ad8ea8",
+  "post_ps": [
+    {
+      "type": "llm",
+      "modelKey": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+      "format": "gguf",
+      "displayName": "Huihui Qwythos 9B Claude Mythos 5 1M Abliterated I1",
+      "publisher": "mradermacher",
+      "path": "mradermacher/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-i1-GGUF/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated.i1-Q4_K_S.gguf",
+      "sizeBytes": 5488555104,
+      "indexedModelIdentifier": "mradermacher/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-i1-GGUF/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated.i1-Q4_K_S.gguf",
+      "deviceIdentifier": null,
+      "paramsString": "9B",
+      "architecture": "qwen35",
+      "quantization": {
+        "name": "Q4_K_S",
+        "bits": 4
+      },
+      "identifier": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+      "ttlMs": null,
+      "lastUsedTime": 1796064601335,
+      "vision": false,
+      "trainedForToolUse": true,
+      "maxContextLength": 1048576,
+      "contextLength": 750080,
+      "status": "idle",
+      "queued": 0,
+      "parallel": 1,
+      "engineConfigFileEnabled": false
+    }
+  ],
+  "server_status": "The server is running on port 1234.",
+  "mcp_config_sha256": "cede7a135e1f0ae127a77ccd0fbeefff5f61cacd406f98d2a6a86354ce126dc3",
+  "mcp_config_unchanged": true,
+  "preservation": "One read-only nativeAPI request; no repository/runtime edit, compile, execution, model/server reset, saved inference override, reserved-model access or overlapping local client."
+}

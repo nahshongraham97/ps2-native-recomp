@@ -281,9 +281,14 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
     NativeRetailRendererFrames& frames, NativeRetailWorld& world, const NativeRetailRendererFrameHandle& parent_frame,
     RetailSceneArchiveFailure& failure, RetailSceneResources& resources) noexcept {
     failure={};
+    const bool armory_lit=config.render_policy==RetailSsfSceneRenderPolicy::retail_armory_unskinned;
     if(config.render_policy!=RetailSsfSceneRenderPolicy::diagnostic_unlit_raw_rgba8 &&
-       config.render_policy!=RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8) {
+       config.render_policy!=RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8&&!armory_lit) {
         failure.kind=RetailSceneArchiveError::render_policy;failure.operation="SSF retail rendering policy remains unbound; explicit diagnostic policy required";return {};
+    }
+    if(armory_lit&&(!config.armory_raster||
+       (config.armory_raster->blend!=RetailArmoryBlend::opaque&&config.armory_raster->blend!=RetailArmoryBlend::source_over))) {
+        failure.kind=RetailSceneArchiveError::render_policy;failure.operation="Armory lit explicit native raster binding required";return {};
     }
     if(!resources.empty()||!resources.matches(&rasters,&textures,&materials,&frames,&world)||!base_object_id) {
         failure.kind=RetailSceneArchiveError::resource_owner;failure.operation="SSF scene requires fresh matching native owners and nonzero object ID";return {};
@@ -303,6 +308,11 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
         std::size_t total_materials=0,total_frames=0;
         for(const auto* gp:all_geoms) {
             const auto& data=*gp;
+            if(armory_lit){RetailArmoryLightingFailure admission;
+                if(!admit_retail_armory_geometry(data,admission)){
+                    failure.kind=RetailSceneArchiveError::render_policy;failure.operation=admission.operation;return {};
+                }
+            }
             if(data.skin&&!decoded->skin_binding) {
                 failure.kind=RetailSceneArchiveError::render_policy;failure.operation="SSF skinned rendering requires proved source-node binding and explicit diagnostic remap policy";return {};
             }
@@ -368,6 +378,8 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
                 const auto& source=data.vertices[index];RetailWorldTriangleVertex vertex;
                 vertex.position=source.position;vertex.normal=source.normal;vertex.u=source.uv[0];vertex.v=source.uv[1];
                 vertex.bone_indices=source.bone_indices;vertex.bone_weights=source.bone_weights;
+                vertex.quantized_normal=source.quantized_normal;
+                if(data.has_colors)vertex.stored_color=source.stored_color;
                 for(unsigned c=0;c<4;++c)vertex.color[c]=data.has_colors?source.stored_color[c]/255.0f:1.0f;
                 groups[triangle.material].push_back(vertex);
             }
@@ -441,7 +453,9 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
             for(std::size_t i=0;i<groups.size();++i)if(!groups[i].empty()) {
                 RetailWorldSceneObject object;object.id=running_object_id+i;object.frame=selected_frame;
                 object.local_center=data.bound_center;object.bounding_radius=data.bound_radius;object.material=material_handles[i];
-                object.triangles=std::move(groups[i]);object.diagnostic_unlit_raw_rgba8=true;
+                object.triangles=std::move(groups[i]);object.diagnostic_unlit_raw_rgba8=!armory_lit;
+                if(armory_lit){const auto& m=data.materials[i];object.armory_lit=RetailArmoryLitDraw{
+                    {m.stored_color,m.surface[0],m.surface[2],m.textured},*config.armory_raster};}
                 if(data.skin) {
                     const auto& sk=*data.skin;
                     object.bone_frames.reserve(sk.bone_count);

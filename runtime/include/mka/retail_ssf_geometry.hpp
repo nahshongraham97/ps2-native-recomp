@@ -50,6 +50,9 @@ struct RetailSsfGeometryVertex {
     std::array<std::uint8_t, 4> stored_color{};
     std::array<std::uint16_t, 4> bone_indices{};
     std::array<float, 4> bone_weights{};
+    // Keep the signed asset components for source-selected lighting. The
+    // diagnostic float normal is retained independently; it uses /127.
+    std::optional<std::array<std::int8_t, 3>> quantized_normal;
 };
 struct RetailSsfSkinData {
     std::uint32_t bone_count{}, used_bone_count{}, max_weights_per_vertex{};

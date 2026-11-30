@@ -1,0 +1,8 @@
+{
+  "status": "SHELL_WRAPPER_EXIT_FAILURE_AFTER_COMPLETED_CHILD",
+  "command": "wsl -d MKAR-Decomp -- bash -lc 'source /opt/mkar-decomp/toolchain/env.sh; export PYTHONDONTWRITEBYTECODE=1 TMPDIR=/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01; python /mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/run_matrix.py > /mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/console-matrix02.log 2>&1; rc=$?; cat /mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/console-matrix02.log; exit \"$rc\"'",
+  "observed_wrapper_exit_code": 1,
+  "observed_wrapper_stderr": "bash: line 1: exit: : numeric argument required",
+  "child_evidence": "matrix-02/RESULT.json records BOUNDED_ATTEMPT_COMPLETE, twelve completed compiler cells and host probe exit0. console-matrix02.log records all twelve cells and final summary. The outer variable/quote transfer failed after child completion. No compiler matrix was rerun or result repinned to hide this wrapper failure.",
+  "interpretation": "Successful completion is supported by the child's durable receipt and independent receipt validation; the enclosing command itself failed."
+}

@@ -1202,6 +1202,7 @@ struct SceneGlState {
  void(APIENTRY* clip_control)(GLenum,GLenum){};GLint clip_origin{},clip_depth{};
  GLint program{},program_pipeline{},vertex_array{},active_unit{},sampler0{},unpack_buffer{},matrix_mode{},tex_binding{},tex_env{},depth_func{},shade_model{};
  GLint unpack[4]{},blend[6]{},scissor_box[4]{},polygon_mode[2]{};
+ GLint alpha_func{},cull_face{},front_face{};GLfloat alpha_ref{};
  GLboolean blend_enabled{},scissor_enabled{},mask[4]{},depth_mask{};
  GLfloat projection[16]{},modelview[16]{},texture_matrix[16]{},current_color[4]{},texcoord[4]{};
  GLdouble depth_interval[2]{};
@@ -1256,6 +1257,8 @@ struct SceneGlState {
   glGetIntegerv(GL_UNPACK_SKIP_ROWS,&unpack[2]);glGetIntegerv(GL_UNPACK_SKIP_PIXELS,&unpack[3]);
   glGetIntegerv(GL_DEPTH_FUNC,&depth_func);glGetBooleanv(GL_DEPTH_WRITEMASK,&depth_mask);
   glGetIntegerv(GL_POLYGON_MODE,polygon_mode);glGetIntegerv(GL_SHADE_MODEL,&shade_model);
+  glGetIntegerv(GL_ALPHA_TEST_FUNC,&alpha_func);glGetFloatv(GL_ALPHA_TEST_REF,&alpha_ref);
+  glGetIntegerv(GL_CULL_FACE_MODE,&cull_face);glGetIntegerv(GL_FRONT_FACE,&front_face);
   glGetFloatv(GL_PROJECTION_MATRIX,projection);glGetFloatv(GL_MODELVIEW_MATRIX,modelview);glGetFloatv(GL_CURRENT_COLOR,current_color);
   boolean_i(GL_COLOR_WRITEMASK,0,mask);blend_enabled=enabled_i(GL_BLEND,0);scissor_enabled=enabled_i(GL_SCISSOR_TEST,0);
   integer_i(GL_SCISSOR_BOX,0,scissor_box);double_i(GL_DEPTH_RANGE,0,depth_interval);
@@ -1300,6 +1303,7 @@ struct SceneGlState {
   glMatrixMode(GL_PROJECTION);glLoadMatrixf(projection);glMatrixMode(GL_MODELVIEW);glLoadMatrixf(modelview);glMatrixMode(matrix_mode);
   glDepthMask(depth_mask);glDepthFunc(depth_func);depth_range(0,depth_interval[0],depth_interval[1]);glShadeModel(shade_model);
   glPolygonMode(GL_FRONT,polygon_mode[0]);glPolygonMode(GL_BACK,polygon_mode[1]);
+  glAlphaFunc(static_cast<GLenum>(alpha_func),alpha_ref);glCullFace(static_cast<GLenum>(cull_face));glFrontFace(static_cast<GLenum>(front_face));
   blend_func(0,blend[0],blend[1],blend[2],blend[3]);blend_equation(0,blend[4],blend[5]);
   if(blend_enabled)enable_i(GL_BLEND,0);else disable_i(GL_BLEND,0);
   color_mask(0,mask[0],mask[1],mask[2],mask[3]);scissor(0,scissor_box[0],scissor_box[1],scissor_box[2],scissor_box[3]);
@@ -1313,6 +1317,151 @@ struct SceneGlState {
  }
  ~SceneGlState(){(void)restore();}
 };
+
+
+// One native compatibility shader, retained by the world's original-context
+// retirement task. This is an explicit finite byte-domain presentation policy;
+// source raster interpolation/rounding equivalence remains a separate gate.
+class ArmoryLitGlProgram final : public NativeRetailWorldGpuProgramResource {
+ std::shared_ptr<NativeProductionDisplayService> display_;
+ const std::uint64_t destination_;
+ const std::thread::id thread_{std::this_thread::get_id()};
+ GLuint program_{},vertex_{},fragment_{};
+ bool ready_{},failed_{};
+ GLuint(APIENTRY* create_shader_)(GLenum){};
+ void(APIENTRY* shader_source_)(GLuint,GLsizei,const char* const*,const GLint*){};
+ void(APIENTRY* compile_shader_)(GLuint){};void(APIENTRY* shader_iv_)(GLuint,GLenum,GLint*){};
+ void(APIENTRY* delete_shader_)(GLuint){};
+ GLuint(APIENTRY* create_program_)(){};void(APIENTRY* attach_)(GLuint,GLuint){};
+ void(APIENTRY* detach_)(GLuint,GLuint){};void(APIENTRY* link_)(GLuint){};
+ void(APIENTRY* program_iv_)(GLuint,GLenum,GLint*){};void(APIENTRY* delete_program_)(GLuint){};
+ GLint(APIENTRY* uniform_location_)(GLuint,const char*){};
+ void(APIENTRY* uniform_i_)(GLint,GLint){};void(APIENTRY* use_)(GLuint){};
+ GLint texture_uniform_{-1},textured_uniform_{-1},alpha_test_uniform_{-1};
+ bool current() const noexcept {
+  return std::this_thread::get_id()==thread_&&display_&&display_->destination_identity()==destination_&&display_->is_context_current();
+ }
+ bool rollback(const char*& operation) noexcept {
+  // The setup failure is already returned by name. Consume that operation's
+  // error flags before checking deletion itself, so a compile error cannot be
+  // misreported as a cleanup error after its shader was successfully deleted.
+  unsigned errors{};while(glGetError()!=GL_NO_ERROR)if(++errors==16){
+   operation="Armory lit failed setup retained after persistent native GPU error";failed_=true;return false;
+  }
+  if(!release_on_current_context())operation="Armory lit shader rollback retained after native GPU deletion failure";
+  failed_=true;return false;
+ }
+public:
+ explicit ArmoryLitGlProgram(std::shared_ptr<NativeProductionDisplayService> display) noexcept
+  :display_(std::move(display)),destination_(display_->destination_identity()){}
+ std::uint32_t program_id() const noexcept override {return program_;}
+ bool release_on_current_context() noexcept override {
+  if(!program_&&!vertex_&&!fragment_)return true;
+  if(!current())return false;
+  if(program_){
+   if(!delete_program_)return false;
+   GLint active_program{};glGetIntegerv(0x8b8d /*CURRENT_PROGRAM*/,&active_program);
+   if(static_cast<GLuint>(active_program)==program_){if(!use_)return false;use_(0);}
+   delete_program_(program_);if(glGetError()!=GL_NO_ERROR)return false;program_=0;
+  }
+  if(vertex_){if(!delete_shader_)return false;delete_shader_(vertex_);if(glGetError()!=GL_NO_ERROR)return false;vertex_=0;}
+  if(fragment_){if(!delete_shader_)return false;delete_shader_(fragment_);if(glGetError()!=GL_NO_ERROR)return false;fragment_=0;}
+  ready_=false;return true;
+ }
+ bool prepare(const char*& operation) noexcept {
+  if(!current()){operation="Armory lit shader requires its original current display context";return false;}
+  if(ready_)return true;
+  if(failed_){operation="Armory lit shader prior setup failed; reset its retained GPU owner before retry";return false;}
+#define ARMORY_GL(M,N) M=SceneGlState::proc<decltype(M)>(N);if(!M){operation="Armory lit required standard GLSL API unavailable";return rollback(operation);}
+  ARMORY_GL(delete_shader_,"glDeleteShader");ARMORY_GL(delete_program_,"glDeleteProgram");
+  ARMORY_GL(create_shader_,"glCreateShader");ARMORY_GL(shader_source_,"glShaderSource");
+  ARMORY_GL(compile_shader_,"glCompileShader");ARMORY_GL(shader_iv_,"glGetShaderiv");
+  ARMORY_GL(create_program_,"glCreateProgram");ARMORY_GL(attach_,"glAttachShader");
+  ARMORY_GL(detach_,"glDetachShader");ARMORY_GL(link_,"glLinkProgram");ARMORY_GL(program_iv_,"glGetProgramiv");
+  ARMORY_GL(uniform_location_,"glGetUniformLocation");ARMORY_GL(uniform_i_,"glUniform1i");ARMORY_GL(use_,"glUseProgram");
+#undef ARMORY_GL
+  static constexpr const char* vertex_source=R"GLSL(#version 120
+varying vec4 native_color_bytes;
+varying vec2 native_uv;
+void main() {
+ gl_Position=ftransform();
+ native_color_bytes=gl_Color*255.0;
+ native_uv=gl_MultiTexCoord0.xy;
+}
+)GLSL";
+  static constexpr const char* fragment_source=R"GLSL(#version 120
+uniform sampler2D native_texture;
+uniform bool native_textured;
+uniform bool native_alpha_test;
+varying vec4 native_color_bytes;
+varying vec2 native_uv;
+void main() {
+ // Quantize the shader boundary to its declared finite 8-bit inputs. Exact
+ // source interpolation is not inferred from this native byte-domain contract.
+ vec4 c=floor(clamp(native_color_bytes,0.0,255.0)+0.5);
+ vec4 rgba=c;
+ if(native_textured) {
+  vec4 t=floor(clamp(texture2D(native_texture,native_uv)*255.0,0.0,255.0)+0.5);
+  rgba=floor(t*c/128.0);
+ }
+ rgba=clamp(rgba,0.0,255.0);
+ if(native_alpha_test && rgba.a<1.0)discard;
+ // Source alpha byte 0x80 means full coverage. RGBA8 texture alpha is never
+ // globally rescaled: diagnostic users share the unchanged texture cache.
+ gl_FragColor=vec4(rgba.rgb/255.0,clamp(rgba.a/128.0,0.0,1.0));
+}
+)GLSL";
+  if(glGetError()!=GL_NO_ERROR){operation="Armory lit incoming GPU error before shader allocation";return rollback(operation);}
+  vertex_=create_shader_(0x8b31 /*VERTEX_SHADER*/);
+  if(!vertex_){operation="Armory lit native vertex shader allocation failed";return rollback(operation);}
+  shader_source_(vertex_,1,&vertex_source,nullptr);compile_shader_(vertex_);GLint status{};
+  shader_iv_(vertex_,0x8b81 /*COMPILE_STATUS*/,&status);
+  if(!status||glGetError()!=GL_NO_ERROR){operation="Armory lit native vertex shader compile failed";return rollback(operation);}
+  fragment_=create_shader_(0x8b30 /*FRAGMENT_SHADER*/);
+  if(!fragment_){operation="Armory lit native fragment shader allocation failed";return rollback(operation);}
+  shader_source_(fragment_,1,&fragment_source,nullptr);compile_shader_(fragment_);
+  shader_iv_(fragment_,0x8b81,&status);
+  if(!status||glGetError()!=GL_NO_ERROR){operation="Armory lit native fragment shader compile failed";return rollback(operation);}
+  program_=create_program_();
+  if(!program_){operation="Armory lit native program allocation failed";return rollback(operation);}
+  attach_(program_,vertex_);attach_(program_,fragment_);link_(program_);program_iv_(program_,0x8b82 /*LINK_STATUS*/,&status);
+  if(!status||glGetError()!=GL_NO_ERROR){operation="Armory lit native program link failed";return rollback(operation);}
+  texture_uniform_=uniform_location_(program_,"native_texture");
+  textured_uniform_=uniform_location_(program_,"native_textured");
+  alpha_test_uniform_=uniform_location_(program_,"native_alpha_test");
+  if(texture_uniform_<0||textured_uniform_<0||alpha_test_uniform_<0||glGetError()!=GL_NO_ERROR){
+   operation="Armory lit native shader uniform binding failed";return rollback(operation);
+  }
+  detach_(program_,vertex_);detach_(program_,fragment_);
+  if(glGetError()!=GL_NO_ERROR){operation="Armory lit native shader stage detachment failed";return rollback(operation);}
+  delete_shader_(vertex_);
+  if(glGetError()!=GL_NO_ERROR){operation="Armory lit native vertex shader retirement failed";return rollback(operation);}vertex_=0;
+  delete_shader_(fragment_);
+  if(glGetError()!=GL_NO_ERROR){operation="Armory lit native fragment shader retirement failed";return rollback(operation);}fragment_=0;
+  ready_=true;return true;
+ }
+ bool bind(bool textured,bool alpha_test,const char*& operation) noexcept {
+  if(!ready_||!current()){operation="Armory lit native program is not live on its original context";return false;}
+  use_(program_);uniform_i_(texture_uniform_,0);uniform_i_(textured_uniform_,textured?1:0);uniform_i_(alpha_test_uniform_,alpha_test?1:0);
+  if(glGetError()!=GL_NO_ERROR){operation="Armory lit native shader binding failed";return false;}return true;
+ }
+};
+
+std::shared_ptr<ArmoryLitGlProgram> armory_lit_program(NativeRetailWorld& world,const char*& operation) {
+ RetailRendererWorldFailure failure;auto resource=world.gpu_lit_program(failure);
+ if(failure.kind!=RetailRendererWorldError::none){operation=failure.operation;return {};}
+ auto program=std::dynamic_pointer_cast<ArmoryLitGlProgram>(resource);
+ if(resource&&!program){operation="Armory lit native shader cache contains a different typed owner";return {};}
+ if(!program){
+  auto display=world.gpu_display(failure);if(!display){operation=failure.operation;return {};}
+  program=std::make_shared<ArmoryLitGlProgram>(std::move(display));
+  // Publish ownership before creating the first GL name. Even failed setup and
+  // failed cleanup remain retained for the original-context retirement task.
+  if(!world.retain_gpu_lit_program(program,failure)){operation=failure.operation;return {};}
+ }
+ if(!program->prepare(operation))return {};
+ return program;
+}
 #endif
 
 bool resolve_material_and_bind_texture(
@@ -2155,6 +2304,88 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
  std::vector<AlphaEntry> alpha_queue;
 
  auto submit_object=[&](const RetailWorldSceneObject& obj,const RetailRendererAffine& m)->bool{
+  if(obj.armory_lit){
+   const auto& draw=*obj.armory_lit;
+   if(obj.diagnostic_unlit_raw_rgba8||!obj.bone_frames.empty()||!obj.bone_matrices.empty()||!obj.inv_bind_matrices.empty()){
+    failure.operation="Armory lit policy requires unskinned geometry and its separate draw binding";return false;
+   }
+   if(draw.raster.blend!=RetailArmoryBlend::opaque&&draw.raster.blend!=RetailArmoryBlend::source_over){
+    failure.operation="Armory lit unknown raster blend binding refused";return false;
+   }
+   const auto observed_frame=frames.observe(obj.frame,failure.frame);
+   if(!observed_frame){failure.operation=failure.frame.operation;return false;}
+   RetailRendererMatrixValue inverse;RetailRendererMatrixFailure matrix_failure;
+   if(!renderer_required::invert_nonidentity_matrix_1a07a0(inverse,observed_frame->world,matrix_failure)){
+    failure.operation=matrix_failure.operation;return false;
+   }
+   // 31AAD0 consumes the actual material on every draw. The immutable policy
+   // supplies only its admitted texture mode; mutable color/surface values
+   // always come from the live typed material owner, never the import snapshot.
+   if(!materials||obj.material.empty()){
+    failure.operation="Armory lit live native material owner is required";return false;
+   }
+   RetailRendererMaterialFailure material_failure;
+   const auto material_observation=materials->observe(obj.material,material_failure);
+   if(!material_observation){failure.operation=material_failure.operation;return false;}
+   const auto& material_color=material_observation->color;
+   const RetailArmoryLightingMaterial current_material{
+    {material_color.r,material_color.g,material_color.b,material_color.a},
+    material_observation->surface.ambient,material_observation->surface.diffuse,draw.material.textured
+   };
+   RetailArmoryLightingEnvironment environment{inverse.affine,ambient_rgb,{0,0,0},{0,0,0}};
+   unsigned directional_count{};
+   for(const auto& light:world_lights){
+    if(!light.enabled)continue;
+    if(light.type==RetailWorldLightType::directional){
+     if(++directional_count>1){failure.operation="Armory lit multiple directional light selection is unbound";return false;}
+     environment.directional_color=light.color;environment.directional_at=light.direction;
+    }else if(light.type!=RetailWorldLightType::ambient){failure.operation="Armory lit point or unknown light type refused";return false;}
+   }
+   std::vector<std::array<std::uint8_t,4>> vertex_colors;vertex_colors.reserve(obj.triangles.size());
+   for(const auto& vertex:obj.triangles){
+    if(!vertex.quantized_normal||!vertex.stored_color){failure.operation="Armory lit source signed-byte normal and RGBA8 color required";return false;}
+    for(float weight:vertex.bone_weights)if(weight!=0){failure.operation="Armory lit skinned vertex weights refused";return false;}
+    RetailArmoryLightingFailure lighting_failure;
+    auto color=shade_retail_armory_unskinned({*vertex.quantized_normal,*vertex.stored_color},current_material,environment,lighting_failure);
+    if(!color){failure.operation=lighting_failure.operation;return false;}
+    vertex_colors.push_back(*color);
+   }
+   std::array<float,4> ignored_material_color{};
+   if(!resolve_material_and_bind_texture(obj.material,*world,materials,textures,rasters,ignored_material_color,stats.bound_textures,failure))return false;
+   const bool textured=glIsEnabled(GL_TEXTURE_2D)==GL_TRUE;
+   if(textured!=draw.material.textured){failure.operation="Armory lit explicit texture binding disagrees with material owner";return false;}
+   auto program=armory_lit_program(*world,failure.operation);if(!program)return false;
+   GLboolean previous_depth_mask{};glGetBooleanv(GL_DEPTH_WRITEMASK,&previous_depth_mask);
+   const bool previous_blend=gl.enabled_i(GL_BLEND,0)==GL_TRUE;
+   struct LitDrawState {
+    SceneGlState& state;GLboolean depth_mask;bool blend;
+    ~LitDrawState(){state.use(0);glDepthMask(depth_mask);state.alpha(blend);}
+   } lit_state{gl,previous_depth_mask,previous_blend};
+   if(!program->bind(textured,draw.raster.alpha_test_ge_one,failure.operation))return false;
+   // The caller's explicit raster contract owns depth writes even while blending.
+   // This policy never enters the legacy translucent queue's depth-write override.
+   gl.alpha(draw.raster.blend==RetailArmoryBlend::source_over);
+   glDepthMask(draw.raster.depth_write?GL_TRUE:GL_FALSE);
+   const std::array<float,16> model_col_major={
+    m.right.x,m.right.y,m.right.z,0.0f,m.up.x,m.up.y,m.up.z,0.0f,
+    m.at.x,m.at.y,m.at.z,0.0f,m.translation.x,m.translation.y,m.translation.z,1.0f
+   };
+   glLoadMatrixf(cam_obs->view_matrix.elements.data());glMultMatrixf(model_col_major.data());
+   glBegin(GL_TRIANGLES);
+   for(std::size_t i=0;i<obj.triangles.size();++i){
+    const auto& vertex=obj.triangles[i];const auto& color=vertex_colors[i];
+    glTexCoord2f(vertex.u,vertex.v);
+    // Both RGB and alpha carry source bytes/255 into the compatibility attribute.
+    // The fragment shader alone applies GS MODULATE and the alpha128 curve.
+    glColor4f(color[0]/255.0f,color[1]/255.0f,color[2]/255.0f,color[3]/255.0f);
+    glVertex3f(vertex.position.x,vertex.position.y,vertex.position.z);
+   }
+   glEnd();
+   if(glGetError()!=GL_NO_ERROR){failure.operation="Armory lit native triangle submission failed";return false;}
+   display->record_gl_draw();stats.submitted_triangles+=obj.triangles.size()/3;
+   return true;
+  }
+
   std::vector<RetailRendererAffine> palette;
   if(!obj.bone_frames.empty()){
    palette.reserve(obj.bone_frames.size());
@@ -2243,8 +2474,8 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
   }
   ++stats.visible_objects;
 
-  bool is_alpha=obj.alpha_blended;
-  if(!is_alpha&&!obj.material.empty()&&materials!=nullptr){
+  bool is_alpha=!obj.armory_lit&&obj.alpha_blended;
+  if(!obj.armory_lit&&!is_alpha&&!obj.material.empty()&&materials!=nullptr){
    RetailRendererMaterialFailure mf;
    if(const auto mo=materials->observe(obj.material,mf);mo&&mo->color.a<255u)is_alpha=true;
   }

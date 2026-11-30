@@ -57,6 +57,7 @@ struct NativeRetailWorldGpuResources final : video::NativeMovieGpuRetirementTask
     std::uint64_t destination{};
     const std::thread::id thread{std::this_thread::get_id()};
     std::vector<RetailWorldGpuTextureEntry> textures;
+    std::shared_ptr<NativeRetailWorldGpuProgramResource> lit_program;
     bool deletion_unknown{false};
     bool needs_finish{true};
     bool current() const noexcept {
@@ -66,10 +67,16 @@ struct NativeRetailWorldGpuResources final : video::NativeMovieGpuRetirementTask
     video::MovieFenceResult clean() noexcept {
         using namespace video;
         if(deletion_unknown)return {MovieFenceState::failed,MovieGpuError::stale_resource};
-        if(textures.empty()&&!needs_finish)return {MovieFenceState::complete,MovieGpuError::none};
+        if(textures.empty()&&!lit_program&&!needs_finish)return {MovieFenceState::complete,MovieGpuError::none};
         if(!current())return {MovieFenceState::pending,MovieGpuError::pending};
 #ifdef _WIN32
         if(glGetError()!=GL_NO_ERROR)return {MovieFenceState::failed,MovieGpuError::present_failed};
+        if(lit_program){
+            if(!lit_program->release_on_current_context()){
+                deletion_unknown=true;return {MovieFenceState::failed,MovieGpuError::stale_resource};
+            }
+            lit_program.reset();
+        }
         while(!textures.empty()){
             auto& entry=textures.back();
             if(entry.gl_texture_id){
@@ -110,6 +117,19 @@ NativeRetailWorld::~NativeRetailWorld() { release_gpu_resources();gpu_registrati
 const std::vector<RetailWorldGpuTextureEntry>& NativeRetailWorld::gpu_texture_cache() const noexcept {
     static const std::vector<RetailWorldGpuTextureEntry> empty;
     return gpu_?gpu_->textures:empty;
+}
+std::shared_ptr<NativeRetailWorldGpuProgramResource> NativeRetailWorld::gpu_lit_program(RetailRendererWorldFailure& f) const noexcept {
+    if(!gpu_display(f))return {};
+    return gpu_->lit_program;
+}
+bool NativeRetailWorld::retain_gpu_lit_program(std::shared_ptr<NativeRetailWorldGpuProgramResource> program,
+    RetailRendererWorldFailure& f) noexcept {
+    if(!gpu_display(f))return false;
+    if(!program){f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 native shader owner is required";return false;}
+    if(gpu_->lit_program&&gpu_->lit_program!=program){
+        f.kind=RetailRendererWorldError::foreign_owner;f.operation="0412 native shader owner cannot replace retained program";return false;
+    }
+    gpu_->lit_program=std::move(program);return true;
 }
 bool NativeRetailWorld::bind_gpu_resources(std::shared_ptr<NativeProductionDisplayService> display,
     std::shared_ptr<video::NativeMovieGpuRetirementOwner> retirement,RetailRendererWorldFailure& f) noexcept {
@@ -398,7 +418,11 @@ void NativeRetailWorld::clear_bsp_sectors() noexcept {
 
 bool NativeRetailWorld::add_light(RetailWorldLight light, RetailRendererWorldFailure& f) noexcept {
     if(!access_world(f))return false;
-    if ((light.type!=RetailWorldLightType::ambient&&light.type!=RetailWorldLightType::directional)||light.id == 0 ||
+    if(light.type!=RetailWorldLightType::ambient&&light.type!=RetailWorldLightType::directional){
+        f.kind=RetailRendererWorldError::invalid_handle;
+        f.operation="0412 point or unknown light type unsupported";return false;
+    }
+    if (light.id == 0 ||
         !std::isfinite(light.color[0]) || !std::isfinite(light.color[1]) || !std::isfinite(light.color[2]) ||
         light.color[0] < 0.0f || light.color[1] < 0.0f || light.color[2] < 0.0f) {
         f.kind = RetailRendererWorldError::invalid_handle;

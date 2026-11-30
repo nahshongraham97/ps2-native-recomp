@@ -143,13 +143,18 @@ def main():
         need(re.fullmatch(r"test_[A-Za-z0-9_]+", family["target"]), "bounded component target only")
         allowed = {
             "test_native_retail_ssf_animation": ("tests/test_retail_ssf_animation.cpp", [["{original_volume}"], ["{original_volume}", "--unit-only"]]),
-            "test_native_retail_ssf_native_geometry": ("tests/test_retail_ssf_native_geometry.cpp", [["{original_volume}", "{output}"], ["{original_volume}", "{output}", "--combined-only"]]),
+            "test_native_retail_ssf_native_geometry": ("tests/test_retail_ssf_native_geometry.cpp", [["{original_volume}", "{output}"], ["{original_volume}", "{output}", "--combined-only"], ["{original_volume}", "{output}", "--armory-lit-only"]]),
             "test_native_retail_mka_interpolation": ("tests/test_retail_mka_interpolation.cpp", [[]]),
             "test_native_retail_mka_binding": ("tests/test_retail_mka_binding.cpp", [[]]),
             "test_native_retail_mka_selectors": ("tests/test_retail_mka_selectors.cpp", [[]]),
         }
         need(family["target"] in allowed and family["fixture"] == allowed[family["target"]][0] and family["argv"] in allowed[family["target"]][1],
              "only inspected animation/GPU fixture argv; all generated fixture files receive D: output")
+        if "--armory-lit-only" in family["argv"]:
+            need((family["ready_marker"], family["positive_assertion"]) in {
+                ("SSF_ARMORY_LIGHT_INPUT_READY", "SSF_ARMORY_LIT_GPU_PASS"),
+                ("SSF_ARMORY_LIT_GPU_READY", "SSF_ARMORY_LIT_GPU_PASS"),
+            }, "only inspected Armory lighting readiness/positive marker tuples")
         fixture_text = fixture.read_text(encoding="utf-8")
         need(family["ready_marker"] in fixture_text and family["positive_assertion"] in fixture_text,
              "positive/readiness markers present in original immutable fixture")

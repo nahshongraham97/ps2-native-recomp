@@ -1,0 +1,9 @@
+{
+  "status": "PRECOMPILE_DRIVER_ASSERTION_FAILED",
+  "reason": "First draft incorrectly looked for GP in a PT_MIPS_REGINFO program header; this ELF supplies .reginfo as a section. Assertion stopped before any compiler invocation.",
+  "stderr": "AssertionError: ('GP not independently joined', None)",
+  "command": ["wsl", "-d", "MKAR-Decomp", "--", "bash", "-lc", "source /opt/mkar-decomp/toolchain/env.sh; export PYTHONDONTWRITEBYTECODE=1 TMPDIR=/mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01; python /mnt/d/Codex/work/mkar-skinned-light-proof/compiler-light-01/run_matrix.py"],
+  "failed_source": "../run_matrix.failed-gp.py",
+  "compiler_invocations": 0,
+  "correction": "Next fresh run reads GP from the ELF .reginfo section at byte20 and keeps its exact section file offset/hash. Prior failed directory preserved."
+}

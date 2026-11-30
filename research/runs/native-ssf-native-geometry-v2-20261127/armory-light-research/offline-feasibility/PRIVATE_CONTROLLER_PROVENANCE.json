@@ -1,0 +1,24 @@
+{
+  "schema": "mkar.offline-reference-private-controller-provenance.v1",
+  "private_controller": {
+    "path": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\try_existing_vu_reference.py",
+    "sha256": "36037bcd3ec02d4ead2fabcf4d9134d8298bc0f14d3a3d0fef90c90d3300dd33",
+    "bytes": 6280
+  },
+  "private_authored_harness": {
+    "path": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\try_reference.cpp",
+    "sha256": "eaa6a0b260e71c5c8c693b9275297c6dcc0801d35f6a5ddd1c8aac78053a8966",
+    "bytes": 1072
+  },
+  "reason_not_copied": "Exact private controller/harness embed original operand literals. Keep private; published receipts/logs pin the refusal without payload words.",
+  "private_constructed_input": {
+    "path": "D:\\Codex\\work\\mkar-material-pass-proof\\asset-pipeline\\offline-vu-feasibility-02\\known-light-inputs.bin",
+    "sha256": "90f7cc6237fbc6c18b883dacfbdb9048ba313a92082ca210e4da65166b10ec76",
+    "bytes": 16384
+  },
+  "input_scope": "Partial constructed light slots only; other memory zero; full vertex/packet invocation ABI unbound.",
+  "completed_original_instruction_pairs": 0,
+  "completed_lighting_vectors": 0,
+  "production_interpreter_added": false,
+  "oracle_process_runs": 0
+}
