@@ -1008,7 +1008,7 @@
       "GP-5AF8 is FOGCOL, not ALPHA.",
       "Initial microprogram table values are not draw-selection evidence."
     ],
-    "next": "Publish this bounded unskinned Armory5818D0 component checkpoint on both main branches. Remaining source dependencies: retail light/raster producers, active UV ownership, excluded materials/skinned paths and gameplay integration. Full acceptance stays OPEN.",
+    "next": "The unskinned Armory5818D0 component is verified and its implementation is published on main. Next lighting work must first prove actual retail light/raster producers, active UV ownership and excluded material/skinned paths. Diagnostic rendering and ledger20/2/236 remain unchanged; original VU equivalence and whole-game acceptance remain OPEN.",
     "prototype_evidence_refresh": {
       "reason": "Current dependency/source pins and same two admitted prototype regressions; no new transform.",
       "verification": {
@@ -1621,6 +1621,12 @@
       "runtime_source_plants": 45,
       "fixture_mutations": 0,
       "scope": "Earlier retained animation capabilities plus material-field layout. NOT the requested retail-lit lighting/normal/modulation/pass/GL-reset defects."
+    },
+    "implementation_publication": {
+      "commit": "e52d027f315206c31baa6f49ca823aa1b8750de0",
+      "branch": "main",
+      "source_identity": "all-02/SOURCE_FILES.json plus Git blob join at final publication",
+      "scope": "Bounded component only; no new credit"
     }
   }
 }

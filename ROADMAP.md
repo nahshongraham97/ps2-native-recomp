@@ -218,4 +218,4 @@ errors and repeated entry/exit, with no forbidden execution or memory path.
 Verification uses only the authorized isolated headless route, with no visible
 window or audio and no writes to the persistent card. Do not request an owner launch.
 
-**Current material/light slice (2026-11-30):** Close the verified unskinned Armory5818D0 component checkpoint by syncing evidence and publishing both main branches. Next source dependencies are actual retail light/raster producers, active UV ownership and excluded material/skinned paths; none is admitted by the component test. Preserve the diagnostic policy, oracle and ledger20/2/236; whole-game acceptance remains OPEN.
+**Current material/light slice (2026-11-30):** The unskinned Armory5818D0 component is verified and its implementation is published on main. Next lighting work must first prove actual retail light/raster producers, active UV ownership and excluded material/skinned paths. Diagnostic rendering and ledger20/2/236 remain unchanged; original VU equivalence and whole-game acceptance remain OPEN.

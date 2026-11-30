@@ -10,7 +10,7 @@ each deliverable's verified component progress and whole-game acceptance state;
 
 **Historical Phase 5S.9 result, superseded as the active stop decision by owner Phase6 N1–N7:** The previous transformer measured zero whole-function passes in the frozen 30-leaf capability sample. The owner authorized the bounded memory/ABI redesign; its measured checkpoint and remaining gates are below. The original 17 admitted functions have zero leaves. Separate E1 admission of heap-close 001A3C40 makes the current roster 18 and supports one Stage A ABI function with 189 bounded comparisons; Stage B and production callers remain OPEN. Full 17/30 tables, failures, ownership/ABI evidence and publication status are in [the existing fork record](https://github.com/nahshongraham97/ps2-native-recomp/blob/8e3e2a8675500620030bfacd5d5920b6cf38c5d6/research/runs/renderer-scope.json), section native_phase6_leaf_slice. Transformed/native credit remains 2/238; protected inputs, handwritten setters and the admission/credit rules are unchanged.
 
-**Exact resume:** Close the verified unskinned Armory5818D0 component checkpoint by syncing evidence and publishing both main branches. Next source dependencies are actual retail light/raster producers, active UV ownership and excluded material/skinned paths; none is admitted by the component test. Preserve the diagnostic policy, oracle and ledger20/2/236; whole-game acceptance remains OPEN.
+**Exact resume:** The unskinned Armory5818D0 component is verified and its implementation is published on main. Next lighting work must first prove actual retail light/raster producers, active UV ownership and excluded material/skinned paths. Diagnostic rendering and ledger20/2/236 remain unchanged; original VU equivalence and whole-game acceptance remain OPEN.
 
 **Animation format rule:** Keep outer SSF section type, inner SEC class and named resource type as separate namespaces. Art resource type3 is texture/sprite data; the authenticated animation entries here are SEC class3/type5 MKA v0B. Prove the bounded record, payload version and original consumer before decoding. A nearby address, readable name, signature scan, plausible output or manually posed model is not an animation join. The disproved 1b44xx texture anchor and earlier fixture-failure plants remain invalidated history.
 
@@ -27,7 +27,7 @@ R192 supplies gameplay and telemetry evidence. The November 10 playable mileston
 
 ![Porting Progress](progress.svg)
 
-**Verified Fork Commit**: [`2e32b1b2`](https://github.com/nahshongraham97/ps2-native-recomp/commit/2e32b1b29252706879991a020b4b4dbb4656e20e) (source and evidence checkpoint)
+**Verified Fork Commit**: [`e52d027f`](https://github.com/nahshongraham97/ps2-native-recomp/commit/e52d027f315206c31baa6f49ca823aa1b8750de0) (source and evidence checkpoint)
 
 ### Tier 1 · Catalogued & Classified (`research/ledger/functions.csv`)
 - Bounded ownership of 15,669 callable entries · verified-renderware 8, verified-game 12, verified-other-library 0, inferred-renderware 140, inferred-game 130, inferred-other 0, unresolved 15,379.
