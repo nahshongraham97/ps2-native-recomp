@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "address": "0013c200",
+      "bytes": "5a00043c",
+      "instruction": "lui a0,0x5a",
+      "comment": null
+    },
+    {
+      "address": "0013c204",
+      "bytes": "149f8527",
+      "instruction": "addiu a1,gp,-0x60ec",
+      "comment": null
+    },
+    {
+      "address": "0013c208",
+      "bytes": "30048424",
+      "instruction": "addiu a0,a0,0x430",
+      "comment": null
+    },
+    {
+      "address": "0013c20c",
+      "bytes": "50a00408",
+      "instruction": "j 0x00128140",
+      "comment": null
+    },
+    {
+      "address": "0013c210",
+      "bytes": "2d300000",
+      "instruction": "_move a2,zero",
+      "comment": null
+    }
+  ],
+  "offset": 0,
+  "limit": 2000,
+  "total": 5,
+  "has_more": false
+}

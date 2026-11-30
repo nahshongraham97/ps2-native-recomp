@@ -1,0 +1,86 @@
+{
+  "status": "EXISTING_TOOL_AND_SCRATCH_AVAILABILITY_RECORDED",
+  "tools": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\mkoasm",
+      "exists": true,
+      "head": "0d9425b16be54e5db72551a491023823a9bddd1c",
+      "origin": "https://github.com/nahshongraham97/mkoasm.git",
+      "tracked_state": "",
+      "role": "Existing read-only tool/reference; availability is not format/behavior verification"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\SSFExplorer",
+      "exists": true,
+      "head": "aaae3f89336f8eed4fe2493fae4c087bb25356ae",
+      "origin": "https://github.com/nahshongraham97/SSFExplorer.git",
+      "tracked_state": "",
+      "role": "Existing read-only tool/reference; availability is not format/behavior verification"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ps2-re-tools",
+      "exists": true,
+      "head": "15ae2b2683a5f559e8459e6aa5ff63e2d8a62dc3",
+      "origin": "https://github.com/glampert/ps2-re-tools.git",
+      "tracked_state": "",
+      "role": "Existing read-only tool/reference; availability is not format/behavior verification"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\ccc",
+      "exists": true,
+      "head": "359f25a77819099db4ee37ceccf584aeeccd93a5",
+      "origin": "https://github.com/chaoticgd/ccc.git",
+      "tracked_state": "",
+      "role": "Existing read-only tool/reference; availability is not format/behavior verification"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\CodeMatcher",
+      "exists": true,
+      "head": "27f06525e4f9cb79179b9ca37fabe3dcd0b73c97",
+      "origin": "https://github.com/felinis/CodeMatcher.git",
+      "tracked_state": "",
+      "role": "Existing read-only tool/reference; availability is not format/behavior verification"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\forks\\MK-3D-Era-Decompilation",
+      "exists": true,
+      "head": "9a84fe40c2c4dff65696218cfbb9c9094ca5dea3",
+      "origin": "https://github.com/nahshongraham97/MK-3D-Era-Decompilation.git",
+      "tracked_state": "",
+      "role": "Existing read-only tool/reference; availability is not format/behavior verification"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\decomp-kit",
+      "exists": true,
+      "head": "3ae9a231d887f187617e25756c7fa866703fa5a1",
+      "origin": "https://github.com/kira-502/decomp-kit.git",
+      "tracked_state": "",
+      "role": "Existing read-only tool/reference; availability is not format/behavior verification"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\librw",
+      "exists": true,
+      "head": "18532c2e13efbc1aa43f0b00b4459831f9414de0",
+      "origin": "https://github.com/aap/librw.git",
+      "tracked_state": "D  .appveyor.yml\nD  .github/workflows/build.yml\nD  .gitignore\nD  .travis.yml\nD  ARCHITECTURE.MD\nD  CMakeLists.txt\nD  Dockerfile\nD  LICENSE\nD  README.cmake\nD  README.md\nD  TODO\nD  args.h\nD  cmake/FindSDL2.cmake\nD  cmake/librw-config.cmake.in\nD  cmake/nx/NXFunctions.cmake\nD  cmake/ps2/PS2Functions.cmake\nD  cmake/ps2/cmaketoolchain/CMakeDSMCompiler.cmake.in\nD  cmake/ps2/cmaketoolchain/CMakeDSMInformation.cmake\nD  cmake/ps2/cmaketoolchain/CMakeDetermineDSMCompiler.cmake\nD  cmake/ps2/cmaketoolchain/CMakeTestDSMCompiler.cmake\nD  cmake/ps2/cmaketoolchain/Platform/PlayStation2.cmake\nD  cmake/ps2/cmaketoolchain/conanfile.py\nD  cmake/ps2/cmaketoolchain/toolchain_ps2_ee.cmake\nD  docker_rebuild_ps2.sh\nD  premake-vs2019.cmd\nD  premake5.exe\nD  premake5.lua\nD  rw.h\nD  skeleton/CMakeLists.txt\nD  skeleton/camera.cpp\nD  skeleton/camera.h\nD  skeleton/glfw.cpp\nD  skeleton/imgui/ImGuizmo.cpp\nD  skeleton/imgui/ImGuizmo.h\nD  skeleton/imgui/LICENSE_imgui.txt\nD  skeleton/imgui/LICENSE_imguizmo.txt\nD  skeleton/imgui/imconfig.h\nD  skeleton/imgui/imgui.cpp\nD  skeleton/imgui/imgui.h\nD  skeleton/imgui/imgui_demo.cpp\nD  skeleton/imgui/imgui_draw.cpp\nD  skeleton/imgui/imgui_impl_rw.cpp\nD  skeleton/imgui/imgui_impl_rw.h\nD  skeleton/imgui/imgui_internal.h\nD  skeleton/imgui/imgui_tables.cpp\nD  skeleton/imgui/imgui_widgets.cpp\nD  skeleton/imgui/imstb_rectpack.h\nD  skeleton/imgui/imstb_textedit.h\nD  skeleton/imgui/imstb_truetype.h\nD  skeleton/ps2.cpp\nD  skeleton/sdl2.cpp\nD  skeleton/sdl3.cpp\nD  skeleton/skeleton.cpp\nD  skeleton/skeleton.h\nD  skeleton/win.cpp\nD  src/CMakeLists.txt\nD  src/anim.cpp\nD  src/base.cpp\nD  src/base.err\nD  src/bmp.cpp\nD  src/camera.cpp\nD  src/charset.cpp\nD  src/clump.cpp\nD  src/d3d/d3d.cpp\nD  src/d3d/d3d8.cpp\nD  src/d3d/d3d8matfx.cpp\nD  src/d3d/d3d8render.cpp\nD  src/d3d/d3d8skin.cpp\nD  src/d3d/d3d9.cpp\nD  src/d3d/d3d9matfx.cpp\nD  src/d3d/d3d9render.cpp\nD  src/d3d/d3d9skin.cpp\nD  src/d3d/d3ddevice.cpp\nD  src/d3d/d3dimmed.cpp\nD  src/d3d/d3drender.cpp\nD  src/d3d/rwd3d.h\nD  src/d3d/rwd3d8.h\nD  src/d3d/rwd3d9.h\nD  src/d3d/rwd3dimpl.h\nD  src/d3d/rwxbox.h\nD  src/d3d/rwxboximpl.h\nD  src/d3d/shaders/default_PS.h\nD  src/d3d/shaders/default_PS.hlsl\nD  src/d3d/shaders/default_VS.hlsl\nD  src/d3d/shaders/default_all_VS.h\nD  src/d3d/shaders/default_amb_VS.h\nD  src/d3d/shaders/default_amb_dir_VS.h\nD  src/d3d/shaders/default_tex_PS.h\nD  src/d3d/shaders/im2d_PS.h\nD  src/d3d/shaders/im2d_PS.hlsl\nD  src/d3d/shaders/im2d_VS.h\nD  src/d3d/shaders/im2d_VS.hlsl\nD  src/d3d/shaders/im2d_tex_PS.h\nD  src/d3d/shaders/lighting.h\nD  src/d3d/shaders/make_default.cmd\nD  src/d3d/shaders/make_matfx.cmd\nD  src/d3d/shaders/make_skin.cmd\nD  src/d3d/shaders/matfx_env_PS.h\nD  src/d3d/shaders/matfx_env_PS.hlsl\nD  src/d3d/shaders/matfx_env_VS.hlsl\nD  src/d3d/shaders/matfx_env_all_VS.h\nD  src/d3d/shaders/matfx_env_amb_VS.h\nD  src/d3d/shaders/matfx_env_amb_dir_VS.h\nD  src/d3d/shaders/matfx_env_tex_PS.h\nD  src/d3d/shaders/skin_VS.hlsl\nD  src/d3d/shaders/skin_all_VS.h\nD  src/d3d/shaders/skin_amb_VS.h\nD  src/d3d/shaders/skin_amb_dir_VS.h\nD  src/d3d/shaders/standardConstants.h\nD  src/d3d/xbox.cpp\nD  src/d3d/xboxmatfx.cpp\nD  src/d3d/xboxskin.cpp\nD  src/d3d/xboxvfmt.cpp\nD  src/engine.cpp\nD  src/error.cpp\nD  src/frame.cpp\nD  src/geometry.cpp\nD  src/geoplg.cpp\nD  src/gl/gl3.cpp\nD  src/gl/gl3device.cpp\nD  src/gl/gl3immed.cpp\nD  src/gl/gl3matfx.cpp\nD  src/gl/gl3pipe.cpp\nD  src/gl/gl3raster.cpp\nD  src/gl/gl3render.cpp\nD  src/gl/gl3shader.cpp\nD  src/gl/gl3skin.cpp\nD  src/gl/glad/glad.c\nD  src/gl/glad/glad.h\nD  src/gl/glad/khrplatform.h\nD  src/gl/rwgl3.h\nD  src/gl/rwgl3impl.h\nD  src/gl/rwgl3plg.h\nD  src/gl/rwgl3shader.h\nD  src/gl/rwwdgl.h\nD  src/gl/shaders/Makefile\nD  src/gl/shaders/default.vert\nD  src/gl/shaders/default_vs_gl.inc\nD  src/gl/shaders/header.frag\nD  src/gl/shaders/header.vert\nD  src/gl/shaders/header_fs.inc\nD  src/gl/shaders/header_vs.inc\nD  src/gl/shaders/im2d.vert\nD  src/gl/shaders/im2d_gl.inc\nD  src/gl/shaders/im3d.vert\nD  src/gl/shaders/im3d_gl.inc\nD  src/gl/shaders/matfx_env.frag\nD  src/gl/shaders/matfx_env.vert\nD  src/gl/shaders/matfx_gl.inc\nD  src/gl/shaders/simple.frag\nD  src/gl/shaders/simple_fs_gl.inc\nD  src/gl/shaders/skin.vert\nD  src/gl/shaders/skin_gl.inc\nD  src/gl/wdgl.cpp\nD  src/hanim.cpp\nD  src/image.cpp\nD  src/light.cpp\nD  src/lodepng/lodepng.cpp\nD  src/lodepng/lodepng.h\nD  src/matfx.cpp\nD  src/pipeline.cpp\nD  src/plg.cpp\nD  src/png.cpp\nD  src/prim.cpp\nD  src/ps2/pds.cpp\nD  src/ps2/ps2.cpp\nD  src/ps2/ps2device.cpp\nD  src/ps2/ps2file.cpp\nD  src/ps2/ps2file.h\nD  src/ps2/ps2immed.cpp\nD  src/ps2/ps2matfx.cpp\nD  src/ps2/ps2raster.cpp\nD  src/ps2/ps2render.cpp\nD  src/ps2/ps2skin.cpp\nD  src/ps2/ps2types.h\nD  src/ps2/rwgs.h\nD  src/ps2/rwps2.h\nD  src/ps2/rwps2impl.h\nD  src/ps2/rwps2plg.h\nD  src/ps2/vu1/LLclip.vu\nD  src/ps2/vu1/LSclip.vu\nD  src/ps2/vu1/PointCull.vu\nD  src/ps2/vu1/TLclip.vu\nD  src/ps2/vu1/TSclip.vu\nD  src/ps2/vu1/clipline.vu\nD  src/ps2/vu1/cliptri.vu\nD  src/ps2/vu1/defaultPipe.dsm\nD  src/ps2/vu1/default_clipproc.vu\nD  src/ps2/vu1/default_proc.vu\nD  src/ps2/vu1/defines.inc\nD  src/ps2/vu1/im2d.dsm\nD  src/ps2/vu1/im3d.dsm\nD  src/ps2/vu1/lighting.vu\nD  src/raster.cpp\nD  src/render.cpp\nD  src/rwanim.h\nD  src/rwbase.h\nD  src/rwcharset.h\nD  src/rwengine.h\nD  src/rwerror.h\nD  src/rwobjects.h\nD  src/rwpipeline.h\nD  src/rwplg.h\nD  src/rwplugins.h\nD  src/rwrender.h\nD  src/rwuserdata.h\nD  src/skin.cpp\nD  src/texture.cpp\nD  src/tga.cpp\nD  src/tristrip.cpp\nD  src/userdata.cpp\nD  src/uvanim.cpp\nD  src/vgafont.inc\nD  src/world.cpp\nD  tools/CMakeLists.txt\nD  tools/camera/CMakeLists.txt\nD  tools/camera/camexamp.cpp\nD  tools/camera/camexamp.h\nD  tools/camera/files/clump.dff\nD  tools/camera/files/clump/shinarm.png\nD  tools/camera/files/clump/shinbody.png\nD  tools/camera/files/clump/shinface.png\nD  tools/camera/files/clump/shinleg.png\nD  tools/camera/main.cpp\nD  tools/camera/viewer.cpp\nD  tools/camera/viewer.h\nD  tools/clumpview/Makefile\nD  tools/clumpview/main.cpp\nD  tools/demoreel/CMakeLists.txt\nD  tools/demoreel/Makefile\nD  tools/demoreel/demoreel.h\nD  tools/demoreel/main.cpp\nD  tools/demoreel/proctex.cpp\nD  tools/demoreel/scene_knot.cpp\nD  tools/demoreel/scene_particles.cpp\nD  tools/demoreel/scene_tunnel.cpp\nD  tools/dumprwtree/CMakeLists.txt\nD  tools/dumprwtree/dumprwtree.cpp\nD  tools/freesce/ee-ar\nD  tools/freesce/ee-g++\nD  tools/freesce/ee-gcc\nD  tools/hopalong/main.cpp\nD  tools/hopalong/particle.inc\nD  tools/hopalong/particle.png\nD  tools/hopalong/vfs.cpp\nD  tools/hopalong/vfs.h\nD  tools/im2d/CMakeLists.txt\nD  tools/im2d/files/whiteash.png\nD  tools/im2d/im2d.cpp\nD  tools/im2d/im2d.h\nD  tools/im2d/linelist.cpp\nD  tools/im2d/main.cpp\nD  tools/im2d/polyline.cpp\nD  tools/im2d/trifan.cpp\nD  tools/im2d/trilist.cpp\nD  tools/im2d/tristrip.cpp\nD  tools/im3d/CMakeLists.txt\nD  tools/im3d/files/whiteash.png\nD  tools/im3d/im3d.cpp\nD  tools/im3d/im3d.h\nD  tools/im3d/linelist.cpp\nD  tools/im3d/main.cpp\nD  tools/im3d/polyline.cpp\nD  tools/im3d/trifan.cpp\nD  tools/im3d/trilist.cpp\nD  tools/im3d/tristrip.cpp\nD  tools/imguitest/CMakeLists.txt\nD  tools/imguitest/main.cpp\nD  tools/lights/CMakeLists.txt\nD  tools/lights/checker.dff\nD  tools/lights/lights.cpp\nD  tools/lights/lights.h\nD  tools/lights/main.cpp\nD  tools/lights/main.h\nD  tools/playground/CMakeLists.txt\nD  tools/playground/camera.cpp\nD  tools/playground/camera.h\nD  tools/playground/files/Bm437_IBM_BIOS.FON\nD  tools/playground/files/Bm437_IBM_BIOS.tga\nD  tools/playground/files/Bm437_IBM_VGA8.FON\nD  tools/playground/files/Bm437_IBM_VGA8.tga\nD  tools/playground/files/foobar.tga\nD  tools/playground/files/maze.tga\nD  tools/playground/files/teapot.dff\nD  tools/playground/font.cpp\nD  tools/playground/main.cpp\nD  tools/playground/ras_test.cpp\nD  tools/playground/splines.cpp\nD  tools/playground/tl_tests.cpp\nD  tools/ps2test/CMakeLists.txt\nD  tools/ps2test/gs.h\nD  tools/ps2test/main.cpp\nD  tools/ps2test/mem.h\nD  tools/ps2test/ps2.h\nD  tools/ps2test/vu/defaultpipe.dsm\nD  tools/ps2test/vu/light.vu\nD  tools/ps2test/vu/setup_persp.vu\nD  tools/ps2test/vu/skinpipe.dsm\nD  tools/ska2anm/CMakeLists.txt\nD  tools/ska2anm/ska2anm.cpp\nD  tools/subrast/CMakeLists.txt\nD  tools/subrast/files/clump.dff\nD  tools/subrast/files/textures/whiteash.png\nD  tools/subrast/main.cpp\nD  tools/subrast/subrast.cpp\nD  tools/subrast/subrast.h",
+      "role": "Existing read-only tool/reference; availability is not format/behavior verification"
+    }
+  ],
+  "wsl_light_scratch": "/opt/mkar-decomp/material-light-match\n/opt/mkar-decomp/skin-light-match\n/opt/mkar-decomp/skin-light-match/skin_light_3.0.1b205-051227_O4.o\n/opt/mkar-decomp/skin-light-match/skin_light_3.0.1b198-051011_O4.o\n/opt/mkar-decomp/skin-light-match/skin_light_3.0.1b205-051227_O3.o\n/opt/mkar-decomp/skin-light-match/skin_light_3.0.1b210-060308_O4.o\n/opt/mkar-decomp/skin-light-match/skin_light_3.0.1b210-060308_O3.o\n/opt/mkar-decomp/skin-light-match/skin_light_wrappers.c\n/opt/mkar-decomp/skin-light-match/skin_light_3.0.1b198-051011_O3.o\n",
+  "windows_selected_work_roots": [
+    "D:\\Codex\\work\\mkar-armory-light-proof",
+    "D:\\Codex\\work\\mkar-material-light-20261130",
+    "D:\\Codex\\work\\mkar-material-pass-proof",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130",
+    "D:\\Codex\\work\\mkar-skinned-light-proof"
+  ],
+  "forks_selected_directories": [
+    "ccc",
+    "CodeMatcher",
+    "mkoasm",
+    "ps2-re-tools",
+    "SSFExplorer"
+  ],
+  "canonical_tracked_source_edits": 0,
+  "scope": "Read-only bounded inventory; legacy sources remain unverified until selected code/data are joined."
+}

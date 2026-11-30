@@ -1,0 +1,98 @@
+{
+  "items": [
+    {
+      "address": "00333c10",
+      "bytes": "2b180400",
+      "instruction": "sltu v1,zero,a0",
+      "comment": null
+    },
+    {
+      "address": "00333c14",
+      "bytes": "04006014",
+      "instruction": "bne v1,zero,0x00333c28",
+      "comment": null
+    },
+    {
+      "address": "00333c18",
+      "bytes": "6ca583af",
+      "instruction": "_sw v1,-0x5a94(gp)",
+      "comment": null
+    },
+    {
+      "address": "00333c1c",
+      "bytes": "70a5838f",
+      "instruction": "lw v1,-0x5a90(gp)",
+      "comment": null
+    },
+    {
+      "address": "00333c20",
+      "bytes": "05006050",
+      "instruction": "beql v1,zero,0x00333c38",
+      "comment": null
+    },
+    {
+      "address": "00333c24",
+      "bytes": "e88384df",
+      "instruction": "_ld a0,-0x7c18(gp)",
+      "comment": null
+    },
+    {
+      "address": "00333c28",
+      "bytes": "e88383df",
+      "instruction": "ld v1,-0x7c18(gp)",
+      "comment": null
+    },
+    {
+      "address": "00333c2c",
+      "bytes": "40006334",
+      "instruction": "ori v1,v1,0x40",
+      "comment": null
+    },
+    {
+      "address": "00333c30",
+      "bytes": "04000010",
+      "instruction": "b 0x00333c44",
+      "comment": null
+    },
+    {
+      "address": "00333c34",
+      "bytes": "e88383ff",
+      "instruction": "_sd v1,-0x7c18(gp)",
+      "comment": null
+    },
+    {
+      "address": "00333c38",
+      "bytes": "bfff0324",
+      "instruction": "li v1,-0x41",
+      "comment": null
+    },
+    {
+      "address": "00333c3c",
+      "bytes": "24188300",
+      "instruction": "and v1,a0,v1",
+      "comment": null
+    },
+    {
+      "address": "00333c40",
+      "bytes": "e88383ff",
+      "instruction": "sd v1,-0x7c18(gp)",
+      "comment": null
+    },
+    {
+      "address": "00333c44",
+      "bytes": "0800e003",
+      "instruction": "jr ra",
+      "comment": null
+    },
+    {
+      "address": "00333c48",
+      "bytes": "00000000",
+      "instruction": "_nop",
+      "comment": null
+    }
+  ],
+  "offset": 0,
+  "limit": 2000,
+  "total": 15,
+  "has_more": false
+}

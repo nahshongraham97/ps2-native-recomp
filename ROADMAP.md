@@ -218,4 +218,4 @@ errors and repeated entry/exit, with no forbidden execution or memory path.
 Verification uses only the authorized isolated headless route, with no visible
 window or audio and no writes to the persistent card. Do not request an owner launch.
 
-**Current material/light slice (2026-11-30):** The unskinned Armory5818D0 component is verified and its implementation is published on main. Next lighting work must first prove actual retail light/raster producers, active UV ownership and excluded material/skinned paths. Diagnostic rendering and ledger20/2/236 remain unchanged; original VU equivalence and whole-game acceptance remain OPEN.
+**Current material/light slice (2026-11-30):** Source identity for retail light/raster producers is verified as research:44light bodies/4,085words and10raster metadata bodies/1,905words, with explicit gaps. Verify this checkpoint published on both main branches before dependent work; then recover actual ArmoryMKO values using existing tools and prove producers before native binding. No new credit; ledger20/2/236 and whole-game OPEN.

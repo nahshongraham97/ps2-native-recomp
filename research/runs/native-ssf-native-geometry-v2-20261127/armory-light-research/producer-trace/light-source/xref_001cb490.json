@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "from": "001274f4",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_00127440",
+        "address": "00127440"
+      }
+    },
+    {
+      "from": "00127924",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_001278d0",
+        "address": "001278d0"
+      }
+    },
+    {
+      "from": "00140bcc",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_001408e0",
+        "address": "001408e0"
+      }
+    },
+    {
+      "from": "00127770",
+      "type": "UNCONDITIONAL_JUMP",
+      "from_function": {
+        "name": "thunk_FUN_001cb490",
+        "address": "00127770"
+      }
+    },
+    {
+      "from": "003fdb04",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_003fd950",
+        "address": "003fd950"
+      }
+    },
+    {
+      "from": "00128310",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_00128140",
+        "address": "00128140"
+      }
+    },
+    {
+      "from": "001283e8",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_00128140",
+        "address": "00128140"
+      }
+    },
+    {
+      "from": "001277d4",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_00127780",
+        "address": "00127780"
+      }
+    }
+  ],
+  "offset": 0,
+  "limit": 100,
+  "total": 8,
+  "has_more": false
+}

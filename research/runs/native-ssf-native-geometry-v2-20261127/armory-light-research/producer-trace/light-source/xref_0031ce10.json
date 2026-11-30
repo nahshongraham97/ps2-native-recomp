@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "from": "00126cd0",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      }
+    },
+    {
+      "from": "002f459c",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_002f4500",
+        "address": "002f4500"
+      }
+    },
+    {
+      "from": "002f4630",
+      "type": "UNCONDITIONAL_CALL",
+      "from_function": {
+        "name": "FUN_002f4500",
+        "address": "002f4500"
+      }
+    }
+  ],
+  "offset": 0,
+  "limit": 100,
+  "total": 3,
+  "has_more": false
+}

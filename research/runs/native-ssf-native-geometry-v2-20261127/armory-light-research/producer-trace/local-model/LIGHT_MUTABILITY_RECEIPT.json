@@ -1,0 +1,66 @@
+{
+  "schema": "mkar.local-model.light-mutability-review.v1",
+  "status": "CURRENT_SOURCE_FACTS_ACCEPTED_INVENTED_UPDATE_CONTRACT_REJECTED_UNRESOLVED_NO_FURTHER_RETRY",
+  "utc": "2026-11-30T19:05:52.268556+00:00",
+  "request_count": 2,
+  "requests": "One focused source question and one specific correction; no overlapping native requests.",
+  "first_review": {
+    "REQUEST.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-01\\REQUEST.json",
+      "sha256": "641fdd31515863f8abda61b7514553c30e726ec3b71179742341a99afb7d5567"
+    },
+    "INPUT_MANIFEST.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-01\\INPUT_MANIFEST.json",
+      "sha256": "8d270c6bb35d68f70906945a602a6aae4b550ef6aeeca159d7fb1ec1d75fa2d4"
+    },
+    "INDEPENDENT_SOURCE_REFERENCE.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-01\\INDEPENDENT_SOURCE_REFERENCE.json",
+      "sha256": "c3b6e0383fe1bfb4b1c81d37f9eff0788047c656e02d4f8de1733ac865686df0"
+    },
+    "INDEPENDENT_CHECK.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-01\\INDEPENDENT_CHECK.json",
+      "sha256": "943c54c6141c4fefcafa23b793a807e3c3469fbc4e11019c41935acebf080bf6"
+    },
+    "STREAM.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-01\\STREAM.txt",
+      "sha256": "fd911edaf418144e8caaf8a82fd2d4f55ef44317a4a15bed91fd7d5e600bab99"
+    },
+    "FINAL.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-01\\FINAL.txt",
+      "sha256": "b99b9d71cc067075876e5ccf8d8c9b79ae650f718f4e7e4c5f6430c2b7caa337"
+    }
+  },
+  "correction": {
+    "REQUEST.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-02\\REQUEST.json",
+      "sha256": "0f7ea9c081bb60e4d0c4b82ef72baeb025ab9559c87ae2d1a889b4ba47491739"
+    },
+    "INDEPENDENT_CHECK.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-02\\INDEPENDENT_CHECK.json",
+      "sha256": "ab6d95afa045d0e93f2132f9f7104532a5827a326962d6e5b541fa479b8f4a71"
+    },
+    "STREAM.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-02\\STREAM.txt",
+      "sha256": "1be8107f613a45da7830cd42b6f4cb23ac8d4a46f62d9b8a6548fe35a73114be"
+    },
+    "FINAL.txt": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-02\\FINAL.txt",
+      "sha256": "09ac6f55b9ee62315a2f9e58657f5aaea096f31466949d80bfd5b020a5b60a0a"
+    },
+    "POST_SERVER_STATE.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\local-model\\light-mutability-review-02\\POST_SERVER_STATE.json",
+      "sha256": "caa6a9d5f04a0e76d765e2474c8d97f6bcf8bbce78b458c70a4e05bad22bbda6"
+    }
+  },
+  "independent_conclusion": "Otherwise-valid repeated add_light ID is rejected without updating the entry; shown API lacks a World-owned update-by-ID boundary.",
+  "completion": {
+    "server_running": true,
+    "model": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+    "status": "idle",
+    "queue": 0,
+    "active_request": null,
+    "mcp_config_unchanged": true,
+    "inputs_unchanged": true
+  },
+  "preservation": "No repo edits, build/runtime/oracle run, reserved-model access, saved inference/config/token/context changes."
+}

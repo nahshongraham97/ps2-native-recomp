@@ -1628,5 +1628,109 @@
       "source_identity": "all-02/SOURCE_FILES.json plus Git blob join at final publication",
       "scope": "Bounded component only; no new credit"
     }
+  },
+  "retail_light_producer_20261130": {
+    "status": "SOURCE_IDENTITY_CHECKPOINT_VERIFIED; NATIVE_PRODUCER_NOT_IMPLEMENTED",
+    "owner_request": {
+      "path": "C:\\Users\\nahsh\\.codex\\attachments\\15bbd06b-dd02-4362-8b4e-282a91d0d140\\Pasted text.txt",
+      "sha256": "de46bda67b0029f5a6db96a0763180058b1d14fc4fc2f37262d257c70766a18d",
+      "bytes": 5121
+    },
+    "start": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\START.json",
+      "sha256": "1272706537b11ab8bf08d35229367d50bb6ee320201c1ac8d778163c609145c6",
+      "bytes": 697
+    },
+    "published_index": {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/producer-trace/INDEX.json",
+      "sha256": "808813d4b58a07b0df27c285e2a0c18231817efd7a2d15206dbc6165bc08696b"
+    },
+    "light": {
+      "bodies": 44,
+      "listed_words": 4085,
+      "omitted_span_words": 11,
+      "missing_listed_delay_slots": 0,
+      "independent_review": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\INDEPENDENT_LIGHT_SOURCE_REVIEW.json",
+        "sha256": "7a1889ba6793edf12eb8304f7825738e86b4902ad2d57da7622490ff4b87bc4c",
+        "bytes": 10222
+      }
+    },
+    "raster": {
+      "metadata_bodies": 10,
+      "listed_words": 1905,
+      "complete_contiguous_listings": 8,
+      "partial_listings": 2,
+      "direct_transfer_targets": 124,
+      "data_ranges": 6,
+      "independent_review": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\INDEPENDENT_RASTER_SOURCE_REVIEW.json",
+        "sha256": "ea9b1a6e6a64aefe585e1d75d7a296631bb7920b46fb0c34eca77a73df4d32fd",
+        "bytes": 407
+      }
+    },
+    "findings": [
+      "Creation clears low two light flags; draw mask activation is separate.",
+      "World ambient/directional attachment prepends, group wrapper registration appends; keep these orders separate.",
+      "Ambient creation may succeed with zero dispatcher return; preserve typed outcome rather than zero-is-failure.",
+      "Armory sceneindex2 armory.mko filename is file-backed; actual light values are runtime resource-owned, never BSS-as-constants.",
+      "Raster state is pass/object/material dependent, not determined by pipelineID alone. Split body and queue/descriptor gaps remain explicit.",
+      "Source depth equality semantics and native comparator/depth mapping require proof; existing TEST GL_LESS is not relabelled as retail."
+    ],
+    "matching": {
+      "status": "NOT_STARTED_FOR_NEW_PRODUCERS",
+      "earlier": "12 helper placement refusals and0/6 uploader matches retained in preceding component evidence; diagnose before new comparisons."
+    },
+    "provenance": {
+      "owner_amendments": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+        "sha256": "3d69ea55c089bb0348cc056cbc4c3755d13da98e4774774999621768f999bfd0",
+        "bytes": 51309
+      },
+      "matching_source_pilot_sha256": "9c6cc4f99c14ecbc8b170ae5059109cae18ea170b1cacbe30bcfa112e0249d62",
+      "matching_source_pilot_text": "The hash-pinned retail executable/data SELECTED for an implementation are its\nauthority; The Xbox image supports read-only library identification and measured PS2/Xbox capability comparisons. The owner decides the route. Xbox-derived algorithms are eligible only for renderer, viewport and HD presentation after comparison. GS packet decoding remains interim. Retail game logic\nuses the existing AOT transformation route or the owner-authorized bounded\nmatching-source/native-data pilot from pinned PS2 retail binaries, with proved\nABI, ownership and differential admission (zero `g_ram`, zero guest registers\n`c.r`, zero `$gp` offsets, zero 32-bit guest vtables). A matching body alone\nadds no Phase5 transformed or native credit;\nhand-written native C++ is restricted to platform boundaries and verified\nruntime services. Installing `ghidra-emotionengine-reloaded` does not make\ndecompiled C byte-exact or establish its ABI/types. For **every transformed or\nplatform-boundary function**, follow these five verification steps in order and record the address/range, input identity,\nsupporting evidence and unresolved behavior in the current work record. Reuse\nvalid existing evidence; keep one compact receipt instead of redundant reviews."
+    },
+    "baseline": {
+      "status": "REUSED_VALID_COMPONENT_EVIDENCE_SOURCE_IDENTICAL",
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\baseline-03\\RESULT.json",
+        "sha256": "2bfd9efc6f374b3ac60f6c40413f0839a8ac557361edef144ec0540e8935f756",
+        "bytes": 86527
+      },
+      "components": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\all-02\\RESULT.json",
+        "sha256": "7ff05b2fae4d0b5b198f0d9733021042dcf354af459dd889a3468dd987090506",
+        "bytes": 12209
+      },
+      "new_runtime_or_test_source_changes": 0,
+      "scope": "No new compiler/native/GPU execution at this source-only checkpoint. Fresh full baseline/gates required after producer implementation."
+    },
+    "protection": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\PROTECTION_RESULT.json",
+      "sha256": "5d9ea521901a845f60d21b11658c748d47aa3154cefd50d42c180af8351e64db",
+      "bytes": 633
+    },
+    "untracked_ownership_script": {
+      "path": "tools/research/prove_executed_library_ownership.py",
+      "sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343",
+      "status": "PRESERVED_UNTRACKED_UNCHANGED"
+    },
+    "ledger": {
+      "owners": 20,
+      "transformed": 2,
+      "native": 236,
+      "delta": 0
+    },
+    "limits": [
+      "Actual ArmoryMKO lights/camera/object bytes and numeric values not yet recovered.",
+      "Producer matching, native owner journal, real-light GPU and requested8+ source plants remain not implemented.",
+      "Four omitted light-body words are real ADDIU immediate loads, not NOP padding; surrounding source/control identities retained independently.",
+      "Skinned lighting, point lights,ID138,activeUV,originalVUequivalence and whole-game acceptance remain open."
+    ],
+    "next": "Verify this source checkpoint on main in both repos before dependent work. Then use existing MKO tooling and original loader to recover actual scene/light records, prove raster state and bind native owners.",
+    "source_checkpoint_gate": {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/producer-trace/SOURCE_CHECKPOINT_GATES.json",
+      "sha256": "fd3f908a3f3d6945939beb3610640d1b05e4a56c10871b53b5ee2751dac68550"
+    }
   }
 }

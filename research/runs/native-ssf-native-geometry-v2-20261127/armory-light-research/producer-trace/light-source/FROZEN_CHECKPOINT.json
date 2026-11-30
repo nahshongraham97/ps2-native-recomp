@@ -1,0 +1,43 @@
+{
+  "status": "FROZEN_BOUNDED_RESEARCH_CHECKPOINT_NOT_IMPLEMENTATION",
+  "source_word_join": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\SOURCE_WORD_JOINS.json",
+    "sha256": "d166a145bf9fd12afc49ed501b92557f4339644daed3947e11bc7c459cc4e8e1"
+  },
+  "data_join": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\DATA_JOINS.json",
+    "sha256": "24f418c1328acec6a7b249c486171ca85b2f5dfd6dd42e70686676532c45cd94"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\prove_light_source.py",
+    "sha256": "2d915c20906c911dfa7e19b520bb6fedc72d5cfd7403027963cb54754cf023de"
+  },
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "unique_bodies": 44,
+  "listed_original_words": 4085,
+  "omitted_span_words": 11,
+  "missing_listed_branch_delay_slots": 0,
+  "saved_body_metadata_files": 45,
+  "saved_instruction_listing_files": 45,
+  "metadata_scope": "Each unique joined body has saved metadata and complete returned listing(has_morefalse); eleven span gaps are retained as exact rawwords rather than silently treated as listed instructions. Duplicate query at13F81C belongs to13F6E0 and is deduplicated.",
+  "initial_data_tables": "File-backed5A0450 fourteen mask/list/cache rows;5F5480 seven record-dispatch targets;5A0A30 filenamejoin proves Armorysceneindex2 armory.mko. ELF.reginfo authenticatesGP6540F0.",
+  "current_bounded_findings": [
+    "128140 recordtag1->Rwtype2 ambient;tag3->Rwtype1 directional;RGBAdirectcopy fromrecord+0C;1CF6D0 worldattachment precedeslowflagclear.",
+    "Ctor1CB630 initializeswhiteRGBA andflags3;128140 clearslow2lightflags before wrapperregistration. Creation must not imply enabled.",
+    "13F6E0 selects14lightgroups by currentgameobject+30mask, ORs3/clearslow2bits, called31CE60 immediatelybefore31D7B0 draw;31CE10 endswithnull-maskdeactivation.",
+    "1280D0 consumes3recordslots in order;1CF6D0 prepends worldlist,12FD80 appends groupwrapperlist.127CC0 updatesexisting ambient/directional colors/rotation in place.",
+    "Ambientcreation can succeed while128140returnszero;do not usezero as a universal failure test.",
+    "151C50 loadsselectedMKO via2152A0/2163C0;runtime66008C/660090 are BSS-owned resource pointers,neveroriginalELFcolorconstants."
+  ],
+  "limits": [
+    "Actual ArmoryMKO object/cameraentry/lightrecord bytes, colors and Euler values remain UNVERIFIED.",
+    "No source-equivalence execution, native implementation, productionbinding, oracleprocess, matching refinement or credit was performed.",
+    "Some exploratory decompilation queries returned FUNCTION_NOT_FOUND or enclosing-function aliases; these saved errors are not promoted to proof.",
+    "Decompiler text is orientation only. Wordjoins prove sourceidentity and the boundedtrace remains research, not whole-game acceptance."
+  ],
+  "next_candidate": "Typed owner creation/orderedregistration and in-placeRGBA/frameupdate for validated ambient/directional records, preservingflag0 until explicit13F6E0 group activation. ActualMKOselection/values and optionaltaskcontexts must remain unbound until proved.",
+  "live_process_handles": [],
+  "oracle_runs": 0,
+  "native_credit_added": 0,
+  "canonical_edits": 0
+}

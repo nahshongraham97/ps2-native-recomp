@@ -1,0 +1,1057 @@
+{
+  "activation_table_14_rows": [
+    {
+      "index": 0,
+      "address": "005a0450",
+      "mask": "00000001",
+      "list_global": "0064e01c",
+      "initial_cache_state": 2,
+      "raw_hex": "010000001ce0640002000000"
+    },
+    {
+      "index": 1,
+      "address": "005a045c",
+      "mask": "00000002",
+      "list_global": "0064e018",
+      "initial_cache_state": 2,
+      "raw_hex": "0200000018e0640002000000"
+    },
+    {
+      "index": 2,
+      "address": "005a0468",
+      "mask": "00000004",
+      "list_global": "0064e014",
+      "initial_cache_state": 2,
+      "raw_hex": "0400000014e0640002000000"
+    },
+    {
+      "index": 3,
+      "address": "005a0474",
+      "mask": "00000008",
+      "list_global": "0064e010",
+      "initial_cache_state": 2,
+      "raw_hex": "0800000010e0640002000000"
+    },
+    {
+      "index": 4,
+      "address": "005a0480",
+      "mask": "00000010",
+      "list_global": "0064e004",
+      "initial_cache_state": 2,
+      "raw_hex": "1000000004e0640002000000"
+    },
+    {
+      "index": 5,
+      "address": "005a048c",
+      "mask": "00000020",
+      "list_global": "0064e00c",
+      "initial_cache_state": 2,
+      "raw_hex": "200000000ce0640002000000"
+    },
+    {
+      "index": 6,
+      "address": "005a0498",
+      "mask": "00002000",
+      "list_global": "0064e008",
+      "initial_cache_state": 2,
+      "raw_hex": "0020000008e0640002000000"
+    },
+    {
+      "index": 7,
+      "address": "005a04a4",
+      "mask": "00000100",
+      "list_global": "0064e000",
+      "initial_cache_state": 2,
+      "raw_hex": "0001000000e0640002000000"
+    },
+    {
+      "index": 8,
+      "address": "005a04b0",
+      "mask": "00000400",
+      "list_global": "0064dffc",
+      "initial_cache_state": 2,
+      "raw_hex": "00040000fcdf640002000000"
+    },
+    {
+      "index": 9,
+      "address": "005a04bc",
+      "mask": "00000800",
+      "list_global": "0064dff8",
+      "initial_cache_state": 2,
+      "raw_hex": "00080000f8df640002000000"
+    },
+    {
+      "index": 10,
+      "address": "005a04c8",
+      "mask": "00001000",
+      "list_global": "0064dff4",
+      "initial_cache_state": 2,
+      "raw_hex": "00100000f4df640002000000"
+    },
+    {
+      "index": 11,
+      "address": "005a04d4",
+      "mask": "00004000",
+      "list_global": "0064dff0",
+      "initial_cache_state": 2,
+      "raw_hex": "00400000f0df640002000000"
+    },
+    {
+      "index": 12,
+      "address": "005a04e0",
+      "mask": "00008000",
+      "list_global": "0064dfec",
+      "initial_cache_state": 2,
+      "raw_hex": "00800000ecdf640002000000"
+    },
+    {
+      "index": 13,
+      "address": "005a04ec",
+      "mask": "00010000",
+      "list_global": "0064dfe8",
+      "initial_cache_state": 2,
+      "raw_hex": "00000100e8df640002000000"
+    }
+  ],
+  "scene_rows_with_original_mko_filenames": [
+    {
+      "scene_index": 0,
+      "address": "005a0a00",
+      "words": [
+        "006105a0",
+        "005f8140",
+        "005f8150",
+        "00000017",
+        "00000001",
+        "00000010"
+      ],
+      "mko_filename": "subway.mko",
+      "filename_original_hex": "7375627761792e6d6b6f00",
+      "filename_sha256": "29cf37b486d3c2aeda9b6443135ac4a5f6665dce592f89255df6122208be6683",
+      "raw_hex": "a005610040815f0050815f00170000000100000010000000"
+    },
+    {
+      "scene_index": 1,
+      "address": "005a0a18",
+      "words": [
+        "0060f330",
+        "005f8168",
+        "005f8178",
+        "00000016",
+        "00000001",
+        "0000000a"
+      ],
+      "mko_filename": "prison.mko",
+      "filename_original_hex": "707269736f6e2e6d6b6f00",
+      "filename_sha256": "f1aadd1bc6f0dcfd15c3253d97e0c126a3f3266df99ea697d1156ab00c0ad481",
+      "raw_hex": "30f3600068815f0078815f0016000000010000000a000000"
+    },
+    {
+      "scene_index": 2,
+      "address": "005a0a30",
+      "words": [
+        "0060c650",
+        "005f8188",
+        "005f8198",
+        "0000001b",
+        "00000001",
+        "00000013"
+      ],
+      "mko_filename": "armory.mko",
+      "filename_original_hex": "61726d6f72792e6d6b6f00",
+      "filename_sha256": "7e363f112613f5b16a41ce70f2b0a137bbb2027672cd76e6c7514b2cf3a5a692",
+      "raw_hex": "50c6600088815f0098815f001b0000000100000013000000"
+    },
+    {
+      "scene_index": 3,
+      "address": "005a0a48",
+      "words": [
+        "0060c9d0",
+        "005f81a8",
+        "005f81b8",
+        "00000018",
+        "00000001",
+        "00000007"
+      ],
+      "mko_filename": "belltower.mko",
+      "filename_original_hex": "62656c6c746f7765722e6d6b6f00",
+      "filename_sha256": "94bfad5c7f23fa356d1f8b2be7dea4fa561deaed3abb78d12343b1a70c18d65c",
+      "raw_hex": "d0c96000a8815f00b8815f00180000000100000007000000"
+    },
+    {
+      "scene_index": 4,
+      "address": "005a0a60",
+      "words": [
+        "0060f010",
+        "005f81c8",
+        "005f8178",
+        "00000000",
+        "00000001",
+        "0000000d"
+      ],
+      "mko_filename": "nis_bgnd.mko",
+      "filename_original_hex": "6e69735f62676e642e6d6b6f00",
+      "filename_sha256": "f64390dbac8a23846fe9371c28ab5165f9c5a58b10af9f58e914538ebad17aa0",
+      "raw_hex": "10f06000c8815f0078815f0000000000010000000d000000"
+    },
+    {
+      "scene_index": 5,
+      "address": "005a0a78",
+      "words": [
+        "0060cee0",
+        "005f81d8",
+        "005f81f0",
+        "0000001a",
+        "00000001",
+        "00000009"
+      ],
+      "mko_filename": "goros_lair.mko",
+      "filename_original_hex": "676f726f735f6c6169722e6d6b6f00",
+      "filename_sha256": "be30db5795a37defaff9c74f5ed5f3dc968e5d5ec69d0ec23beda1e2d3b6bb39",
+      "raw_hex": "e0ce6000d8815f00f0815f001a0000000100000009000000"
+    },
+    {
+      "scene_index": 6,
+      "address": "005a0a90",
+      "words": [
+        "0060c8a0",
+        "005f8210",
+        "005f8220",
+        "00000019",
+        "00000001",
+        "0000000d"
+      ],
+      "mko_filename": "battlearena.mko",
+      "filename_original_hex": "626174746c656172656e612e6d6b6f00",
+      "filename_sha256": "31120dc1831aaf3b690dc14a14ed30ad76c1337640fc675657009913f154299b",
+      "raw_hex": "a0c8600010825f0020825f0019000000010000000d000000"
+    },
+    {
+      "scene_index": 7,
+      "address": "005a0aa8",
+      "words": [
+        "00610750",
+        "005f8230",
+        "005f8240",
+        "0000001c",
+        "00000001",
+        "00000009"
+      ],
+      "mko_filename": "wastelands.mko",
+      "filename_original_hex": "77617374656c616e64732e6d6b6f00",
+      "filename_sha256": "872d202912bcde422497fae56d1a8790147657a152bad12892afe20ec90b900f",
+      "raw_hex": "5007610030825f0040825f001c0000000100000009000000"
+    },
+    {
+      "scene_index": 8,
+      "address": "005a0ac0",
+      "words": [
+        "00610190",
+        "005f8260",
+        "005f8280",
+        "0000001f",
+        "00000001",
+        "00000007"
+      ],
+      "mko_filename": "reptiles_lair.mko",
+      "filename_original_hex": "72657074696c65735f6c6169722e6d6b6f00",
+      "filename_sha256": "57b72c91600e1f6f8b9f13018acf8a884c625048edecfc30a2a881b57bd3e3ff",
+      "raw_hex": "9001610060825f0080825f001f0000000100000007000000"
+    },
+    {
+      "scene_index": 9,
+      "address": "005a0ad8",
+      "words": [
+        "0060cfe0",
+        "005f8298",
+        "005f82a8",
+        "0000001d",
+        "00000001",
+        "00000007"
+      ],
+      "mko_filename": "hell.mko",
+      "filename_original_hex": "68656c6c2e6d6b6f00",
+      "filename_sha256": "471013bae244c8c13e32438505ce37b48c562216b0499f377f7247f46d14b2d6",
+      "raw_hex": "e0cf600098825f00a8825f001d0000000100000007000000"
+    },
+    {
+      "scene_index": 10,
+      "address": "005a0af0",
+      "words": [
+        "0060ed70",
+        "005f82b8",
+        "005f82d0",
+        "0000001e",
+        "00000001",
+        "00000007"
+      ],
+      "mko_filename": "lumbermill.mko",
+      "filename_original_hex": "6c756d6265726d696c6c2e6d6b6f00",
+      "filename_sha256": "64d63e419cb28a8a851fa8bb1671c3a228a461c7e0b9d8cf12215f97e2a42a6d",
+      "raw_hex": "70ed6000b8825f00d0825f001e0000000100000007000000"
+    },
+    {
+      "scene_index": 11,
+      "address": "005a0b08",
+      "words": [
+        "00610040",
+        "005f82e8",
+        "005f8300",
+        "00000028",
+        "00000001",
+        "00000005"
+      ],
+      "mko_filename": "pyramidtop.mko",
+      "filename_original_hex": "707972616d6964746f702e6d6b6f00",
+      "filename_sha256": "294d1e35a185fff412af360e69147865e049eb2051cf66cb77d8f8d5c5e5ba69",
+      "raw_hex": "40006100e8825f0000835f00280000000100000005000000"
+    },
+    {
+      "scene_index": 12,
+      "address": "005a0b20",
+      "words": [
+        "00610290",
+        "005f8318",
+        "005f8330",
+        "00000021",
+        "00000001",
+        "00000008"
+      ],
+      "mko_filename": "skytemple.mko",
+      "filename_original_hex": "736b7974656d706c652e6d6b6f00",
+      "filename_sha256": "fe545215b2689c24d1d49a908e9ea9e8ad038e6194fb9370a03d6706c166b43c",
+      "raw_hex": "9002610018835f0030835f00210000000100000008000000"
+    },
+    {
+      "scene_index": 13,
+      "address": "005a0b38",
+      "words": [
+        "0060cc10",
+        "005f8350",
+        "005f8370",
+        "00000023",
+        "00000001",
+        "00000006"
+      ],
+      "mko_filename": "fallingcliff.mko",
+      "filename_original_hex": "66616c6c696e67636c6966662e6d6b6f00",
+      "filename_sha256": "e4b32865527e6f36aac5d84e89c3f33306cdcef3744b4dbdc42b2865a11f774c",
+      "raw_hex": "10cc600050835f0070835f00230000000100000006000000"
+    },
+    {
+      "scene_index": 14,
+      "address": "005a0b50",
+      "words": [
+        "0060d0e0",
+        "005f8390",
+        "005f83b0",
+        "00000022",
+        "00000001",
+        "00000006"
+      ],
+      "mko_filename": "hellsfoundry.mko",
+      "filename_original_hex": "68656c6c73666f756e6472792e6d6b6f00",
+      "filename_sha256": "0224b126cff9c1af81c808c1bf595ea5cbdfb7aa0619c7001e7ed94d100f742b",
+      "raw_hex": "e0d0600090835f00b0835f00220000000100000006000000"
+    },
+    {
+      "scene_index": 15,
+      "address": "005a0b68",
+      "words": [
+        "0060ef60",
+        "005f83d0",
+        "005f83e0",
+        "00000020",
+        "00000001",
+        "00000006"
+      ],
+      "mko_filename": "netherbelly.mko",
+      "filename_original_hex": "6e657468657262656c6c792e6d6b6f00",
+      "filename_sha256": "cd25ab3f785f5a3615abe7cd34ce5fd0671fc2983c842688979e2c1e6abbd498",
+      "raw_hex": "60ef6000d0835f00e0835f00200000000100000006000000"
+    },
+    {
+      "scene_index": 16,
+      "address": "005a0b80",
+      "words": [
+        "0060ee60",
+        "005f8400",
+        "005f8410",
+        "00000029",
+        "00000001",
+        "00000007"
+      ],
+      "mko_filename": "meteorstorm.mko",
+      "filename_original_hex": "6d6574656f7273746f726d2e6d6b6f00",
+      "filename_sha256": "9c5a71ec3790c8008727cbe5d67aa6b1700127c9d8b70aeb40aac69789f02458",
+      "raw_hex": "60ee600000845f0010845f00290000000100000007000000"
+    },
+    {
+      "scene_index": 17,
+      "address": "005a0b98",
+      "words": [
+        "0060cd10",
+        "005f8428",
+        "005f8440",
+        "00000025",
+        "00000001",
+        "00000009"
+      ],
+      "mko_filename": "firewell.mko",
+      "filename_original_hex": "6669726577656c6c2e6d6b6f00",
+      "filename_sha256": "88c61e104d4e9430d4a63aa42831b1c4755b83bbd2686c149c3fa9a95460027f",
+      "raw_hex": "10cd600028845f0040845f00250000000100000009000000"
+    },
+    {
+      "scene_index": 18,
+      "address": "005a0bb0",
+      "words": [
+        "00610360",
+        "005f8460",
+        "005f8470",
+        "00000026",
+        "00000001",
+        "00000006"
+      ],
+      "mko_filename": "soulchamber.mko",
+      "filename_original_hex": "736f756c6368616d6265722e6d6b6f00",
+      "filename_sha256": "b901d96834717d6eef7c744ad6e8790c7b52e2faa8b434f2201415c233459c33",
+      "raw_hex": "6003610060845f0070845f00260000000100000006000000"
+    },
+    {
+      "scene_index": 19,
+      "address": "005a0bc8",
+      "words": [
+        "0060cb00",
+        "005f8488",
+        "005f84a0",
+        "00000027",
+        "00000001",
+        "00000009"
+      ],
+      "mko_filename": "evil_tower.mko",
+      "filename_original_hex": "6576696c5f746f7765722e6d6b6f00",
+      "filename_sha256": "302ab375502ee84007347c14f8cdf2009a4c8c5c2b72cbab7ce0a83ef4aa4a66",
+      "raw_hex": "00cb600088845f00a0845f00270000000100000009000000"
+    },
+    {
+      "scene_index": 20,
+      "address": "005a0be0",
+      "words": [
+        "0060f150",
+        "005f84c0",
+        "005f84e0",
+        "00000024",
+        "00000001",
+        "00000009"
+      ],
+      "mko_filename": "outworldspire.mko",
+      "filename_original_hex": "6f7574776f726c6473706972652e6d6b6f00",
+      "filename_sha256": "c00c313b5f6378c63755fc1d7da86ae1f0cf5c91092df62f3028067138bbafce",
+      "raw_hex": "50f16000c0845f00e0845f00240000000100000009000000"
+    },
+    {
+      "scene_index": 21,
+      "address": "005a0bf8",
+      "words": [
+        "0060eca0",
+        "005f8500",
+        "00000000",
+        "00000000",
+        "00000004",
+        "00000002"
+      ],
+      "mko_filename": "ladder.mko",
+      "filename_original_hex": "6c61646465722e6d6b6f00",
+      "filename_sha256": "4ec92794a1f8cfe43bb13c011bf8791b866d69a161788ff32e2df00c6a5235e4",
+      "raw_hex": "a0ec600000855f0000000000000000000400000002000000"
+    },
+    {
+      "scene_index": 22,
+      "address": "005a0c10",
+      "words": [
+        "0060eb80",
+        "005f8510",
+        "005f8520",
+        "00000000",
+        "00000002",
+        "00000008"
+      ],
+      "mko_filename": "krypt.mko",
+      "filename_original_hex": "6b727970742e6d6b6f00",
+      "filename_sha256": "a380c634d1dbd6a9e1e7ccdd6c47926cdcb42ad5e592b2e6e8eb4b42c9aae5e0",
+      "raw_hex": "80eb600010855f0020855f00000000000200000008000000"
+    },
+    {
+      "scene_index": 23,
+      "address": "005a0c28",
+      "words": [
+        "0060fba0",
+        "005f8530",
+        "005f8240",
+        "00000000",
+        "00000002",
+        "00000002"
+      ],
+      "mko_filename": "pselect.mko",
+      "filename_original_hex": "7073656c6563742e6d6b6f00",
+      "filename_sha256": "d1b96ed7a22093ebd7ff4327f60355a675668e81d6c889cf9852539927c5d917",
+      "raw_hex": "a0fb600030855f0040825f00000000000200000002000000"
+    },
+    {
+      "scene_index": 24,
+      "address": "005a0c40",
+      "words": [
+        "00602330",
+        "005f8540",
+        "005f8240",
+        "00000000",
+        "00000000",
+        "00000002"
+      ],
+      "mko_filename": "cap_pyramid.mko",
+      "filename_original_hex": "6361705f707972616d69642e6d6b6f00",
+      "filename_sha256": "6ec05f9c3fde42745435b14051ed274e0f03b4aa2b91ad3eaed3688c90de1f4d",
+      "raw_hex": "3023600040855f0040825f00000000000000000002000000"
+    },
+    {
+      "scene_index": 25,
+      "address": "005a0c58",
+      "words": [
+        "0060e9a0",
+        "005f8550",
+        "00000000",
+        "00000002",
+        "00000002",
+        "00000000"
+      ],
+      "mko_filename": "kredits.mko",
+      "filename_original_hex": "6b7265646974732e6d6b6f00",
+      "filename_sha256": "0e18ca1f361128a7f677be4edd300ec066400cc228e80dcc872ea1335c58357e",
+      "raw_hex": "a0e9600050855f0000000000020000000200000000000000"
+    },
+    {
+      "scene_index": 26,
+      "address": "005a0c70",
+      "words": [
+        "0060de30",
+        "005f8560",
+        "005f8580",
+        "0000002f",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_jungle4_fa.mko",
+      "filename_original_hex": "6b6f6e5f6a756e676c65345f66612e6d6b6f00",
+      "filename_sha256": "0d2ca96f2a84f1b87a5d139a65fe2721c07c32295fa7ad47ee4336a283979cc0",
+      "raw_hex": "30de600060855f0080855f002f0000001100000004000000"
+    },
+    {
+      "scene_index": 27,
+      "address": "005a0c88",
+      "words": [
+        "0060d9f0",
+        "005f85a0",
+        "005f85c0",
+        "00000030",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_icepath_arena.mko",
+      "filename_original_hex": "6b6f6e5f696365706174685f6172656e612e6d6b6f00",
+      "filename_sha256": "c99998a29bab4ca650af987b7517f74797a984e0a416a9d4a078fd1020ff94bb",
+      "raw_hex": "f0d96000a0855f00c0855f00300000001100000004000000"
+    },
+    {
+      "scene_index": 28,
+      "address": "005a0ca0",
+      "words": [
+        "0060d920",
+        "005f85e0",
+        "005f8600",
+        "00000031",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_icepalace_arena.mko",
+      "filename_original_hex": "6b6f6e5f69636570616c6163655f6172656e612e6d6b6f00",
+      "filename_sha256": "f987b4b11ce1a309401d9489c2940e0db2296e64d8a5483ac8668e0dd5c70009",
+      "raw_hex": "20d96000e0855f0000865f00310000001100000004000000"
+    },
+    {
+      "scene_index": 29,
+      "address": "005a0cb8",
+      "words": [
+        "0060e090",
+        "005f8620",
+        "005f8640",
+        "00000032",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_obelisk_02.mko",
+      "filename_original_hex": "6b6f6e5f6f62656c69736b5f30322e6d6b6f00",
+      "filename_sha256": "fc4638445191272bc5332f9cad54439f048a27c2b48e63dba0a1cd71b2bc170a",
+      "raw_hex": "90e0600020865f0040865f00320000001100000004000000"
+    },
+    {
+      "scene_index": 30,
+      "address": "005a0cd0",
+      "words": [
+        "0060d5f0",
+        "005f8660",
+        "005f8680",
+        "00000033",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_firemountain_arena.mko",
+      "filename_original_hex": "6b6f6e5f666972656d6f756e7461696e5f6172656e612e6d6b6f00",
+      "filename_sha256": "27c5ec201aa972b74cc2859da493992e40560b74469f77015b18aaef3f1b7423",
+      "raw_hex": "f0d5600060865f0080865f00330000001100000004000000"
+    },
+    {
+      "scene_index": 31,
+      "address": "005a0ce8",
+      "words": [
+        "0060dc10",
+        "005f86a0",
+        "005f86c0",
+        "00000034",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_innerspire_arena1.mko",
+      "filename_original_hex": "6b6f6e5f696e6e657273706972655f6172656e61312e6d6b6f00",
+      "filename_sha256": "ceb7d56f90489454eb3ddf971a5147594862d6b07d43e449046bd067343d20f0",
+      "raw_hex": "10dc6000a0865f00c0865f00340000001100000004000000"
+    },
+    {
+      "scene_index": 32,
+      "address": "005a0d00",
+      "words": [
+        "0060e870",
+        "005f86e0",
+        "005f8700",
+        "00000035",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_throneroom_fa.mko",
+      "filename_original_hex": "6b6f6e5f7468726f6e65726f6f6d5f66612e6d6b6f00",
+      "filename_sha256": "5383a1ed7f8e841e1bede7aaf5a9f0cd19f621f8f0452b9d1dcc68bae005ae90",
+      "raw_hex": "70e86000e0865f0000875f00350000001100000004000000"
+    },
+    {
+      "scene_index": 33,
+      "address": "005a0d18",
+      "words": [
+        "0060df50",
+        "005f8720",
+        "005f8740",
+        "00000036",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_maproom_fa.mko",
+      "filename_original_hex": "6b6f6e5f6d6170726f6f6d5f66612e6d6b6f00",
+      "filename_sha256": "58ba06c20a7e609d750893ca8f217721798bdd68ae7d50020a5b7f450c86e6ca",
+      "raw_hex": "50df600020875f0040875f00360000001100000004000000"
+    },
+    {
+      "scene_index": 34,
+      "address": "005a0d30",
+      "words": [
+        "0060e6a0",
+        "005f8760",
+        "005f8780",
+        "00000037",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_sk_throneroom_fa.mko",
+      "filename_original_hex": "6b6f6e5f736b5f7468726f6e65726f6f6d5f66612e6d6b6f00",
+      "filename_sha256": "20acb8df7b4a2add86f659b6afcf9a9b2a1ef11cce35e2f235ba33d8b4eb3e74",
+      "raw_hex": "a0e6600060875f0080875f00370000001100000004000000"
+    },
+    {
+      "scene_index": 35,
+      "address": "005a0d48",
+      "words": [
+        "0060e000",
+        "005f87a0",
+        "005f87c0",
+        "00000038",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_obelisk_01.mko",
+      "filename_original_hex": "6b6f6e5f6f62656c69736b5f30312e6d6b6f00",
+      "filename_sha256": "14887d2069b20930df96988b8059ae3db022fc22d51490743d4a8d1c5e5a3933",
+      "raw_hex": "00e06000a0875f00c0875f00380000001100000004000000"
+    },
+    {
+      "scene_index": 36,
+      "address": "005a0d60",
+      "words": [
+        "0060f330",
+        "005f8168",
+        "005f87e0",
+        "00000016",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "prison.mko",
+      "filename_original_hex": "707269736f6e2e6d6b6f00",
+      "filename_sha256": "f1aadd1bc6f0dcfd15c3253d97e0c126a3f3266df99ea697d1156ab00c0ad481",
+      "raw_hex": "30f3600068815f00e0875f00160000001100000004000000"
+    },
+    {
+      "scene_index": 37,
+      "address": "005a0d78",
+      "words": [
+        "0060e510",
+        "005f8800",
+        "005f8820",
+        "00000039",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_sk_balcony.mko",
+      "filename_original_hex": "6b6f6e5f736b5f62616c636f6e792e6d6b6f00",
+      "filename_sha256": "1c00921641135a133702080b1fffcd14251a21ece3c23ea24258eb63bafa166e",
+      "raw_hex": "10e5600000885f0020885f00390000001100000004000000"
+    },
+    {
+      "scene_index": 38,
+      "address": "005a0d90",
+      "words": [
+        "0060e320",
+        "005f8840",
+        "005f8860",
+        "0000003a",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_scorpion_lair_fa.mko",
+      "filename_original_hex": "6b6f6e5f73636f7270696f6e5f6c6169725f66612e6d6b6f00",
+      "filename_sha256": "7372a4bdc2ca336fc20c33f969994a32ea33f6533ed0f863bbc427527696eb2b",
+      "raw_hex": "20e3600040885f0060885f003a0000001100000004000000"
+    },
+    {
+      "scene_index": 39,
+      "address": "005a0da8",
+      "words": [
+        "0060d3c0",
+        "005f8880",
+        "005f88a0",
+        "0000003b",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_final_battle_fa.mko",
+      "filename_original_hex": "6b6f6e5f66696e616c5f626174746c655f66612e6d6b6f00",
+      "filename_sha256": "c1b205811d33414aec7cc6a85097987fa09e2bbfc80f34184df0e707b7436e2e",
+      "raw_hex": "c0d3600080885f00a0885f003b0000001100000004000000"
+    },
+    {
+      "scene_index": 40,
+      "address": "005a0dc0",
+      "words": [
+        "0060d820",
+        "005f88c0",
+        "005f88e0",
+        "0000003c",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_forest_fa.mko",
+      "filename_original_hex": "6b6f6e5f666f726573745f66612e6d6b6f00",
+      "filename_sha256": "aded905833e98c481d7e103ba8f30192d7fffa4a194eaa21165f3df5d7c2251b",
+      "raw_hex": "20d86000c0885f00e0885f003c0000001100000004000000"
+    },
+    {
+      "scene_index": 41,
+      "address": "005a0dd8",
+      "words": [
+        "0060d180",
+        "005f8900",
+        "005f8910",
+        "0000003d",
+        "00000011",
+        "00000005"
+      ],
+      "mko_filename": "kon_cave_fa.mko",
+      "filename_original_hex": "6b6f6e5f636176655f66612e6d6b6f00",
+      "filename_sha256": "8af417a4c82dd18fd3b7959da53b64788cbd6a60b9fef22f0858d7bc4204e90a",
+      "raw_hex": "80d1600000895f0010895f003d0000001100000005000000"
+    },
+    {
+      "scene_index": 42,
+      "address": "005a0df0",
+      "words": [
+        "0060e1a0",
+        "005f8930",
+        "005f8950",
+        "0000003e",
+        "00000011",
+        "00000004"
+      ],
+      "mko_filename": "kon_red_cave_fa.mko",
+      "filename_original_hex": "6b6f6e5f7265645f636176655f66612e6d6b6f00",
+      "filename_sha256": "5ac618e3f921276fd85c94075de331220183f03dbf671761881edc4654baa93e",
+      "raw_hex": "a0e1600030895f0050895f003e0000001100000004000000"
+    },
+    {
+      "scene_index": 43,
+      "address": "005a0e08",
+      "words": [
+        "00619a70",
+        "005f8970",
+        "005f8990",
+        "0000002a",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_linkuei.mko",
+      "filename_original_hex": "6b6172745f747261636b5f6c696e6b7565692e6d6b6f00",
+      "filename_sha256": "7508491f59a68ed7b8fedb9d8eb286e9008a7be58f8f8fb1481f8ced64fa6e2c",
+      "raw_hex": "709a610070895f0090895f002a000000080000000d000000"
+    },
+    {
+      "scene_index": 44,
+      "address": "005a0e20",
+      "words": [
+        "00619e90",
+        "005f89b0",
+        "005f89d0",
+        "0000002b",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_volcano.mko",
+      "filename_original_hex": "6b6172745f747261636b5f766f6c63616e6f2e6d6b6f00",
+      "filename_sha256": "168fc5230282c7709f63b466f36e7e5d8f488e3ea4604ec62d498c07d349b251",
+      "raw_hex": "909e6100b0895f00d0895f002b000000080000000d000000"
+    },
+    {
+      "scene_index": 45,
+      "address": "005a0e38",
+      "words": [
+        "00619900",
+        "005f89f0",
+        "005f8a10",
+        "0000002e",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_jungle.mko",
+      "filename_original_hex": "6b6172745f747261636b5f6a756e676c652e6d6b6f00",
+      "filename_sha256": "e7558359493f4137afcfc142e28a27e1dee1d5aefca09ddb9c21fd2b0d1680ba",
+      "raw_hex": "00996100f0895f00108a5f002e000000080000000d000000"
+    },
+    {
+      "scene_index": 46,
+      "address": "005a0e50",
+      "words": [
+        "00619780",
+        "005f8a30",
+        "005f8a50",
+        "0000002d",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_desert.mko",
+      "filename_original_hex": "6b6172745f747261636b5f6465736572742e6d6b6f00",
+      "filename_sha256": "0481ac78a39b336e76078b647707dec98a0195e5c5df999f1461185e720c3a66",
+      "raw_hex": "80976100308a5f00508a5f002d000000080000000d000000"
+    },
+    {
+      "scene_index": 47,
+      "address": "005a0e68",
+      "words": [
+        "00619c80",
+        "005f8a70",
+        "005f8a90",
+        "0000002c",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_motortown.mko",
+      "filename_original_hex": "6b6172745f747261636b5f6d6f746f72746f776e2e6d6b6f00",
+      "filename_sha256": "b9bd34bc60ba3ea5cd97450bd80007c6cecbe813d3e5d407de160ef56a14a87f",
+      "raw_hex": "809c6100708a5f00908a5f002c000000080000000d000000"
+    },
+    {
+      "scene_index": 48,
+      "address": "005a0e80",
+      "words": [
+        "00619b00",
+        "005f8970",
+        "005f8ab0",
+        "0000002a",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_linkuei.mko",
+      "filename_original_hex": "6b6172745f747261636b5f6c696e6b7565692e6d6b6f00",
+      "filename_sha256": "7508491f59a68ed7b8fedb9d8eb286e9008a7be58f8f8fb1481f8ced64fa6e2c",
+      "raw_hex": "009b610070895f00b08a5f002a000000080000000d000000"
+    },
+    {
+      "scene_index": 49,
+      "address": "005a0e98",
+      "words": [
+        "00619f20",
+        "005f89b0",
+        "005f89d0",
+        "0000002b",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_volcano.mko",
+      "filename_original_hex": "6b6172745f747261636b5f766f6c63616e6f2e6d6b6f00",
+      "filename_sha256": "168fc5230282c7709f63b466f36e7e5d8f488e3ea4604ec62d498c07d349b251",
+      "raw_hex": "209f6100b0895f00d0895f002b000000080000000d000000"
+    },
+    {
+      "scene_index": 50,
+      "address": "005a0eb0",
+      "words": [
+        "00619990",
+        "005f89f0",
+        "005f8a10",
+        "0000002e",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_jungle.mko",
+      "filename_original_hex": "6b6172745f747261636b5f6a756e676c652e6d6b6f00",
+      "filename_sha256": "e7558359493f4137afcfc142e28a27e1dee1d5aefca09ddb9c21fd2b0d1680ba",
+      "raw_hex": "90996100f0895f00108a5f002e000000080000000d000000"
+    },
+    {
+      "scene_index": 51,
+      "address": "005a0ec8",
+      "words": [
+        "00619810",
+        "005f8a30",
+        "005f8a50",
+        "0000002d",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_desert.mko",
+      "filename_original_hex": "6b6172745f747261636b5f6465736572742e6d6b6f00",
+      "filename_sha256": "0481ac78a39b336e76078b647707dec98a0195e5c5df999f1461185e720c3a66",
+      "raw_hex": "10986100308a5f00508a5f002d000000080000000d000000"
+    },
+    {
+      "scene_index": 52,
+      "address": "005a0ee0",
+      "words": [
+        "00619d10",
+        "005f8a70",
+        "005f8a90",
+        "0000002c",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_motortown.mko",
+      "filename_original_hex": "6b6172745f747261636b5f6d6f746f72746f776e2e6d6b6f00",
+      "filename_sha256": "b9bd34bc60ba3ea5cd97450bd80007c6cecbe813d3e5d407de160ef56a14a87f",
+      "raw_hex": "109d6100708a5f00908a5f002c000000080000000d000000"
+    },
+    {
+      "scene_index": 53,
+      "address": "005a0ef8",
+      "words": [
+        "00619bb0",
+        "005f8ad0",
+        "005f8ab0",
+        "00000000",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_loop.mko",
+      "filename_original_hex": "6b6172745f747261636b5f6c6f6f702e6d6b6f00",
+      "filename_sha256": "37a5cf8445761da224880b8161533c5468373e8ad4e1331825115b27db2565e9",
+      "raw_hex": "b09b6100d08a5f00b08a5f0000000000080000000d000000"
+    },
+    {
+      "scene_index": 54,
+      "address": "005a0f10",
+      "words": [
+        "006196b0",
+        "005f8af0",
+        "005f8ab0",
+        "00000000",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_test_derby.mko",
+      "filename_original_hex": "6b6172745f746573745f64657262792e6d6b6f00",
+      "filename_sha256": "80aa9558c2b001deacc3007037c86e6e5bb2380c72302cb5f387f47e67c29fd2",
+      "raw_hex": "b0966100f08a5f00b08a5f0000000000080000000d000000"
+    },
+    {
+      "scene_index": 55,
+      "address": "005a0f28",
+      "words": [
+        "00619dc0",
+        "005f8b10",
+        "005f8ab0",
+        "00000000",
+        "00000008",
+        "0000000d"
+      ],
+      "mko_filename": "kart_track_straightaway.mko",
+      "filename_original_hex": "6b6172745f747261636b5f7374726169676874617761792e6d6b6f00",
+      "filename_sha256": "5c61a4bfd991e35bac4b3b40a38b9757ad41e33c903f1e0037680456812f1ff2",
+      "raw_hex": "c09d6100108b5f00b08a5f0000000000080000000d000000"
+    }
+  ],
+  "dispatcher_table": {
+    "address": "005f5480",
+    "raw_hex": "b48512009c811200d0811200508412007c8512009c85120078831200",
+    "entries": [
+      {
+        "record_tag": 0,
+        "target": "001285b4"
+      },
+      {
+        "record_tag": 1,
+        "target": "0012819c"
+      },
+      {
+        "record_tag": 2,
+        "target": "001281d0"
+      },
+      {
+        "record_tag": 3,
+        "target": "00128450"
+      },
+      {
+        "record_tag": 4,
+        "target": "0012857c"
+      },
+      {
+        "record_tag": 5,
+        "target": "0012859c"
+      },
+      {
+        "record_tag": 6,
+        "target": "00128378"
+      }
+    ]
+  },
+  "scene_table_search_scope": "bounded inspection96entries; not a proved full scene-count declaration",
+  "runtime_globals_not_filebacked": [
+    "0066008c",
+    "00660090",
+    "006600a0",
+    "0064ded4",
+    "0064dfd0",
+    "0064dfd4"
+  ]
+}

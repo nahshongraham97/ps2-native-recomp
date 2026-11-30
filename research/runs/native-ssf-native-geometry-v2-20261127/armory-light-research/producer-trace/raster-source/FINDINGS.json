@@ -1,0 +1,41 @@
+{
+  "schema": "mkar.retail-raster.frozen-findings.v1",
+  "status": "SOURCE_TRACE_FROZEN_FOR_OWNER_PUBLICATION",
+  "source_raster_defaults_proved": false,
+  "joined_source_candidates": [
+    {"entry": "00126FC0", "role": "fast render-state dispatch", "evidence": "Complete saved contiguous listing word-joined; selectors6/8/10/11/12 are separate effects."},
+    {"entry": "00333C80", "role": "source TEST depth bits", "equation": "TEST=(TEST & ~0x70000) | (enabled ? 0x50000 : 0x30000)", "native_depth_comparison_binding": "OPEN"},
+    {"entry": "00333D20", "role": "depth-write plus TEST coupling", "equation": "write false sets ZBUF bit32; write true clears bit32 and, if TEST bit16 clear, also sets TEST depth field0x30000"},
+    {"entry": "00333B30", "role": "factor map and signed blend-table admission", "limits": "Negative table entries refused; exact actual object/pass factor binding still required."},
+    {"entry": "0031AAD0", "role": "live material/raster alpha and current TEST consumption", "limits": "Does not establish inherited alpha compare/ref or every pass state."}
+  ],
+  "orientation_only": ["001816E0", "0031DB60", "0031D230", "0031CE60", "0031D7B0", "001B81F0", "0021E590", "003025F0", "00304730"],
+  "smallest_typed_candidate": {
+    "status": "PROSPECTIVE_NOT_ADMITTED",
+    "inputs": ["typed per-view raster pass", "optional actual object draw descriptor", "live material alpha", "actual texture alpha classification", "native depth comparison/projection ordering contract"],
+    "required_fail_closed_fields": ["alpha comparison/ref/fail action", "depth comparison including equality", "depth write", "destination alpha gate", "verified blend equation"],
+    "excluded": ["unknown descriptor flags", "unverified custom equations", "deferred material/effect paths", "skinned", "point", "ID138", "active UV"]
+  },
+  "failed_hypotheses": [
+    "Cache64E608 is not ALPHA:31AEE4 emits it to TEX1 selector14; ALPHA is64E610 emitted to42.",
+    "Pipeline/material IDs alone do not prove a single surrounding raster pass.",
+    "Deferred forward/reverse material passes are not a generic camera-distance alpha pass.",
+    "Existing explicit TEST GL_LESS does not by itself prove source depth equality semantics.",
+    "A split Ghidra body cannot be treated as a contiguous full-function extent.",
+    "Ghidra UNCONDITIONAL_CALL may identify an unlinked J; actual original opcode is retained."
+  ],
+  "preflight_failures_retained": [
+    "Two inline Python exploration commands contained literal escaped newlines and failed before source extraction; no compilation/runtime side effect.",
+    "A Ghidra function-xref request on data005A4110 returned an error; it is not evidence of no references.",
+    "Initial join controller rejected a Ghidra call xref because it assumed JAL only; final controller validates J/JAL original targets and labels the distinction."
+  ],
+  "no_new_work_until_root_checkpoint_confirmation": true,
+  "native_changes": 0,
+  "original_VU_comparisons": 0,
+  "oracle_runs": 0,
+  "model_calls": 0,
+  "ownership_admissions": 0,
+  "transformed_credit_added": 0,
+  "native_credit_added": 0,
+  "live_child_process_handles": []
+}

@@ -1,0 +1,2703 @@
+{
+  "schema": "mkar.retail-raster.saved-source-checkpoint.v1",
+  "status": "SAVED_LISTINGS_ORIGINAL_WORD_IDENTITY_JOINED_TRACE_FROZEN",
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "bytes": 5562792
+  },
+  "program": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\PROGRAM_INFO.json",
+    "sha256": "d0fbe33a9b8370bb323a6a5a1570e632801f4a0ea4be74039373055fceb7d1c8",
+    "bytes": 767
+  },
+  "segments": [
+    {
+      "offset": 256,
+      "vaddr": 1048576,
+      "filesz": 5561984,
+      "memsz": 7096448,
+      "flags": 7
+    },
+    {
+      "offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1131008,
+      "flags": 7
+    },
+    {
+      "offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 2097536,
+      "flags": 7
+    },
+    {
+      "offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1867392,
+      "flags": 7
+    },
+    {
+      "offset": 5562240,
+      "vaddr": 10242560,
+      "filesz": 0,
+      "memsz": 0,
+      "flags": 6
+    }
+  ],
+  "source_snapshot": {
+    "fork_main": "4ef9f6c9493847e1d6a616d7e2a4247ec8b00e6d",
+    "parent_main": "5a95e6dc (root-provided checkpoint identity)"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\join_saved_checkpoint.py",
+    "sha256": "5ba6c9218c02ecee221e48f2da94d079639ef4088cce9d6beecc7878a83c2203",
+    "bytes": 9292
+  },
+  "listed_instruction_count": 1905,
+  "function_metadata_count": 10,
+  "body_rows": [
+    {
+      "entry": "00333B30",
+      "body_start": "00333B30",
+      "body_end_exclusive": "00333C04",
+      "metadata_body_bytes": 212,
+      "span_bytes": 212,
+      "span_sha256": "3750a24c31d6f4cf23eb99ada6827abee63104fdd6542946f0e063c4a91aa80e",
+      "span_file_offset": 2309168,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 53,
+      "listed_bytes": 212,
+      "listed_sequence_sha256": "3750a24c31d6f4cf23eb99ada6827abee63104fdd6542946f0e063c4a91aa80e",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": true,
+      "omitted_span_ranges_exclusive": [],
+      "omitted_span_bytes": 0,
+      "omitted_words_semantics": "none",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_00333b30.json",
+        "sha256": "7d450e03d20be3ab786c1393865c419c46a5915c93a9455b67de99824fe1ce51",
+        "bytes": 6965
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_00333b30.json",
+        "sha256": "244c392ac54289c399277562c84c6d48aeae697a005769c5e55939822948f1d0",
+        "bytes": 280
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    },
+    {
+      "entry": "00333C10",
+      "body_start": "00333C10",
+      "body_end_exclusive": "00333C4C",
+      "metadata_body_bytes": 60,
+      "span_bytes": 60,
+      "span_sha256": "55c1be28edf9d650f883b59cf474110941c604636113ccbcc37856ba8c97ac70",
+      "span_file_offset": 2309392,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 15,
+      "listed_bytes": 60,
+      "listed_sequence_sha256": "55c1be28edf9d650f883b59cf474110941c604636113ccbcc37856ba8c97ac70",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": true,
+      "omitted_span_ranges_exclusive": [],
+      "omitted_span_bytes": 0,
+      "omitted_words_semantics": "none",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_00333c10.json",
+        "sha256": "4f61ddbe10fcbc59ec99ee4fa81c52ab7b55f5e014d09489f869aa35da40ad6f",
+        "bytes": 2051
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_00333c10.json",
+        "sha256": "01a3250a6431959c7e74ede91b5cc3aa6267af89489588eb4f064b24f647e15a",
+        "bytes": 279
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    },
+    {
+      "entry": "00333C80",
+      "body_start": "00333C80",
+      "body_end_exclusive": "00333D18",
+      "metadata_body_bytes": 152,
+      "span_bytes": 152,
+      "span_sha256": "ef98bf678ac1927e6ee2efe8d8c64aecf6e7d772f578d1a292073e8902b67383",
+      "span_file_offset": 2309504,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 38,
+      "listed_bytes": 152,
+      "listed_sequence_sha256": "ef98bf678ac1927e6ee2efe8d8c64aecf6e7d772f578d1a292073e8902b67383",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": true,
+      "omitted_span_ranges_exclusive": [],
+      "omitted_span_bytes": 0,
+      "omitted_words_semantics": "none",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_00333c80.json",
+        "sha256": "78d9a96495d569fce3fc17ed924f437ff441bb8e9cc208b753577a9db13974c9",
+        "bytes": 5027
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_00333c80.json",
+        "sha256": "0fab516670842bc26e9f00297731e11395eccf96af2e7112c6e540ec356e867b",
+        "bytes": 280
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    },
+    {
+      "entry": "00333D20",
+      "body_start": "00333D20",
+      "body_end_exclusive": "00333DF0",
+      "metadata_body_bytes": 208,
+      "span_bytes": 208,
+      "span_sha256": "14ffd30bf10e707a584c3294364fe7449c0c35ab1496269c31e24e3bcd248070",
+      "span_file_offset": 2309664,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 52,
+      "listed_bytes": 208,
+      "listed_sequence_sha256": "14ffd30bf10e707a584c3294364fe7449c0c35ab1496269c31e24e3bcd248070",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": true,
+      "omitted_span_ranges_exclusive": [],
+      "omitted_span_bytes": 0,
+      "omitted_words_semantics": "none",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_00333d20.json",
+        "sha256": "ef507ada33dc66155f0dae7edd83e60ca964f83467da0e29a50b32541434d8c8",
+        "bytes": 6858
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_00333d20.json",
+        "sha256": "ea83033570e24b12a67164cb9fe0183aac29937f4cea76c044706712ce22f2c5",
+        "bytes": 280
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    },
+    {
+      "entry": "00126FC0",
+      "body_start": "00126FC0",
+      "body_end_exclusive": "001270FC",
+      "metadata_body_bytes": 316,
+      "span_bytes": 316,
+      "span_sha256": "3d3ded6e632ba19347748ae25a1004ac79f764fb3e97e04417198a5022a5e78f",
+      "span_file_offset": 159936,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 79,
+      "listed_bytes": 316,
+      "listed_sequence_sha256": "3d3ded6e632ba19347748ae25a1004ac79f764fb3e97e04417198a5022a5e78f",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": true,
+      "omitted_span_ranges_exclusive": [],
+      "omitted_span_bytes": 0,
+      "omitted_words_semantics": "none",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_00126fc0.json",
+        "sha256": "b2525e5d15e269407294278228c0565218fafeb54622ea1e0e1d2c1737d4f161",
+        "bytes": 10209
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_00126fc0.json",
+        "sha256": "427ba0c2154b8250553cce4e6d278714ec130724260c2158d9b7e7852fefa73d",
+        "bytes": 280
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    },
+    {
+      "entry": "00126940",
+      "body_start": "00126940",
+      "body_end_exclusive": "00126E58",
+      "metadata_body_bytes": 1296,
+      "span_bytes": 1304,
+      "span_sha256": "f5440cae2a9d0ac16273214466954f9a24fe2fe9b2affef050b690e6f47ff61b",
+      "span_file_offset": 158272,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 324,
+      "listed_bytes": 1296,
+      "listed_sequence_sha256": "bd10194febd307be204f384d9a27a0c7b4d9569d6d6ccca89e17a0e7adf29068",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": false,
+      "omitted_span_ranges_exclusive": [
+        [
+          "00126A00",
+          "00126A04"
+        ],
+        [
+          "00126B3C",
+          "00126B40"
+        ]
+      ],
+      "omitted_span_bytes": 8,
+      "omitted_words_semantics": "OPEN",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_00126940.json",
+        "sha256": "d9c90ed467692eb4f2b37595c118faf96f2ddca5294de15cba1b940ae5eedf31",
+        "bytes": 41773
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_00126940.json",
+        "sha256": "23d9b7464b4218445e4e5d7eb2decde39d47ae1d53c7d831d282c8a4c62b0b72",
+        "bytes": 281
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    },
+    {
+      "entry": "0031AAD0",
+      "body_start": "0031AAD0",
+      "body_end_exclusive": "0031B074",
+      "metadata_body_bytes": 1444,
+      "span_bytes": 1444,
+      "span_sha256": "eef733db5ca80856b1296fcbf38113523307a3c40eb3fb4db7d2c85cd64160cd",
+      "span_file_offset": 2206672,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 361,
+      "listed_bytes": 1444,
+      "listed_sequence_sha256": "eef733db5ca80856b1296fcbf38113523307a3c40eb3fb4db7d2c85cd64160cd",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": true,
+      "omitted_span_ranges_exclusive": [],
+      "omitted_span_bytes": 0,
+      "omitted_words_semantics": "none",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_0031aad0.json",
+        "sha256": "88f44404a816d7ec66a425ded3dc56307098126e505e4c31fb6702b23a4f3eb1",
+        "bytes": 47177
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_0031aad0.json",
+        "sha256": "616141014119117e8d1bc5cf08e7ec0448c864de52881d25334de19a53afba15",
+        "bytes": 281
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    },
+    {
+      "entry": "0031B080",
+      "body_start": "0031B080",
+      "body_end_exclusive": "0031B1B4",
+      "metadata_body_bytes": 308,
+      "span_bytes": 308,
+      "span_sha256": "3e02ddd6c5aa47eae51a64724f6666c6dbdb51c82669c7f785c471d4cf9b79e0",
+      "span_file_offset": 2208128,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 77,
+      "listed_bytes": 308,
+      "listed_sequence_sha256": "3e02ddd6c5aa47eae51a64724f6666c6dbdb51c82669c7f785c471d4cf9b79e0",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": true,
+      "omitted_span_ranges_exclusive": [],
+      "omitted_span_bytes": 0,
+      "omitted_words_semantics": "none",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_0031b080.json",
+        "sha256": "e2cddbc98594ef6314e42d87bf79ffdd9f3e09b6c30c9a9f5f87e59732b671ea",
+        "bytes": 10153
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_0031b080.json",
+        "sha256": "6c83da1e5da922ded6380fded70de7742285efcce9211a185c6b8761249983b0",
+        "bytes": 280
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    },
+    {
+      "entry": "003182B0",
+      "body_start": "003182B0",
+      "body_end_exclusive": "00318830",
+      "metadata_body_bytes": 1408,
+      "span_bytes": 1408,
+      "span_sha256": "2df4162051910d2c2ff2ebc5e70ffb4cdbf9ba386af891854daafa03e93fda1d",
+      "span_file_offset": 2196400,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 352,
+      "listed_bytes": 1408,
+      "listed_sequence_sha256": "2df4162051910d2c2ff2ebc5e70ffb4cdbf9ba386af891854daafa03e93fda1d",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": true,
+      "omitted_span_ranges_exclusive": [],
+      "omitted_span_bytes": 0,
+      "omitted_words_semantics": "none",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\ins_003182b0.json",
+        "sha256": "ec8bf931af00bf22719bfc806779b05a3e9796ecb92aa1bc060436256c479350",
+        "bytes": 45976
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\meta_003182b0.json",
+        "sha256": "2efb7574a834e65105e0368c38b813e219c4ba8f54d7f2d542a51544df5091fa",
+        "bytes": 281
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    },
+    {
+      "entry": "001AF0E0",
+      "body_start": "001AF0E0",
+      "body_end_exclusive": "001AFDA8",
+      "metadata_body_bytes": 2216,
+      "span_bytes": 3272,
+      "span_sha256": "998fa57fb27267a27eabcb6e78362c251fea5a67621288e5b81e9bdac9f537b1",
+      "span_file_offset": 717280,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "listed_instructions": 554,
+      "listed_bytes": 2216,
+      "listed_sequence_sha256": "6f3e31ac40a87ac2aaf4a1ea8ae513d23cc7ddc9fbb82f1a29a87e13f94856fd",
+      "listed_words_all_joined": true,
+      "contiguous_span_fully_listed": false,
+      "omitted_span_ranges_exclusive": [
+        [
+          "001AF714",
+          "001AF7F8"
+        ],
+        [
+          "001AF81C",
+          "001AF920"
+        ],
+        [
+          "001AF944",
+          "001AFA48"
+        ],
+        [
+          "001AFBC4",
+          "001AFCF8"
+        ]
+      ],
+      "omitted_span_bytes": 1056,
+      "omitted_words_semantics": "OPEN",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001af0e0.json",
+        "sha256": "4f7c8c8c38ee8da2ebcfd94a7087f70dee4a47ed4f29df86603461cd111b4045",
+        "bytes": 79099
+      },
+      "metadata": {
+        "embedded_in_listing": true,
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\source\\ins_001af0e0.json",
+        "sha256": "4f7c8c8c38ee8da2ebcfd94a7087f70dee4a47ed4f29df86603461cd111b4045",
+        "bytes": 79099
+      },
+      "claim": "Original word identity/extent only; semantic/caller/ownership/native admission separate."
+    }
+  ],
+  "direct_call_target_join_count": 124,
+  "direct_call_target_joins": [
+    {
+      "pc": "001B7270",
+      "target": "001AF0E0",
+      "caller": {
+        "name": "FUN_001b7160",
+        "address": "001b7160"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "fc1a6b1ca85acfa7ef2392cd92d0c01cd9c8d3c1f1cbcd61828a6c57eed63316",
+      "file_offset": 750448,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_001af0e0.json",
+        "sha256": "28d5648db6b5d9b1de349f7abf9cf6cf130a8da7a5c9b1830584b83463dd1b43",
+        "bytes": 427
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "001B727C",
+      "target": "001AF0E0",
+      "caller": {
+        "name": "FUN_001b7160",
+        "address": "001b7160"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "fc1a6b1ca85acfa7ef2392cd92d0c01cd9c8d3c1f1cbcd61828a6c57eed63316",
+      "file_offset": 750460,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_001af0e0.json",
+        "sha256": "28d5648db6b5d9b1de349f7abf9cf6cf130a8da7a5c9b1830584b83463dd1b43",
+        "bytes": 427
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00126B68",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158824,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126B74",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158836,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126B80",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158848,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126B8C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158860,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126B98",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158872,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126BA4",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158884,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126BF0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158960,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126BFC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158972,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126C08",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158984,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126C14",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 158996,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126C20",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 159008,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126C2C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 159020,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126CDC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 159196,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126CE8",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 159208,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126CF4",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 159220,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126D00",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 159232,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126D0C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 159244,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126D18",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 159256,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00126D2C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00126940",
+        "address": "00126940"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 159276,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "00125BC0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00125ba0",
+        "address": "00125ba0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 154816,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00125BD0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00125ba0",
+        "address": "00125ba0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 154832,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00125CFC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00125ba0",
+        "address": "00125ba0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 155132,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00125D44",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00125ba0",
+        "address": "00125ba0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 155204,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00172BCC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00172b20",
+        "address": "00172b20"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 470220,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00172BD8",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00172b20",
+        "address": "00172b20"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 470232,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00172BE4",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00172b20",
+        "address": "00172b20"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 470244,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00172BF0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00172b20",
+        "address": "00172b20"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 470256,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00172CFC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00172ca0",
+        "address": "00172ca0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 470524,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00172D08",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00172ca0",
+        "address": "00172ca0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 470536,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00172D58",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00172ca0",
+        "address": "00172ca0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 470616,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00172D64",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_00172ca0",
+        "address": "00172ca0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 470628,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021D5C4",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021d0f0",
+        "address": "0021d0f0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1169092,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E2A4",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172388,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E2B0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172400,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E2BC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172412,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E2C8",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172424,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E2D4",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172436,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E2E0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172448,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E330",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172528,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E360",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172576,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E36C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172588,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E378",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e210",
+        "address": "0021e210"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172600,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E4C4",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e450",
+        "address": "0021e450"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172932,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E4D0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e450",
+        "address": "0021e450"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172944,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E4DC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e450",
+        "address": "0021e450"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172956,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E4E8",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e450",
+        "address": "0021e450"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172968,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E4F4",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e450",
+        "address": "0021e450"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172980,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E500",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e450",
+        "address": "0021e450"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1172992,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E534",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e450",
+        "address": "0021e450"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173044,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E540",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e450",
+        "address": "0021e450"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173056,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E54C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e450",
+        "address": "0021e450"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173068,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E624",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173284,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E630",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173296,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E63C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173308,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E648",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173320,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E654",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173332,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E660",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173344,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E66C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173356,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E678",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173368,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E684",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173380,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021E690",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e590",
+        "address": "0021e590"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1173392,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021EABC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e730",
+        "address": "0021e730"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1174460,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021EADC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e730",
+        "address": "0021e730"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1174492,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021EAE8",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e730",
+        "address": "0021e730"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1174504,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021EB1C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e730",
+        "address": "0021e730"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1174556,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021EB28",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e730",
+        "address": "0021e730"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1174568,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021EB34",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e730",
+        "address": "0021e730"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1174580,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021EB40",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021e730",
+        "address": "0021e730"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1174592,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021FFCC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021ff30",
+        "address": "0021ff30"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1179852,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021FFD8",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021ff30",
+        "address": "0021ff30"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1179864,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031D7F0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2218224,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031D908",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2218504,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031D928",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2218536,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031D958",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2218584,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031D964",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2218596,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031D9C0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2218688,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031D9D0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2218704,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031DAB0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2218928,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031DAD0",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2218960,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031DB00",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2219008,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031DB0C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0031d7b0",
+        "address": "0031d7b0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 2219020,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CB14",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021c880",
+        "address": "0021c880"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166356,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CBEC",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021cb90",
+        "address": "0021cb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166572,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CBF8",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021cb90",
+        "address": "0021cb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166584,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CC04",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021cb90",
+        "address": "0021cb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166596,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CC10",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021cb90",
+        "address": "0021cb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166608,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CC1C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021cb90",
+        "address": "0021cb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166620,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CC28",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021cb90",
+        "address": "0021cb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166632,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CC5C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021cb90",
+        "address": "0021cb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166684,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CC68",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021cb90",
+        "address": "0021cb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166696,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021CC74",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021cb90",
+        "address": "0021cb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1166708,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0042CE7C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0042ce60",
+        "address": "0042ce60"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 3329916,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0042CE88",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0042ce60",
+        "address": "0042ce60"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 3329928,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0042CE94",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0042ce60",
+        "address": "0042ce60"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 3329940,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0042CF20",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0042ceb0",
+        "address": "0042ceb0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 3330080,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0042CF2C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0042ceb0",
+        "address": "0042ceb0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 3330092,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0042CF38",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0042ceb0",
+        "address": "0042ceb0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 3330104,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021FB20",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021fa00",
+        "address": "0021fa00"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1178656,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021FB2C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021fa00",
+        "address": "0021fa00"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1178668,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021FE50",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021fa00",
+        "address": "0021fa00"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1179472,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021FE5C",
+      "target": "00126FC0",
+      "caller": {
+        "name": "FUN_0021fa00",
+        "address": "0021fa00"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "9a2a76c260229ef726a3a1c50ddcac277fe6e41cd6ccf27142fb2261bfb3976c",
+      "file_offset": 1179484,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126fc0.json",
+        "sha256": "ee8069606116293973fa88da35778e5573cb861949b430dfda29c381cc8fc307",
+        "bytes": 17259
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00122A9C",
+      "target": "00126940",
+      "caller": {
+        "name": "FUN_00122740",
+        "address": "00122740"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "7612159749a8105d090794ea41605a3e42825944907f0c5689d19aeb43ff54e4",
+      "file_offset": 142236,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126940.json",
+        "sha256": "8d8dc5bf9e0efaad50f5473fe499f0d020bea473c3d6dc87e08e9cbaebe0b7da",
+        "bytes": 426
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00125FA8",
+      "target": "00126940",
+      "caller": {
+        "name": "FUN_00125f10",
+        "address": "00125f10"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "7612159749a8105d090794ea41605a3e42825944907f0c5689d19aeb43ff54e4",
+      "file_offset": 155816,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00126940.json",
+        "sha256": "8d8dc5bf9e0efaad50f5473fe499f0d020bea473c3d6dc87e08e9cbaebe0b7da",
+        "bytes": 426
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002F45A4",
+      "target": "0031DB60",
+      "caller": {
+        "name": "FUN_002f4500",
+        "address": "002f4500"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "01261f8527ac10d3aa5df3f1bd065b23181e2f5291723803ca7ea49739d95790",
+      "file_offset": 2049700,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_0031db60.json",
+        "sha256": "507a4bb3558c3ca3d0c5f9cfc545acb1546c6640a3498c2b3e09cded9845788a",
+        "bytes": 741
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002F4618",
+      "target": "0031DB60",
+      "caller": {
+        "name": "FUN_002f4500",
+        "address": "002f4500"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "01261f8527ac10d3aa5df3f1bd065b23181e2f5291723803ca7ea49739d95790",
+      "file_offset": 2049816,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_0031db60.json",
+        "sha256": "507a4bb3558c3ca3d0c5f9cfc545acb1546c6640a3498c2b3e09cded9845788a",
+        "bytes": 741
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031DC18",
+      "target": "0031D230",
+      "caller": {
+        "name": "FUN_0031db60",
+        "address": "0031db60"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "4c3041ca3ce6428439f87076418a2f03b208ff596e5a61aa8a63fda990cb67cb",
+      "file_offset": 2219288,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_0031d230.json",
+        "sha256": "e6184dfeea85f5b1ec4644f98e6df83705867fb77ec37c418e410f9b78e31aa6",
+        "bytes": 257
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0031CF70",
+      "target": "0031D7B0",
+      "caller": {
+        "name": "FUN_0031ce60",
+        "address": "0031ce60"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "0a080dc8d9e69f24f289aaaf6679621fdac81b0b866abdf60a659f6a2b7e6404",
+      "file_offset": 2216048,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_0031d7b0.json",
+        "sha256": "2b7dd8b30b20c4abee89dd4e3234d4cc4feaaa1b7faa7b61247d6e9c96b774c9",
+        "bytes": 256
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "001270B4",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_00126fc0",
+        "address": "00126fc0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 160180,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "Saved listing available separately"
+    },
+    {
+      "pc": "002EBD0C",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_002ebcb0",
+        "address": "002ebcb0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2014732,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002EBD5C",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_002ebcb0",
+        "address": "002ebcb0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2014812,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002EBDA4",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_002ebcb0",
+        "address": "002ebcb0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2014884,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002EBBB4",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_002ebb90",
+        "address": "002ebb90"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2014388,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002E97EC",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_002e97e0",
+        "address": "002e97e0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2005228,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002E98B0",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_002e9810",
+        "address": "002e9810"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2005424,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002E98C0",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_002e9810",
+        "address": "002e9810"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2005440,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021F4A4",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_0021f4a0",
+        "address": "0021f4a0"
+      },
+      "transfer_kind": "J_UNLINKED_TRANSFER_REPORTED_CALL_BY_GHIDRA",
+      "word_sha256": "d380adb58b60c331e3b3f12d105761268d86c6eb62e1d2b0aa6ccd71182f5da3",
+      "file_offset": 1176996,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021F638",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_0021f5d0",
+        "address": "0021f5d0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 1177400,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "0021F758",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_0021f5d0",
+        "address": "0021f5d0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 1177688,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002EBC44",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_002ebbe0",
+        "address": "002ebbe0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2014532,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "002EBB64",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_002ebb30",
+        "address": "002ebb30"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2014308,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "00302884",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_003025f0",
+        "address": "003025f0"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 2107780,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    },
+    {
+      "pc": "004E4054",
+      "target": "00333B30",
+      "caller": {
+        "name": "FUN_004e4000",
+        "address": "004e4000"
+      },
+      "transfer_kind": "JAL_LINKED_CALL",
+      "word_sha256": "edeae2067ca53c920c11ef347b548b75ca6235e78ad2376f726de2d8f5310a63",
+      "file_offset": 4079956,
+      "source_ref": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-source\\refs_00333b30.json",
+        "sha256": "40b7dcb735f601259f95c7755ba32cb4ae304424e5c5510738aa4dec1990e603",
+        "bytes": 2638
+      },
+      "arguments_and_path": "OPEN: direct target joined only; surrounding instruction/dataflow not joined at freeze"
+    }
+  ],
+  "data_range_pins": [
+    {
+      "label": "blend_table6x6",
+      "start": "005A3FC0",
+      "bytes": 144,
+      "file_offset": 4866240,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "sha256": "4ced2642a98600b860ba09f7d42940c2507075a71841cb2eab1afe1b65a4f2ff",
+      "warning": "Data identity only; dispatch targets omitted by split Ghidra body are not semantically proved by table pointers alone."
+    },
+    {
+      "label": "fast_blend_enum_map11",
+      "start": "005E4BD0",
+      "bytes": 44,
+      "file_offset": 5131472,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "sha256": "c4109d0cba1fb45c0076d12464dd17e4eb2bfbf4367465f2e8ce527427976442",
+      "warning": "Data identity only; dispatch targets omitted by split Ghidra body are not semantically proved by table pointers alone."
+    },
+    {
+      "label": "alpha_compare_dispatch9",
+      "start": "005FCED0",
+      "bytes": 36,
+      "file_offset": 5230544,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "sha256": "3e652aea751a1d354fb0a07a68c2f5b83dd915d8ecb6c87ed2016fa3ab9ee2ad",
+      "warning": "Data identity only; dispatch targets omitted by split Ghidra body are not semantically proved by table pointers alone."
+    },
+    {
+      "label": "dstblend_dispatch9",
+      "start": "005FCF00",
+      "bytes": 36,
+      "file_offset": 5230592,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "sha256": "de0dfeba9c43b95ad74b81b810fbb3b441a9ecbd7285560277b425c47ecc9bfc",
+      "warning": "Data identity only; dispatch targets omitted by split Ghidra body are not semantically proved by table pointers alone."
+    },
+    {
+      "label": "srcblend_dispatch9",
+      "start": "005FCF30",
+      "bytes": 36,
+      "file_offset": 5230640,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "sha256": "8d0ee9d08f9dd83af9f4f389e857e4a274c8c3cc86043d26bba3141b6546b198",
+      "warning": "Data identity only; dispatch targets omitted by split Ghidra body are not semantically proved by table pointers alone."
+    },
+    {
+      "label": "raw_setter_function_pointer",
+      "start": "005A4140",
+      "bytes": 4,
+      "file_offset": 4866624,
+      "pt_load": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984,
+        "memsz": 7096448,
+        "flags": 7
+      },
+      "sha256": "a579789aa2ebbb185ca864f155482665fc3b14c97aef96b3cd686c0dec74e2c7",
+      "warning": "Data identity only; dispatch targets omitted by split Ghidra body are not semantically proved by table pointers alone."
+    }
+  ],
+  "gap_summary": {
+    "00126940": [
+      [
+        "00126A00",
+        "00126A04"
+      ],
+      [
+        "00126B3C",
+        "00126B40"
+      ]
+    ],
+    "001AF0E0": [
+      [
+        "001AF714",
+        "001AF7F8"
+      ],
+      [
+        "001AF81C",
+        "001AF920"
+      ],
+      [
+        "001AF944",
+        "001AFA48"
+      ],
+      [
+        "001AFBC4",
+        "001AFCF8"
+      ]
+    ]
+  },
+  "negative_controls": {
+    "in_memory_changed_original_word_detected": true,
+    "split_body_coverage_is_not_contiguous_span": true
+  },
+  "tracing_freeze": "Owner requires checkpoint publication before further source/matching/implementation. No queries or tracing continued after root freeze; this controller consumes only already saved listings/refs plus pinned ELF for identity joins.",
+  "pending_before_native_producer": [
+    "31D7B0 descriptor overrides,31CE60 queue and31DB60 scheduling have saved decompilation/xrefs only; complete surrounding words/dataflow/callee effects not joined.",
+    "1AF0E0 split-body computed-switch targets are omitted; alpha compare/ref semantics and every conversion prerequisite are not fully proved.",
+    "An admitted source pipeline/material ID does not itself select surrounding raster pass or prove absence of object descriptor overrides.",
+    "Actual per-view inherited alpha compare/ref and Armory runtime object-descriptor binding remain required inputs.",
+    "GS depth comparison/native projection equality and quantization mapping is a separate native binding gate; do not relabel existing TEST GL_LESS as proved retail behavior.",
+    "Decompilation names/signatures are orientation; no complete source raster defaults or whole-function/native equivalence claimed."
+  ],
+  "current_limits": {
+    "source_raster_defaults_proved": false,
+    "original_VU_comparisons": 0,
+    "oracle_runs": 0,
+    "model_calls": 0,
+    "native_implementation_edits": 0,
+    "ownership_admissions": 0,
+    "transformed_credit_added": 0,
+    "native_credit_added": 0
+  },
+  "live_process_handles_owned": [],
+  "retained_preflight_failure": {
+    "status": "INITIAL_DIRECT_TRANSFER_CLASS_ASSERTION_FAILED",
+    "reason": "First join draft assumed Ghidra UNCONDITIONAL_CALL always meant JAL. Existing refs include unlinked J tail transfer; corrected checker retains actual opcode distinction, no xref or original bytes changed.",
+    "compiler_or_oracle_runs": 0
+  }
+}

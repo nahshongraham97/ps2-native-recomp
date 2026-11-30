@@ -17,7 +17,7 @@ architecture, ownership admission or credit rules. The 5S.9 full-catalogue leaf
 cohort is capability only and cannot add to either credited tier. Apply the
 measured-pass stop rule in the execution contract before further bindings.
 
-**Exact resume:** The unskinned Armory5818D0 component is verified and its implementation is published on main. Next lighting work must first prove actual retail light/raster producers, active UV ownership and excluded material/skinned paths. Diagnostic rendering and ledger20/2/236 remain unchanged; original VU equivalence and whole-game acceptance remain OPEN.
+**Exact resume:** Source identity for retail light/raster producers is verified as research:44light bodies/4,085words and10raster metadata bodies/1,905words, with explicit gaps. Verify this checkpoint published on both main branches before dependent work; then recover actual ArmoryMKO values using existing tools and prove producers before native binding. No new credit; ledger20/2/236 and whole-game OPEN.
 
 **Branch rule:** Every change is worked on, committed and pushed directly to main in both repositories. The only permitted side branch is the existing frozen r192-aot-closure-proof in the fork. Do not create, restore, switch to or commit on any other branch. The owner explicitly directed removal of the two merged Phase6 branches; their commits remain on main. Do not interpret historical branch records as permission to recreate them.
 

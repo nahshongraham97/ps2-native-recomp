@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "address": "001cf850",
+      "bytes": "64a6828f",
+      "instruction": "lw v0,-0x599c(gp)",
+      "comment": null
+    },
+    {
+      "address": "001cf854",
+      "bytes": "21108200",
+      "instruction": "addu v0,a0,v0",
+      "comment": null
+    },
+    {
+      "address": "001cf858",
+      "bytes": "0800e003",
+      "instruction": "jr ra",
+      "comment": null
+    },
+    {
+      "address": "001cf85c",
+      "bytes": "0000428c",
+      "instruction": "_lw v0,0x0(v0)",
+      "comment": null
+    }
+  ],
+  "offset": 0,
+  "limit": 2000,
+  "total": 4,
+  "has_more": false
+}
