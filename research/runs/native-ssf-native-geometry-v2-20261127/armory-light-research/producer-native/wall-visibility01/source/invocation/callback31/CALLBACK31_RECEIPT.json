@@ -1,0 +1,162 @@
+{
+  "status": "CALLBACK31_TYPED_STATE_EFFECT_SOURCE_PROVED_REQUIRED_EFFECT_OWNER_UNBOUND",
+  "source_pins": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko": "ef477b4b6b375d98f91cbded1dd67213cf7b7c866de16c2d754c74f4a0281c44",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json": "c4c3d4d8875106b98bbb02fc493d013c754bc65a2a23e030c1fb1fcd241b7670",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\COMMON_1000_DIRECT_CALL_SCAN.json": "1bbdd614393ef267e6be3a1ea549ba3bf1e7d07755bc2d16c7165d3c7988861c",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\INVOCATION_RECEIPT.json": "ae44fac269d1ca99e9fa10ead7d806c97f7b33749e5e43e91815282f6c3a498e",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\VISIBILITY_SOURCE_CONTRACT.json": "936824bcd4e87d612d41eca67ad15c161ff98d96351a081261811dfd5cbf7b81",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\prove_callback31.py": "ad05e18ee3bb885945e9ace1118964305bd2306e25490e977ae1b39fc859a01a"
+  },
+  "word_receipt_sha256": "80ef3ae68ea43103e0aefdf09742d25b8fd60a47e7f9c71f9c3aace5dec55e49",
+  "callback": {
+    "id_one_based": 31,
+    "index": 30,
+    "name": "armory_hide_crusher_fx",
+    "command_start": 34460,
+    "command_bytes": 84,
+    "command_sha256": "c7b697aa1c9eb24f99b20fdb5320768c05a37e32b5f65dc24199bf53f11c477c",
+    "zero_return_marker_offset": 34544,
+    "logical_complete_span_bytes": 88,
+    "logical_complete_span_sha256": "98f3ff65cceb173cc20ca295d4842db941fb7dbefbd7c1a8eb2dcbf20fd0ad13",
+    "commands": [
+      {
+        "offset_in_mko": 34460,
+        "bytes": 16,
+        "raw_native_code": "00000004",
+        "callee": "00217ec0",
+        "function": "armory_hide_crusher_fx",
+        "raw_sha256": "610da22aa5495d07414fccf70ceec459e21c5fc960bd1b2274e0b3a8b04398c1",
+        "arguments_hex": "0300000003000000"
+      },
+      {
+        "offset_in_mko": 34476,
+        "bytes": 16,
+        "raw_native_code": "00000002",
+        "callee": "00217f20",
+        "function": "armory_hide_crusher_fx",
+        "raw_sha256": "bc6c313772d18031da1b43a7b85d9edbfad42355f84501a8e84572a7c78d5550",
+        "arguments_hex": "0400000000000000"
+      },
+      {
+        "offset_in_mko": 34492,
+        "bytes": 24,
+        "raw_native_code": "0000000d",
+        "callee": "00217a10",
+        "function": "armory_hide_crusher_fx",
+        "raw_sha256": "0cdf6f660ce88cbc70f8ed17099977105230f4353d2f7767e06650bb49a98f08",
+        "arguments_hex": "0000000003000000040000000f000000"
+      },
+      {
+        "offset_in_mko": 34516,
+        "bytes": 16,
+        "raw_native_code": "00000001",
+        "callee": "00217f40",
+        "function": "armory_hide_crusher_fx",
+        "raw_sha256": "e4fd066c91d1d80a6553b256a3f05a75573dd2a3251081e4f1ffbc00c5cf5be2",
+        "arguments_hex": "0000000002000000"
+      },
+      {
+        "offset_in_mko": 34532,
+        "bytes": 12,
+        "raw_native_code": "02000159",
+        "callee": "00236e30",
+        "function": "armory_hide_crusher_fx",
+        "raw_sha256": "f30b0a2b9501167651288c2a39e163bf2c29d20c488bb838ea6231545495e242",
+        "arguments_hex": "01000000"
+      }
+    ]
+  },
+  "invocation_ABI": [
+    "14ABB0passescontext64E80C,count1,value0to216750;14AD00samewithvalue1. Theseoccuraftervisibility/effecttransitionwritesinjoinedsourceorder.",
+    "216750validatescontextandcount1..5,storeslow32ofthirdABIargumentat*(context+1A8)+0C. Thisisfunction-frameword3,notaregisterorschedulertaskpointer.",
+    "216630selectsONEBASED31andkeepsactiveframeargumentstorage;216460executesfunctionanditszero-returnmarker.",
+    "217EC0cmd(3,3)loadsframeword3intoR3;217F20cmd(4,0)setsR4=0;217A10cmd(0,3,4,15)selectstable5FE5D0[3]=217A80EQandsetsR0=(state==0).",
+    "217F40cmd(0,2)patchesnextcommandargumentfromR0. Raw02000159->236E30tail292030withthisboolargument. Typednativecodecanreducefixedsourceoperationswithoutanopcode/registermodel."
+  ],
+  "truth_table": [
+    {
+      "transition_argument": 0,
+      "context_frame_word3": 0,
+      "compare_op15_equal_zero": 1,
+      "native292030_argument": 1,
+      "written_owner_data44": 0
+    },
+    {
+      "transition_argument": 1,
+      "context_frame_word3": 1,
+      "compare_op15_equal_zero": 0,
+      "native292030_argument": 0,
+      "written_owner_data44": 1
+    }
+  ],
+  "native_effect": {
+    "function": "00292030",
+    "global_owner": "0064eab0",
+    "global_generation": "0064eab4",
+    "lifetime_guard": "Ownernonnullandowner+4equalsrecordedgeneration;elseoriginalno-op.12E930looksthroughowner+E8generation-validcomponentlistvia130860,andvirtualgetter+4;nullreturneddataalsooriginalno-op.",
+    "write": "data+44 = NOT(argument !=0). Foractualtransition0/1thisequalsstateexactly.",
+    "allocation": "Callback31/292030allocatesnothinganddoesnotcreateorretainanowner.130860mayunlink/recycleinvalidwrappernodeswhilelookingupdata;rawpointerstalenessmustnotbeportedintonativeobjects."
+  },
+  "owner_factory": {
+    "script_command": {
+      "offset_in_mko": 20200,
+      "bytes": 24,
+      "raw_native_code": "02000158",
+      "callee": "00236e40",
+      "function": "startup_armory",
+      "raw_sha256": "02264c9a03529df186cf47cd901997850389ec0a72bbacacf45272b98ccc7c46",
+      "arguments_hex": "07000000550000000000000000002041"
+    },
+    "source_function": "startup_armory",
+    "wrapper": "00236e40",
+    "factory": "00291c00",
+    "original_arg_words": [
+      "00000007",
+      "00000055",
+      "00000000",
+      "41200000"
+    ],
+    "wrapper_ABI": "a0=7,a1=85,f12=float0,f13=float10;meaningsoftheintegercapacity/selectorargumentsarenotguessed.",
+    "condition": "291C00clearsowner64EAB0/stamp64EAB4,thenrequirescurrentlevelindex660094==2andresource300050(ARMORY_ROCKS,A019,0)success.",
+    "source_resource": {
+      "address": "0062a3a8",
+      "bytes": 13,
+      "sha256": "8ad275e625d56125ef7465fe93cffd0fde4ea7840e9f8515ee513e20ec99d304",
+      "text": "ARMORY_ROCKS"
+    },
+    "task": "Creates12DE80(tagA010,prio20,callback292090,data48hex,outptr). Stores taskidentityandgenerationin64EAB0/B4;attachescreatedobjects/taskunderBACKGROUND+2C. Existingdata/geometry/lifetimefailuresremainexplicitdependencies.",
+    "ordering": "InitialmoduleID5startupcommand20200runsbeforeloaderinvokeswallID30andregisterscallback31. No nativefallbackobjectisinvented."
+  },
+  "field44_consumer": {
+    "callback": "00292090",
+    "semantics": "Reads currentcallbackdata64DF4C. Subtracts122B80stepfromtimer+2CBEFOREfield44test. Onlyfield44==0andexpiredtimerentersnew-emission/random/slotcreationbranch. Existingparticleupdatesandfurthergeometryprocessingexecuteafterthegateevenwhen44!=0.",
+    "result": "Originalf0returnsnegative1ifnocurrentdata,positive1afterprocessing;genericreschedule/stopmeaningisnotprovedhere.",
+    "required_dependencies": [
+      "source-correspondingstep122B80withoutinventedseconds/frameunits",
+      "random185B70/185BE0andstate/order",
+      "geometry/submesh212C60andupdates2923E0/2927D0",
+      "ARMORY_ROCKSresourceandBACKGROUNDownership",
+      "taskA010lifetime/schedulingandscene-resetretirement"
+    ]
+  },
+  "typed_native_callback_contract": {
+    "possible": true,
+    "signature": "on_wall_rule_transition(bool active, required ArmoryRockEffectOwnerBinding)",
+    "behavior": "Set emission_suppressed=active onthecorrectnativeeffectownerafterthealreadyprovedtransitioneffects,withoutreassociationornewallocation.",
+    "owner_binding": "Distinguishliveowner,validatedsourcecreationabsence/expiredsame-lifetimeowner,andunboundUnknown. AnunknownrequiredFX/taskbindingfailsbyname;neverpretendtheserviceisempty.",
+    "known_absence": "Originalnull/staleowner/datameansno-op. Atypedweakhandlecanpreserveknownlifetimeexpirywithoutguestgenerationwords. Thisdoesnotauthorizeignoringunboundcreation/geometry/effectservices.",
+    "prohibited": "No consoleVM,opcodeparser,sourcecontext/registerarray,guestpointers,or genericconsole state machine isproposed. A latergeneratedtypedfunctionimplementsfixedfive-commanddataflowonly."
+  },
+  "limits": [
+    "Scalarboolcallbackeffectandactualfactory/orderareproved;thefullARMORY_ROCKSsimulation/clock/random/rendering/nativeownershipclosureisOPEN.",
+    "Nooriginalprogramexecution,hardwarecomparison,tasktimingcaptureorwholegameacceptanceisclaimed.",
+    "Originalclass/vtablenamesandunseenusersoffield44arenotinvented. Thetypednameemission_suppresseddescribestheproved292090gateonly."
+  ],
+  "canonical_edits": 0,
+  "oracle_runs": 0,
+  "original_executions": 0,
+  "native_credit_added": 0,
+  "live_process_handles": []
+}

@@ -1,0 +1,28 @@
+{
+  "name": "test_native_retail_loaded_system_art",
+  "argv": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_native_retail_loaded_system_art.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\f7b9300\\fixture"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\cwd",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "seconds": 1.0368732000060845,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_native_retail_loaded_system_art.exe",
+    "sha256": "3acd1bbc7286f37ff7832a4349e1432aab5bfe2619f05d9bd48dc8823bed3f97",
+    "bytes": 3076608
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_native_retail_loaded_system_art.stdout.log",
+    "sha256": "058180c79b02f51d57efedaa7bd2c0b3292eefbab882fa2a995935c6b953c66a",
+    "bytes": 196
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_native_retail_loaded_system_art.stderr.log",
+    "sha256": "bb613e90fdf91d43e66d0b261abb6be1deaee144aba3f92962206df7ec9b6b65",
+    "bytes": 139
+  },
+  "status": "PASS"
+}

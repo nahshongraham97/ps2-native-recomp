@@ -1,0 +1,231 @@
+[0/2] Re-checking globbed directories...
+[1/213] Linking CXX static library libmka_native_heap.a
+[2/213] Linking CXX static library libmka_native_saved_profile_defaults.a
+[3/213] Linking CXX static library libmka_native_typed_compiler.a
+[4/213] Linking CXX static library libmka_native_gpu_completion.a
+[5/213] Linking CXX static library libmka_native_user_paths.a
+[6/213] Linking CXX executable native_typed_recomp.exe
+[7/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/font_metrics.cpp.obj
+[8/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/font_layout.cpp.obj
+[9/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/font_atlas.cpp.obj
+[10/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/font_geometry.cpp.obj
+[11/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_assets.cpp.obj
+C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/movie_assets.cpp:108:59: warning: 'u8path<std::string, 0>' is deprecated [-Wdeprecated-declarations]
+  108 |             auto joined=io_path(s->root)/std::filesystem::u8path(*relative);
+      |                                                           ^
+C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/include/c++/v1/__filesystem/u8path.h:73:37: note: 'u8path<std::string, 0>' has been explicitly marked deprecated here
+   73 | [[nodiscard]] _LIBCPP_HIDE_FROM_ABI _LIBCPP_DEPRECATED_WITH_CHAR8_T path u8path(const _Source& __s) {
+      |                                     ^
+C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/include/c++/v1/__configuration/attributes.h:465:43: note: expanded from macro '_LIBCPP_DEPRECATED_WITH_CHAR8_T'
+  465 | #  define _LIBCPP_DEPRECATED_WITH_CHAR8_T _LIBCPP_DEPRECATED
+      |                                           ^
+C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/include/c++/v1/__configuration/attributes.h:412:47: note: expanded from macro '_LIBCPP_DEPRECATED'
+  412 | #    define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                               ^
+1 warning generated.
+[12/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_container.cpp.obj
+[13/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_metadata.cpp.obj
+[14/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/native_file.cpp.obj
+C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/native_file.cpp:31:24: warning: result of comparison of constant 9223372036854775807 with expression of type 'DWORD' (aka 'unsigned long') is always false [-Wtautological-constant-out-of-range-compare]
+   31 |             if(capacity>buffer.max_size()){error=std::make_error_code(std::errc::value_too_large);return false;}
+      |                ~~~~~~~~^~~~~~~~~~~~~~~~~~
+1 warning generated.
+[15/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_pes_index.cpp.obj
+[16/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_clock_math.cpp.obj
+[17/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_timecode.cpp.obj
+[18/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_clock_history.cpp.obj
+[19/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_clock_filter.cpp.obj
+[20/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/mpeg2_timing.cpp.obj
+[21/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_service_clock.cpp.obj
+[22/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_eligibility_numeric.cpp.obj
+[23/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_frame_eligibility.cpp.obj
+[24/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_control.cpp.obj
+[25/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_host_clock.cpp.obj
+[26/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_playback_adapters.cpp.obj
+[27/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_playback_session.cpp.obj
+[28/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_playback.cpp.obj
+[29/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_output_position.cpp.obj
+[30/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_native_context.cpp.obj
+[31/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_backend_driver.cpp.obj
+[32/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_service.cpp.obj
+[33/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_frame_work.cpp.obj
+[34/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_descriptor_rewrite.cpp.obj
+[35/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_audio_clock_anchor.cpp.obj
+[36/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_timestamp_association.cpp.obj
+[37/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_audio_progress.cpp.obj
+[38/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_service_host_clock.cpp.obj
+[39/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_service_acquisition.cpp.obj
+[40/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_pcm_downmix.cpp.obj
+[41/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_adx_blocks.cpp.obj
+[42/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_admission_feed.cpp.obj
+[43/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_pcm_mix.cpp.obj
+[44/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_adx_header.cpp.obj
+[45/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_decoder_mode.cpp.obj
+[46/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_adx_profile.cpp.obj
+[47/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_prefix_events.cpp.obj
+[48/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_adx_stream.cpp.obj
+[49/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_header_unit.cpp.obj
+[50/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_header_boundary.cpp.obj
+[51/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_userdata_retention.cpp.obj
+[52/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_source_syntax_index.cpp.obj
+[53/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_pcm_binding.cpp.obj
+[54/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_catalog.cpp.obj
+[55/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_kernel_policies.cpp.obj
+[56/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_gain.cpp.obj
+[57/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_source.cpp.obj
+[58/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_subtitles.cpp.obj
+[59/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_gpu.cpp.obj
+[60/213] Linking CXX static library libmka_native_audio_device.a
+[61/213] Linking CXX static library libmka_native_content_volume.a
+[62/213] Linking CXX static library libmka_native_saved_profile_child.a
+[63/213] Linking CXX static library libmka_native_profile_aggregate.a
+[64/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_color.cpp.obj
+[65/213] Linking CXX static library libmka_native_profile_preferences.a
+[66/213] Linking CXX static library libmka_native_retail_task_registry.a
+[67/213] Linking CXX static library libmka_native_wave_allocation.a
+[68/213] Linking CXX static library libmka_native_allocation_class.a
+[69/213] AOT compile source-verified retail scalar functions to typed native C++
+[70/213] Linking CXX static library libmka_native_sound_resources.a
+[71/213] Linking CXX static library libmka_native_game_actions.a
+[72/213] Linking CXX static library libmka_native_retail_game_session.a
+[73/213] Linking CXX static library libmka_native_permanent_string_data.a
+[74/213] Linking CXX static library libmka_native_retail_loading.a
+[75/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_gl_device.cpp.obj
+[76/213] Linking CXX static library libmka_native_retail_archive.a
+[77/213] Linking CXX static library libmka_native_retail_keyboard.a
+[78/213] Linking CXX static library libmka_native_retail_crt.a
+[79/213] Linking CXX static library libmka_native_retail_memory_owners.a
+[80/213] Linking CXX static library libmka_native_allocation_profile.a
+[81/213] Linking CXX static library libmka_native_art_section_data.a
+[82/213] Linking CXX executable eerecomp.exe
+[83/213] Linking CXX static library libmka_native_retail_sound_runtime.a
+[84/213] Linking CXX static library libmka_native_save_store.a
+[85/213] Building CXX object CMakeFiles/mka_native_media.dir/runtime/src/native/movie_decode.cpp.obj
+[86/213] Linking CXX static library libmka_native_retail_text_storage.a
+[87/213] Linking CXX static library libmka_native_media.a
+[88/213] Linking CXX static library libmka_native_retail_middleware_frame.a
+[89/213] Linking CXX static library libmka_native_retail_file_paths.a
+[90/213] Linking CXX static library libmka_native_retail_profile_owners.a
+[91/213] Linking CXX static library libmka_native_retail_game_resource_registry.a
+[92/213] Building CXX object CMakeFiles/mka_native_typed_retail.dir/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77/native_typed_retail.cpp.obj
+[93/213] Linking CXX static library libmka_native_retail_platform.a
+[94/213] Linking CXX static library libmka_native_typed_retail.a
+[95/213] Building CXX object CMakeFiles/mka_native_retail_ssf.dir/runtime/src/native/retail_scene_lighting.cpp.obj
+[96/213] Linking CXX static library libmka_native_retail_ssf.a
+[97/213] Building CXX object CMakeFiles/mka_native_retail_system_art_cpu.dir/runtime/src/native/retail_system_art_cpu.cpp.obj
+[98/213] Linking CXX static library libmka_native_retail_system_art_cpu.a
+[99/213] AOT compile original retail startup into owned native state
+native startup owned retail source emitted; platform link obligations remain
+[100/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_platform_startup.cpp.obj
+[101/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0/native_retail_entry.cpp.obj
+[102/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_crt_startup.cpp.obj
+[103/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_main.cpp.obj
+[104/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_main_frame_gates.cpp.obj
+[105/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0/native_retail_startup.cpp.obj
+[106/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_online_stub.cpp.obj
+[107/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_loaded_system_art.cpp.obj
+[108/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_arcade_ladder.cpp.obj
+[109/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_main_timing.cpp.obj
+[110/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_frame_work_storage.cpp.obj
+[111/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_loaded_system_art_main.cpp.obj
+[112/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_frame_work_storage_main.cpp.obj
+[113/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_permanent_strings.cpp.obj
+[114/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_allocator.cpp.obj
+[115/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_scene_bootstrap_prefix.cpp.obj
+[116/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_scene_bootstrap_continuation.cpp.obj
+[117/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_raster_registration.cpp.obj
+[118/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_core.cpp.obj
+[119/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_streams.cpp.obj
+[120/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_frames.cpp.obj
+[121/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_images.cpp.obj
+[122/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_textures.cpp.obj
+[123/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_rasters.cpp.obj
+[124/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_texture_dictionaries.cpp.obj
+[125/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_scene_submission.cpp.obj
+[126/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_cameras.cpp.obj
+[127/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_materials.cpp.obj
+[128/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_geometry.cpp.obj
+[129/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_transforms_kernels.cpp.obj
+[130/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_world.cpp.obj
+[131/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_transforms.cpp.obj
+[132/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_matrix_kernels.cpp.obj
+[133/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_matrix.cpp.obj
+[134/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_display_service.cpp.obj
+[135/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_camera_world.cpp.obj
+[136/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_first_scene_core.cpp.obj
+[137/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_first_scene_allocator.cpp.obj
+[138/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_sound_metadata.cpp.obj
+[139/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_main_state.cpp.obj
+[140/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_game_session_startup.cpp.obj
+[141/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_active_overlay.cpp.obj
+[142/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_main_settings_binding.cpp.obj
+[143/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_main.cpp.obj
+[144/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_section_workspace.cpp.obj
+[145/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_active_overlay_main.cpp.obj
+[146/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_post_overlay.cpp.obj
+[147/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_game_info_resources.cpp.obj
+[148/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_first_scene_continuations.cpp.obj
+[149/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_game_record_reset.cpp.obj
+[150/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_section_workspace_main.cpp.obj
+[151/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_pad_control.cpp.obj
+[152/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_pad_startup.cpp.obj
+[153/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_menu.cpp.obj
+[154/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_preferences_main.cpp.obj
+[155/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_save_startup.cpp.obj
+[156/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_aggregate_main.cpp.obj
+[157/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_resource_ids.cpp.obj
+[158/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_saved_profile_records.cpp.obj
+[159/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_saved_profile_bindings.cpp.obj
+[160/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_live_scene_main.cpp.obj
+[161/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_permission.cpp.obj
+[162/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_transition.cpp.obj
+[163/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_entry_decision.cpp.obj
+[164/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_task_retirement.cpp.obj
+[165/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_profile_transition_child.cpp.obj
+[166/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_initial_reset.cpp.obj
+[167/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_initial_task.cpp.obj
+[168/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_task_dispatch_main.cpp.obj
+[169/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_initial_task_main.cpp.obj
+[170/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_game_records.cpp.obj
+[171/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_task_lookup_main.cpp.obj
+[172/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_game_records_main.cpp.obj
+[173/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_game_options_main.cpp.obj
+[174/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_initial_movie_path.cpp.obj
+[175/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_text_storage_main.cpp.obj
+[176/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_main_reentry.cpp.obj
+[177/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_middleware_main.cpp.obj
+[178/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_file_startup.cpp.obj
+[179/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_scene_events.cpp.obj
+[180/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_dispatch_owners.cpp.obj
+[181/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_middleware_work.cpp.obj
+[182/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_initial_objects.cpp.obj
+[183/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_input_roles.cpp.obj
+[184/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_mode_state.cpp.obj
+[185/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_service_constructors.cpp.obj
+[186/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_record_owners.cpp.obj
+[187/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_audio_statistics.cpp.obj
+[188/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_main_state.cpp.obj
+[189/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_sound_bank_catalog.cpp.obj
+[190/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_sound_context_main.cpp.obj
+[191/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_sound_bank_main.cpp.obj
+[192/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_main_mode.cpp.obj
+[193/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_sound_status_main.cpp.obj
+[194/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_package.cpp.obj
+[195/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_auxiliary_words.cpp.obj
+[196/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_action_history.cpp.obj
+[197/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_participants.cpp.obj
+[198/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_input_assignments.cpp.obj
+[199/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_input_poll.cpp.obj
+[200/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_main_input_observation.cpp.obj
+[201/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_input_selection.cpp.obj
+[202/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_input_admission.cpp.obj
+[203/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_directional_light_frame.cpp.obj
+[204/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_scene_light_owners.cpp.obj
+[205/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_scene_archive.cpp.obj
+[206/213] Building CXX object CMakeFiles/test_native_retail_light_producers_gpu.dir/tests/test_retail_light_producers_gpu.cpp.obj
+[207/213] Building CXX object CMakeFiles/test_native_retail_renderer_world.dir/tests/test_retail_renderer_world.cpp.obj
+[208/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_mode_scene.cpp.obj
+[209/213] Building CXX object CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_remaining_constructors.cpp.obj
+[210/213] Linking CXX static library libmka_native_retail_startup.a
+[211/213] Linking CXX executable test_native_retail_light_producers_gpu.exe
+[212/213] Linking CXX executable test_native_retail_renderer_world.exe

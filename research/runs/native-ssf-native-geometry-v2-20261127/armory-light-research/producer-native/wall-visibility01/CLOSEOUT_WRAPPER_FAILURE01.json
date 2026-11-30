@@ -1,0 +1,8 @@
+{
+  "status": "REPORTING_WRAPPER_FAILURE_PRESERVED",
+  "script_sha256": "693e399a0230dc0d470c8c96e0cc0f38ba204d26240e51f5f38219a8224dc7d2",
+  "failure": "Assumed10 production paths; actual explicit mutation set is9. No native/compiler/checker/test failure.",
+  "correction": "Use explicit expected path set, not a guessed count. Preserve final-gates01 logs; final-gates02 reruns audits against same measured native sources.",
+  "native_source_changes": [],
+  "readme_sync_correction": "Both synced README current paragraphs updated; native/source/binary checks unaffected."
+}

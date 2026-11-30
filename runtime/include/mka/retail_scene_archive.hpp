@@ -68,6 +68,9 @@ struct RetailSsfSceneSelection {
     std::optional<RetailArmoryRasterState> armory_raster;
     std::optional<RetailArmorySourceRasterDescriptor> armory_source_raster;
     std::optional<std::uint64_t> armory_object_light_mask;
+    // Actual producer state is explicit. A saved descriptor or constructor
+    // alone must not manufacture later visibility or queue selection.
+    std::optional<RetailWorldSceneObjectSubmission> armory_source_submission;
 };
 struct RetailDecodedSsfScene {
     RetailSsfGeometryData geometry;

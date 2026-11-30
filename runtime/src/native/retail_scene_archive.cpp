@@ -1,5 +1,6 @@
 #include "mka/retail_scene_archive.hpp"
 #include "mka/retail_ssf_animation.hpp"
+#include "mka/retail_scene_queue.hpp"
 #include <array>
 #include <algorithm>
 #include <cstdio>
@@ -294,6 +295,20 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
         failure.kind=RetailSceneArchiveError::render_policy;
         failure.operation="Armory source object light-group selection is unbound";return {};
     }
+    if(armory_lit&&config.armory_source_raster&&
+       (!config.armory_source_submission||!config.armory_source_submission->source_queue_key)) {
+        failure.kind=RetailSceneArchiveError::render_policy;
+        failure.operation="Armory source visibility and queue producer state is unbound";return {};
+    }
+    if(config.armory_source_submission&&(!armory_lit||!config.armory_source_raster)) {
+        failure.kind=RetailSceneArchiveError::render_policy;
+        failure.operation="Armory source submission requires the explicit source raster policy";return {};
+    }
+    if(config.armory_source_submission&&config.armory_source_submission->source_queue_key&&
+       !retail_scene_key_has_constant_depth(*config.armory_source_submission->source_queue_key)) {
+        failure.kind=RetailSceneArchiveError::render_policy;
+        failure.operation="source queue key45 depth producer remains unbound";return {};
+    }
     if(armory_lit&&config.armory_raster&&
        config.armory_raster->blend!=RetailArmoryBlend::opaque&&config.armory_raster->blend!=RetailArmoryBlend::source_over) {
         failure.kind=RetailSceneArchiveError::render_policy;failure.operation="Armory lit unknown explicit raster blend binding";return {};
@@ -460,6 +475,10 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
             }
             for(std::size_t i=0;i<groups.size();++i)if(!groups[i].empty()) {
                 RetailWorldSceneObject object;object.id=running_object_id+i;object.frame=selected_frame;
+                if(config.armory_source_submission){
+                    object.visible=config.armory_source_submission->visible;
+                    object.source_queue_key=config.armory_source_submission->source_queue_key;
+                }
                 object.local_center=data.bound_center;object.bounding_radius=data.bound_radius;object.material=material_handles[i];
                 object.triangles=std::move(groups[i]);object.diagnostic_unlit_raw_rgba8=!armory_lit;
                 if(armory_lit){const auto& m=data.materials[i];

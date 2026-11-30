@@ -1,0 +1,197 @@
+{
+  "status": "PASS_BOUNDED_COMPONENT_CLOSEOUT_GATES",
+  "checks": [
+    {
+      "name": "cpu-raster",
+      "argv": [
+        "tools/acceptance/check_acceptance.py",
+        "--audit-cpu-raster",
+        "--checkout",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\final-gates02\\cpu-raster.log",
+        "sha256": "8baf5d040ea0e0d8b78df50bbb68984defb5c3df56949fc0d1fcf4ddb729d2bb",
+        "bytes": 82
+      }
+    },
+    {
+      "name": "acceptance-open",
+      "argv": [
+        "tools/acceptance/check_acceptance.py"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\final-gates02\\acceptance-open.log",
+        "sha256": "e5c7ecbb7df9f75cf4d6cf629f36512daafc42a77bd1fab84bd6f66fec7bf457",
+        "bytes": 76
+      }
+    },
+    {
+      "name": "sync",
+      "argv": [
+        "tools/research/sync_verify.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\final-gates02\\sync.log",
+        "sha256": "0cf2a0eabb215ab426d8f85738777abb799c70c9f31b9e3f640e2725c06f7f37",
+        "bytes": 80
+      }
+    }
+  ],
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "ledger_delta": 0,
+  "production_source_audit": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "sha256": "8fe9553c0b590c454234f06b1de1baebf5e1d7bd985d3f7bb6df4150bc2f1f17",
+      "bytes": 20869
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_archive.hpp",
+      "sha256": "e029f2c56ae284d9a3effb84c6d685a3df4f0775fcad6e24f3aa5c3a3dc2e1c6",
+      "bytes": 4944
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_queue.hpp",
+      "sha256": "12239fdbb45e1e634a6a0b0587591b34f797ca026e853731fcbb9876216a48d6",
+      "bytes": 694
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_visibility.hpp",
+      "sha256": "cef4c00e2828f24dc806f2366870c60ce1690b1729608d8f2725e1a7564175b5",
+      "bytes": 903
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_initial_movie_path.cpp",
+      "sha256": "633d9bb1a0e4db459fab6055877ab81637067a3ed17da0110964dc3110c5fda5",
+      "bytes": 32847
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+      "sha256": "501c42ea2974fa34c5f12fcdabb3c18e84a641fad95f9d040fdd430d7777bda8",
+      "bytes": 138591
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "sha256": "9592c855e45dcb260c480ec36bafaf959ad81f0247a6f06d6fa51a1d441da6e5",
+      "bytes": 47990
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_archive.cpp",
+      "sha256": "e9fcf57567e4bc5d33b25609011824c23cda1dc8b18de542313b165a61e07261",
+      "bytes": 38192
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_submission.cpp",
+      "sha256": "852147723d3ac5dbeab1bdbfa024c9a145724b282ce4b79ff798a82869e3b1ee",
+      "bytes": 1293
+    }
+  ],
+  "verified_receipts": {
+    "status": "PASS_CURRENT_RECEIPT_SOURCE_BINARY_IDENTITIES",
+    "baseline_targets": 59,
+    "baseline_variants": 65,
+    "component_clients": 28,
+    "positive_controls": 5,
+    "source_plants": 32,
+    "earlier_plant_groups": 25,
+    "original_world_assertion_lines_preserved": 39,
+    "source_pins": 1593,
+    "artifact_pins": 2278,
+    "gpu_readbacks": [
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\authentic-background.depth",
+        "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\authentic-background.rgba",
+        "sha256": "0058eec1d1bc989996841e31d6fb62d99a6b3e26c854f9604e2d010dc9439be3",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\scoped-authored-spec-control.depth",
+        "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\scoped-authored-spec-control.rgba",
+        "sha256": "86c2ffbf938dede241747da72b4b22f3c7307f6310e9be3217068588c4f7e24f",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-axis-hidden-b1.depth",
+        "sha256": "83343ed0f6123c1b9be3da8f7d30468fb4a3c49efd0ec60439ce0bd703a49b4d",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-axis-hidden-b1.rgba",
+        "sha256": "e94700da37442872b13d4a07118cb390f3e49863683c053be7981388887ed5eb",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-axis-shown-b1.depth",
+        "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-axis-shown-b1.rgba",
+        "sha256": "0058eec1d1bc989996841e31d6fb62d99a6b3e26c854f9604e2d010dc9439be3",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-queue-equal-first-draw.depth",
+        "sha256": "5b8219be1a12f4cac104f2601f62f0320fa792e90f64f930de639a8ac5f784af",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-queue-group-one.depth",
+        "sha256": "38dc08027b3856e6a636cd01ace25f2346659389b5899680c2a80a1d0c1cb92f",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-queue-group-one.rgba",
+        "sha256": "70a6386a8bbaa1a07922d3ca5cea7524e66b51f4fca05f8dc66ffa36f30f85e8",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-queue-group-zero.depth",
+        "sha256": "5b8219be1a12f4cac104f2601f62f0320fa792e90f64f930de639a8ac5f784af",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-queue-group-zero.rgba",
+        "sha256": "f02ad14b4297db74a9b76399c96a980958e74e014ce2e738831099345457504e",
+        "bytes": 12288
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\gpu-captures\\source-queue-signed-first-draw.depth",
+        "sha256": "38dc08027b3856e6a636cd01ace25f2346659389b5899680c2a80a1d0c1cb92f",
+        "bytes": 12288
+      }
+    ],
+    "whole_game_acceptance": "OPEN",
+    "native_credit_added": 0
+  },
+  "protection": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\CURRENT_RECEIPTS_AND_PROTECTION.json",
+    "sha256": "42d9aeb6bf30d426c6f99d1ac91195de9774ff775b2734c21fa4a82670a1df47",
+    "bytes": 4501
+  },
+  "whole_game_acceptance": "OPEN",
+  "driver": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\final_gates02.py",
+    "sha256": "72d2679890f813571f07ec8f1da5f03bbcad938c548ac01b35b3290f72811ef8",
+    "bytes": 3934
+  }
+}

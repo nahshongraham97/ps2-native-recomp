@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-30T21:51:06.917623+00:00",
+  "model_status": [
+    {
+      "type": "llm",
+      "modelKey": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+      "format": "gguf",
+      "displayName": "Huihui Qwythos 9B Claude Mythos 5 1M Abliterated I1",
+      "publisher": "mradermacher",
+      "path": "mradermacher/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-i1-GGUF/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated.i1-Q4_K_S.gguf",
+      "sizeBytes": 5488555104,
+      "indexedModelIdentifier": "mradermacher/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-i1-GGUF/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated.i1-Q4_K_S.gguf",
+      "deviceIdentifier": null,
+      "paramsString": "9B",
+      "architecture": "qwen35",
+      "quantization": {
+        "name": "Q4_K_S",
+        "bits": 4
+      },
+      "identifier": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+      "ttlMs": null,
+      "lastUsedTime": 1796070583935,
+      "vision": false,
+      "trainedForToolUse": true,
+      "maxContextLength": 1048576,
+      "contextLength": 750080,
+      "status": "idle",
+      "queued": 0,
+      "parallel": 1,
+      "engineConfigFileEnabled": false
+    }
+  ],
+  "server_status": "The server is running on port 1234.",
+  "mcp_config_sha256": "cede7a135e1f0ae127a77ccd0fbeefff5f61cacd406f98d2a6a86354ce126dc3",
+  "filesystem_config": {
+    "command": "cmd",
+    "args": [
+      "/c",
+      "npx",
+      "-y",
+      "@modelcontextprotocol/server-filesystem",
+      "C:\\",
+      "D:\\",
+      "E:\\"
+    ],
+    "disabled": null
+  },
+  "authorized_identifier": "huihui-qwythos-9b-claude-mythos-5-1m-abliterated-i1",
+  "authorized_loaded": true,
+  "model_calls": 0,
+  "scope": "Read-only source seam inventory; no configuration, replacement, model loading/unloading or inference overrides."
+}

@@ -1,0 +1,37 @@
+{
+  "status": "SOURCE_ISA_BOUNDED_AXIS_PREDICATE_REDUCTION",
+  "domain": [
+    "Position components are finite binary32 normal numbers or signed zero, each magnitude <=2^60.",
+    "Rule points/axis normals are exactly the authenticated B1/B2 payload; normal RSQRT(1,1) and multiplication preserve +/-1 and zero.",
+    "Manager threshold is exactly5; source stop/pause/lifetime gates are evaluated before any rule action.",
+    "Source COP1 operations follow the pinned primary ISA descriptions. This is a source-level proof, not a universal physical-FPU accuracy measurement."
+  ],
+  "steps": [
+    "For B1 a true plane side requires x>P; for B2 x<-P, with P=9.942999839782715>8. Thus the x-square term is positive normal with exponent at least6, hence at least64. Rounding detail at low mantissa bits cannot cross the exponent bound.",
+    "The radius operation chain has no negative terms: MULA(y,y), MADDA(x,x), MADD(z,z). Underflowed terms contribute zero. With each |coordinate|<=2^60, each square is <=2^120 and the sum is <2^122, excluding overflow. Single-precision additions cannot lower this nonnegative sum below its >=64 term. Therefore radius<5 is false whenever either admitted plane predicate is true.",
+    "For B1/B2 the plane operation chain is MULA(0,dy), MADDA(+/-1,dx), MADD(0,dz). The last zero product leaves ACC unchanged under the documented MADD operation. A nonzero difference around +/-P has magnitude at least2^-20, so cannot underflow or lose its sign. Multiplication by +/-1 preserves that sign.",
+    "At x=+/-P, subtraction yields signed zero and ordered C.LT zero is false. Signed-zero x inputs lie far inside both thresholds and cannot activate either inverse atomic.",
+    "If the plane predicate is false, both the radius-below branch and the plane branch choose inactive. If true, the radius gate necessarily passes. Thus final state reduces to B1:x>P and B2:x<-P within the stated domain. This does not reduce other four rules or prove general MADD, RSQRT or trigonometric equivalence."
+  ],
+  "primary_manual": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\FP_MANUAL_PIN.json",
+    "bytes": 12825,
+    "sha256": "d70a0188a2fdddbae8661d48644d86b34bc1633dd7a653029eaa3c1eed64d094"
+  },
+  "manual_pages": [
+    358,
+    360,
+    372,
+    374
+  ],
+  "vectors": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\SOURCE_BRANCH_VECTORS.json",
+    "bytes": 5266,
+    "sha256": "5fdf90ac2577112c5c242dd01feffd8bacec433ee63e710025c82e86bed8c461"
+  },
+  "limits": [
+    "General input magnitudes, denormal inputs, exception-state dependence and hardware-specific undocumented errors remain outside this bounded claim.",
+    "Do not extend the reduction to diagonal normals, arbitrary thresholds or heading rules.",
+    "The reduction does not bypass source lifetime/stop/pause/effect/queue obligations."
+  ]
+}

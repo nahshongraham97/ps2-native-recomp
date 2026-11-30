@@ -1,0 +1,64 @@
+START_BUILD headless C:\Users\nahsh\mk port\Armageddon-backup\dependencies\cmake\cmake-4.4.5-windows-x86_64\bin\cmake.exe --build D:\Codex\work\mkar-retail-light-producers-20261130\wall-visibility01\build --target test_native_headless_entry_run -j2
+START_CHECK headless deadline 90 seconds D:\Codex\work\mkar-retail-light-producers-20261130\wall-visibility01\build\test_native_headless_entry_run.exe
+=== Headless Offscreen Full-Entry Run (Zero Visible Windows, Zero Audio Endpoints) ===
+TASK_BOARD.md row 10 compliance: offscreen SDL_WINDOW_HIDDEN context only.
+
+[headless-setup] Frame limit bounded by MKA_HEADLESS_MAX_FRAMES = 60
+[headless-setup] Content volume root: D:\Codex\work\mkar-retail-light-producers-20261130\wall-visibility01\check-temp\mka_headless_retail_fixture
+[headless-run] Calling run_native_retail...
+
+=== Headless Run Execution Telemetry ===
+  run_native_retail returned: (terminated / frame limit reached)
+  StartupFailure kind: 0, operation:
+  Total placeholder invocations recorded: 369
+
+--- Ordered Sequence of Placeholders Hit ---
+  [1] First hit at frame 0: #0 continue_first_scene_at_225d40
+  [2] First hit at frame 0: #1 continue_scene_reset_at_125d60
+  [3] First hit at frame 1: #14 poll_retail_controller_roles
+  [4] First hit at frame 1: #15 advance_retail_game_services
+  [5] First hit at frame 1: #16 retail_mode_dispatch_enabled
+  [6] First hit at frame 1: #17 dispatch_retail_enabled_mode
+  [7] First hit at frame 1: #18 service_retail_frame_input
+  [8] First hit at frame 1: #20 prune_retail_associations
+  [9] First hit at frame 5: #13 clear_nonowning_references_18da30
+  [10] First hit at frame 5: #10 begin_intro_18deb0
+  [11] First hit at frame 5: #11 begin_prompt_18dc10
+  [12] First hit at frame 5: #12 transition_1225d0
+  [13] First hit at frame 5: #3 begin_menu_18d450
+
+--- Distinct Placeholders Encountered (13 of 26 registered) ---
+  Placeholder #0: called 1 time(s)
+  Placeholder #1: called 1 time(s)
+  Placeholder #3: called 1 time(s)
+  Placeholder #10: called 1 time(s)
+  Placeholder #11: called 1 time(s)
+  Placeholder #12: called 3 time(s)
+  Placeholder #13: called 1 time(s)
+  Placeholder #14: called 60 time(s)
+  Placeholder #15: called 60 time(s)
+  Placeholder #16: called 60 time(s)
+  Placeholder #17: called 60 time(s)
+  Placeholder #18: called 60 time(s)
+  Placeholder #20: called 60 time(s)
+
+--- Execution Blocker Analysis ---
+1. First Blocker for 3D Geometry Submission:
+   Placeholder #0 (continue_first_scene_at_225d40):
+   Returns ready lifecycle status but does not load world sector / clump geometry.
+   As a result, retail_render_enabled() observes has_world = false,
+   preventing Placeholder #2 (render_retail_frame) from being called with live scene geometry.
+
+2. First Blocker for Movie Stream Decoding Loop:
+   Placeholder #3 (begin_menu_18d450):
+   Its child procedure (NativeRetailMoviePlaybackChild) completes immediately upon
+   presenting frame 0 rather than driving asynchronous MPEG-2 / SFD stream packet
+   demuxing loops across multi-second attract playback.
+
+3. First Blocker for Game Mode Task Dispatch:
+   Placeholder #12 (transition_1225d0) / Placeholder #17 (dispatch_retail_enabled_mode):
+   Pushes mode transition records into mode_history, but mode task bodies remain placeholders.
+
+[headless-movie-telemetry] GL draw calls = 1, buffer presents = 1, frame readbacks = 0, diagnostic readbacks = 1, FNV1a64 = 0x2cb5ec60e4e72325, SHA256 = ba848e89025edbb7a00d11be30040c23e036d1e57606c86074e65dd2c70191d7
+[headless-gate] Pinned expected stop verified: bounded 60-frame run completed cleanly with task 0x18e100 dispatched at frame 5 (13 distinct placeholders, 369 invocations).
+PASS headless exit 0 seconds 2.76

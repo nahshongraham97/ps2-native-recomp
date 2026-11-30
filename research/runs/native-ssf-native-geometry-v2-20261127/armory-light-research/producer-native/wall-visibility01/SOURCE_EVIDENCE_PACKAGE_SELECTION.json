@@ -1,0 +1,2285 @@
+{
+  "schema": "mkar.source-evidence.explicit-publication-allowlist.v1",
+  "status": "EXPLICIT_AUTHORED_ONLY_SELECTION_NOT_AUTOMATIC_PROOF",
+  "source_root": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01",
+  "proposed_repository_relative_prefix": "research/runs/armory-wall-visibility-source-20261130",
+  "allowlist_semantics": "Copy only exact source entries after rechecking bytes/SHA256. No recursive directory, manifest, receipt-reference, script-execution or private-input admission. Destination prefix may be explicitly changed during review; per-file relative structure and labels must remain intact.",
+  "entries": [
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\VISIBILITY_SOURCE_CONTRACT.json",
+        "bytes": 9950,
+        "sha256": "936824bcd4e87d612d41eca67ad15c161ff98d96351a081261811dfd5cbf7b81"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/VISIBILITY_SOURCE_CONTRACT.json",
+      "category": "authored_receipt",
+      "publication_reason": "full authored source contract"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\WORD_JOIN_RECEIPT.json",
+        "bytes": 28410,
+        "sha256": "e4958c207ac66c5a76bab344e819039a2bfa519b5cfd2819d64c1d4a17068f31"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/WORD_JOIN_RECEIPT.json",
+      "category": "authored_receipt",
+      "publication_reason": "authored word-join ranges/body hashes/counts/delay/constant summary; no instruction listing arrays"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\AUTHENTIC_RULE_PAYLOAD.json",
+        "bytes": 17238,
+        "sha256": "40df3ea023740df80e4881c2042ece8ec5f780fa7e9791f6ded5d3b239db4efb"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/AUTHENTIC_RULE_PAYLOAD.json",
+      "category": "authored_receipt",
+      "publication_reason": "authored decoded selected command/typed-rule metadata; no original binary asset"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\AXIS_PREDICATE_PROOF.json",
+        "bytes": 2982,
+        "sha256": "f7cf3a0c904851bec1d2624ca74efdb192d49d94df9cf99ca0b9fd24cbbacd4c"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/AXIS_PREDICATE_PROOF.json",
+      "category": "authored_receipt",
+      "publication_reason": "authored finite-domain source predicate derivation"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\SOURCE_BRANCH_VECTORS.json",
+        "bytes": 5266,
+        "sha256": "5fdf90ac2577112c5c242dd01feffd8bacec433ee63e710025c82e86bed8c461"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/SOURCE_BRANCH_VECTORS.json",
+      "category": "authored_receipt",
+      "publication_reason": "authored source-derived and constructed branch vectors with limits"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\FP_MANUAL_PIN.json",
+        "bytes": 12825,
+        "sha256": "d70a0188a2fdddbae8661d48644d86b34bc1633dd7a653029eaa3c1eed64d094"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/FP_MANUAL_PIN.json",
+      "category": "authored_receipt",
+      "publication_reason": "primary reference PDF/page path-size-hash pins only; no manual or extracted page text"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\join_visibility_source.py",
+        "bytes": 4201,
+        "sha256": "4c3e2a45c0230588330adf21e35cde0acefd45f1bcaccb90fb7537d1c701eb16"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/join_visibility_source.py",
+      "category": "authored_script",
+      "publication_reason": "authored original-word verifier; requires excluded private original inputs"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\seal_visibility_evidence.py",
+        "bytes": 16927,
+        "sha256": "955c2cd17e2bb2283d202050ff59c4d425e82115e327ac2aa226ac1495cc11a0"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/seal_visibility_evidence.py",
+      "category": "authored_script",
+      "publication_reason": "authored source contract/verifier controller; no execution authorized by publication"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\extract_fp_manual.py",
+        "bytes": 1042,
+        "sha256": "b77462c2453e2c904e146282bd59a4ea029ee80da9963de32e194623824ffc85"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/extract_fp_manual.py",
+      "category": "authored_script",
+      "publication_reason": "authored primary-reference extraction/pin controller; manual and extracted text stay private"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\PRESEAL_COUNT_FAILURE.json",
+        "bytes": 433,
+        "sha256": "fadaa2d30c7cfc1c988191c7b2cf46df32ccd6420a660ffb773a234b8c5f9da8"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/PRESEAL_COUNT_FAILURE.json",
+      "category": "authored_receipt",
+      "publication_reason": "retained46-to47 decoded-command count correction"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\MANIFEST.json",
+        "bytes": 2825,
+        "sha256": "be3fea9a27a2a75d95f18f961d87e4750f815d6aa11f7720747e2a8cd3289259"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/visibility/MANIFEST.json",
+      "category": "authored_receipt",
+      "publication_reason": "historical source manifest metadata only; references do not authorize copying"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\INVOCATION_RECEIPT.json",
+        "bytes": 26473,
+        "sha256": "ae44fac269d1ca99e9fa10ead7d806c97f7b33749e5e43e91815282f6c3a498e"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/INVOCATION_RECEIPT.json",
+      "category": "authored_receipt",
+      "publication_reason": "full authored preliminary invocation receipt, preserve stated then-open limits"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\INVOCATION_FINAL_RECEIPT.json",
+        "bytes": 4929,
+        "sha256": "1d5c2f944cb7999dccb57a7b9f25fde52a392323a8947babc037caaf21efa799"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/INVOCATION_FINAL_RECEIPT.json",
+      "category": "authored_receipt",
+      "publication_reason": "full authored final invocation receipt; supersedes named preliminary gap only"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\FX_FIELD_REFERENCE_RECEIPT.json",
+        "bytes": 16853,
+        "sha256": "90e07e90fdf092ac463b08f0897e02afd88004475aa989339476fec3913a1688"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/FX_FIELD_REFERENCE_RECEIPT.json",
+      "category": "authored_receipt",
+      "publication_reason": "full authored typed-field reference/producer obligation receipt"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\prove_wall_invocation.py",
+        "bytes": 13328,
+        "sha256": "71049ad218ebca6898d52d2493278df51edb72666a02a5a19109b897d50f85c4"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/prove_wall_invocation.py",
+      "category": "authored_script",
+      "publication_reason": "authored corrected invocation verifier"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\prove_wall_invocation.FAILED-COMMAND-COUNT.py",
+        "bytes": 13002,
+        "sha256": "cfd34bdcb22c486234e6407f4ebedf87ba83c2481bd699ea6c7879e4672ca416"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/prove_wall_invocation.FAILED-COMMAND-COUNT.py",
+      "category": "authored_script",
+      "publication_reason": "historical failed-count authored controller; explicitly not successful evidence"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\prove_fx_field_references.py",
+        "bytes": 5410,
+        "sha256": "e4e4991c3e5c78c19734462dbf9c86dfdfa79b73a73d9aff615215b0ef366552"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/prove_fx_field_references.py",
+      "category": "authored_script",
+      "publication_reason": "authored field-reference verifier"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\seal_invocation_complete.py",
+        "bytes": 5540,
+        "sha256": "f856e4b4d0355ecfd39ac5ff03dda35045cd8fcb3cb1f157f905ac2dbf484435"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/seal_invocation_complete.py",
+      "category": "authored_script",
+      "publication_reason": "authored final receipt sealer"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\COMMAND_COUNT_PREPARATION_FAILURE.json",
+        "bytes": 473,
+        "sha256": "132acb7d1a79daa5b538d7ddbe487869c6f1013d03fdb091d48a205b0b8745e2"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/COMMAND_COUNT_PREPARATION_FAILURE.json",
+      "category": "authored_receipt",
+      "publication_reason": "failed-count correction provenance"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\MANIFEST.json",
+        "bytes": 18264,
+        "sha256": "302b5a68d7b8c7077a1eaff3fb08776dab9ae2da3eeff5bdf66ed921f9ee8682"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/MANIFEST.json",
+      "category": "authored_receipt",
+      "publication_reason": "historical source manifest metadata only; references do not authorize copying"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\CALLBACK31_RECEIPT.json",
+        "bytes": 9035,
+        "sha256": "72a5ea38b23bde4cddfa29770e372759b02dc573ad3e841558c6c572d235ea49"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/callback31/CALLBACK31_RECEIPT.json",
+      "category": "authored_receipt",
+      "publication_reason": "full authored callback ABI/state/effect contract and explicit required-owner limits"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\prove_callback31.py",
+        "bytes": 11995,
+        "sha256": "ad05e18ee3bb885945e9ace1118964305bd2306e25490e977ae1b39fc859a01a"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/callback31/prove_callback31.py",
+      "category": "authored_script",
+      "publication_reason": "authored callback original-word/decoded-command verifier"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\MANIFEST.json",
+        "bytes": 7591,
+        "sha256": "9232a196f638e82e670cb76d8e0323f3efe686349cbdd3245b2c2e30f56bfa68"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/callback31/MANIFEST.json",
+      "category": "authored_receipt",
+      "publication_reason": "historical metadata-only private/source file manifest; no transitive copy authority"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ROCKS_BOUNDARY_CONTRACT.json",
+        "bytes": 16416,
+        "sha256": "1ca79463ccccb3550694b536faf6d880000cc1735941bdf487979cd3413e5fc2"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/rocks-boundary/ROCKS_BOUNDARY_CONTRACT.json",
+      "category": "authored_receipt",
+      "publication_reason": "full authored owner/layout/effect dependency contract; FX implementation remainsOPEN"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\WORD_JOINS.json",
+        "bytes": 55917,
+        "sha256": "66a5c5d225b6b3f461c64c421f5f78da2c8d546f92a72bd3cc022cc91b03b912"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/rocks-boundary/WORD_JOINS.json",
+      "category": "authored_receipt",
+      "publication_reason": "authored body/range/delay/direct-call hashes and counts; no embedded raw listing arrays"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\RESOURCE_RANGE_JOIN.json",
+        "bytes": 1361,
+        "sha256": "d64cbc6f7bf34db91ce1f40a52b1b4f65d8533c170932345bfa53a4177895626"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/rocks-boundary/RESOURCE_RANGE_JOIN.json",
+      "category": "authored_receipt",
+      "publication_reason": "actual named resource range/size/hash and typed wrapper metadata; resource bytes excluded"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\NATIVE_SERVICE_INVENTORY.json",
+        "bytes": 6082,
+        "sha256": "d28120f6430eaf26b5f768fb4228a951ea00f199354f7fe5f2c23428175f7f25"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/rocks-boundary/NATIVE_SERVICE_INVENTORY.json",
+      "category": "authored_receipt",
+      "publication_reason": "native counterpart path/hash/capability inventory; availability is not live binding"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\seal_rocks_boundary.py",
+        "bytes": 8598,
+        "sha256": "33672c1dc52835929650addda02159434524f1be3cbae7d2a0fe0f762064df74"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/rocks-boundary/seal_rocks_boundary.py",
+      "category": "authored_script",
+      "publication_reason": "authored original-word/range/native inventory verifier"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\PREFLIGHT_FAILURE.json",
+        "bytes": 373,
+        "sha256": "2bdf1dbb7bce9a36278a2065a5bac7830ba7ca20cf443407c8a804feab180b19"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/rocks-boundary/PREFLIGHT_FAILURE.json",
+      "category": "authored_receipt",
+      "publication_reason": "retained literal-terminator authored assertion correction"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\MANIFEST.json",
+        "bytes": 8675,
+        "sha256": "60ece9fb7d34a62d073fb89026e0283c9e268052f01a974965a2735a92d52e81"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/rocks-boundary/MANIFEST.json",
+      "category": "authored_receipt",
+      "publication_reason": "historical metadata-only private/source file manifest; no transitive copy authority"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\ORIGINAL_WORD_JOIN.json",
+        "bytes": 5586,
+        "sha256": "dbbd33f6aec646eb417141ed0cfdbaa74af765e7026685e31a690e14a9c80eb6"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/queue/ORIGINAL_WORD_JOIN.json",
+      "category": "authored_receipt",
+      "publication_reason": "authored queue/view helper complete-body hash/range/count/limit summary"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\GP_IDENTITY.json",
+        "bytes": 917,
+        "sha256": "2fb1a0cd07ed12c5b9a6946629d51c7d8a8421408421dd226384cf075b03f134"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/queue/GP_IDENTITY.json",
+      "category": "authored_receipt",
+      "publication_reason": "authored primary ELF reginfo/selected signed-immediate proof receipt"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\VIEW_QUEUE_OBSERVATIONS.json",
+        "bytes": 14512,
+        "sha256": "2fceed52aa2ecdcc22d257d2222c59187495b35defa4a86914c3e56b6b829635"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/queue/VIEW_QUEUE_OBSERVATIONS.json",
+      "category": "authored_receipt",
+      "publication_reason": "authored projected6 saved-state observations; source states/captures excluded"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\join_original_source.py",
+        "bytes": 2774,
+        "sha256": "486e9111b59887c5ef7e8d6914039b5c7d83a16f304dcd784971c0884f1075e9"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/queue/join_original_source.py",
+      "category": "authored_script",
+      "publication_reason": "authored original-word verifier"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\verify_gp_identity.py",
+        "bytes": 1650,
+        "sha256": "4a97615e37e0e9817365bcf2402fc351ee71883d7e7e1ddcae2e726d3aca1cce"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/queue/verify_gp_identity.py",
+      "category": "authored_script",
+      "publication_reason": "authored ELF reginfo/signed-immediate verifier"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\inspect_view_context.py",
+        "bytes": 3530,
+        "sha256": "62f4425971909cbedecce5cd0d503fdb9515e0f1c53c92f9b4116e5b0baa1bb8"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/queue/inspect_view_context.py",
+      "category": "authored_script",
+      "publication_reason": "authored offline projection controller; private authenticated saved states required"
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\publication-projections\\invocation\\WORD_JOINS_PUBLICATION_SUMMARY.json",
+        "bytes": 59788,
+        "sha256": "44cf34525ad7c9d07eadfc2ac112abb4a62b142d4c230ace01ff2b8bde243f21"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/WORD_JOINS_PUBLICATION_SUMMARY.json",
+      "category": "authored_publication_projection",
+      "publication_reason": "Labelled summary with exact private original receipt pin; only raw embedded instruction row arrays removed.",
+      "private_original_receipt": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\WORD_JOINS.json",
+        "bytes": 61289,
+        "sha256": "e84396757085df4ceabe1a7b6962c62e0ac7d96f55c44474bfe3cf7c8e3e8c78"
+      },
+      "removed_arrays": 6,
+      "removed_rows": 58
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\publication-projections\\invocation\\callback31\\WORD_JOINS_PUBLICATION_SUMMARY.json",
+        "bytes": 41746,
+        "sha256": "93045a22133e565530bf3cc7c495bf4e0090e9df659540fd67b9b46677edcde8"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/invocation/callback31/WORD_JOINS_PUBLICATION_SUMMARY.json",
+      "category": "authored_publication_projection",
+      "publication_reason": "Labelled summary with exact private original receipt pin; only raw embedded instruction row arrays removed.",
+      "private_original_receipt": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\WORD_JOINS.json",
+        "bytes": 50546,
+        "sha256": "80ef3ae68ea43103e0aefdf09742d25b8fd60a47e7f9c71f9c3aace5dec55e49"
+      },
+      "removed_arrays": 6,
+      "removed_rows": 109
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\prepare_source_evidence_selection.py",
+        "bytes": 13402,
+        "sha256": "8ff4e0601c50b74b20e0f4fea29611d9e6f89e03e3faa7a54ddcfc2d99cd590d"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/prepare_source_evidence_selection.py",
+      "category": "authored_selection_controller",
+      "publication_reason": "Exact nonrecursive source list, manifest verification, listing-row projection and pinning controller; no repository writes or builds."
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\inspect_publication_schemas.py",
+        "bytes": 1048,
+        "sha256": "26d1c41b5927e87c7f123c0bc243ce1ea24e91d82c4a50d5eb1e21c3d3e843bb"
+      },
+      "destination_relative": "research/runs/armory-wall-visibility-source-20261130/inspect_publication_schemas.py",
+      "category": "authored_selection_controller",
+      "publication_reason": "Read-only authored schema inspection for embedded listing arrays."
+    }
+  ],
+  "selected_files": 40,
+  "selected_bytes": 477367,
+  "groups": {
+    "visibility": 11,
+    "invocation": 21,
+    "queue": 6,
+    "prepare_source_evidence_selection.py": 1,
+    "inspect_publication_schemas.py": 1
+  },
+  "verified_historical_manifests": [
+    {
+      "manifest": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\MANIFEST.json",
+        "bytes": 2825,
+        "sha256": "be3fea9a27a2a75d95f18f961d87e4750f815d6aa11f7720747e2a8cd3289259"
+      },
+      "checked_entries": 10,
+      "missing": [],
+      "scope": "Historical manifest integrity only; selected files are independently pinned and references are not followed for publication."
+    },
+    {
+      "manifest": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\MANIFEST.json",
+        "bytes": 18264,
+        "sha256": "302b5a68d7b8c7077a1eaff3fb08776dab9ae2da3eeff5bdf66ed921f9ee8682"
+      },
+      "checked_entries": 121,
+      "missing": [],
+      "scope": "Historical manifest integrity only; selected files are independently pinned and references are not followed for publication."
+    },
+    {
+      "manifest": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\MANIFEST.json",
+        "bytes": 7591,
+        "sha256": "9232a196f638e82e670cb76d8e0323f3efe686349cbdd3245b2c2e30f56bfa68"
+      },
+      "checked_entries": 52,
+      "missing": [],
+      "scope": "Historical manifest integrity only; selected files are independently pinned and references are not followed for publication."
+    },
+    {
+      "manifest": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\MANIFEST.json",
+        "bytes": 8675,
+        "sha256": "60ece9fb7d34a62d073fb89026e0283c9e268052f01a974965a2735a92d52e81"
+      },
+      "checked_entries": 60,
+      "missing": [],
+      "scope": "Historical manifest integrity only; selected files are independently pinned and references are not followed for publication."
+    }
+  ],
+  "private_originals_preserved": true,
+  "original_files_rehashed_before_and_after": 331,
+  "canonical_source_changes_by_this_task": 0,
+  "builds_run": 0,
+  "oracle_runs": 0,
+  "projections": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\publication-projections\\invocation\\WORD_JOINS_PUBLICATION_SUMMARY.json",
+      "bytes": 59788,
+      "sha256": "44cf34525ad7c9d07eadfc2ac112abb4a62b142d4c230ace01ff2b8bde243f21"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\publication-projections\\invocation\\callback31\\WORD_JOINS_PUBLICATION_SUMMARY.json",
+      "bytes": 41746,
+      "sha256": "93045a22133e565530bf3cc7c495bf4e0090e9df659540fd67b9b46677edcde8"
+    }
+  ],
+  "coverage": [
+    "Visibility predicates/gates/transition/lifecycle contracts and47-command selected source payload metadata.",
+    "Actual scene/config invocation ordering, callback31 state argument and suppressed-emission mapping, typed FX-field obligations.",
+    "ARMORY_ROCKS data/layout/CPU update/random/render/teardown boundary and explicitly required unknown services.",
+    "Queue/view source provenance and projected6 authenticated saved-context observations, distinct from actual running gameplay.",
+    "Primary ELF/manual/page/range/body pins, authored verifier scripts, retained failed-count/literal corrections."
+  ],
+  "limitations": [
+    "This is a publication allowlist, not an independent proof that receipt claims or scripts are correct.",
+    "No automatic numerical equivalence, full effect implementation, gameplay/queue ingress/scheduler/FX closure, or new native credit.",
+    "Historical original manifests may name excluded private files; they provide provenance only.",
+    "Full contracts retain references to private original receipt/listing hashes. Publication projections must not be substituted under original filenames/hashes.",
+    "Source verifier scripts require excluded private original inputs and existing tools. They have not been rerun for this packaging task.",
+    "Public decoded numeric/typed metadata and source-derived vectors are authored evidence; no original binary asset/state payload is selected."
+  ],
+  "exclusions": [
+    "Raw Ghidra decompile/listing/metadata/xref outputs; raw objdump/joined instruction listings.",
+    "Original ELF/MKO/SSF/PAK/assets/states/manual PDF/manual page text and captures.",
+    "Executable/object/library/DLL/build/cache/model outputs and all other unlisted siblings.",
+    "Private full invocation and callback31 word receipts containing raw embedded listings; their authored projections are listed explicitly."
+  ],
+  "excluded_in_scoped_source_directories": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\00149450.joined.txt",
+      "bytes": 7796,
+      "sha256": "6661104879f1b52722a061c388a9ef461fc5735660d431ecc56f49deffed894c",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\00151c50.joined.txt",
+      "bytes": 2953,
+      "sha256": "c809101550a492a5da84a0cbcdbdd3291c4c2a0b18b0d4fd8fe8fb0279878660",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\00151dc0.joined.txt",
+      "bytes": 16064,
+      "sha256": "830d2aeb371afcea641d3be03137e9df723e31aa47eaf795dd2f618f2169ee02",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\001765a0.joined.txt",
+      "bytes": 206,
+      "sha256": "85aacc1295391702a0700933890ae8e01466dedb11d49524a083561005e99bad",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\0019dc80.joined.txt",
+      "bytes": 1245,
+      "sha256": "f889e8338a95fe64974526da0fd3eb3228c05a3ad59f6318feb09b424bc26a3b",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\00216460.joined.txt",
+      "bytes": 3841,
+      "sha256": "f1341cb0cec7d7f8f0ce8cd06c6a239eea2c2597e32d15d23e2802a59ff4a8d9",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\00216630.joined.txt",
+      "bytes": 2296,
+      "sha256": "a1e55b87829ace9d2cb07b746e28b4759e29679d6de2bc0de02c58462d7636e0",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\00216750.joined.txt",
+      "bytes": 1367,
+      "sha256": "473732e39a78aeb651399243cfe66d89a2a4e4ee164ad5c598dd3df8ede6c885",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\00216990.joined.txt",
+      "bytes": 3881,
+      "sha256": "1dadea33b980add74ef53fbbab75421cb6f9ffb53a8c5a742190176c19a02a97",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\00217720.joined.txt",
+      "bytes": 1393,
+      "sha256": "e8389c909d9251a7f7115b47b93a980b1d97fad437b067b6b231385f0bc96841",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\00217d20.joined.txt",
+      "bytes": 643,
+      "sha256": "c2a0888bfff8d6ae1e7889ca90f75b6daaeacbc8484e9da2dbdbcecc7a844a3e",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback-registration.private.objdump.txt",
+      "bytes": 623,
+      "sha256": "8fd7faa9b641b0ecb3a935428d37967a7f45fc726dcff7c52f6930feef4602d7",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback-wrapper.private.objdump.txt",
+      "bytes": 314,
+      "sha256": "808fad1d9f9fe846e359a4c93bd6775e175bee1c641aa0c3a9ead3f21ad4d7f3",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\0012e930.joined.txt",
+      "bytes": 459,
+      "sha256": "1769b8d1c2917b5ad5cb8105c897ebfbae64cadd48f01b8016e26d0d7129cae2",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\00130860.joined.txt",
+      "bytes": 2838,
+      "sha256": "5dc25b90e3056504a31189b503920339aeb337de839e416ffe910ecc3fd7738b",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\0014abb0.joined.txt",
+      "bytes": 2787,
+      "sha256": "083bacceda9308c592b39c097a3b007fec02048181d67613b0b35c12a2bcf772",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\0014ad00.joined.txt",
+      "bytes": 2789,
+      "sha256": "c6fd19b0849b97de2faa6716d6dc95de17734c3f57dc7deff1a84d25f067d001",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\00216460.joined.txt",
+      "bytes": 3841,
+      "sha256": "f1341cb0cec7d7f8f0ce8cd06c6a239eea2c2597e32d15d23e2802a59ff4a8d9",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\00216630.joined.txt",
+      "bytes": 2296,
+      "sha256": "a1e55b87829ace9d2cb07b746e28b4759e29679d6de2bc0de02c58462d7636e0",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\00216750.joined.txt",
+      "bytes": 1367,
+      "sha256": "473732e39a78aeb651399243cfe66d89a2a4e4ee164ad5c598dd3df8ede6c885",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\00291c00.joined.txt",
+      "bytes": 8910,
+      "sha256": "aad45694c1788935d18b8ec6f6e48cf8a0f7d51d0c90212b14b03258448bc664",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\00292030.joined.txt",
+      "bytes": 825,
+      "sha256": "5b5b8ba225fb2aa687e3323e32de4ee652cb92f442354df491f33b3fd1bec9ec",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\00292090.joined.txt",
+      "bytes": 7052,
+      "sha256": "83acab0f736543fbcd193794b35017a280781bdfe676410088d7d5a10851b1bf",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\argument-load.private.objdump.txt",
+      "bytes": 589,
+      "sha256": "be655792adaa7dc7d03b69eb87b2fdad99e8105338000b9cd638a13bcaba2187",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\callback-wrapper.private.objdump.txt",
+      "bytes": 314,
+      "sha256": "9cde6b3000f369ccfc1e1e2826c6a599885301bfaf1319bd8831c533ac48c942",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\constant-load.private.objdump.txt",
+      "bytes": 455,
+      "sha256": "af5bf96c62b81a63a5bd483c1f6033e0b93ce9082edb3e3bfeed713d87deaea5",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\dec_0012e930.json",
+      "bytes": 407,
+      "sha256": "c83682634844300390fe1ea841497b230c7b97be9cd8bff090eaf5c3ea404963",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\dec_00130860.json",
+      "bytes": 1850,
+      "sha256": "5df9c953a199e0dafc691c6685267afcc7605a7b4aec942a4bfc7cf11e751513",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\dec_00217a10.json",
+      "bytes": 209,
+      "sha256": "8bf7931c796fbd915be096be8c454d41874d2957e585e82371d1b37adcc61f54",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\dec_00236e30.json",
+      "bytes": 209,
+      "sha256": "a9f770b680f41c4bb37eaf8efe2b8672ba7cb3de7acc5a06eb61dd301a188346",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\dec_00291c00.json",
+      "bytes": 4961,
+      "sha256": "db9a6594b4f39a3361554dd089fa9e665a5e8d5a9b61958f1dd3bea1ebd54acb",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\dec_00292030.json",
+      "bytes": 561,
+      "sha256": "425a4d2479c09b8fa3b6b279f2546d0b5f8cbf549e0e567c2a86008cdeaac53a",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\dec_00292090.json",
+      "bytes": 4449,
+      "sha256": "c2f47ebcd7968627baa510b10a6cbc53c467084f9c5854d0b11325ec204560f5",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\factory-wrapper.private.objdump.txt",
+      "bytes": 396,
+      "sha256": "41e49b3781147eb47245d3a822d32785cf41148480d1a625464541323050b413",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_0012e930.json",
+      "bytes": 1891,
+      "sha256": "e47a55428d5267243a78fe8b5392b263e9edd55836d71142505ad04ed64e39d7",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00130860.json",
+      "bytes": 11182,
+      "sha256": "87652e049a423b88d0d18fe5c9618526d4bfa22d73b4a3f82a78146c566cd54c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_0014abb0.json",
+      "bytes": 10747,
+      "sha256": "66eab161767eb77ba8ae44d9f064cf3f8ea344aca5bfb5839ee2a5f7e8d90aae",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_0014ad00.json",
+      "bytes": 10749,
+      "sha256": "9a797f7f9aef32746e29b81aa5473eb9745c10dbcadaa31659b686c229071c5d",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00216460.json",
+      "bytes": 14778,
+      "sha256": "7cb2cf48b18a75dd5c38beb626ad831f92d2eb185fa8c762e88795731aa1d098",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00216630.json",
+      "bytes": 8816,
+      "sha256": "b96bdba35100612d4a22e75f8c69206ae8b6e6984f33bb499bc944f734b725ad",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00216750.json",
+      "bytes": 5295,
+      "sha256": "82c58cfc72db9125da3d4487f390c2ead50a925ce38195bb16a073131105b153",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00217a10.json",
+      "bytes": 200,
+      "sha256": "d4947d17fe432dc7e46ea7148dcfb447c7ffc787308d0822f7b3b78df85f9cd2",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00236e30.json",
+      "bytes": 200,
+      "sha256": "ecefbe67f52682422304370c843a3305272e5ec32ec63b9b1103ca4a2cbb1b09",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00291c00.json",
+      "bytes": 34439,
+      "sha256": "cd1acd6d98b46e5402fc5389804062435e7c82f52505e34c3344c17c62e9ed0c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00292030.json",
+      "bytes": 3217,
+      "sha256": "764fe2e177e2d35ef4342af879028ff82199b1fc96d60749272efac540d7524a",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00292090.json",
+      "bytes": 27397,
+      "sha256": "4fe965febd68ab6ded06f7e6a9c9d34e214028daddf88fec95f9b7248e0dd6d7",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\integer-compare-switch.private.objdump.txt",
+      "bytes": 2310,
+      "sha256": "fd28dc8890a6604a874733c125a868c597a65c2e81364ccbc6f68f49d53a8521",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_0012e930.json",
+      "bytes": 279,
+      "sha256": "2143abaf7cc64b530fb35d7b27c00e616f18049f853048203cc3896ac3e848de",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00130860.json",
+      "bytes": 280,
+      "sha256": "54cecece52987b52309c3f2779f6083e8d5868ce792102da34de435b290c1a28",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_0014abb0.json",
+      "bytes": 280,
+      "sha256": "b6f0e9494fae19db715ec56f3f240dc8d83773b481d4b11f75d95d77b3f28a50",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_0014ad00.json",
+      "bytes": 280,
+      "sha256": "125859bfca7860762b22b841a9a3cad6bc20409afd8f600d44a0198d17a634b3",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00216460.json",
+      "bytes": 280,
+      "sha256": "3fe075be0db3dbb42684e80c245fb9ed07cb727804bea0c85145a3c604ba4f52",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00216630.json",
+      "bytes": 280,
+      "sha256": "9fe008af05b21e81bf299a03ca98ab7a4633d43e8422698b1805a080f9d72d0f",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00216750.json",
+      "bytes": 280,
+      "sha256": "915855ef70c5f1fee5037e48ed80acf56e508c152b8e67e2bec9de3b6b883b65",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00217a10.json",
+      "bytes": 203,
+      "sha256": "de68fc7e083abb916e61bddd19e45e2dd1165260ced9a3fa91e54fc94ac72769",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00236e30.json",
+      "bytes": 203,
+      "sha256": "09a9ba355aa0de1fc3b393cdce82ac5a091d98436f69b5f18423a01934ef1444",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00291c00.json",
+      "bytes": 281,
+      "sha256": "530f734b6916c7cfa281d76373c42316edabaa34291b9f46143dec3859f6a93c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00292030.json",
+      "bytes": 279,
+      "sha256": "0a2003c3bc13b565e4ca136fd0f833ee80acb457ea6153c2efb8e88c3085661c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00292090.json",
+      "bytes": 280,
+      "sha256": "0e45acac21a8b1856625e087b5a4af5cb38941be3405724c3df440ae799bff17",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\patch-argument.private.objdump.txt",
+      "bytes": 588,
+      "sha256": "8f0844b32dfa94751f25a8cfbf8f82a9dd90b5ea05c43303511d73e64de0fc44",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\refs_00291c00.json",
+      "bytes": 190,
+      "sha256": "2e30a32561f91a63f3fa6ba0ac08fd06e27bb955d832ff0a6165a7610412f0bf",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\refs_0064eab0.json",
+      "bytes": 85,
+      "sha256": "23535ea5a6969eaba519b8b6c0f832731bc9e2aa4332006efaa29c0441d201c4",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\WORD_JOINS.json",
+      "bytes": 50546,
+      "sha256": "80ef3ae68ea43103e0aefdf09742d25b8fd60a47e7f9c71f9c3aace5dec55e49",
+      "reason": "Private full receipt includes selected raw listing arrays; publish explicitly labelled projection only."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_001765a0.json",
+      "bytes": 237,
+      "sha256": "2df1713983a9efe8ab47ea36f88214de92ff9a303f0cad4d71dd223e2ccc5a32",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_0019dc80.json",
+      "bytes": 537,
+      "sha256": "a8f69b96e0ef3bc277e3193163984aa4481ed22b484b811a415a704cda627b39",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_00216460.json",
+      "bytes": 2354,
+      "sha256": "7c209b10a5aade8035484009aa23e2c2c158ac2f553f4e6706b61862840b20d9",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_00216630.json",
+      "bytes": 1176,
+      "sha256": "bb96a29c56bb692798afcdacfca1118cc8370933a7ba426d1df2d8fdce2f0da2",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_00216750.json",
+      "bytes": 1206,
+      "sha256": "d67b113d315e4734263429d19abc07b9afce8a467895a60c1d72d7fec7c90506",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_00216990.json",
+      "bytes": 2728,
+      "sha256": "fe909fa32f939e2dfde104d9ff1ad4e5638e20a9d41fffc6d7af3daa21b8be91",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_00217720.json",
+      "bytes": 895,
+      "sha256": "b0c86f1b6c31dd078858463214cc88b107775079068bd77e242372ae9465bff5",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_00217d20.json",
+      "bytes": 450,
+      "sha256": "bc8835cdd7807ae241d08a19ba657b40fc3f3fcc26e9d27a1309912e3c147e0f",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_00217e90.json",
+      "bytes": 209,
+      "sha256": "5d974b3f66e9ff55804fea448078be2c3e8eb13dfc4c220255ed9d732f4a4863",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_00217ec0.json",
+      "bytes": 209,
+      "sha256": "80f6693fc49b66305f3753c39446f86f4e65e7ffec2ec039a25a0e85d892b3de",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\dec_00217f40.json",
+      "bytes": 209,
+      "sha256": "8aa771b71b8e6470ba4b2ccc8cdd64c6b7e0c27e5bcfc2de60d2a021ede5492d",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\initial-clear-wrapper.private.objdump.txt",
+      "bytes": 293,
+      "sha256": "7b23363ff1689c5bec1abeddf13745085ee7c81d82a4511a0e106249eb3a8c14",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00149450.json",
+      "bytes": 30061,
+      "sha256": "cfcf4d98c43a1b237cba88c7cf9b73082e7036525a744eb51b9b034ecb0ea2a8",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00151c50.json",
+      "bytes": 11585,
+      "sha256": "3ed6bc95921d77334cfa7735f6c369479f2b20f84dc6e4c4536fdbbcbf680b3c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00151dc0.json",
+      "bytes": 62617,
+      "sha256": "0e6db2a73d42efa0d8262d5015545019540e9c9c35f918fd14059142b1b927c4",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_001765a0.json",
+      "bytes": 869,
+      "sha256": "8bcddae4920c68b552fa46a453bea445e46648bd5333dffb9a043b6dacb24242",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_0019dc80.json",
+      "bytes": 4885,
+      "sha256": "0a64bc0c45880c810c315f0e7d6fadd626d41cfeacfb0ded354e25976255ec5a",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00216460.json",
+      "bytes": 14778,
+      "sha256": "7cb2cf48b18a75dd5c38beb626ad831f92d2eb185fa8c762e88795731aa1d098",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00216630.json",
+      "bytes": 8816,
+      "sha256": "b96bdba35100612d4a22e75f8c69206ae8b6e6984f33bb499bc944f734b725ad",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00216750.json",
+      "bytes": 5295,
+      "sha256": "82c58cfc72db9125da3d4487f390c2ead50a925ce38195bb16a073131105b153",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00216990.json",
+      "bytes": 14914,
+      "sha256": "231e92308d3c1876d9a73ab01e3201aa5b45ca88ba9f35156cfa6b42d7cd806a",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00217720.json",
+      "bytes": 5417,
+      "sha256": "2bb08cff58d49014ea6f1ccb4750ff037db875a20194ce817e5e527fd48fd0f4",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00217d20.json",
+      "bytes": 2555,
+      "sha256": "82383793be069bc0a6ae8dd69730707d3687f1ff51735f18555bedc32adf595b",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00217e90.json",
+      "bytes": 200,
+      "sha256": "ef1ffebcc8325b735ed1ec560c3a93275f1e25f95f2ec3c0ee28cb2a7cdc0ac0",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00217ec0.json",
+      "bytes": 200,
+      "sha256": "63b43b585362c53351f733673ed6df49c64b3289a28ca18053261578936a7732",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\ins_00217f40.json",
+      "bytes": 200,
+      "sha256": "d4368608cf86ecafa69ab97c4c7bd5efd4a8773d547663b1e91f7c263c0113d7",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\local-load.private.objdump.txt",
+      "bytes": 589,
+      "sha256": "be655792adaa7dc7d03b69eb87b2fdad99e8105338000b9cd638a13bcaba2187",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\local-store.private.objdump.txt",
+      "bytes": 589,
+      "sha256": "1116c2140f61b2338d2cc15b9b07739950946c6ce144e1c9a5979ce182a760f6",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00149450.json",
+      "bytes": 280,
+      "sha256": "d4d69e7bdfd019d01f0690756d9b97c7b11d027f62444fefe47b4cd5f374b2d5",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_0014a080.json",
+      "bytes": 203,
+      "sha256": "86b192f09ed38404397a66ac058fe5f40ec1d508f409d10e4f33d207302b4d24",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00151c50.json",
+      "bytes": 280,
+      "sha256": "e500a165062cae2b89237df015fc9b57f78a1ab8fc0ef9cbefed5c15929c20d3",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00151dc0.json",
+      "bytes": 281,
+      "sha256": "0f1d969f62bd11c83b3958d5eef8298fe9e011a156698854f646bbdc1615087e",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_001765a0.json",
+      "bytes": 279,
+      "sha256": "253b5f0d9d530728e6e88cbc17e54bd2dfd4c2841c8a75634b0efb9cb69d6650",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_0019dc80.json",
+      "bytes": 280,
+      "sha256": "d487bb3c7a74851baea07f5ebfc5b35fa0b66c86d33b2e8ba6fb95d01800fbe4",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00216460.json",
+      "bytes": 280,
+      "sha256": "3fe075be0db3dbb42684e80c245fb9ed07cb727804bea0c85145a3c604ba4f52",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00216630.json",
+      "bytes": 280,
+      "sha256": "9fe008af05b21e81bf299a03ca98ab7a4633d43e8422698b1805a080f9d72d0f",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00216750.json",
+      "bytes": 280,
+      "sha256": "915855ef70c5f1fee5037e48ed80acf56e508c152b8e67e2bec9de3b6b883b65",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00216990.json",
+      "bytes": 280,
+      "sha256": "abe33aef86ff1bbad85a5dc7c765d88e23314bae474a19331d3d69349f353370",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00217720.json",
+      "bytes": 280,
+      "sha256": "15f3a4f7ed188f789b99b3f16efdcabf84b4d46d8f5b93813fec376765ccfe2c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00217d20.json",
+      "bytes": 279,
+      "sha256": "b89f683bfbd91dc36fea3839243a5e05eb793e1a2c25dceae1ff02ee42c738ab",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00217e90.json",
+      "bytes": 203,
+      "sha256": "0300cae3e44d279f9317eb4e4ed4899b923e0d6b3d0e0ec5b3b07646aa12e634",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00217ec0.json",
+      "bytes": 203,
+      "sha256": "784aa0a5ab62fcaa3bc41e47e0a43bce59a84ca820085f11ab4bb63cf39cf549",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_00217f40.json",
+      "bytes": 203,
+      "sha256": "d1229d07ee07c26c8c825a7ad4152946f29bf1305ec56f09bdf685cf4ab91346",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\meta_002384e0.json",
+      "bytes": 203,
+      "sha256": "e5cdf54fa951a9d9035792638b56f8b0dbda533056a416d048b49cfbbb54c33a",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\patch-next-argument.private.objdump.txt",
+      "bytes": 588,
+      "sha256": "8f0844b32dfa94751f25a8cfbf8f82a9dd90b5ea05c43303511d73e64de0fc44",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\PROGRAM_INFO.json",
+      "bytes": 767,
+      "sha256": "d0fbe33a9b8370bb323a6a5a1570e632801f4a0ea4be74039373055fceb7d1c8",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00122b80.joined.txt",
+      "bytes": 65,
+      "sha256": "de6f3b5f812283203abda146067aadd22799ad64fdf3e9d2b2c7a83a94cacb67",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\0012dad0.joined.txt",
+      "bytes": 658,
+      "sha256": "0a867821fb49c1377c05108b1171d6163feeea39ba1993210fd08267b73bb91d",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\0012de80.joined.txt",
+      "bytes": 1750,
+      "sha256": "8a2694e32b6adea589e288fbd291c02573d71e900f6f91456b8383379c45c6df",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00185b70.joined.txt",
+      "bytes": 835,
+      "sha256": "5e6c7369ec588e3dc665c2606c8a92da6280118d474348eb955a2122bfe82c28",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00185be0.joined.txt",
+      "bytes": 598,
+      "sha256": "19bc7891f2ec347c097572fdcbb158b51dad3bfc1cc2645537969a342e555f65",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00212bb0.joined.txt",
+      "bytes": 913,
+      "sha256": "24f8154d76c66d48b4fb07df24cc7d9b1d75b6fcad1580f38b07a1e7844e9d79",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00212c60.joined.txt",
+      "bytes": 6341,
+      "sha256": "9a6e717c5f06a98bca1390ba49242b32cd106835bf8ace0c89d43cebea5aa864",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00212f50.joined.txt",
+      "bytes": 1983,
+      "sha256": "3897bc693df60d8379f9d3014179d849ea4779cc44f03a3277b0fbd62af830a5",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00213050.joined.txt",
+      "bytes": 5434,
+      "sha256": "6ee099f5d5a101f733b7a72876cea5b0b19a538f852a62ac53de549ea5c38fc1",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00291c00.joined.txt",
+      "bytes": 8910,
+      "sha256": "aad45694c1788935d18b8ec6f6e48cf8a0f7d51d0c90212b14b03258448bc664",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00292090.joined.txt",
+      "bytes": 7052,
+      "sha256": "83acab0f736543fbcd193794b35017a280781bdfe676410088d7d5a10851b1bf",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\002923e0.joined.txt",
+      "bytes": 4857,
+      "sha256": "fc057cf31b8fe5b772c2f483ece3ec31cb8f00d5606ce1aa9b9aa3e23acd0dac",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\00292620.joined.txt",
+      "bytes": 3605,
+      "sha256": "d1b8fc5cd60a4bb8505d89e730863c1f2125def1836a4ec0a053347bd46e0198",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\002927d0.joined.txt",
+      "bytes": 6200,
+      "sha256": "f68dab5b7e37e2023e786a4df9139441ae9b3c4b8e9c40d3607d07b590b94ce0",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_00122b80.json",
+      "bytes": 194,
+      "sha256": "fc819dd804f52a5a8c6fc3fc8f42801db329c1caf813c2875b64aca82f04f6a8",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_0012dad0.json",
+      "bytes": 453,
+      "sha256": "73a5c82f5921288d64b55a83ba11be198ac2e038539a261321b44766a02674d8",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_0012de80.json",
+      "bytes": 628,
+      "sha256": "b0170b7d6eeec9b75408a8467d8932703312489620d7712485cf917935fc0566",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_00185b70.json",
+      "bytes": 334,
+      "sha256": "bb8be40849fa0765f2796f992079ac91b9bc34bf9820d38b2f38ddb5f3145233",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_00185be0.json",
+      "bytes": 280,
+      "sha256": "b7fd7f53976c7cb8e6ecc09063973a0811643e94ecdf2d21d793b4f590aa059c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_00212bb0.json",
+      "bytes": 599,
+      "sha256": "7fb14aa01616c295b4b27aaefda990464f3186fbbf06b81a190e0cc060dbc024",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_00212c60.json",
+      "bytes": 4090,
+      "sha256": "28844e349a606f5322f8cfc57816fffbe3014ad65ea1d1042e8e4842c03a25f3",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_00212f50.json",
+      "bytes": 1066,
+      "sha256": "f6be19a23077a5855c1527cbd7552872feffe2bc4f90db64600558c43d85891e",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_00213040.json",
+      "bytes": 209,
+      "sha256": "d6527fd968a9f0e3ce91c6ff0c0a0ab1c4801569d802bd31106e1d604ab0b62c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_00213050.json",
+      "bytes": 2949,
+      "sha256": "d88ebdf03f05926b104472f791b999a3a10cf73f0ccc4c695b3ade18995aa480",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_002923e0.json",
+      "bytes": 3076,
+      "sha256": "80f9b2e1055a5652e988cbf9f4180a22465ccdd0e26d51113cf78ed6ce0fa85e",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_00292620.json",
+      "bytes": 1820,
+      "sha256": "9ac76e35dcfcab73da67f9421dd431f01818d85d173136cc680273f8842ba937",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\dec_002927d0.json",
+      "bytes": 2836,
+      "sha256": "94b3ed4271b9a006e5af32ab3c6bbb51e6b255f72d187695be65c9f66420bc3a",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00122b80.json",
+      "bytes": 344,
+      "sha256": "797fa0284b7a941041626cc39980c53cff82ba4175396e98da719614bb76cc5e",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_0012dad0.json",
+      "bytes": 2666,
+      "sha256": "7c7f22f54e064222ae09d939f879bd3e4eb38be84bfb941fc15685183539ef98",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_0012de80.json",
+      "bytes": 6926,
+      "sha256": "4ae20001431e26e0a85c6df7e39e6c6c9d4e30273ab69b695d369af68879144e",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00185b70.json",
+      "bytes": 3323,
+      "sha256": "e296cee3dd8ed4a0ee96c703099f7e2dedb8bfadbed015c5fa779681fc79e184",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00185be0.json",
+      "bytes": 2414,
+      "sha256": "482d693f6dc9c68309281e626dce24d9d62a1c71f15aa88faa00f84d5e71afba",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00212bb0.json",
+      "bytes": 3593,
+      "sha256": "07587fe27bee42d7bd4d2e6c125df9b0e05a73d6c69e69b50e207e2914d35060",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00212c60.json",
+      "bytes": 24382,
+      "sha256": "2374253dddb9bfc5850a50fe5aa2743f77b6a19cd7221c42047a4b250ff27825",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00212f50.json",
+      "bytes": 7639,
+      "sha256": "31417c4b3e6987c348ff9a58b6e3dcd2d1119c8570b964d86e7a9b89614f94a6",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00213050.json",
+      "bytes": 21075,
+      "sha256": "2af91d56f5a26cfaca7364ff693e2987da6527042c22e527ce9b31372930ed4b",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_002923e0.json",
+      "bytes": 18578,
+      "sha256": "5e2ed3dea571319ee6c6b2293e4d88392207cba27b36bab2dff69cf68b32aaa0",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00292620.json",
+      "bytes": 13966,
+      "sha256": "f93f76c60425522b3c469f019c94dfceea3cc9d27567f6e994c5863f4bc06399",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_002927d0.json",
+      "bytes": 23953,
+      "sha256": "9313c7ed4a3ab72c6163bd45eb24b7d891ede269ad65cf03074be52cf0a31fca",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00122b80.json",
+      "bytes": 278,
+      "sha256": "b305b5f0592f7bf98accf04db687644f99aa5ab78d267fd5eae48e6581b19b4b",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_0012dad0.json",
+      "bytes": 279,
+      "sha256": "b65b9ef84de9236e35c6d10dac64a037e0795dac62422a1dce6b467d6b36a603",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_0012de80.json",
+      "bytes": 280,
+      "sha256": "45a9f73a32597a43b00eaac32c20a69420211e19b82b697e30305a81ba8c182c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00185b70.json",
+      "bytes": 280,
+      "sha256": "2532ecd6374e9c07a8bc8a614ee353883f5491a4b62b1ae3dbe4437a0283ac6e",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00185be0.json",
+      "bytes": 279,
+      "sha256": "fdf22852adf5c2d74bea123ba766623a9293d43210e1ab22b0a7a4528e0c8f47",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00212bb0.json",
+      "bytes": 280,
+      "sha256": "0897f8d9e84080c7fff7fdee4b7e6e37b4d30387b34c34f4bd9cf45dd7bedfaa",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00212c60.json",
+      "bytes": 280,
+      "sha256": "1f136f4e191c13204d61d347f799f72e33098166411ebaa018a9765824163e85",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00212f50.json",
+      "bytes": 280,
+      "sha256": "b7fa3ee06ceb9c8205370dc8277022a0e7d82ff5b36010fb79a8bc690f4bd7ac",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00213040.json",
+      "bytes": 203,
+      "sha256": "0fa3b756254a2aed6310a8194eb53e2ca1e476dd35b15de3ad99cc3d9adeebab",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00213050.json",
+      "bytes": 280,
+      "sha256": "204b729e1a66156c500e09ca4cb970a5cdb6836983f3ddb99c8a8a1feb5b3acf",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_002923e0.json",
+      "bytes": 280,
+      "sha256": "60d08a3ee6de38fcc732534642d10f0efd0cdcc30025fdc843314e0887ec1f98",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00292620.json",
+      "bytes": 280,
+      "sha256": "b58b8780d564fd18919381f21ddf91f3caa5e9782df3b4738bc7d80b61d7a4a3",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_002927d0.json",
+      "bytes": 280,
+      "sha256": "d3d5e43a96f79d9aabc24109cf600416d038a87fe3b9a63a3502a8c4f53b2d39",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\PROGRAM_INFO.json",
+      "bytes": 767,
+      "sha256": "d0fbe33a9b8370bb323a6a5a1570e632801f4a0ea4be74039373055fceb7d1c8",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\recursive-callback-refusal.private.objdump.txt",
+      "bytes": 249,
+      "sha256": "26bdc3eea627646720ab3a0a0baaf766d9325f12a37879e8b74fd909d5adf6b0",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\WORD_JOINS.json",
+      "bytes": 61289,
+      "sha256": "e84396757085df4ceabe1a7b6962c62e0ac7d96f55c44474bfe3cf7c8e3e8c78",
+      "reason": "Private full receipt includes selected raw listing arrays; publish explicitly labelled projection only."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\camera17ed40.private.json",
+      "bytes": 7742,
+      "sha256": "d63d3168cb0ff090cc81b25a6f529d24005f4cb00c65356748ee8e2b7e6dd345",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\camera180ed0.private.json",
+      "bytes": 34699,
+      "sha256": "0a1ffd97ca2b6041f3a482b167631a5f43a0f957bd8904611d613b45fc49dcc5",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\queue31ce60.private.json",
+      "bytes": 9926,
+      "sha256": "57e854fd73fbdae1378e08af5a9ae909ef3c24e767a3ba93d36ebd4d6718d30e",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\queue31d230.private.json",
+      "bytes": 12181,
+      "sha256": "61eb105e038ef375b405e7a71ef91ce858e198c59386c54810520fcfec2d3834",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\queue31d3b0.private.json",
+      "bytes": 31729,
+      "sha256": "e27d3b02c9e45dca42d09b54b71f0e743ba6d4eaf550d27c0eb43362bbcd7231",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\slot127120.private.json",
+      "bytes": 10371,
+      "sha256": "4ba687330a24bb96720b4492fa5882a535b0a07974ae8bceaa42125234e37659",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\slot1817c0.private.json",
+      "bytes": 1374,
+      "sha256": "0861511e9de7fe61eceebe84a9cb964a502c294dab362b779d92dae7f0c16d57",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\slot1817f0.private.json",
+      "bytes": 1377,
+      "sha256": "c323d8bb9b03b359a1a7df904d6178ca7a1532790c6f3845c96e848d74adf572",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0012fee0.joined.private.txt",
+      "bytes": 1112,
+      "sha256": "d06bd4833ae0558bf36f5fe3e38338f94b379b8f25631cd855d5f622065eb192",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0013fd60.joined.private.txt",
+      "bytes": 211,
+      "sha256": "05c9d9a28cb644fb75c8f4ecaf1618b13055706df2543233a93f5cde6f9c724c",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0014a180.joined.private.txt",
+      "bytes": 1593,
+      "sha256": "0b6bce5f51e37fe84062c518a2375400a1f3aa561b0ba7595151119f9cf0c4a8",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0014a320.joined.private.txt",
+      "bytes": 1763,
+      "sha256": "2346fc1dda5e8e4656b776c15e460ea38181e4b2dbf82fa26a9044c856c7fda9",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0014a520.joined.private.txt",
+      "bytes": 1469,
+      "sha256": "08b150214b19c822847d9fd1992b3e601d100bf91287713a9589834e424acc99",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0014a5d0.joined.private.txt",
+      "bytes": 2262,
+      "sha256": "17f763758c069f86262f8af9b004ac65c16428ee28f4933827d02c371dc94151",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0014a6e0.joined.private.txt",
+      "bytes": 1424,
+      "sha256": "4abb78cf5c90c7c3648fdba0eda2d2f442df404bd410e463655d67811da77680",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0014a890.joined.private.txt",
+      "bytes": 6158,
+      "sha256": "6800db541877e1909509d9e9290a43e97ee641162b16646b8867b2da9f5d07ca",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0014ab70.joined.private.txt",
+      "bytes": 498,
+      "sha256": "1f5e82a376b359fa2fd85ee7cbd803feabb72e136247c5c3828af74a7e9f2ce3",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0014abb0.joined.private.txt",
+      "bytes": 2787,
+      "sha256": "4261f1e3cdfcf7b4eb711447405d312efcc34de9d4ec9486513c6910850d3200",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0014ad00.joined.private.txt",
+      "bytes": 2789,
+      "sha256": "1af5348abb58e64a1cf686c46834325957f87c458107ff3c7eca1d27e07057f6",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\00155eb0.joined.private.txt",
+      "bytes": 1171,
+      "sha256": "25925b82e9b56c064b67377b9290b03dcd00d138ae348798be20a43d26f9b2a8",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\001817f0.joined.private.txt",
+      "bytes": 330,
+      "sha256": "64c7d71028614f4f9744f688b6a707b7facda84b7b983035dd2a3538c7013e60",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0026dc50.joined.private.txt",
+      "bytes": 1604,
+      "sha256": "d371f03f16acee2c80a2c7f3255e91430f7462e4a2f94a4e3ad43c0ed798d4c0",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\0026de50.joined.private.txt",
+      "bytes": 1482,
+      "sha256": "5c8cc02188ab63df3128939f28ac9297faa780688d841de8754491f6f2c70fa9",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\002fc1e0.joined.private.txt",
+      "bytes": 1735,
+      "sha256": "23f3335e9d82a7887d183f71463fc142279eb15b26653c4b8861758cb6bc860a",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\002fc2b0.joined.private.txt",
+      "bytes": 2536,
+      "sha256": "e0550beaf6d104641149b8b13dafe7900eab5107ec37f058fb861f501604b93d",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\149e00-149e40.private.objdump.txt",
+      "bytes": 715,
+      "sha256": "11cd8f337a2c56b7f7fa341fdb9353a6c39df8cd338f345d71b9cfd4e6d5eb6e",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\14a0c0-14a180.private.objdump.txt",
+      "bytes": 1682,
+      "sha256": "f1d6bb606c70de5636547c48e6dffbf5aed5b1c578825c933b9d8715791aa86c",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\237af0-237b60.private.objdump.txt",
+      "bytes": 1069,
+      "sha256": "b3d7133126950d71fb130340fdaa275785e38fc1cab2d1369cfb804bbefe4241",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\2384e0-2384f0.private.objdump.txt",
+      "bytes": 250,
+      "sha256": "e910281d11239bee8bb56e3c71c23dbc278caf44d42d5e6415de3863cc0b15f0",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\238c90-238cc0.private.objdump.txt",
+      "bytes": 565,
+      "sha256": "5279834b0a5daa9f8d1e6c5b93e52a734fdc901681c40cdd61762e1d7b2cbc42",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0012fee0.json",
+      "bytes": 930,
+      "sha256": "0265572ef8c677d9151c99fd8b8ed348b76e6d4af99a21ba5fe0116abe94b88e",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_00149e00.json",
+      "bytes": 117,
+      "sha256": "e79d3b859034414bc4e1aa321b194c99f3c99a7bb30864202b8d607799d0d97d",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_00149f00.json",
+      "bytes": 1608,
+      "sha256": "ddbed3b94abc84430ef6ac5f6315a3f01f1e447b5ced32e832700f41acedb5c7",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014a080.json",
+      "bytes": 117,
+      "sha256": "da2f3f56751abc4c28162b7037fcb51f79105527226ee7609d7866c50c22357b",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014a320.json",
+      "bytes": 959,
+      "sha256": "708b6032275c2e598a37cf66998bfa73103d1124264220340a4c0a922dc9c528",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014a520.json",
+      "bytes": 700,
+      "sha256": "b4755f0b8c1601c89e9885bf18b0f33ba703b82d592a0ca0367caa20b6572eb9",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014a5d0.json",
+      "bytes": 1016,
+      "sha256": "7052e7755eab3616232fa240911bf3be076c3a372984e218bc90cfd1a23a3a43",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014a6e0.json",
+      "bytes": 656,
+      "sha256": "3d14cdcac4fdd50f6be1b0a7dfd02e02f6399d9daf2ae3fcd0e158b4ae6c82a3",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014a790.json",
+      "bytes": 1500,
+      "sha256": "6b8d6e85b6d672668bf730c8e1acb91d6938e69db9fb86918d505d466fe0413b",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014a890.json",
+      "bytes": 3375,
+      "sha256": "5eb0f195af8f4ee6ba3f908dbb336ba915cd9e354d2bcd0c3dabc15e80c301bd",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014ab70.json",
+      "bytes": 339,
+      "sha256": "c43a8b57980d12e89c511406442dbe2c3e6944d357d52597cc9cb4a51e99af3c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014abb0.json",
+      "bytes": 1639,
+      "sha256": "0af4c7d20d217585dee9d5a42794ec3a890832795099d41358a597b2855548ab",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0014ad00.json",
+      "bytes": 1639,
+      "sha256": "ec8318988496759b6c8adb71dc121d7ead2142ecdfffa7181c8275d7fdcc4ace",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_00155eb0.json",
+      "bytes": 607,
+      "sha256": "d7133cd718a4925518cb620cd3ca6075dcf868ef6de574383c980e8b8f85a793",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_001817f0.json",
+      "bytes": 208,
+      "sha256": "13b503195f6ff833e57d870ec560681e88c4e08947d0f034d32a252055757300",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0026dc50.json",
+      "bytes": 739,
+      "sha256": "34453eecafde2bcbcb719cf825aa56b0f2838d232db757e259fa5bc0464e4862",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_0026de50.json",
+      "bytes": 714,
+      "sha256": "8622ed6d9d27e745f7dfe704d8f3a3a2e7e805fcfc34fecbaa379e692b701e37",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_002fc1e0.json",
+      "bytes": 943,
+      "sha256": "51b716c37b5fff15653e4c060d0652ec4c3a9e461c75b14786b2055362213125",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\dec_002fc2b0.json",
+      "bytes": 1155,
+      "sha256": "c3a042fe7ddd99281b89e679911e6b7eb40ad07688485f852ccfe8504f31781c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-000.private.txt",
+      "bytes": 139,
+      "sha256": "669f2aa4fe6559658585941c226ddf278acc09aa787bb0119338c9a262ac53d2",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-001.private.txt",
+      "bytes": 1801,
+      "sha256": "85ab08c8202f0ea8baef40ca2ab64a029dff0d6072151b00b148796e001fe5c3",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-002.private.txt",
+      "bytes": 2797,
+      "sha256": "6247929a50de147e2d84fe8be38acb5c94b2f9b9531da67b89f9b0c46c1ad99a",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-003.private.txt",
+      "bytes": 197,
+      "sha256": "28914bc136946cb978f9dbde16e10309e9816d54f0350f9c666dc7e8ad1f9520",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-004.private.txt",
+      "bytes": 1889,
+      "sha256": "dc499817368ad1af99c1212fe1f8df24911d3625bf27f0f6eeadfabf73b46147",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-005.private.txt",
+      "bytes": 197,
+      "sha256": "45dfcc82943da1eae79aea682d4c7e5c3c5c03dbe420b19d9e64de4deedadb8e",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-006.private.txt",
+      "bytes": 6706,
+      "sha256": "ec080c252e760b3ad0b96969c7b02d955dcafb4755ab346f55b769af6645805c",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-007.private.txt",
+      "bytes": 7741,
+      "sha256": "e52ca5d1ea327918753310c60635eb4056943f72307c0753a0e26ee2b8f2bf21",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-008.private.txt",
+      "bytes": 7561,
+      "sha256": "5b6a9ae2209b0f82390ddd710cb75c0d487622691ca194e12c1ca660daf48b99",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-009.private.txt",
+      "bytes": 7149,
+      "sha256": "05f82ae4324ef0c9f7902f54b60f4d7d2dd98435ca9f3d7ad55e47e765df668e",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-010.private.txt",
+      "bytes": 7201,
+      "sha256": "a8727c8edf63953b4533959b506652d3511e4be3797b1d674481e74aff6300e5",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-011.private.txt",
+      "bytes": 6897,
+      "sha256": "4e364fe45f0110ce8493f9261c62bb82c80801126e4bbfc55b748c51a64743e3",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-012.private.txt",
+      "bytes": 7293,
+      "sha256": "42bffcf4d3aec8d2064ab2591243b721f9d1620b13156cf12ed0c471206fceba",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-013.private.txt",
+      "bytes": 8110,
+      "sha256": "99676092cdac574397af90e8ab582896ee4b6567051e34cd9af6834e58e3807d",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-014.private.txt",
+      "bytes": 511,
+      "sha256": "856a9c84ce0c29ee8d5d082ea675148b769ce3ba5fa02467fa3de240bb95d53c",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-015.private.txt",
+      "bytes": 201,
+      "sha256": "50d8f43f5c4801413e098dc8606038e226be7208342454797f6add6c2164f23d",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-016.private.txt",
+      "bytes": 184,
+      "sha256": "4f42e4f0e32c132e081c17391c69e3ecdba9b0453e8565662fdb3a46d5d6d090",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-017.private.txt",
+      "bytes": 2022,
+      "sha256": "bc599de5659b2b8ed3b275a2f2f8481bfe3503260aa12dc1641194073ac64fb8",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-018.private.txt",
+      "bytes": 1375,
+      "sha256": "e96b3a04d5eebc83a897fd909ec0e4061578fdaab07ba756a2dea3c8ef7a0be8",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-019.private.txt",
+      "bytes": 2503,
+      "sha256": "8400b59db9fc2d974119c91e351de6407b1359ea9b1117952c69116286b8f2cc",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-020.private.txt",
+      "bytes": 2545,
+      "sha256": "9afbe8fd31e2d121d07c0b90b0089097d34b27d4ec89147cb80c84ee924ca203",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-021.private.txt",
+      "bytes": 199,
+      "sha256": "fd880371c29544b0630f489c7515f2bd2a438c8dd958c9e691b9b7dc205704f4",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-022.private.txt",
+      "bytes": 406,
+      "sha256": "457f555aed8c7ba87e3ea75c660d79fc68c5652bf58532285010f9720d8b11ea",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-023.private.txt",
+      "bytes": 1251,
+      "sha256": "199f9e186ae1f3d9b015f84946e50c0b1459426b81b7a363c010d022a50dd40f",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-024.private.txt",
+      "bytes": 1261,
+      "sha256": "db2481d5d1cec88cfe3a7a433ce48cb31c6b7b748eea029f0bd07deae4c93cab",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-025.private.txt",
+      "bytes": 1188,
+      "sha256": "71b67d3d50e53235386e0c70c9250919234d78d089592f974360f677b6e73d5e",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-026.private.txt",
+      "bytes": 1182,
+      "sha256": "dd9b723782d73e155fc0f7838924bb2befbb529a09c3801f6343ed50f4e709fd",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-027.private.txt",
+      "bytes": 684,
+      "sha256": "cdfc712b13c13d0f21daeb04757cea2f38fc8bd91eac8820b8df0c930b3ecb96",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-028.private.txt",
+      "bytes": 728,
+      "sha256": "a3b5f4f7542d5ca38a4ab40dce162b301b14a283cd75b520c16c5f5229a33691",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-029.private.txt",
+      "bytes": 1322,
+      "sha256": "39e7b1888bcdf0faba638a44afcfe3c923ac50e91b2754793583707ee99baccd",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-030.private.txt",
+      "bytes": 1425,
+      "sha256": "4167278091124ccf1eb70988c98549b34812708eb830fb728294f01c7bcacd37",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-031.private.txt",
+      "bytes": 1334,
+      "sha256": "70c0953ca9a1bd44178256bfbf7293b3e0b92c887cd8c64fe4197d539f6678c3",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-032.private.txt",
+      "bytes": 1806,
+      "sha256": "ce800bfe7614329f73720a607ea8fea2ca6089a91dbf8df17fcfcd2fbc07b802",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-033.private.txt",
+      "bytes": 1987,
+      "sha256": "319517dc0440a66c553b2f121985674a3adc45733f1284e017f1e74f5a0adc3a",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-034.private.txt",
+      "bytes": 1506,
+      "sha256": "e47af7f1d1209c11184be5036c3feae89a23313493d0672ef7357fbaa1968cc4",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-035.private.txt",
+      "bytes": 1339,
+      "sha256": "963bf2ea100e59fcceebbf99fd8aad2fd884be2da0ef3cffa489188fcc64744c",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-354.private.txt",
+      "bytes": 750,
+      "sha256": "d39a3c9a78770207e5f8fadd5e5f28191677ccbade39416d427e83d70d1655be",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-355.private.txt",
+      "bytes": 976,
+      "sha256": "c53e5f6a23a94880e2d821ae4f5c97c380e700cc2fe8e99d4922452a29f24e4d",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-358.private.txt",
+      "bytes": 1804,
+      "sha256": "f270c189f9dd1556fe598ab18298946c428bf0b8c8bf357a62ca9d466fa45559",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-360.private.txt",
+      "bytes": 1786,
+      "sha256": "8f984fb046f6880a520ae4a794c8f3098bc4efe4a28bdb8bb38f15cce4673138",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-372.private.txt",
+      "bytes": 1296,
+      "sha256": "c5aa0dc256cf68623b55b304814b56e3b3b5a19081464084680e179dff261cff",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-374.private.txt",
+      "bytes": 1402,
+      "sha256": "199c6cbcbb9518ed0599b069f3d872cae6fd2840cfe113faf082522557183431",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-382.private.txt",
+      "bytes": 1895,
+      "sha256": "c67606891f2d4da5ade357d1fe177e5b006136487732aaf2b9800712493d1638",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-383.private.txt",
+      "bytes": 2286,
+      "sha256": "3d3c8fd68d8dd4f019b9d927ae0fab8de1e705d69e4da35e3d858d360c9da2d7",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\EE-core-page-386.private.txt",
+      "bytes": 1217,
+      "sha256": "07021964d5ecb92e223920fcd63258586587f2f2856f07a72461297655bfdcc2",
+      "reason": "Private original disassembly/manual extraction/source-derived raw listing; not authored publication narrative."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0012fee0.json",
+      "bytes": 4368,
+      "sha256": "d4c13a6453a7b11541d720683825053f3e09c3c16fee88e307d6b186fe0d0a81",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0013fd60.json",
+      "bytes": 970,
+      "sha256": "b6086117e16b833113bf78de6edece0d5b26fcdb18ce64fe900dc28016415a02",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a180.json",
+      "bytes": 6289,
+      "sha256": "59f712c79b59e543135f41e1748d855946e9ac35714d7236d9829b4d02ca1c85",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a320.json",
+      "bytes": 6939,
+      "sha256": "52bffa5bd978f7d697fb461b142b16c1a87d41aad61042bb7ef9c16814e23386",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a520.json",
+      "bytes": 5685,
+      "sha256": "6bf35acb1d7684843816457b7e9532abf6b1c6528080e239a457647edbaa2eb3",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a5d0.json",
+      "bytes": 8686,
+      "sha256": "fe576f81a5791c3303abeab6f33eaed772d871970bb7c17e224ec78106954513",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a6e0.json",
+      "bytes": 5544,
+      "sha256": "8fc1fbcfb3936fccd3c0ddc188805fe6f3e62ff15b33d73022f81df6545fc18d",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a890.json",
+      "bytes": 23449,
+      "sha256": "70d715f3bc06aa948954bc60a67a2024e0c49ae6a01621b92141c15d198bd781",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014ab70.json",
+      "bytes": 2026,
+      "sha256": "94296c9b45bda1df0a78c82c15f9f592866963298ac018318be61699e23f38d5",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014abb0.json",
+      "bytes": 10747,
+      "sha256": "66eab161767eb77ba8ae44d9f064cf3f8ea344aca5bfb5839ee2a5f7e8d90aae",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014ad00.json",
+      "bytes": 10749,
+      "sha256": "9a797f7f9aef32746e29b81aa5473eb9745c10dbcadaa31659b686c229071c5d",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_00155eb0.json",
+      "bytes": 4523,
+      "sha256": "6dbc27a1720ed89160d250e9dde74e5f02dd3d1c1ca43f6d7d40aec668aa9f48",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_001817f0.json",
+      "bytes": 1378,
+      "sha256": "58c0ccd94e17b070fbef1e6814fdcd76a667d3b068d74ec16255bc586ba955b7",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0026dc50.json",
+      "bytes": 6396,
+      "sha256": "03f6f4686d4fda5a1251cff4571c7bd471bd308cddd3345239c8e5426ad39b46",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0026de50.json",
+      "bytes": 5986,
+      "sha256": "36abebf179abdad628b3aab05f654be85221c9f358ca5fec90da0454d0ab1bdb",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_002fc1e0.json",
+      "bytes": 6719,
+      "sha256": "c9d381e393310c46dc26a0ee310290ee162ce43fb6d751a77932fcb5b468527c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_002fc2b0.json",
+      "bytes": 9824,
+      "sha256": "a15e70f2672975efb9e3b263690837900082c5357a8362f05901dad09f78d86c",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0012fee0.json",
+      "bytes": 280,
+      "sha256": "24df53974a984d0ad051987ab664fba8e3b4ccf48ec7cb5d5cb59a39b10a393e",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0013fd60.json",
+      "bytes": 279,
+      "sha256": "e4ebc198ac7532ecfd0463d2178c08c285c36318298849583011ffb71bc09e05",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a180.json",
+      "bytes": 280,
+      "sha256": "c022dabba7db12a51bdf721494fbee07141e92dfe2c219d4c0007cfc91c6c6ff",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a320.json",
+      "bytes": 280,
+      "sha256": "e147c1aa1cdf0aadb586a322eb0e49c90d414ecb03e4985736fe7f4e02bb0f31",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a520.json",
+      "bytes": 280,
+      "sha256": "9476eee737948fa5f10c2d5fbb6685b9fc7d9dcb7470bba51415aa694c415a82",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a5d0.json",
+      "bytes": 280,
+      "sha256": "7d1b4948998328bc7539a4f8a582aef508a0ac17964ec7121f81d78795df62ff",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a6e0.json",
+      "bytes": 280,
+      "sha256": "5449c9a367f5184ee0caf7e499feabb9ce966e7c2d7ee2744bbddcdf882268a6",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a890.json",
+      "bytes": 280,
+      "sha256": "466cf08db9d5f7119e323f25226faca54ee056317c7cf1b3126a61ae801b4a67",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014ab70.json",
+      "bytes": 279,
+      "sha256": "8a62955f3674cfee4dc1aad5ee2191852ae2e748d68e7f2b1770137d34abffd7",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014abb0.json",
+      "bytes": 280,
+      "sha256": "b6f0e9494fae19db715ec56f3f240dc8d83773b481d4b11f75d95d77b3f28a50",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014ad00.json",
+      "bytes": 280,
+      "sha256": "125859bfca7860762b22b841a9a3cad6bc20409afd8f600d44a0198d17a634b3",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_00155eb0.json",
+      "bytes": 280,
+      "sha256": "0242a165ebef13769b8599bc6c9223c8e77fe88c34efba022fe9fc22a7ade350",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_001817f0.json",
+      "bytes": 279,
+      "sha256": "89f7cb9591bc9a97a28fba2d2d18f46cfeca8dd9276ff90850b397dc2c44015e",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0026dc50.json",
+      "bytes": 280,
+      "sha256": "8e3ea3d6227e916a53a0635c8e6ef2292d47c727d12bbdc30e5ce1ebc70bfeb0",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0026de50.json",
+      "bytes": 280,
+      "sha256": "fb3c4f15bdd987ddc25db064ee46c77070f19b96bb11c39c86aafb84679afb25",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_002fc1e0.json",
+      "bytes": 280,
+      "sha256": "b2a33a7c3708a57ab2e316ad808e778d00cc035f6fb65e9d7fdcc4cb38447903",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_002fc2b0.json",
+      "bytes": 280,
+      "sha256": "21a0670c6fb9c9c71723ac371a9885c0db11bb00908cbf98d403b63f1f690736",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\PROGRAM_INFO.json",
+      "bytes": 767,
+      "sha256": "d0fbe33a9b8370bb323a6a5a1570e632801f4a0ea4be74039373055fceb7d1c8",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\refs_0013fd60.json",
+      "bytes": 5327,
+      "sha256": "595b11f256b72967dd9f874c371af1e9b0f24bde828a820e23b797a32b773419",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\refs_0013fd80.json",
+      "bytes": 6347,
+      "sha256": "a476323e7696ecb3d1e5204b5ad7454c927df5dd16ab6597e03b0f7c64f58861",
+      "reason": "Raw Ghidra output/listing/decompile/metadata/xrefs; use authored source summaries and pins."
+    }
+  ],
+  "live_process_handles": []
+}

@@ -1,0 +1,91 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+      "-S",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "-B",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_CXX_COMPILER=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-DCMAKE_MAKE_PROGRAM=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+      "-DMKA_NATIVE_MEDIA_HEADERS=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\native-media\\ffmpeg-7.1.4",
+      "-DMKA_NATIVE_TYPED_ELF=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+      "-DPS2_STACK_REFERENCE_MANIFEST=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\oracle-telemetry\\stack-frame-analysis-current\\SLICES.json"
+    ],
+    "exit_code": 0,
+    "seconds": 4.551638399992953,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\configure.stdout.log",
+      "sha256": "98dab3c9d8cd1ffd646ab1454046e27bd2aa716993e3cdb3e7a74849d9e88298",
+      "bytes": 925
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\configure.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+      "--build",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build",
+      "--target",
+      "test_native_retail_renderer_world",
+      "test_native_retail_light_producers_gpu",
+      "--parallel",
+      "4"
+    ],
+    "exit_code": 0,
+    "seconds": 77.2073517000099,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\build.stdout.log",
+      "sha256": "335fcf841ee6e1883629cdd599abe5a9f6bf8b91376278c858433689e1b103d5",
+      "bytes": 25189
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\build.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_native_retail_renderer_world.exe"
+    ],
+    "exit_code": 0,
+    "seconds": 0.15373179999005515,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\world-unit.stdout.log",
+      "sha256": "4e698a23a3b51e50459b11f205ead74d2a27134e68833d54c2547dfb63e6906c",
+      "bytes": 409
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\world-unit.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_native_retail_light_producers_gpu.exe",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\gpu-captures"
+    ],
+    "exit_code": 0,
+    "seconds": 0.5928618999896571,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\gpu.stdout.log",
+      "sha256": "092de039c3d4ef959f402160e956c9d6050430a5c06ce33aadca160ce73c1dc9",
+      "bytes": 442
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\gpu.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+]

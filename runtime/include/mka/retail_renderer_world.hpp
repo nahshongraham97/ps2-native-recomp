@@ -9,6 +9,7 @@
 #include "mka/content_volume.hpp"
 #include "mka/movie_gpu_completion.hpp"
 #include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -22,9 +23,11 @@
 namespace mka::retail {
 
 class NativeRetailRendererWorldModule;
+class NativeRetailWorld;
 struct NativeRetailWorldRecord;
 struct NativeRetailWorldGpuResources;
 struct NativeRetailWorldLightRecord;
+struct NativeRetailWorldSceneObjectRecord;
 
 enum class RetailRendererWorldError {
     none,
@@ -94,6 +97,50 @@ struct RetailWorldTriangleVertex {
     std::optional<std::array<std::uint8_t,4>> stored_color;
 };
 
+// Opaque native lifetime, distinct from a numeric source/native lookup key.
+// A remove/reinsert always creates a different identity, even with the same ID.
+class NativeRetailWorldSceneObjectHandle final {
+public:
+    NativeRetailWorldSceneObjectHandle() noexcept = default;
+    bool empty() const noexcept { return !assigned_; }
+    bool same_identity(const NativeRetailWorldSceneObjectHandle& other) const noexcept {
+        return assigned_ && other.assigned_ &&
+            !record_.owner_before(other.record_) && !other.record_.owner_before(record_);
+    }
+private:
+    friend class NativeRetailWorld;
+    explicit NativeRetailWorldSceneObjectHandle(
+        const std::shared_ptr<NativeRetailWorldSceneObjectRecord>& record) noexcept
+        : record_(record), assigned_(true) {}
+    std::weak_ptr<NativeRetailWorldSceneObjectRecord> record_;
+    bool assigned_{false};
+};
+
+// Per-frame native borrow; only a successful World acquire can create one.
+// Retains the actual World/module across callouts, without retaining Session.
+class NativeRetailWorldSceneSubmissionScope final {
+public:
+    ~NativeRetailWorldSceneSubmissionScope();
+    NativeRetailWorldSceneSubmissionScope(const NativeRetailWorldSceneSubmissionScope&) = delete;
+    NativeRetailWorldSceneSubmissionScope& operator=(const NativeRetailWorldSceneSubmissionScope&) = delete;
+    NativeRetailWorldSceneSubmissionScope(NativeRetailWorldSceneSubmissionScope&&) noexcept;
+    NativeRetailWorldSceneSubmissionScope& operator=(NativeRetailWorldSceneSubmissionScope&&) noexcept;
+    bool validate(RetailRendererWorldFailure&) const noexcept;
+private:
+    friend class NativeRetailWorld;
+    NativeRetailWorldSceneSubmissionScope(std::shared_ptr<NativeRetailWorld>,
+        std::shared_ptr<NativeRetailRendererWorldModule>) noexcept;
+    void release() noexcept;
+    std::shared_ptr<NativeRetailWorld> world_;
+    std::shared_ptr<NativeRetailRendererWorldModule> module_;
+};
+
+struct RetailWorldSceneObjectSubmission {
+    bool visible{true};
+    // Null is explicit native fixture policy, not a recovered retail queue key.
+    std::optional<std::int32_t> source_queue_key;
+};
+
 struct RetailWorldSceneObject {
     std::uint64_t id{0};
     NativeRetailRendererFrameHandle frame;
@@ -109,6 +156,8 @@ struct RetailWorldSceneObject {
     // Explicit native asset-preview policy; never inferred from retail flags.
     bool diagnostic_unlit_raw_rgba8{false};
     std::optional<RetailArmoryLitDraw> armory_lit;
+    std::optional<std::int32_t> source_queue_key;
+    NativeRetailWorldSceneObjectHandle identity;
 };
 
 class NativeRetailSceneLightOwners;
@@ -199,13 +248,19 @@ class NativeRetailWorld final : public NativeRetailRenderWorld {
 public:
     ~NativeRetailWorld() override;
 
+    std::optional<NativeRetailWorldSceneSubmissionScope> begin_scene_submission(
+        const std::shared_ptr<NativeRetailWorld>& self, RetailRendererWorldFailure&) noexcept;
     bool add_scene_object(RetailWorldSceneObject obj, RetailRendererWorldFailure& f) noexcept;
+    // Validate the entire lifetime-bound batch, then publish without allocation,
+    // object replacement or list-order changes. No numeric-ID substitution.
+    bool set_scene_object_submission(std::span<const NativeRetailWorldSceneObjectHandle>,
+        RetailWorldSceneObjectSubmission, RetailRendererWorldFailure&) noexcept;
     bool remove_scene_object(std::uint64_t id, RetailRendererWorldFailure& f) noexcept;
     void clear_scene_objects() noexcept;
     const std::vector<RetailWorldSceneObject>& scene_objects() const noexcept { return scene_objects_; }
     std::optional<std::int32_t> add_bsp_sector(RetailWorldBspSector sector, RetailRendererWorldFailure& f) noexcept;
     void set_bsp_root(std::int32_t root_index) noexcept {
-        if(std::this_thread::get_id()==thread_&&!retired_)bsp_root_sector_ = root_index;
+        if(std::this_thread::get_id()==thread_&&!retired_&&!scene_submission_active_.load(std::memory_order_acquire))bsp_root_sector_ = root_index;
     }
     std::int32_t bsp_root_sector() const noexcept { return bsp_root_sector_; }
     void clear_bsp_sectors() noexcept;
@@ -241,6 +296,7 @@ public:
 
 private:
     friend class NativeRetailRendererWorldModule;
+    friend class NativeRetailWorldSceneSubmissionScope;
     explicit NativeRetailWorld(const std::shared_ptr<NativeRetailGameSession>&,
         std::weak_ptr<NativeRetailRendererCore>) noexcept;
     bool access_world(RetailRendererWorldFailure&) const noexcept;
@@ -251,6 +307,9 @@ private:
     const std::thread::id thread_{std::this_thread::get_id()};
     bool retired_{false};
     std::vector<RetailWorldSceneObject> scene_objects_;
+    std::vector<std::shared_ptr<NativeRetailWorldSceneObjectRecord>> scene_object_records_;
+    bool scene_object_mutation_active_{false};
+    std::atomic_bool scene_submission_active_{false};
     std::vector<RetailWorldBspSector> bsp_sectors_;
     std::int32_t bsp_root_sector_{-1};
     std::vector<RetailWorldLight> lights_;
@@ -293,6 +352,8 @@ public:
 
 private:
     friend class NativeRetailRendererCore;
+    friend class NativeRetailWorld;
+    friend class NativeRetailWorldSceneSubmissionScope;
     NativeRetailRendererWorldModule(
         std::weak_ptr<NativeRetailGameSession> session,
         std::shared_ptr<NativeRetailRendererAllocatorService> allocator,
@@ -332,6 +393,7 @@ struct RetailWorldRenderStats {
     std::size_t submitted_triangles{};
     std::size_t bound_textures{};
     std::size_t submitted_hud_quads{};
+    std::size_t source_queued_objects{};
 };
 
 struct RetailSceneStreamLoadResult {

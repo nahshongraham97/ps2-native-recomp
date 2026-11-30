@@ -1,0 +1,46 @@
+{
+  "utc": "2026-11-30T22:56:41.400519+00:00",
+  "status": "READ_ONLY_SCOPE_LIMITS_CONFIRMED_NO_CONCRETE_UNRESOLVED_DEFECT_FOUND",
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "sha256": "8fe9553c0b590c454234f06b1de1baebf5e1d7bd985d3f7bb6df4150bc2f1f17",
+      "matches_scope_implementation01": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "sha256": "9592c855e45dcb260c480ec36bafaf959ad81f0247a6f06d6fa51a1d441da6e5",
+      "matches_scope_implementation01": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_world.cpp",
+      "sha256": "6d9f93a85c755b13bdede496284a353a61aa52e7db2617bb31be35857c5f5c29",
+      "matches_scope_implementation01": true
+    }
+  ],
+  "renderer_integration_pin": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+    "sha256": "501c42ea2974fa34c5f12fcdabb3c18e84a641fad95f9d040fdd430d7777bda8"
+  },
+  "server_receipt": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\model\\CURRENT_SERVER_STATUS02.json",
+  "confirmed": [
+    "Acquisition authenticates pointer and shared ownership control block against a live actual Core WorldModule record; no numeric ID substitution or caller-forged ownership. Thread and live Session are admitted before marking the private flag.",
+    "Move-only scope retains actual World and Module strongly, and never retains Session. Moved-from destruction releases no flag; move assignment releases the previous ownership before transfer. No public end operation exists.",
+    "While active, World rejects scene object add/remove/batch submission mutation; scene clear is no-op. HUD set/clear, BSP add/root/clear, explicit GPU release and Module.destroy_world are also blocked before destructive effects.",
+    "Renderer acquires scope before gpu_display/preflight/display begin. It validates after begin, after clear, before submit_object and later BSP/HUD/final callout boundaries. Display callbacks cannot change visibility/key via the admitted typed API while the guard is held.",
+    "Forced Module/Core retirement marks the World retired immediately, so scope.validate refuses. It preserves borrowed records/HUD/GPU registration while held; private release clears its own flag and calls retire_world to complete deferred records/HUD/GPU-registration cleanup before releasing strong owners.",
+    "Tests cover native authentication, mutation refusal, move ownership, thread admission, forced retirement/deferred HUD cleanup, Session expiry, actual Core0412 destruction and strong-graph expiry. This review does not claim to have rerun those tests."
+  ],
+  "accurate_limits": [
+    "This is per-frame native borrow/lifetime safety, not the full14A890 source wall task, source callback/FX scheduler, live B1/B2 producer integration or whole-game rendering acceptance.",
+    "Existing light activation/in-place updates and renderer GPU preparation remain available; the scope is not a general global-resource lock.",
+    "Forced retirement revokes admission; preserving native storage does not authorize continuing drawing after validation fails.",
+    "No new model inference, settings/context/sampler/token changes, reserved-model use, model loading/unloading, source edits, branches, builds, tests or oracle runs were performed."
+  ],
+  "unresolved_concrete_defects": [],
+  "model_requests": 0,
+  "canonical_edits": 0,
+  "builds": 0,
+  "tests_executed": false,
+  "oracle_runs": 0
+}

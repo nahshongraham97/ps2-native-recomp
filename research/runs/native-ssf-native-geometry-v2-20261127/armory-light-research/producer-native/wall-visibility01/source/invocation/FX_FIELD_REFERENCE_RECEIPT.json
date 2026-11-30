@@ -1,0 +1,386 @@
+{
+  "status": "SOURCE_MUTABLE_TABLE_FIELD_IDENTITIES_AND_DATAFLOW_PROVED_EFFECT_SERVICE_UNBOUND",
+  "source_pins": {
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\armory.mko": "ef477b4b6b375d98f91cbded1dd67213cf7b7c866de16c2d754c74f4a0281c44",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_PARSER_METADATA.json": "c4c3d4d8875106b98bbb02fc493d013c754bc65a2a23e030c1fb1fcd241b7670",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\MKO_LAYOUT_JOINS.json": "b8056c8316184b91fc62a19447c14a68f6ece86f903b23c71d229e380df0deb3",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\ARMORY_TYPED_MKO_DATA.json": "0e5779761bb8a23cb4b17db6dffa8d9cb5b1716ac5a2a611ab6550ec3a8d3944",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\COMMON_1000_DIRECT_CALL_SCAN.json": "1bbdd614393ef267e6be3a1ea549ba3bf1e7d07755bc2d16c7165d3c7988861c",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\WORD_JOINS.json": "e84396757085df4ceabe1a7b6962c62e0ac7d96f55c44474bfe3cf7c8e3e8c78",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\prove_fx_field_references.py": "e4e4991c3e5c78c19734462dbf9c86dfdfa79b73a73d9aff615215b0ef366552"
+  },
+  "table": {
+    "name": "armoryBgndDataTable",
+    "variable_id_one_based": 13,
+    "variable_index": 12,
+    "offset_in_MKO": 8148,
+    "bytes": 68,
+    "type_id": 7001,
+    "elements": 1,
+    "original_range_sha256": "1751ac12e70e15b4f76c16775cd329ae55973b612521dab2de828a5cdb6c8ab3",
+    "field_codes": [
+      "88",
+      "88",
+      "88",
+      "88",
+      "88",
+      "88",
+      "88",
+      "00",
+      "00",
+      "00",
+      "00",
+      "00",
+      "00",
+      "00",
+      "00",
+      "00",
+      "00"
+    ]
+  },
+  "startup_before_wall": {
+    "command": {
+      "offset_in_mko": 19488,
+      "bytes": 12,
+      "raw_native_code": "00000013",
+      "callee": "00217610",
+      "function": "startup_armory",
+      "raw_sha256": "c004accd0eadcf58f2a3c4352b6285ac87ce664355c05ca1698c81002649f0e8",
+      "arguments_hex": "1a000000"
+    },
+    "meaning": "Initialstartup_armory callsID26 beforeloaderinvokes sceneID30;fieldwritersbelongtoID26."
+  },
+  "opaque_native_producers": [
+    {
+      "offset_in_mko": 32076,
+      "bytes": 16,
+      "raw_native_code": "80000015",
+      "callee": "00236780",
+      "function": "armory_start_torch_pfx",
+      "raw_sha256": "327d7f5394480d8670c3cf1acfaba8bc4d6942bf62ef913bfbb984c93b98cb70",
+      "arguments_hex": "0200000004000000"
+    },
+    {
+      "offset_in_mko": 32312,
+      "bytes": 12,
+      "raw_native_code": "80000034",
+      "callee": "00236420",
+      "function": "armory_start_torch_pfx",
+      "raw_sha256": "e6d1e71fcce66a21d1e78522b8cc3be9eb3b23e3753b7e4e2a11ace3bac92c18",
+      "arguments_hex": "efbeadde"
+    },
+    {
+      "offset_in_mko": 32544,
+      "bytes": 12,
+      "raw_native_code": "80000034",
+      "callee": "00236420",
+      "function": "armory_start_torch_pfx",
+      "raw_sha256": "5b13168408aa6b66f4b00e517d9f40877f3119dd045b50a285f19c90a3c51bf7",
+      "arguments_hex": "efbeadde"
+    },
+    {
+      "offset_in_mko": 32776,
+      "bytes": 12,
+      "raw_native_code": "80000034",
+      "callee": "00236420",
+      "function": "armory_start_torch_pfx",
+      "raw_sha256": "593039fae2348c03ed840ec4668b8d2c35d83391d9e2816cd4870ff43e090eac",
+      "arguments_hex": "efbeadde"
+    }
+  ],
+  "field_chains": [
+    {
+      "field_offset": "1c",
+      "field_index": 7,
+      "serialized_word": "00000000",
+      "schema_code": "00",
+      "producer_function_id_one_based": 26,
+      "producer_name": "armory_start_torch_pfx",
+      "producer_function_link_ordinal": 2,
+      "consumer_function_id_one_based": 30,
+      "consumer_name": "armory_wall_hider_startup",
+      "consumer_function_link_ordinal": 0,
+      "source_argument_14_meaning": "Context index-register14, not variableID14. Address=resolvedVar+fieldOffset+R14*68.",
+      "required_native_index_domain": "Declaredtablehasone68B element; checkedselectionrequiresindex0. ThisreceiptdoesnotassumeanunprovedliveR14value.",
+      "register_dataflow": "217EC0loadsfunctionlocalword8intoR1;217720mode0returnsfieldaddressinR2;217D20copies4B R1tothataddress. Later217720mode1LOADSfieldwordintoR0;217F40patchesnextcommandargword2fromR0;238C90tail14A0C0appendsittocurrentrule.",
+      "source_commands": [
+        {
+          "offset_in_mko": 32212,
+          "bytes": 16,
+          "raw_native_code": "00000004",
+          "callee": "00217ec0",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "976984e9c1da262e01f723bbd90f7a300bad5fe554c2d8320f650bddb42fe5df",
+          "arguments_hex": "0100000008000000"
+        },
+        {
+          "offset_in_mko": 32228,
+          "bytes": 32,
+          "raw_native_code": "00000012",
+          "callee": "00217720",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "9cdd50cf935285b48d15673f133dc3ba115ac315db74c94c67ae5d03c28bccb8",
+          "arguments_hex": "02000000020000800e0000001c0000004400000000000000"
+        },
+        {
+          "offset_in_mko": 32260,
+          "bytes": 20,
+          "raw_native_code": "00000009",
+          "callee": "00217d20",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "3cffaff4bb6f7c152e31ad2d95864cec1c32754c400abe163ee75c5f5caaaeb6",
+          "arguments_hex": "020000000100000004000000"
+        },
+        {
+          "offset_in_mko": 33760,
+          "bytes": 32,
+          "raw_native_code": "00000012",
+          "callee": "00217720",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "a78091331a590778d7e9cd6815a365450314e0a5c215babbaf24639f9bdc9ed2",
+          "arguments_hex": "00000000000000800e0000001c0000004400000001000000"
+        },
+        {
+          "offset_in_mko": 33792,
+          "bytes": 16,
+          "raw_native_code": "00000001",
+          "callee": "00217f40",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "2ba6085e99b71fdb39372ed32c58d2728fa41923fe67f1ec05608799084f5d17",
+          "arguments_hex": "0000000002000000"
+        },
+        {
+          "offset_in_mko": 33808,
+          "bytes": 12,
+          "raw_native_code": "02000055",
+          "callee": "00238c90",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "0f03cd7a9c2e86ed54eaf9d0fa476907fc48d5cbdaa077045a63467e915f0c40",
+          "arguments_hex": "00000000"
+        }
+      ]
+    },
+    {
+      "field_offset": "20",
+      "field_index": 8,
+      "serialized_word": "00000000",
+      "schema_code": "00",
+      "producer_function_id_one_based": 26,
+      "producer_name": "armory_start_torch_pfx",
+      "producer_function_link_ordinal": 2,
+      "consumer_function_id_one_based": 30,
+      "consumer_name": "armory_wall_hider_startup",
+      "consumer_function_link_ordinal": 0,
+      "source_argument_14_meaning": "Context index-register14, not variableID14. Address=resolvedVar+fieldOffset+R14*68.",
+      "required_native_index_domain": "Declaredtablehasone68B element; checkedselectionrequiresindex0. ThisreceiptdoesnotassumeanunprovedliveR14value.",
+      "register_dataflow": "217EC0loadsfunctionlocalword8intoR1;217720mode0returnsfieldaddressinR2;217D20copies4B R1tothataddress. Later217720mode1LOADSfieldwordintoR0;217F40patchesnextcommandargword2fromR0;238C90tail14A0C0appendsittocurrentrule.",
+      "source_commands": [
+        {
+          "offset_in_mko": 32444,
+          "bytes": 16,
+          "raw_native_code": "00000004",
+          "callee": "00217ec0",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "c43ff2ef0bd2373ecd3b0c8a8ac63f13e39aa2a8ac84e4158db28529245c0737",
+          "arguments_hex": "0100000008000000"
+        },
+        {
+          "offset_in_mko": 32460,
+          "bytes": 32,
+          "raw_native_code": "00000012",
+          "callee": "00217720",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "f35120ea00c26a94bc00a0e40b51d7827d0088afcc4554fea2e5424db4c8845e",
+          "arguments_hex": "02000000020000800e000000200000004400000000000000"
+        },
+        {
+          "offset_in_mko": 32492,
+          "bytes": 20,
+          "raw_native_code": "00000009",
+          "callee": "00217d20",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "2519f9a1cef5383beeb1401a275d2cf3cd04786ec7da13b93a6da7e48d21dec5",
+          "arguments_hex": "020000000100000004000000"
+        },
+        {
+          "offset_in_mko": 33820,
+          "bytes": 32,
+          "raw_native_code": "00000012",
+          "callee": "00217720",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "fbedb35e674cd467d1dd5d4e7f1b9a7ee8002084ccb537604876e386ca8100e8",
+          "arguments_hex": "00000000000000800e000000200000004400000001000000"
+        },
+        {
+          "offset_in_mko": 33852,
+          "bytes": 16,
+          "raw_native_code": "00000001",
+          "callee": "00217f40",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "6851bec1aecb701dbbe62926fc18e2f08f7736ba045d50b58641d89769f89056",
+          "arguments_hex": "0000000002000000"
+        },
+        {
+          "offset_in_mko": 33868,
+          "bytes": 12,
+          "raw_native_code": "02000055",
+          "callee": "00238c90",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "8bbcad6ff31f737c78df8479f89457ba7a253db7868c020fe862cc52a5bae122",
+          "arguments_hex": "00000000"
+        }
+      ]
+    },
+    {
+      "field_offset": "24",
+      "field_index": 9,
+      "serialized_word": "00000000",
+      "schema_code": "00",
+      "producer_function_id_one_based": 26,
+      "producer_name": "armory_start_torch_pfx",
+      "producer_function_link_ordinal": 2,
+      "consumer_function_id_one_based": 30,
+      "consumer_name": "armory_wall_hider_startup",
+      "consumer_function_link_ordinal": 0,
+      "source_argument_14_meaning": "Context index-register14, not variableID14. Address=resolvedVar+fieldOffset+R14*68.",
+      "required_native_index_domain": "Declaredtablehasone68B element; checkedselectionrequiresindex0. ThisreceiptdoesnotassumeanunprovedliveR14value.",
+      "register_dataflow": "217EC0loadsfunctionlocalword8intoR1;217720mode0returnsfieldaddressinR2;217D20copies4B R1tothataddress. Later217720mode1LOADSfieldwordintoR0;217F40patchesnextcommandargword2fromR0;238C90tail14A0C0appendsittocurrentrule.",
+      "source_commands": [
+        {
+          "offset_in_mko": 32676,
+          "bytes": 16,
+          "raw_native_code": "00000004",
+          "callee": "00217ec0",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "8b0e263262db8039edd436b1ae278daa4f53073c944bb8d9c8cd34081853e2cc",
+          "arguments_hex": "0100000008000000"
+        },
+        {
+          "offset_in_mko": 32692,
+          "bytes": 32,
+          "raw_native_code": "00000012",
+          "callee": "00217720",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "b50f5fb80fb62fd8a56946d4113fe76818d3694a6451c4ed5a13a06981147456",
+          "arguments_hex": "02000000020000800e000000240000004400000000000000"
+        },
+        {
+          "offset_in_mko": 32724,
+          "bytes": 20,
+          "raw_native_code": "00000009",
+          "callee": "00217d20",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "c4e2480619726977f5dc893ebcd99c70ce31773cec4ec4715492fb65a34bb090",
+          "arguments_hex": "020000000100000004000000"
+        },
+        {
+          "offset_in_mko": 33992,
+          "bytes": 32,
+          "raw_native_code": "00000012",
+          "callee": "00217720",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "564a8e9eb5f89057892eae23adfa02c0d3ac53f813b938b8b064468164ece22a",
+          "arguments_hex": "00000000000000800e000000240000004400000001000000"
+        },
+        {
+          "offset_in_mko": 34024,
+          "bytes": 16,
+          "raw_native_code": "00000001",
+          "callee": "00217f40",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "e948263ea2c2e58fae2b0ba0bca701c033004a35dfc233e840aed862525c4c9e",
+          "arguments_hex": "0000000002000000"
+        },
+        {
+          "offset_in_mko": 34040,
+          "bytes": 12,
+          "raw_native_code": "02000055",
+          "callee": "00238c90",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "867a6adf9fa8b463c7f5c4fa14728a7081273fcdf826c177f85592c6d564691c",
+          "arguments_hex": "00000000"
+        }
+      ]
+    },
+    {
+      "field_offset": "28",
+      "field_index": 10,
+      "serialized_word": "00000000",
+      "schema_code": "00",
+      "producer_function_id_one_based": 26,
+      "producer_name": "armory_start_torch_pfx",
+      "producer_function_link_ordinal": 2,
+      "consumer_function_id_one_based": 30,
+      "consumer_name": "armory_wall_hider_startup",
+      "consumer_function_link_ordinal": 0,
+      "source_argument_14_meaning": "Context index-register14, not variableID14. Address=resolvedVar+fieldOffset+R14*68.",
+      "required_native_index_domain": "Declaredtablehasone68B element; checkedselectionrequiresindex0. ThisreceiptdoesnotassumeanunprovedliveR14value.",
+      "register_dataflow": "217EC0loadsfunctionlocalword8intoR1;217720mode0returnsfieldaddressinR2;217D20copies4B R1tothataddress. Later217720mode1LOADSfieldwordintoR0;217F40patchesnextcommandargword2fromR0;238C90tail14A0C0appendsittocurrentrule.",
+      "source_commands": [
+        {
+          "offset_in_mko": 32908,
+          "bytes": 16,
+          "raw_native_code": "00000004",
+          "callee": "00217ec0",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "6d9e3faf7d1d778c28596434d1ddd9faf4e20d76fab0c31eaa63beaf3b075a23",
+          "arguments_hex": "0100000008000000"
+        },
+        {
+          "offset_in_mko": 32924,
+          "bytes": 32,
+          "raw_native_code": "00000012",
+          "callee": "00217720",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "10f67df24f87afa853b0e17ec8060c53f2c912bae47d2b695b1dea99b5cde08b",
+          "arguments_hex": "02000000020000800e000000280000004400000000000000"
+        },
+        {
+          "offset_in_mko": 32956,
+          "bytes": 20,
+          "raw_native_code": "00000009",
+          "callee": "00217d20",
+          "function": "armory_start_torch_pfx",
+          "raw_sha256": "c06868f70a66a250fb4e59be3e9e96783d5267eb880b0c9f6b8118c8604f2ebf",
+          "arguments_hex": "020000000100000004000000"
+        },
+        {
+          "offset_in_mko": 34052,
+          "bytes": 32,
+          "raw_native_code": "00000012",
+          "callee": "00217720",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "ec0f40b874a9f315a9b20b70c593b636fb3f26457bd54b1e647f1e486004d3db",
+          "arguments_hex": "00000000000000800e000000280000004400000001000000"
+        },
+        {
+          "offset_in_mko": 34084,
+          "bytes": 16,
+          "raw_native_code": "00000001",
+          "callee": "00217f40",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "24c4e38c7bf49186ec73038ecb13b56b8c89c40f65c4217c265d69def1bf9607",
+          "arguments_hex": "0000000002000000"
+        },
+        {
+          "offset_in_mko": 34100,
+          "bytes": 12,
+          "raw_native_code": "02000055",
+          "callee": "00238c90",
+          "function": "armory_wall_hider_startup",
+          "raw_sha256": "b869c9409dab6f13232da082c17071e081081f17390eb474d2c700e12fcdbdb2",
+          "arguments_hex": "00000000"
+        }
+      ]
+    }
+  ],
+  "obligations": [
+    "SelectedB1/B2rulesretainallfourfield-backednativeeffectobligations;serializedzeroesaremutableinitialvalues,notruntimeabsenceproof.",
+    "Schema00isnotatypednativepointeroraclassname. Theproducerreturnsopaqueeffecttokensfrom236780/236420;typedcreation/clone/emitand2FC*consumerlifetimesneedseparateadmission.",
+    "Noordinaryopcodeparser/contextregistermodelorconsolestatemachineisproposed. A latergeneratednativeinitializerneedsvalidatedtypedfield/effectbindingsorrefusesbyname.",
+    "Register14index0mustbeestablishedbysource/currenttypedinput;boundedtableidentitydoesnotproveallpriornativecalleesleaveit0."
+  ],
+  "original_executions": 0,
+  "canonical_edits": 0,
+  "native_credit_added": 0
+}

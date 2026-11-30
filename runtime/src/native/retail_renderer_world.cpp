@@ -17,8 +17,11 @@
 #include <cstring>
 #include <new>
 #include <limits>
+#include <type_traits>
 
 namespace mka::retail {
+
+struct NativeRetailWorldSceneObjectRecord final {};
 
 struct NativeRetailWorldLightRecord final {
     explicit NativeRetailWorldLightRecord(std::uint64_t value) noexcept : id(value) {}
@@ -142,7 +145,14 @@ bool NativeRetailWorld::access_world(RetailRendererWorldFailure& f) const noexce
     if(!session||!session->validate_current_thread(sf)){f.kind=RetailRendererWorldError::owner;f.operation="0412 live world Session required";return false;}
     return true;
 }
-void NativeRetailWorld::retire_world() noexcept { retired_=true;hud_.reset();gpu_registration_.retire(); }
+void NativeRetailWorld::retire_world() noexcept {
+    retired_=true;
+    // An allocation callback may revoke the world during insertion. Its guard
+    // drops the identities on unwind without modifying a vector inside reserve.
+    if(scene_submission_active_.load(std::memory_order_acquire))return;
+    if(!scene_object_mutation_active_)scene_object_records_.clear();
+    hud_.reset();gpu_registration_.retire();
+}
 NativeRetailWorld::~NativeRetailWorld() { release_gpu_resources();gpu_registration_.retire(); }
 
 const std::vector<RetailWorldGpuTextureEntry>& NativeRetailWorld::gpu_texture_cache() const noexcept {
@@ -197,6 +207,9 @@ std::shared_ptr<NativeProductionDisplayService> NativeRetailWorld::gpu_display(R
 bool NativeRetailWorld::release_gpu_resources(RetailRendererWorldFailure& f) noexcept {
     f={};
     if(std::this_thread::get_id()!=thread_){f.kind=RetailRendererWorldError::wrong_thread;f.operation="0412 resource cleanup requires original host thread";return false;}
+    if(scene_submission_active_.load(std::memory_order_acquire)){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 scene submission scope blocks GPU release";return false;
+    }
     if(!gpu_)return true;
     const auto result=gpu_->clean();
     if(result.state==video::MovieFenceState::complete){
@@ -296,6 +309,9 @@ std::optional<std::uint32_t> NativeRetailWorld::resolve_gpu_texture(const Native
 
 bool NativeRetailWorld::set_hud_submission(const RetailHudSubmission& batch,RetailRendererWorldFailure& f) noexcept {
     if(!access_world(f))return false;
+    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 scene submission scope or mutation blocks HUD replacement";return false;
+    }
     if(!std::isfinite(batch.logical_width)||!std::isfinite(batch.logical_height)||batch.logical_width<=0||batch.logical_height<=0||
        !std::isfinite(2.0f/batch.logical_width)||!std::isfinite(2.0f/batch.logical_height)){
         f.kind=RetailRendererWorldError::invalid_hud;f.operation="HUD positive finite explicit logical extent required";return false;
@@ -311,15 +327,25 @@ bool NativeRetailWorld::set_hud_submission(const RetailHudSubmission& batch,Reta
         }
         for(float v:q.color)if(!std::isfinite(v)||v<0||v>1){f.kind=RetailRendererWorldError::invalid_hud;f.operation="HUD explicit normalized straight-alpha color required";return false;}
     }
-    try{auto owned=batch;hud_=std::move(owned);return true;}
+    scene_object_mutation_active_=true;
+    struct HudMutationGuard {
+        bool& active;const bool& retired;
+        std::vector<std::shared_ptr<NativeRetailWorldSceneObjectRecord>>& records;
+        ~HudMutationGuard(){active=false;if(retired)records.clear();}
+    } guard{scene_object_mutation_active_,retired_,scene_object_records_};
+    try{auto owned=batch;if(!access_world(f))return false;hud_=std::move(owned);return true;}
     catch(...){f.kind=RetailRendererWorldError::allocation;f.operation="HUD native batch copy allocation failed";return false;}
 }
 void NativeRetailWorld::clear_hud_submission() noexcept {
-    if(std::this_thread::get_id()==thread_)hud_.reset();
+    if(std::this_thread::get_id()==thread_&&!scene_submission_active_.load(std::memory_order_acquire)&&
+       !scene_object_mutation_active_)hud_.reset();
 }
 
 bool NativeRetailWorld::add_scene_object(RetailWorldSceneObject obj, RetailRendererWorldFailure& f) noexcept {
     if(!access_world(f))return false;
+    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 scene submission scope or object mutation active";return false;
+    }
     if (obj.id == 0 || obj.frame.empty() || obj.triangles.empty() || (obj.triangles.size() % 3) != 0 ||
         !std::isfinite(obj.bounding_radius) || obj.bounding_radius < 0.0f ||
         !std::isfinite(obj.local_center.x)||!std::isfinite(obj.local_center.y)||!std::isfinite(obj.local_center.z)) {
@@ -365,8 +391,34 @@ bool NativeRetailWorld::add_scene_object(RetailWorldSceneObject obj, RetailRende
             }
         }
     }
+    static_assert(std::is_nothrow_move_constructible_v<RetailWorldSceneObject>);
+    scene_object_mutation_active_=true;
+    struct MutationGuard {
+        bool& active;
+        const bool& retired;
+        std::vector<std::shared_ptr<NativeRetailWorldSceneObjectRecord>>& records;
+        ~MutationGuard(){active=false;if(retired)records.clear();}
+    } guard{scene_object_mutation_active_,retired_,scene_object_records_};
     try {
+        // Ignore an aggregate's supplied identity: every insertion is fresh.
+        auto record=std::make_shared<NativeRetailWorldSceneObjectRecord>();
+        if(!access_world(f))return false;
+        const auto reserve_next=[](auto& values){
+            if(values.size()==values.capacity()) {
+                const auto limit=values.max_size();
+                if(values.size()==limit)throw std::bad_alloc();
+                const auto capacity=values.capacity();
+                values.reserve(capacity==0?1:(capacity>limit/2?limit:capacity*2));
+            }
+        };
+        reserve_next(scene_object_records_);
+        if(!access_world(f))return false;
+        reserve_next(scene_objects_);
+        if(!access_world(f))return false;
+        // All allocations finished; these moves/copies cannot call user code.
+        obj.identity=NativeRetailWorldSceneObjectHandle(record);
         scene_objects_.push_back(std::move(obj));
+        scene_object_records_.push_back(std::move(record));
         return true;
     } catch (const std::bad_alloc&) {
         f.kind = RetailRendererWorldError::allocation;
@@ -378,8 +430,39 @@ bool NativeRetailWorld::add_scene_object(RetailWorldSceneObject obj, RetailRende
     return false;
 }
 
+bool NativeRetailWorld::set_scene_object_submission(
+    std::span<const NativeRetailWorldSceneObjectHandle> handles,
+    RetailWorldSceneObjectSubmission submission, RetailRendererWorldFailure& f) noexcept {
+    if(!access_world(f))return false;
+    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 scene submission scope or object mutation active";return false;
+    }
+    // No callouts or allocations occur in either pass. A live foreign handle
+    // cannot be substituted for a current same-ID object in this world.
+    for(const auto& handle:handles) {
+        const auto record=handle.record_.lock();
+        if(!record){f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 live scene object identity required";return false;}
+        if(std::find(scene_object_records_.begin(),scene_object_records_.end(),record)==scene_object_records_.end()){
+            f.kind=RetailRendererWorldError::foreign_owner;f.operation="0412 scene object identity belongs to another world";return false;
+        }
+        if(std::none_of(scene_objects_.begin(),scene_objects_.end(),[&](const auto& object){return object.identity.same_identity(handle);})){
+            f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 scene object lifetime record missing";return false;
+        }
+    }
+    for(const auto& handle:handles) {
+        const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),
+            [&](const auto& value){return value.identity.same_identity(handle);});
+        object->visible=submission.visible;
+        object->source_queue_key=submission.source_queue_key;
+    }
+    return true;
+}
+
 bool NativeRetailWorld::remove_scene_object(std::uint64_t id, RetailRendererWorldFailure& f) noexcept {
     if(!access_world(f))return false;
+    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 scene submission scope or object mutation active";return false;
+    }
     const auto it = std::find_if(scene_objects_.begin(), scene_objects_.end(),
         [id](const RetailWorldSceneObject& o) { return o.id == id; });
     if (it == scene_objects_.end()) {
@@ -387,19 +470,30 @@ bool NativeRetailWorld::remove_scene_object(std::uint64_t id, RetailRendererWorl
         f.operation = "0412 scene object id not found";
         return false;
     }
+    const auto record=it->identity.record_.lock();
+    const auto owned=std::find(scene_object_records_.begin(),scene_object_records_.end(),record);
+    if(!record||owned==scene_object_records_.end()){
+        f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 scene object lifetime record missing";return false;
+    }
     scene_objects_.erase(it);
+    scene_object_records_.erase(owned);
     return true;
 }
 
 void NativeRetailWorld::clear_scene_objects() noexcept {
-    if(std::this_thread::get_id()!=thread_||retired_)return;
+    RetailRendererWorldFailure f;
+    if(!access_world(f)||scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_)return;
     scene_objects_.clear();
+    scene_object_records_.clear();
 }
 
 std::optional<std::int32_t> NativeRetailWorld::add_bsp_sector(
     RetailWorldBspSector sector,
     RetailRendererWorldFailure& f) noexcept {
     if(!access_world(f))return {};
+    if(scene_submission_active_.load(std::memory_order_acquire)){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 scene submission scope blocks BSP insertion";return {};
+    }
     if (sector.id == 0 || !std::isfinite(sector.bsphere_radius) || sector.bsphere_radius < 0.0f) {
         f.kind = RetailRendererWorldError::invalid_handle;
         f.operation = "0412 valid BSP sector id and finite bounding radius required";
@@ -427,7 +521,20 @@ std::optional<std::int32_t> NativeRetailWorld::add_bsp_sector(
     if(bsp_sectors_.size()>=static_cast<std::size_t>(std::numeric_limits<std::int32_t>::max())){
         f.kind=RetailRendererWorldError::allocation;f.operation="0412 native BSP index range exhausted";return {};
     }
+    scene_object_mutation_active_=true;
+    struct BspMutationGuard {
+        bool& active;const bool& retired;
+        std::vector<std::shared_ptr<NativeRetailWorldSceneObjectRecord>>& records;
+        ~BspMutationGuard(){active=false;if(retired)records.clear();}
+    } guard{scene_object_mutation_active_,retired_,scene_object_records_};
     try {
+        static_assert(std::is_nothrow_move_constructible_v<RetailWorldBspSector>);
+        if(bsp_sectors_.size()==bsp_sectors_.capacity()){
+            const auto limit=bsp_sectors_.max_size(),capacity=bsp_sectors_.capacity();
+            if(bsp_sectors_.size()==limit)throw std::bad_alloc();
+            bsp_sectors_.reserve(capacity==0?1:(capacity>limit/2?limit:capacity*2));
+        }
+        if(!access_world(f))return {};
         const auto idx = static_cast<std::int32_t>(bsp_sectors_.size());
         bsp_sectors_.push_back(std::move(sector));
         return idx;
@@ -442,7 +549,7 @@ std::optional<std::int32_t> NativeRetailWorld::add_bsp_sector(
 }
 
 void NativeRetailWorld::clear_bsp_sectors() noexcept {
-    if(std::this_thread::get_id()!=thread_||retired_)return;
+    if(std::this_thread::get_id()!=thread_||retired_||scene_submission_active_.load(std::memory_order_acquire))return;
     bsp_sectors_.clear();
     bsp_root_sector_ = -1;
 }
@@ -570,6 +677,63 @@ struct NativeRetailWorldRecord final {
 
     NativeRetailWorldRecord() = default;
 };
+
+NativeRetailWorldSceneSubmissionScope::NativeRetailWorldSceneSubmissionScope(
+    std::shared_ptr<NativeRetailWorld> world,
+    std::shared_ptr<NativeRetailRendererWorldModule> module) noexcept
+    : world_(std::move(world)),module_(std::move(module)) {}
+NativeRetailWorldSceneSubmissionScope::~NativeRetailWorldSceneSubmissionScope(){release();}
+NativeRetailWorldSceneSubmissionScope::NativeRetailWorldSceneSubmissionScope(
+    NativeRetailWorldSceneSubmissionScope&& other) noexcept
+    : world_(std::move(other.world_)),module_(std::move(other.module_)) {}
+NativeRetailWorldSceneSubmissionScope& NativeRetailWorldSceneSubmissionScope::operator=(
+    NativeRetailWorldSceneSubmissionScope&& other) noexcept {
+    if(this!=&other){release();world_=std::move(other.world_);module_=std::move(other.module_);}
+    return *this;
+}
+void NativeRetailWorldSceneSubmissionScope::release() noexcept {
+    // No Session/thread admission or public end operation: moved-from scopes
+    // own no flag, and revocation cannot prevent the owning scope's unwind.
+    if(world_){
+        world_->scene_submission_active_.store(false,std::memory_order_release);
+        // Forced module/Core retirement marks the World immediately, but its
+        // borrowed identities/HUD/task registration retire only after this flag.
+        if(world_->retired_)world_->retire_world();
+    }
+    world_.reset();module_.reset();
+}
+bool NativeRetailWorldSceneSubmissionScope::validate(RetailRendererWorldFailure& f) const noexcept {
+    f={};
+    if(!world_||!module_){f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 moved-from scene submission scope";return false;}
+    if(!world_->access_world(f)||!module_->access(f))return false;
+    if(!world_->scene_submission_active_.load(std::memory_order_acquire)){
+        f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 scene submission scope is inactive";return false;
+    }
+    return true;
+}
+std::optional<NativeRetailWorldSceneSubmissionScope> NativeRetailWorld::begin_scene_submission(
+    const std::shared_ptr<NativeRetailWorld>& self,RetailRendererWorldFailure& f) noexcept {
+    if(!access_world(f))return {};
+    if(self.get()!=this){f.kind=RetailRendererWorldError::foreign_owner;f.operation="0412 scene submission requires this actual World owner";return {};}
+    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 scene submission scope or mutation already active";return {};
+    }
+    const auto core=core_.lock();RetailRendererCoreFailure cf;
+    const auto module=core?core->world_module(cf):nullptr;
+    if(!module){f.kind=RetailRendererWorldError::owner;f.operation="0412 scene submission requires actual live Core World module";return {};}
+    if(!module->access(f))return {};
+    const auto actual=std::find_if(module->records_.begin(),module->records_.end(),[&](const auto& record){
+        return record&&!record->retired&&!record->destroying&&record->world.get()==this&&
+            !record->world.owner_before(self)&&!self.owner_before(record->world);
+    });
+    if(actual==module->records_.end()){
+        f.kind=RetailRendererWorldError::foreign_owner;f.operation="0412 scene submission World ownership is not in actual module";return {};
+    }
+    // Shared ownership copies and the move-only optional publication allocate
+    // nothing and make no callouts after the complete admission.
+    scene_submission_active_.store(true,std::memory_order_release);
+    return NativeRetailWorldSceneSubmissionScope(self,module);
+}
 
 NativeRetailRendererWorldModule::NativeRetailRendererWorldModule(
     std::weak_ptr<NativeRetailGameSession> session,
@@ -717,6 +881,9 @@ bool NativeRetailRendererWorldModule::destroy_world(
     if (!access(f)) return false;
     auto rec = validate(handle, f);
     if (!rec) return false;
+    if(rec->world&&rec->world->scene_submission_active_.load(std::memory_order_acquire)){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 scene submission scope blocks World destruction";return false;
+    }
 
     if (rec->destroying) return true;
     rec->destroying = true;

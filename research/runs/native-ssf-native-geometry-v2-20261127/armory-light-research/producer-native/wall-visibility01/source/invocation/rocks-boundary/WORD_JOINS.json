@@ -1,0 +1,2023 @@
+{
+  "status": "ORIGINAL_ROCK_OWNER_WORDS_JOINED",
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "file_backed_PT_LOAD": [
+    {
+      "offset": 256,
+      "vma": 1048576,
+      "file_bytes": 5561984,
+      "memory_bytes": 7096448
+    },
+    {
+      "offset": 5562240,
+      "vma": 8145024,
+      "file_bytes": 0,
+      "memory_bytes": 1131008
+    },
+    {
+      "offset": 5562240,
+      "vma": 8145024,
+      "file_bytes": 0,
+      "memory_bytes": 2097536
+    },
+    {
+      "offset": 5562240,
+      "vma": 8145024,
+      "file_bytes": 0,
+      "memory_bytes": 1867392
+    },
+    {
+      "offset": 5562240,
+      "vma": 10242560,
+      "file_bytes": 0,
+      "memory_bytes": 0
+    }
+  ],
+  "bodies": [
+    {
+      "entry": "00291c00",
+      "start": "00291c00",
+      "end_exclusive": "00292028",
+      "words": 265,
+      "span_sha256": "634bbec98abd7bae4ff5b416a448eb67986a9cceeec83afbcd9c048ff0e8f6be",
+      "gaps": [
+        {
+          "pc": "00291edc",
+          "original_hex": "00000000"
+        }
+      ],
+      "delays": [
+        {
+          "pc": "00291c44",
+          "delay": "00291c48",
+          "listed": true,
+          "original_hex": "c4a980af"
+        },
+        {
+          "pc": "00291c58",
+          "delay": "00291c5c",
+          "listed": true,
+          "original_hex": "2d300000"
+        },
+        {
+          "pc": "00291c64",
+          "delay": "00291c68",
+          "listed": true,
+          "original_hex": "6000bfdf"
+        },
+        {
+          "pc": "00291c78",
+          "delay": "00291c7c",
+          "listed": true,
+          "original_hex": "2c004524"
+        },
+        {
+          "pc": "00291c94",
+          "delay": "00291c98",
+          "listed": true,
+          "original_hex": "7c00a827"
+        },
+        {
+          "pc": "00291ca0",
+          "delay": "00291ca4",
+          "listed": true,
+          "original_hex": "2d204000"
+        },
+        {
+          "pc": "00291ca8",
+          "delay": "00291cac",
+          "listed": true,
+          "original_hex": "c0a980af"
+        },
+        {
+          "pc": "00291cb8",
+          "delay": "00291cbc",
+          "listed": true,
+          "original_hex": "c4a982af"
+        },
+        {
+          "pc": "00291ccc",
+          "delay": "00291cd0",
+          "listed": true,
+          "original_hex": "2c004524"
+        },
+        {
+          "pc": "00291cd8",
+          "delay": "00291cdc",
+          "listed": true,
+          "original_hex": "48000424"
+        },
+        {
+          "pc": "00291cf0",
+          "delay": "00291cf4",
+          "listed": true,
+          "original_hex": "340054e4"
+        },
+        {
+          "pc": "00291d00",
+          "delay": "00291d04",
+          "listed": true,
+          "original_hex": "300042ae"
+        },
+        {
+          "pc": "00291d0c",
+          "delay": "00291d10",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00291d18",
+          "delay": "00291d1c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00291d2c",
+          "delay": "00291d30",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00291d40",
+          "delay": "00291d44",
+          "listed": true,
+          "original_hex": "100062ae"
+        },
+        {
+          "pc": "00291d48",
+          "delay": "00291d4c",
+          "listed": true,
+          "original_hex": "2d984002"
+        },
+        {
+          "pc": "00291d80",
+          "delay": "00291d84",
+          "listed": true,
+          "original_hex": "090042a2"
+        },
+        {
+          "pc": "00291d98",
+          "delay": "00291d9c",
+          "listed": true,
+          "original_hex": "2d380000"
+        },
+        {
+          "pc": "00291de8",
+          "delay": "00291dec",
+          "listed": true,
+          "original_hex": "24006424"
+        },
+        {
+          "pc": "00291df8",
+          "delay": "00291dfc",
+          "listed": true,
+          "original_hex": "38000624"
+        },
+        {
+          "pc": "00291e24",
+          "delay": "00291e28",
+          "listed": true,
+          "original_hex": "24006424"
+        },
+        {
+          "pc": "00291e3c",
+          "delay": "00291e40",
+          "listed": true,
+          "original_hex": "000082ac"
+        },
+        {
+          "pc": "00291e48",
+          "delay": "00291e4c",
+          "listed": true,
+          "original_hex": "0000728e"
+        },
+        {
+          "pc": "00291e5c",
+          "delay": "00291e60",
+          "listed": true,
+          "original_hex": "2d300000"
+        },
+        {
+          "pc": "00291e68",
+          "delay": "00291e6c",
+          "listed": true,
+          "original_hex": "2d202002"
+        },
+        {
+          "pc": "00291e84",
+          "delay": "00291e88",
+          "listed": true,
+          "original_hex": "2c004524"
+        },
+        {
+          "pc": "00291e8c",
+          "delay": "00291e90",
+          "listed": true,
+          "original_hex": "2d202002"
+        },
+        {
+          "pc": "00291e98",
+          "delay": "00291e9c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00291ea4",
+          "delay": "00291ea8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00291eb8",
+          "delay": "00291ebc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00291ecc",
+          "delay": "00291ed0",
+          "listed": true,
+          "original_hex": "100042ae"
+        },
+        {
+          "pc": "00291ed4",
+          "delay": "00291ed8",
+          "listed": true,
+          "original_hex": "2d906002"
+        },
+        {
+          "pc": "00291ee0",
+          "delay": "00291ee4",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00291ef0",
+          "delay": "00291ef4",
+          "listed": true,
+          "original_hex": "0000448e"
+        },
+        {
+          "pc": "00291efc",
+          "delay": "00291f00",
+          "listed": true,
+          "original_hex": "01000524"
+        },
+        {
+          "pc": "00291f38",
+          "delay": "00291f3c",
+          "listed": true,
+          "original_hex": "090043a0"
+        },
+        {
+          "pc": "00291f40",
+          "delay": "00291f44",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00291f54",
+          "delay": "00291f58",
+          "listed": true,
+          "original_hex": "2d380000"
+        },
+        {
+          "pc": "00291f80",
+          "delay": "00291f84",
+          "listed": true,
+          "original_hex": "2d800000"
+        },
+        {
+          "pc": "00291f90",
+          "delay": "00291f94",
+          "listed": true,
+          "original_hex": "38000624"
+        },
+        {
+          "pc": "00291fac",
+          "delay": "00291fb0",
+          "listed": true,
+          "original_hex": "38003126"
+        },
+        {
+          "pc": "00291fc0",
+          "delay": "00291fc4",
+          "listed": true,
+          "original_hex": "10000524"
+        },
+        {
+          "pc": "00291fd0",
+          "delay": "00291fd4",
+          "listed": true,
+          "original_hex": "400060e4"
+        },
+        {
+          "pc": "00291fe8",
+          "delay": "00291fec",
+          "listed": true,
+          "original_hex": "3c0064ac"
+        },
+        {
+          "pc": "00292020",
+          "delay": "00292024",
+          "listed": true,
+          "original_hex": "8000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00291c00.json",
+      "listing_sha256": "cd1acd6d98b46e5402fc5389804062435e7c82f52505e34c3344c17c62e9ed0c",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00291c00.json",
+      "metadata_sha256": "530f734b6916c7cfa281d76373c42316edabaa34291b9f46143dec3859f6a93c",
+      "direct_calls": [
+        {
+          "pc": "00291c58",
+          "target": "00300050",
+          "delay_pc": "00291c5c",
+          "delay_hex": "2d300000"
+        },
+        {
+          "pc": "00291c78",
+          "target": "0012fee0",
+          "delay_pc": "00291c7c",
+          "delay_hex": "2c004524"
+        },
+        {
+          "pc": "00291c94",
+          "target": "0012de80",
+          "delay_pc": "00291c98",
+          "delay_hex": "7c00a827"
+        },
+        {
+          "pc": "00291ccc",
+          "target": "0012fee0",
+          "delay_pc": "00291cd0",
+          "delay_hex": "2c004524"
+        },
+        {
+          "pc": "00291cd8",
+          "target": "0012dad0",
+          "delay_pc": "00291cdc",
+          "delay_hex": "48000424"
+        },
+        {
+          "pc": "00291cf0",
+          "target": "0013f6c0",
+          "delay_pc": "00291cf4",
+          "delay_hex": "340054e4"
+        },
+        {
+          "pc": "00291d00",
+          "target": "0013bac0",
+          "delay_pc": "00291d04",
+          "delay_hex": "300042ae"
+        },
+        {
+          "pc": "00291d40",
+          "target": "0012fa00",
+          "delay_pc": "00291d44",
+          "delay_hex": "100062ae"
+        },
+        {
+          "pc": "00291d80",
+          "target": "0013fd60",
+          "delay_pc": "00291d84",
+          "delay_hex": "090042a2"
+        },
+        {
+          "pc": "00291d98",
+          "target": "00212c60",
+          "delay_pc": "00291d9c",
+          "delay_hex": "2d380000"
+        },
+        {
+          "pc": "00291df8",
+          "target": "001dba60",
+          "delay_pc": "00291dfc",
+          "delay_hex": "38000624"
+        },
+        {
+          "pc": "00291e5c",
+          "target": "00300050",
+          "delay_pc": "00291e60",
+          "delay_hex": "2d300000"
+        },
+        {
+          "pc": "00291e68",
+          "target": "0013f6c0",
+          "delay_pc": "00291e6c",
+          "delay_hex": "2d202002"
+        },
+        {
+          "pc": "00291e84",
+          "target": "0012fee0",
+          "delay_pc": "00291e88",
+          "delay_hex": "2c004524"
+        },
+        {
+          "pc": "00291e8c",
+          "target": "0013bac0",
+          "delay_pc": "00291e90",
+          "delay_hex": "2d202002"
+        },
+        {
+          "pc": "00291ecc",
+          "target": "0012fa00",
+          "delay_pc": "00291ed0",
+          "delay_hex": "100042ae"
+        },
+        {
+          "pc": "00291ee0",
+          "target": "0013fd80",
+          "delay_pc": "00291ee4",
+          "delay_hex": "00000000"
+        },
+        {
+          "pc": "00291efc",
+          "target": "0013b670",
+          "delay_pc": "00291f00",
+          "delay_hex": "01000524"
+        },
+        {
+          "pc": "00291f38",
+          "target": "0013fd60",
+          "delay_pc": "00291f3c",
+          "delay_hex": "090043a0"
+        },
+        {
+          "pc": "00291f54",
+          "target": "00212c60",
+          "delay_pc": "00291f58",
+          "delay_hex": "2d380000"
+        },
+        {
+          "pc": "00291f90",
+          "target": "001dba60",
+          "delay_pc": "00291f94",
+          "delay_hex": "38000624"
+        },
+        {
+          "pc": "00291fc0",
+          "target": "0013b670",
+          "delay_pc": "00291fc4",
+          "delay_hex": "10000524"
+        }
+      ]
+    },
+    {
+      "entry": "00292090",
+      "start": "00292090",
+      "end_exclusive": "002923e0",
+      "words": 211,
+      "span_sha256": "09bd0b45a60890d851a8793e627a5ae5cd09376a3d11d7cda9bc74af04ab0016",
+      "gaps": [
+        {
+          "pc": "002922c4",
+          "original_hex": "00000000"
+        }
+      ],
+      "delays": [
+        {
+          "pc": "002920b8",
+          "delay": "002920bc",
+          "listed": true,
+          "original_hex": "2db00000"
+        },
+        {
+          "pc": "002920c8",
+          "delay": "002920cc",
+          "listed": true,
+          "original_hex": "7000bfdf"
+        },
+        {
+          "pc": "002920d0",
+          "delay": "002920d4",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002920e8",
+          "delay": "002920ec",
+          "listed": true,
+          "original_hex": "2400a28e"
+        },
+        {
+          "pc": "00292100",
+          "delay": "00292104",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00292134",
+          "delay": "00292138",
+          "listed": true,
+          "original_hex": "21806400"
+        },
+        {
+          "pc": "00292148",
+          "delay": "0029214c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00292164",
+          "delay": "00292168",
+          "listed": true,
+          "original_hex": "8000a0e7"
+        },
+        {
+          "pc": "00292190",
+          "delay": "00292194",
+          "listed": true,
+          "original_hex": "21204300"
+        },
+        {
+          "pc": "002921cc",
+          "delay": "002921d0",
+          "listed": true,
+          "original_hex": "2c0000ae"
+        },
+        {
+          "pc": "002921dc",
+          "delay": "002921e0",
+          "listed": true,
+          "original_hex": "200000e6"
+        },
+        {
+          "pc": "002921ec",
+          "delay": "002921f0",
+          "listed": true,
+          "original_hex": "240000e6"
+        },
+        {
+          "pc": "002921fc",
+          "delay": "00292200",
+          "listed": true,
+          "original_hex": "280000e6"
+        },
+        {
+          "pc": "00292240",
+          "delay": "00292244",
+          "listed": true,
+          "original_hex": "3400a1c6"
+        },
+        {
+          "pc": "00292254",
+          "delay": "00292258",
+          "listed": true,
+          "original_hex": "010b0046"
+        },
+        {
+          "pc": "0029226c",
+          "delay": "00292270",
+          "listed": true,
+          "original_hex": "2da00000"
+        },
+        {
+          "pc": "00292288",
+          "delay": "0029228c",
+          "listed": true,
+          "original_hex": "21b0c202"
+        },
+        {
+          "pc": "00292298",
+          "delay": "0029229c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002922a0",
+          "delay": "002922a4",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002922a8",
+          "delay": "002922ac",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002922b4",
+          "delay": "002922b8",
+          "listed": true,
+          "original_hex": "2d284002"
+        },
+        {
+          "pc": "002922bc",
+          "delay": "002922c0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002922cc",
+          "delay": "002922d0",
+          "listed": true,
+          "original_hex": "2d284002"
+        },
+        {
+          "pc": "002922e4",
+          "delay": "002922e8",
+          "listed": true,
+          "original_hex": "38001026"
+        },
+        {
+          "pc": "002922fc",
+          "delay": "00292300",
+          "listed": true,
+          "original_hex": "04003126"
+        },
+        {
+          "pc": "00292308",
+          "delay": "0029230c",
+          "listed": true,
+          "original_hex": "2000a48e"
+        },
+        {
+          "pc": "00292314",
+          "delay": "00292318",
+          "listed": true,
+          "original_hex": "4000a0c6"
+        },
+        {
+          "pc": "00292324",
+          "delay": "00292328",
+          "listed": true,
+          "original_hex": "2d200000"
+        },
+        {
+          "pc": "0029232c",
+          "delay": "00292330",
+          "listed": true,
+          "original_hex": "340080e4"
+        },
+        {
+          "pc": "00292344",
+          "delay": "00292348",
+          "listed": true,
+          "original_hex": "2d800000"
+        },
+        {
+          "pc": "00292360",
+          "delay": "00292364",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00292368",
+          "delay": "0029236c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00292370",
+          "delay": "00292374",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00292378",
+          "delay": "0029237c",
+          "listed": true,
+          "original_hex": "2d280002"
+        },
+        {
+          "pc": "00292380",
+          "delay": "00292384",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0029238c",
+          "delay": "00292390",
+          "listed": true,
+          "original_hex": "2d300000"
+        },
+        {
+          "pc": "002923a8",
+          "delay": "002923ac",
+          "listed": true,
+          "original_hex": "38003126"
+        },
+        {
+          "pc": "002923d8",
+          "delay": "002923dc",
+          "listed": true,
+          "original_hex": "9000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\ins_00292090.json",
+      "listing_sha256": "4fe965febd68ab6ded06f7e6a9c9d34e214028daddf88fec95f9b7248e0dd6d7",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\meta_00292090.json",
+      "metadata_sha256": "0e45acac21a8b1856625e087b5a4af5cb38941be3405724c3df440ae799bff17",
+      "direct_calls": [
+        {
+          "pc": "002920d0",
+          "target": "00122b80",
+          "delay_pc": "002920d4",
+          "delay_hex": "00000000"
+        },
+        {
+          "pc": "00292148",
+          "target": "00185b70",
+          "delay_pc": "0029214c",
+          "delay_hex": "00000000"
+        },
+        {
+          "pc": "00292164",
+          "target": "00185b70",
+          "delay_pc": "00292168",
+          "delay_hex": "8000a0e7"
+        },
+        {
+          "pc": "00292190",
+          "target": "00158050",
+          "delay_pc": "00292194",
+          "delay_hex": "21204300"
+        },
+        {
+          "pc": "002921cc",
+          "target": "00185b70",
+          "delay_pc": "002921d0",
+          "delay_hex": "2c0000ae"
+        },
+        {
+          "pc": "002921dc",
+          "target": "00185b70",
+          "delay_pc": "002921e0",
+          "delay_hex": "200000e6"
+        },
+        {
+          "pc": "002921ec",
+          "target": "00185b70",
+          "delay_pc": "002921f0",
+          "delay_hex": "240000e6"
+        },
+        {
+          "pc": "002921fc",
+          "target": "00185be0",
+          "delay_pc": "00292200",
+          "delay_hex": "280000e6"
+        },
+        {
+          "pc": "00292254",
+          "target": "00185be0",
+          "delay_pc": "00292258",
+          "delay_hex": "010b0046"
+        },
+        {
+          "pc": "002922b4",
+          "target": "002927d0",
+          "delay_pc": "002922b8",
+          "delay_hex": "2d284002"
+        },
+        {
+          "pc": "002922cc",
+          "target": "002923e0",
+          "delay_pc": "002922d0",
+          "delay_hex": "2d284002"
+        },
+        {
+          "pc": "00292378",
+          "target": "002927d0",
+          "delay_pc": "0029237c",
+          "delay_hex": "2d280002"
+        },
+        {
+          "pc": "0029238c",
+          "target": "002923e0",
+          "delay_pc": "00292390",
+          "delay_hex": "2d300000"
+        }
+      ]
+    },
+    {
+      "entry": "00122b80",
+      "start": "00122b80",
+      "end_exclusive": "00122b88",
+      "words": 2,
+      "span_sha256": "dd8170850c60a50dee74606357f00e66b4046070ac2ae350badbcd71b182378e",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00122b80",
+          "delay": "00122b84",
+          "listed": true,
+          "original_hex": "a49d80c7"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00122b80.json",
+      "listing_sha256": "797fa0284b7a941041626cc39980c53cff82ba4175396e98da719614bb76cc5e",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00122b80.json",
+      "metadata_sha256": "b305b5f0592f7bf98accf04db687644f99aa5ab78d267fd5eae48e6581b19b4b",
+      "direct_calls": []
+    },
+    {
+      "entry": "0012dad0",
+      "start": "0012dad0",
+      "end_exclusive": "0012db20",
+      "words": 20,
+      "span_sha256": "e75e01f11ef5c3435471c7b5cab217a1aabdea9a1359e6c9f10309e85d5148a3",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0012daf8",
+          "delay": "0012dafc",
+          "listed": true,
+          "original_hex": "2d280000"
+        },
+        {
+          "pc": "0012db18",
+          "delay": "0012db1c",
+          "listed": true,
+          "original_hex": "4000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_0012dad0.json",
+      "listing_sha256": "7c7f22f54e064222ae09d939f879bd3e4eb38be84bfb941fc15685183539ef98",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_0012dad0.json",
+      "metadata_sha256": "b65b9ef84de9236e35c6d10dac64a037e0795dac62422a1dce6b467d6b36a603",
+      "direct_calls": [
+        {
+          "pc": "0012daf8",
+          "target": "001dba60",
+          "delay_pc": "0012dafc",
+          "delay_hex": "2d280000"
+        }
+      ]
+    },
+    {
+      "entry": "0012de80",
+      "start": "0012de80",
+      "end_exclusive": "0012df54",
+      "words": 53,
+      "span_sha256": "1f65fbadc3e4781d92b93bec91b7960afd36885198d5c17980769df2e7fe6da1",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0012deb4",
+          "delay": "0012deb8",
+          "listed": true,
+          "original_hex": "7c00a0af"
+        },
+        {
+          "pc": "0012ded4",
+          "delay": "0012ded8",
+          "listed": true,
+          "original_hex": "7c00a48f"
+        },
+        {
+          "pc": "0012dedc",
+          "delay": "0012dee0",
+          "listed": true,
+          "original_hex": "2da84000"
+        },
+        {
+          "pc": "0012deec",
+          "delay": "0012def0",
+          "listed": true,
+          "original_hex": "40fe8424"
+        },
+        {
+          "pc": "0012df08",
+          "delay": "0012df0c",
+          "listed": true,
+          "original_hex": "2d404000"
+        },
+        {
+          "pc": "0012df10",
+          "delay": "0012df14",
+          "listed": true,
+          "original_hex": "6000bfdf"
+        },
+        {
+          "pc": "0012df28",
+          "delay": "0012df2c",
+          "listed": true,
+          "original_hex": "2d400000"
+        },
+        {
+          "pc": "0012df4c",
+          "delay": "0012df50",
+          "listed": true,
+          "original_hex": "8000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_0012de80.json",
+      "listing_sha256": "4ae20001431e26e0a85c6df7e39e6c6c9d4e30273ab69b695d369af68879144e",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_0012de80.json",
+      "metadata_sha256": "45a9f73a32597a43b00eaac32c20a69420211e19b82b697e30305a81ba8c182c",
+      "direct_calls": [
+        {
+          "pc": "0012ded4",
+          "target": "0012ec50",
+          "delay_pc": "0012ded8",
+          "delay_hex": "7c00a48f"
+        },
+        {
+          "pc": "0012deec",
+          "target": "00130d00",
+          "delay_pc": "0012def0",
+          "delay_hex": "40fe8424"
+        },
+        {
+          "pc": "0012df08",
+          "target": "0012f100",
+          "delay_pc": "0012df0c",
+          "delay_hex": "2d404000"
+        },
+        {
+          "pc": "0012df28",
+          "target": "0012f100",
+          "delay_pc": "0012df2c",
+          "delay_hex": "2d400000"
+        }
+      ]
+    },
+    {
+      "entry": "00185b70",
+      "start": "00185b70",
+      "end_exclusive": "00185bd4",
+      "words": 25,
+      "span_sha256": "a4abe93a334da41efdf5eff35b58f426af2aa98fb69cfe6cd11f395520232704",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00185b90",
+          "delay": "00185b94",
+          "listed": true,
+          "original_hex": "05050046"
+        },
+        {
+          "pc": "00185bcc",
+          "delay": "00185bd0",
+          "listed": true,
+          "original_hex": "2000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00185b70.json",
+      "listing_sha256": "e296cee3dd8ed4a0ee96c703099f7e2dedb8bfadbed015c5fa779681fc79e184",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00185b70.json",
+      "metadata_sha256": "2532ecd6374e9c07a8bc8a614ee353883f5491a4b62b1ae3dbe4437a0283ac6e",
+      "direct_calls": [
+        {
+          "pc": "00185b90",
+          "target": "0026d4a0",
+          "delay_pc": "00185b94",
+          "delay_hex": "05050046"
+        }
+      ]
+    },
+    {
+      "entry": "00185be0",
+      "start": "00185be0",
+      "end_exclusive": "00185c28",
+      "words": 18,
+      "span_sha256": "9124c72c8cb0a72f34ecd0a6a4f7878f7de410c3afa4ec6027cfa4feb6507387",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00185bec",
+          "delay": "00185bf0",
+          "listed": true,
+          "original_hex": "05650046"
+        },
+        {
+          "pc": "00185c20",
+          "delay": "00185c24",
+          "listed": true,
+          "original_hex": "2000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00185be0.json",
+      "listing_sha256": "482d693f6dc9c68309281e626dce24d9d62a1c71f15aa88faa00f84d5e71afba",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00185be0.json",
+      "metadata_sha256": "fdf22852adf5c2d74bea123ba766623a9293d43210e1ab22b0a7a4528e0c8f47",
+      "direct_calls": [
+        {
+          "pc": "00185bec",
+          "target": "0026d4a0",
+          "delay_pc": "00185bf0",
+          "delay_hex": "05650046"
+        }
+      ]
+    },
+    {
+      "entry": "00212bb0",
+      "start": "00212bb0",
+      "end_exclusive": "00212c1c",
+      "words": 27,
+      "span_sha256": "60e7ac7156e4c32c9b8f9fd7feb064e548e61fae1c93cc9961c1f55e23e04e93",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00212bd8",
+          "delay": "00212bdc",
+          "listed": true,
+          "original_hex": "2d808000"
+        },
+        {
+          "pc": "00212bf0",
+          "delay": "00212bf4",
+          "listed": true,
+          "original_hex": "2d200002"
+        },
+        {
+          "pc": "00212bf8",
+          "delay": "00212bfc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00212c04",
+          "delay": "00212c08",
+          "listed": true,
+          "original_hex": "040000ae"
+        },
+        {
+          "pc": "00212c14",
+          "delay": "00212c18",
+          "listed": true,
+          "original_hex": "2000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00212bb0.json",
+      "listing_sha256": "07587fe27bee42d7bd4d2e6c125df9b0e05a73d6c69e69b50e207e2914d35060",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00212bb0.json",
+      "metadata_sha256": "0897f8d9e84080c7fff7fdee4b7e6e37b4d30387b34c34f4bd9cf45dd7bedfaa",
+      "direct_calls": [
+        {
+          "pc": "00212bf8",
+          "target": "0012da60",
+          "delay_pc": "00212bfc",
+          "delay_hex": "00000000"
+        },
+        {
+          "pc": "00212c04",
+          "target": "00130cf0",
+          "delay_pc": "00212c08",
+          "delay_hex": "040000ae"
+        }
+      ]
+    },
+    {
+      "entry": "00212c60",
+      "start": "00212c60",
+      "end_exclusive": "00212f4c",
+      "words": 187,
+      "span_sha256": "73eec850528f4234c427c613817e3b95861a854d3fa969e4e7b69d48238767c0",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00212c8c",
+          "delay": "00212c90",
+          "listed": true,
+          "original_hex": "0000b07f"
+        },
+        {
+          "pc": "00212c98",
+          "delay": "00212c9c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00212ca0",
+          "delay": "00212ca4",
+          "listed": true,
+          "original_hex": "2d100000"
+        },
+        {
+          "pc": "00212cb0",
+          "delay": "00212cb4",
+          "listed": true,
+          "original_hex": "80fd8424"
+        },
+        {
+          "pc": "00212cbc",
+          "delay": "00212cc0",
+          "listed": true,
+          "original_hex": "18a8b302"
+        },
+        {
+          "pc": "00212cc4",
+          "delay": "00212cc8",
+          "listed": true,
+          "original_hex": "2d100000"
+        },
+        {
+          "pc": "00212cdc",
+          "delay": "00212ce0",
+          "listed": true,
+          "original_hex": "21206200"
+        },
+        {
+          "pc": "00212ce4",
+          "delay": "00212ce8",
+          "listed": true,
+          "original_hex": "080022ae"
+        },
+        {
+          "pc": "00212cf0",
+          "delay": "00212cf4",
+          "listed": true,
+          "original_hex": "040020ae"
+        },
+        {
+          "pc": "00212cf8",
+          "delay": "00212cfc",
+          "listed": true,
+          "original_hex": "2d100000"
+        },
+        {
+          "pc": "00212d28",
+          "delay": "00212d2c",
+          "listed": true,
+          "original_hex": "040043ac"
+        },
+        {
+          "pc": "00212d44",
+          "delay": "00212d48",
+          "listed": true,
+          "original_hex": "2d380000"
+        },
+        {
+          "pc": "00212d5c",
+          "delay": "00212d60",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00212d78",
+          "delay": "00212d7c",
+          "listed": true,
+          "original_hex": "000040ac"
+        },
+        {
+          "pc": "00212da0",
+          "delay": "00212da4",
+          "listed": true,
+          "original_hex": "0400c624"
+        },
+        {
+          "pc": "00212da8",
+          "delay": "00212dac",
+          "listed": true,
+          "original_hex": "2d180000"
+        },
+        {
+          "pc": "00212dbc",
+          "delay": "00212dc0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00212dc8",
+          "delay": "00212dcc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00212dd4",
+          "delay": "00212dd8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00212de8",
+          "delay": "00212dec",
+          "listed": true,
+          "original_hex": "30e5a524"
+        },
+        {
+          "pc": "00212df8",
+          "delay": "00212dfc",
+          "listed": true,
+          "original_hex": "480002ae"
+        },
+        {
+          "pc": "00212e10",
+          "delay": "00212e14",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00212ed4",
+          "delay": "00212ed8",
+          "listed": true,
+          "original_hex": "0c0006ad"
+        },
+        {
+          "pc": "00212ee0",
+          "delay": "00212ee4",
+          "listed": true,
+          "original_hex": "0c0033ae"
+        },
+        {
+          "pc": "00212f04",
+          "delay": "00212f08",
+          "listed": true,
+          "original_hex": "100033ae"
+        },
+        {
+          "pc": "00212f14",
+          "delay": "00212f18",
+          "listed": true,
+          "original_hex": "240082ae"
+        },
+        {
+          "pc": "00212f44",
+          "delay": "00212f48",
+          "listed": true,
+          "original_hex": "f000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00212c60.json",
+      "listing_sha256": "2374253dddb9bfc5850a50fe5aa2743f77b6a19cd7221c42047a4b250ff27825",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00212c60.json",
+      "metadata_sha256": "1f136f4e191c13204d61d347f799f72e33098166411ebaa018a9765824163e85",
+      "direct_calls": [
+        {
+          "pc": "00212cb0",
+          "target": "00130d00",
+          "delay_pc": "00212cb4",
+          "delay_hex": "80fd8424"
+        },
+        {
+          "pc": "00212cdc",
+          "target": "0012da40",
+          "delay_pc": "00212ce0",
+          "delay_hex": "21206200"
+        },
+        {
+          "pc": "00212cf0",
+          "target": "00130cf0",
+          "delay_pc": "00212cf4",
+          "delay_hex": "040020ae"
+        },
+        {
+          "pc": "00212de8",
+          "target": "001de4b0",
+          "delay_pc": "00212dec",
+          "delay_hex": "30e5a524"
+        }
+      ]
+    },
+    {
+      "entry": "00212f50",
+      "start": "00212f50",
+      "end_exclusive": "00213038",
+      "words": 58,
+      "span_sha256": "10d2c27dc68d1cfbea917bc16ebbd008767947a90c8beb5b0757c8dcdb6bceb4",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00212f60",
+          "delay": "00212f64",
+          "listed": true,
+          "original_hex": "0000b07f"
+        },
+        {
+          "pc": "00212f68",
+          "delay": "00212f6c",
+          "listed": true,
+          "original_hex": "2d102002"
+        },
+        {
+          "pc": "00212f7c",
+          "delay": "00212f80",
+          "listed": true,
+          "original_hex": "2000908c"
+        },
+        {
+          "pc": "00212f84",
+          "delay": "00212f88",
+          "listed": true,
+          "original_hex": "2d102002"
+        },
+        {
+          "pc": "00212f8c",
+          "delay": "00212f90",
+          "listed": true,
+          "original_hex": "2d800000"
+        },
+        {
+          "pc": "00212f9c",
+          "delay": "00212fa0",
+          "listed": true,
+          "original_hex": "2d800000"
+        },
+        {
+          "pc": "00212fa4",
+          "delay": "00212fa8",
+          "listed": true,
+          "original_hex": "0800028e"
+        },
+        {
+          "pc": "00212fac",
+          "delay": "00212fb0",
+          "listed": true,
+          "original_hex": "2d102002"
+        },
+        {
+          "pc": "00212fb4",
+          "delay": "00212fb8",
+          "listed": true,
+          "original_hex": "1400028e"
+        },
+        {
+          "pc": "00212fbc",
+          "delay": "00212fc0",
+          "listed": true,
+          "original_hex": "2d102002"
+        },
+        {
+          "pc": "00212fc8",
+          "delay": "00212fcc",
+          "listed": true,
+          "original_hex": "09008290"
+        },
+        {
+          "pc": "00212fd0",
+          "delay": "00212fd4",
+          "listed": true,
+          "original_hex": "2d102002"
+        },
+        {
+          "pc": "00212fe0",
+          "delay": "00212fe4",
+          "listed": true,
+          "original_hex": "1400028e"
+        },
+        {
+          "pc": "00212fe8",
+          "delay": "00212fec",
+          "listed": true,
+          "original_hex": "2d200000"
+        },
+        {
+          "pc": "00212ff8",
+          "delay": "00212ffc",
+          "listed": true,
+          "original_hex": "2d300002"
+        },
+        {
+          "pc": "00213000",
+          "delay": "00213004",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00213008",
+          "delay": "0021300c",
+          "listed": true,
+          "original_hex": "2d100000"
+        },
+        {
+          "pc": "00213018",
+          "delay": "0021301c",
+          "listed": true,
+          "original_hex": "2d202002"
+        },
+        {
+          "pc": "00213030",
+          "delay": "00213034",
+          "listed": true,
+          "original_hex": "3000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00212f50.json",
+      "listing_sha256": "31417c4b3e6987c348ff9a58b6e3dcd2d1119c8570b964d86e7a9b89614f94a6",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00212f50.json",
+      "metadata_sha256": "b7fa3ee06ceb9c8205370dc8277022a0e7d82ff5b36010fb79a8bc690f4bd7ac",
+      "direct_calls": [
+        {
+          "pc": "00212fe8",
+          "target": "00181870",
+          "delay_pc": "00212fec",
+          "delay_hex": "2d200000"
+        },
+        {
+          "pc": "00212ff8",
+          "target": "00213050",
+          "delay_pc": "00212ffc",
+          "delay_hex": "2d300002"
+        }
+      ]
+    },
+    {
+      "entry": "00213050",
+      "start": "00213050",
+      "end_exclusive": "002132e0",
+      "words": 162,
+      "span_sha256": "604fb6c6074885e0d47ab5d1417270124105a26ff16eda3a52c697d5f87422ac",
+      "gaps": [
+        {
+          "pc": "00213204",
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0021322c",
+          "original_hex": "00000000"
+        }
+      ],
+      "delays": [
+        {
+          "pc": "00213084",
+          "delay": "00213088",
+          "listed": true,
+          "original_hex": "2d800000"
+        },
+        {
+          "pc": "00213090",
+          "delay": "00213094",
+          "listed": true,
+          "original_hex": "2d380000"
+        },
+        {
+          "pc": "002130d4",
+          "delay": "002130d8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002130ec",
+          "delay": "002130f0",
+          "listed": true,
+          "original_hex": "0400c624"
+        },
+        {
+          "pc": "002130f8",
+          "delay": "002130fc",
+          "listed": true,
+          "original_hex": "2d100002"
+        },
+        {
+          "pc": "00213100",
+          "delay": "00213104",
+          "listed": true,
+          "original_hex": "0400648e"
+        },
+        {
+          "pc": "0021310c",
+          "delay": "00213110",
+          "listed": true,
+          "original_hex": "2d984000"
+        },
+        {
+          "pc": "00213180",
+          "delay": "00213184",
+          "listed": true,
+          "original_hex": "2d980000"
+        },
+        {
+          "pc": "002131d4",
+          "delay": "002131d8",
+          "listed": true,
+          "original_hex": "0000e2a0"
+        },
+        {
+          "pc": "002131e0",
+          "delay": "002131e4",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002131ec",
+          "delay": "002131f0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002131f4",
+          "delay": "002131f8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002131fc",
+          "delay": "00213200",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00213224",
+          "delay": "00213228",
+          "listed": true,
+          "original_hex": "0000a2a0"
+        },
+        {
+          "pc": "00213250",
+          "delay": "00213254",
+          "listed": true,
+          "original_hex": "0000a2a0"
+        },
+        {
+          "pc": "00213294",
+          "delay": "00213298",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002132b0",
+          "delay": "002132b4",
+          "listed": true,
+          "original_hex": "04009426"
+        },
+        {
+          "pc": "002132d8",
+          "delay": "002132dc",
+          "listed": true,
+          "original_hex": "9000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00213050.json",
+      "listing_sha256": "2af91d56f5a26cfaca7364ff693e2987da6527042c22e527ce9b31372930ed4b",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00213050.json",
+      "metadata_sha256": "204b729e1a66156c500e09ca4cb970a5cdb6836983f3ddb99c8a8a1feb5b3acf",
+      "direct_calls": [
+        {
+          "pc": "00213100",
+          "target": "001a7580",
+          "delay_pc": "00213104",
+          "delay_hex": "0400648e"
+        },
+        {
+          "pc": "0021310c",
+          "target": "001c9520",
+          "delay_pc": "00213110",
+          "delay_hex": "2d984000"
+        },
+        {
+          "pc": "002131d4",
+          "target": "001a62f0",
+          "delay_pc": "002131d8",
+          "delay_hex": "0000e2a0"
+        }
+      ]
+    },
+    {
+      "entry": "002923e0",
+      "start": "002923e0",
+      "end_exclusive": "00292618",
+      "words": 142,
+      "span_sha256": "9436bafc22d9d7fc0339641c6f5ba247d073165cc25c639feb35e129d1793e44",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0029247c",
+          "delay": "00292480",
+          "listed": true,
+          "original_hex": "14004524"
+        },
+        {
+          "pc": "0029249c",
+          "delay": "002924a0",
+          "listed": true,
+          "original_hex": "6000bfdf"
+        },
+        {
+          "pc": "002924a4",
+          "delay": "002924a8",
+          "listed": true,
+          "original_hex": "0c00438e"
+        },
+        {
+          "pc": "002924b0",
+          "delay": "002924b4",
+          "listed": true,
+          "original_hex": "2d800000"
+        },
+        {
+          "pc": "002924c0",
+          "delay": "002924c4",
+          "listed": true,
+          "original_hex": "2d800000"
+        },
+        {
+          "pc": "002924e8",
+          "delay": "002924ec",
+          "listed": true,
+          "original_hex": "080003a2"
+        },
+        {
+          "pc": "00292504",
+          "delay": "00292508",
+          "listed": true,
+          "original_hex": "340000e6"
+        },
+        {
+          "pc": "0029250c",
+          "delay": "00292510",
+          "listed": true,
+          "original_hex": "2d204000"
+        },
+        {
+          "pc": "00292518",
+          "delay": "0029251c",
+          "listed": true,
+          "original_hex": "0800428e"
+        },
+        {
+          "pc": "00292538",
+          "delay": "0029253c",
+          "listed": true,
+          "original_hex": "02020524"
+        },
+        {
+          "pc": "00292540",
+          "delay": "00292544",
+          "listed": true,
+          "original_hex": "2d200002"
+        },
+        {
+          "pc": "00292554",
+          "delay": "00292558",
+          "listed": true,
+          "original_hex": "30004524"
+        },
+        {
+          "pc": "00292560",
+          "delay": "00292564",
+          "listed": true,
+          "original_hex": "1c00508e"
+        },
+        {
+          "pc": "0029256c",
+          "delay": "00292570",
+          "listed": true,
+          "original_hex": "0c00438e"
+        },
+        {
+          "pc": "00292580",
+          "delay": "00292584",
+          "listed": true,
+          "original_hex": "21286200"
+        },
+        {
+          "pc": "002925e0",
+          "delay": "002925e4",
+          "listed": true,
+          "original_hex": "0800e724"
+        },
+        {
+          "pc": "00292610",
+          "delay": "00292614",
+          "listed": true,
+          "original_hex": "8000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_002923e0.json",
+      "listing_sha256": "5e2ed3dea571319ee6c6b2293e4d88392207cba27b36bab2dff69cf68b32aaa0",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_002923e0.json",
+      "metadata_sha256": "60d08a3ee6de38fcc732534642d10f0efd0cdcc30025fdc843314e0887ec1f98",
+      "direct_calls": [
+        {
+          "pc": "0029247c",
+          "target": "00157f40",
+          "delay_pc": "00292480",
+          "delay_hex": "14004524"
+        },
+        {
+          "pc": "002924e8",
+          "target": "00185be0",
+          "delay_pc": "002924ec",
+          "delay_hex": "080003a2"
+        },
+        {
+          "pc": "00292504",
+          "target": "002f9380",
+          "delay_pc": "00292508",
+          "delay_hex": "340000e6"
+        },
+        {
+          "pc": "0029250c",
+          "target": "002f8f10",
+          "delay_pc": "00292510",
+          "delay_hex": "2d204000"
+        },
+        {
+          "pc": "00292538",
+          "target": "002f96b0",
+          "delay_pc": "0029253c",
+          "delay_hex": "02020524"
+        },
+        {
+          "pc": "00292540",
+          "target": "002fc2b0",
+          "delay_pc": "00292544",
+          "delay_hex": "2d200002"
+        },
+        {
+          "pc": "00292554",
+          "target": "00292620",
+          "delay_pc": "00292558",
+          "delay_hex": "30004524"
+        },
+        {
+          "pc": "00292580",
+          "target": "00156f10",
+          "delay_pc": "00292584",
+          "delay_hex": "21286200"
+        }
+      ]
+    },
+    {
+      "entry": "00292620",
+      "start": "00292620",
+      "end_exclusive": "002927cc",
+      "words": 107,
+      "span_sha256": "100235afe56a2bca303084c017f742f8777a1a6b74f0265b5aef1033340d6606",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00292654",
+          "delay": "00292658",
+          "listed": true,
+          "original_hex": "2d80a000"
+        },
+        {
+          "pc": "00292668",
+          "delay": "0029266c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0029269c",
+          "delay": "002926a0",
+          "listed": true,
+          "original_hex": "7800a0e7"
+        },
+        {
+          "pc": "002926c4",
+          "delay": "002926c8",
+          "listed": true,
+          "original_hex": "21204300"
+        },
+        {
+          "pc": "002926dc",
+          "delay": "002926e0",
+          "listed": true,
+          "original_hex": "000040ae"
+        },
+        {
+          "pc": "002926f0",
+          "delay": "002926f4",
+          "listed": true,
+          "original_hex": "080040e6"
+        },
+        {
+          "pc": "0029270c",
+          "delay": "00292710",
+          "listed": true,
+          "original_hex": "0c0040e6"
+        },
+        {
+          "pc": "0029273c",
+          "delay": "00292740",
+          "listed": true,
+          "original_hex": "2c0040ae"
+        },
+        {
+          "pc": "0029274c",
+          "delay": "00292750",
+          "listed": true,
+          "original_hex": "200040e6"
+        },
+        {
+          "pc": "0029275c",
+          "delay": "00292760",
+          "listed": true,
+          "original_hex": "240040e6"
+        },
+        {
+          "pc": "0029276c",
+          "delay": "00292770",
+          "listed": true,
+          "original_hex": "280040e6"
+        },
+        {
+          "pc": "002927a0",
+          "delay": "002927a4",
+          "listed": true,
+          "original_hex": "0c00a4ae"
+        },
+        {
+          "pc": "002927c4",
+          "delay": "002927c8",
+          "listed": true,
+          "original_hex": "8000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_00292620.json",
+      "listing_sha256": "f93f76c60425522b3c469f019c94dfceea3cc9d27567f6e994c5863f4bc06399",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_00292620.json",
+      "metadata_sha256": "b58b8780d564fd18919381f21ddf91f3caa5e9782df3b4738bc7d80b61d7a4a3",
+      "direct_calls": [
+        {
+          "pc": "0029269c",
+          "target": "00185b70",
+          "delay_pc": "002926a0",
+          "delay_hex": "7800a0e7"
+        },
+        {
+          "pc": "002926c4",
+          "target": "00158050",
+          "delay_pc": "002926c8",
+          "delay_hex": "21204300"
+        },
+        {
+          "pc": "002926dc",
+          "target": "00185b70",
+          "delay_pc": "002926e0",
+          "delay_hex": "000040ae"
+        },
+        {
+          "pc": "002926f0",
+          "target": "00185be0",
+          "delay_pc": "002926f4",
+          "delay_hex": "080040e6"
+        },
+        {
+          "pc": "0029270c",
+          "target": "00185be0",
+          "delay_pc": "00292710",
+          "delay_hex": "0c0040e6"
+        },
+        {
+          "pc": "0029273c",
+          "target": "00185b70",
+          "delay_pc": "00292740",
+          "delay_hex": "2c0040ae"
+        },
+        {
+          "pc": "0029274c",
+          "target": "00185b70",
+          "delay_pc": "00292750",
+          "delay_hex": "200040e6"
+        },
+        {
+          "pc": "0029275c",
+          "target": "00185b70",
+          "delay_pc": "00292760",
+          "delay_hex": "240040e6"
+        },
+        {
+          "pc": "0029276c",
+          "target": "00185be0",
+          "delay_pc": "00292770",
+          "delay_hex": "280040e6"
+        }
+      ]
+    },
+    {
+      "entry": "002927d0",
+      "start": "002927d0",
+      "end_exclusive": "00292ab0",
+      "words": 184,
+      "span_sha256": "765c473987e07f198443f0ea94f2a6a7c9c0e869b2cbd1b8ba99fedb151e6334",
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "002928c4",
+          "delay": "002928c8",
+          "listed": true,
+          "original_hex": "3400a324"
+        },
+        {
+          "pc": "002928e8",
+          "delay": "002928ec",
+          "listed": true,
+          "original_hex": "000081c6"
+        },
+        {
+          "pc": "00292910",
+          "delay": "00292914",
+          "listed": true,
+          "original_hex": "00008cc4"
+        },
+        {
+          "pc": "0029293c",
+          "delay": "00292940",
+          "listed": true,
+          "original_hex": "21205100"
+        },
+        {
+          "pc": "00292960",
+          "delay": "00292964",
+          "listed": true,
+          "original_hex": "34008324"
+        },
+        {
+          "pc": "00292978",
+          "delay": "0029297c",
+          "listed": true,
+          "original_hex": "0400a3ac"
+        },
+        {
+          "pc": "00292998",
+          "delay": "0029299c",
+          "listed": true,
+          "original_hex": "1000a3ac"
+        },
+        {
+          "pc": "002929a8",
+          "delay": "002929ac",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002929c0",
+          "delay": "002929c4",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "002929d0",
+          "delay": "002929d4",
+          "listed": true,
+          "original_hex": "0000c0e6"
+        },
+        {
+          "pc": "002929ec",
+          "delay": "002929f0",
+          "listed": true,
+          "original_hex": "000080e6"
+        },
+        {
+          "pc": "00292a1c",
+          "delay": "00292a20",
+          "listed": true,
+          "original_hex": "0000e0e6"
+        },
+        {
+          "pc": "00292a5c",
+          "delay": "00292a60",
+          "listed": true,
+          "original_hex": "000060e6"
+        },
+        {
+          "pc": "00292aa8",
+          "delay": "00292aac",
+          "listed": true,
+          "original_hex": "d000bd27"
+        }
+      ],
+      "listing_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ins_002927d0.json",
+      "listing_sha256": "9313c7ed4a3ab72c6163bd45eb24b7d891ede269ad65cf03074be52cf0a31fca",
+      "metadata_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\meta_002927d0.json",
+      "metadata_sha256": "d3d5e43a96f79d9aabc24109cf600416d038a87fe3b9a63a3502a8c4f53b2d39",
+      "direct_calls": [
+        {
+          "pc": "0029293c",
+          "target": "00157f40",
+          "delay_pc": "00292940",
+          "delay_hex": "21205100"
+        },
+        {
+          "pc": "002929a8",
+          "target": "00185b70",
+          "delay_pc": "002929ac",
+          "delay_hex": "00000000"
+        },
+        {
+          "pc": "002929c0",
+          "target": "00185b70",
+          "delay_pc": "002929c4",
+          "delay_hex": "00000000"
+        },
+        {
+          "pc": "002929d0",
+          "target": "00185b70",
+          "delay_pc": "002929d4",
+          "delay_hex": "0000c0e6"
+        },
+        {
+          "pc": "002929ec",
+          "target": "00185b70",
+          "delay_pc": "002929f0",
+          "delay_hex": "000080e6"
+        },
+        {
+          "pc": "00292a1c",
+          "target": "00185b70",
+          "delay_pc": "00292a20",
+          "delay_hex": "0000e0e6"
+        }
+      ]
+    }
+  ],
+  "subsets": [
+    {
+      "label": "recursive-callback-refusal",
+      "start": "00213040",
+      "end_exclusive": "00213048",
+      "words": 2,
+      "span_sha256": "008d26890102af179c703d77fae42cb7b3f424a11b8db552383dd8e5313f4061",
+      "meaning": "JR RA with delay V0=0. Complete selected8B body, GhidraFUNCTION_NOT_FOUND preserved; not a rendering implementation."
+    }
+  ],
+  "bodies_count": 14,
+  "listed_words": 1461,
+  "omitted_words": 4,
+  "missing_delays": 0,
+  "subset_words": 2
+}

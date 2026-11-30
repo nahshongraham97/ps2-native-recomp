@@ -1,0 +1,78 @@
+{
+  "status": "READ_ONLY_EXISTING_NATIVE_SERVICE_INVENTORY",
+  "items": [
+    {
+      "service": "random",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_random.hpp",
+      "sha256": "1c654a7d2703a69e9fa9073c44c9d5a8849b2680b415029553158b95cf79c014",
+      "capability_and_limit": "NativeRetailRandom::next supplies exact existing26D4A0 raw draw. low16_range is integer185C30 and must NOT replace185B70/BE0 floating adapters. Preserve shared state and call order; dedicated seed would change retail sequence."
+    },
+    {
+      "service": "random_body",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_random.cpp",
+      "sha256": "8640389a7403d7c7425b43b730dfabf15805e9934864d466f66ecec38df2379b",
+      "capability_and_limit": "Existing generator body; no emitter float-random adapter is exposed here."
+    },
+    {
+      "service": "task_registry",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_registry.hpp",
+      "sha256": "dcad4b5de667d2ca00b3a505536b3da24fccd04f3096bbf6bac18a7d74bad51a",
+      "capability_and_limit": "NativeRetailTaskBody cleanup, publish_task, class plain_12ec50 already exist. Concrete12DE80/A010 producer + priority32 callback scheduling remains unbound. Source cookie/lifetime comes from actual producer, not invented counters."
+    },
+    {
+      "service": "task_execution",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_execution.hpp",
+      "sha256": "5253c0a7bc56ea382e0a3e804c829dee1248b7354f9acf14462246e49c0a0264",
+      "capability_and_limit": "Existing typed initial/task execution, yield/wait surface. Do not map callback f0+1/-1 to an invented duration or stop rule."
+    },
+    {
+      "service": "scene_object",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_object.hpp",
+      "sha256": "08fe9066b56aa4329c522795f5230b4a792e43edd97faf01ed64b152b7a6c9e2",
+      "capability_and_limit": "NativeRetailSceneObject retains real session/lifetime identity, useful for weak emitter/background ownership."
+    },
+    {
+      "service": "scene_resources",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_resources.hpp",
+      "sha256": "ea463ac793c6db39b56c98d64a7815e16cb0183c52908d77950353dc2559a646",
+      "capability_and_limit": "RetailSceneResources journals actual successfully created renderer resources, cleanup and rollback."
+    },
+    {
+      "service": "ssf_bundle",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_bundle.hpp",
+      "sha256": "2de6b905fe6eaf1c58d17bbcfdde97a1974ab38850b77b3476549156eb619093",
+      "capability_and_limit": "Existing NativeRetailSsfArtSection::clump(name) and retained views support named ARMORY_ROCKS lookup."
+    },
+    {
+      "service": "ssf_geometry",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_geometry.hpp",
+      "sha256": "ca6899dc7ef2cbf50cb118fe6a8af000d4ee8dda6a45674f6969a2df4f2a8d19",
+      "capability_and_limit": "Existing decoded immutable geometry/frames/nativeVIF data reusable after explicit rock resource/pipeline admission; no assumed selected Armory BG material whitelist."
+    },
+    {
+      "service": "content",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\content_volume.hpp",
+      "sha256": "912b5a71dd7d00b6bce4ba7c48d73d09e72573f170ed1f5c25ff6e6a62aa3589",
+      "capability_and_limit": "Existing ContentVolume read-only content lookup/read surface; no new loader or guest address resolver needed."
+    },
+    {
+      "service": "frames",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_frames.hpp",
+      "sha256": "3efe172566e60f3a13542930c7a7d0eb3c7b784d7f589ffa92553769947faeb6",
+      "capability_and_limit": "Native frames set_modelling/update_object_frame can own mutable per-instance matrices. Existing directional-light evaluator is NOT full157F40 scaled XYZ transform implementation."
+    },
+    {
+      "service": "world",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "sha256": "8fe9553c0b590c454234f06b1de1baebf5e1d7bd985d3f7bb6df4150bc2f1f17",
+      "capability_and_limit": "Native World scene objects/submission scopes and handle lifecycle available. No exposed GPU instanced-batch draw or smoke service: source212F50 calls saved callback once; this alone does NOT prove matrix consumption."
+    },
+    {
+      "service": "game_records",
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_records.hpp",
+      "sha256": "bd545bddd35f9ff092e391bf2f7e3f5346fde86abf8e1ba7709934fc5f4fe9c5",
+      "capability_and_limit": "Existing native state record surface reviewed; no122B80/64DE94 step adapter found in runtime search."
+    }
+  ],
+  "source_native_distinction": "Available header APIs do not establish a live game producer or a source-equivalent effect. No new infrastructure or code is installed."
+}

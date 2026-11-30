@@ -1,0 +1,43 @@
+{
+  "status": "PRESERVED_PRE_FIX_PASS_ARTIFACTS_NOT_FINAL_ADMISSION",
+  "files": [
+    {
+      "build_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_native_retail_renderer_world.exe",
+      "preserved_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\pre-fix-artifacts01\\test_native_retail_renderer_world.exe",
+      "sha256": "0638ff2e26304807d2476aa679b650d57f7ea8ac09b4ee3b49dd9e287a066a42",
+      "bytes": 4008960
+    },
+    {
+      "build_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_native_retail_light_producers_gpu.exe",
+      "preserved_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\pre-fix-artifacts01\\test_native_retail_light_producers_gpu.exe",
+      "sha256": "4ac68b82a510ec38e36961433451690a5327dcb349b077901cdf536889ed9787",
+      "bytes": 4437504
+    },
+    {
+      "build_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_scene_submission.cpp.obj",
+      "preserved_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\pre-fix-artifacts01\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_scene_submission.cpp.obj",
+      "sha256": "b8721f3ce4653ff53d6b1f24c43da24514dcae0f2dd875c1c30bfbcbcee510ca",
+      "bytes": 1340
+    },
+    {
+      "build_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_cameras.cpp.obj",
+      "preserved_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\pre-fix-artifacts01\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_cameras.cpp.obj",
+      "sha256": "2dcb7a26aedcd81824a775491a12001c401a35aed980592f86aa6558fc9bbb88",
+      "bytes": 318450
+    },
+    {
+      "build_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_world.cpp.obj",
+      "preserved_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\pre-fix-artifacts01\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_world.cpp.obj",
+      "sha256": "9c889931cf585b5dac55abc234223902215d063c7a81c443480ef773fe1af62d",
+      "bytes": 138815
+    },
+    {
+      "build_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\libmka_native_retail_startup.a",
+      "preserved_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\pre-fix-artifacts01\\libmka_native_retail_startup.a",
+      "sha256": "382d8df8a6ed454852c5e8c8e8c8d960af97e19eebd56379eb9b45801b48a35f",
+      "bytes": 5346120
+    }
+  ],
+  "reason": "Review found admitted displaycallback can mutate sourcequeue state afterpreflight. Firstcomponent tests passed butdidnotcoverthatcallout. OldproducerR/buildandoracleuntouched. Rebuild currentW/buildonlyafterfix/sourcefreeze.",
+  "reporting_failure": "Initialarchivalwrapperassumedwrongstaticlibrarytargetandrefusedbeforecopyingit. ActualNinjaobject/librarypathsnowdiscoveredandpinned;noexistingfilewasoverwritten."
+}

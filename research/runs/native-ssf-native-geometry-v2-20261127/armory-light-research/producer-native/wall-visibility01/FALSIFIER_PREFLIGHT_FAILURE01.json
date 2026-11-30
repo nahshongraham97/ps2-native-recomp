@@ -1,0 +1,19 @@
+{
+  "status": "REFUSED_MISSING_CANONICAL_FAMILY_BINARIES_NO_MUTANTS_EXECUTED",
+  "missing": [
+    {
+      "target": "test_native_retail_scene_lighting",
+      "exists": false
+    },
+    {
+      "target": "test_native_retail_source_raster",
+      "exists": false
+    },
+    {
+      "target": "test_native_retail_directional_light_frame",
+      "exists": false
+    }
+  ],
+  "reason": "FreshbuildhadWorld/GPUand59baseline/28clienttargets,butthreeunchangedlight/raster/framepositivefixtureswerenotbuiltthere. Toolcorrectlyrequiredtheactualcanonicalbinariesinreceipt;nativecode/assertionsunchanged.",
+  "native_changes": false
+}

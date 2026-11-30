@@ -1,0 +1,41 @@
+{
+  "directory_path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-source\\SSF_DIRECTORY.json",
+  "directory_sha256": "a1f2b076f5146c3b663d10fdad7cbe4f6239085f87dfd99906f3f5192bd49c11",
+  "member": {
+    "index": 0,
+    "name": "\\ps2dvd\\art\\armory.ssf",
+    "offset": 2048,
+    "size": 2928640,
+    "sha256": "0E91A4F4C5CFFC4FB4D41B1246B1756C961C1B77AFC76DC03442386251BC7FEB"
+  },
+  "section_index": 0,
+  "entry": {
+    "index": 2,
+    "type": 4,
+    "offset": 981760,
+    "size": 18560,
+    "name": "ARMORY_ROCKS",
+    "sha256": "6beb67e68ca219db2be4953e6a2d07d8f019163cc96a7db657b3f1d2a788bc0e",
+    "signature": "2a0000002a000000100000000c480000ffff0318010000000c000000ffff0318"
+  },
+  "pak_absolute_offset": 985856,
+  "wrapper_words": [
+    42,
+    42,
+    16,
+    18444
+  ],
+  "meaning": "Source-named ARMORY_ROCKS type4 resource, one texture-index interval42..42, RW payload starts16 and declared length18444; full rock geometry/pipeline admission remains OPEN.",
+  "string_literals": [
+    {
+      "pc": "0062a3a8",
+      "text": "ARMORY_ROCKS",
+      "sha256": "8ad275e625d56125ef7465fe93cffd0fde4ea7840e9f8515ee513e20ec99d304"
+    },
+    {
+      "pc": "0062a3c0",
+      "text": "rock_crush_smoke",
+      "sha256": "7878d2bf866f303693d502b0505d6950a537a1e8d46d8faaa2eebc267b203fd3"
+    }
+  ]
+}

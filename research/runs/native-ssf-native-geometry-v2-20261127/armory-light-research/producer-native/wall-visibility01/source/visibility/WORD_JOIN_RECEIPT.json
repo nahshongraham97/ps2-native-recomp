@@ -1,0 +1,856 @@
+{
+  "status": "ORIGINAL_WALL_VISIBILITY_WORDS_JOINED",
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "bytes": 5562792,
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "program_info": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\PROGRAM_INFO.json",
+    "bytes": 767,
+    "sha256": "d0fbe33a9b8370bb323a6a5a1570e632801f4a0ea4be74039373055fceb7d1c8"
+  },
+  "segments": [
+    {
+      "file_offset": 256,
+      "vaddr": 1048576,
+      "filesz": 5561984,
+      "memsz": 7096448
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1131008
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 2097536
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 8145024,
+      "filesz": 0,
+      "memsz": 1867392
+    },
+    {
+      "file_offset": 5562240,
+      "vaddr": 10242560,
+      "filesz": 0,
+      "memsz": 0
+    }
+  ],
+  "functions": [
+    {
+      "entry": "0012fee0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0012fee0.json",
+        "bytes": 4368,
+        "sha256": "d4c13a6453a7b11541d720683825053f3e09c3c16fee88e307d6b186fe0d0a81"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0012fee0.json",
+        "bytes": 280,
+        "sha256": "24df53974a984d0ad051987ab664fba8e3b4ccf48ec7cb5d5cb59a39b10a393e"
+      },
+      "start": "0012FEE0",
+      "end_exclusive": "0012FF64",
+      "span_bytes": 132,
+      "file_offset": 196576,
+      "span_sha256": "425df656a2efd7209cbfd5e974a9bed7207432fc55b59623ce67e8709c1f7490",
+      "metadata_body_bytes": 132,
+      "listed_words": 33,
+      "listed_sequence_sha256": "425df656a2efd7209cbfd5e974a9bed7207432fc55b59623ce67e8709c1f7490",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0013fd60",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0013fd60.json",
+        "bytes": 970,
+        "sha256": "b6086117e16b833113bf78de6edece0d5b26fcdb18ce64fe900dc28016415a02"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0013fd60.json",
+        "bytes": 279,
+        "sha256": "e4ebc198ac7532ecfd0463d2178c08c285c36318298849583011ffb71bc09e05"
+      },
+      "start": "0013FD60",
+      "end_exclusive": "0013FD7C",
+      "span_bytes": 28,
+      "file_offset": 261728,
+      "span_sha256": "a2d9d30822ab2833d2dcc921bc59ece73cf5e0acaa2532902ee84303bd956314",
+      "metadata_body_bytes": 28,
+      "listed_words": 7,
+      "listed_sequence_sha256": "a2d9d30822ab2833d2dcc921bc59ece73cf5e0acaa2532902ee84303bd956314",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0014a180",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a180.json",
+        "bytes": 6289,
+        "sha256": "59f712c79b59e543135f41e1748d855946e9ac35714d7236d9829b4d02ca1c85"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a180.json",
+        "bytes": 280,
+        "sha256": "c022dabba7db12a51bdf721494fbee07141e92dfe2c219d4c0007cfc91c6c6ff"
+      },
+      "start": "0014A180",
+      "end_exclusive": "0014A240",
+      "span_bytes": 192,
+      "file_offset": 303744,
+      "span_sha256": "d1ba01f6ade0045da1d866879cfbb285ea68b1398803c21c664961ed159dbf99",
+      "metadata_body_bytes": 192,
+      "listed_words": 48,
+      "listed_sequence_sha256": "d1ba01f6ade0045da1d866879cfbb285ea68b1398803c21c664961ed159dbf99",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0014a320",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a320.json",
+        "bytes": 6939,
+        "sha256": "52bffa5bd978f7d697fb461b142b16c1a87d41aad61042bb7ef9c16814e23386"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a320.json",
+        "bytes": 280,
+        "sha256": "e147c1aa1cdf0aadb586a322eb0e49c90d414ecb03e4985736fe7f4e02bb0f31"
+      },
+      "start": "0014A320",
+      "end_exclusive": "0014A3F4",
+      "span_bytes": 212,
+      "file_offset": 304160,
+      "span_sha256": "27f2f37ee02c037a74c47b71b6ee766340a4d13d90d166ca3673497b45bee2d0",
+      "metadata_body_bytes": 212,
+      "listed_words": 53,
+      "listed_sequence_sha256": "27f2f37ee02c037a74c47b71b6ee766340a4d13d90d166ca3673497b45bee2d0",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0014a520",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a520.json",
+        "bytes": 5685,
+        "sha256": "6bf35acb1d7684843816457b7e9532abf6b1c6528080e239a457647edbaa2eb3"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a520.json",
+        "bytes": 280,
+        "sha256": "9476eee737948fa5f10c2d5fbb6685b9fc7d9dcb7470bba51415aa694c415a82"
+      },
+      "start": "0014A520",
+      "end_exclusive": "0014A5CC",
+      "span_bytes": 172,
+      "file_offset": 304672,
+      "span_sha256": "ca38801f92f6677ef3808670fbdd2ef5276215b6697039127ebf07be4215c79c",
+      "metadata_body_bytes": 172,
+      "listed_words": 43,
+      "listed_sequence_sha256": "ca38801f92f6677ef3808670fbdd2ef5276215b6697039127ebf07be4215c79c",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0014a5d0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a5d0.json",
+        "bytes": 8686,
+        "sha256": "fe576f81a5791c3303abeab6f33eaed772d871970bb7c17e224ec78106954513"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a5d0.json",
+        "bytes": 280,
+        "sha256": "7d1b4948998328bc7539a4f8a582aef508a0ac17964ec7121f81d78795df62ff"
+      },
+      "start": "0014A5D0",
+      "end_exclusive": "0014A6D8",
+      "span_bytes": 264,
+      "file_offset": 304848,
+      "span_sha256": "da7eabe2db338f67bd631b10b5e7282ee829795cc2112a7cd4de3ed48ad82d7f",
+      "metadata_body_bytes": 264,
+      "listed_words": 66,
+      "listed_sequence_sha256": "da7eabe2db338f67bd631b10b5e7282ee829795cc2112a7cd4de3ed48ad82d7f",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0014a6e0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a6e0.json",
+        "bytes": 5544,
+        "sha256": "8fc1fbcfb3936fccd3c0ddc188805fe6f3e62ff15b33d73022f81df6545fc18d"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a6e0.json",
+        "bytes": 280,
+        "sha256": "5449c9a367f5184ee0caf7e499feabb9ce966e7c2d7ee2744bbddcdf882268a6"
+      },
+      "start": "0014A6E0",
+      "end_exclusive": "0014A788",
+      "span_bytes": 168,
+      "file_offset": 305120,
+      "span_sha256": "370b91e5e385d60b93083b346c38dc17cba58fd022d76aee11a8b0f278627cd6",
+      "metadata_body_bytes": 168,
+      "listed_words": 42,
+      "listed_sequence_sha256": "370b91e5e385d60b93083b346c38dc17cba58fd022d76aee11a8b0f278627cd6",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0014a890",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014a890.json",
+        "bytes": 23449,
+        "sha256": "70d715f3bc06aa948954bc60a67a2024e0c49ae6a01621b92141c15d198bd781"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014a890.json",
+        "bytes": 280,
+        "sha256": "466cf08db9d5f7119e323f25226faca54ee056317c7cf1b3126a61ae801b4a67"
+      },
+      "start": "0014A890",
+      "end_exclusive": "0014AB70",
+      "span_bytes": 736,
+      "file_offset": 305552,
+      "span_sha256": "af4fe1001fcaf0b741bc7cb76c15ec660b629de330edc0b3c9b0967691be6fb9",
+      "metadata_body_bytes": 724,
+      "listed_words": 181,
+      "listed_sequence_sha256": "83b448ad0c8043796d3eb14e0ad014a88aeff625e3f245dc7cc65f41b00e7ca4",
+      "omitted_zero_pcs": [
+        "0014AA04",
+        "0014AAAC",
+        "0014AB1C"
+      ],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0014ab70",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014ab70.json",
+        "bytes": 2026,
+        "sha256": "94296c9b45bda1df0a78c82c15f9f592866963298ac018318be61699e23f38d5"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014ab70.json",
+        "bytes": 279,
+        "sha256": "8a62955f3674cfee4dc1aad5ee2191852ae2e748d68e7f2b1770137d34abffd7"
+      },
+      "start": "0014AB70",
+      "end_exclusive": "0014ABAC",
+      "span_bytes": 60,
+      "file_offset": 306288,
+      "span_sha256": "94091b66c2ec7b783dda861e0b11937f770e7adfba7dddd40d69e0d4eeda8269",
+      "metadata_body_bytes": 60,
+      "listed_words": 15,
+      "listed_sequence_sha256": "94091b66c2ec7b783dda861e0b11937f770e7adfba7dddd40d69e0d4eeda8269",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0014abb0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014abb0.json",
+        "bytes": 10747,
+        "sha256": "66eab161767eb77ba8ae44d9f064cf3f8ea344aca5bfb5839ee2a5f7e8d90aae"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014abb0.json",
+        "bytes": 280,
+        "sha256": "b6f0e9494fae19db715ec56f3f240dc8d83773b481d4b11f75d95d77b3f28a50"
+      },
+      "start": "0014ABB0",
+      "end_exclusive": "0014ACF8",
+      "span_bytes": 328,
+      "file_offset": 306352,
+      "span_sha256": "73518dd24217f2bb832ed23917d9a582d6caa63802496c24a7cdaad5a01a4f72",
+      "metadata_body_bytes": 328,
+      "listed_words": 82,
+      "listed_sequence_sha256": "73518dd24217f2bb832ed23917d9a582d6caa63802496c24a7cdaad5a01a4f72",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0014ad00",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0014ad00.json",
+        "bytes": 10749,
+        "sha256": "9a797f7f9aef32746e29b81aa5473eb9745c10dbcadaa31659b686c229071c5d"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0014ad00.json",
+        "bytes": 280,
+        "sha256": "125859bfca7860762b22b841a9a3cad6bc20409afd8f600d44a0198d17a634b3"
+      },
+      "start": "0014AD00",
+      "end_exclusive": "0014AE48",
+      "span_bytes": 328,
+      "file_offset": 306688,
+      "span_sha256": "bfa1e9aa9826bfa4a5aa21eaf9a17232e3061056f84bbe7e6d3ad71caecf04f8",
+      "metadata_body_bytes": 328,
+      "listed_words": 82,
+      "listed_sequence_sha256": "bfa1e9aa9826bfa4a5aa21eaf9a17232e3061056f84bbe7e6d3ad71caecf04f8",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "00155eb0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_00155eb0.json",
+        "bytes": 4523,
+        "sha256": "6dbc27a1720ed89160d250e9dde74e5f02dd3d1c1ca43f6d7d40aec668aa9f48"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_00155eb0.json",
+        "bytes": 280,
+        "sha256": "0242a165ebef13769b8599bc6c9223c8e77fe88c34efba022fe9fc22a7ade350"
+      },
+      "start": "00155EB0",
+      "end_exclusive": "00155F38",
+      "span_bytes": 136,
+      "file_offset": 352176,
+      "span_sha256": "222d308a5273ee0a9ec771ec34ca8da3845e57d07bf2bfc4a1bbfa3b671223ca",
+      "metadata_body_bytes": 136,
+      "listed_words": 34,
+      "listed_sequence_sha256": "222d308a5273ee0a9ec771ec34ca8da3845e57d07bf2bfc4a1bbfa3b671223ca",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "001817f0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_001817f0.json",
+        "bytes": 1378,
+        "sha256": "58c0ccd94e17b070fbef1e6814fdcd76a667d3b068d74ec16255bc586ba955b7"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_001817f0.json",
+        "bytes": 279,
+        "sha256": "89f7cb9591bc9a97a28fba2d2d18f46cfeca8dd9276ff90850b397dc2c44015e"
+      },
+      "start": "001817F0",
+      "end_exclusive": "00181818",
+      "span_bytes": 40,
+      "file_offset": 530672,
+      "span_sha256": "25c5ff86012c813d5b85f37ec11bbe71dfa48946900d9593c34e481609aa674a",
+      "metadata_body_bytes": 40,
+      "listed_words": 10,
+      "listed_sequence_sha256": "25c5ff86012c813d5b85f37ec11bbe71dfa48946900d9593c34e481609aa674a",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0026dc50",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0026dc50.json",
+        "bytes": 6396,
+        "sha256": "03f6f4686d4fda5a1251cff4571c7bd471bd308cddd3345239c8e5426ad39b46"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0026dc50.json",
+        "bytes": 280,
+        "sha256": "8e3ea3d6227e916a53a0635c8e6ef2292d47c727d12bbdc30e5ce1ebc70bfeb0"
+      },
+      "start": "0026DC50",
+      "end_exclusive": "0026DD14",
+      "span_bytes": 196,
+      "file_offset": 1498448,
+      "span_sha256": "a27b89439d443dfcf9da63c7e92846dbd26e5ceb4d872a105d98c3ba2d1ed48b",
+      "metadata_body_bytes": 196,
+      "listed_words": 49,
+      "listed_sequence_sha256": "a27b89439d443dfcf9da63c7e92846dbd26e5ceb4d872a105d98c3ba2d1ed48b",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "0026de50",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_0026de50.json",
+        "bytes": 5986,
+        "sha256": "36abebf179abdad628b3aab05f654be85221c9f358ca5fec90da0454d0ab1bdb"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_0026de50.json",
+        "bytes": 280,
+        "sha256": "fb3c4f15bdd987ddc25db064ee46c77070f19b96bb11c39c86aafb84679afb25"
+      },
+      "start": "0026DE50",
+      "end_exclusive": "0026DF08",
+      "span_bytes": 184,
+      "file_offset": 1498960,
+      "span_sha256": "2839b1cc87688cbf1e9f65d9ba42a602133d003dea5bf94f2e7f5a6d0c93056d",
+      "metadata_body_bytes": 184,
+      "listed_words": 46,
+      "listed_sequence_sha256": "2839b1cc87688cbf1e9f65d9ba42a602133d003dea5bf94f2e7f5a6d0c93056d",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "002fc1e0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_002fc1e0.json",
+        "bytes": 6719,
+        "sha256": "c9d381e393310c46dc26a0ee310290ee162ce43fb6d751a77932fcb5b468527c"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_002fc1e0.json",
+        "bytes": 280,
+        "sha256": "b2a33a7c3708a57ab2e316ad808e778d00cc035f6fb65e9d7fdcc4cb38447903"
+      },
+      "start": "002FC1E0",
+      "end_exclusive": "002FC2AC",
+      "span_bytes": 204,
+      "file_offset": 2081504,
+      "span_sha256": "599188879fda91c479ffd7c9f4cd35374761b46b8bf590b0ed6cc34b2b9f67ca",
+      "metadata_body_bytes": 204,
+      "listed_words": 51,
+      "listed_sequence_sha256": "599188879fda91c479ffd7c9f4cd35374761b46b8bf590b0ed6cc34b2b9f67ca",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    },
+    {
+      "entry": "002fc2b0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\ins_002fc2b0.json",
+        "bytes": 9824,
+        "sha256": "a15e70f2672975efb9e3b263690837900082c5357a8362f05901dad09f78d86c"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\meta_002fc2b0.json",
+        "bytes": 280,
+        "sha256": "21a0670c6fb9c9c71723ac371a9885c0db11bb00908cbf98d403b63f1f690736"
+      },
+      "start": "002FC2B0",
+      "end_exclusive": "002FC3DC",
+      "span_bytes": 300,
+      "file_offset": 2081712,
+      "span_sha256": "63cdca37e0cbf79cd17eb363b68bc6664ca0df9a40cbd83466d22fbcab7cb6b7",
+      "metadata_body_bytes": 300,
+      "listed_words": 75,
+      "listed_sequence_sha256": "63cdca37e0cbf79cd17eb363b68bc6664ca0df9a40cbd83466d22fbcab7cb6b7",
+      "omitted_zero_pcs": [],
+      "all_original_words_accounted": true
+    }
+  ],
+  "function_count": 17,
+  "listed_words": 917,
+  "supplemental_spans": [
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\149e00-149e40.private.objdump.txt",
+        "bytes": 715,
+        "sha256": "11cd8f337a2c56b7f7fa341fdb9353a6c39df8cd338f345d71b9cfd4e6d5eb6e"
+      },
+      "start": "00149E00",
+      "end_exclusive": "00149E40",
+      "span_bytes": 64,
+      "span_sha256": "1d71409f2076a6118146b47864ee49ce24e32380ca0dfa4a21e6ba00b8868235",
+      "file_offset": 302848,
+      "listed_words": 16,
+      "omitted_zero_pcs": [],
+      "whole_function_boundary_claim": false
+    },
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\14a0c0-14a180.private.objdump.txt",
+        "bytes": 1682,
+        "sha256": "f1d6bb606c70de5636547c48e6dffbf5aed5b1c578825c933b9d8715791aa86c"
+      },
+      "start": "0014A0C0",
+      "end_exclusive": "0014A180",
+      "span_bytes": 192,
+      "span_sha256": "d31aabb85d57abe0363b48d659519bedb8bd379a8705ad3107622416b96da401",
+      "file_offset": 303552,
+      "listed_words": 46,
+      "omitted_zero_pcs": [
+        "0014A108",
+        "0014A10C"
+      ],
+      "whole_function_boundary_claim": false
+    },
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\237af0-237b60.private.objdump.txt",
+        "bytes": 1069,
+        "sha256": "b3d7133126950d71fb130340fdaa275785e38fc1cab2d1369cfb804bbefe4241"
+      },
+      "start": "00237AF0",
+      "end_exclusive": "00237B60",
+      "span_bytes": 112,
+      "span_sha256": "40fb428dc8cb3ac9d143c46a15c6901b5ee0482139369ffcb2055b3da71c8f9f",
+      "file_offset": 1276912,
+      "listed_words": 26,
+      "omitted_zero_pcs": [
+        "00237B28",
+        "00237B2C"
+      ],
+      "whole_function_boundary_claim": false
+    },
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\2384e0-2384f0.private.objdump.txt",
+        "bytes": 250,
+        "sha256": "e910281d11239bee8bb56e3c71c23dbc278caf44d42d5e6415de3863cc0b15f0"
+      },
+      "start": "002384E0",
+      "end_exclusive": "002384F0",
+      "span_bytes": 16,
+      "span_sha256": "d3d8a7c3a5c867cc918969d95b873df963575a82f66e788bcfd043f6961d9e6e",
+      "file_offset": 1279456,
+      "listed_words": 2,
+      "omitted_zero_pcs": [
+        "002384E8",
+        "002384EC"
+      ],
+      "whole_function_boundary_claim": false
+    },
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\238c90-238cc0.private.objdump.txt",
+        "bytes": 565,
+        "sha256": "5279834b0a5daa9f8d1e6c5b93e52a734fdc901681c40cdd61762e1d7b2cbc42"
+      },
+      "start": "00238C90",
+      "end_exclusive": "00238CC0",
+      "span_bytes": 48,
+      "span_sha256": "f873e59efdb91509b42dd398e167d50863204f73b4e148791176f576b664ec69",
+      "file_offset": 1281424,
+      "listed_words": 12,
+      "omitted_zero_pcs": [],
+      "whole_function_boundary_claim": false
+    }
+  ],
+  "direct_transfers": [
+    {
+      "pc": "0014A1D4",
+      "target": "0013BA20",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A1E0",
+      "target": "0013B670",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A1F8",
+      "target": "0013F910",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A200",
+      "target": "0013FD80",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A368",
+      "target": "0013BA20",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A374",
+      "target": "0013B670",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A388",
+      "target": "0013FD60",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A554",
+      "target": "00130D00",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A56C",
+      "target": "0012DAD0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A5A4",
+      "target": "0012FEE0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A614",
+      "target": "00130D00",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A62C",
+      "target": "0012DAD0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A6A8",
+      "target": "0012FEE0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A6F0",
+      "target": "0012ED10",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A714",
+      "target": "0012DDA0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A734",
+      "target": "00216990",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A764",
+      "target": "0012FEE0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A8D0",
+      "target": "001817F0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A8E4",
+      "target": "001817F0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A8F4",
+      "target": "001817F0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A908",
+      "target": "001817F0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A9B4",
+      "target": "00155EB0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014A9F4",
+      "target": "0012FA00",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AA80",
+      "target": "0014AD00",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AA9C",
+      "target": "0014ABB0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AAF0",
+      "target": "0014AD00",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AB0C",
+      "target": "0014ABB0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AB2C",
+      "target": "0014ABB0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AB88",
+      "target": "0014ABB0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AB94",
+      "target": "00130CF0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014ABE0",
+      "target": "0013B670",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014ABE8",
+      "target": "0013FD60",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AC20",
+      "target": "0013B670",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AC28",
+      "target": "0013FD80",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AC58",
+      "target": "002FC2B0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AC88",
+      "target": "0051F6B0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014ACBC",
+      "target": "00216750",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014ACCC",
+      "target": "00216630",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014ACD8",
+      "target": "00216460",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AD34",
+      "target": "0013B670",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AD3C",
+      "target": "0013FD80",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AD70",
+      "target": "0013B670",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AD78",
+      "target": "0013FD60",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014ADA8",
+      "target": "002FC1E0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014ADD8",
+      "target": "0051F780",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AE0C",
+      "target": "00216750",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AE1C",
+      "target": "00216630",
+      "kind": "JAL"
+    },
+    {
+      "pc": "0014AE28",
+      "target": "00216460",
+      "kind": "JAL"
+    },
+    {
+      "pc": "00155ED8",
+      "target": "0026DC50",
+      "kind": "JAL"
+    },
+    {
+      "pc": "00155EE4",
+      "target": "0026DE50",
+      "kind": "JAL"
+    },
+    {
+      "pc": "00155EF8",
+      "target": "0026DC50",
+      "kind": "JAL"
+    },
+    {
+      "pc": "00155F04",
+      "target": "0026DE50",
+      "kind": "JAL"
+    },
+    {
+      "pc": "002FC1EC",
+      "target": "002F90E0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "002FC234",
+      "target": "002FF9D0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "002FC300",
+      "target": "002FF9D0",
+      "kind": "JAL"
+    },
+    {
+      "pc": "002FC380",
+      "target": "002FF9D0",
+      "kind": "JAL"
+    }
+  ],
+  "constants": [
+    {
+      "label": "14A890 initial heading vector",
+      "vaddr": "005A0FA0",
+      "bytes": 12,
+      "file_offset": 4853920,
+      "sha256": "caccb9a8fbd2401135207066c4b53d6e88467839318ea2f1e8bfadf8fef6844e",
+      "words": [
+        "00000000",
+        "00000000",
+        "3F800000"
+      ]
+    },
+    {
+      "label": "wall-rule allocation source descriptor",
+      "vaddr": "005A0F90",
+      "bytes": 16,
+      "file_offset": 4853904,
+      "sha256": "8584d8dfb7f70bb22ffcf97cd75f523e4bee8ddcef09025c9698db51763db635",
+      "words": [
+        "0012D870",
+        "0012D860",
+        "0012D830",
+        "0014AB70"
+      ]
+    }
+  ],
+  "reused_saved_context": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\RESULT.json",
+    "bytes": 41695,
+    "sha256": "424cbf7d1aa06056898b913952d6f4c04cf31477074d1ded1392bed777b3646e"
+  },
+  "reused_MKO_queuekey": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-queuekey02\\MKO_QUEUEKEY_COMMAND_RECEIPT.json",
+    "bytes": 11320,
+    "sha256": "311797313da8deeba560ac194c187c605e9c8d00846bbf5f3e5a85d0133543cf"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\join_visibility_source.py",
+    "bytes": 4201,
+    "sha256": "4c3e2a45c0230588330adf21e35cde0acefd45f1bcaccb90fb7537d1c701eb16"
+  },
+  "original_runs": 0,
+  "canonical_edits": 0
+}

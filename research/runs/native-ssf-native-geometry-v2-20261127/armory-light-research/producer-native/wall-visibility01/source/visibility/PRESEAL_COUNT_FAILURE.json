@@ -1,0 +1,10 @@
+{
+  "status": "RETAINED_AUTHOR_COUNT_ASSERTION_FAILURE",
+  "expected": 46,
+  "actual_original_scanner_command_count": 47,
+  "function": "armory_wall_hider_startup",
+  "first_command_offset": 33560,
+  "last_command_offset": 34444,
+  "body_end_exclusive": 34456,
+  "correction": "Use checked original instruction extents and raw hashes; no source data or parser changed. The authored assertion used an incorrect communicated count."
+}

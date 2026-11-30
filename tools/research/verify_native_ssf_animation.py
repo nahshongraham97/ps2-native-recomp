@@ -151,6 +151,7 @@ def main():
             "test_native_retail_source_raster": ("tests/test_retail_source_raster.cpp", [[]]),
             "test_native_retail_light_producers_gpu": ("tests/test_retail_light_producers_gpu.cpp", [["{original_volume}", "{output}"]]),
             "test_native_retail_directional_light_frame": ("tests/test_retail_directional_light_frame.cpp", [[]]),
+            "test_native_retail_renderer_world": ("tests/test_retail_renderer_world.cpp", [[]]),
         }
         need(family["target"] in allowed and family["fixture"] == allowed[family["target"]][0] and family["argv"] in allowed[family["target"]][1],
              "only inspected animation/GPU fixture argv; all generated fixture files receive D: output")
@@ -163,12 +164,14 @@ def main():
                 "test_native_retail_scene_lighting",
                 "test_native_retail_source_raster",
                 "test_native_retail_light_producers_gpu",
-                "test_native_retail_directional_light_frame"}:
+                "test_native_retail_directional_light_frame",
+                "test_native_retail_renderer_world"}:
             expected_markers = {
                 "test_native_retail_scene_lighting": ("NATIVE_LIGHTING_ASSET_INPUT_READY", "PASS_NATIVE_SCENE_LIGHTING"),
                 "test_native_retail_source_raster": ("SOURCE_RASTER_VECTOR_READY", "native_factory_vectors"),
                 "test_native_retail_light_producers_gpu": ("SOURCE_LIGHT_PRODUCER_INPUT_READY", "PASS_NATIVE_RETAIL_LIGHT_PRODUCERS_GPU"),
                 "test_native_retail_directional_light_frame": ("RETAIL_DIRECTIONAL_FRAME_READY", "RETAIL_DIRECTIONAL_FRAME_PASS"),
+                "test_native_retail_renderer_world": ("SOURCE_SCENE_SUBMISSION_INPUT_READY", "PASS_NATIVE_SOURCE_SCENE_VALUES"),
             }
             need((family["ready_marker"], family["positive_assertion"]) == expected_markers[family["target"]],
                  "only inspected native light/raster marker tuples")

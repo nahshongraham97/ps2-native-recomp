@@ -1,0 +1,28 @@
+{
+  "name": "test_phase5_index_transform-corpus-inapplicable",
+  "argv": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_phase5_index_transform.exe",
+    "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 1,
+  "exit_code": 1,
+  "seconds": 9.752150599990273,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_phase5_index_transform.exe",
+    "sha256": "cb117c4233ed350bac773497db46075289f3f869f37e8403635fa65c216ea04e",
+    "bytes": 97886208
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_phase5_index_transform-corpus-inapplicable.stdout.log",
+    "sha256": "013cef4464f2eb2b450d397d4df82cf114ebb1e0e45f416ab87e27e80b9f629d",
+    "bytes": 8318
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_phase5_index_transform-corpus-inapplicable.stderr.log",
+    "sha256": "730ee0d6299b753accded40a5330d64bc6782653e8d754e884d8cc765bab2230",
+    "bytes": 139
+  },
+  "status": "PASS"
+}

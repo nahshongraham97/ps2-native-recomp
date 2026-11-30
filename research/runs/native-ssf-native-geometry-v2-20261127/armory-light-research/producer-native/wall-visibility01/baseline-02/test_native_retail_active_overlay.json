@@ -1,0 +1,28 @@
+{
+  "name": "test_native_retail_active_overlay",
+  "argv": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_native_retail_active_overlay.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\actual-overlay"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "seconds": 0.05327049999323208,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_native_retail_active_overlay.exe",
+    "sha256": "d78b87a18c94fd96398c3dd7b319db7d137e39a3df1bc344862e63f493e57fb4",
+    "bytes": 1622016
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_native_retail_active_overlay.stdout.log",
+    "sha256": "6151d22c909555dbc77a8f1ec883cbb464e0f56ad070877d79b5f9544e7402ad",
+    "bytes": 36
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_native_retail_active_overlay.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "status": "PASS"
+}

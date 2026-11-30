@@ -1,0 +1,29 @@
+{
+  "name": "test_phase4_aot_equivalence-states",
+  "argv": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_phase4_aot_equivalence.exe",
+    "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\vu1\\vu1_table.cpp"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "seconds": 10.066732799998135,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_phase4_aot_equivalence.exe",
+    "sha256": "18e813496b97b72484acbb97d3682eb93159d6edcec1583756458f2d341e7c11",
+    "bytes": 97872384
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_phase4_aot_equivalence-states.stdout.log",
+    "sha256": "abcd16116f70389b9ef857b4d517cc5ade39211aeb65f358da2772c3aa3ada67",
+    "bytes": 30987
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_phase4_aot_equivalence-states.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "status": "PASS"
+}

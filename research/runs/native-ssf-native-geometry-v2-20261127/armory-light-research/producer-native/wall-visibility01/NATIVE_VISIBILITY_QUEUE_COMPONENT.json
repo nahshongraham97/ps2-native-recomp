@@ -1,0 +1,179 @@
+{
+  "schema": "mkar.native-armory-visibility-queue.component.v1",
+  "status": "PASS_BOUNDED_NATIVE_COMPONENT_ONLY",
+  "starting_fork": "259ba10a674a488f27fd423e2a72f751a03941cd",
+  "starting_parent": "044597159d95dfbb5484efd8ee460544803a965c",
+  "build": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\scene-focused-build-02\\BUILD.json",
+    "bytes": 702999,
+    "sha256": "362e953622aeb97fd867000a87ef95240adad023991953aacfed308b86ec74ac"
+  },
+  "focused": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-03\\RESULT.json",
+    "bytes": 5877,
+    "sha256": "65d99fce4823c70619d0b5d018ed1a694adbee5a40863dc3b0734d74cc921598"
+  },
+  "compiler_flags": [
+    "-O3",
+    "-DNDEBUG",
+    "-std=gnu++20"
+  ],
+  "max_build_jobs": 4,
+  "source_proofs": {
+    "queue/ORIGINAL_WORD_JOIN.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\ORIGINAL_WORD_JOIN.json",
+      "bytes": 5586,
+      "sha256": "dbbd33f6aec646eb417141ed0cfdbaa74af765e7026685e31a690e14a9c80eb6"
+    },
+    "queue/GP_IDENTITY.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\GP_IDENTITY.json",
+      "bytes": 917,
+      "sha256": "2fb1a0cd07ed12c5b9a6946629d51c7d8a8421408421dd226384cf075b03f134"
+    },
+    "queue/VIEW_QUEUE_OBSERVATIONS.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\VIEW_QUEUE_OBSERVATIONS.json",
+      "bytes": 14512,
+      "sha256": "2fceed52aa2ecdcc22d257d2222c59187495b35defa4a86914c3e56b6b829635"
+    },
+    "visibility/VISIBILITY_SOURCE_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\VISIBILITY_SOURCE_CONTRACT.json",
+      "bytes": 9950,
+      "sha256": "936824bcd4e87d612d41eca67ad15c161ff98d96351a081261811dfd5cbf7b81"
+    },
+    "visibility/AXIS_PREDICATE_PROOF.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\AXIS_PREDICATE_PROOF.json",
+      "bytes": 2982,
+      "sha256": "f7cf3a0c904851bec1d2624ca74efdb192d49d94df9cf99ca0b9fd24cbbacd4c"
+    },
+    "invocation/INVOCATION_FINAL_RECEIPT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\INVOCATION_FINAL_RECEIPT.json",
+      "bytes": 4929,
+      "sha256": "1d5c2f944cb7999dccb57a7b9f25fde52a392323a8947babc037caaf21efa799"
+    },
+    "invocation/FX_FIELD_REFERENCE_RECEIPT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\FX_FIELD_REFERENCE_RECEIPT.json",
+      "bytes": 16853,
+      "sha256": "90e07e90fdf092ac463b08f0897e02afd88004475aa989339476fec3913a1688"
+    },
+    "invocation/callback31/CALLBACK31_RECEIPT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\CALLBACK31_RECEIPT.json",
+      "bytes": 9035,
+      "sha256": "72a5ea38b23bde4cddfa29770e372759b02dc573ad3e841558c6c572d235ea49"
+    },
+    "invocation/rocks-boundary/ROCKS_BOUNDARY_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ROCKS_BOUNDARY_CONTRACT.json",
+      "bytes": 16416,
+      "sha256": "1ca79463ccccb3550694b536faf6d880000cc1735941bdf487979cd3413e5fc2"
+    }
+  },
+  "native_behavior": [
+    "Native host ordering by signed int32 key and enqueue index; non45 constant-depth source family only; no guest tree/pool limit.",
+    "B1/B2 strict axis predicate within proved binary32 normal/signed-zero coordinate domain bounded by2^60; not general EE MADD equivalence.",
+    "Same-World weak lifetime tokens with atomic batch validation, allocation rollback, thread/Session/reentry checks and fresh identity on reinsertion.",
+    "Move-only scene borrow retains World/module across display callouts, refuses mutation and explicit destruction, revokes admission immediately on forced retirement and completes deferred storage cleanup on release.",
+    "Renderer retains camera/frame/material/texture/raster owners and caller Scene, validates unknown queue input before begin/clear and checks admission after display callouts."
+  ],
+  "independent_expected_behavior": "Original ELF joins, source payload constants, actual script/caller effects and distinct single-material GPU depth references; tests do not run the original wall task.",
+  "measured": {
+    "world_allocation_failure_cuts": 3,
+    "queue_vectors": 9,
+    "stable_ties": 1024,
+    "axis_vectors": 56,
+    "gpu_checks": 6307,
+    "depth_pixels": 42,
+    "spec_changed_pixels": 42,
+    "main_frames": 12,
+    "direct_queue_frames": 1,
+    "first_draw_depth_snapshots": 2,
+    "original_world_assertion_lines_preserved": 39
+  },
+  "source_draw_policy": "Diagnostic placement, explicit source key/visibility ingress and source-derived pure axis predicate; not full retail visibility/FX/task admission.",
+  "graphics": "Hidden-window hardware OpenGL on AMD Radeon RX6800XT; diagnostic depth/color readbacks, not acceptance frames.",
+  "frames": "12 NativeMain frames plus1 direct queue frame; two draw-prefix readbacks are not additional frames.",
+  "audio": "NONE; no endpoint opened; not audio verification",
+  "original_game_runs": 0,
+  "falsification": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\falsifier-02\\RESULT.json",
+    "bytes": 17392110,
+    "sha256": "6f80d634cacb5db0c63afff6d082b82491fccf8406528c53ad84e7e783916ba7"
+  },
+  "source_plants": 32,
+  "positive_controls": 5,
+  "earlier_failure": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\falsifier-01\\RESULT.json",
+    "bytes": 17392093,
+    "sha256": "f97afc73c325d43cbbe7f4bae29395689d9846df17a4368f7cc9564b13686ad7"
+  },
+  "expected_assertion_correction": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\FALSIFIER_ASSERTION_ORDER_CORRECTION.json",
+    "bytes": 656,
+    "sha256": "77d19fb9b8089466e2952a8efa99ba2a6d4cd3d27c2a3a36d49c8bb8db090e78"
+  },
+  "baseline": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\RESULT.json",
+    "bytes": 95061,
+    "sha256": "869976e00f50fdd36fbf271d4c67e6b1c1aadd086785e796580f91ecfb8aacef"
+  },
+  "component_clients": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\all-02\\RESULT.json",
+    "bytes": 13139,
+    "sha256": "d0959baf21a2809e0aedea8b8210f26a5cfa85d7eedf5f6317b2503fe96500d4"
+  },
+  "headless": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\headless-02\\RESULT.json",
+    "bytes": 1833,
+    "sha256": "427b9c2ada50a2a1e27a1200aa4ce7a447cf71bae85d4c1fc9b0acd81941bafc"
+  },
+  "negative": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\negative-02\\RESULT.json",
+    "bytes": 2002,
+    "sha256": "241ff63d3373ba455bbdf28c8e14b6f08f439410f158eb7136e899affbbe946b"
+  },
+  "earlier_plants": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\validation-01\\RESULT.json",
+    "bytes": 4250,
+    "sha256": "9d66b54860b6d409b88863e0c53312948940bd1cb6628adb02301f502f450817"
+  },
+  "prototypes": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\prototype-refresh-02\\VERIFICATION.json",
+    "bytes": 126841,
+    "sha256": "21ad8fcbf09d731eff1c11c8edbd5776edbe2eeac57c4c03251e55e7f6bc2a1e"
+  },
+  "provenance": {
+    "owner_amendments": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+      "bytes": 51309,
+      "sha256": "3d69ea55c089bb0348cc056cbc4c3755d13da98e4774774999621768f999bfd0"
+    },
+    "source_authority": "Hash-pinned PS2 ELF and Armory MKO/SSF original inputs; Xbox is read-only reference, no Xbox algorithm adopted.",
+    "A1_A8": "Inherited owner amendments remain in force: independent dependencies, evidence-based ownership, no invented class names, pinned private inputs, bounded counts, separate tier accounting, pending owner decisions and preserved additive launcher provenance. This component does not alter any admission rule.",
+    "matching": "No new compiler byte matches claimed; disassembly/caller/data contracts used for these native GPU/ownership boundaries. Prior producer matches remain historical evidence."
+  },
+  "intentional_native_divergences": [
+    "Host containers replace source queue nodes and fixed250-item pool; ordering retained within proved non45 family.",
+    "Explicit numeric-domain/unknown-key/missing-input refusal replaces unsupported guesses; no fallback.",
+    "Allocation, lifetime, reentry and Session guards fail closed before publishing partial state.",
+    "Render visibility boolean represents render eligibility only; not full source show setter atomic flag/collision semantics."
+  ],
+  "not_verified": [
+    "Actual source wall task scheduling, all six rules, camera/follow provider ingress, live wall FX handles4007/18007/28007/38007, callback31/ARMORY_ROCKS native effects.",
+    "Key45 depth producer, full source queue/clump traversal and mixed-pass order, inherited source raster.",
+    "General EE arithmetic/trig/VU equivalence, original queue execution comparison (all six saved queues empty).",
+    "Skinned lighting, point lights, ID138, activeUV, whole-function ownership/transformation/differential admission, connected native gameplay/audio."
+  ],
+  "contradictions": [
+    "Prior player-heading/provider wording was unsupported:1817C0 and1817F0 are camera/follow-transform channels; legacy native API naming is not source proof.",
+    "Scene0 initial entry+64 calls ID30 after151DC0 resumes from yield; absence of ordinary direct script call did not imply unreachable.",
+    "Show setter overwrites atomic byte with4; prior OR4 interpretation is withdrawn. The current render-only bool does not admit collision effects.",
+    "The wall script contains47 commands, not46. Serialized zero FX fields do not establish absence; all six snapshots have four live handles.",
+    "Initial GPU pass omitted display-callout mutation; scope fixes and stronger controls supersede it.",
+    "First falsifier expected a later draw-count assertion but unchanged earlier scene-yield check rejected the mutant; original result preserved and plan-only corrected."
+  ],
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236,
+    "delta": 0
+  },
+  "whole_game_acceptance": "OPEN"
+}

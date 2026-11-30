@@ -1,0 +1,2020 @@
+{
+  "schema": "mkar.source-word-join.publication-projection.v1",
+  "status": "AUTHORED_SUMMARY_PROJECTION_NOT_FULL_WORD_EVIDENCE",
+  "private_original_receipt": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\WORD_JOINS.json",
+    "bytes": 61289,
+    "sha256": "e84396757085df4ceabe1a7b6962c62e0ac7d96f55c44474bfe3cf7c8e3e8c78"
+  },
+  "reason": "Strip only embedded raw instruction listing row arrays; semantics, limits, body hashes, PC ranges, delay evidence and counts are preserved.",
+  "removed_listing_arrays": [
+    {
+      "json_path": "$.subsets[0].words_joined",
+      "rows": 14,
+      "row_keys": [
+        "instruction",
+        "pc",
+        "word"
+      ]
+    },
+    {
+      "json_path": "$.subsets[1].words_joined",
+      "rows": 4,
+      "row_keys": [
+        "instruction",
+        "pc",
+        "word"
+      ]
+    },
+    {
+      "json_path": "$.subsets[2].words_joined",
+      "rows": 4,
+      "row_keys": [
+        "instruction",
+        "pc",
+        "word"
+      ]
+    },
+    {
+      "json_path": "$.subsets[3].words_joined",
+      "rows": 12,
+      "row_keys": [
+        "instruction",
+        "pc",
+        "word"
+      ]
+    },
+    {
+      "json_path": "$.subsets[4].words_joined",
+      "rows": 12,
+      "row_keys": [
+        "instruction",
+        "pc",
+        "word"
+      ]
+    },
+    {
+      "json_path": "$.subsets[5].words_joined",
+      "rows": 12,
+      "row_keys": [
+        "instruction",
+        "pc",
+        "word"
+      ]
+    }
+  ],
+  "limits": [
+    "This publication projection is not the private full-word evidence and does not replace its pin.",
+    "Raw Ghidra/objdump listings, decompilation, original ELF/MKO/assets/states remain private.",
+    "Run the authored verifier only with separately available correctly pinned private inputs; do not infer execution or correctness from this file."
+  ],
+  "authored_summary": {
+    "status": "ORIGINAL_WORD_JOINS_COMPLETE_BODIES_WITH_EXPLICIT_SUBSETS",
+    "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "pt_loads": [
+      [
+        1,
+        256,
+        1048576,
+        1048576,
+        5561984,
+        7096448,
+        7,
+        128
+      ],
+      [
+        1,
+        5562240,
+        8145024,
+        8145024,
+        0,
+        1131008,
+        7,
+        128
+      ],
+      [
+        1,
+        5562240,
+        8145024,
+        8145024,
+        0,
+        2097536,
+        7,
+        128
+      ],
+      [
+        1,
+        5562240,
+        8145024,
+        8145024,
+        0,
+        1867392,
+        7,
+        128
+      ],
+      [
+        1,
+        5562240,
+        10242560,
+        10242560,
+        0,
+        0,
+        6,
+        16
+      ]
+    ],
+    "bodies": [
+      {
+        "entry": "00149450",
+        "start": "00149450",
+        "end_exclusive": "001497ec",
+        "listed_words": 231,
+        "span_sha256": "0866ebd1203a6e953d68859029aa05e6b1ee1d4f61a7aa92c79c5566255ef23a",
+        "listing_sha256": "cfcf4d98c43a1b237cba88c7cf9b73082e7036525a744eb51b9b034ecb0ea2a8",
+        "metadata_sha256": "d4d69e7bdfd019d01f0690756d9b97c7b11d027f62444fefe47b4cd5f374b2d5",
+        "gaps": [],
+        "delays": [
+          {
+            "pc": "00149468",
+            "delay_pc": "0014946c",
+            "delay_listed": true,
+            "original_hex": "0000b4e7"
+          },
+          {
+            "pc": "0014948c",
+            "delay_pc": "00149490",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "0014949c",
+            "delay_pc": "001494a0",
+            "delay_listed": true,
+            "original_hex": "4000bfdf"
+          },
+          {
+            "pc": "001494ac",
+            "delay_pc": "001494b0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001494d4",
+            "delay_pc": "001494d8",
+            "delay_listed": true,
+            "original_hex": "6400858c"
+          },
+          {
+            "pc": "0014950c",
+            "delay_pc": "00149510",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00149514",
+            "delay_pc": "00149518",
+            "delay_listed": true,
+            "original_hex": "2c9f8527"
+          },
+          {
+            "pc": "0014951c",
+            "delay_pc": "00149520",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00149530",
+            "delay_pc": "00149534",
+            "delay_listed": true,
+            "original_hex": "300040ac"
+          },
+          {
+            "pc": "00149544",
+            "delay_pc": "00149548",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0014954c",
+            "delay_pc": "00149550",
+            "delay_listed": true,
+            "original_hex": "109f8527"
+          },
+          {
+            "pc": "00149560",
+            "delay_pc": "00149564",
+            "delay_listed": true,
+            "original_hex": "249f8427"
+          },
+          {
+            "pc": "00149568",
+            "delay_pc": "0014956c",
+            "delay_listed": true,
+            "original_hex": "249f8527"
+          },
+          {
+            "pc": "00149570",
+            "delay_pc": "00149574",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00149578",
+            "delay_pc": "0014957c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0014958c",
+            "delay_pc": "00149590",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001495a0",
+            "delay_pc": "001495a4",
+            "delay_listed": true,
+            "original_hex": "300043ac"
+          },
+          {
+            "pc": "001495c4",
+            "delay_pc": "001495c8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001495d4",
+            "delay_pc": "001495d8",
+            "delay_listed": true,
+            "original_hex": "58004424"
+          },
+          {
+            "pc": "001495f4",
+            "delay_pc": "001495f8",
+            "delay_listed": true,
+            "original_hex": "000094c4"
+          },
+          {
+            "pc": "00149604",
+            "delay_pc": "00149608",
+            "delay_listed": true,
+            "original_hex": "06a30046"
+          },
+          {
+            "pc": "00149618",
+            "delay_pc": "0014961c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0014962c",
+            "delay_pc": "00149630",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00149640",
+            "delay_pc": "00149644",
+            "delay_listed": true,
+            "original_hex": "2d200000"
+          },
+          {
+            "pc": "00149650",
+            "delay_pc": "00149654",
+            "delay_listed": true,
+            "original_hex": "2d200000"
+          },
+          {
+            "pc": "00149658",
+            "delay_pc": "0014965c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00149664",
+            "delay_pc": "00149668",
+            "delay_listed": true,
+            "original_hex": "06a30046"
+          },
+          {
+            "pc": "00149678",
+            "delay_pc": "0014967c",
+            "delay_listed": true,
+            "original_hex": "06a30046"
+          },
+          {
+            "pc": "0014968c",
+            "delay_pc": "00149690",
+            "delay_listed": true,
+            "original_hex": "2d200000"
+          },
+          {
+            "pc": "0014969c",
+            "delay_pc": "001496a0",
+            "delay_listed": true,
+            "original_hex": "2d200000"
+          },
+          {
+            "pc": "001496a4",
+            "delay_pc": "001496a8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001496b0",
+            "delay_pc": "001496b4",
+            "delay_listed": true,
+            "original_hex": "06a30046"
+          },
+          {
+            "pc": "001496bc",
+            "delay_pc": "001496c0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001496d0",
+            "delay_pc": "001496d4",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001496dc",
+            "delay_pc": "001496e0",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "001496e8",
+            "delay_pc": "001496ec",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "001496f4",
+            "delay_pc": "001496f8",
+            "delay_listed": true,
+            "original_hex": "9c0050ac"
+          },
+          {
+            "pc": "00149704",
+            "delay_pc": "00149708",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00149724",
+            "delay_pc": "00149728",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0014972c",
+            "delay_pc": "00149730",
+            "delay_listed": true,
+            "original_hex": "08000426"
+          },
+          {
+            "pc": "00149740",
+            "delay_pc": "00149744",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0014974c",
+            "delay_pc": "00149750",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "00149758",
+            "delay_pc": "0014975c",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "00149760",
+            "delay_pc": "00149764",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00149788",
+            "delay_pc": "0014978c",
+            "delay_listed": true,
+            "original_hex": "1ca791af"
+          },
+          {
+            "pc": "001497ac",
+            "delay_pc": "001497b0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001497b8",
+            "delay_pc": "001497bc",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001497c8",
+            "delay_pc": "001497cc",
+            "delay_listed": true,
+            "original_hex": "2d204002"
+          },
+          {
+            "pc": "001497e4",
+            "delay_pc": "001497e8",
+            "delay_listed": true,
+            "original_hex": "5000bd27"
+          }
+        ]
+      },
+      {
+        "entry": "00151c50",
+        "start": "00151c50",
+        "end_exclusive": "00151db4",
+        "listed_words": 89,
+        "span_sha256": "9ed1f5caebaf613840afa1c3318b6d0154a5153a6a43ca53afedd759442669e6",
+        "listing_sha256": "3ed6bc95921d77334cfa7735f6c369479f2b20f84dc6e4c4536fdbbcbf680b3c",
+        "metadata_sha256": "e500a165062cae2b89237df015fc9b57f78a1ab8fc0ef9cbefed5c15929c20d3",
+        "gaps": [],
+        "delays": [
+          {
+            "pc": "00151c60",
+            "delay_pc": "00151c64",
+            "delay_listed": true,
+            "original_hex": "0000b07f"
+          },
+          {
+            "pc": "00151c6c",
+            "delay_pc": "00151c70",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151c78",
+            "delay_pc": "00151c7c",
+            "delay_listed": true,
+            "original_hex": "0200023c"
+          },
+          {
+            "pc": "00151c84",
+            "delay_pc": "00151c88",
+            "delay_listed": true,
+            "original_hex": "0600023c"
+          },
+          {
+            "pc": "00151c90",
+            "delay_pc": "00151c94",
+            "delay_listed": true,
+            "original_hex": "1500023c"
+          },
+          {
+            "pc": "00151c98",
+            "delay_pc": "00151c9c",
+            "delay_listed": true,
+            "original_hex": "16000224"
+          },
+          {
+            "pc": "00151ca0",
+            "delay_pc": "00151ca4",
+            "delay_listed": true,
+            "original_hex": "d7005034"
+          },
+          {
+            "pc": "00151ca8",
+            "delay_pc": "00151cac",
+            "delay_listed": true,
+            "original_hex": "3c005034"
+          },
+          {
+            "pc": "00151cb0",
+            "delay_pc": "00151cb4",
+            "delay_listed": true,
+            "original_hex": "29005034"
+          },
+          {
+            "pc": "00151cb8",
+            "delay_pc": "00151cbc",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151cc0",
+            "delay_pc": "00151cc4",
+            "delay_listed": true,
+            "original_hex": "2200023c"
+          },
+          {
+            "pc": "00151ccc",
+            "delay_pc": "00151cd0",
+            "delay_listed": true,
+            "original_hex": "29005034"
+          },
+          {
+            "pc": "00151cd4",
+            "delay_pc": "00151cd8",
+            "delay_listed": true,
+            "original_hex": "29005034"
+          },
+          {
+            "pc": "00151cdc",
+            "delay_pc": "00151ce0",
+            "delay_listed": true,
+            "original_hex": "0e00023c"
+          },
+          {
+            "pc": "00151ce8",
+            "delay_pc": "00151cec",
+            "delay_listed": true,
+            "original_hex": "1000023c"
+          },
+          {
+            "pc": "00151cf4",
+            "delay_pc": "00151cf8",
+            "delay_listed": true,
+            "original_hex": "1100023c"
+          },
+          {
+            "pc": "00151cfc",
+            "delay_pc": "00151d00",
+            "delay_listed": true,
+            "original_hex": "0200023c"
+          },
+          {
+            "pc": "00151d04",
+            "delay_pc": "00151d08",
+            "delay_listed": true,
+            "original_hex": "35005034"
+          },
+          {
+            "pc": "00151d0c",
+            "delay_pc": "00151d10",
+            "delay_listed": true,
+            "original_hex": "31005034"
+          },
+          {
+            "pc": "00151d14",
+            "delay_pc": "00151d18",
+            "delay_listed": true,
+            "original_hex": "2c005034"
+          },
+          {
+            "pc": "00151d38",
+            "delay_pc": "00151d3c",
+            "delay_listed": true,
+            "original_hex": "0000448c"
+          },
+          {
+            "pc": "00151d58",
+            "delay_pc": "00151d5c",
+            "delay_listed": true,
+            "original_hex": "01000724"
+          },
+          {
+            "pc": "00151d68",
+            "delay_pc": "00151d6c",
+            "delay_listed": true,
+            "original_hex": "a00062ac"
+          },
+          {
+            "pc": "00151d74",
+            "delay_pc": "00151d78",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "00151d84",
+            "delay_pc": "00151d88",
+            "delay_listed": true,
+            "original_hex": "6400858c"
+          },
+          {
+            "pc": "00151dac",
+            "delay_pc": "00151db0",
+            "delay_listed": true,
+            "original_hex": "3000bd27"
+          }
+        ]
+      },
+      {
+        "entry": "00151dc0",
+        "start": "00151dc0",
+        "end_exclusive": "00152550",
+        "listed_words": 484,
+        "span_sha256": "efd91079cffcfe8a98b75ac0fca0ac65512d740143057fd3db838bcde03093d9",
+        "listing_sha256": "0e6db2a73d42efa0d8262d5015545019540e9c9c35f918fd14059142b1b927c4",
+        "metadata_sha256": "0f1d969f62bd11c83b3958d5eef8298fe9e011a156698854f646bbdc1615087e",
+        "gaps": [],
+        "delays": [
+          {
+            "pc": "00151de0",
+            "delay_pc": "00151de4",
+            "delay_listed": true,
+            "original_hex": "2d988000"
+          },
+          {
+            "pc": "00151de8",
+            "delay_pc": "00151dec",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151df4",
+            "delay_pc": "00151df8",
+            "delay_listed": true,
+            "original_hex": "803f023c"
+          },
+          {
+            "pc": "00151e00",
+            "delay_pc": "00151e04",
+            "delay_listed": true,
+            "original_hex": "2d100000"
+          },
+          {
+            "pc": "00151e0c",
+            "delay_pc": "00151e10",
+            "delay_listed": true,
+            "original_hex": "05007326"
+          },
+          {
+            "pc": "00151e18",
+            "delay_pc": "00151e1c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151e28",
+            "delay_pc": "00151e2c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151e30",
+            "delay_pc": "00151e34",
+            "delay_listed": true,
+            "original_hex": "2d206002"
+          },
+          {
+            "pc": "00151e6c",
+            "delay_pc": "00151e70",
+            "delay_listed": true,
+            "original_hex": "489f80af"
+          },
+          {
+            "pc": "00151e7c",
+            "delay_pc": "00151e80",
+            "delay_listed": true,
+            "original_hex": "2d206002"
+          },
+          {
+            "pc": "00151e84",
+            "delay_pc": "00151e88",
+            "delay_listed": true,
+            "original_hex": "01000224"
+          },
+          {
+            "pc": "00151e90",
+            "delay_pc": "00151e94",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151e9c",
+            "delay_pc": "00151ea0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151ea4",
+            "delay_pc": "00151ea8",
+            "delay_listed": true,
+            "original_hex": "2d100000"
+          },
+          {
+            "pc": "00151eb4",
+            "delay_pc": "00151eb8",
+            "delay_listed": true,
+            "original_hex": "0000508c"
+          },
+          {
+            "pc": "00151ebc",
+            "delay_pc": "00151ec0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151ecc",
+            "delay_pc": "00151ed0",
+            "delay_listed": true,
+            "original_hex": "b49d838f"
+          },
+          {
+            "pc": "00151ee0",
+            "delay_pc": "00151ee4",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151eec",
+            "delay_pc": "00151ef0",
+            "delay_listed": true,
+            "original_hex": "c4fc448c"
+          },
+          {
+            "pc": "00151efc",
+            "delay_pc": "00151f00",
+            "delay_listed": true,
+            "original_hex": "2d280002"
+          },
+          {
+            "pc": "00151f08",
+            "delay_pc": "00151f0c",
+            "delay_listed": true,
+            "original_hex": "17000224"
+          },
+          {
+            "pc": "00151f18",
+            "delay_pc": "00151f1c",
+            "delay_listed": true,
+            "original_hex": "01000624"
+          },
+          {
+            "pc": "00151f20",
+            "delay_pc": "00151f24",
+            "delay_listed": true,
+            "original_hex": "2d204002"
+          },
+          {
+            "pc": "00151f28",
+            "delay_pc": "00151f2c",
+            "delay_listed": true,
+            "original_hex": "07000224"
+          },
+          {
+            "pc": "00151f30",
+            "delay_pc": "00151f34",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151f38",
+            "delay_pc": "00151f3c",
+            "delay_listed": true,
+            "original_hex": "2d280002"
+          },
+          {
+            "pc": "00151f48",
+            "delay_pc": "00151f4c",
+            "delay_listed": true,
+            "original_hex": "788da524"
+          },
+          {
+            "pc": "00151f50",
+            "delay_pc": "00151f54",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151f68",
+            "delay_pc": "00151f6c",
+            "delay_listed": true,
+            "original_hex": "01000624"
+          },
+          {
+            "pc": "00151f70",
+            "delay_pc": "00151f74",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151f78",
+            "delay_pc": "00151f7c",
+            "delay_listed": true,
+            "original_hex": "2d280002"
+          },
+          {
+            "pc": "00151f80",
+            "delay_pc": "00151f84",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151f8c",
+            "delay_pc": "00151f90",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151fa0",
+            "delay_pc": "00151fa4",
+            "delay_listed": true,
+            "original_hex": "0800508c"
+          },
+          {
+            "pc": "00151fc0",
+            "delay_pc": "00151fc4",
+            "delay_listed": true,
+            "original_hex": "01000624"
+          },
+          {
+            "pc": "00151fcc",
+            "delay_pc": "00151fd0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00151fec",
+            "delay_pc": "00151ff0",
+            "delay_listed": true,
+            "original_hex": "0000448c"
+          },
+          {
+            "pc": "00152000",
+            "delay_pc": "00152004",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152008",
+            "delay_pc": "0015200c",
+            "delay_listed": true,
+            "original_hex": "109f8427"
+          },
+          {
+            "pc": "00152010",
+            "delay_pc": "00152014",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152024",
+            "delay_pc": "00152028",
+            "delay_listed": true,
+            "original_hex": "109f8527"
+          },
+          {
+            "pc": "00152038",
+            "delay_pc": "0015203c",
+            "delay_listed": true,
+            "original_hex": "649e828f"
+          },
+          {
+            "pc": "00152040",
+            "delay_pc": "00152044",
+            "delay_listed": true,
+            "original_hex": "249f8427"
+          },
+          {
+            "pc": "00152048",
+            "delay_pc": "0015204c",
+            "delay_listed": true,
+            "original_hex": "b49d838f"
+          },
+          {
+            "pc": "0015205c",
+            "delay_pc": "00152060",
+            "delay_listed": true,
+            "original_hex": "249f8527"
+          },
+          {
+            "pc": "0015206c",
+            "delay_pc": "00152070",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152074",
+            "delay_pc": "00152078",
+            "delay_listed": true,
+            "original_hex": "289f8427"
+          },
+          {
+            "pc": "0015207c",
+            "delay_pc": "00152080",
+            "delay_listed": true,
+            "original_hex": "209f8427"
+          },
+          {
+            "pc": "00152090",
+            "delay_pc": "00152094",
+            "delay_listed": true,
+            "original_hex": "289f8527"
+          },
+          {
+            "pc": "0015209c",
+            "delay_pc": "001520a0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001520a4",
+            "delay_pc": "001520a8",
+            "delay_listed": true,
+            "original_hex": "189f8427"
+          },
+          {
+            "pc": "001520b8",
+            "delay_pc": "001520bc",
+            "delay_listed": true,
+            "original_hex": "209f8527"
+          },
+          {
+            "pc": "001520c4",
+            "delay_pc": "001520c8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001520cc",
+            "delay_pc": "001520d0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001520e0",
+            "delay_pc": "001520e4",
+            "delay_listed": true,
+            "original_hex": "189f8527"
+          },
+          {
+            "pc": "001520fc",
+            "delay_pc": "00152100",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152104",
+            "delay_pc": "00152108",
+            "delay_listed": true,
+            "original_hex": "4b000424"
+          },
+          {
+            "pc": "00152120",
+            "delay_pc": "00152124",
+            "delay_listed": true,
+            "original_hex": "01000824"
+          },
+          {
+            "pc": "0015212c",
+            "delay_pc": "00152130",
+            "delay_listed": true,
+            "original_hex": "ac0062ac"
+          },
+          {
+            "pc": "0015213c",
+            "delay_pc": "00152140",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152148",
+            "delay_pc": "0015214c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152150",
+            "delay_pc": "00152154",
+            "delay_listed": true,
+            "original_hex": "2d286002"
+          },
+          {
+            "pc": "00152158",
+            "delay_pc": "0015215c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0015216c",
+            "delay_pc": "00152170",
+            "delay_listed": true,
+            "original_hex": "8c000624"
+          },
+          {
+            "pc": "00152174",
+            "delay_pc": "00152178",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152188",
+            "delay_pc": "0015218c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152190",
+            "delay_pc": "00152194",
+            "delay_listed": true,
+            "original_hex": "2c9f8527"
+          },
+          {
+            "pc": "00152198",
+            "delay_pc": "0015219c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001521b4",
+            "delay_pc": "001521b8",
+            "delay_listed": true,
+            "original_hex": "2d100000"
+          },
+          {
+            "pc": "001521bc",
+            "delay_pc": "001521c0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001521d0",
+            "delay_pc": "001521d4",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001521e4",
+            "delay_pc": "001521e8",
+            "delay_listed": true,
+            "original_hex": "300043ac"
+          },
+          {
+            "pc": "00152214",
+            "delay_pc": "00152218",
+            "delay_listed": true,
+            "original_hex": "01080046"
+          },
+          {
+            "pc": "00152224",
+            "delay_pc": "00152228",
+            "delay_listed": true,
+            "original_hex": "ff008430"
+          },
+          {
+            "pc": "00152258",
+            "delay_pc": "0015225c",
+            "delay_listed": true,
+            "original_hex": "01080046"
+          },
+          {
+            "pc": "00152268",
+            "delay_pc": "0015226c",
+            "delay_listed": true,
+            "original_hex": "ff00a530"
+          },
+          {
+            "pc": "0015229c",
+            "delay_pc": "001522a0",
+            "delay_listed": true,
+            "original_hex": "01080046"
+          },
+          {
+            "pc": "001522ac",
+            "delay_pc": "001522b0",
+            "delay_listed": true,
+            "original_hex": "ff00c630"
+          },
+          {
+            "pc": "001522e0",
+            "delay_pc": "001522e4",
+            "delay_listed": true,
+            "original_hex": "01080046"
+          },
+          {
+            "pc": "001522f0",
+            "delay_pc": "001522f4",
+            "delay_listed": true,
+            "original_hex": "ff00e730"
+          },
+          {
+            "pc": "00152310",
+            "delay_pc": "00152314",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0015232c",
+            "delay_pc": "00152330",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152338",
+            "delay_pc": "0015233c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152348",
+            "delay_pc": "0015234c",
+            "delay_listed": true,
+            "original_hex": "2d380000"
+          },
+          {
+            "pc": "00152360",
+            "delay_pc": "00152364",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152370",
+            "delay_pc": "00152374",
+            "delay_listed": true,
+            "original_hex": "2c004524"
+          },
+          {
+            "pc": "00152380",
+            "delay_pc": "00152384",
+            "delay_listed": true,
+            "original_hex": "001c8424"
+          },
+          {
+            "pc": "00152390",
+            "delay_pc": "00152394",
+            "delay_listed": true,
+            "original_hex": "001c8424"
+          },
+          {
+            "pc": "001523a0",
+            "delay_pc": "001523a4",
+            "delay_listed": true,
+            "original_hex": "001c8424"
+          },
+          {
+            "pc": "001523b0",
+            "delay_pc": "001523b4",
+            "delay_listed": true,
+            "original_hex": "001c8424"
+          },
+          {
+            "pc": "001523c8",
+            "delay_pc": "001523cc",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001523d8",
+            "delay_pc": "001523dc",
+            "delay_listed": true,
+            "original_hex": "58004424"
+          },
+          {
+            "pc": "001523ec",
+            "delay_pc": "001523f0",
+            "delay_listed": true,
+            "original_hex": "68a780e7"
+          },
+          {
+            "pc": "001523fc",
+            "delay_pc": "00152400",
+            "delay_listed": true,
+            "original_hex": "2d800000"
+          },
+          {
+            "pc": "00152408",
+            "delay_pc": "0015240c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152414",
+            "delay_pc": "00152418",
+            "delay_listed": true,
+            "original_hex": "8c00448c"
+          },
+          {
+            "pc": "00152420",
+            "delay_pc": "00152424",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152428",
+            "delay_pc": "0015242c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152430",
+            "delay_pc": "00152434",
+            "delay_listed": true,
+            "original_hex": "2d200002"
+          },
+          {
+            "pc": "0015243c",
+            "delay_pc": "00152440",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152450",
+            "delay_pc": "00152454",
+            "delay_listed": true,
+            "original_hex": "2d202002"
+          },
+          {
+            "pc": "00152464",
+            "delay_pc": "00152468",
+            "delay_listed": true,
+            "original_hex": "2d202002"
+          },
+          {
+            "pc": "00152470",
+            "delay_pc": "00152474",
+            "delay_listed": true,
+            "original_hex": "01001026"
+          },
+          {
+            "pc": "0015247c",
+            "delay_pc": "00152480",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152490",
+            "delay_pc": "00152494",
+            "delay_listed": true,
+            "original_hex": "940053ac"
+          },
+          {
+            "pc": "001524a4",
+            "delay_pc": "001524a8",
+            "delay_listed": true,
+            "original_hex": "00040624"
+          },
+          {
+            "pc": "001524c4",
+            "delay_pc": "001524c8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "001524d0",
+            "delay_pc": "001524d4",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "001524dc",
+            "delay_pc": "001524e0",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "001524e4",
+            "delay_pc": "001524e8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00152500",
+            "delay_pc": "00152504",
+            "delay_listed": true,
+            "original_hex": "01000224"
+          },
+          {
+            "pc": "0015250c",
+            "delay_pc": "00152510",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "00152518",
+            "delay_pc": "0015251c",
+            "delay_listed": true,
+            "original_hex": "a000448c"
+          },
+          {
+            "pc": "00152548",
+            "delay_pc": "0015254c",
+            "delay_listed": true,
+            "original_hex": "5000bd27"
+          }
+        ]
+      },
+      {
+        "entry": "001765a0",
+        "start": "001765a0",
+        "end_exclusive": "001765b8",
+        "listed_words": 6,
+        "span_sha256": "da84807b4b25f24f62317869158be36e8bc8dc0f34fafcb027ec97cca651f1e9",
+        "listing_sha256": "8bcddae4920c68b552fa46a453bea445e46648bd5333dffb9a043b6dacb24242",
+        "metadata_sha256": "253b5f0d9d530728e6e88cbc17e54bd2dfd4c2841c8a75634b0efb9cb69d6650",
+        "gaps": [],
+        "delays": [
+          {
+            "pc": "001765b0",
+            "delay_pc": "001765b4",
+            "delay_listed": true,
+            "original_hex": "78a180af"
+          }
+        ]
+      },
+      {
+        "entry": "0019dc80",
+        "start": "0019dc80",
+        "end_exclusive": "0019dd14",
+        "listed_words": 37,
+        "span_sha256": "83b84f9c26824493cc0e6fb4f906cec1ea4b19da9f8b1b89a76e043cf9efcc2d",
+        "listing_sha256": "0a64bc0c45880c810c315f0e7d6fadd626d41cfeacfb0ded354e25976255ec5a",
+        "metadata_sha256": "d487bb3c7a74851baea07f5ebfc5b35fa0b66c86d33b2e8ba6fb95d01800fbe4",
+        "gaps": [],
+        "delays": [
+          {
+            "pc": "0019dcac",
+            "delay_pc": "0019dcb0",
+            "delay_listed": true,
+            "original_hex": "2d808000"
+          },
+          {
+            "pc": "0019dcb8",
+            "delay_pc": "0019dcbc",
+            "delay_listed": true,
+            "original_hex": "9400448c"
+          },
+          {
+            "pc": "0019dcc4",
+            "delay_pc": "0019dcc8",
+            "delay_listed": true,
+            "original_hex": "2000bfdf"
+          },
+          {
+            "pc": "0019dcd4",
+            "delay_pc": "0019dcd8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0019dcdc",
+            "delay_pc": "0019dce0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0019dcf8",
+            "delay_pc": "0019dcfc",
+            "delay_listed": true,
+            "original_hex": "38f1c624"
+          },
+          {
+            "pc": "0019dd0c",
+            "delay_pc": "0019dd10",
+            "delay_listed": true,
+            "original_hex": "3000bd27"
+          }
+        ]
+      },
+      {
+        "entry": "00216460",
+        "start": "00216460",
+        "end_exclusive": "00216624",
+        "listed_words": 113,
+        "span_sha256": "2d2f38872f5240d10cff05723b6de718c2d114796912e2c86d2494e631f31d0d",
+        "listing_sha256": "7cb2cf48b18a75dd5c38beb626ad831f92d2eb185fa8c762e88795731aa1d098",
+        "metadata_sha256": "3fe075be0db3dbb42684e80c245fb9ed07cb727804bea0c85145a3c604ba4f52",
+        "gaps": [],
+        "delays": [
+          {
+            "pc": "00216470",
+            "delay_pc": "00216474",
+            "delay_listed": true,
+            "original_hex": "2d808000"
+          },
+          {
+            "pc": "0021648c",
+            "delay_pc": "00216490",
+            "delay_listed": true,
+            "original_hex": "280060ac"
+          },
+          {
+            "pc": "002164b4",
+            "delay_pc": "002164b8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00216524",
+            "delay_pc": "00216528",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00216538",
+            "delay_pc": "0021653c",
+            "delay_listed": true,
+            "original_hex": "1800e624"
+          },
+          {
+            "pc": "0021654c",
+            "delay_pc": "00216550",
+            "delay_listed": true,
+            "original_hex": "ac01e4ac"
+          },
+          {
+            "pc": "00216558",
+            "delay_pc": "0021655c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00216568",
+            "delay_pc": "0021656c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "002165cc",
+            "delay_pc": "002165d0",
+            "delay_listed": true,
+            "original_hex": "180062ac"
+          },
+          {
+            "pc": "002165e4",
+            "delay_pc": "002165e8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0021661c",
+            "delay_pc": "00216620",
+            "delay_listed": true,
+            "original_hex": "2000bd27"
+          }
+        ]
+      },
+      {
+        "entry": "00216630",
+        "start": "00216630",
+        "end_exclusive": "00216748",
+        "listed_words": 67,
+        "span_sha256": "5ec3a917214482bd233473f150127b62f5d4d534327c96dbf0b771654969eea3",
+        "listing_sha256": "b96bdba35100612d4a22e75f8c69206ae8b6e6984f33bb499bc944f734b725ad",
+        "metadata_sha256": "9fe008af05b21e81bf299a03ca98ab7a4633d43e8422698b1805a080f9d72d0f",
+        "gaps": [
+          {
+            "pc": "00216670",
+            "original_hex": "0800b1ac"
+          },
+          {
+            "pc": "002166a8",
+            "original_hex": "7c00258e"
+          },
+          {
+            "pc": "002166d4",
+            "original_hex": "2d200000"
+          }
+        ],
+        "delays": [
+          {
+            "pc": "00216648",
+            "delay_pc": "0021664c",
+            "delay_listed": true,
+            "original_hex": "2d888000"
+          },
+          {
+            "pc": "00216658",
+            "delay_pc": "0021665c",
+            "delay_listed": true,
+            "original_hex": "2000bfdf"
+          },
+          {
+            "pc": "00216660",
+            "delay_pc": "00216664",
+            "delay_listed": true,
+            "original_hex": "0800b1ac"
+          },
+          {
+            "pc": "00216668",
+            "delay_pc": "0021666c",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0021668c",
+            "delay_pc": "00216690",
+            "delay_listed": true,
+            "original_hex": "2d200000"
+          },
+          {
+            "pc": "00216694",
+            "delay_pc": "00216698",
+            "delay_listed": true,
+            "original_hex": "7c00258e"
+          },
+          {
+            "pc": "002166a0",
+            "delay_pc": "002166a4",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "002166bc",
+            "delay_pc": "002166c0",
+            "delay_listed": true,
+            "original_hex": "2d200000"
+          },
+          {
+            "pc": "002166c4",
+            "delay_pc": "002166c8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "002166cc",
+            "delay_pc": "002166d0",
+            "delay_listed": true,
+            "original_hex": "2d204000"
+          },
+          {
+            "pc": "00216740",
+            "delay_pc": "00216744",
+            "delay_listed": true,
+            "original_hex": "3000bd27"
+          }
+        ]
+      },
+      {
+        "entry": "00216750",
+        "start": "00216750",
+        "end_exclusive": "002167f0",
+        "listed_words": 40,
+        "span_sha256": "e604b8cb6ad67397f8749508e7925c284df16d1ad613b885ec0ec25768bee0ee",
+        "listing_sha256": "82c58cfc72db9125da3d4487f390c2ead50a925ce38195bb16a073131105b153",
+        "metadata_sha256": "915855ef70c5f1fee5037e48ed80acf56e508c152b8e67e2bec9de3b6b883b65",
+        "gaps": [],
+        "delays": [
+          {
+            "pc": "00216768",
+            "delay_pc": "0021676c",
+            "delay_listed": true,
+            "original_hex": "4800abff"
+          },
+          {
+            "pc": "00216774",
+            "delay_pc": "00216778",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0021677c",
+            "delay_pc": "00216780",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "0021678c",
+            "delay_pc": "00216790",
+            "delay_listed": true,
+            "original_hex": "08000324"
+          },
+          {
+            "pc": "00216794",
+            "delay_pc": "00216798",
+            "delay_listed": true,
+            "original_hex": "2d300000"
+          },
+          {
+            "pc": "002167b4",
+            "delay_pc": "002167b8",
+            "delay_listed": true,
+            "original_hex": "2d500000"
+          },
+          {
+            "pc": "002167dc",
+            "delay_pc": "002167e0",
+            "delay_listed": true,
+            "original_hex": "04000825"
+          },
+          {
+            "pc": "002167e8",
+            "delay_pc": "002167ec",
+            "delay_listed": true,
+            "original_hex": "5000bd27"
+          }
+        ]
+      },
+      {
+        "entry": "00216990",
+        "start": "00216990",
+        "end_exclusive": "00216b5c",
+        "listed_words": 114,
+        "span_sha256": "a84ea162cc6e438754820d9c994b47bcebf16a80448a84f36e1b7cf13b9f04e9",
+        "listing_sha256": "231e92308d3c1876d9a73ab01e3201aa5b45ca88ba9f35156cfa6b42d7cd806a",
+        "metadata_sha256": "abe33aef86ff1bbad85a5dc7c765d88e23314bae474a19331d3d69349f353370",
+        "gaps": [
+          {
+            "pc": "00216b0c",
+            "original_hex": "00000000"
+          }
+        ],
+        "delays": [
+          {
+            "pc": "002169a8",
+            "delay_pc": "002169ac",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "002169b4",
+            "delay_pc": "002169b8",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "002169c8",
+            "delay_pc": "002169cc",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "002169d8",
+            "delay_pc": "002169dc",
+            "delay_listed": true,
+            "original_hex": "100082ac"
+          },
+          {
+            "pc": "002169e0",
+            "delay_pc": "002169e4",
+            "delay_listed": true,
+            "original_hex": "2d202002"
+          },
+          {
+            "pc": "002169f4",
+            "delay_pc": "002169f8",
+            "delay_listed": true,
+            "original_hex": "2d300000"
+          },
+          {
+            "pc": "002169fc",
+            "delay_pc": "00216a00",
+            "delay_listed": true,
+            "original_hex": "0400848c"
+          },
+          {
+            "pc": "00216a04",
+            "delay_pc": "00216a08",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00216a10",
+            "delay_pc": "00216a14",
+            "delay_listed": true,
+            "original_hex": "0000868c"
+          },
+          {
+            "pc": "00216a1c",
+            "delay_pc": "00216a20",
+            "delay_listed": true,
+            "original_hex": "2000bfdf"
+          },
+          {
+            "pc": "00216a2c",
+            "delay_pc": "00216a30",
+            "delay_listed": true,
+            "original_hex": "20fe8424"
+          },
+          {
+            "pc": "00216a38",
+            "delay_pc": "00216a3c",
+            "delay_listed": true,
+            "original_hex": "0c0020ae"
+          },
+          {
+            "pc": "00216a40",
+            "delay_pc": "00216a44",
+            "delay_listed": true,
+            "original_hex": "2d880000"
+          },
+          {
+            "pc": "00216a78",
+            "delay_pc": "00216a7c",
+            "delay_listed": true,
+            "original_hex": "b00120ae"
+          },
+          {
+            "pc": "00216a88",
+            "delay_pc": "00216a8c",
+            "delay_listed": true,
+            "original_hex": "3c000624"
+          },
+          {
+            "pc": "00216a90",
+            "delay_pc": "00216a94",
+            "delay_listed": true,
+            "original_hex": "649e848f"
+          },
+          {
+            "pc": "00216a9c",
+            "delay_pc": "00216aa0",
+            "delay_listed": true,
+            "original_hex": "e8000526"
+          },
+          {
+            "pc": "00216ac0",
+            "delay_pc": "00216ac4",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00216acc",
+            "delay_pc": "00216ad0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00216ad8",
+            "delay_pc": "00216adc",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00216aec",
+            "delay_pc": "00216af0",
+            "delay_listed": true,
+            "original_hex": "00000000"
+          },
+          {
+            "pc": "00216afc",
+            "delay_pc": "00216b00",
+            "delay_listed": true,
+            "original_hex": "100082ac"
+          },
+          {
+            "pc": "00216b04",
+            "delay_pc": "00216b08",
+            "delay_listed": true,
+            "original_hex": "2d200002"
+          },
+          {
+            "pc": "00216b1c",
+            "delay_pc": "00216b20",
+            "delay_listed": true,
+            "original_hex": "2d300000"
+          },
+          {
+            "pc": "00216b24",
+            "delay_pc": "00216b28",
+            "delay_listed": true,
+            "original_hex": "0400848c"
+          },
+          {
+            "pc": "00216b2c",
+            "delay_pc": "00216b30",
+            "delay_listed": true,
+            "original_hex": "1ca786af"
+          },
+          {
+            "pc": "00216b38",
+            "delay_pc": "00216b3c",
+            "delay_listed": true,
+            "original_hex": "0000868c"
+          },
+          {
+            "pc": "00216b54",
+            "delay_pc": "00216b58",
+            "delay_listed": true,
+            "original_hex": "3000bd27"
+          }
+        ]
+      },
+      {
+        "entry": "00217720",
+        "start": "00217720",
+        "end_exclusive": "002177c4",
+        "listed_words": 41,
+        "span_sha256": "2bdb867debb370eed74569d9591e0488e799d29d7abfe401abdcc0d7e580d939",
+        "listing_sha256": "2bb08cff58d49014ea6f1ccb4750ff037db875a20194ce817e5e527fd48fd0f4",
+        "metadata_sha256": "15f3a4f7ed188f789b99b3f16efdcabf84b4d46d8f5b93813fec376765ccfe2c",
+        "gaps": [],
+        "delays": [
+          {
+            "pc": "0021775c",
+            "delay_pc": "00217760",
+            "delay_listed": true,
+            "original_hex": "0400738c"
+          },
+          {
+            "pc": "0021777c",
+            "delay_pc": "00217780",
+            "delay_listed": true,
+            "original_hex": "21204300"
+          },
+          {
+            "pc": "00217790",
+            "delay_pc": "00217794",
+            "delay_listed": true,
+            "original_hex": "2c0064ac"
+          },
+          {
+            "pc": "002177bc",
+            "delay_pc": "002177c0",
+            "delay_listed": true,
+            "original_hex": "6000bd27"
+          }
+        ]
+      },
+      {
+        "entry": "00217d20",
+        "start": "00217d20",
+        "end_exclusive": "00217d6c",
+        "listed_words": 19,
+        "span_sha256": "ad21691c84f86e180e7e016708c564924158c0feccd857371b7a22f5b6983a7e",
+        "listing_sha256": "82383793be069bc0a6ae8dd69730707d3687f1ff51735f18555bedc32adf595b",
+        "metadata_sha256": "b89f683bfbd91dc36fea3839243a5e05eb793e1a2c25dceae1ff02ee42c738ab",
+        "gaps": [],
+        "delays": [
+          {
+            "pc": "00217d58",
+            "delay_pc": "00217d5c",
+            "delay_listed": true,
+            "original_hex": "1c00a527"
+          },
+          {
+            "pc": "00217d64",
+            "delay_pc": "00217d68",
+            "delay_listed": true,
+            "original_hex": "2000bd27"
+          }
+        ]
+      }
+    ],
+    "subsets": [
+      {
+        "name": "callback-registration",
+        "start": "0014a080",
+        "end_exclusive": "0014a0b8",
+        "words": 14,
+        "span_sha256": "0fdf6ffd8a2a126a89a30f9031573952fb855d40d0e7149fbbab170d6f61b3e3",
+        "listing_sha256": "8fd7faa9b641b0ecb3a935428d37967a7f45fc726dcff7c52f6930feef4602d7",
+        "argv": [
+          "wsl.exe",
+          "-e",
+          "mipsel-linux-gnu-objdump",
+          "-D",
+          "-z",
+          "-m",
+          "mips:5900",
+          "--start-address=0x14a080",
+          "--stop-address=0x14a0b8",
+          "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10"
+        ],
+        "full_function_boundary_claim": false
+      },
+      {
+        "name": "callback-wrapper",
+        "start": "00237b30",
+        "end_exclusive": "00237b40",
+        "words": 4,
+        "span_sha256": "96edb36288ee007aadde0931623caccf8e7f0632e175cdbdad1d9a45c56397b6",
+        "listing_sha256": "808fad1d9f9fe846e359a4c93bd6775e175bee1c641aa0c3a9ead3f21ad4d7f3",
+        "argv": [
+          "wsl.exe",
+          "-e",
+          "mipsel-linux-gnu-objdump",
+          "-D",
+          "-z",
+          "-m",
+          "mips:5900",
+          "--start-address=0x237b30",
+          "--stop-address=0x237b40",
+          "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10"
+        ],
+        "full_function_boundary_claim": false
+      },
+      {
+        "name": "initial-clear-wrapper",
+        "start": "002384e0",
+        "end_exclusive": "002384f0",
+        "words": 4,
+        "span_sha256": "d3d8a7c3a5c867cc918969d95b873df963575a82f66e788bcfd043f6961d9e6e",
+        "listing_sha256": "7b23363ff1689c5bec1abeddf13745085ee7c81d82a4511a0e106249eb3a8c14",
+        "argv": [
+          "wsl.exe",
+          "-e",
+          "mipsel-linux-gnu-objdump",
+          "-D",
+          "-z",
+          "-m",
+          "mips:5900",
+          "--start-address=0x2384e0",
+          "--stop-address=0x2384f0",
+          "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10"
+        ],
+        "full_function_boundary_claim": false
+      },
+      {
+        "name": "local-store",
+        "start": "00217e90",
+        "end_exclusive": "00217ec0",
+        "words": 12,
+        "span_sha256": "e2ffd43c71d9c5833e64b7d7b3eb516438c566d339e8466358468f7e10c6dd1f",
+        "listing_sha256": "1116c2140f61b2338d2cc15b9b07739950946c6ce144e1c9a5979ce182a760f6",
+        "argv": [
+          "wsl.exe",
+          "-e",
+          "mipsel-linux-gnu-objdump",
+          "-D",
+          "-z",
+          "-m",
+          "mips:5900",
+          "--start-address=0x217e90",
+          "--stop-address=0x217ec0",
+          "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10"
+        ],
+        "full_function_boundary_claim": false
+      },
+      {
+        "name": "local-load",
+        "start": "00217ec0",
+        "end_exclusive": "00217ef0",
+        "words": 12,
+        "span_sha256": "74fd574de722608e5ac8aa87022bef44170d00f41e75dd4f0b11574c7c4ea6b6",
+        "listing_sha256": "be655792adaa7dc7d03b69eb87b2fdad99e8105338000b9cd638a13bcaba2187",
+        "argv": [
+          "wsl.exe",
+          "-e",
+          "mipsel-linux-gnu-objdump",
+          "-D",
+          "-z",
+          "-m",
+          "mips:5900",
+          "--start-address=0x217ec0",
+          "--stop-address=0x217ef0",
+          "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10"
+        ],
+        "full_function_boundary_claim": false
+      },
+      {
+        "name": "patch-next-argument",
+        "start": "00217f40",
+        "end_exclusive": "00217f70",
+        "words": 12,
+        "span_sha256": "2461d7e89bec06a15cd28572b7d0c3c8acad3158a34485769dd729aee93c2b5e",
+        "listing_sha256": "8f0844b32dfa94751f25a8cfbf8f82a9dd90b5ea05c43303511d73e64de0fc44",
+        "argv": [
+          "wsl.exe",
+          "-e",
+          "mipsel-linux-gnu-objdump",
+          "-D",
+          "-z",
+          "-m",
+          "mips:5900",
+          "--start-address=0x217f40",
+          "--stop-address=0x217f70",
+          "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/inputs/SLUS_214.10"
+        ],
+        "full_function_boundary_claim": false
+      }
+    ],
+    "reused_source_pins": {
+      "meta_00151c50.json": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\meta_00151c50.json",
+        "sha256": "e500a165062cae2b89237df015fc9b57f78a1ab8fc0ef9cbefed5c15929c20d3"
+      },
+      "ins_00151c50.json": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\ins_00151c50.json",
+        "sha256": "3ed6bc95921d77334cfa7735f6c369479f2b20f84dc6e4c4536fdbbcbf680b3c"
+      },
+      "meta_00151dc0.json": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\meta_00151dc0.json",
+        "sha256": "0f1d969f62bd11c83b3958d5eef8298fe9e011a156698854f646bbdc1615087e"
+      },
+      "ins_00151dc0.json": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\ins_00151dc0.json",
+        "sha256": "0e6db2a73d42efa0d8262d5015545019540e9c9c35f918fd14059142b1b927c4"
+      },
+      "meta_00149450.json": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\meta_00149450.json",
+        "sha256": "d4d69e7bdfd019d01f0690756d9b97c7b11d027f62444fefe47b4cd5f374b2d5"
+      },
+      "ins_00149450.json": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-source\\ins_00149450.json",
+        "sha256": "cfcf4d98c43a1b237cba88c7cf9b73082e7036525a744eb51b9b034ecb0ea2a8"
+      }
+    },
+    "complete_bodies": 11,
+    "listed_words": 1241,
+    "omitted_span_words": 4,
+    "missing_listed_delays": 0,
+    "ghidra_body_refusals": [
+      {
+        "path": "ins_00217e90.json",
+        "sha256": "ef1ffebcc8325b735ed1ec560c3a93275f1e25f95f2ec3c0ee28cb2a7cdc0ac0",
+        "reason": "Ghidra FUNCTION_NOT_FOUND; no body/listing admission"
+      },
+      {
+        "path": "ins_00217ec0.json",
+        "sha256": "63b43b585362c53351f733673ed6df49c64b3289a28ca18053261578936a7732",
+        "reason": "Ghidra FUNCTION_NOT_FOUND; no body/listing admission"
+      },
+      {
+        "path": "ins_00217f40.json",
+        "sha256": "d4368608cf86ecafa69ab97c4c7bd5efd4a8773d547663b1e91f7c263c0113d7",
+        "reason": "Ghidra FUNCTION_NOT_FOUND; no body/listing admission"
+      }
+    ]
+  }
+}

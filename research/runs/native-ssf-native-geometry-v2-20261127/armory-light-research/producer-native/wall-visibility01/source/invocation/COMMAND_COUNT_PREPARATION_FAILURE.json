@@ -1,0 +1,8 @@
+{
+  "status": "PRESERVED_HAND_COUNT_ASSERTION_FAILURE",
+  "failed_controller": "prove_wall_invocation.FAILED-COMMAND-COUNT.py",
+  "failure": "Initial hand-count expected46commands; validated original metadata/codewalk selects47commands for33560..34456.",
+  "source_or_parser_changed": false,
+  "published_invocation_receipt_before_failure": false,
+  "correction": "Use exact47validatedcommandrecords; preserve earlier failed script. No source, parser or guard weakened."
+}

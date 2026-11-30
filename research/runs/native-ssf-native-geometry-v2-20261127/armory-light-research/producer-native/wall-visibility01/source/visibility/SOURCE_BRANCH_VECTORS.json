@@ -1,0 +1,201 @@
+{
+  "status": "SOURCE_DERIVED_EXPECTATIONS_NOT_EXECUTED_SOURCE",
+  "axis_vectors": [
+    {
+      "selector": "B1",
+      "case": "threshold",
+      "x_bits": "411F1687",
+      "threshold_bits": "411F1687",
+      "x_exact": "10425991/1048576",
+      "radius_exact": "108701288332081/1099511627776",
+      "plane_active": false,
+      "final_active": false,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    },
+    {
+      "selector": "B1",
+      "case": "adjacent_low",
+      "x_bits": "411F1686",
+      "threshold_bits": "411F1687",
+      "x_exact": "5212995/524288",
+      "radius_exact": "27175316870025/274877906944",
+      "plane_active": false,
+      "final_active": false,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    },
+    {
+      "selector": "B1",
+      "case": "adjacent_high",
+      "x_bits": "411F1688",
+      "threshold_bits": "411F1687",
+      "x_exact": "1303249/131072",
+      "radius_exact": "1698457956001/17179869184",
+      "plane_active": true,
+      "final_active": true,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    },
+    {
+      "selector": "B1",
+      "case": "positive_zero",
+      "x_bits": "00000000",
+      "threshold_bits": "411F1687",
+      "x_exact": "0",
+      "radius_exact": "0",
+      "plane_active": false,
+      "final_active": false,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    },
+    {
+      "selector": "B1",
+      "case": "negative_zero",
+      "x_bits": "80000000",
+      "threshold_bits": "411F1687",
+      "x_exact": "0",
+      "radius_exact": "0",
+      "plane_active": false,
+      "final_active": false,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    },
+    {
+      "selector": "B2",
+      "case": "threshold",
+      "x_bits": "C11F1687",
+      "threshold_bits": "C11F1687",
+      "x_exact": "-10425991/1048576",
+      "radius_exact": "108701288332081/1099511627776",
+      "plane_active": false,
+      "final_active": false,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    },
+    {
+      "selector": "B2",
+      "case": "adjacent_low",
+      "x_bits": "C11F1688",
+      "threshold_bits": "C11F1687",
+      "x_exact": "-1303249/131072",
+      "radius_exact": "1698457956001/17179869184",
+      "plane_active": true,
+      "final_active": true,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    },
+    {
+      "selector": "B2",
+      "case": "adjacent_high",
+      "x_bits": "C11F1686",
+      "threshold_bits": "C11F1687",
+      "x_exact": "-5212995/524288",
+      "radius_exact": "27175316870025/274877906944",
+      "plane_active": false,
+      "final_active": false,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    },
+    {
+      "selector": "B2",
+      "case": "positive_zero",
+      "x_bits": "00000000",
+      "threshold_bits": "C11F1687",
+      "x_exact": "0",
+      "radius_exact": "0",
+      "plane_active": false,
+      "final_active": false,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    },
+    {
+      "selector": "B2",
+      "case": "negative_zero",
+      "x_bits": "80000000",
+      "threshold_bits": "C11F1687",
+      "x_exact": "0",
+      "radius_exact": "0",
+      "plane_active": false,
+      "final_active": false,
+      "scope": "Exact rational source-axis predicate expectation; no original execution."
+    }
+  ],
+  "constructed_boundary_vectors": [
+    {
+      "case": "radius_equal_five_is_not_below",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "position": [
+        1,
+        2,
+        0
+      ],
+      "squared_length": 5,
+      "active": true
+    },
+    {
+      "case": "plane_equal_is_inactive",
+      "point": [
+        1,
+        0,
+        0
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "position": [
+        1,
+        2,
+        0
+      ],
+      "squared_length": 5,
+      "active": false
+    },
+    {
+      "case": "heading_equal_is_active",
+      "produced_direction": [
+        0,
+        0,
+        1
+      ],
+      "rule_direction": [
+        0,
+        0,
+        1
+      ],
+      "threshold": 1,
+      "squared_length": 5,
+      "active": true
+    }
+  ],
+  "stop_priority_vectors": [
+    {
+      "follow_valid": false,
+      "flags": 0,
+      "result_f0_bits": "BF800000",
+      "mutation": false
+    },
+    {
+      "follow_valid": true,
+      "flags": 2,
+      "result_f0_bits": "BF800000",
+      "mutation": false
+    },
+    {
+      "follow_valid": true,
+      "flags": 3,
+      "result_f0_bits": "BF800000",
+      "mutation": false
+    },
+    {
+      "follow_valid": true,
+      "flags": 1,
+      "result_f0_bits": "3F800000",
+      "mutation": false
+    }
+  ],
+  "original_execution_comparisons": 0,
+  "native_component_comparisons": 0
+}

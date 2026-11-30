@@ -1966,5 +1966,73 @@
       "fresh_clean_checkout_rebuild": false,
       "scope": "Measured authored source identity against published Git blobs; diagnostic component only. Current source corresponds to the passing receipts. No whole-game or actual-retail-draw admission."
     }
+  },
+  "retail_visibility_queue_20261130": {
+    "status": "PASS_BOUNDED_NATIVE_COMPONENT_ONLY",
+    "starting_fork": "259ba10a674a488f27fd423e2a72f751a03941cd",
+    "starting_parent": "044597159d95dfbb5484efd8ee460544803a965c",
+    "component": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\NATIVE_VISIBILITY_QUEUE_COMPONENT.json",
+      "bytes": 10761,
+      "sha256": "b17b9bc0d5f70dceea02fd76fcf17e29f8b5176fa30c5a9ba5f12d388665ef4a"
+    },
+    "historical_in_progress_record": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\PRE_CLOSEOUT_RECORD.json",
+      "bytes": 5043,
+      "sha256": "b81ff061e7a231f96b9f4b93d39e714d6bfa34af7f10abde01bd25a5b1ec4603"
+    },
+    "findings": [
+      "Native host ordering by signed int32 key and enqueue index; non45 constant-depth source family only; no guest tree/pool limit.",
+      "B1/B2 strict axis predicate within proved binary32 normal/signed-zero coordinate domain bounded by2^60; not general EE MADD equivalence.",
+      "Same-World weak lifetime tokens with atomic batch validation, allocation rollback, thread/Session/reentry checks and fresh identity on reinsertion.",
+      "Move-only scene borrow retains World/module across display callouts, refuses mutation and explicit destruction, revokes admission immediately on forced retirement and completes deferred storage cleanup on release.",
+      "Renderer retains camera/frame/material/texture/raster owners and caller Scene, validates unknown queue input before begin/clear and checks admission after display callouts."
+    ],
+    "measured": {
+      "world_allocation_failure_cuts": 3,
+      "queue_vectors": 9,
+      "stable_ties": 1024,
+      "axis_vectors": 56,
+      "gpu_checks": 6307,
+      "depth_pixels": 42,
+      "spec_changed_pixels": 42,
+      "main_frames": 12,
+      "direct_queue_frames": 1,
+      "first_draw_depth_snapshots": 2,
+      "original_world_assertion_lines_preserved": 39
+    },
+    "not_verified": [
+      "Actual source wall task scheduling, all six rules, camera/follow provider ingress, live wall FX handles4007/18007/28007/38007, callback31/ARMORY_ROCKS native effects.",
+      "Key45 depth producer, full source queue/clump traversal and mixed-pass order, inherited source raster.",
+      "General EE arithmetic/trig/VU equivalence, original queue execution comparison (all six saved queues empty).",
+      "Skinned lighting, point lights, ID138, activeUV, whole-function ownership/transformation/differential admission, connected native gameplay/audio."
+    ],
+    "contradictions": [
+      "Prior player-heading/provider wording was unsupported:1817C0 and1817F0 are camera/follow-transform channels; legacy native API naming is not source proof.",
+      "Scene0 initial entry+64 calls ID30 after151DC0 resumes from yield; absence of ordinary direct script call did not imply unreachable.",
+      "Show setter overwrites atomic byte with4; prior OR4 interpretation is withdrawn. The current render-only bool does not admit collision effects.",
+      "The wall script contains47 commands, not46. Serialized zero FX fields do not establish absence; all six snapshots have four live handles.",
+      "Initial GPU pass omitted display-callout mutation; scope fixes and stronger controls supersede it.",
+      "First falsifier expected a later draw-count assertion but unchanged earlier scene-yield check rejected the mutant; original result preserved and plan-only corrected.",
+      "Publication staging correctly refused an authentic log trailing space. Preserved raw bytes on D; gzip representation is byte-reversible, with raw and compressed hashes. No log content or checker was weakened."
+    ],
+    "next": "Implement ARMORY_ROCKS native owner, actual clock/random/geometry/FX dependencies, callback31 and wall-task ingress from the sealed boundary contract. No success stubs or oracle closure work.",
+    "ledger": {
+      "verified_owners": 20,
+      "transformed": 2,
+      "native": 236,
+      "delta": 0
+    },
+    "scope": "Source-derived, compiled and tested native component only; original execution and native gameplay admission remain OPEN.",
+    "published_evidence": {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/producer-native/wall-visibility01/INDEX.json",
+      "sha256": "8d6355cf099a30be26986f9508ee3fb3ce4ab9e0c4d7e5ed69fc68020afaa59b",
+      "files": 616,
+      "bytes": 55112385
+    },
+    "closeout_gates": {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/producer-native/wall-visibility01/final-gates02/RESULT.json",
+      "sha256": "daf507cc4c99c10638c452ea910da2b5dcd46d43d44626644f2f33d313cc3db6"
+    }
   }
 }

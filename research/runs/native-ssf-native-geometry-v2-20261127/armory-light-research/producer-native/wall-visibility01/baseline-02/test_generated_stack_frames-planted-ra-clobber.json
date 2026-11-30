@@ -1,0 +1,28 @@
+{
+  "name": "test_generated_stack_frames-planted-ra-clobber",
+  "argv": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_generated_stack_frames.exe",
+    "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+    "--planted-ra-clobber"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 1,
+  "exit_code": 1,
+  "seconds": 0.18162139999913052,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_generated_stack_frames.exe",
+    "sha256": "ff0a24d5e98586213f9e9128e12be47ebe082426f36564f600db061842952c79",
+    "bytes": 100920320
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_generated_stack_frames-planted-ra-clobber.stdout.log",
+    "sha256": "581246efe4e77dac31a0d69f32c246726570695e6f58454c49c5508024ec248b",
+    "bytes": 512
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_generated_stack_frames-planted-ra-clobber.stderr.log",
+    "sha256": "af0358fbf4a45b5e687edca8e915ba1fcd7018ba72f342568d98d193c57b4114",
+    "bytes": 157
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "mkar.armory.wall-visibility.source.v1",
+  "status": "SOURCE_BEHAVIOR_AND_BOUNDED_B1_B2_PREDICATES_PROVEN_NATIVE_INTEGRATION_OPEN",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\WORD_JOIN_RECEIPT.json",
+    "bytes": 28410,
+    "sha256": "e4958c207ac66c5a76bab344e819039a2bfa519b5cfd2819d64c1d4a17068f31"
+  },
+  "authentic_payload": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\AUTHENTIC_RULE_PAYLOAD.json",
+    "bytes": 17238,
+    "sha256": "40df3ea023740df80e4881c2042ece8ec5f780fa7e9791f6ded5d3b239db4efb"
+  },
+  "axis_reduction": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\AXIS_PREDICATE_PROOF.json",
+    "bytes": 2982,
+    "sha256": "f7cf3a0c904851bec1d2624ca74efdb192d49d94df9cf99ca0b9fd24cbbacd4c"
+  },
+  "source_branch_vectors": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\SOURCE_BRANCH_VECTORS.json",
+    "bytes": 5266,
+    "sha256": "5fdf90ac2577112c5c242dd01feffd8bacec433ee63e710025c82e86bed8c461"
+  },
+  "ABI": {
+    "point_ctor": "14A5D0: f12..f17 = Px,Py,Pz,Nx,Ny,Nz; no a0-float reinterpretation.",
+    "heading_ctor": "14A520: f12..f15 = Dx,Dy,Dz,threshold.",
+    "updater": "14A890: current native task data comes from64DF4C; result in f0 is -1.0 or +1.0. It is not an integer v0 result.",
+    "follow_target": "1817F0(0) returns generation-validated view-follow transform channel14; position+C0/C4/C8 and yaw+F4. Root owns producer/lifetime proof; never substitute a player or arbitrary camera."
+  },
+  "ordered_equations": {
+    "normalize": [
+      "14A63C ACC=Ny*Ny",
+      "14A644 ACC=ACC+Nx*Nx",
+      "14A64C s=ACC+Nz*Nz",
+      "14A650 inv=RSQRT(1,s)",
+      "14A654/670/674 normalized={Nx*inv,Ny*inv,Nz*inv}; originals point stored14A680..688"
+    ],
+    "radius": [
+      "14A9A4 ACC=py*py",
+      "14A9A8 ACC+=px*px",
+      "14A9B8 r2=ACC+pz*pz, in JAL delay slot",
+      "14AA08 C.LT(r2,manager_threshold); true chooses inactive"
+    ],
+    "point_plane": [
+      "14AA34 dz=pz-Pz;14AA44 dx=px-Px;14AA48 dy=py-Py",
+      "14AA5C ACC=Ny*dy;14AA60 ACC+=Nx*dx;14AA64 side=ACC+Nz*dz",
+      "14AA68 C.LT(side,0); true chooses active; false chooses inactive, so equality is inactive"
+    ],
+    "heading": [
+      "155EB0 rotates initial{0,0,1} using source26DC50/26DE50, preserving Y. These polynomial/CVT functions are fully word-joined; no std::sin/cos replacement is proved.",
+      "14AAC0 ACC=Dy*forwardY;14AACC ACC+=Dx*forwardX;14AAD4 dot=ACC+Dz*forwardZ",
+      "14AAD8 C.LT(dot,threshold); true chooses inactive, false chooses active, so finite equality is active"
+    ]
+  },
+  "gates": [
+    {
+      "pc": "14A8D0..14A914",
+      "condition": "Missing follow-target pointer or mismatched generation",
+      "result": "f0=-1; no rule mutation"
+    },
+    {
+      "pc": "14A92C..14A940",
+      "condition": "No current native task data",
+      "result": "f0=-1"
+    },
+    {
+      "pc": "14A944..14A978",
+      "condition": "BACKGROUND missing or manager flags bit1 set",
+      "result": "f0=-1"
+    },
+    {
+      "pc": "14A97C..14A990",
+      "condition": "Manager flags bit0 set, after prior stop gates",
+      "result": "f0=+1; no rule mutation"
+    },
+    {
+      "pc": "14A9BC..14AB4C",
+      "condition": "No rule wrappers or normal iteration completion",
+      "result": "f0=+1"
+    },
+    {
+      "pc": "14A9D8..14AA00",
+      "condition": "Rule wrapper generation mismatch",
+      "result": "Unlink/retire wrapper through12FA00 and continue; do not operate stale rule"
+    }
+  ],
+  "lifecycle": [
+    "14A6F0 first checks existing task tag8107. If found it returns without creating/reinitializing a manager.",
+    "14A714 creates task tag8107, priority20hex, callback14A890, data18hex. Task allocation failure or null data returns without publication.",
+    "14A734 attaches native MKO context through216990; initializes rule-list head0, threshold100.0 and flags0; links task to BACKGROUND owner+2C and publishes data at6600E8. Actual first/yield scheduling is the separate invocation receipt.",
+    "Rule constructors allocate DChex and clear through12DAD0. On allocation failure they return without updating current rule or list. Successful constructor stores current rule at manager+14 and prepends a generation wrapper via12FEE0. Wrapper-pool failure can leave a created current rule unlisted; native host allocation/lifetime failure must be explicit, not a successful empty rule set.",
+    "14AB70 teardown invokes inactive transition if state is active, clears rule generation at+4 and releases through130CF0. This can cause effect/script calls during teardown; do not discard them."
+  ],
+  "transition_order": {
+    "active": [
+      "14AD1C state=1",
+      "14AD30..54 ordinary atomics: resolve selector/owner, then13FD80 clears render bit4",
+      "14AD68..94 inverse BACKGROUND atomics: resolve selector, then13FD60 writes ENTIRE atomic byte2=4",
+      "14ADA8/ADAC registered kind-A effects in order:2FC1E0(handle), no zero skip",
+      "14ADD8/ADDC registered kind-B effects in order:51F780(handle), no zero skip",
+      "14AE0C current MKO context216750(count1,arg1);14AE1C resolve source callbackID;14AE28 execute216460"
+    ],
+    "inactive": [
+      "14ABC8 state=0",
+      "14ABDC..AC04 ordinary show via13FD60 byte2=4",
+      "14AC18..AC44 inverse hide via13FD80 byte2 &=FB",
+      "14AC58/AC5C registered kind-A effects2FC2B0(handle), no zero skip",
+      "14AC88/AC8C registered kind-B effects51F6B0(handle), no zero skip",
+      "14ACBC context216750(count1,arg0);14ACCC callback resolve;14ACD8 execute"
+    ],
+    "idempotence": "14A890 calls transition only if stored state differs from requested state. Direct transition functions themselves do not add an idempotence guard.",
+    "FX_zero_contract": "Transitions forward every registered handle. 2FC1E0 has resolver guard2F90E0. 2FC2B0 has no entry zero-handle guard; kind0 can reach base+40 and dereference+200. Do not admit serialized/live zero as automatic no-op without a proved binding.",
+    "outside_render_projection": "13FD60 overwrites other atomic flag bits. Collision/other consumers of those bits are outside this render-eligibility projection."
+  },
+  "queue": {
+    "proof": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\raster-saved-context01\\RESULT.json",
+      "bytes": 41695,
+      "sha256": "424cbf7d1aa06056898b913952d6f4c04cf31477074d1ded1392bed777b3646e"
+    },
+    "eligibility": "31DBC8 LBU atomic+2;31DBCC ANDI4;31DBD0 skips when zero. Owner-level gate31DB7C..98 can skip all clumps when owner byteE bit2 is set and auxiliary override64DEE0 is zero.",
+    "key": "14A1F8..1FC sets inverse B1/B2 key56. When eligible,31DBF8 loads key into a1;31DC18 calls31D230;31D378 stores queue+10. Key56 sorting depth is0 because only key45 takes the camera-depth branch.",
+    "order": "31D3B0 uses signed integer key ascending and descending floating depth within equal keys.31CE60 traverses child+8,node,child+4. Equal key/depth inserts to+4; native equivalent needs stable submission order. In source clump order B2 list34 precedes B1 list37 if both eligible.",
+    "limits": "Inherited raster/pass callbacks and actual native submission/culling remain separately bound; key56 alone is not a raster default or proof of an actual draw."
+  },
+  "minimum_native_contract": [
+    "Strong host-owned controller and rules, weak/opaque lifetime identities for source objects and follow-target transform; correct source selector bindings for B1/B2 and ordinary AC/AF/AE/B0.",
+    "Immutable authenticated plane payload and threshold, live stop/pause state, explicit native task/yield binding; no invented tick cadence or camera placement.",
+    "For this bounded B1/B2 projection, enforce the axis-proof domain and apply the strict X predicates. General rules require a separately proved numeric provider for the ordered MULA/MADDA/MADD/RSQRT and source heading polynomial chain.",
+    "Bind live FX owners from the source table writer/consumer chain; require explicit transition effects with source ordering. Missing/unproved handles refuse by name; serialized zero is not absence.",
+    "Keep inverse visibility as a semantic host draw phase corresponding to the proved source queue order, preserve eligible source submission order, and bind inherited raster state separately. No guest addresses, raw script VM, source opcode dispatch or hardware packet state belongs in production.",
+    "Preserve lifecycle rollback, stale-owner refusal and state-dependent teardown effects. Do not claim full retail admission from a render-only projection."
+  ],
+  "open_limits": [
+    "Actual native task scheduling, view-follow provider integration and current transform production are not implemented by this research.",
+    "General numeric equivalence, diagonal/heading rules, general denormal/overflow behavior and source FPU flag observability remain OPEN.",
+    "FX object kinds/generations/owners, callback31 native behavior, and the five other startup020000E1 fade commands need their own connected bindings.",
+    "Saved B1/B2 remain ineligible in all six prior snapshots; these instructions explain how they can change, not that a particular source transition or draw was observed.",
+    "Source world/frame placement and camera must be supplied by their actual producers; do not invent placement to get pixels."
+  ],
+  "source_counts": {
+    "functions": 17,
+    "listed_words": 917,
+    "supplemental_spans": 5
+  },
+  "original_runs": 0,
+  "source_execution_comparisons": 0,
+  "native_component_comparisons": 0,
+  "canonical_edits": 0,
+  "native_credit": 0,
+  "live_process_handles": []
+}

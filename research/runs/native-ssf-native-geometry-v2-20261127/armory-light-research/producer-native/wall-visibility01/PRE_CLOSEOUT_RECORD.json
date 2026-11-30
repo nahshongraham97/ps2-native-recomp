@@ -1,0 +1,85 @@
+{
+  "status": "PRE_FIX_COMPONENT_PASS_NATIVE_BORROW_FIX_AWAITING_VERIFICATION",
+  "starting_fork": "259ba10a674a488f27fd423e2a72f751a03941cd",
+  "starting_parent": "044597159d95dfbb5484efd8ee460544803a965c",
+  "source": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\ORIGINAL_WORD_JOIN.json",
+    "sha256": "dbbd33f6aec646eb417141ed0cfdbaa74af765e7026685e31a690e14a9c80eb6",
+    "bytes": 5586
+  },
+  "saved_context": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\VIEW_QUEUE_OBSERVATIONS.json",
+    "sha256": "2fceed52aa2ecdcc22d257d2222c59187495b35defa4a86914c3e56b6b829635",
+    "bytes": 14512
+  },
+  "scene_object_implementation": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\model\\SCENE_OBJECT_SUBMISSION_IMPLEMENTATION.json",
+    "sha256": "d1adaf9754c3b72d57e866aa09449240c6f6a2f6617c17a9152d09cbbb2a2982",
+    "bytes": 3242
+  },
+  "findings": [
+    "Initial scene entry+64 selectsID30 and151DC0 invokes it aftertheearlier scene yield; sourceinvocation receipt isbeingsealed.",
+    "1817C0 returns camera-transformwrapper;1817F0 returns savedfollowtransformpointer/cookiepair.180ED0initiallyassignsthepairfromsamewrapper;all6statesmatch. Neitherisprovedgameplayerstate.",
+    "B1/B2pointnormalsareexact\u00b1X;showoverwritesatomicflagbytewith4,hideclearsrenderbit4. Renderingbooleanrepresentsonlyrendereligibility,notfullatomiccollisionsemantics.",
+    "Native in-place objectsubmission/lifetimeingress isimplementedin3files, compilationpending.",
+    "31D230 onlycomputesdepthforkey45;otherkeysuseexact0.31D3B0/31CE60 give signedascendingkeys andstableties atthatconstantdepth. Nativekey45depthandfullscenequeueingressremainOPEN.",
+    "All6savedqueuesareemptyatcapture;noneisaretailqueueorderingexecutioncomparison.",
+    "FourwallFXfieldsarelive4007/18007/28007/38007inall6states;serializedzerosarenotabsence. NativeFXandcallback31bindingsmustnotbeskipped."
+  ],
+  "next": "Run final-source focused clients, harden source plants, full baseline/checks and sync. Native non45 queue and pureB1/B2 predicate are components; actual wallFX/callback31/task ingress remainsrequired,notbypassed.",
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236,
+    "delta": 0
+  },
+  "scope": "Static instruction joins and read-only saved projections; no new original execution, compiled-client pass or native admission claimed.",
+  "invocation": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\INVOCATION_FINAL_RECEIPT.json",
+    "sha256": "1d5c2f944cb7999dccb57a7b9f25fde52a392323a8947babc037caaf21efa799",
+    "bytes": 4929
+  },
+  "visibility": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\VISIBILITY_SOURCE_CONTRACT.json",
+    "sha256": "936824bcd4e87d612d41eca67ad15c161ff98d96351a081261811dfd5cbf7b81",
+    "bytes": 9950
+  },
+  "axis_proof": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\AXIS_PREDICATE_PROOF.json",
+    "sha256": "f7cf3a0c904851bec1d2624ca74efdb192d49d94df9cf99ca0b9fd24cbbacd4c",
+    "bytes": 2982
+  },
+  "first_focused": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\RESULT.json",
+    "sha256": "5b9d2a2b8169045c2c0bd32d734a1d81f2abd3928f702e9a31bfecf19e30bb93",
+    "bytes": 4720
+  },
+  "first_binary_archive": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\pre-fix-artifacts01\\MANIFEST.json",
+    "sha256": "1ededf8e36cf99de9ec541aadf6dc44ee046a8dc69dd19303ae35b573226e4e5",
+    "bytes": 3390
+  },
+  "review": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\model\\SCENE_SUBMISSION_INTEGRATION_REVIEW01.json",
+    "sha256": "9fe892671077d3be09d00a9effe657edcdc4553058b340161ab6459994e67c40",
+    "bytes": 8872
+  },
+  "borrow_scope_implementation": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\model\\SCENE_SUBMISSION_SCOPE_IMPLEMENTATION01.json",
+    "sha256": "7651720946951095883e49cef77741b64a5ccdbaa1b1e1091290125a46bf0559",
+    "bytes": 4278
+  },
+  "pre_fix_measured": {
+    "world_allocation_cuts": 3,
+    "queue_vectors": 9,
+    "stable_ties": 1024,
+    "axis_vectors": 56,
+    "gpu_checks": 6267,
+    "main_frames": 8,
+    "direct_queue_frames": 0,
+    "background_pixels": 42,
+    "spec_changed_pixels": 42,
+    "scope": "Passing tests didnotcoveradmitteddisplaycallbackmutation; pre-fix binary/source recordsarepreserved,notfinaladmission."
+  },
+  "new_required_fix": "Opaque native scene-submission borrow across display callouts, with stable World/module/vectors, mutation refusal and deferred forced-retirement cleanup. Retain actual renderer modules and caller Scene before callouts. Real begin/clear/draw mutation controls and no-clear/no-draw GPU-refusal checks added; compilationpending."
+}

@@ -580,34 +580,37 @@ bool render_retail_frame(NativeRetailMainState& main, StartupFailure& f) {
     if (!main.lifetime) {
         return false;
     }
-    if (main.scene && main.scene->scene_loaded && main.scene->world &&
-        main.scene->cameras && main.scene->frames && main.scene->camera_init) {
+    const auto scene=main.scene; // Retain the actual caller owner across native display callouts.
+    if (scene && scene->scene_loaded && scene->world &&
+        scene->cameras && scene->frames && scene->camera_init) {
         if(main.mode_scene_routes&&main.mode_scene_routes->render_pending()){
             f={StartupError::content,"mode scene transition must finish before frame submission"};return false;
         }
-        if (!main.scene->display || !main.scene->display->is_context_current()) {
-            if(!main.scene->display&&main.scene->config.diagnostic_headless_without_display)return true;
+        if (!scene->display || !scene->display->is_context_current()) {
+            if(!scene->display&&scene->config.diagnostic_headless_without_display)return true;
             f={StartupError::memory_owners,"scene frame requires its own live native display context"};return false;
         }
+        if(main.scene.get()!=scene.get()){f={StartupError::memory_owners,"scene owner changed during native display admission"};return false;}
         RetailCameraProducerFailure pf;
         auto stats = render_world_scene_frame(
-            *main.scene->cameras,
-            *main.scene->frames,
-            main.scene->camera_init->primary.camera,
-            main.scene->camera_init->primary.world_link,
-            main.scene->world,
-            main.scene->config.clear_color,
-            main.scene->config.clear_flags,
-            main.scene->config.call_show_raster,
+            *scene->cameras,
+            *scene->frames,
+            scene->camera_init->primary.camera,
+            scene->camera_init->primary.world_link,
+            scene->world,
+            scene->config.clear_color,
+            scene->config.clear_flags,
+            scene->config.call_show_raster,
             pf,
-            main.scene->materials.get(),
-            main.scene->textures.get(),
-            main.scene->rasters.get());
+            scene->materials.get(),
+            scene->textures.get(),
+            scene->rasters.get());
         if (!stats) {
             f = {StartupError::memory_owners, pf.operation};
             return false;
         }
-        ++main.scene->frames_rendered;
+        if(main.scene.get()!=scene.get()||!main.lifetime){f={StartupError::memory_owners,"scene owner changed before native frame publication"};return false;}
+        ++scene->frames_rendered;
     }
     return true;
 }

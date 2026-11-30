@@ -1,0 +1,88 @@
+{
+  "status": "PASS_FOCUSED_BUILD",
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+        "-S",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "-B",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_CXX_COMPILER=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-DCMAKE_MAKE_PROGRAM=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+        "-DMKA_NATIVE_MEDIA_HEADERS=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\native-media\\ffmpeg-7.1.4",
+        "-DMKA_NATIVE_TYPED_ELF=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+        "-DPS2_STACK_REFERENCE_MANIFEST=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\oracle-telemetry\\stack-frame-analysis-current\\SLICES.json"
+      ],
+      "exit_code": 0,
+      "seconds": 4.551638399992953,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\configure.stdout.log",
+        "sha256": "98dab3c9d8cd1ffd646ab1454046e27bd2aa716993e3cdb3e7a74849d9e88298",
+        "bytes": 925
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\configure.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+        "--build",
+        "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build",
+        "--target",
+        "test_native_retail_renderer_world",
+        "test_native_retail_light_producers_gpu",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 77.2073517000099,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\build.stdout.log",
+        "sha256": "335fcf841ee6e1883629cdd599abe5a9f6bf8b91376278c858433689e1b103d5",
+        "bytes": 25189
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\focused-01\\build.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "targets": [
+    "test_native_retail_renderer_world",
+    "test_native_retail_light_producers_gpu"
+  ],
+  "source_changes": [],
+  "inherited_objects": 810,
+  "source_snapshot_sha256": "b7df30220723cf1f24748e0f6a28abc4646892801ca5510030c6b88012007288",
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "bytes": 13824
+  },
+  "cmake": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+    "sha256": "84935c0b7cb09c140de0d3b042d4e93e5fac4e6371e75bf28eae3d841f79dfb3",
+    "bytes": 13465672
+  },
+  "ninja": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+    "sha256": "e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8",
+    "bytes": 603648
+  },
+  "configuration": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\CMakeCache.txt",
+    "sha256": "263ab268d26e6e5fd3cb7507d7039a07764791a16c20e4ef3e78f9c181f703bb",
+    "bytes": 20240
+  },
+  "max_jobs": 4,
+  "affinity_mask": 15,
+  "scope": "Native component build only; fresh object commands are in build stdout; unchanged inherited objects are not claimed freshly compiled. Previous producer build and all oracle/protected data untouched."
+}

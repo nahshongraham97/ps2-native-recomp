@@ -1,0 +1,283 @@
+{
+  "utc": "2026-11-30T21:54:54.773502+00:00",
+  "status": "EXISTING_NATIVE_VISIBILITY_AND_TASK_SEAMS_IDENTIFIED_SOURCE_ENTRY_OPEN",
+  "scope": "Read-only inventory, no native implementation, builds, oracle, branches, configuration changes or local model inference.",
+  "model_status_receipt": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\model\\MODEL_STATUS.json",
+  "model_requests": 0,
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_owners.hpp",
+      "sha256": "edb22e470699d02f2d44ab499b8ea2a214184726fcdc3cdc2c9bc0b6ef2a23ae",
+      "ranges": [
+        {
+          "first": 18,
+          "last": 75,
+          "text": "18: struct RetailFirstSceneLightingRequest {\n19:     std::string resource_key;\n20:     std::uint64_t first_world_light_id{1};\n21:     std::vector<RetailSceneCommonLightGroupBinding> common_groups;\n22:     RetailSceneLightOwnerBindings bindings;\n23: };\n24: \n25: struct RetailFirstSceneConfig {\n26:     std::string txd_resource_key{\"scene/first.txd\"};\n27:     std::string world_resource_key{\"scene/first.bsp\"};\n28:     std::string geometry_resource_key{\"scene/first.dff\"};\n29:     std::uint64_t base_sector_id{1};\n30:     std::uint64_t base_object_id{1};\n31:     std::int32_t viewport_width{640};\n32:     std::int32_t viewport_height{448};\n33:     float fov_degrees{60.0f};\n34:     float near_clip{0.5f};\n35:     float far_clip{125.0f};\n36:     std::array<float, 4> clear_color{0.05f, 0.08f, 0.14f, 1.0f};\n37:     std::uint32_t clear_flags{0x3u};\n38:     bool call_show_raster{true};\n39:     std::shared_ptr<NativeProductionDisplayService> display;\n40:     std::shared_ptr<video::NativeMovieGpuRetirementOwner> gpu_retirement;\n41:     // Explicit source selection; never a fallback search or guessed SEC layout.\n42:     std::optional<RetailArchiveSceneStreams> archive_streams;\n43:     std::optional<RetailSsfSceneSelection> ssf_scene;\n44:     // Explicit native asset and proved owner bindings. Never a fallback or\n45:     // inferred empty common group. Scene-yield continuation remains separate.\n46:     std::optional<RetailFirstSceneLightingRequest> lighting;\n47:     std::optional<RetailHudSubmission> hud;\n48:     bool diagnostic_headless_without_display{false};\n49: };\n50: \n51: struct NativeRetailSceneOwners {\n52:     RetailFirstSceneConfig config;\n53:     std::shared_ptr<NativeRetailRendererCore> core;\n54:     std::shared_ptr<NativeRetailRendererWorldModule> world_module;\n55:     NativeRetailWorldHandle world_handle;\n56:     std::shared_ptr<NativeRetailWorld> world;\n57:     std::shared_ptr<NativeRetailRendererFrames> frames;\n58:     std::shared_ptr<NativeRetailRendererCameraModule> cameras;\n59:     std::shared_ptr<NativeRetailRendererRasters> rasters;\n60:     std::shared_ptr<NativeRetailRendererTextures> textures;\n61:     std::shared_ptr<NativeRetailRendererMaterials> materials;\n62:     std::shared_ptr<NativeProductionDisplayService> display;\n63:     std::shared_ptr<video::NativeMovieGpuRetirementOwner> gpu_retirement;\n64:     std::unique_ptr<RetailSceneResources> stream_resources;\n65:     std::shared_ptr<NativeRetailSceneLightOwners> lights;\n66:     std::optional<RetailCameraInit180ED0Result> camera_init;\n67:     RetailSceneStreamLoadResult stream_result{};\n68:     // Retain source morph/material/texture metadata with the live scene. These\n69:     // selected serialized resource extents are separate from loose-stream I/O.\n70:     std::optional<RetailDecodedSsfScene> ssf_data;\n71:     std::uint64_t frames_rendered{0};\n72:     bool scene_loaded{false};\n73:     bool gl_context_active{false};\n74:     bool geometry_ingested{false};\n75:     ~NativeRetailSceneOwners() noexcept;"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "sha256": "ee95b6c0fd4dadf788365011ce3bb4cd5c002dd223d5b53c56d374298500a23f",
+      "ranges": [
+        {
+          "first": 97,
+          "last": 112,
+          "text": "97: struct RetailWorldSceneObject {\n98:     std::uint64_t id{0};\n99:     NativeRetailRendererFrameHandle frame;\n100:     RetailRendererPoint3 local_center{};\n101:     float bounding_radius{1.0f};\n102:     std::vector<RetailWorldTriangleVertex> triangles;\n103:     NativeRetailMaterialHandle material;\n104:     std::vector<NativeRetailRendererFrameHandle> bone_frames;\n105:     std::vector<RetailRendererMatrixValue> inv_bind_matrices;\n106:     std::vector<RetailRendererMatrixValue> bone_matrices;\n107:     bool alpha_blended{false};\n108:     bool visible{true};\n109:     // Explicit native asset-preview policy; never inferred from retail flags.\n110:     bool diagnostic_unlit_raw_rgba8{false};\n111:     std::optional<RetailArmoryLitDraw> armory_lit;\n112: };"
+        },
+        {
+          "first": 202,
+          "last": 205,
+          "text": "202:     bool add_scene_object(RetailWorldSceneObject obj, RetailRendererWorldFailure& f) noexcept;\n203:     bool remove_scene_object(std::uint64_t id, RetailRendererWorldFailure& f) noexcept;\n204:     void clear_scene_objects() noexcept;\n205:     const std::vector<RetailWorldSceneObject>& scene_objects() const noexcept { return scene_objects_; }"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "sha256": "1389066847d36ccac2b8e1dbf79c30a20f079ff5f3c69a2ed23c9f7fbd0f1225",
+      "ranges": [
+        {
+          "first": 321,
+          "last": 336,
+          "text": "321: bool NativeRetailWorld::add_scene_object(RetailWorldSceneObject obj, RetailRendererWorldFailure& f) noexcept {\n322:     if(!access_world(f))return false;\n323:     if (obj.id == 0 || obj.frame.empty() || obj.triangles.empty() || (obj.triangles.size() % 3) != 0 ||\n324:         !std::isfinite(obj.bounding_radius) || obj.bounding_radius < 0.0f ||\n325:         !std::isfinite(obj.local_center.x)||!std::isfinite(obj.local_center.y)||!std::isfinite(obj.local_center.z)) {\n326:         f.kind = RetailRendererWorldError::invalid_handle;\n327:         f.operation = \"0412 valid scene object id, frame, non-empty triangles, and finite radius required\";\n328:         return false;\n329:     }\n330:     for (const auto& existing : scene_objects_) {\n331:         if (existing.id == obj.id) {\n332:             f.kind = RetailRendererWorldError::reentrant;\n333:             f.operation = \"0412 duplicate scene object id\";\n334:             return false;\n335:         }\n336:     }"
+        },
+        {
+          "first": 368,
+          "last": 398,
+          "text": "368:     try {\n369:         scene_objects_.push_back(std::move(obj));\n370:         return true;\n371:     } catch (const std::bad_alloc&) {\n372:         f.kind = RetailRendererWorldError::allocation;\n373:         f.operation = \"0412 scene object allocation\";\n374:     } catch (...) {\n375:         f.kind = RetailRendererWorldError::native_exception;\n376:         f.operation = \"0412 scene object insertion\";\n377:     }\n378:     return false;\n379: }\n380: \n381: bool NativeRetailWorld::remove_scene_object(std::uint64_t id, RetailRendererWorldFailure& f) noexcept {\n382:     if(!access_world(f))return false;\n383:     const auto it = std::find_if(scene_objects_.begin(), scene_objects_.end(),\n384:         [id](const RetailWorldSceneObject& o) { return o.id == id; });\n385:     if (it == scene_objects_.end()) {\n386:         f.kind = RetailRendererWorldError::invalid_handle;\n387:         f.operation = \"0412 scene object id not found\";\n388:         return false;\n389:     }\n390:     scene_objects_.erase(it);\n391:     return true;\n392: }\n393: \n394: void NativeRetailWorld::clear_scene_objects() noexcept {\n395:     if(std::this_thread::get_id()!=thread_||retired_)return;\n396:     scene_objects_.clear();\n397: }\n398: "
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+      "sha256": "6ee418f75fad3bdfffe5fa5aa3bde204c88453ca36da6e08c8acd9e09b93ccf2",
+      "ranges": [
+        {
+          "first": 2513,
+          "last": 2521,
+          "text": "2513:  };\n2514: \n2515:  const auto& objs=world->scene_objects();\n2516:  for(std::size_t oi=0;oi<objs.size();++oi){\n2517:   const auto& obj=objs[oi];\n2518:   if(!obj.visible)continue;\n2519:   ++stats.total_objects;\n2520:   const auto f_obs=frames.observe(obj.frame,failure.frame);\n2521:   if(!f_obs){"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_resources.hpp",
+      "sha256": "ea463ac793c6db39b56c98d64a7815e16cb0183c52908d77950353dc2559a646",
+      "ranges": [
+        {
+          "first": 23,
+          "last": 40,
+          "text": "23:     bool cleanup(RetailRendererWorldFailure&) noexcept;\n24:     bool matches(NativeRetailRendererRasters*, NativeRetailRendererTextures*,\n25:         NativeRetailRendererMaterials*, NativeRetailRendererFrames*, NativeRetailWorld*) const noexcept;\n26:     bool empty() const noexcept;\n27: \n28:     // Ingestion journals only successfully created, actual generational handles.\n29:     std::vector<NativeRetailRasterHandle> rasters;\n30:     std::vector<NativeRetailTextureHandle> textures;\n31:     std::vector<NativeRetailMaterialHandle> materials;\n32:     std::vector<NativeRetailRendererFrameHandle> frames;\n33:     std::vector<std::uint64_t> scene_objects;\n34:     bool owns_bsp{false};\n35: private:\n36:     std::shared_ptr<NativeRetailRendererRasters> raster_owner;\n37:     std::shared_ptr<NativeRetailRendererTextures> texture_owner;\n38:     std::shared_ptr<NativeRetailRendererMaterials> material_owner;\n39:     std::shared_ptr<NativeRetailRendererFrames> frame_owner;\n40:     std::shared_ptr<NativeRetailWorld> world_owner;"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_archive.hpp",
+      "sha256": "37bdb5cc7886412af3478656ddb4a4afa1a887da77a91f4bcb15aed61d6f425a",
+      "ranges": [
+        {
+          "first": 57,
+          "last": 80,
+          "text": "57: struct RetailSsfSceneSelection {\n58:     std::string archive_resource_key;\n59:     RetailArchiveMemberSelector member;\n60:     std::size_t section_index{};\n61:     RetailArchiveMemberSelector clump_resource;\n62:     std::size_t atomic_index{}, morph_index{};\n63:     std::vector<std::size_t> extra_atomic_indices;\n64:     std::vector<std::size_t> texture_resource_indices;\n65:     RetailSsfSceneRenderPolicy render_policy{RetailSsfSceneRenderPolicy::unbound_retail};\n66:     std::optional<RetailSsfSkinBindingSelection> skin_binding;\n67:     // Required explicit native raster binding; never inferred from material IDs.\n68:     std::optional<RetailArmoryRasterState> armory_raster;\n69:     std::optional<RetailArmorySourceRasterDescriptor> armory_source_raster;\n70:     std::optional<std::uint64_t> armory_object_light_mask;\n71: };\n72: struct RetailDecodedSsfScene {\n73:     RetailSsfGeometryData geometry;\n74:     std::vector<RetailSsfGeometryData> extra_geometries;\n75:     std::vector<RetailSsfTextureData> textures;\n76:     std::optional<RetailSsfSkinBinding> skin_binding;\n77:     // Bounded selected record extents supplied to admission/decoding, including\n78:     // source wrappers and opaque record padding. This is not a file IO receipt\n79:     // or a count of just the bytes inside the RW clump root.\n80:     std::size_t serialized_resource_bytes{};"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_archive.cpp",
+      "sha256": "f876625c1f8e376cb6ffbcd402d32d04ecb5790d4175c6435c13bb648c9684ed",
+      "ranges": [
+        {
+          "first": 378,
+          "last": 391,
+          "text": "378:         std::uint64_t running_object_id=base_object_id;\n379:         for(const auto* gp:all_geoms) {\n380:             const auto& data=*gp;\n381:             std::vector<std::size_t> ancestry;\n382:             for(auto i=std::int64_t(data.frame_index);i>=0;i=data.frames[std::size_t(i)].parent)ancestry.push_back(std::size_t(i));\n383:             std::reverse(ancestry.begin(),ancestry.end());\n384:             std::vector<std::vector<RetailWorldTriangleVertex>> groups(data.materials.size());\n385:             for(const auto& triangle:data.triangles)for(const auto index:triangle.vertices) {\n386:                 const auto& source=data.vertices[index];RetailWorldTriangleVertex vertex;\n387:                 vertex.position=source.position;vertex.normal=source.normal;vertex.u=source.uv[0];vertex.v=source.uv[1];\n388:                 vertex.bone_indices=source.bone_indices;vertex.bone_weights=source.bone_weights;\n389:                 vertex.quantized_normal=source.quantized_normal;\n390:                 if(data.has_colors)vertex.stored_color=source.stored_color;\n391:                 for(unsigned c=0;c<4;++c)vertex.color[c]=data.has_colors?source.stored_color[c]/255.0f:1.0f;"
+        },
+        {
+          "first": 461,
+          "last": 464,
+          "text": "461:             for(std::size_t i=0;i<groups.size();++i)if(!groups[i].empty()) {\n462:                 RetailWorldSceneObject object;object.id=running_object_id+i;object.frame=selected_frame;\n463:                 object.local_center=data.bound_center;object.bounding_radius=data.bound_radius;object.material=material_handles[i];\n464:                 object.triangles=std::move(groups[i]);object.diagnostic_unlit_raw_rgba8=!armory_lit;"
+        },
+        {
+          "first": 504,
+          "last": 509,
+          "text": "504:                 // Explicit opaque native preview; source effect/blend policy is not inferred.\n505:                 object.alpha_blended=false;\n506:                 if(!world.add_scene_object(std::move(object),failure.renderer)){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=failure.renderer.operation;return {};}\n507:                 resources.scene_objects.push_back(running_object_id+i);\n508:             }\n509:             running_object_id+=groups.size();"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_continuations.cpp",
+      "sha256": "cf533e3dd5a8796f61e920bd59a018f84bcd77c181b87677bb982883950be9fe",
+      "ranges": [
+        {
+          "first": 21,
+          "last": 33,
+          "text": "21: NativeRetailSceneOwners::~NativeRetailSceneOwners() noexcept {\n22:     if (lights) {\n23:         RetailSceneLightOwnerFailure lf;\n24:         (void)lights->close(lf);\n25:     }\n26:     lights.reset();\n27:     if (world) world->release_gpu_resources();\n28:     if (stream_resources) {\n29:         RetailRendererWorldFailure owned_failure;\n30:         (void)stream_resources->cleanup(owned_failure);\n31:     }\n32:     stream_resources.reset();\n33:     if (gpu_retirement) (void)gpu_retirement->poll();"
+        },
+        {
+          "first": 210,
+          "last": 217,
+          "text": "210:     if(selected_ssf) {\n211:         RetailSceneArchiveFailure af;\n212:         auto loaded=load_retail_ssf_scene_from_archive(main.startup.content,*selected_ssf,\n213:             scene->config.base_object_id,*raster_mod,*tex_mod,*mat_mod,*frame_mod,\n214:             *world,{},af,*scene->stream_resources);\n215:         if(!loaded){f={StartupError::content,af.operation};return RetailStartupGate::native_failure;}\n216:         scene->ssf_data=std::move(*loaded);\n217:         scene->geometry_ingested=true;"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+      "sha256": "38c2e7b65282891cdd45edc11cd305b22abe38b207aa59242228b6aa0d80ceb1",
+      "ranges": [
+        {
+          "first": 48,
+          "last": 59,
+          "text": "48:     bool validate_current_thread(RetailGameSessionFailure&) const noexcept;\n49:     std::shared_ptr<NativeRetailGameControls> controls(RetailGameSessionFailure&) const noexcept;\n50:     std::shared_ptr<NativeRetailMainSettings> settings(RetailGameSessionFailure&) const noexcept;\n51:     // 185CB0/185CC0 scalar game mode; distinct from history, reentry and profile.\n52:     std::optional<std::int32_t> scalar_mode(RetailGameSessionFailure&) const noexcept;\n53:     bool store_scalar_mode_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;\n54:     // Borrowed values require this retained session to span the call.\n55:     NativeRetailGameOptions* game_options(RetailGameSessionFailure&) noexcept;\n56:     NativeRetailRandom* random(RetailGameSessionFailure&) noexcept;\n57:     NativeRetailAuxiliaryWords* auxiliary_words(RetailGameSessionFailure&) noexcept;\n58:     NativeRetailInitialTaskState* initial_task_state(RetailGameSessionFailure&) noexcept;\n59:     NativeRetailTaskDomain* task_domain(RetailGameSessionFailure&) noexcept;"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_domain.hpp",
+      "sha256": "b83eef67d58434210a2f9d63c4891cae465e70c658990962273aa5b5b59f09e4",
+      "ranges": [
+        {
+          "first": 54,
+          "last": 62,
+          "text": "54:     bool reset_task_roots_from_12f0d0(\n55:         std::shared_ptr<NativeRetailGamePool>, RetailTaskDomainFailure&) noexcept;\n56:     bool cancel_first_root_from_12f030(RetailTaskDomainFailure&);\n57:     bool dispatch_first_root_zero_flags_from_12e4e0(RetailTaskDomainFailure&);\n58:     NativeRetailTaskScriptContextState* script_context(RetailTaskDomainFailure&) noexcept;\n59:     bool override_cookie_from_130ab0(std::uint32_t,\n60:         RetailTaskDomainFailure&) noexcept;\n61:     std::optional<std::uint32_t> next_cookie_from_130a50(\n62:         RetailTaskDomainFailure&) noexcept;"
+        },
+        {
+          "first": 75,
+          "last": 81,
+          "text": "75:     // Same live64DF64 read by Main1229E4 and task-list dispatch.\n76:     std::optional<bool> root_wait_inhibited(RetailTaskDomainFailure&) const noexcept;\n77:     NativeRetailTaskRegistry* registry(RetailTaskDomainFailure&) noexcept;\n78:     NativeRetailTaskRegistry* prior_registry_if_born(\n79:         RetailTaskDomainFailure&) noexcept;\n80:     std::optional<RetailTaskDomainObservation> observe(\n81:         RetailTaskDomainFailure&) const noexcept;"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_registry.hpp",
+      "sha256": "dcad4b5de667d2ca00b3a505536b3da24fccd04f3096bbf6bac18a7d74bad51a",
+      "ranges": [
+        {
+          "first": 36,
+          "last": 50,
+          "text": "36: enum class RetailTaskProgramClass { plain_12ec50, retained_frame_12ea90 };\n37: \n38: // A published task must have executable native code and a real retirement\n39: // capability. Test clients provide explicit CPU-only bodies. The retail body\n40: // producers (18E100, 2800F0 and others) remain separate source work.\n41: class NativeRetailTaskBody : public NativeRetailTaskContinuation {\n42: public:\n43:     virtual ~NativeRetailTaskBody() = default;\n44:     // Native lifetime hook for task-body owned state, not an extra retail\n45:     // virtual call. Stock 12EC50 task vtable+0xC is 12EFB0; the selective\n46:     // route performs its current/bit2 guard and cookie writes. Stock 12EC50\n47:     // drains nested lists before native release; retained-frame 12EA90\n48:     // releases its native frame first. This hook is not a game callback.\n49:     virtual void cleanup(bool release_allowed) = 0;\n50: };"
+        },
+        {
+          "first": 109,
+          "last": 134,
+          "text": "109:     std::shared_ptr<NativeRetailTaskObject> publish_task(\n110:         std::uint32_t kind, std::int32_t priority, std::uint32_t source_cookie,\n111:         std::shared_ptr<NativeRetailTaskBody> body,\n112:         RetailTaskRegistryFailure&);\n113:     // A source body with a per-task +E8 list prepares that same native list\n114:     // before publication, then gives the registry its retained identity.\n115:     std::shared_ptr<NativeRetailTaskObject> publish_task(\n116:         std::uint32_t kind, std::int32_t priority, std::uint32_t source_cookie,\n117:         std::shared_ptr<NativeRetailTaskBody> body,\n118:         std::shared_ptr<NativeRetailObserverList> observers_e8,\n119:         std::shared_ptr<NativeRetailObserverList> observers_ec,\n120:         RetailTaskRegistryFailure&);\n121:     // Source 12EA90 retained-frame birth. A real native body owns its typed\n122:     // continuation/frame; no guest-sized stack is allocated by this owner.\n123:     std::shared_ptr<NativeRetailTaskObject> publish_retained_task_from_12ea90(\n124:         std::uint32_t kind, std::int32_t priority, std::uint32_t source_cookie,\n125:         std::shared_ptr<NativeRetailTaskBody> body,\n126:         RetailTaskRegistryFailure&);\n127:     std::shared_ptr<NativeRetailTaskObject> publish_retained_task_from_12ea90(\n128:         std::uint32_t kind, std::int32_t priority, std::uint32_t source_cookie,\n129:         std::shared_ptr<NativeRetailTaskBody> body,\n130:         std::shared_ptr<NativeRetailObserverList> observers_e8,\n131:         std::shared_ptr<NativeRetailObserverList> observers_ec,\n132:         RetailTaskRegistryFailure&);\n133:     // Engaged null means the original not-found result. This lookup may\n134:     // retire stale links and invoke real cleanup; control transfers propagate."
+        },
+        {
+          "first": 161,
+          "last": 164,
+          "text": "161:     bool cancel_first_root_from_12f030(RetailTaskRegistryFailure&);\n162:     bool dispatch_first_root_zero_flags_from_12e670(\n163:         bool source_bit5_inhibited, bool source_root_wait_inhibited,\n164:         NativeRetailTaskScriptContextState&,"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_execution.hpp",
+      "sha256": "5253c0a7bc56ea382e0a3e804c829dee1248b7354f9acf14462246e49c0a0264",
+      "ranges": [
+        {
+          "first": 11,
+          "last": 29,
+          "text": "11: enum class NativeTaskStepKind { returned_float, yield_to, wait_at };\n12: class NativeRetailTaskContinuation;\n13: struct NativeTaskStep {\n14:     NativeTaskStepKind kind{NativeTaskStepKind::returned_float};\n15:     float value{};\n16:     std::shared_ptr<NativeRetailTaskContinuation> next;\n17:     static NativeTaskStep returned(float value) noexcept;\n18:     static NativeTaskStep yield(std::shared_ptr<NativeRetailTaskContinuation>, float value) noexcept;\n19:     static NativeTaskStep wait(std::shared_ptr<NativeRetailTaskContinuation>, float duration) noexcept;\n20: };\n21: class NativeRetailTaskContinuation {\n22: public:\n23:     virtual ~NativeRetailTaskContinuation() = default;\n24:     virtual NativeTaskStep run() = 0;\n25: };\n26: \n27: enum class RetailTaskExecutionError {\n28:     none, wrong_thread, foreign_task, missing_body, unsupported_source_branch,\n29:     unsupported_float, malformed_step, reentrant, after_effect_unknown,"
+        },
+        {
+          "first": 48,
+          "last": 63,
+          "text": "48: };\n49: \n50: // Class-aware source12DFF0 and12E2F0 control on a real registry task. Only\n51: // retained-frame12EA90 tasks can suspend at12E410; stock12E090 returns.\n52: // The caller proves 12E670 readiness and owns the registry for this lifetime.\n53: // Only the source initial no-script/flag-zero task branch is admitted here.\n54: class NativeRetailTaskExecution final {\n55: public:\n56:     explicit NativeRetailTaskExecution(NativeRetailTaskRegistry& registry) noexcept;\n57:     NativeRetailTaskExecution(const NativeRetailTaskExecution&) = delete;\n58:     NativeRetailTaskExecution& operator=(const NativeRetailTaskExecution&) = delete;\n59:     std::optional<NativeTaskRunOutcome> invoke_virtual_10_initial(\n60:         const std::shared_ptr<NativeRetailTaskObject>&,\n61:         RetailTaskExecutionFailure&);\n62:     std::optional<NativeTaskExecutionObservation> observe(\n63:         const std::shared_ptr<NativeRetailTaskObject>&,"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_initial_task_main.cpp",
+      "sha256": "c3f8daf6e5e127e6115bffe0053f4c1a8d4ff15eae766f05f5decff7dd56575b",
+      "ranges": [
+        {
+          "first": 73,
+          "last": 109,
+          "text": "73:     // Allocate/authenticate the real 18E100 body and both native observer\n74:     // identities before 130A50 consumes its one-shot/sequence cookie.\n75:     RetailInitialTaskFailure body_failure;\n76:     auto body=NativeRetailInitialTaskBody::create(main,session,body_failure);\n77:     if(!body)\n78:         return fail(f,body_failure.kind==RetailInitialTaskError::allocation\n79:             ? StartupError::allocation : StartupError::game_session,\n80:             body_failure.operation);\n81:     std::shared_ptr<NativeRetailObserverList> e8,ec;\n82:     try {\n83:         e8=std::make_shared<NativeRetailObserverList>(pool);\n84:         ec=std::make_shared<NativeRetailObserverList>(pool);\n85:     } catch(const std::bad_alloc&) {\n86:         return fail(f,StartupError::allocation,\n87:                     \"12EA90 initial task native observer allocation\");\n88:     } catch(const std::length_error&) {\n89:         return fail(f,StartupError::allocation,\n90:                     \"12EA90 initial task native observer capacity\");\n91:     } catch(...) {\n92:         return fail(f,StartupError::native_exception,\n93:                     \"12EA90 initial task native observer construction\");\n94:     }\n95: \n96:     const auto cookie=domain->next_cookie_from_130a50(f.game.task_domain);\n97:     if(!cookie) {\n98:         f.game.kind=RetailGameSessionError::task_domain;\n99:         return fail(f,StartupError::game_session,\n100:                     \"12EA90 actual 130A50 task identity producer\");\n101:     }\n102:     // Source 12DCC0 calls 12EA90, installs 18E100 through 12F100 and then\n103:     // publishes the priority link. The native frame is the typed body and\n104:     // continuation; there is no 0x4000-byte guest stack or register image.\n105:     try {\n106:         auto task=registry->publish_retained_task_from_12ea90(\n107:             request.kind,static_cast<std::int32_t>(request.priority),*cookie,\n108:             std::move(body),std::move(e8),std::move(ec),\n109:             f.game.task_domain.registry);"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_dispatch_main.cpp",
+      "sha256": "908eafb9245e9cf1d52c908b242815c3ff946349dccc263b5bb05d3ae34e0e12",
+      "ranges": [
+        {
+          "first": 6,
+          "last": 34,
+          "text": "6: bool dispatch_retail_task_lists(NativeRetailMainState& main,StartupFailure& f) {\n7:     f={};\n8:     if(!main.lifetime || !main.lifetime->active_on_owner_thread()) {\n9:         f={StartupError::game_session,\"Main12E4E0 owner thread/lifetime\"};\n10:         return false;\n11:     }\n12:     const auto session=main.startup.game_session;\n13:     if(!session) {\n14:         f={StartupError::game_session,\"Main12E4E0 actual Session missing\"};\n15:         return false;\n16:     }\n17:     auto* domain=session->task_domain(f.game);\n18:     if(!domain) {\n19:         f.kind=StartupError::game_session;\n20:         f.operation=\"Main12E4E0 persistent task domain\";\n21:         return false;\n22:     }\n23:     // The admitted source-born task classes have no script/task flags; the\n24:     // second root is original BSS-empty and has no native12F250 producer.\n25:     // That later producer and the full script/delta branches remain strong\n26:     // missing implementations, never silently published into this route.\n27:     // The existing domain performs real wait/body/cleanup/context effects.\n28:     if(!domain->dispatch_first_root_zero_flags_from_12e4e0(f.game.task_domain)) {\n29:         f.kind=StartupError::game_session;\n30:         f.game.kind=RetailGameSessionError::task_domain;\n31:         f.operation=\"Main12E4E0 source-born task dispatch\";\n32:         return false;\n33:     }\n34:     return true;"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_domain.cpp",
+      "sha256": "bed23b2c134c8863b19872507b7a41edd76d6d2425ca4480a5d93f4d0fcb24c0",
+      "ranges": [
+        {
+          "first": 101,
+          "last": 117,
+          "text": "101: bool NativeRetailTaskDomain::dispatch_first_root_zero_flags_from_12e4e0(\n102:     RetailTaskDomainFailure& f) {\n103:     if (!access(f)) return false;\n104:     if (!registry_)\n105:         return fail(f, RetailTaskDomainError::registry_unborn,\n106:                     \"12E4E0 task roots have not been born\");\n107:     const auto inhibited=controls_->task_dispatch_inhibited_bit5(f.controls);\n108:     if (!inhibited)\n109:         return fail(f, RetailTaskDomainError::controls,\n110:                     \"12E670 live byte 660081 bit5\");\n111:     // This is the source initial first-list/no-script/zero-task-flags path.\n112:     // The second source root is BSS-empty until a real producer attaches it.\n113:     if (!registry_->dispatch_first_root_zero_flags_from_12e670(\n114:             *inhibited, root_wait_inhibited_, script_context_, f.registry))\n115:         return fail(f, RetailTaskDomainError::registry,\n116:                     \"12E4E0 first task-list dispatch\");\n117:     return true;"
+        }
+      ]
+    }
+  ],
+  "existing_wall_hider_receipt": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\mko-queuekey02\\MKO_QUEUEKEY_COMMAND_RECEIPT.json",
+    "sha256": "311797313da8deeba560ac194c187c605e9c8d00846bbf5f3e5a85d0133543cf"
+  },
+  "findings": [
+    {
+      "fact": "RetailWorldSceneObject.visible is an insertion-time bool. Renderer skips false. Public World scene-object API exposes add/remove/clear and const vector; no existing in-place visibility mutation.",
+      "references": [
+        "retail_renderer_world.hpp:108,202-205",
+        "retail_renderer_cameras.cpp:2518"
+      ]
+    },
+    {
+      "fact": "Repeated add with the same ID rejects with reentrant/duplicate scene object id. It is not an update route. remove erases the matching record.",
+      "references": [
+        "retail_renderer_world.cpp:330-335,381-391"
+      ]
+    },
+    {
+      "fact": "SSF ingestion splits each selected geometry by material. Native IDs are running_object_id+i; next geometry advances by material-group count. This is not a direct source selector B1/B2 identity mapping.",
+      "references": [
+        "retail_scene_archive.cpp:378-385,461-464,504-509"
+      ]
+    },
+    {
+      "fact": "NativeRetailSceneOwners retains World, stream resource journal, selected SSF metadata, and light owners; current config/owner has no wall-visibility owner or source-selector binding. Existing destructor closes lights before scene cleanup.",
+      "references": [
+        "retail_scene_owners.hpp:25-75",
+        "retail_first_scene_continuations.cpp:21-33"
+      ]
+    },
+    {
+      "fact": "Actual retained Session exposes borrowed TaskDomain (Session must span call); Domain exposes the existing source-born ordered Registry, cookie producer, and zero-flag first-root dispatcher.",
+      "references": [
+        "retail_game_session.hpp:54-59",
+        "retail_task_domain.hpp:54-62,75-79"
+      ]
+    },
+    {
+      "fact": "Registry publication requires executable NativeRetailTaskBody with cleanup. Plain12EC50 and retained-frame12EA90 are distinct. Continuations return/yield/wait typed steps. Initial task is a concrete example: authenticate body and observer owners, obtain source cookie, publish retained task.",
+      "references": [
+        "retail_task_registry.hpp:36-50,109-134",
+        "retail_task_execution.hpp:11-29",
+        "retail_initial_task_main.cpp:73-109"
+      ]
+    },
+    {
+      "fact": "Current main task dispatcher explicitly admits initial no-script/zero-task-flags first root. The second root and full script/delta branches remain unimplemented. The presence of typed task infrastructure does not admit MKO function30.",
+      "references": [
+        "retail_task_dispatch_main.cpp:23-28",
+        "retail_task_domain.cpp:111-114"
+      ]
+    }
+  ],
+  "wall_hider_limits": [
+    "Existing exact receipt proves commands in function30 for selectors B1/B2 via237B90 ->14A240, but actual function30 entry/task invocation remains OPEN.",
+    "No ordinary direct calls was not proof of no indirect/native-task entry.",
+    "The prior saved-state raster observations had atomic byte2 bit4 clear for B1/B2, hence no31DB60 enqueue there; forced visibility remains a constructed component.",
+    "No source selector/native-object mapping, source timing, task class/cookie/priority, scheduler wake units, or downstream visibility semantics are inferred here."
+  ],
+  "conclusion": "World is the renderer mutation seam, SceneOwners is the live scene lifetime/binding seam, and retained Session ->TaskDomain ->Registry is the existing typed task publication/dispatch seam. A new concrete source-bound visibility capability and owner are needed; source task ingress must first be proved by source recovery.",
+  "canonical_edits": 0,
+  "builds": 0,
+  "oracle_runs": 0
+}

@@ -1,0 +1,159 @@
+{
+  "status": "PASS_ORIGINAL_FILE_BACKED_WORD_JOINS",
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "language": "r5900:LE:32:default",
+  "source": "Read-only existing Ghidra MCP program; no project switch, edits or lock removal.",
+  "functions": [
+    {
+      "listing": "camera17ed40.private.json",
+      "listing_sha256": "d63d3168cb0ff090cc81b25a6f529d24005f4cb00c65356748ee8e2b7e6dd345",
+      "start": "0017ED40",
+      "end_exclusive": "0017EE2C",
+      "words": 59,
+      "listed_words": 59,
+      "omitted_zero_words": [],
+      "body_sha256": "623b92705bd419fce18e6dae0e00618b1e863c470d9d3c535f90befb260b63f4",
+      "segment": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984
+      }
+    },
+    {
+      "listing": "camera180ed0.private.json",
+      "listing_sha256": "0a1ffd97ca2b6041f3a482b167631a5f43a0f957bd8904611d613b45fc49dcc5",
+      "start": "00180ED0",
+      "end_exclusive": "00181304",
+      "words": 269,
+      "listed_words": 268,
+      "omitted_zero_words": [
+        "001812A4"
+      ],
+      "body_sha256": "fd17eb723dd4e96b9eb5063297767a80f7469ba7d08f904c3442c6794f5094a3",
+      "segment": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984
+      }
+    },
+    {
+      "listing": "queue31ce60.private.json",
+      "listing_sha256": "57e854fd73fbdae1378e08af5a9ae909ef3c24e767a3ba93d36ebd4d6718d30e",
+      "start": "0031CE60",
+      "end_exclusive": "0031CF98",
+      "words": 78,
+      "listed_words": 76,
+      "omitted_zero_words": [
+        "0031CEFC",
+        "0031CF34"
+      ],
+      "body_sha256": "5beeaea6e64ada84159f7d1e08298382a744618fc5351aefa8c34f4756eb41b4",
+      "segment": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984
+      }
+    },
+    {
+      "listing": "queue31d230.private.json",
+      "listing_sha256": "61eb105e038ef375b405e7a71ef91ce858e198c59386c54810520fcfec2d3834",
+      "start": "0031D230",
+      "end_exclusive": "0031D3A4",
+      "words": 93,
+      "listed_words": 93,
+      "omitted_zero_words": [],
+      "body_sha256": "92ecd82b5df1b2ff1b5b36d9adaa5851a2ef124bc745a6311d70fb1f6ddfbf2b",
+      "segment": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984
+      }
+    },
+    {
+      "listing": "queue31d3b0.private.json",
+      "listing_sha256": "e27d3b02c9e45dca42d09b54b71f0e743ba6d4eaf550d27c0eb43362bbcd7231",
+      "start": "0031D3B0",
+      "end_exclusive": "0031D7AC",
+      "words": 255,
+      "listed_words": 245,
+      "omitted_zero_words": [
+        "0031D534",
+        "0031D54C",
+        "0031D5CC",
+        "0031D5E4",
+        "0031D5FC",
+        "0031D65C",
+        "0031D6A4",
+        "0031D6BC",
+        "0031D73C",
+        "0031D754"
+      ],
+      "body_sha256": "14df23457d7015e29e925927d852cd40d1988972e223f40a46d43076e08386dd",
+      "segment": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984
+      }
+    },
+    {
+      "listing": "slot127120.private.json",
+      "listing_sha256": "4ba687330a24bb96720b4492fa5882a535b0a07974ae8bceaa42125234e37659",
+      "start": "00127120",
+      "end_exclusive": "0012725C",
+      "words": 79,
+      "listed_words": 79,
+      "omitted_zero_words": [],
+      "body_sha256": "a16e1139fdc3f725c746c8347e1ded16ee781c5883c12316ae5df9a559d4af73",
+      "segment": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984
+      }
+    },
+    {
+      "listing": "slot1817c0.private.json",
+      "listing_sha256": "0861511e9de7fe61eceebe84a9cb964a502c294dab362b779d92dae7f0c16d57",
+      "start": "001817C0",
+      "end_exclusive": "001817E8",
+      "words": 10,
+      "listed_words": 10,
+      "omitted_zero_words": [],
+      "body_sha256": "095213ba3f2c1b5526b28f2f8cd612e0f66b2f2973007c00f4a6d9b8aeee0105",
+      "segment": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984
+      }
+    },
+    {
+      "listing": "slot1817f0.private.json",
+      "listing_sha256": "c323d8bb9b03b359a1a7df904d6178ca7a1532790c6f3845c96e848d74adf572",
+      "start": "001817F0",
+      "end_exclusive": "00181818",
+      "words": 10,
+      "listed_words": 10,
+      "omitted_zero_words": [],
+      "body_sha256": "25c5ff86012c813d5b85f37ec11bbe71dfa48946900d9593c34e481609aa674a",
+      "segment": {
+        "offset": 256,
+        "vaddr": 1048576,
+        "filesz": 5561984
+      }
+    }
+  ],
+  "source_functions": 8,
+  "listed_words": 840,
+  "claims": [
+    "31D3B0 reads signed32 keys via sign-extendingLW before signedSLT; equal keys use orderedC.LE.S depth.",
+    "31CE60 traverses child+8, node, then child+4. Rotations preserve in-order sequence. This yields ascending signedkey, descendingdepth, insertionorder for equal key/depth.",
+    "31D230 computes depth only forkey45. Everyotherkey gets exactzero. Nativekey45 arithmetic is a separate unboundcapability; original250entrypool is not a hostlimit.",
+    "180ED0 creates tag1003 transformwrapper around each actualRwCameraframe at181010 andstoresrecord+4.1810EC/F4/FC initialize the saved pointer/cookie pair+14/+18 from SAMEwrapper.1817F0 returnsaddress ofthatpair;1817C0 returnsdirectrecord+4pointer. Do not call either channelgameplayer byassumption."
+  ],
+  "limits": [
+    "Later retargeting and live native camera/transform task ingress remain unproved.",
+    "This is source identity and static behavior; no original execution, native admission or gamepass."
+  ]
+}

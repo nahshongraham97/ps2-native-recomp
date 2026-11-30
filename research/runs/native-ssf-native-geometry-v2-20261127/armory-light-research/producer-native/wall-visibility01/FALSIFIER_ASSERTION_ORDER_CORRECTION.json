@@ -1,0 +1,10 @@
+{
+  "status": "EXPECTED_ASSERTION_ORDER_CORRECTION_ONLY",
+  "prior_plan_sha256": "096afb851cb62cb2ab57e4b281bab6de48e1ec1695e4f878ffcff3312fded1b8",
+  "prior_result_sha256": "f97afc73c325d43cbbe7f4bae29395689d9846df17a4368f7cc9564b13686ad7",
+  "old_expected": "native source queue actually submits both authentic material groups outside diagnostic passes",
+  "new_expected": "source scene yield cannot be skipped",
+  "source_changes": [],
+  "fixture_assertion_changes": [],
+  "reason": "Removing submit_object makes the guarded incomplete scene return success; the unchanged earlier negative scene-yield check rejects before the later draw-count check."
+}

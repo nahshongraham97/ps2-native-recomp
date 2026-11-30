@@ -1,0 +1,31 @@
+{
+  "status": "PASS_ELF_REGINFO_AND_ORIGINAL_SIGNED_IMMEDIATE_JOIN",
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "reginfo_file_offset": 5562328,
+  "reginfo_sha256": "cb1fa08a97d8322b63e497475e672e986c1792c7df794f1b1e09eb3b3350a2d1",
+  "gp": "006540F0",
+  "source_loads": [
+    {
+      "pc": "0031D338",
+      "file_offset": 2217016,
+      "word": "8F85AC14",
+      "signed_immediate": -21484,
+      "source_data_address": "0064ED04"
+    },
+    {
+      "pc": "0031D3B0",
+      "file_offset": 2217136,
+      "word": "8F87AC10",
+      "signed_immediate": -21488,
+      "source_data_address": "0064ED00"
+    },
+    {
+      "pc": "0031D254",
+      "file_offset": 2216788,
+      "word": "8F83850C",
+      "signed_immediate": -31476,
+      "source_data_address": "0064C5FC"
+    }
+  ],
+  "scope": "Offline source provenance only. Native production has no GP or fixed address map."
+}

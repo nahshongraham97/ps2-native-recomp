@@ -1,0 +1,7 @@
+{
+  "status": "IMPLEMENTED_NOT_EXECUTED",
+  "before_sha256": "caf4a1be7c5549f647975ce7cfc404c3914b27a1c421418c6a00cd2437a30709",
+  "after_sha256": "31d68a8f670c5c4ad9b319187500b4052fb367e8a599ff7c876038cbe7ad2c8b",
+  "reason": "Review showed same-key GPU coverage cannot reject renderer sort-bypass. New test compares first-draw hardware depth with independent single-group hardware references for signed extrema and equal-key insertion order.",
+  "scope": "Test-only diagnostic readback, not production pixel readback or source game execution."
+}

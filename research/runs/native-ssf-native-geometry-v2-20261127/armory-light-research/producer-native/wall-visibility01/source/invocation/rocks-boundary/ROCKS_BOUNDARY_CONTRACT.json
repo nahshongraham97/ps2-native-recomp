@@ -1,0 +1,314 @@
+{
+  "schema": "mkar.armory-rocks.native-boundary.v1",
+  "status": "SOURCE_BOUNDARY_PROVED_REQUIRED_SERVICES_OPEN_NO_NATIVE_FX_IMPLEMENTED",
+  "scope": "Actual original PS2 Armory startup factory291C00, callback292090, particle updates and instance-component lifecycle. Read-only private research. Not whole-function numerical equivalence or a shipping implementation.",
+  "source_basis": {
+    "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "callback31_receipt": "../callback31/CALLBACK31_RECEIPT.json",
+    "callback31_sha256": "72a5ea38b23bde4cddfa29770e372759b02dc573ad3e841558c6c572d235ea49",
+    "word_joins": "WORD_JOINS.json",
+    "resource_join": "RESOURCE_RANGE_JOIN.json",
+    "native_inventory": "NATIVE_SERVICE_INVENTORY.json"
+  },
+  "classification_rule": "Symbol names from prior references locate candidates only. Typed field labels below are descriptive names justified by joined stores/loads. Every body and direct JAL/delay is independently joined to original ELF PT_LOAD bytes. Decompiler names/signatures are not ABI authority.",
+  "actual_invocation": {
+    "command_offset": 20200,
+    "script": "startup_armory ID5",
+    "raw_native_code": "02000158",
+    "wrapper": "00236e40",
+    "callee": "00291c00",
+    "arguments": {
+      "primary_capacity": 7,
+      "secondary_capacity": 85,
+      "minimum_interval_bits": "00000000",
+      "maximum_interval_bits": "41200000"
+    },
+    "guard": "Factory clears global owner/stamp then current level index660094 must equal2; first300050(ARMORY_ROCKS,A019,0) must succeed.",
+    "repeated_call_limit": "Clearing global handle does not prove retirement of previous owners; repeated-creation policy remains a required lifecycle boundary."
+  },
+  "typed_layouts": {
+    "emitter": {
+      "original_bytes": 72,
+      "fields": [
+        [
+          "00..07",
+          "source component header preserved by12DAD0; no native pointer/header serialization"
+        ],
+        [
+          "08..1F",
+          "up to6 primary instance-component references, actual available atomic list order"
+        ],
+        [
+          "20",
+          "secondary instance-component reference"
+        ],
+        [
+          "24",
+          "primary batch count"
+        ],
+        [
+          "28",
+          "next primary batch index"
+        ],
+        [
+          "2C",
+          "remaining emission interval"
+        ],
+        [
+          "30",
+          "minimum interval"
+        ],
+        [
+          "34",
+          "maximum interval"
+        ],
+        [
+          "38/3C",
+          "observed background selector10 descriptor and source lifetime stamp"
+        ],
+        [
+          "40",
+          "captured descriptor scalar at descriptor+34"
+        ],
+        [
+          "44",
+          "emission suppressed flag"
+        ]
+      ]
+    },
+    "particle": {
+      "original_bytes": 56,
+      "fields": [
+        [
+          "00",
+          "mode0 ballistic/bounce,mode1 translated exit"
+        ],
+        [
+          "04",
+          "remaining bounce count"
+        ],
+        [
+          "08/0C/10",
+          "per-callback XYZ displacement"
+        ],
+        [
+          "14/18/1C",
+          "XYZ scale"
+        ],
+        [
+          "20/24/28",
+          "angle increments"
+        ],
+        [
+          "2C/30/34",
+          "angles passed to157F40"
+        ]
+      ]
+    },
+    "instance_batch": {
+      "original_bytes": 36,
+      "fields": [
+        [
+          "00/04",
+          "component vtable/source lifetime"
+        ],
+        [
+          "08",
+          "64-byte matrix array"
+        ],
+        [
+          "0C",
+          "active instance count"
+        ],
+        [
+          "10",
+          "capacity"
+        ],
+        [
+          "14",
+          "8-byte saved callback storage; callback at+4"
+        ],
+        [
+          "18",
+          "source atomic"
+        ],
+        [
+          "1C",
+          "56-byte particle records for this caller"
+        ],
+        [
+          "20",
+          "4-byte per-instance flags array"
+        ]
+      ],
+      "backing_bytes": "capacity*(64+56+4)+8; matrix/state/callbackpair/flags in that order. Native storage can use typed vectors; do not preserve source pointers."
+    }
+  },
+  "construction_and_ownership": [
+    {
+      "pc": "00291c4c..00291c7c",
+      "operation": "Create first named ARMORY_ROCKS object, attach under BACKGROUND child/lifetime list+2C."
+    },
+    {
+      "pc": "00291c80..00291cdc",
+      "operation": "12DE80 creates plain12EC50 task tagA010 priority0x20, callback292090 and72B observed data object.12DAD0 clears all data except first8B header. Store task identity/stamp globally; attach task under same BACKGROUND list."
+    },
+    {
+      "pc": "00291ce0..00291e4c",
+      "operation": "Set min/max intervals, first object mask1;13BAC0 binds descriptors; iterate generation-valid object list owner+94, max6. Set descriptor byte9 masks0x08/0x10;13FD60.212C60(descriptor,7,56,0), set active count0, clear every particle record."
+    },
+    {
+      "pc": "00291e50..00291fb4",
+      "operation": "Create second same named object, mask1, attach;13BAC0;13FD80 all descriptors, select atomic1 via13B670;set byte9 masks0x08/0x10;13FD60;212C60(descriptor,85,56,0); active0 and clear particle records."
+    },
+    {
+      "pc": "00291fb8..00291ffc",
+      "operation": "Select BACKGROUND atomic10, capture descriptor+34 scalar and pointer/stamp. Original loads scalar before null guard. Native must refuse unavailable required target rather than emulate invalid memory."
+    }
+  ],
+  "ordered_callback": [
+    {
+      "pc": "002920b4..002920cc",
+      "operation": "Read current task data. Absent data returns f0=-1. No generic stop/wake semantics inferred."
+    },
+    {
+      "pc": "002920d0..002920e0",
+      "operation": "timer=SUB(timer,122B80()) before suppression check."
+    },
+    {
+      "pc": "002920e4..00292264",
+      "operation": "Only suppression==0 and timer<=0: choose current primary batch. If full, skip emission and skip timer reset/index advance. Otherwise append one mode0 rock, advance batch round-robin, reset timer=min+random_nonnegative(max-min)."
+    },
+    {
+      "pc": "00292268..00292304",
+      "operation": "Primary batches iterate in source list order and ascending index; accumulate active counts before updating each batch. Mode0 calls2927D0; mode1 calls2923E0 with a2=1. Active count is reread after each call; swap removal plus index increment skips the swapped-in rock until next callback."
+    },
+    {
+      "pc": "00292308..00292338",
+      "operation": "If pre-update accumulated primary count==0, restore captured background scalar. Original stale/null-target path can write throughzero; native must require lifetime-valid target."
+    },
+    {
+      "pc": "0029233c..002923ac",
+      "operation": "Iterate secondary batch after primaries, same source ascending index/count reread. Mode1 passes impact-effects=false. New fragments appended by primary impacts can be processed in this same callback."
+    },
+    {
+      "pc": "002923b0..002923dc",
+      "operation": "Return f0=+1. Scheduling cadence/result consumer remains unbound."
+    }
+  ],
+  "primary_emission": {
+    "pc": "0029213c..00292264",
+    "position": "(sym(3F19999A),40E40000,ADD(C1640000,sym(3F19999A)));158050 writes matrix placement.",
+    "state": "mode0,bounces2,velocity=(0,BB449BA6,0),angles0;angular increments3*sym(41200000);uniform scale ADD(3FF00000,nonnegative(40840000)).",
+    "random_draws_in_order": [
+      "positionX sym(.6)",
+      "positionZ sym(.6)",
+      "angleIncrementX sym(10)",
+      "angleIncrementY sym(10)",
+      "angleIncrementZ sym(10)",
+      "uniformScale nonnegative(4.125)",
+      "nextInterval nonnegative(max-min)"
+    ],
+    "draw_count": 7,
+    "limits": "All floating operations preserve original instruction boundaries; no accepted full effect arithmetic policy yet."
+  },
+  "mode0_update": {
+    "body": "002927d0..00292ab0 exclusive",
+    "order": "ADD XYZ translation with displacement; ADD angles with angle increments; original wrap operations;157F40(scale,angles,position); test produced matrixY < BF19999A.",
+    "wrap_caution": "2928BC..29291C tests angleX+2C, then angularIncrementY+24 while subtracting360 from angleY+30, then angularIncrementZ+28 and subtracts360 from that increment itself. Joined original words confirm this asymmetric behavior; do not silently repair it.",
+    "bounce": "If below -.6, clamp matrixY=-.6 and decrement bounces. Remaining<1: mode1,velocity=(0,0,BE000000). Else replace angle increments with3*sym(15),velocityX=DIV(MUL(CVT(bounces),sym(.4)),3),velocityZ similarly sym(.2),velocityY=MUL(oldY,BE99999A). Otherwise velocityY=SUB(oldY,3C23D70A).",
+    "random_draws_per_bounce": 5,
+    "clock": "Motion uses displacement per callback without122B80 multiplication. Substituting variable-delta physics changes source behavior."
+  },
+  "mode1_update": {
+    "body": "002923e0..00292618 exclusive",
+    "operation": "ADD position/displacement then157F40; if producedZ<C1A80000 (-21), optionally impact-effects, then remove via last-instance matrix/flags/56B-state swap and decrement active.",
+    "primary_impact": "Set background descriptor byte8 bit1, capturedScalar+nonnegative(3E4CCCCD) into descriptor+34; actual JAL2F9380(name rock_crush_smoke,4),2F8F10,ifnonzero2F96B0(effect,0x202,f12/13/14 position),2FC2B0(effect),then292620(7,position).",
+    "alias_limit": "Decompiler labels lookup thunk2FF440; original JAL at292504 targets2F9380. Required callee identity is2F9380 until its own body/alias proof.",
+    "secondary_impact": "Impact-effects false: no smoke, scalar randomization or fragment generation, only removal.",
+    "random": "One scalar draw per primary impact plus fragment draws; smoke service may consume additional shared draws and must not be bypassed."
+  },
+  "secondary_burst": {
+    "body": "00292620..002927cc exclusive",
+    "operation": "Attempt up to7 appends but return immediately at capacity85. PositionX +=sym(.5), Y/Z originalimpact;mode0,bounces0;velocityX=sym(.05),Y=ADD(.1,nonnegative(.1)),Z=ADD(.15,nonnegative(.1));angles0,angleIncrements3*sym(20);uniformScale=ADD(1,nonnegative(3)).",
+    "draw_count_per_created_fragment": 8,
+    "limit": "29270C explicitly reloads .1 into f12 before the second nonnegative call; decompiler omits that argument. Exact original words govern."
+  },
+  "services": {
+    "clock": {
+      "getter": "122B80 JR RA; delayLWC1 f0,gp-625C =64DE94",
+      "proved": "Returns raw binary32 step; no arithmetic. Used only to decrement emitter timer.",
+      "open": "Actual writer/units/pause/timebase and callback cadence not proved here. Required typed current-step input; no seconds assumption."
+    },
+    "random": {
+      "core": "26D4A0 shared state via existing NativeRetailRandom.next",
+      "symmetric": "185B70: a=ABS(MUL(binary32(2),f12));u=CVT.S.W(next&FFFF);result=SUB(DIV(MUL(a,u),binary32bits477FFF00),f12).",
+      "nonnegative": "185BE0: a=ABS(f12);u=CVT.S.W(next&FFFF);result=DIV(MUL(a,u),binary32bits477FFF00).",
+      "limits": "477FFF00 is exactly65535.0. One raw draw each, including zero amplitudes. Native low16_range is not equivalent. Ordinary host FMA/reassociation/normalization unproved."
+    },
+    "transforms": {
+      "calls": [
+        "158050 placement",
+        "157F40 scaled Euler transform",
+        "156F10 matrix copy"
+      ],
+      "open": "157F40 full scaled matrix math and numeric policy not admitted by the directional-light AT-only component."
+    },
+    "task": {
+      "proved": "12DE80 selects12EC50 plain source class, allocates observed72B data atvt59FE40 when out pointer exists, calls12F100(priority,task,kind,callback,data).12DAD0 clears preserving header.",
+      "existing": "NativeRetailTaskRegistry/Execution/Body+cleanup and observed scene lifetime already exist.",
+      "open": "Concrete A010 producer, callback-result consumer, priority/cadence, retirement order and resource owner drain. Suppression is not destruction."
+    }
+  },
+  "rendering_and_teardown": {
+    "allocation": "212C60 allocates36B component(vt59FD80) and one contiguous native source buffer, saves atomic+48 callback, initializes identity matrices/flags and instance flagsbit0, attaches descriptor+20/componentstamp+24. If saved callback212F50, replace savedcallback with213040(return0) to prevent recursive invocation.",
+    "draw_callback": "212F50 resolves descriptor atomicplugin+8 then generation-valid component via descriptor+20/+24; validates buffer and savedcallback; unless byte9 mask0x10 bypass,213050 computes per-instanceflags/camera visibility,return0 prevents draw; otherwise invokes savedcallback once. This body does not itself loop draw matrices.",
+    "visibility": "213050 mode7 clears flags mask0x02 and counts mask0x01; other mode uses camera181870, atomic/frame/sphere and1A62F0 on each instance position. Exact downstream interpretation/render pipeline consumer remains required.",
+    "destructor": "212BB0 restores atomic+48 from savedcallback (or1C9210 ifnull), frees buffer12DA60, zeroesgeneration+4 then130CF0. Does not itself prove top-level scene/task destruction order; native references must keep atomic alive through restoration and cleanup.",
+    "graphics_limit": "Actual rock geometry/material pipeline is not covered by current BG-only whitelist. Must inspect/reuse asset-selected pipeline consumer and native state, not silently force BG shader/material IDs or claim GPU instancing implemented."
+  },
+  "required_open_callees": [
+    {
+      "source": "300050/13BAC0/13B670",
+      "needed": "source-corresponding named resource owner, cloned atomics, ordering/selector identity and all rock material/pipeline admission"
+    },
+    {
+      "source": "12FEE0 plus source task/background destruction",
+      "needed": "registration and retirement order for both resource objects, task and instance components"
+    },
+    {
+      "source": "12F100 and callback-result/scheduler consumer",
+      "needed": "concrete A010 cadence and f0 ABI meaning"
+    },
+    {
+      "source": "writer of64DE94",
+      "needed": "actual game step provenance, units and pause behavior"
+    },
+    {
+      "source": "157F40 and158050",
+      "needed": "full per-instance scaled transform numeric policy and all angle behavior"
+    },
+    {
+      "source": "saved atomic render callback/pipeline",
+      "needed": "actual consumption of matrices, activecount and flags from212C60; full pipeline/material/raster source policy"
+    },
+    {
+      "source": "2F9380/2F8F10/2F96B0/2FC2B0",
+      "needed": "rock_crush_smoke resource, spawn/update/retirement and shared random/effect ordering"
+    }
+  ],
+  "next_native_binding_candidate": "A typed ArmoryRockEmitter owned by the actual Background/scene lifetime: immutable admitted rock resources, bounded primary/secondary instance batches, explicit shared NativeRetailRandom dependency, source-step/cadence capability, typed transform evaluator, required smoke effect service and callback31 set_emission_suppressed. Implement fixed source order as ordinary native functions; no guest pointers/opcode/register arrays/VM or microcode. Fail required unknown services by name. Existing source task/world/frame/resource primitives should be composed before proposing generic infrastructure.",
+  "xbox": "Not consulted: no verified Xbox role equivalence is needed to prove this exact PS2 emitter boundary. Existing Xbox plugin registration parallels do not establish effect semantics.",
+  "limits": [
+    "No original game/oracle/saved-state replay or hardware execution.",
+    "No native effect implemented or runnable GPU effect claimed.",
+    "Source whole bodies joined with4 explicit omitted NOP words; all branch/call delays joined.",
+    "Current frozen canonical C++ unchanged; private D scratch only.",
+    "Native available API is distinct from actual live producer binding; ledger/gameplay scope remains OPEN."
+  ],
+  "canonical_edits": 0,
+  "original_executions": 0,
+  "oracle_runs": 0,
+  "native_credit_added": 0,
+  "live_process_handles": []
+}

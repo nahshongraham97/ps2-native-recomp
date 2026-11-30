@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-30T21:59:41.667019+00:00",
+  "status": "IMPLEMENTED_UNCOMPILED_READY_FOR_OWNER_REVIEW",
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "sha256": "9346068a56f83b02becc613fcb13f0a99a3a1f7980ddee8cf8b21781548eb540"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "sha256": "55c524dd193e90a3d7bb14720f28337d4e0b6e8cbe54ada2cb6de97cc8356c6f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_world.cpp",
+      "sha256": "4a739bc0d70f17e51039a6957c8288d9b2d014ebecb8f1716dc3673046e08111"
+    }
+  ],
+  "api": "bool NativeRetailWorld::set_scene_object_submission(std::span<const NativeRetailWorldSceneObjectHandle>, RetailWorldSceneObjectSubmission, RetailRendererWorldFailure&) noexcept",
+  "state_fields": [
+    "bool visible",
+    "optional<int32_t> source_queue_key"
+  ],
+  "aggregate_fields_appended": [
+    "source_queue_key",
+    "identity"
+  ],
+  "opaque_lifetime": "Fresh weak handle per successful insertion, private strong record retained by World; remove/clear/retire drop strong record. Batch membership uses identity, never supplied numeric IDs.",
+  "mutation": "Validate full batch then allocation-free visibility/key assignments, no callbacks, geometry replacement, token replacement or ordering change. Duplicates idempotent; empty batch still requires live World/Session/thread.",
+  "allocation": "Fresh record and both capacities allocated before publishing; World/Session checked after each allocation. Mutation guard refuses reentry. Deferred retirement drops tokens on allocation unwind.",
+  "tests_added": [
+    "normal allocation-free batch and null-key policy",
+    "invalid trailing handle no partial update",
+    "same-ID duplicate insertion",
+    "foreign World and Session handles",
+    "wrong thread",
+    "empty and repeated batch",
+    "remove/recreate ABA and ignore supplied stale aggregate identity",
+    "clear/recreate ABA",
+    "fresh-record and both-vector allocation rollback/retry",
+    "retired World despite external reference",
+    "Session expiry during allocation",
+    "World retirement during allocation",
+    "allocation-callout remove/clear/batch mutation reentry"
+  ],
+  "original_check_lines_unchanged": true,
+  "original_check_lines_count": 39,
+  "validation": [
+    "git diff --check clean",
+    "read-only code/diff inspection"
+  ],
+  "tests_executed": false,
+  "builds": 0,
+  "model_requests": 0,
+  "oracle_runs": 0,
+  "limits": [
+    "Not compiled or run; owner requested shared-build compile after freeze.",
+    "No wall-hider source task entry, source selector binding, runtime queue/depth math, retail gameplay visibility or oracle-equivalence claim."
+  ],
+  "canonical_edits_limited_to": [
+    "runtime/include/mka/retail_renderer_world.hpp",
+    "runtime/src/native/retail_renderer_world.cpp",
+    "tests/test_retail_renderer_world.cpp"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "status": "SEALED_ARMORY_WALL_HIDER_INVOCATION_AND_CALLBACK31_SOURCE_PROOF",
+  "evidence": {
+    "preliminary_invocation": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\INVOCATION_RECEIPT.json",
+      "sha256": "ae44fac269d1ca99e9fa10ead7d806c97f7b33749e5e43e91815282f6c3a498e"
+    },
+    "mutable_field_obligations": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\FX_FIELD_REFERENCE_RECEIPT.json",
+      "sha256": "90e07e90fdf092ac463b08f0897e02afd88004475aa989339476fec3913a1688"
+    },
+    "visibility_task_and_transitions": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\VISIBILITY_SOURCE_CONTRACT.json",
+      "sha256": "936824bcd4e87d612d41eca67ad15c161ff98d96351a081261811dfd5cbf7b81"
+    },
+    "callback31": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\CALLBACK31_RECEIPT.json",
+      "sha256": "72a5ea38b23bde4cddfa29770e372759b02dc573ad3e841558c6c572d235ea49"
+    },
+    "invocation_words": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\WORD_JOINS.json",
+      "sha256": "e84396757085df4ceabe1a7b6962c62e0ac7d96f55c44474bfe3cf7c8e3e8c78"
+    },
+    "callback_words": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\callback31\\WORD_JOINS.json",
+      "sha256": "80ef3ae68ea43103e0aefdf09742d25b8fd60a47e7f9c71f9c3aace5dec55e49"
+    }
+  },
+  "key_source_facts": [
+    "AuthenticArmoryscene0field+64=ONEBASEDfunction30,not29. Initial151DC0readscalls216630/216460at1524FC/15250C/152518aftermoduleID5startupandearlier1520FCyield/resumption.",
+    "All6authenticatedArmorysavedscenesretainmoduleID5,sceneID30andloaderconfigskipbit0;thesearesavedfieldobservations,notcalltraces.",
+    "ID30has47commands/896Bplusmandatoryzero-returnwordat34456 (logicalexecutedspan900B). OriginalMKOReaderreports896Bcommands;zero-returnmarkerwasnottrimmedawayfromsourcecontrolflow.",
+    "Visibilitytask8107iscreated/boundtosourceMKOcontext;callback14A890usesexternallyresolvedfollowtarget69EAF4. Floatcallbackreturnsareproved;genericwake/stopunitsremainunbound.",
+    "LastID30commandregistersID31oncurrentrule;transitions14ABB0/14AD00invokeitwithstate0/1AFTERtheirvisibility/effectwrites.",
+    "ID31is5commands/84Bpluszero-returnmarker4B. Exactop15EQthen292030NOTmeansnativeeffectdata44=state foractual0/1input.",
+    "ExistingARMORY_ROCKS taskA010iscreatedbyinitialmoduleID5command02000158at20200beforeID30. Its+44gateonlysuppressesnewemission;existingparticleupdatescontinue.",
+    "FourmutableBgndDataTablefieldtokensarepopulatedbyearlierID26andloadedintoB1/B2rules. Theyremainrequiredeffect/lifetimeobligations,notserializedzeroabsence."
+  ],
+  "source_counts": {
+    "invocation_complete_bodies": 11,
+    "invocation_listed_words": 1241,
+    "invocation_span_gaps": 4,
+    "invocation_subset_words": 58,
+    "callback_complete_bodies": 10,
+    "callback_listed_words": 984,
+    "callback_span_gaps": 5,
+    "callback_subset_words": 109,
+    "missing_listed_delays": 0,
+    "note": "Counts are perreceipt and include reused bodies; do notsumthemforuniqueownershiporcredit."
+  },
+  "native_target": {
+    "kind": "latergeneratedtypednativefunction",
+    "invocation": "TypedArmoryscene0initializerandwall-rule/taskownerbindingsinprovedsourceorder.",
+    "callback": "Typedstatecallbacksetsnew-emission-suppressiononrequiredsame-livedArmoryrock-effectowner;knownabsence/expiryandunboundUnknownaredistinct.",
+    "excluded": "No console VM/opcodeparser,sourcecontext/registermodel,fixedguestaddressmemoryorconsolestatemachineisproposed."
+  },
+  "remaining_limits": [
+    "Originalruntimecalltraceandexacttasktimingnotmeasured;nooriginalexecution.",
+    "Followtarget/nativeplayerprovider69EAF4,clock/random/geometry/renderFXservicesandscheduler/lifetimeneedseparatebinding.",
+    "All47typedcommandeffectsandrequiredFXownersmustbeadmittedbeforeclaimingcompletewall-controllerbehavior;callbackcannotbedropped.",
+    "R14tableindex0needsvalidatedsource/currenttypedinput;table00fieldsretainopaqueeffecttokenswithnoprovenoriginalclasspointertype.",
+    "SixsavedB1/B2renderbits4remainclear;diagnosticforcedvisibilityisconstructedandactualretaildrawqueue/wholegameacceptanceisOPEN."
+  ],
+  "preserved_failures": [
+    "COMMAND_COUNT_PREPARATION_FAILURE.json",
+    "prove_wall_invocation.FAILED-COMMAND-COUNT.py"
+  ],
+  "superseded_gap": "Onlyhistoricalmko-queuekey02actualID30entryreachabilitygapissuperseded;itsrawcommandandvisibilitylimitsremainunchanged.",
+  "original_executions": 0,
+  "oracle_runs": 0,
+  "model_calls": 0,
+  "canonical_edits": 0,
+  "native_credit_added": 0,
+  "live_process_handles": []
+}

@@ -1,0 +1,78 @@
+{
+  "utc": "2026-11-30T22:22:01.511250+00:00",
+  "status": "SCENE_SUBMISSION_SCOPE_IMPLEMENTED_UNCOMPILED",
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "bytes": 20869,
+      "sha256": "8fe9553c0b590c454234f06b1de1baebf5e1d7bd985d3f7bb6df4150bc2f1f17"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "bytes": 47990,
+      "sha256": "9592c855e45dcb260c480ec36bafaf959ad81f0247a6f06d6fa51a1d441da6e5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_world.cpp",
+      "bytes": 38831,
+      "sha256": "6d9f93a85c755b13bdede496284a353a61aa52e7db2617bb31be35857c5f5c29"
+    }
+  ],
+  "api": [
+    "optional<NativeRetailWorldSceneSubmissionScope> World.begin_scene_submission(const shared_ptr<NativeRetailWorld>& self, failure) noexcept",
+    "scope.validate(failure) const noexcept",
+    "scope has public move/destructor only; no default/copy construction or public end"
+  ],
+  "owner_authentication": "Acquisition validates live World/Session/thread, caller self pointer AND shared ownership identity against the actual Core WorldModule record, plus module access and no active scene/HUD/BSP mutation or scope. World and Module retained strongly; Session remains weak.",
+  "guarded_operations": [
+    "scene-object add/remove/clear",
+    "scene-object batch visibility/queue mutation",
+    "HUD set/clear",
+    "BSP add/clear/root mutation",
+    "explicit GPU resources release",
+    "Module.destroy_world before record removal/retirement"
+  ],
+  "unblocked_renderer_services": "Existing source light activation/in-place updates and required GPU program/texture preparation remain available.",
+  "forced_retirement": "Module.retire/Core0412 destroy marks World retired immediately; active scope preserves borrowed identities/HUD/GPU registration. validate refuses retired World. Private scope release first clears only its own flag, then finishes deferred retire_world cleanup (records clear, HUD reset, GPU registration retire); no public bypass.",
+  "move_safety": "Moved-from scopes own no flag. Move assignment releases previous World, then transfers actual retained owners. Atomic borrow flag permits safe flag release independent of Session validation. Native operations still enforce owner-thread admission.",
+  "test_cases": [
+    "allocation-free acquire",
+    "nested acquire refusal",
+    "scene add/remove/clear/submission mutation refusal",
+    "HUD replacement/clear and BSP add/root/clear refusal",
+    "GPU release refusal by name",
+    "Module.destroy_world no partial removal/retire effects",
+    "stable borrowed vectors identity/HUD/source queue",
+    "wrong-thread validation/acquire",
+    "move construction/moved-from destruction/self move",
+    "move assignment releases only prior World",
+    "ordinary release restores mutation",
+    "same pointer forged shared ownership refusal",
+    "forced Module.retire keeps reads stable, validate false and release completes HUD cleanup",
+    "Session expiry invalidates validate; destructor safe",
+    "strong World/module retained across external/Core resets; weak ownership expires after release",
+    "scope acquire from insertion allocation callback refused"
+  ],
+  "protected_original_assertions": {
+    "base": "259ba10a",
+    "count": 39,
+    "same_line_and_text": true
+  },
+  "validation": [
+    "git diff --check clean",
+    "literal code/diff review only"
+  ],
+  "builds": 0,
+  "tests_executed": false,
+  "model_requests": 0,
+  "oracle_runs": 0,
+  "scope_limits": [
+    "Per-frame native borrow guard only; no original task/FX/callback/whole-game-equivalence claim.",
+    "Root owns renderer scope installation, display forwarding callback tests, shared build/falsifier and publication."
+  ],
+  "edited_canonical_paths": [
+    "runtime/include/mka/retail_renderer_world.hpp",
+    "runtime/src/native/retail_renderer_world.cpp",
+    "tests/test_retail_renderer_world.cpp"
+  ]
+}

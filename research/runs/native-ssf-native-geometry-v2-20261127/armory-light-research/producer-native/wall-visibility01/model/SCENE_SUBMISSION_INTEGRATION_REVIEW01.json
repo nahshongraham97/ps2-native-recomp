@@ -1,0 +1,133 @@
+{
+  "utc": "2026-11-30T22:14:27.892564+00:00",
+  "status": "READ_ONLY_REVIEW_WITH_ONE_CALLOUT_VALIDATION_GAP",
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_queue.hpp",
+      "bytes": 694,
+      "sha256": "12239fdbb45e1e634a6a0b0587591b34f797ca026e853731fcbb9876216a48d6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_visibility.hpp",
+      "bytes": 903,
+      "sha256": "cef4c00e2828f24dc806f2366870c60ce1690b1729608d8f2725e1a7564175b5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_submission.cpp",
+      "bytes": 1293,
+      "sha256": "852147723d3ac5dbeab1bdbfa024c9a145724b282ce4b79ff798a82869e3b1ee"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_archive.hpp",
+      "bytes": 4944,
+      "sha256": "e029f2c56ae284d9a3effb84c6d685a3df4f0775fcad6e24f3aa5c3a3dc2e1c6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_archive.cpp",
+      "bytes": 38192,
+      "sha256": "e9fcf57567e4bc5d33b25609011824c23cda1dc8b18de542313b165a61e07261"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+      "bytes": 136862,
+      "sha256": "7ba87a968c1c3fc05f1e3466cdc13111c6b228ed15e675ae87792d369a17b3a6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "bytes": 19328,
+      "sha256": "31ac3873757455313c0f125213f3f2aa1b3bc8096a5945266b476b1287feb58f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "bytes": 41848,
+      "sha256": "55c524dd193e90a3d7bb14720f28337d4e0b6e8cbe54ada2cb6de97cc8356c6f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_display_service.hpp",
+      "bytes": 7675,
+      "sha256": "ef93e152f6d61d81627e331cf4f3c26a5fceb22bd50827092b9a7ccf38818b56"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_light_owners.cpp",
+      "bytes": 23053,
+      "sha256": "e1ad95f013bb664459f702d759428a468dbbc235050fe1a6a9e436844dd2b56a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_world.cpp",
+      "bytes": 29252,
+      "sha256": "ba7b7b009f3bd0a482a375989891e9ad0fb4a1ab4157cb6b6e4461f43a43b7d7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_light_producers_gpu.cpp",
+      "bytes": 20235,
+      "sha256": "33a8d50fb7f9edb5ed22db69712da7c96572cc674bbb5ce03cec069a650b38f3"
+    }
+  ],
+  "proof_pins": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\AXIS_PREDICATE_PROOF.json",
+      "bytes": 2982,
+      "sha256": "f7cf3a0c904851bec1d2624ca74efdb192d49d94df9cf99ca0b9fd24cbbacd4c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\VISIBILITY_SOURCE_CONTRACT.json",
+      "bytes": 9950,
+      "sha256": "936824bcd4e87d612d41eca67ad15c161ff98d96351a081261811dfd5cbf7b81"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\visibility\\SOURCE_BRANCH_VECTORS.json",
+      "bytes": 5266,
+      "sha256": "5fdf90ac2577112c5c242dd01feffd8bacec433ee63e710025c82e86bed8c461"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\queue\\ORIGINAL_WORD_JOIN.json",
+      "bytes": 5586,
+      "sha256": "dbbd33f6aec646eb417141ed0cfdbaa74af765e7026685e31a690e14a9c80eb6"
+    }
+  ],
+  "sealed_contract_axis_proof_hash_matches": true,
+  "findings": [
+    {
+      "priority": "P2",
+      "kind": "production_callout_revalidation",
+      "title": "Queue preflight can be invalidated by the display begin callback",
+      "locations": [
+        "retail_renderer_cameras.cpp:2161-2168",
+        "retail_renderer_cameras.cpp:2216",
+        "retail_renderer_cameras.cpp:517-524",
+        "retail_display_service.hpp:86-90",
+        "retail_renderer_cameras.cpp:2559-2562"
+      ],
+      "trigger": "Supplied virtual display begin_render_target wrapper mutates an existing lifetime-valid scene object from visible/key56 to visible/key45 (or hidden/unbound to visible/unbound) and delegates the real target begin. The display contract does not prohibit this World mutation.",
+      "observed_static_behavior": "Preflight has already succeeded. Camera begin checks camera/Session liveness but not scene submission state. Clear executes, later collection accepts any non-null queue key, and source sort/draw does not recheck constant-depth eligibility. Thus key45 can be rendered using the constant-depth route despite its missing depth capability.",
+      "basis": "Literal admitted call path; not an executed reproduction.",
+      "repair_scope": "Freeze scene-object submission/lifetime mutations for the render pass or revalidate all relevant state across admitted callbacks before clear and collection. A full-pass mutation lease also protects queued indices/references from removal/reinsertion."
+    }
+  ],
+  "confirmed": [
+    "Axis implementation checks all three component magnitudes by binary32 bits: rejects subnormal nonzero and magnitude above0x5d800000 (including all NaN/Inf), permits signedzero and exact +/-2^60.",
+    "Exact plane constant0x411f1687 evaluates to9.942999839782715; result is strict x>P / x<-P. Header explicitly limits scope to pure predicate, with task/FX/callback effects not supplied.",
+    "Sealed proof threshold>8 gives active x-square>=64; nonnegative bounded terms cannot make radius<5. Implementation relies on proof rather than introducing host MADD/RSQRT/trig.",
+    "Comparator uses signed int32 key ascending and enqueue_order ascending. Renderer uses original object vector index, preserving relative enqueue order despite hidden/culled gaps. key45 is explicitly excluded during current preflight.",
+    "SSF loader requires explicit source submission/key for source raster, rejects key45 and mismatched diagnostic policy, and copies visible/key into every emitted material group. It does not infer those values from selected source descriptors.",
+    "World batch retains all-or-nothing lifetime identity validation and allocation-free assignments; no numeric-ID substitution was introduced.",
+    "Current source light activate/deactivate path itself has no arbitrary provider callout; dynamic Player/Frame providers are in the separate tick path. No unsubstantiated provider-induced bug was claimed."
+  ],
+  "coverage_limits": [
+    "CPU queue tests have9 mixed keys including signed extrema plus1024 equal-key ties, but GPU fixture uses only56 for all actual queued geometry. No GPU multi-key/tie observable ordering comparison or source_queued_objects assertion was found.",
+    "GPU key45 and missing-key controls assert failure only. They do not assert unchanged framebuffer/draw count, so their messages do not by themselves prove refusal before clear/draw.",
+    "GPU wall projection exercises selected B1 geometry and its material groups, not live B2 geometry, full14A890 transitions/FX/callback31, source invocation, full bindings or gameplay acceptance.",
+    "CPU predicate vectors are constructed source-derived expectations; saved follow-position and GPU control are not original CPU execution or an oracle-differential equivalence test.",
+    "New allocation guards/lifetime tests were source-inspected; this review did not compile/run them or claim fresh passing results."
+  ],
+  "numeric_checks": {
+    "plane_bits": "411f1687",
+    "plane_exact_float": 9.942999839782715,
+    "domain_max_bits": "5d800000",
+    "domain_max_float": 1.152921504606847e+18
+  },
+  "model_requests": 0,
+  "canonical_edits": 0,
+  "builds": 0,
+  "oracle_runs": 0
+}

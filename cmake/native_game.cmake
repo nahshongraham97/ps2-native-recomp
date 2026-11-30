@@ -249,6 +249,7 @@ if(WIN32)
         runtime/src/native/retail_renderer_textures.cpp
         runtime/src/native/retail_renderer_texture_dictionaries.cpp
         runtime/src/native/retail_renderer_world.cpp
+        runtime/src/native/retail_scene_submission.cpp
         runtime/src/native/retail_renderer_materials.cpp
         runtime/src/native/retail_renderer_geometry.cpp
         runtime/src/native/retail_renderer_transforms.cpp

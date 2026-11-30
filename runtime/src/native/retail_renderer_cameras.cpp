@@ -3,6 +3,7 @@
 #include "mka/retail_renderer_world.hpp"
 #include "mka/retail_scene_resources.hpp"
 #include "mka/retail_scene_light_owners.hpp"
+#include "mka/retail_scene_queue.hpp"
 #include "mka/retail_game_session.hpp"
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -2127,10 +2128,10 @@ bool ingest_rw_geometry_stream(
 std::optional<RetailWorldRenderStats> render_world_scene_frame(
  NativeRetailRendererCameraModule& cameras,
  NativeRetailRendererFrames& frames,
- const NativeRetailRendererCameraHandle& camera,
- const std::shared_ptr<NativeRetailCameraWorldLink>& world_link,
- const std::shared_ptr<NativeRetailWorld>& world,
- const std::array<float,4>& clear_color,
+ const NativeRetailRendererCameraHandle& camera_argument,
+ const std::shared_ptr<NativeRetailCameraWorldLink>& world_link_argument,
+ const std::shared_ptr<NativeRetailWorld>& world_argument,
+ const std::array<float,4>& clear_color_argument,
  std::uint32_t clear_flags,
  bool call_show_raster,
  RetailCameraProducerFailure& failure,
@@ -2138,6 +2139,20 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
  NativeRetailRendererTextures* textures,
  NativeRetailRendererRasters* rasters) noexcept try {
  failure={};
+ // These arguments may be fields of a scene owner. Retain values and actual
+ // native modules before any admitted display callout can reset that caller.
+ const auto camera=camera_argument;
+ const auto world_link=world_link_argument;
+ const auto world=world_argument;
+ const auto clear_color=clear_color_argument;
+ const auto camera_owner=cameras.weak_from_this().lock();
+ const auto frame_owner=frames.weak_from_this().lock();
+ const auto material_owner=materials?materials->weak_from_this().lock():nullptr;
+ const auto texture_owner=textures?textures->weak_from_this().lock():nullptr;
+ const auto raster_owner=rasters?rasters->weak_from_this().lock():nullptr;
+ if(!camera_owner||!frame_owner||(materials&&!material_owner)||(textures&&!texture_owner)||(rasters&&!raster_owner)){
+  failure.operation="native scene submission requires actual retained renderer owners";return {};
+ }
  if(!world_link||!world){
   failure.world={RetailCameraWorldError::missing_record,"world render requires live camera world-link and world"};
   failure.operation=failure.world.operation;
@@ -2153,8 +2168,28 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
 
  failure.camera.kind=RetailRendererCameraError::native_target;
  RetailRendererWorldFailure wf;
+ auto scene_submission=world->begin_scene_submission(world,wf);
+ if(!scene_submission){failure.operation=wf.operation;return {};}
  auto display=world->gpu_display(wf);
  if(!display||!world->admit_render_modules(materials,textures,rasters,wf)){failure.operation=wf.operation;return {};}
+ // Unknown required source submission state refuses before clear/draw. Hidden
+ // objects do not enqueue and therefore do not require a depth computation.
+ for(const auto& object:world->scene_objects()){
+  if(!object.visible)continue;
+  if(object.armory_lit&&object.armory_lit->source_raster&&!object.source_queue_key){
+   failure.operation="source scene object visibility/queue producer is unbound";return {};
+  }
+  if(object.source_queue_key&&!retail_scene_key_has_constant_depth(*object.source_queue_key)){
+   failure.operation="source queue key45 depth producer remains unbound";return {};
+  }
+ }
+ struct SourceQueueEntry {
+  RetailConstantDepthSceneQueuePosition position;
+  std::size_t object_index{};
+  RetailRendererAffine model_world;
+ };
+ std::vector<SourceQueueEntry> source_queue;
+ source_queue.reserve(world->scene_objects().size());
 #ifndef _WIN32
  failure.operation="native scene GPU submission requires supported host display";return {};
 #else
@@ -2207,12 +2242,14 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
  auto restore_gl_state=[&]()noexcept{
   if(!gl.restore()){failure.operation=gl.error;return false;}return true;
  };
+ if(!scene_submission->validate(wf)){failure.operation=wf.operation;cleanup_end();return {};}
  if(!gl.apply()){failure.operation=gl.error;restore_gl_state();cleanup_end();return {};}
  if(!cameras.clear(camera,clear_color[0],clear_color[1],clear_color[2],clear_color[3],clear_flags,failure.camera)){
   failure.operation=failure.camera.operation;
   cleanup_end();
   return {};
  }
+ if(!scene_submission->validate(wf)){failure.operation=wf.operation;restore_gl_state();cleanup_end();return {};}
  if(!cameras.synchronize(camera,frames,failure.camera)){
   failure.operation=failure.camera.operation;
   cleanup_end();
@@ -2305,6 +2342,7 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
  std::vector<AlphaEntry> alpha_queue;
 
  auto submit_object=[&](const RetailWorldSceneObject& obj,const RetailRendererAffine& m)->bool{
+  if(!scene_submission->validate(wf)){failure.operation=wf.operation;return false;}
   if(obj.armory_lit){
    const auto& draw=*obj.armory_lit;
    struct SourceLightScope {
@@ -2537,6 +2575,12 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
   }
   ++stats.visible_objects;
 
+  if(obj.source_queue_key){
+   source_queue.push_back({{*obj.source_queue_key,oi},oi,m});
+   ++stats.source_queued_objects;
+   continue;
+  }
+
   bool is_alpha=!obj.armory_lit&&obj.alpha_blended;
   if(!obj.armory_lit&&!is_alpha&&!obj.material.empty()&&materials!=nullptr){
    RetailRendererMaterialFailure mf;
@@ -2567,6 +2611,7 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
    }
    if(!sector.is_leaf){pending.push_back(sector.right_child);pending.push_back(sector.left_child);continue;}
    ++stats.visible_sectors;std::array<float,4> color{1,1,1,1};
+   if(!scene_submission->validate(wf)){failure.operation=wf.operation;restore_gl_state();cleanup_end();return {};}
    if(!resolve_material_and_bind_texture(sector.material,*world,materials,textures,rasters,color,stats.bound_textures,failure)){
     restore_gl_state();cleanup_end();return {};
    }
@@ -2582,7 +2627,18 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
   }
  }
 
- // Pass 2: Back-to-front sorted translucent/alpha-blended pass.
+ // Source31D230 gives these admitted non45 keys exact zero depth. Preserve
+ // their signed-key/insertion ordering independently of diagnostic alpha rules.
+ std::sort(source_queue.begin(),source_queue.end(),[](const auto& left,const auto& right)noexcept{
+  return retail_constant_depth_scene_precedes(left.position,right.position);
+ });
+ for(const auto& entry:source_queue){
+  if(!submit_object(objs[entry.object_index],entry.model_world)){
+   restore_gl_state();cleanup_end();return {};
+  }
+ }
+
+ // Pass 2: Back-to-front sorted translucent/alpha-blended diagnostic pass.
  if(!alpha_queue.empty()){
   std::sort(alpha_queue.begin(),alpha_queue.end(),[](const AlphaEntry& a,const AlphaEntry& b)noexcept{
    return a.cam_z>b.cam_z;
@@ -2606,6 +2662,7 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
   glMatrixMode(GL_PROJECTION);glLoadIdentity();glOrtho(0,batch->logical_width,batch->logical_height,0,-1,1);
   glMatrixMode(GL_MODELVIEW);glLoadIdentity();
   for(std::size_t i=0;i<batch->quads.size();++i){
+   if(!scene_submission->validate(wf)){failure.operation=wf.operation;restore_gl_state();cleanup_end();return {};}
    const auto& q=batch->quads[i];if(q.rect.width==0||q.rect.height==0)continue;
    if(hud_textures[i]){glEnable(GL_TEXTURE_2D);glBindTexture(GL_TEXTURE_2D,hud_textures[i]);}else glDisable(GL_TEXTURE_2D);
    const auto x=q.rect.x,y=q.rect.y,x1=x+q.rect.width,y1=y+q.rect.height;
@@ -2623,10 +2680,12 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
  if(!restore_gl_state()){cleanup_end();return {};}
  if(!cameras.end_update(camera,failure.camera)){failure.operation=failure.camera.operation;return {};}
  pass.active=false;
+ if(!scene_submission->validate(wf)){failure.operation=wf.operation;return {};}
  if(call_show_raster&&!cameras.show_raster(camera,failure.camera)){
   failure.operation=failure.camera.operation;
   return {};
  }
+ if(!scene_submission->validate(wf)){failure.operation=wf.operation;return {};}
  return stats;
 #endif
 }catch(const std::bad_alloc&){failure.camera.kind=RetailRendererCameraError::allocation;failure.operation="native scene submission allocation failed; owned pass cleanup attempted";return {};}

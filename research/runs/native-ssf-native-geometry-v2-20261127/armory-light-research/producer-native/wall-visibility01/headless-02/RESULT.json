@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "argv": [
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\build\\test_native_headless_entry_run.exe"
+  ],
+  "exit": 0,
+  "deadline_seconds": 90,
+  "seconds": 2.54635399999097,
+  "executable_sha256": "9a4a9284076929894c651b57f81087d80b543252dd0e9349408e4d1f2ef8925c",
+  "uncompressed_log_sha256": "bde294909eccda5fd12b99f8c6cb763f83776fa400dc15af36fdda74bba3b353",
+  "log_sha256": "bde294909eccda5fd12b99f8c6cb763f83776fa400dc15af36fdda74bba3b353",
+  "log_stream_order": "stdout_stderr_interleaved",
+  "source_commit": "259ba10a674a488f27fd423e2a72f751a03941cd",
+  "tracked_status": "M AGENTS.md\n M HANDOFF.md\n M PORT_STATUS.md\n M ROADMAP.md\n M TASK_BOARD.md\n M cmake/native_game.cmake\n M research/runs/native-ssf-native-geometry-v2-20261127.json\n M runtime/include/mka/retail_renderer_world.hpp\n M runtime/include/mka/retail_scene_archive.hpp\n M runtime/src/native/retail_initial_movie_path.cpp\n M runtime/src/native/retail_renderer_cameras.cpp\n M runtime/src/native/retail_renderer_world.cpp\n M runtime/src/native/retail_scene_archive.cpp\n M tests/test_retail_light_producers_gpu.cpp\n M tests/test_retail_renderer_world.cpp\n M tools/research/verify_native_ssf_animation.py",
+  "source_manifest_sha256": "147a61c423e814727f6af7619248276273396c4c0d8fb47e1a45d61fe7d9f125",
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "cache_sha256": "488aefffc2a6db78ada4374e7e1b3af37d6e430bbefa559f8e3e758276f63986",
+  "runner_sha256": "8f480fa98bf6be0eea66493c06cbac83ac15621018441a5c80cca3ca25cd5af2",
+  "process_temp": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\check-temp",
+  "phase": "headless",
+  "game_run": false,
+  "visible_window": false,
+  "audio_endpoint": false,
+  "acceptance": "OPEN"
+}
