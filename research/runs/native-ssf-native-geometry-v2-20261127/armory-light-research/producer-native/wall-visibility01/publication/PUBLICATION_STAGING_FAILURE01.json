@@ -1,0 +1,21 @@
+{
+  "status": "STAGING_REFUSED_AUTHENTIC_LOG_TRAILING_SPACE",
+  "no_commit_or_push": true,
+  "raw_log": {
+    "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/producer-native/wall-visibility01/baseline-02/test_native_headless_entry_run.stdout.log",
+    "sha256": "9cfa0404f2b8aea97b491a5a870d34c8d2bc8d4634ad95e2237273df0c90bdbd",
+    "bytes": 3330,
+    "private_original": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_native_headless_entry_run.stdout.log"
+  },
+  "encoded_log": {
+    "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/producer-native/wall-visibility01/baseline-02/test_native_headless_entry_run.stdout.log.gz",
+    "sha256": "9da94bf60171e6ceade188f0fe4437466562262240a8ece1b625f85f6204bef7",
+    "bytes": 1439,
+    "private_original": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\test_native_headless_entry_run.stdout.log",
+    "encoding": "gzip",
+    "uncompressed_sha256": "9cfa0404f2b8aea97b491a5a870d34c8d2bc8d4634ad95e2237273df0c90bdbd",
+    "uncompressed_bytes": 3330
+  },
+  "earlier_index_sha256": "5a466f2adfa168261e5dfc5e04222692c9e0a6ab8a667e07b2a8259a1ae068bb",
+  "correction": "Commit byte-reversible gzip; preserve exact raw log on D. No native source/test/checker/log content change."
+}

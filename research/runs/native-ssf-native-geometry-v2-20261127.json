@@ -2033,6 +2033,16 @@
     "closeout_gates": {
       "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/producer-native/wall-visibility01/final-gates02/RESULT.json",
       "sha256": "daf507cc4c99c10638c452ea910da2b5dcd46d43d44626644f2f33d313cc3db6"
+    },
+    "native_publication": {
+      "implementation_commit": "3620751411b6fa8d698323cc8f22ac37e51c99ee",
+      "source_tree_seal": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/producer-native/wall-visibility01/SOURCE_PUBLICATION.json",
+        "sha256": "1acdc9462d0b8c0d80fa2bae430e84bb9866a287819f08c6981d0ff6d4e41f2f"
+      },
+      "branch": "main",
+      "fresh_clean_checkout_rebuild": false,
+      "scope": "Measured authored source identity; bounded diagnostic component, no actual source wall task/draw or gameplay admission."
     }
   }
 }
