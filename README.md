@@ -13,7 +13,7 @@ The target architecture uses AOT static C++ transformed to typed native memory a
 
 ![Porting Progress](progress.svg)
 
-**Verified Fork Commit**: [`8d0ce7d8`](https://github.com/nahshongraham97/ps2-native-recomp/commit/8d0ce7d865311f3b9d369906edafcb7657c0960d) (source and evidence checkpoint)
+**Verified Fork Commit**: [`06583803`](https://github.com/nahshongraham97/ps2-native-recomp/commit/065838034f2414cfdb912c3ede3ab1cdc348ca54) (source and evidence checkpoint)
 
 ### Tier 1 · Catalogued & Classified (`research/ledger/functions.csv`)
 - Bounded ownership of 15,669 callable entries · verified-renderware 8, verified-game 12, verified-other-library 0, inferred-renderware 140, inferred-game 130, inferred-other 0, unresolved 15,379.
