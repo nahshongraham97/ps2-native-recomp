@@ -4151,6 +4151,16 @@
       }
     },
     "whole_game_acceptance": "OPEN",
-    "native_credit_delta": 0
+    "native_credit_delta": 0,
+    "native_publication": {
+      "implementation_commit": "bc63703c87b558fdf921e4bd1ca5f7e89a3f3e18",
+      "source_tree_seal": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/game-plugins/SOURCE_PUBLICATION.json",
+        "sha256": "a6e24e3fcf5028ca106a506b19b2d3c8a65ea7e2efa25ef9d9bab6547176a6f8"
+      },
+      "branch": "main",
+      "fresh_clean_checkout_rebuild": false,
+      "scope": "Measured native component source identity; admission/gameplay OPEN."
+    }
   }
 }
