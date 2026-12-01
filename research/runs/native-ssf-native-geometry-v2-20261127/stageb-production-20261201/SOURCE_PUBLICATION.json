@@ -1,0 +1,104 @@
+{
+  "schema": "mkar.stageb.production.source-publication.v1",
+  "status": "PASS_MEASURED_AUTHORED_SOURCES_EQUAL_PUBLISHED_BLOBS",
+  "implementation_commit": "d435f3ce258d6cc319446eb089fb012376b2c591",
+  "published_sources": [
+    {
+      "path": "cmake/native_typed.cmake",
+      "sha256": "d7a2367ead47fa0b43ee796b8297bd08e478495bc182d355ca3a29535f50b9fa",
+      "git_blob": "897926219f0140ea1eb667c7af1af6fbf21124af",
+      "bytes": 8769
+    },
+    {
+      "path": "recomp/native_typed_v2.cpp",
+      "sha256": "03ead2f1be58f75b6cb9ccd5b1fb38cb580b98c2b6b5582435d4390a1fe34226",
+      "git_blob": "646c1b96ebadd098129971ec3c017bad38421ddb",
+      "bytes": 147022
+    },
+    {
+      "path": "recomp/native_typed_v2_main.cpp",
+      "sha256": "304bc244b8a76ec727e69a60e1fd9a20b6d7aae18b8f2dafb60fabe61b242648",
+      "git_blob": "ea74ef7465b3f168338bc1555ad41f8c92c6fb68",
+      "bytes": 19014
+    },
+    {
+      "path": "runtime/include/mka/retail_game_session.hpp",
+      "sha256": "bf76365ad8b47038eff6ec01e568125d0836dafdbd0dd2122d9aed1b57d6696e",
+      "git_blob": "8d83e443c150593b067224482a6fff82cf3a0f2a",
+      "bytes": 10989
+    },
+    {
+      "path": "runtime/src/native/retail_game_session.cpp",
+      "sha256": "382696fcc7ac22a4f5d5114878a86a1ef58c41f1da93b95bfea45b0dcd33a4eb",
+      "git_blob": "c641be83aac7e84de158313c3c8868582f981749",
+      "bytes": 20290
+    },
+    {
+      "path": "runtime/src/native/retail_game_records.cpp",
+      "sha256": "96c0a203a93cce86938585eccfc8e89b2f5e20c676b0bdd591f38585dd8187c1",
+      "git_blob": "322248e85e08e04a22920573977a7cfad21beba8",
+      "bytes": 4828
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_notifications.cpp",
+      "sha256": "9a87831fdf4f96f36aff98efcc0da3a3e6b1b83298bb005eb68eaf897640a9cf",
+      "git_blob": "9f3d1812bdd5d19d49c299d926f0a74422ee5ad5",
+      "bytes": 3033
+    },
+    {
+      "path": "tests/test_native_typed_v2.cpp",
+      "sha256": "e57512287632d908608de196e16673cd7bcd18d0217c8ff0124fa100d9e1dfa6",
+      "git_blob": "38639992039d9fcc0414a894debd1ec456b0faaa",
+      "bytes": 10102
+    },
+    {
+      "path": "tests/test_native_typed_v2_e2.cpp",
+      "sha256": "3c7b613aad3a6b7b88ee0ac4f23b75cdd6b600893d400eead5cc5e60a32b15a2",
+      "git_blob": "5b4327321efe1587f1833cf33e700fd9da083ffb",
+      "bytes": 25658
+    },
+    {
+      "path": "tests/test_native_typed_v2_retail.cpp",
+      "sha256": "67ba73c17992f93420d9d0d1923990d622201d8041483a5ee389d409b5e3ad92",
+      "git_blob": "b1a36b91cd9acc1e5d2a154ed8042b67fcab1bdc",
+      "bytes": 10249
+    },
+    {
+      "path": "tools/research/verify_native_typed_v2.py",
+      "sha256": "21dcad07864f5ae69dfe15cef27e20c921e48e175b9a7f5616f9908e2381a03b",
+      "git_blob": "ffa03dca81c1f2a07d4fb46a276688632a0a53e3",
+      "bytes": 14792
+    },
+    {
+      "path": "tools/research/generate_ledgers.py",
+      "sha256": "76801bcd839cf173beeee80f71d1d8f84daba7e3cb36425dc2259d55ae128b4d",
+      "git_blob": "380b4557beb2b743243ff64b0196512f73600b94",
+      "bytes": 107715
+    },
+    {
+      "path": "research/runs/test_full_existence_validation.py",
+      "sha256": "2eff935fdeb0d5137f456bd01be1b2989642cccf28a204a5b541b37d2b3b6ce2",
+      "git_blob": "412d535ea172aa0d70108fe4b2262ddf0c90153c",
+      "bytes": 78293
+    }
+  ],
+  "evidence_index": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\stageb-production-20261201\\INDEX.json",
+    "bytes": 198614,
+    "sha256": "cc9cb5f80211942089e001581ced20e525974bbb6affb9fba3a5c01b88bf353a"
+  },
+  "fresh_clean_checkout_rebuild": false,
+  "build_scope": "Retained native Windows build with explicit82targets, measured differential/component clients; private inputs stay external.",
+  "whole_game_acceptance": "OPEN",
+  "final_protected_files": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\PROTECTION02.json",
+    "sha256": "e9b493165a048b47c68063efdbd397dae0f5e0258cb28d84bbb9bcc081c77262",
+    "bytes": 593
+  },
+  "post_validation_pins": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\pipeline01\\POST_VALIDATION_PINS01.json",
+    "sha256": "e3bc9f8c66a8fe8a677e30c76ec3aea1926a86aa84f667202ea9c48058b0b2b1",
+    "bytes": 608879
+  },
+  "bookkeeping_source_limit": "Native compiled source delta is byte-identical to full-suite frozen inputs. Later write-if-unchanged catalogue bookkeeping was validated by bounded-ledger05 and full-existence validation; no new native behavior was added after the baseline."
+}
