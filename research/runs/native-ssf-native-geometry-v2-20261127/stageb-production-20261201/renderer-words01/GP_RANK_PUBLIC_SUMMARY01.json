@@ -1,0 +1,210 @@
+{
+  "schema": "mkar.stageb.gp-ranking-public-projection.v1",
+  "projection": true,
+  "original_private_receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\GP_RANK01.json",
+    "bytes": 7046388,
+    "sha256": "fb76dee70742ca7129bcf2df7c784599b559a9549baf304d368754886459c0cf"
+  },
+  "projection_scope": "Only numeric candidate identities/static counts/opcode-family counts retained. All raw instruction/reference row arrays omitted. This projection is not the complete original-word evidence.",
+  "ranking_method": "Static GP-relative memory instruction count in executable ELF sections. Containing catalogue entry is proximity grouping only, not validated function ownership/reachability or measured unlock count.",
+  "existing_unmapped_candidates": [
+    {
+      "address": "0064deb8",
+      "existing_field": "scene_fog.enabled_word",
+      "already_mapped": false,
+      "instruction_refs": 9,
+      "containing_catalogue_entries": 7,
+      "ops": {
+        "LW": 3,
+        "SW": 6
+      }
+    },
+    {
+      "address": "0064debc",
+      "existing_field": "word_64debc",
+      "already_mapped": false,
+      "instruction_refs": 6,
+      "containing_catalogue_entries": 5,
+      "ops": {
+        "SB": 3,
+        "LBU": 3
+      }
+    },
+    {
+      "address": "0064e500",
+      "existing_field": "renderer_notice",
+      "already_mapped": false,
+      "instruction_refs": 10,
+      "containing_catalogue_entries": 4,
+      "ops": {
+        "SW": 9,
+        "LW": 1
+      }
+    },
+    {
+      "address": "0064e000",
+      "existing_field": "word_64e000",
+      "already_mapped": false,
+      "instruction_refs": 3,
+      "containing_catalogue_entries": 3,
+      "ops": {
+        "LW": 2,
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064e014",
+      "existing_field": "word_64e014",
+      "already_mapped": false,
+      "instruction_refs": 3,
+      "containing_catalogue_entries": 3,
+      "ops": {
+        "LW": 2,
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064dff4",
+      "existing_field": "word_64dff4",
+      "already_mapped": false,
+      "instruction_refs": 3,
+      "containing_catalogue_entries": 2,
+      "ops": {
+        "LW": 2,
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064e008",
+      "existing_field": "word_64e008",
+      "already_mapped": false,
+      "instruction_refs": 2,
+      "containing_catalogue_entries": 2,
+      "ops": {
+        "SW": 1,
+        "LW": 1
+      }
+    },
+    {
+      "address": "0064e318",
+      "existing_field": "word_64e318",
+      "already_mapped": false,
+      "instruction_refs": 2,
+      "containing_catalogue_entries": 2,
+      "ops": {
+        "LD": 2
+      }
+    },
+    {
+      "address": "0064e01c",
+      "existing_field": "word_64e01c",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064dff0",
+      "existing_field": "word_64dff0",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064dffc",
+      "existing_field": "word_64dffc",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064dff8",
+      "existing_field": "word_64dff8",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064e018",
+      "existing_field": "word_64e018",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064e010",
+      "existing_field": "word_64e010",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064e00c",
+      "existing_field": "word_64e00c",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064e004",
+      "existing_field": "word_64e004",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064dfec",
+      "existing_field": "word_64dfec",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064dfe8",
+      "existing_field": "word_64dfe8",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    },
+    {
+      "address": "0064e0dc",
+      "existing_field": "renderer_source_flag",
+      "already_mapped": false,
+      "instruction_refs": 1,
+      "containing_catalogue_entries": 1,
+      "ops": {
+        "SW": 1
+      }
+    }
+  ]
+}

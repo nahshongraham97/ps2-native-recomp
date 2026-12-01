@@ -1,0 +1,12 @@
+[source-derived] Stage 1: 0402 Matrix registration, defaults, tolerance bit preservation
+[native-design-check] Stage 2: Domain admission, thread check, fault cuts
+[native-design-check] Stage 3: Matrix multiplication & classification (Option C: Xbox 0x002be460 / 0x002be150)
+  multiplication max delta from hand-derived oracle = 0.00000000 (within host IEEE 754 precision)
+  classification results: identity=0x20001, orthonormal_rot=0x1, scaled=0x0 (tolerance bound 0.001f)
+[native-design-check] Stage 4: Matrix inversion & identity shortcut (Option C: Xbox 0x002be560)
+  M * M^-1 delta from identity = 0.00000000 (native host tolerance limit 1e-6)
+  singular matrix correctly rejected: singular matrix cannot be inverted (det near zero: native host design threshold) (threshold |det| < 1e-12 is native host design choice)
+[native-design-check] Stage 5: Vector & point transforms (PS2 0x0019fa00/fa70/fb00/fb80, Xbox counterpart unverified)
+  transform_point_exact delta from hand-derived oracle = 0.00000000 (expected (8, 21, 33))
+  transform_vector_exact delta from hand-derived oracle = 0.00000000 (expected (-2, 1, 3))
+PASS_NATIVE0402_MATRIX_OWNER_DEFAULTS_SETTER_DISPATCH_IDENTITYCOPY_LIFETIME; exact math callbacks verified under Option C; no renderer/GPU acceptance

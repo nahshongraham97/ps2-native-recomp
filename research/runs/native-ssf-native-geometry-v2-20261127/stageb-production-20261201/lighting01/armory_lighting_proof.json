@@ -1,0 +1,138 @@
+{
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "tests": [
+    {
+      "test": "opposite_light_directions",
+      "front": [
+        127,
+        127,
+        127,
+        128
+      ],
+      "back": [
+        0,
+        0,
+        0,
+        128
+      ],
+      "passed": true
+    },
+    {
+      "test": "zero_lighting",
+      "out": [
+        0,
+        0,
+        0,
+        128
+      ],
+      "passed": true
+    },
+    {
+      "test": "nonuniform_frame_scale",
+      "out": [
+        25,
+        25,
+        25,
+        128
+      ],
+      "meta": {
+        "ndotl": 0.19843750000000002,
+        "inv_scale": 5.0,
+        "normal_scale": 0.2
+      },
+      "passed": true
+    },
+    {
+      "test": "signed_normal_boundaries",
+      "n_neg128": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "passed": true
+    },
+    {
+      "test": "material_color_boundaries",
+      "untex": [
+        255,
+        191,
+        0,
+        255
+      ],
+      "passed": true
+    },
+    {
+      "test": "vertex_color_loi_latency_2_0f",
+      "vcol_out": [
+        32,
+        0,
+        0,
+        32
+      ],
+      "passed": true
+    }
+  ],
+  "defect_rejections": {
+    "wrong_normal_scale": {
+      "expected": [
+        25,
+        25,
+        25,
+        128
+      ],
+      "planted": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rejected": true
+    },
+    "reversed_light_direction": {
+      "expected": [
+        127,
+        127,
+        127,
+        128
+      ],
+      "planted": [
+        0,
+        0,
+        0,
+        128
+      ],
+      "rejected": true
+    },
+    "dropped_ambient": {
+      "expected": [
+        64,
+        32,
+        0,
+        128
+      ],
+      "planted": [
+        0,
+        0,
+        0,
+        128
+      ],
+      "rejected": true
+    },
+    "corrupted_modulation": {
+      "expected": [
+        64,
+        32,
+        0,
+        128
+      ],
+      "planted": [
+        0,
+        0,
+        0,
+        128
+      ],
+      "rejected": true
+    }
+  }
+}

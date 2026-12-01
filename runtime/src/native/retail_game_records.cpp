@@ -1,4 +1,5 @@
 #include "mka/retail_game_records.hpp"
+#include "native_typed_retail_v2.hpp"
 
 namespace mka::retail {
 namespace {
@@ -29,7 +30,7 @@ bool apply_retail_game_records_prefix_1303f0(
                     "1303F0 same-session source PRNG");
     // 165780(-1), 185CC0(12), two game words, 185C30(0x38).
     state->word_660098=0xffffffffu;
-    if(!session.store_scalar_mode_from_source(12,f.session))
+    if(!generated_v2::fn_00185cc0(session,f.session,12u))
         return fail(f,RetailGameRecordsError::session,
                     "1303F0 scalar mode 12");
     state->word_6602e4=0;
@@ -72,7 +73,9 @@ bool reset_retail_game_records_word_173570(
     f={};
     auto* state=values(session,f);
     if(!state) return false;
-    state->word_64e1f0=0;
+    if(!generated_v2::fn_00173570(session,f.session))
+        return fail(f,RetailGameRecordsError::session,
+                    "173570 transformed native record reset");
     return true;
 }
 bool store_retail_game_records_bytes_127370(
@@ -132,6 +135,7 @@ bool reset_retail_scene_fog_125d60(
     // operation is introduced by this scalar reset.
     state->scene_fog.red=0.0f;
     state->scene_fog.green=0.0f;
+    //125D90 is the separate ENABLE helper (writes1), not this reset.
     state->scene_fog.enabled_word=0;
     state->scene_fog.blue=0.0f;
     state->scene_fog.auxiliary_word=0;

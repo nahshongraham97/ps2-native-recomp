@@ -3,6 +3,7 @@
 #include "ps2/fpu.hpp"
 
 #include <array>
+#include <algorithm>
 #include <bit>
 #include <cstdint>
 #include <cstdio>
@@ -38,6 +39,7 @@ struct E2Entry {
     std::uint32_t mem_mask;
     int ret_kind;
     InvokeFn invoke;
+    std::array<std::uint32_t, 8> span_bytes{};
 };
 
 #include "e2_dispatch.inc"
@@ -117,12 +119,12 @@ struct RefVm {
     }
 
     std::uint8_t* ptr_at(std::uint32_t va, std::uint32_t width) {
-        if (va >= kStackBase && va - kStackBase + width <= kStackSize) {
+        if (va >= kStackBase && std::uint64_t(va) - kStackBase + width <= stack.size()) {
             return stack.data() + (va - kStackBase);
         }
         for (int k = 0; k < 8; ++k) {
             const std::uint32_t tag = 0x10000000u * (k + 1u);
-            if (va >= tag && va - tag + width <= kSpanBufSize) {
+            if (va >= tag && std::uint64_t(va) - tag + width <= spans[k].size()) {
                 return spans[k].data() + (va - tag);
             }
         }
@@ -421,6 +423,24 @@ struct RefVm {
 
 } // namespace
 
+// Both ordinary comparisons and planted failures use this same oracle gate.
+bool matches_reference(const E2Entry& entry,const RefVm& vm,const E2Result& result,
+                       const std::array<std::vector<std::uint8_t>,8>& buffers) {
+    if(entry.ret_kind==1 && result.ret_u64!=static_cast<std::uint32_t>(vm.r[2]))return false;
+    if(entry.ret_kind==2 && result.ret_u64!=vm.r[2])return false;
+    if(entry.ret_kind==3 && result.ret_f32!=vm.f[0])return false;
+    if(entry.ret_kind==4 || entry.ret_kind==5) {
+        const auto address=static_cast<std::uint32_t>(vm.r[2]);bool in_bounds=false;
+        for(unsigned k=0;k<8;++k) {
+            const auto tag=0x10000000u*(k+1u);
+            if((entry.mem_mask&(1u<<k)) && address>=tag && address-tag<vm.spans[k].size())in_bounds=true;
+        }
+        if(result.ret_u64!=(in_bounds?std::uint64_t(address):0ull))return false;
+    }
+    for(unsigned k=0;k<8;++k)if((entry.mem_mask&(1u<<k)) && buffers[k]!=vm.spans[k])return false;
+    return true;
+}
+
 int main(int argc, char** argv) {
     if (argc < 2) {
         std::fprintf(stderr, "usage: e2_differential ELF\n");
@@ -436,6 +456,8 @@ int main(int argc, char** argv) {
     };
 
     std::size_t tested = 0, skipped_timeout = 0, passed = 0, mismatches = 0;
+    bool defect_ret_caught=false,defect_buf_caught=false;
+
 
     for (std::size_t ei = 0; ei < n; ++ei) {
         const auto& e = kE2Entries[ei];
@@ -466,9 +488,10 @@ int main(int argc, char** argv) {
             for (int reg = 4; reg <= 11; ++reg) {
                 const int k = reg - 4;
                 if (e.mem_mask & (1u << k)) {
-                    cpp_bufs[k].resize(kSpanBufSize);
-                    vm.spans[k].resize(kSpanBufSize);
-                    for (std::uint32_t b = 0; b < kSpanBufSize; ++b) {
+                    const auto span_size = std::max(kSpanBufSize, e.span_bytes[k]);
+                    cpp_bufs[k].resize(span_size);
+                    vm.spans[k].resize(span_size);
+                    for (std::uint32_t b = 0; b < span_size; ++b) {
                         std::uint8_t val = 0u;
                         if (tc == 1) val = static_cast<std::uint8_t>(next_rng() & 0x0Fu);
                         else if (tc >= 2) {
@@ -509,26 +532,17 @@ int main(int argc, char** argv) {
 
             const E2Result cpp_res = e.invoke(gpr, fpr, cpp_spans);
 
-            bool match = true;
-            if (e.ret_kind == 1 && cpp_res.ret_u64 != static_cast<std::uint32_t>(vm.r[2])) match = false;
-            else if (e.ret_kind == 2 && cpp_res.ret_u64 != vm.r[2]) match = false;
-            else if (e.ret_kind == 3 && cpp_res.ret_f32 != vm.f[0]) match = false;
-            else if (e.ret_kind == 4 || e.ret_kind == 5) {
-                const std::uint32_t vm_p = static_cast<std::uint32_t>(vm.r[2]);
-                bool in_bounds = false;
-                for (int k = 0; k < 8; ++k) {
-                    const std::uint32_t tag = 0x10000000u * (k + 1u);
-                    if ((e.mem_mask & (1u << k)) && vm_p >= tag && (vm_p - tag) < kSpanBufSize) {
-                        in_bounds = true;
-                    }
-                }
-                const std::uint64_t expected = in_bounds ? vm_p : 0ull;
-                if (cpp_res.ret_u64 != expected) match = false;
+            const bool match=matches_reference(e,vm,cpp_res,cpp_bufs);
+            if(match && !defect_ret_caught && e.ret_kind==1 && e.mem_mask==0) {
+                auto corrupted=cpp_res;corrupted.ret_u64^=1ull;
+                defect_ret_caught=!matches_reference(e,vm,corrupted,cpp_bufs);
             }
-
-            for (int k = 0; k < 8 && match; ++k) {
-                if (e.mem_mask & (1u << k)) {
-                    if (cpp_bufs[k] != vm.spans[k]) match = false;
+            if(match && !defect_buf_caught && e.mem_mask!=0) {
+                auto corrupted=cpp_bufs;
+                for(unsigned k=0;k<8;++k)if((e.mem_mask&(1u<<k)) && !corrupted[k].empty()) {
+                    corrupted[k][0]^=1u;
+                    defect_buf_caught=!matches_reference(e,vm,cpp_res,corrupted);
+                    break;
                 }
             }
 
@@ -549,29 +563,9 @@ int main(int argc, char** argv) {
         else ++mismatches;
     }
 
-    // Planted defect self-test: verify harness detects a mutated return & mutated buffer byte
-    bool defect_ret_caught = false;
-    {
-        for (std::size_t ei = 0; ei < n; ++ei) {
-            const auto& e = kE2Entries[ei];
-            if (e.ret_kind == 1 && e.mem_mask == 0) {
-                std::uint32_t gpr[16]{}; float fpr[32]{}; E2SpanArg spans[8]{};
-                const E2Result orig = e.invoke(gpr, fpr, spans);
-                E2Result corrupted = orig;
-                corrupted.ret_u64 ^= 1ull;
-                if (corrupted.ret_u64 != orig.ret_u64) defect_ret_caught = true;
-                break;
-            }
-        }
-    }
-    bool defect_buf_caught = false;
-    {
-        std::vector<std::uint8_t> a(16, 0x5Au), b(16, 0x5Au);
-        b[7] ^= 1u;
-        defect_buf_caught = (a != b);
-    }
+    // Plants above corrupt actual matched results and enter the normal oracle gate.
     std::printf("E2 Differential Summary: total=%zu passed=%zu mismatches=%zu timeouts=%zu planted_defects=%s\n",
                 tested, passed, mismatches, skipped_timeout,
                 (defect_ret_caught && defect_buf_caught) ? "REJECTED" : "FAILED");
-    return (mismatches == 0 && defect_ret_caught && defect_buf_caught) ? 0 : 1;
+    return (mismatches == 0 && skipped_timeout == 0 && defect_ret_caught && defect_buf_caught) ? 0 : 1;
 }

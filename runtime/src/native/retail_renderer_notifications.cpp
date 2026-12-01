@@ -1,5 +1,6 @@
 #include "mka/retail_renderer_notifications.hpp"
 #include "mka/retail_game_records_values.hpp"
+#include "native_typed_retail_v2.hpp"
 
 namespace mka::retail {
 namespace {
@@ -45,7 +46,9 @@ bool set_retail_renderer_source_flag_225da0(
     failure={};
     auto* state=values(session,failure);
     if(!state)return false;
-    state->renderer_source_flag=1u;
+    if(!generated_v2::fn_00225da0(*session,failure.session))
+        return reject(failure,RetailRendererNotificationError::session,
+            "225DA0 transformed native Session store failed");
     return true;
 }
 

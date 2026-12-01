@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <deque>
 #include <format>
+#include <limits>
 #include <map>
 #include <set>
 #include <sstream>
@@ -1038,7 +1039,11 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                         i.op == Lq || i.op == Sq;
                     const bool aligned = (w == 1) || (w == 2 && (off & 1) == 0) ||
                                          (w == 4 && (off & 3) == 0) || (w == 8 && (off & 7) == 0);
-                    if (!vs.const_known || unaligned_op || !aligned || off < 0 || off + w > 512) {
+                    // Original offsets identify recovered fields, not native
+                    // storage positions. Sparse native structs do not inherit
+                    // the old differential fixture's 512-byte capacity.
+                    if (!vs.const_known || unaligned_op || !aligned || off < 0 ||
+                        off > std::int64_t(std::numeric_limits<std::uint32_t>::max()) - w) {
                         res.param_ptr_disqualified[preg] = true;
                         res.uses_mem_span = true;
                     } else {
@@ -1499,15 +1504,16 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                     } else if (cp.kind == ParamKind::struct_mut || cp.kind == ParamKind::struct_const) {
                         const AbsVal& av = st.r[cp.reg_index];
                         const bool is_mut = (cp.kind == ParamKind::struct_mut);
-                        if (av.prov == Prov::param_ptr && av.const_known && av.offset >= 0 && av.offset < 512 &&
+                        if (av.prov == Prov::param_ptr && av.const_known && av.offset >= 0 &&
                             !cp.nullable && !cp.struct_fields.empty()) {
                             const std::uint8_t preg = av.param_reg;
                             auto& fmap = res.param_field_map[preg];
                             bool ok = !res.param_ptr_disqualified[preg];
                             for (const auto& cf : cp.struct_fields) {
                                 const std::uint32_t w = (cf.type == StructFieldType::f32) ? 4u : static_cast<std::uint32_t>(cf.type);
-                                const std::uint32_t off = static_cast<std::uint32_t>(av.offset) + cf.offset;
-                                if (off + w > 512u) { ok = false; break; }
+                                const std::uint64_t field_offset = std::uint64_t(av.offset) + cf.offset;
+                                if (field_offset > std::uint64_t(std::numeric_limits<std::uint32_t>::max()) - w) { ok = false; break; }
+                                const std::uint32_t off = static_cast<std::uint32_t>(field_offset);
                                 for (const auto& [foff, fval] : fmap) {
                                     if (foff == off) { if (fval.width != w) { ok = false; break; } }
                                     else if (off < foff + fval.width && foff < off + w) { ok = false; break; }

@@ -4472,5 +4472,310 @@
         "implementation_commit": "5108abc2510d0cb695bad0fc616dc12da462e0ad"
       }
     }
+  },
+  "strict_stageb_production_followup_20261201": {
+    "status": "VERIFIED_PRODUCTION_CONVERSION_BATCH_FINAL_GATES_PASS_NO_NEW_NATIVE_ADMISSION",
+    "baseline_transformed": 585,
+    "baseline_native": 236,
+    "priority": "Full memory/ABI transformation and production integration",
+    "directions": [
+      {
+        "path": "C:\\Users\\nahsh\\.codex\\attachments\\5e8650bb-9539-4455-bd8d-9be8c6f88c1c\\Pasted text.txt",
+        "sha256": "57d634f2639e3eb2458969a054db26fe0f625dfa88d7adb9ff6f0ccfec3eecc3"
+      },
+      {
+        "path": "C:\\Users\\nahsh\\.codex\\attachments\\c9b64045-e09d-46eb-9bd8-da7a56a2186a\\Pasted text.txt",
+        "sha256": "fa7d8711253be6de5b9965bec6c268c7fcdfb7e609832983c11a043dd3df6da8"
+      },
+      {
+        "path": "C:\\Users\\nahsh\\.codex\\attachments\\55dd71db-4a61-434b-8c32-564bf6366a1c\\Pasted text.txt",
+        "sha256": "a9c07a2e2455c90aaa908a570b53de42111405cdf5e30ac19a8342b4e64d3c0c"
+      }
+    ],
+    "arithmetic": "Retained numeric policy unchanged",
+    "storage": "D:\\Codex\\work\\mkar-stageb-next-20261201",
+    "production": "No guest-memory/register APIs, byte stack frames, MemSpan, guest virtual pointers or interpreters.",
+    "ledger": {
+      "verified_owners": 20,
+      "transformed": 615,
+      "native": 236,
+      "previous_transformed": 585,
+      "new_transformed": 30,
+      "new_native_credit": 0,
+      "new_ownership_credit": 0
+    },
+    "added_functions": [
+      {
+        "module": "SLUS_214.10",
+        "address": "00125d90",
+        "native_name": "fn_00125d90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00131770",
+        "native_name": "fn_00131770"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00131780",
+        "native_name": "fn_00131780"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00131790",
+        "native_name": "fn_00131790"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001317a0",
+        "native_name": "fn_001317a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001317b0",
+        "native_name": "fn_001317b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001317f0",
+        "native_name": "fn_001317f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00133720",
+        "native_name": "fn_00133720"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0014de80",
+        "native_name": "fn_0014de80"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001ea010",
+        "native_name": "fn_001ea010"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001f5b20",
+        "native_name": "fn_001f5b20"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002008f0",
+        "native_name": "fn_002008f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00208000",
+        "native_name": "fn_00208000"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00210d40",
+        "native_name": "fn_00210d40"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00225da0",
+        "native_name": "fn_00225da0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002aa068",
+        "native_name": "fn_002aa068"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002ac5d8",
+        "native_name": "fn_002ac5d8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e7ac0",
+        "native_name": "fn_002e7ac0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e7fd0",
+        "native_name": "fn_002e7fd0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e9780",
+        "native_name": "fn_002e9780"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002ea8e0",
+        "native_name": "fn_002ea8e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002ec530",
+        "native_name": "fn_002ec530"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0030e1b0",
+        "native_name": "fn_0030e1b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00320140",
+        "native_name": "fn_00320140"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003c30b0",
+        "native_name": "fn_003c30b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003c30c0",
+        "native_name": "fn_003c30c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003c3200",
+        "native_name": "fn_003c3200"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003e14b8",
+        "native_name": "fn_003e14b8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00499970",
+        "native_name": "fn_00499970"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bb200",
+        "native_name": "fn_004bb200"
+      }
+    ],
+    "implementation": [
+      "Strict fixed-field recovery no longer inherits the differential fixture512-byte limit. Explicit checked extents, alignment, overlap and caller projections remain enforced; sparse native fields add no source-layout padding.",
+      "Three proved numeric fields bind existing Session-owned fog-enabled, renderer-notice and renderer-source records, without duplicate storage or pointer aliases.",
+      "Actual production1303F0 record initialization,173570 reset and225DA0 notification now call generated typed functions. The strict native library is linked into production startup; its reference VM is test-only.",
+      "E2 plants now corrupt actual matched native returns and buffers through the ordinary oracle comparator; timeouts reject the run.",
+      "Ledger catalogue writes preserve identical bytes and mtimes, preventing proof-only updates from needlessly regenerating and relinking native code."
+    ],
+    "verification": {
+      "strict": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof03\\V2_STAGE_B_RECEIPT.json",
+        "sha256": "5f1c5bfb63fa796cc779df69cbe8d56ce69347ab131f6741d3d20dbb4fe3114e",
+        "bytes": 70559
+      },
+      "legacy": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\verification03\\VERIFICATION.json",
+        "sha256": "e440dd5d34951cc5b5e0d7cc608141b4d7b897537a22908c062a7e723eac50c1",
+        "bytes": 138261
+      },
+      "full_suite": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite01\\RESULT.json",
+        "sha256": "a64f19d9382aca343d7d31677d25bdf9389dbfecf418dc024383e632ae2bc83e",
+        "bytes": 152600
+      },
+      "all_clients": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\RESULT.json",
+        "sha256": "b3754264465b4fecb309f606c595fdf5437bd81653a6a5eadfae3242680062be",
+        "bytes": 13294
+      },
+      "headless": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\headless-01\\RESULT.json",
+        "sha256": "5a2f493d74b7f8d5397dd1aeda16e31867eff7a09af3e3c0e89796ea764863a9",
+        "bytes": 1907
+      },
+      "negative": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\negative-01\\RESULT.json",
+        "sha256": "e3d7494332b0231875dca3aa825e7dd41468ec4f11910800957905c1111c1853",
+        "bytes": 2073
+      },
+      "lighting_python_model": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\lighting01\\armory_lighting_proof.json",
+        "sha256": "a100139bc112b037fe0faf04475e917519cae76e5f0123e53f212add553ff44d",
+        "bytes": 2197
+      },
+      "source_review": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\final-source-review01\\REVIEW01.json",
+        "sha256": "d65a130ed81a579eb921bc2586b2cd2037e9cb6d755076c7015d3c1c441a4e0a",
+        "bytes": 10570
+      },
+      "protection": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\PROTECTION01.json",
+        "sha256": "61b8665c275f10fafef1dc500d73ed361e5f7a51219d90c74a3eac151ebb8c59",
+        "bytes": 593
+      },
+      "catalogue_idempotence": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\pipeline01\\CATALOGUE_MTIME_IDEMPOTENCE02.json",
+        "sha256": "b629c7f3185a25fb8d07f6b9235b57d5bde23104cb1ffa84aff8b3881656a60c",
+        "bytes": 1093
+      },
+      "full_existence_validation": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\validation-01\\RESULT.json",
+        "bytes": 4410,
+        "sha256": "3da2c7e35491330491e8b676092b30bf4afd64cbca3bbb6c5b80dd317207d732"
+      }
+    },
+    "measured": {
+      "strict_functions": 613,
+      "constructed_reference_functions": 604,
+      "session_functions": 9,
+      "legacy_overlay_functions": 2,
+      "legacy_states": 61,
+      "legacy_typed_comparisons": 122,
+      "legacy_synthetic_comparisons": 8,
+      "build_targets": 82,
+      "baseline_variants_passed": 65,
+      "component_clients_passed": 31,
+      "additional_clients_passed": 7,
+      "canonical_all_clients_passed": 31,
+      "game_frames": 0,
+      "movie_frames": 0,
+      "audio": "NONE",
+      "negative_build_exit": 0,
+      "negative_fixture_executed": false
+    },
+    "source_provenance": {
+      "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+      "owner_corrections": "research/decisions/DECISION_OWNER_CORRECTIONS_20261124.json",
+      "owner_corrections_sha256": "7e388236d773b9f5d1e359ff560e3cf5a775f53a512ee82ea9cbab3ad5b8ce7d",
+      "session_binding_contract": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\renderer-words01\\BINDING_CONTRACT01.json",
+        "sha256": "e72c167a7000148845026cbe661e173a69854f5cc8667af53f93ae24db4ecc57",
+        "bytes": 9590
+      },
+      "arithmetic_policy": "Unchanged retained arithmetic policy; no new floating-point convention."
+    },
+    "failed_attempts": [
+      "An initial125D60 reset edit called125D90, which original words prove enables fog. Source review caught it; restored zero reset before corrected fog/live-owner verification. Earlier headless/notifications/records checks did not cover this error.",
+      "Old E2 self-checks compared deliberately different values directly. Replaced with actual native-result corruption through the common reference comparator.",
+      "Rebuilt binaries changed receipt identities after a CSV-key shift despite identical generated C++ bytes. Preserved epochs01/02/03 and reran affected receipt checks.",
+      "Bounded-ledger04 rejected the stale legacy source receipt after the idempotent-writer edit; current verification03 and bounded-ledger05 passed."
+    ],
+    "not_verified": [
+      "604 functions passed sampled constructed/reference inputs, not historical61-state whole-game equivalence for all613. No new native ownership/admission is implied.",
+      "Production startup still refuses required21A630; no gameplay/movie frames or physical audio verified.",
+      "RpSkin full-resource work remains separately in progress and is excluded from this completed StageB publication.",
+      "Arbitrary large extents, all alias combinations, pointer-valued globals, indirect dispatch, full physicalEE/FPU/VU parity and whole-game release remain open.",
+      "Located Armory lighting verifier covers six source-derived Python cases and four plants, not a new nativeC++/GPU/hardware lighting result."
+    ],
+    "contradictions": [
+      "Former two-transform/current pause prose was stale after published strict-v2 integration. Current counts are generated from validated evidence; historical notes remain historical.",
+      "The512-byte extent cap was a test-fixture restriction, not a retail native-object limit.",
+      "125D90 is an enable helper, not125D60 reset.",
+      "The prior82-target label was hardcoded over78 actual targets. This run explicitly added four affected targets and measured82 actual targets.",
+      "Canonical negative gate built its fixture successfully(exit0); no new unresolved-symbol-refusal claim is made."
+    ],
+    "whole_game_acceptance": "OPEN",
+    "next_work": "Complete actualRpSkin service/object/stream/lifecycle production ingress at21A630, then subsequent startup dependencies. Continue typed-owner conversion without byte-buffer or integer-pointer fallbacks.",
+    "final_validation_scope": "Canonical assertions executed through reversible D-only temporary-path adapter; temporary tracked metadata/source mutations fully restored. Bookkeeping writer change after native baseline separately validated here and by bounded-ledger05.",
+    "published_evidence": {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/stageb-production-20261201/INDEX.json",
+      "sha256": "cc9cb5f80211942089e001581ced20e525974bbb6affb9fba3a5c01b88bf353a"
+    }
   }
 }

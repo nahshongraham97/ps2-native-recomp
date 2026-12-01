@@ -1,0 +1,48 @@
+{
+  "status": "RECHECKED_CURRENT_POST_BUILD",
+  "rows": [
+    {
+      "name": "v2-unit",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2.exe",
+      "recorded_sha256": "05e79dbe7e60817afd4cc6a0f006124cc73fa7cc85fb0c9ed43f9551fb843a11",
+      "current_sha256": "05e79dbe7e60817afd4cc6a0f006124cc73fa7cc85fb0c9ed43f9551fb843a11",
+      "matches": true
+    },
+    {
+      "name": "v2-e2",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2_e2.exe",
+      "recorded_sha256": "078abb6b13d9c68e17946c4a9423aceff5bfe3be367553e5a72fca9eaa35140b",
+      "current_sha256": "26e48e011c13f4274be48c096ed2d809f9b48f8568df4319847188d30dd2fe20",
+      "matches": false
+    },
+    {
+      "name": "v2-retail",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2_retail.exe",
+      "recorded_sha256": "aab691e9089d5e0a873c482bb0f1d100a37394aec11e2d2b69c7d1e419d85085",
+      "current_sha256": "66f6e3b7ff7e1eb2ba044ff9ae53b712963c55eec0c244cfb733dc18841d15a5",
+      "matches": false
+    },
+    {
+      "name": "native-object",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_typed_v2_retail.a",
+      "recorded_sha256": "a725fe8cbb3e0b6e9ae7959b0c87648515d68e72281a06fee44b0069b82ad905",
+      "current_sha256": "5b645a7a7b3fcddf7180d4e8c56ea197a582074e93504580a93105adcf734f75",
+      "matches": false
+    },
+    {
+      "name": "legacy-binary",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_generated_transform.exe",
+      "recorded_sha256": "f1ac7c9a073eddd7f72a96b869ada33dd1be121353360f22d487f340669ed9df",
+      "current_sha256": "8450bf041a87a9b7b15dfbe14b90736a0ca3c8b11bbce11315987880e755e7a5",
+      "matches": false
+    },
+    {
+      "name": "legacy-archive",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_transformed_overlay_initializers.a",
+      "recorded_sha256": "2e9716fce1b53f0f1933fbe17b4769bfe3843e349e63b6f8692a93631bc52cdb",
+      "current_sha256": "ed1b6bd1504f1d243da891e1ff6e330bb742aa0391d659a539db63179675cec7",
+      "matches": false
+    }
+  ],
+  "all_match": false
+}

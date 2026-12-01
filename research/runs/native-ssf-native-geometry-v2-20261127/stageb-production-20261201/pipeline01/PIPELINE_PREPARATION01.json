@@ -1,0 +1,86 @@
+{
+  "status": "PREPARED_ONLY_ROOT_GO_REQUIRED",
+  "actual_build_dir": "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+  "minimal_native_build": [
+    "test_native_typed_v2",
+    "test_native_typed_v2_e2",
+    "test_native_typed_v2_retail"
+  ],
+  "max_build_jobs": 3,
+  "affinity_mask": 15,
+  "steps": [
+    {
+      "name": "v2-receipts",
+      "argv": [
+        "python",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\verify_native_typed_v2.py",
+        "--build-dir",
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+        "--write-receipts"
+      ]
+    },
+    {
+      "name": "refresh-existing-transforms",
+      "argv": [
+        "python",
+        "-B",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\pipeline01\\refresh_verification.py"
+      ]
+    },
+    {
+      "name": "bounded-ledger",
+      "argv": [
+        "python",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\generate_ledgers.py",
+        "--bounded"
+      ]
+    },
+    {
+      "name": "sync-bounded-ledger",
+      "argv": [
+        "python",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\sync_verify.py",
+        "--sync-to-fork"
+      ]
+    },
+    {
+      "name": "existing-full-suite-fresh-output",
+      "argv": [
+        "python",
+        "-B",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\pipeline01\\run_final_suite.py"
+      ]
+    }
+  ],
+  "adapters": [
+    {
+      "original": "D:\\Codex\\work\\mkar-pivot-20261201\\run_final_suite.py",
+      "original_sha256": "b428f143caff7b09f610297ab52e28814b68731603cef5c8119c5e99bee240f3",
+      "prepared": "D:\\Codex\\work\\mkar-stageb-next-20261201\\pipeline01\\run_final_suite.py",
+      "prepared_sha256": "378328a9e1d8ffc08628b4c5dcfbb3e3c030de6c46e565d4d35fe26b252faf12",
+      "executed": false
+    },
+    {
+      "original": "D:\\Codex\\work\\mkar-pivot-20261201\\refresh_verification.py",
+      "original_sha256": "322dfe9193ba1ddd740e08130930ddf2e77cf20cfc838a4357f6fe641aed3cc0",
+      "prepared": "D:\\Codex\\work\\mkar-stageb-next-20261201\\pipeline01\\refresh_verification.py",
+      "prepared_sha256": "207cea21c361a0d5b66528d114577ef65bb5bcf9409b158b8908980e04122ae1",
+      "executed": false
+    }
+  ],
+  "changes": [
+    "Fresh exclusive D output instead of recursive deletion.",
+    "HalfCPU/jobs3 instead of4; hardcoded82target label nowactualcomputedunion78.",
+    "Refresh resolves actual active build.ninja v2 directory, notmtime-basedhistoricalfolder.",
+    "UTF8BOMnormalized+LF inDcopies; originalsemanticassertions retained; no executioninpreparation."
+  ],
+  "guard": "Wait Rootsource/buildfreeze. Verifier newSession symbolallowlist mustmatch actualnew12-map setters before gate.",
+  "authorization": "Latestuser explicitlyauthorizes write-receipts/refresh/generate_ledgers--bounded; prior skip-ledger superseded.",
+  "minimum_free_bytes": 12884901888,
+  "baseline_variants": 65,
+  "component_clients": 31,
+  "current_existing_suite_target_union": 78
+}

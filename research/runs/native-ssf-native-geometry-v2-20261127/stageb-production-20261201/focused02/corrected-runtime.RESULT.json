@@ -1,0 +1,22 @@
+{
+  "schema": "mkar.stageb.focused-build.v1",
+  "status": "PASS",
+  "exit_code": 0,
+  "argv": [
+    "C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+    "-C",
+    "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+    "-j3",
+    "-v",
+    "test_native_typed_v2_retail",
+    "test_native_retail_scene_fog_reset",
+    "test_native_headless_entry_run",
+    "test_native_retail_game_records_main",
+    "test_native_retail_renderer_notifications"
+  ],
+  "seconds": 6.808757399994647,
+  "build_dir": "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+  "incremental_retained_build": true,
+  "stdout_sha256": "0ada45f763b54fa54d73965f2dd60c88e6ec0d749d7f7ae9146a82f42cee93e4",
+  "stderr_sha256": "239650d74fcbc8ea106f404591c61ba39f108f25ef999903afc395244ba977e4"
+}

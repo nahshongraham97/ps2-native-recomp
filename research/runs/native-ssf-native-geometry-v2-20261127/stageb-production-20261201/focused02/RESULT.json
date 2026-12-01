@@ -1,0 +1,111 @@
+{
+  "schema": "mkar.stageb.focused-composite.v1",
+  "status": "PASS",
+  "generated_strict_functions": 613,
+  "e2": {
+    "total": 604,
+    "passed": 604,
+    "mismatches": 0,
+    "timeouts": 0,
+    "planted_defects": "REJECTED"
+  },
+  "session_functions": 9,
+  "requested_current_clients": 5,
+  "current_steps": [
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\corrected-runtime.RESULT.json",
+      "bytes": 791,
+      "sha256": "925a65bc6a5e2d63b9b55ed468bcba7db2ef12b8ef2c31c0ae77f5154e8ad21d"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\retail.RESULT.json",
+      "bytes": 447,
+      "sha256": "340ee144304330140532b3d314fd13450f03a47d05aa3e46ec079dd8d5370a67"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\headless.RESULT.json",
+      "bytes": 449,
+      "sha256": "afff22a93477435157ab8563ce528aa6c1129180105d8a048acb9924c5503a38"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\records.RESULT.json",
+      "bytes": 592,
+      "sha256": "6b10db667ec3dfccc6cbc2d477e6e26487132b93a3d403c9cee837e737f97a04"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\notifications.RESULT.json",
+      "bytes": 462,
+      "sha256": "4487aa17148bbd66946c369e326d0341d6c14c4cec91f871a70a23086e38db85"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\fog.RESULT.json",
+      "bytes": 683,
+      "sha256": "e07f1825bee17eccd09310187cc5988dc89659b10e41132971987408dfa2ced0"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\verifier.RESULT.json",
+      "bytes": 666,
+      "sha256": "9449e61ea96f2773d8c4791bf31c3c001d14223f752f2a10e9f8d71173c36036"
+    }
+  ],
+  "unchanged_unit_e2_reuse": [
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused01\\unit.RESULT.json",
+      "bytes": 626,
+      "sha256": "2f0522d3ebe86354bee19ba49b43c76d971dd61b4b08a7ea2f75b312ba5c33ec"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused01\\e2.RESULT.json",
+      "bytes": 556,
+      "sha256": "9e1180a03a8df09a313eefd40d91a8ca717c8674a0dd99bcd50e92692bbf0c89"
+    }
+  ],
+  "source_count": 1174,
+  "source_changed_since_corrected_freeze": [],
+  "source_before": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\SOURCE_BEFORE.json",
+    "bytes": 134200,
+    "sha256": "7be7aac9106a5e089c3790e31f3309962fac3813a497ae22939441c386394a7b"
+  },
+  "source_after": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\SOURCE_AFTER.json",
+    "bytes": 134200,
+    "sha256": "7be7aac9106a5e089c3790e31f3309962fac3813a497ae22939441c386394a7b"
+  },
+  "artifacts": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\ARTIFACTS.json",
+    "bytes": 10615,
+    "sha256": "8c5ff007e925c47c0f93b752797d9e5cc2ada9d647e0b997b2579e9b652244cf"
+  },
+  "strict_proof": {
+    "path": "D:\\Codex\\work\\mkar-pivot-20261201\\verification\\V2_STAGE_B_PROOF.json",
+    "bytes": 78837,
+    "sha256": "473d73e92806398647fa08a6dfc1a09a8ab49b98344969fc56da8e7b7c797ac4"
+  },
+  "strict_receipt": {
+    "path": "D:\\Codex\\work\\mkar-pivot-20261201\\verification\\V2_STAGE_B_RECEIPT.json",
+    "bytes": 70559,
+    "sha256": "acef36961630d937cf2f55b9e6c068ff3f3e749f6354f52815bcd73380e174bd"
+  },
+  "actual_generator_invocations": [
+    {
+      "log": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused01\\compiler-e2.stdout.log",
+      "line": 7,
+      "command": "[5/13] C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-pivot-20261201\\build && D:\\Codex\\work\\mkar-pivot-20261201\\build\\native_typed_v2_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/research/ledger/functions.csv\" D:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-467dac85c39323a01129f9ff26e08c221957fc032acf4421b8cdd49cf00d1ba2 a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f --strict-stage-b --with-session-gp\"",
+      "command_sha256": "05716d043f76482e64d0ed0c079927b45cf8a8e484ade79331e5d4f594694283"
+    },
+    {
+      "log": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused01\\startup-clients.stdout.log",
+      "line": 3,
+      "command": "[1/143] C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-pivot-20261201\\build && D:\\Codex\\work\\mkar-pivot-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "command_sha256": "1dc2cd4f17a03ab8034db6cf68652b6e2758f558cca22b86f25324e318170296"
+    },
+    {
+      "log": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\corrected-runtime.stdout.log",
+      "line": 8,
+      "command": "[1/18] C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-pivot-20261201\\build && D:\\Codex\\work\\mkar-pivot-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "command_sha256": "e9ee2232e9f98018edb7ff50ab242ab55169eb9ba34b081055cb4405511f238c"
+    }
+  ],
+  "scope": "Focused incremental native build and native unit/reference/client checks only. Two limited legacy native helper invocations and one scoped strict v2 codegen; no full EE/VU regeneration, oracle, hardware or gameplay claim. Earlier pre-125D60-correction focused01 retained as historical epoch; ledger not updated by this composite."
+}

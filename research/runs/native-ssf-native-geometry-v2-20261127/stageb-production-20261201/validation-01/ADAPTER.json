@@ -1,0 +1,48 @@
+{
+  "original": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py",
+  "original_sha256": "2eff935fdeb0d5137f456bd01be1b2989642cccf28a204a5b541b37d2b3b6ce2",
+  "changes": [
+    {
+      "before": "REPO / \"research\" / \"test_vectors\" / \"_temp_empty.json\"",
+      "after": "Path('D:\\\\Codex\\\\work\\\\mkar-stageb-next-20261201\\\\validation-01\\\\temp\\\\_temp_empty.json')",
+      "start": 15905
+    },
+    {
+      "before": "REPO / \"research\" / \"test_vectors\" / \"_temp_placeholder.json\"",
+      "after": "Path('D:\\\\Codex\\\\work\\\\mkar-stageb-next-20261201\\\\validation-01\\\\temp\\\\_temp_placeholder.json')",
+      "start": 16018
+    },
+    {
+      "before": "REPO / \"research\" / \"test_vectors\" / \"_temp_bad_vec.json\"",
+      "after": "Path('D:\\\\Codex\\\\work\\\\mkar-stageb-next-20261201\\\\validation-01\\\\temp\\\\_temp_bad_vec.json')",
+      "start": 17121
+    },
+    {
+      "before": "scratch = FORK_ROOT / \"build/oracle-telemetry\"",
+      "after": "scratch = Path('D:\\\\Codex\\\\work\\\\mkar-stageb-next-20261201\\\\validation-01\\\\temp')",
+      "start": 33864
+    },
+    {
+      "before": "temp_root = (FORK_ROOT / \"b/check-temp\").resolve()",
+      "after": "temp_root = Path('D:\\\\Codex\\\\work\\\\mkar-stageb-next-20261201\\\\validation-01\\\\temp').resolve()",
+      "start": 50024
+    },
+    {
+      "before": "temp_root.is_relative_to(FORK_ROOT.resolve()) and temp_root != FORK_ROOT.resolve()",
+      "after": "temp_root.is_relative_to(Path('D:\\\\Codex\\\\work\\\\mkar-stageb-next-20261201\\\\validation-01')) and temp_root != Path('D:\\\\Codex\\\\work\\\\mkar-stageb-next-20261201\\\\validation-01')",
+      "start": 50129
+    },
+    {
+      "before": "dir=FORK_ROOT / \"build/oracle-telemetry\"",
+      "after": "dir=Path('D:\\\\Codex\\\\work\\\\mkar-stageb-next-20261201\\\\validation-01\\\\temp')",
+      "start": 59468
+    },
+    {
+      "before": "dir=REPO / \"external/forks/ps2-native-recomp/build/oracle-telemetry\"",
+      "after": "dir=Path('D:\\\\Codex\\\\work\\\\mkar-stageb-next-20261201\\\\validation-01\\\\temp')",
+      "start": 75373
+    }
+  ],
+  "AST_reversed_exact": true,
+  "scope": "Only disposable path expressions and their matching containment boundary use D; all semantic checks/assertions unchanged."
+}

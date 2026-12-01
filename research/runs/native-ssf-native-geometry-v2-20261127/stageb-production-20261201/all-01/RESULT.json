@@ -1,0 +1,322 @@
+{
+  "status": "PASS",
+  "clients_passed": 31,
+  "clients_total": 31,
+  "seconds": 51.50864369998453,
+  "client_results": [
+    {
+      "target": "test_native_retail_renderer_allocator",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_allocator.exe",
+        "."
+      ],
+      "executable_sha256": "f042b4c9e500caae451bdfe33f4746458415c8f399dd6cb1860d613d7bde8bc9"
+    },
+    {
+      "target": "test_native_retail_renderer_core",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_core.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "executable_sha256": "6a58182ee9b111ea87ce879f28a43d6e68efd52f3d7874a2e7037995b367d825"
+    },
+    {
+      "target": "test_native_retail_renderer_notifications",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_notifications.exe"
+      ],
+      "executable_sha256": "0757fcf3e3813ac097780cee370b6d3078e1c3c5d535b88f419f62266d064766"
+    },
+    {
+      "target": "test_native_retail_render_definitions",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_render_definitions.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "executable_sha256": "6070662469e8d04fd231b1e3febf1ef5f8a8b369703c8b0c3d2e80339e67cdf3"
+    },
+    {
+      "target": "test_native_retail_renderer_profiles",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_profiles.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "executable_sha256": "585cbe27a7b6e02a70a10c148740c150d332129eedc925d5f5448d103515e514"
+    },
+    {
+      "target": "test_native_retail_renderer_matrix",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_matrix.exe",
+        "."
+      ],
+      "executable_sha256": "af5d18935f994ffd67fb5c110765607a8607fb681c57d04292e0fe3761b88bf7"
+    },
+    {
+      "target": "test_native_retail_renderer_frames",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_frames.exe",
+        "."
+      ],
+      "executable_sha256": "465ffd91e18a1870d3d16e9a7718320a28b44f49172441b0745698c8eb473dc7"
+    },
+    {
+      "target": "test_native_retail_renderer_streams",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_streams.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\fixtures"
+      ],
+      "executable_sha256": "da25a8217a3d19e330efe085623e310ae680a9a1dcd4779e398437475195b369"
+    },
+    {
+      "target": "test_native_retail_renderer_cameras",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_cameras.exe",
+        ".",
+        "research/runs/native-xbox-renderer-0405-20261122/depth-expected.tsv"
+      ],
+      "executable_sha256": "1a5e30c6f0589cffd6cb13bf20d8a2ca2f3676173b20ae2a3782260e4db9fe1b"
+    },
+    {
+      "target": "test_native_retail_renderer_images",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_images.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\fixtures",
+        "research/runs/native-xbox-renderer-0406-implementation-20261122/gamma-one-expected.json"
+      ],
+      "executable_sha256": "7b06315650c087a5fca239d0c9f9a54d200e065a62595ac47a60ab0aa506bf8a"
+    },
+    {
+      "target": "test_native_retail_renderer_raster_registration",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_raster_registration.exe",
+        "."
+      ],
+      "executable_sha256": "e9dfe5c6d7f2e234eed2ecb3fae6e4bd57d9c35077df390a3af130ac16efc971"
+    },
+    {
+      "target": "test_native_retail_renderer_rasters",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_rasters.exe"
+      ],
+      "executable_sha256": "1d1602688f343e74ba5bf03e3743909ef67b330f083f20a75d4f7f0239525519"
+    },
+    {
+      "target": "test_native_retail_renderer_textures",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_textures.exe"
+      ],
+      "executable_sha256": "946f7b76df81a632fbefefaaf330ef8d4cd5aba7b2dfc284f57984694ac45fa6"
+    },
+    {
+      "target": "test_native_retail_renderer_texture_dictionaries",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_texture_dictionaries.exe"
+      ],
+      "executable_sha256": "98b5a37d65a8273d3aa86e7f4e773c8d19a4d0460566a8642410a90f4a4a9dd9"
+    },
+    {
+      "target": "test_native_retail_renderer_world",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_world.exe"
+      ],
+      "executable_sha256": "be4bcaefae460f41d43ea3e312ce70703a76e2d72340d040ce4172920ca420a9"
+    },
+    {
+      "target": "test_native_retail_renderer_materials",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_materials.exe"
+      ],
+      "executable_sha256": "4bc216b4744b5b9f1e5cbf8555bee9a6917d9798785e664e08f7d2f1cab27553"
+    },
+    {
+      "target": "test_native_retail_renderer_geometry",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_geometry.exe"
+      ],
+      "executable_sha256": "0e422ce60d2df36cff6b75458e4864cc4e55f07397a383cdd011eb39260ea013"
+    },
+    {
+      "target": "test_native_retail_display_movie_presentation",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_display_movie_presentation.exe"
+      ],
+      "executable_sha256": "9b621debf8899cef827a844da17731ae5b120f7ff63493a69cfa27163f4b204f"
+    },
+    {
+      "target": "test_native_retail_first_scene_pipeline",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_first_scene_pipeline.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\fixtures_first_scene_pipeline"
+      ],
+      "executable_sha256": "f1cf4064be5200870c6026c73347d54a78476dde70a876daa0479ce4bfdbcd7e"
+    },
+    {
+      "target": "test_native_retail_archive",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_archive.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\fixtures_archive"
+      ],
+      "executable_sha256": "e87d28d1e20c8ff62a324bb5145d560aafd2f45c55281bdbdf2d2b726542348e"
+    },
+    {
+      "target": "test_native_retail_scene_archive",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_scene_archive.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\fixtures_scene_archive"
+      ],
+      "executable_sha256": "9fce3fbcf53519122d6e753c35c4d8ba4f9ac4390408cc57df3e3884b4ec19da"
+    },
+    {
+      "target": "test_native_retail_archive_mode",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_archive_mode.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\fixtures_archive_mode"
+      ],
+      "executable_sha256": "993cafd2a7631aafcc405067c1b34d6dff0887e77df7d3677face17d19c79c58"
+    },
+    {
+      "target": "test_native_retail_hud_submission",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hud_submission.exe",
+        "."
+      ],
+      "executable_sha256": "2b1913362ddae2f08bec5cb91a41867bf800187cd4a346b388755249721943b9"
+    },
+    {
+      "target": "test_native_retail_ssf_bundle",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_bundle.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "executable_sha256": "89913570d358117e69c9a6281c4c1a10de2c6fbe0b979b427bd7784483966575"
+    },
+    {
+      "target": "test_native_retail_ssf_texture",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_texture.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\mkda.pak"
+      ],
+      "executable_sha256": "bf5d7ff0bd3318c716da9d111ef2a5dffe405862c76c102299c9ef6e37bf5d53"
+    },
+    {
+      "target": "test_native_retail_ssf_scene",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_scene.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\fixtures_ssf_scene"
+      ],
+      "executable_sha256": "cebe17e5741e22e2fea8bdbe4565b4c6a17ed49b5e515204dfe35b03a83587dc"
+    },
+    {
+      "target": "test_native_retail_ssf_animation",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_animation.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "executable_sha256": "cb5a97a192229de88f6a6a60a1f2b2e9a5c8952f8814fe953a051c3de351790f"
+    },
+    {
+      "target": "test_native_retail_mka_interpolation",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_interpolation.exe"
+      ],
+      "executable_sha256": "4f042b9939e5f9597a8a171fe45a93dca35a4cdae5bed2ae8466836041733757"
+    },
+    {
+      "target": "test_native_retail_mka_binding",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_binding.exe"
+      ],
+      "executable_sha256": "9e0476cbf3a7b36412fc6e09fb3f01a25e8570c01d728ba3a2d1a6f2a7e2e7a4"
+    },
+    {
+      "target": "test_native_retail_mka_selectors",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_selectors.exe"
+      ],
+      "executable_sha256": "05fe2fae892a2d2e8aa6ad038cab47744bb5c55af82e449645bb7729ba2a85b8"
+    },
+    {
+      "target": "test_native_retail_ssf_native_geometry",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_native_geometry.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\fixtures_ssf_native_geometry"
+      ],
+      "executable_sha256": "ec516ff4d37b7ab692aad45e0b8fce0bfbffb7592111fb58a7620ab25ab2c608"
+    }
+  ],
+  "source_commit": "d2cd9289e2b3fc04c0ef372fd6b09f11d301d384",
+  "tracked_status": "M AGENTS.md\n M NATIVE_PORT_EXECUTION_CONTRACT.md\n M PORT_STATUS.md\n M README.md\n M ROADMAP.md\n M TASK_BOARD.md\n M cmake/native_typed.cmake\n M progress.svg\n M recomp/native_typed_v2.cpp\n M recomp/native_typed_v2_main.cpp\n M research/ledger/aot_coverage_inventory.json\n M research/ledger/functions.csv\n M research/runs/native-ssf-native-geometry-v2-20261127.json\n M runtime/include/mka/retail_game_session.hpp\n M runtime/src/native/retail_game_records.cpp\n M runtime/src/native/retail_game_session.cpp\n M runtime/src/native/retail_renderer_notifications.cpp\n M tests/test_native_typed_v2.cpp\n M tests/test_native_typed_v2_e2.cpp\n M tests/test_native_typed_v2_retail.cpp\n M tools/research/generate_ledgers.py\n M tools/research/verify_native_typed_v2.py",
+  "phase": "all",
+  "source_manifest_sha256": "6c0d253a49d1b906776451ad27f5e59c5ef951289267f6883e0e3ccf5d4fa4d3",
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "cache_sha256": "84f914ad16c21d567d145a7a6597496b5c3e6e7e44fa474e57f658a6b4272c45",
+  "runner_sha256": "9b4918f67f0da3ea05ec12b72869ba369655f394b3861aeb9a367344add5908a",
+  "game_run": false,
+  "visible_window": false,
+  "audio_endpoint": false,
+  "acceptance": "OPEN"
+}

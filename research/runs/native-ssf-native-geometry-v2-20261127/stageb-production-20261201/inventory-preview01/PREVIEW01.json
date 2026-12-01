@@ -1,0 +1,233 @@
+{
+  "schema": "mkar.computed-transform-inventory-preview.v1",
+  "status": "D_ONLY_READY_ROOT_REVIEW_REQUIRED",
+  "before": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\aot_coverage_inventory.json",
+      "bytes": 840215,
+      "sha256": "945445c4b4e7f3678659103fcdc519ae38b1279d36c0b0d3ecb7316f7cafc2f7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\aot_coverage_inventory.json",
+      "bytes": 840215,
+      "sha256": "945445c4b4e7f3678659103fcdc519ae38b1279d36c0b0d3ecb7316f7cafc2f7"
+    }
+  ],
+  "candidate": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\inventory-preview01\\inventory.candidate.json",
+    "bytes": 847911,
+    "sha256": "3a88f2e03c85a97609f2c46926de789cff8c08205b39ba8e1ac47002776d5a5a"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\pipeline01\\preview_computed_inventory01.py",
+    "bytes": 8638,
+    "sha256": "09cc85464b8740c02dfbd691ec77099ecea30b76c435449d9339aa433403b034"
+  },
+  "computed": {
+    "legacy_functions": 2,
+    "v2_functions": 613,
+    "v2_e2": 604,
+    "v2_session": 9,
+    "combined": 615,
+    "old_count": 585,
+    "added_rows": [
+      {
+        "module": "SLUS_214.10",
+        "address": "00125d90",
+        "native_name": "fn_00125d90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00131770",
+        "native_name": "fn_00131770"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00131780",
+        "native_name": "fn_00131780"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00131790",
+        "native_name": "fn_00131790"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001317a0",
+        "native_name": "fn_001317a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001317b0",
+        "native_name": "fn_001317b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001317f0",
+        "native_name": "fn_001317f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00133720",
+        "native_name": "fn_00133720"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0014de80",
+        "native_name": "fn_0014de80"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001ea010",
+        "native_name": "fn_001ea010"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001f5b20",
+        "native_name": "fn_001f5b20"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002008f0",
+        "native_name": "fn_002008f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00208000",
+        "native_name": "fn_00208000"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00210d40",
+        "native_name": "fn_00210d40"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00225da0",
+        "native_name": "fn_00225da0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002aa068",
+        "native_name": "fn_002aa068"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002ac5d8",
+        "native_name": "fn_002ac5d8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e7ac0",
+        "native_name": "fn_002e7ac0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e7fd0",
+        "native_name": "fn_002e7fd0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e9780",
+        "native_name": "fn_002e9780"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002ea8e0",
+        "native_name": "fn_002ea8e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002ec530",
+        "native_name": "fn_002ec530"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0030e1b0",
+        "native_name": "fn_0030e1b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00320140",
+        "native_name": "fn_00320140"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003c30b0",
+        "native_name": "fn_003c30b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003c30c0",
+        "native_name": "fn_003c30c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003c3200",
+        "native_name": "fn_003c3200"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003e14b8",
+        "native_name": "fn_003e14b8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00499970",
+        "native_name": "fn_00499970"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bb200",
+        "native_name": "fn_004bb200"
+      }
+    ]
+  },
+  "allowed_changed_json_paths": [
+    "memory_abi_transform.functions",
+    "memory_abi_transform.transformed_count",
+    "memory_abi_transform.additional_measurements"
+  ],
+  "preserved_measurement": {
+    "proof_path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-overlay-initializers\\transform_proof.json",
+    "proof_sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283",
+    "receipt_path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\verification01\\VERIFICATION.json",
+    "receipt_sha256": "736fdad808538d6e7737e35461e688ee5bee9a07f4d1c1917b3fa6a8094b5d3d",
+    "external_build_dir": "D:\\Codex\\work\\mkar-pivot-20261201\\build"
+  },
+  "legacy_receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\verification01\\VERIFICATION.json",
+    "bytes": 138261,
+    "sha256": "736fdad808538d6e7737e35461e688ee5bee9a07f4d1c1917b3fa6a8094b5d3d"
+  },
+  "legacy_proof": {
+    "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-overlay-initializers\\transform_proof.json",
+    "bytes": 9685,
+    "sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283"
+  },
+  "v2_receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof01\\V2_STAGE_B_RECEIPT.json",
+    "bytes": 70559,
+    "sha256": "acef36961630d937cf2f55b9e6c068ff3f3e749f6354f52815bcd73380e174bd"
+  },
+  "v2_proof": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof01\\V2_STAGE_B_PROOF.json",
+    "bytes": 78837,
+    "sha256": "473d73e92806398647fa08a6dfc1a09a8ab49b98344969fc56da8e7b7c797ac4"
+  },
+  "focused_receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\RESULT.json",
+    "bytes": 6127,
+    "sha256": "2d8231142b2fb088b64ce0fbf34310782ba76fcfa5fe5fd5f52887fa8460c30c"
+  },
+  "verified_source_manifest_counts": {
+    "legacy": 1186,
+    "v2": 12
+  },
+  "scope": "Computed bookkeeping from existing successful proof/receipt identities. Does not add ownership/native credit, whole-game equivalence or untested production reachability.",
+  "canonical_writes": 0,
+  "builds": 0,
+  "tests_run": 0,
+  "audits_run": 0,
+  "generators": 0
+}

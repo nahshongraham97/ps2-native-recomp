@@ -1,0 +1,201 @@
+{
+  "schema": "mkar.stageb.final-scoped-source-review.v1",
+  "status": "NO_REMAINING_SHIP_BLOCKER_FOUND_IN_REVIEWED_DELTA",
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_typed_v2.cpp",
+      "bytes": 147022,
+      "sha256": "03ead2f1be58f75b6cb9ccd5b1fb38cb580b98c2b6b5582435d4390a1fe34226"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_typed_v2_main.cpp",
+      "bytes": 19014,
+      "sha256": "304bc244b8a76ec727e69a60e1fd9a20b6d7aae18b8f2dafb60fabe61b242648"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_native_typed_v2.cpp",
+      "bytes": 10102,
+      "sha256": "e57512287632d908608de196e16673cd7bcd18d0217c8ff0124fa100d9e1dfa6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_native_typed_v2_e2.cpp",
+      "bytes": 25658,
+      "sha256": "3c7b613aad3a6b7b88ee0ac4f23b75cdd6b600893d400eead5cc5e60a32b15a2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_native_typed_v2_retail.cpp",
+      "bytes": 10249,
+      "sha256": "67ba73c17992f93420d9d0d1923990d622201d8041483a5ee389d409b5e3ad92"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+      "bytes": 10989,
+      "sha256": "bf76365ad8b47038eff6ec01e568125d0836dafdbd0dd2122d9aed1b57d6696e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp",
+      "bytes": 20290,
+      "sha256": "382696fcc7ac22a4f5d5114878a86a1ef58c41f1da93b95bfea45b0dcd33a4eb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_records.cpp",
+      "bytes": 4828,
+      "sha256": "96c0a203a93cce86938585eccfc8e89b2f5e20c676b0bdd591f38585dd8187c1"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_notifications.cpp",
+      "bytes": 3033,
+      "sha256": "9a87831fdf4f96f36aff98efcc0da3a3e6b1b83298bb005eb68eaf897640a9cf"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\cmake\\native_typed.cmake",
+      "bytes": 8769,
+      "sha256": "d7a2367ead47fa0b43ee796b8297bd08e478495bc182d355ca3a29535f50b9fa"
+    }
+  ],
+  "generated_pins": [
+    {
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-467dac85c39323a01129f9ff26e08c221957fc032acf4421b8cdd49cf00d1ba2\\native_typed_retail_v2.hpp",
+      "bytes": 83263,
+      "sha256": "a0c4ec4bc37a54708d8d2519f4e97fc9cb885e9d90bac8d661c8ca518ef820bc"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-467dac85c39323a01129f9ff26e08c221957fc032acf4421b8cdd49cf00d1ba2\\native_typed_retail_v2.cpp",
+      "bytes": 2436741,
+      "sha256": "f6304c308b18e95c14db5c511fa05863178227a5d9800b345132ed025ce102a3"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-467dac85c39323a01129f9ff26e08c221957fc032acf4421b8cdd49cf00d1ba2\\e2_dispatch.inc",
+      "bytes": 645695,
+      "sha256": "8f859a53a9baf6e08102264c65c12befa302b4edca650a6191f5ffc00d40826b"
+    }
+  ],
+  "original_selected_complete_spans": [
+    {
+      "entry": "00173570",
+      "bytes": 8,
+      "words": 2,
+      "file_offset": 472688,
+      "sha256": "f7e4f7017978668ff11aaba0c99508b01fceedaf28e2de3faceafe2ce0adbee1"
+    },
+    {
+      "entry": "00185cc0",
+      "bytes": 8,
+      "words": 2,
+      "file_offset": 548288,
+      "sha256": "d3e94ecc91620a57e8645f9b3552c38872d6936769035973eb69fa575b50fb8b"
+    },
+    {
+      "entry": "00225da0",
+      "bytes": 12,
+      "words": 3,
+      "file_offset": 1203872,
+      "sha256": "7a6a4ea8b3e473358aa6971c0a898957cf9747b50f79f924a4f041c99bbae9b9"
+    },
+    {
+      "entry": "00125d90",
+      "bytes": 12,
+      "words": 3,
+      "file_offset": 155280,
+      "sha256": "49ac9c0b62665281fc5394a8d42e6cb3b9c70e4b3715c22be1ef300b59c69847"
+    },
+    {
+      "entry": "00125d60",
+      "bytes": 40,
+      "words": 10,
+      "file_offset": 155232,
+      "sha256": "aeb6320a2d5a0f04adea47be200b474616031ab5f6e8d6be57089c9774a23915"
+    }
+  ],
+  "checks": [
+    {
+      "area": "Fixed field extent admission",
+      "finding": "Reviewed direct constant displacement in int64 before32-bit conversion; negative, unknown, unaligned, masked/quad accesses remain disqualified. New check rejects exclusive-end overflow. Existing field overlap/width conflict checks retained. Sparse host fields, not source-sized arrays.",
+      "status": "NO_CURRENT_SCOPED_DEFECT_FOUND"
+    },
+    {
+      "area": "Callee field propagation",
+      "finding": "Adds nonnegative caller offset and callee field offset in uint64, checks end againstu32 max before conversion, preserves overlap conflicts. Offset agreement relies on existing provenance/CFG admission; review does not claim arbitrary source pointer arithmetic.",
+      "status": "NO_CURRENT_SCOPED_DEFECT_FOUND"
+    },
+    {
+      "area": "E2 allocation and address guards",
+      "finding": "Reference-only buffer extent derives from each recovered field end with512-byte seed-domain floor. ptr_at uses widened difference+width and actual vectorsize. Native generated structs retain named fields only. No interpreter/buffers added to shipping target.",
+      "status": "NO_CURRENT_SELECTED_CORPUS_DEFECT_FOUND"
+    },
+    {
+      "area": "Shared comparison/plant gate",
+      "finding": "matches_reference compares source return representation and all8 selected complete memory vectors. Both real comparisons and actual corrupted matched result/buffer use that same function. Plants must both be observed; timeouts now fail executable. This checks comparator discrimination, not every possible defect.",
+      "status": "IMPROVED_MEANINGFUL_NEGATIVE_CONTROLS"
+    },
+    {
+      "area": "125D60 versus125D90",
+      "finding": "Current125D60 preserves source five-store order with ENABLE0. Separate original125D90 stores1 in return delay and is not called from reset. Earlier wrong mapping was detected from source before this passing focused epoch and corrected; prior headless success never established reset.",
+      "status": "PRIOR_CONTRADICTION_CORRECTED"
+    },
+    {
+      "area": "173570 production route",
+      "finding": "Same actual Session Records word64E1F0 is cleared by generated leaf; sourceJR/SWzero return-delay joined. Existing wrapper validates same owner first, propagates nativefailure, and performs no duplicate store.",
+      "status": "SOURCE_EFFECT_PRESERVED"
+    },
+    {
+      "area": "225DA0 production route",
+      "finding": "Actual existing notification owner validates/retains Session; generated leaf stores literal1 into SAME renderer_source_flag. This is neutral gameword, not queuebirth/enable/callback identity. Failure propagates byname.",
+      "status": "SOURCE_EFFECT_PRESERVED"
+    },
+    {
+      "area": "185CC0 production route",
+      "finding": "1303F0 continues ordered recordprefix: firstwordFFFFFFFF, generatedmode12 store, nexttwo clears, actual PRNGdraw. Generated leaf preserves inputlow32 into same scalar_mode owner. No changed source producer/default or duplicated mode.",
+      "status": "SOURCE_EFFECT_PRESERVED"
+    },
+    {
+      "area": "Session owner and test scope",
+      "finding": "Three newfields use original existing Records storage,bit-cast signed API,ownerthread before read/write. All9generatedSessionfunctions have explicit livefixture calls; focused receipt confirms actual executable pass. These are Session/component vectors, not independent whole-register/heap/original-entry execution.",
+      "status": "BOUNDED_COMPONENT_SCOPE"
+    }
+  ],
+  "ship_blockers": [],
+  "reused_actual_receipts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof01\\V2_STAGE_B_PROOF.json",
+      "bytes": 78837,
+      "sha256": "473d73e92806398647fa08a6dfc1a09a8ab49b98344969fc56da8e7b7c797ac4"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof01\\V2_STAGE_B_RECEIPT.json",
+      "bytes": 70559,
+      "sha256": "acef36961630d937cf2f55b9e6c068ff3f3e749f6354f52815bcd73380e174bd"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\focused02\\RESULT.json",
+      "bytes": 6127,
+      "sha256": "2d8231142b2fb088b64ce0fbf34310782ba76fcfa5fe5fd5f52887fa8460c30c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\renderer-words01\\BINDING_CONTRACT01.json",
+      "bytes": 9590,
+      "sha256": "e72c167a7000148845026cbe661e173a69854f5cc8667af53f93ae24db4ecc57"
+    }
+  ],
+  "counts_from_existing_proof": {
+    "v2": 613,
+    "e2": 604,
+    "session": 9
+  },
+  "limits": [
+    "No build or client rerun in this review; other agent owns ongoing fullsuite.",
+    "Selected existing604-reference/9Session evidence does not admit arbitrary high source offsets, unusual aliasing, pointer globals, all arithmetic domains, physicalEE or whole-game behavior.",
+    "E2 synthetic tagged buffers are a test-only finite domain; arbitrary extremely large extents crossing tag separation are not validated by current corpus. Native runtime has no such taggedbuffer.",
+    "No broader compiler/ISA correctness claim and no ownership/native-credit inference.",
+    "FullGameMain still has required effects outside this reviewed connected scalar/struct delta."
+  ],
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\final-source-review01\\review01.py",
+    "bytes": 8092,
+    "sha256": "684a74694caa1ccf31418888cb140f347ec2ce2f723d779c2015d09807fcfeac"
+  },
+  "canonical_writes": 0,
+  "builds": 0,
+  "test_runs": 0,
+  "generators": 0
+}

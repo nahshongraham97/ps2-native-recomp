@@ -1313,7 +1313,7 @@ def generate_progress_markdown_block(ps2_ledger, xbox_ledger, ps2_map, fork_sha=
         f"| **VU1 Microprograms (Separate VU Domain)** | `{aot['vu1_static_keys']:,}` static keys from `{aot['vu1_captures']:,}` hash-admitted input images; state evidence: `{aot['vu_state_evidence']}`. Independent snapshot replay: `{aot['vu_snapshot_verification'].get('states', 0):,}` state(s), `{aot['vu_snapshot_verification'].get('packet_bytes', 0):,}` exact ordered packet bytes. This is selected-program replay; historical invocations and untested programs remain unverified. | {aot['vu1_static_keys']:,} / {aot['vu1_strict_keys']:,} recorded-input keys | — |",
         "",
         "### Tier 3 · Memory & ABI Transformed (`Phase 5` Target)",
-        f"- **Contract-Transformed Functions**: **{100.0 * aot['transformed_count'] / ps2_in_scope:.2f}%** (**{aot['transformed_count']:,} / {ps2_in_scope:,}** — authenticated compiled prototype functions only; production integration is separate. Remaining generated AOT units retain `c.r[...]`, `g_ram`, `$gp`, and guest vtables.)",
+        f"- **Contract-Transformed Functions**: **{100.0 * aot['transformed_count'] / ps2_in_scope:.2f}%** (**{aot['transformed_count']:,} / {ps2_in_scope:,}** — verified memory/ABI transformations; production integration is tracked separately. Remaining generated AOT units retain `c.r[...]`, `g_ram`, `$gp`, and guest vtables.)",
         "",
         "### Tier 4 · Credited Native Implementations (`functions.csv` & `ported_function_evidence.json`)",
         f"- **Credited Completion**: **{100.0 * len(ps2_impl) / ps2_in_scope:.2f}%** ({len(ps2_impl):,} / {ps2_in_scope:,} in-scope: `{ps2_ported_cnt:,}` `ported` + `{ps2_host_rep_cnt:,}` `host-replaced` + `{ps2_donor_cnt:,}` `implemented-via-donor`; code partition: `{cred_part['platform-boundary']}` `platform-boundary` + `{cred_part['retail-logic']}` `retail-logic`)",
@@ -1789,10 +1789,17 @@ def main():
 
     # Write research/ledger/functions.csv
     ps2_out = REPO / "research" / "ledger" / "functions.csv"
-    with ps2_out.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["module", "address", "symbol", "status", "verification_level", "evidence_path", "donor", "embedded_in", "notes", "legacy_verification_level", "transform_prototype_level"] + OWNERSHIP_FIELDS, lineterminator="\n")
-        w.writeheader()
-        w.writerows(ps2_ledger)
+    # CMake uses this catalogue as a code-generation dependency. Preserve its
+    # timestamp when only proof paths or progress text changed, so refreshing
+    # ledger evidence cannot invalidate identical compiled native units.
+    import io
+    output = io.StringIO(newline="")
+    w = csv.DictWriter(output, fieldnames=["module", "address", "symbol", "status", "verification_level", "evidence_path", "donor", "embedded_in", "notes", "legacy_verification_level", "transform_prototype_level"] + OWNERSHIP_FIELDS, lineterminator="\n")
+    w.writeheader()
+    w.writerows(ps2_ledger)
+    ps2_bytes = output.getvalue().encode("utf-8")
+    if not ps2_out.is_file() or ps2_out.read_bytes() != ps2_bytes:
+        ps2_out.write_bytes(ps2_bytes)
 
     print(f"Generated {xbox_out} with {len(xbox_ledger)} rows.")
     print(f"Generated {map_out} with {len(ps2_map)} rows.")

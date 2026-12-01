@@ -73,6 +73,14 @@ public:
     bool store_record_word_64eac0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
     std::optional<std::int32_t> record_word_64eac4(RetailGameSessionFailure&) const noexcept;
     bool store_record_word_64eac4_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    // Raw32 source words share the actual fog/notification state owners. These
+    // accessors preserve every bit; nonzero enable values are not normalized.
+    std::optional<std::int32_t> record_word_64deb8(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64deb8_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e500(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e500_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e0dc(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e0dc_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
     // Distinct raw source values: the current scene scalar and its explicit
     // particle publication. Neither is the material/physics game-step delta.
     std::optional<game::MaterialScalarWord> current_scene_scalar(

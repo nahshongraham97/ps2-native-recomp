@@ -1,0 +1,17 @@
+{
+  "source": "D:\\Codex\\work\\mkar-armory-light-proof\\verify_armory_lighting.py",
+  "source_sha256": "18497fc3623d053b811253207e2d437fa6034e0a0d040d0e1106e7dbcad3593e",
+  "adapted": "D:\\Codex\\work\\mkar-stageb-next-20261201\\pipeline01\\verify_armory_lighting.py",
+  "adapted_sha256": "ab605e6fcccdf0a512a4e4afa8203656a84505f0d364d93bda46e69baaf6ca99",
+  "changes": [
+    {
+      "before": "D:\\Codex\\work\\mkar-armory-light-proof\\armory_lighting_proof.json",
+      "after": "D:/Codex/work/mkar-stageb-next-20261201/lighting01/armory_lighting_proof.json"
+    },
+    {
+      "before": "/mnt/d/Codex/work/mkar-armory-light-proof/armory_lighting_proof.json",
+      "after": "D:/Codex/work/mkar-stageb-next-20261201/lighting01/armory_lighting_proof.json"
+    }
+  ],
+  "scope": "Authored Python mechanical source model and its existing defect checks only, not a native C++/GPU or hardware equivalence test."
+}

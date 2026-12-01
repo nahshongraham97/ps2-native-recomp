@@ -164,6 +164,39 @@ bool NativeRetailGameSession::store_record_word_64eac4_from_source(
     game_records_values_.word_64eac4 = std::bit_cast<std::uint32_t>(value);
     return true;
 }
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64deb8(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(game_records_values_.scene_fog.enabled_word);
+}
+bool NativeRetailGameSession::store_record_word_64deb8_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    game_records_values_.scene_fog.enabled_word = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e500(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(game_records_values_.renderer_notice);
+}
+bool NativeRetailGameSession::store_record_word_64e500_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    game_records_values_.renderer_notice = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e0dc(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(game_records_values_.renderer_source_flag);
+}
+bool NativeRetailGameSession::store_record_word_64e0dc_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    game_records_values_.renderer_source_flag = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
 std::optional<game::MaterialScalarWord> NativeRetailGameSession::current_scene_scalar(
     RetailGameSessionFailure& failure) const noexcept {
     if (!validate_current_thread(failure)) return {};

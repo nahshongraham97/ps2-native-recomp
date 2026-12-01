@@ -1,0 +1,250 @@
+{
+  "schema": "mkar.stageb.session-renderer-word-bindings.v1",
+  "status": "IMPLEMENTED_SOURCE_PROVED_UNBUILT_UNLOCK_UNMEASURED",
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "bytes": 5562792,
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "pt_loads": [
+    {
+      "offset": 256,
+      "va": 1048576,
+      "file_bytes": 5561984,
+      "memory_bytes": 7096448
+    },
+    {
+      "offset": 5562240,
+      "va": 8145024,
+      "file_bytes": 0,
+      "memory_bytes": 1131008
+    },
+    {
+      "offset": 5562240,
+      "va": 8145024,
+      "file_bytes": 0,
+      "memory_bytes": 2097536
+    },
+    {
+      "offset": 5562240,
+      "va": 8145024,
+      "file_bytes": 0,
+      "memory_bytes": 1867392
+    },
+    {
+      "offset": 5562240,
+      "va": 10242560,
+      "file_bytes": 0,
+      "memory_bytes": 0
+    }
+  ],
+  "gp": "006540f0",
+  "selected_complete_original_spans": [
+    {
+      "entry": "00125d60",
+      "end_exclusive": "00125d88",
+      "bytes": 40,
+      "words": 10,
+      "file_offset": 155232,
+      "sha256": "aeb6320a2d5a0f04adea47be200b474616031ab5f6e8d6be57089c9774a23915"
+    },
+    {
+      "entry": "00125d90",
+      "end_exclusive": "00125d9c",
+      "bytes": 12,
+      "words": 3,
+      "file_offset": 155280,
+      "sha256": "49ac9c0b62665281fc5394a8d42e6cb3b9c70e4b3715c22be1ef300b59c69847"
+    },
+    {
+      "entry": "00225d50",
+      "end_exclusive": "00225d88",
+      "bytes": 56,
+      "words": 14,
+      "file_offset": 1203792,
+      "sha256": "58b16ec90cf0b3c9fa4c5f85b32a62898b3a801caddb4bf78d595be2c8c54477"
+    },
+    {
+      "entry": "00225da0",
+      "end_exclusive": "00225dac",
+      "bytes": 12,
+      "words": 3,
+      "file_offset": 1203872,
+      "sha256": "7a6a4ea8b3e473358aa6971c0a898957cf9747b50f79f924a4f041c99bbae9b9"
+    }
+  ],
+  "notice_GNU_listing": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\queue-source01\\actual-known-callback225D50.private.objdump.txt",
+    "bytes": 662,
+    "sha256": "89c7b8caaccdfb0b2e581e763237d4c9a63db5123a7325bdc33b8ead99654f6e"
+  },
+  "reused_contracts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-reference01\\REFERENCE_RECEIPT.json",
+      "bytes": 6775,
+      "sha256": "4bbacec5565c996bf50c7c3102b8c4674d69a1c025257ca9d2c7beda56d0a172"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\SOURCE_CONTRACT01.json",
+      "bytes": 15807,
+      "sha256": "6c8f2a0320ef9c26526e8f2bb75186084c72f854cfaa0ef86b51e8c2302c429f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\GAMEWORD_64E0DC_REVIEW01.json",
+      "bytes": 2717,
+      "sha256": "2fc9d6dbdc968d4afc14a8d5a42025870f98a6f9e6c55c6991ac4f4cb1b2ae43"
+    }
+  ],
+  "map_contracts": [
+    {
+      "address": "0064deb8",
+      "field": "game_records_values_.scene_fog.enabled_word",
+      "getter": "record_word_64deb8",
+      "store": "store_record_word_64deb8_from_source",
+      "meaning": "Stored fog enable word.125BA0 tests complete word;125D60 clears and125D90 stores1 in JR delay."
+    },
+    {
+      "address": "0064e500",
+      "field": "game_records_values_.renderer_notice",
+      "getter": "record_word_64e500",
+      "store": "store_record_word_64e500_from_source",
+      "meaning": "Raw completion notice control.225D50 LW32 equality1 thenORI2/SW32 before163CC0; other queue users remain distinct/unbound."
+    },
+    {
+      "address": "0064e0dc",
+      "field": "game_records_values_.renderer_source_flag",
+      "getter": "record_word_64e0dc",
+      "store": "store_record_word_64e0dc_from_source",
+      "meaning": "Neutral raw32 game word:225DA0 stores1 in JR delay,127260 caller. No consumer meaning/queue-birth inference."
+    }
+  ],
+  "common_contract": {
+    "owner": "mka::retail::NativeRetailGameSession",
+    "value_type": "signed_word",
+    "native_type": "std::int32_t",
+    "failure": "RetailGameSessionFailure",
+    "getter_result": "optional<int32_t>",
+    "store_result": "bool",
+    "stored_representation": "existing uint32 field, bit_cast at API boundary",
+    "birth": "zero: original PT_LOAD zero-fill; existing Session Records default",
+    "admission": "validate_current_thread before any read/write; caller retains actual Session, no copied/mirrored state",
+    "effects": "raw storage only; no implicit callback/poll/submission/fog application, normalization or allocation"
+  },
+  "ranking": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\GP_RANK01.json",
+    "bytes": 7046388,
+    "sha256": "fb76dee70742ca7129bcf2df7c784599b559a9549baf304d368754886459c0cf"
+  },
+  "current_census": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\census01\\TOP20_GP.json",
+    "bytes": 12314,
+    "sha256": "1378ea15b3c96d855c64f8db5900efe23d388ed6190d0e4d72d50df4045b1e1f"
+  },
+  "rejected_high_frequency_pointer_fields": [
+    {
+      "address": "0064f250",
+      "first_refusals": 85,
+      "evidence": "4314D4 LW ->indexed base4314D8 ->dereference4314DC ->resourcefields4314E0. Pointer, not scalar."
+    },
+    {
+      "address": "0064dfc0",
+      "first_refusals": 52,
+      "evidence": "131608 LW ->13160C LW+0xC70 and131624SW+0xC70. Pointer, not scalar."
+    },
+    {
+      "address": "0064dfbc",
+      "first_refusals": 31,
+      "evidence": "1319B0 LW ->1319BC/C4/D4 LWC1 offsetsC0/C4/C8. Pointer, not scalar."
+    }
+  ],
+  "rejected_pointer_complete_word_joins": [
+    {
+      "entry": "00131600",
+      "words": 13,
+      "bytes": 52,
+      "file_offset": 202496,
+      "sha256": "1a47f97d9ef06c4acaf549b19c58d43260df72ef5f374a4d874d61e4f76349ce",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\renderer-words01\\source\\ins_00131600.private.json",
+        "bytes": 1786,
+        "sha256": "14f65d7a8d59b78df9fe14112aabd06fcf89cc34996c43694253691a0b29e7eb"
+      }
+    },
+    {
+      "entry": "001319b0",
+      "words": 12,
+      "bytes": 48,
+      "file_offset": 203440,
+      "sha256": "953cc842ff839891af1b6c4dba3578a8b3e7fdff2b49c87513ecdb665ba750d0",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\renderer-words01\\source\\ins_001319b0.private.json",
+        "bytes": 1630,
+        "sha256": "e7d396c0ab4fbd9bb0ccfcbd23cf5b03cec0516b33371c85e971a05cc37ef4e1"
+      }
+    },
+    {
+      "entry": "004314d0",
+      "words": 48,
+      "bytes": 192,
+      "file_offset": 3347920,
+      "sha256": "d7eaba0611533587c3801d054e82502fe6c00b16f342592d0f48ef75377a9e9f",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\renderer-words01\\source\\ins_004314d0.private.json",
+        "bytes": 6354,
+        "sha256": "2093ca3f9b51532d8011edb5dcdac593694222a31cabd448e9684ecebeea0f59"
+      }
+    }
+  ],
+  "other_deferrals": [
+    "64DEBC usesSB/LBU; bytewidth contract not current signed_word map",
+    "64E318 usesLD64; not a32-bit scalar mapping",
+    "64E4FC is callback identity; never expose raw codepointer",
+    "No arbitrary unproved GP field is added to existing Records"
+  ],
+  "canonical_files": [
+    {
+      "relative_path": "runtime/include/mka/retail_game_session.hpp",
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\renderer-words01\\before\\retail_game_session.hpp",
+        "bytes": 10257,
+        "sha256": "1612fa724e0c10971a0d64e156d376e5317a440e3574d76402de4dbadb263404"
+      },
+      "current": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+        "bytes": 10989,
+        "sha256": "bf76365ad8b47038eff6ec01e568125d0836dafdbd0dd2122d9aed1b57d6696e"
+      }
+    },
+    {
+      "relative_path": "runtime/src/native/retail_game_session.cpp",
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\renderer-words01\\before\\retail_game_session.cpp",
+        "bytes": 18595,
+        "sha256": "f59ae4c1a3752453ee78b8e87ccca7c4dae4ad3b62e098fce22a3a0e81a230f0"
+      },
+      "current": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp",
+        "bytes": 20290,
+        "sha256": "382696fcc7ac22a4f5d5114878a86a1ef58c41f1da93b95bfea45b0dcd33a4eb"
+      }
+    }
+  ],
+  "scoped_diff": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\renderer-words01\\SCOPED.diff",
+    "bytes": 3537,
+    "sha256": "1ffb223b92fb5581c249e5d14eb07937b325b279a4e42fc3dca50cadec46cfdc"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\renderer-words01\\seal01.py",
+    "bytes": 6925,
+    "sha256": "fb155cf1ca7da8ce51c797574b00d0713d74d06a91013463ed899e89d75be715"
+  },
+  "records_header_changed": false,
+  "recomp_changed_by_this_agent": false,
+  "limits": [
+    "Static GP grouping is not function reachability or actual unlock count",
+    "No builds/tests/generation/ledger edits/oracle/model calls by this agent",
+    "No full queue/fog/GameMain/runtime admission or physicalEE comparison claimed",
+    "High frequency pointer globals need actual typed owner/callee routes, not numeric aliases"
+  ]
+}

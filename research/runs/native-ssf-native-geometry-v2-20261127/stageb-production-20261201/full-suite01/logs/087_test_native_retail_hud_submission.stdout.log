@@ -1,0 +1,3 @@
+NATIVE_HUD_DRIVER vendor=ATI Technologies Inc. renderer=AMD Radeon RX 6800 XT version=4.6.0 Compatibility Profile Context 26.11.2.261112 pixel_format=14 generic_format=0 generic_accelerated=0 hardware_acceleration_not_inferred=1
+HUD_NATIVE_READY depth_bits=24 physical=64x48 logical=64x48
+PASS_NATIVE_HUD_SUBMISSION checks=61; native solid/textured quads,orthographic alpha/depth pixels,host GL restoration,actual context-owned resources and retirement; no retail HUD producer/dispatch claim

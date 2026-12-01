@@ -179,6 +179,35 @@ int main(int argc, char** argv) {
             }
         }
 
+        // Fixed, proved fields outside the historical test buffer are still
+        // ordinary native fields. No source-sized padding or byte frame.
+        {
+            ManifestV2 far;
+            far.source_sha256 = good_sha;
+            far.strict_stage_b = true;
+            for (const auto entry : {0x0030e1b0u, 0x0014de80u, 0x001317a0u}) {
+                FunctionSpec fn;
+                fn.native_name = std::format("far_{:08x}", entry);
+                fn.source_entry = entry;
+                fn.strict_stage_b = true;
+                fn.allow_gp_fields = false;
+                far.functions.push_back(fn);
+            }
+            FailureV2 failure;
+            const auto result = emit_native_typed_v2(elf, far, failure);
+            require(bool(result), "proved large fixed-offset native fields must lower");
+            require(result->header.find("f_1fd0") != std::string::npos,
+                    "source8144 displacement must become a named native field");
+            require(result->header.find("f_0ca8") != std::string::npos,
+                    "source3240 displacement must become a named native field");
+            const auto output = result->header + result->implementation;
+            require(output.find("MemSpan") == std::string::npos &&
+                    output.find("buf_ld") == std::string::npos &&
+                    output.find("buf_st") == std::string::npos &&
+                    output.find("std::array<std::uint8_t") == std::string::npos,
+                    "large fields cannot introduce byte buffers or guest-layout padding");
+        }
+
         std::puts("PASS test_native_typed_v2: fail-closed refusals + zero-emulation contract checks passed");
         return 0;
     } catch (const std::exception& e) {

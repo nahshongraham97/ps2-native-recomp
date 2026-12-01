@@ -1,0 +1,9 @@
+MKA_INPUT_READY
+MKA_UNIT_READY
+MKA_UNIT_COMPLETE allocation_cuts=3
+MKA_SELECTED member=3 section=9 record=0 bytes=5320 tracks=26 changed_tracks=26 t0=0 t1=23
+MKA_SELECTOR_CORPUS clips=30339 sampled=30339 keys_checked=235580 production_pose_admissions=0
+MKA_REFUSAL_GROUP count=4 operation=MKA monotonic track extents
+MKA_REFUSAL_GROUP count=6100 operation=MKA track not admitted (only translation1/rotation4/selector5)
+MKA_FULL_CENSUS members=245 sections=687 records=156850 empty=112885 nonempty=43965 sparse_keys_decoded=37861 unsupported_track_sets=6104
+PASS retail MKA bounded keys checks=1430574

@@ -1,0 +1,7 @@
+import hashlib,json
+from pathlib import Path
+R=Path(r'D:\Codex\work\mkar-stageb-next-20261201')
+def pin(p):return {'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size}
+paths=['full-suite01/RESULT.json','all-01/RESULT.json','headless-01/RESULT.json','negative-01/RESULT.json','lighting01/armory_lighting_proof.json','strict-proof03/V2_STAGE_B_PROOF.json','strict-proof03/V2_STAGE_B_RECEIPT.json','verification03/VERIFICATION.json','pipeline01/final-settle01.RESULT.json','model-review/resume02/MODEL_STATUS01.json']
+obj={'schema':'mkar.stageb.current-pipeline-state.v1','status':'MEASURED_GATES_PASS_WAIT_FINAL_VALIDATION_PUBLICATION_GO','measured':{'baseline_variants':65,'baseline_passed':65,'suite_targets':82,'suite_clients31_passed':31,'additional_cases_passed':7,'canonical_all_passed':31,'strict_functions':613,'strict_e2':604,'strict_session':9,'legacy_transformations':2,'lighting_model_tests':6,'lighting_model_defects_rejected':4},'negative_scope':'Canonical negative phase build actually returned0; link-only fixture built, not executed; actual unresolved-symbol set empty. No missing-link-refusal or gameplay claim.','pending':['Final root canonical proof/measurement paths and bounded/sync join','Full existence validation against final published evidence'],'artifacts':[pin(R/p)for p in paths]}
+p=R/'pipeline01/CURRENT_PIPELINE_STATE01.json';p.write_text(json.dumps(obj,indent=2)+'\n');print(pin(p))

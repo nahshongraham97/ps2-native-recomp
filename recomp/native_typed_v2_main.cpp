@@ -1,12 +1,14 @@
 #include "native_typed_v2.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <filesystem>
 #include <format>
 #include <fstream>
 #include <iterator>
+#include <limits>
 #include <map>
 #include <sstream>
 #include <stdexcept>
@@ -161,6 +163,23 @@ int main(int argc, char** argv) {
                 "store_record_word_64eac4_from_source",
                 "RetailGameSessionFailure",
                 recomp::NativeValueType::signed_word,
+            };
+            // Existing Session-owned numeric words. Original addresses are
+            // compiler evidence only; generated code calls typed accessors.
+            session_gp[0x0064deb8u] = recomp::NativeFieldContract{
+                0x0064deb8u, "mka::retail::NativeRetailGameSession",
+                "record_word_64deb8", "store_record_word_64deb8_from_source",
+                "RetailGameSessionFailure", recomp::NativeValueType::signed_word,
+            };
+            session_gp[0x0064e500u] = recomp::NativeFieldContract{
+                0x0064e500u, "mka::retail::NativeRetailGameSession",
+                "record_word_64e500", "store_record_word_64e500_from_source",
+                "RetailGameSessionFailure", recomp::NativeValueType::signed_word,
+            };
+            session_gp[0x0064e0dcu] = recomp::NativeFieldContract{
+                0x0064e0dcu, "mka::retail::NativeRetailGameSession",
+                "record_word_64e0dc", "store_record_word_64e0dc_from_source",
+                "RetailGameSessionFailure", recomp::NativeValueType::signed_word,
             };
         }
 
@@ -330,14 +349,28 @@ int main(int argc, char** argv) {
         for (const std::size_t idx : pure_indices) {
             const auto& a = sources->analyzed[idx];
             std::uint32_t mem_mask = 0;
+            std::array<std::uint32_t, 8> span_bytes{};
+            span_bytes.fill(512u); // Preserve the existing seed domain.
             for (const auto& p : a.params) {
                 if (p.kind == ParamKind::mem_mut || p.kind == ParamKind::mem_const ||
                     p.kind == ParamKind::struct_mut || p.kind == ParamKind::struct_const) {
                     mem_mask |= (1u << (p.reg_index - 4));
                 }
+                for (const auto& field : p.struct_fields) {
+                    const std::uint64_t end = std::uint64_t(field.offset) + field_bytes(field.type);
+                    if (end > std::numeric_limits<std::uint32_t>::max()) {
+                        throw std::runtime_error("E2 field extent overflow");
+                    }
+                    span_bytes[p.reg_index - 4u] = std::max(span_bytes[p.reg_index - 4u], static_cast<std::uint32_t>(end));
+                }
             }
             e2 << "    {0x" << std::format("{:08x}", a.source_entry) << "u, \"" << a.native_name << "\", "
-               << a.stack_frame_size << "u, " << mem_mask << "u, " << int(a.ret) << ", &invoke_" << idx << "},\n";
+               << a.stack_frame_size << "u, " << mem_mask << "u, " << int(a.ret) << ", &invoke_" << idx << ", {";
+            for (std::size_t k=0;k<span_bytes.size();++k) {
+                if (k) e2 << ", ";
+                e2 << span_bytes[k] << "u";
+            }
+            e2 << "}},\n";
         }
         e2 << "};\n";
 

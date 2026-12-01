@@ -100,6 +100,11 @@ if(TARGET mka_native_retail_game_session)
     target_link_libraries(mka_native_typed_v2_retail PUBLIC mka_native_retail_game_session)
 endif()
 target_compile_features(mka_native_typed_v2_retail PUBLIC cxx_std_20)
+if(TARGET mka_native_retail_startup)
+    # Production startup/reset callers consume these proved typed functions.
+    # The reference interpreter remains confined to the E2 test executable.
+    target_link_libraries(mka_native_retail_startup PUBLIC mka_native_typed_v2_retail)
+endif()
 if(MSVC)
     target_compile_options(mka_native_typed_v2_retail PRIVATE /W4 /WX)
 else()
@@ -114,6 +119,9 @@ if(TARGET mka_native_retail_game_session)
     add_executable(test_native_typed_v2_retail EXCLUDE_FROM_ALL
         tests/test_native_typed_v2_retail.cpp)
     target_link_libraries(test_native_typed_v2_retail PRIVATE mka_native_typed_v2_retail)
+    if(TARGET mka_native_retail_startup)
+        target_link_libraries(test_native_typed_v2_retail PRIVATE mka_native_retail_startup)
+    endif()
 endif()
 
 add_executable(test_native_retail_task_registry EXCLUDE_FROM_ALL tests/test_retail_task_registry.cpp)

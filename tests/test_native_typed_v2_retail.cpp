@@ -1,5 +1,9 @@
 #include "native_typed_retail_v2.hpp"
+#include "mka/retail_game_records.hpp"
+#include "mka/retail_renderer_notifications.hpp"
 
+#include <array>
+#include <bit>
 #include <cstdio>
 #include <stdexcept>
 #include <thread>
@@ -51,9 +55,64 @@ int main() {
         check(fn_00173570(*session, failure), "fn_00173570 reset record_word_64e1f0");
         check(rec->word_64e1f0 == 0u, "fn_00173570 cleared record_word_64e1f0");
 
+        using Getter = std::optional<std::int32_t> (NativeRetailGameSession::*)(RetailGameSessionFailure&) const noexcept;
+        using Store = bool (NativeRetailGameSession::*)(std::int32_t, RetailGameSessionFailure&) noexcept;
+        struct Binding { Getter get; Store store; std::uint32_t* existing; };
+        const std::array<Binding,3> words{{
+            {&NativeRetailGameSession::record_word_64deb8, &NativeRetailGameSession::store_record_word_64deb8_from_source, &rec->scene_fog.enabled_word},
+            {&NativeRetailGameSession::record_word_64e500, &NativeRetailGameSession::store_record_word_64e500_from_source, &rec->renderer_notice},
+            {&NativeRetailGameSession::record_word_64e0dc, &NativeRetailGameSession::store_record_word_64e0dc_from_source, &rec->renderer_source_flag}
+        }};
+        for (const auto& word : words) {
+            check(*word.existing == 0u, "renderer source words have actual Session zero birth");
+            for (const std::uint32_t raw : {0u,1u,2u,3u,0x7fffffffu,0x80000000u,0xffffffffu,0x7fc01234u}) {
+                check((session.get()->*word.store)(std::bit_cast<std::int32_t>(raw),failure), "Session raw source-word store succeeds");
+                check(*word.existing == raw, "Session store aliases existing Records word without normalization");
+                *word.existing = raw ^ 0xdeadbeefu;
+                const auto value = (session.get()->*word.get)(failure);
+                check(value && std::bit_cast<std::uint32_t>(*value) == (raw ^ 0xdeadbeefu), "Session getter observes existing Records word bit-exactly");
+            }
+        }
+        rec->scene_fog.enabled_word = 0x80000000u;
+        rec->renderer_notice = 0x12345678u;
+        rec->renderer_source_flag = 0xffffffffu;
+        check(fn_00125d90(*session,failure), "fn_00125d90 source enable action succeeds");
+        check(rec->scene_fog.enabled_word == 1u && rec->renderer_notice == 0x12345678u && rec->renderer_source_flag == 0xffffffffu,
+              "fn_00125d90 sets only existing fog enable word to one");
+        check(fn_00225da0(*session,failure), "fn_00225da0 source flag action succeeds");
+        check(rec->renderer_source_flag == 1u && rec->scene_fog.enabled_word == 1u && rec->renderer_notice == 0x12345678u,
+              "fn_00225da0 sets only existing renderer source flag to one");
+        RetailGameRecordsFailure records_failure;
+        check(reset_retail_scene_fog_125d60(*session,records_failure) && rec->scene_fog.enabled_word == 0u,
+              "actual125D60 reset clears fog enable rather than invoking125D90 enable action");
+        RetailRendererNotificationFailure notification_failure;
+        check(register_retail_renderer_notifications_225d40(session,notification_failure), "actual renderer notification registration");
+        check(session->store_record_word_64e500_from_source(1,failure) && poll_retail_renderer_notifications_225d50(session,notification_failure),
+              "existing renderer notice consumer uses Session-bound storage");
+        check(rec->renderer_notice == 3u, "actual225D50 consumes exact notice one and publishes three");
+        check(set_retail_renderer_source_flag_225da0(session,notification_failure) && rec->renderer_source_flag == 1u,
+              "actual225DA0 production binding shares generated source flag storage");
+
+        // Original3C3200 calls185CB0, returns its unchanged32-bit mode and
+        // writes42F00000 only for mode7, otherwise41600000, at typed fieldAE0.
+        // The taken BNEL delay loads41600000; the mode7 branch delay stores42F00000.
+        for (const std::int32_t mode : {-1,0,6,7,8,14}) {
+            check(fn_00185cc0(*session,failure,std::bit_cast<std::uint32_t>(mode)), "3C3200 vector sets actual mode");
+            fn_003c3200_arg4 object{};
+            object.f_0ae0 = 0xdeadbeefu;
+            const auto result = fn_003c3200(*session,failure,object);
+            check(result && *result == std::bit_cast<std::uint32_t>(mode), "fn_003c3200 returns original mode word");
+            check(object.f_0ae0 == (mode == 7 ? 0x42f00000u : 0x41600000u), "fn_003c3200 source branch and delay store typed fieldAE0");
+        }
+
         // Cross-thread safety: foreign thread must fail closed without mutating session
         rec->word_64e1f0 = 0xBEEF4321u;
         check(fn_00185cc0(*session, failure, 14u), "set known mode 14");
+        rec->scene_fog.enabled_word = 0x80000000u;
+        rec->renderer_notice = 0x87654321u;
+        rec->renderer_source_flag = 0xffffffffu;
+        fn_003c3200_arg4 foreign_object{};
+        foreign_object.f_0ae0 = 0xcafef00du;
         bool foreign_refused = false;
         std::thread([&] {
             RetailGameSessionFailure f2;
@@ -64,11 +123,29 @@ int main() {
             foreign_refused = foreign_refused && !fn_0026f1e0(*session, f4) && f4.kind == RetailGameSessionError::wrong_thread;
             RetailGameSessionFailure f5;
             foreign_refused = foreign_refused && !fn_00173570(*session, f5) && f5.kind == RetailGameSessionError::wrong_thread;
+            const auto direct_get = fn_00185cb0(*session,f2);
+            const auto direct_store = fn_00185cc0(*session,f3,7u);
+            const auto enable = fn_00125d90(*session,f4);
+            const auto source_flag = fn_00225da0(*session,f5);
+            RetailGameSessionFailure f6;
+            const auto object_result = fn_003c3200(*session,f6,foreign_object);
+            foreign_refused = foreign_refused && !direct_get && !direct_store && !enable && !source_flag && !object_result &&
+                f2.kind == RetailGameSessionError::wrong_thread && f3.kind == RetailGameSessionError::wrong_thread &&
+                f4.kind == RetailGameSessionError::wrong_thread && f5.kind == RetailGameSessionError::wrong_thread && f6.kind == RetailGameSessionError::wrong_thread;
+            for (const auto& word : words) {
+                RetailGameSessionFailure get_failure,store_failure;
+                const auto got = (session.get()->*word.get)(get_failure);
+                const bool stored = (session.get()->*word.store)(0,store_failure);
+                foreign_refused = foreign_refused && !got && !stored && get_failure.kind == RetailGameSessionError::wrong_thread && store_failure.kind == RetailGameSessionError::wrong_thread;
+            }
         }).join();
         check(foreign_refused, "foreign-thread v2 session calls refuse by wrong_thread");
         const auto kept = fn_00342fb0(*session, failure);
         check(kept.has_value() && *kept == 1u && aux->second == 2u && rec->word_64e1f0 == 0xBEEF4321u,
               "foreign-thread refusal preserved scalar_mode == 14, auxiliary_second == 2, and record_word_64e1f0");
+        check(rec->scene_fog.enabled_word == 0x80000000u && rec->renderer_notice == 0x87654321u &&
+              rec->renderer_source_flag == 0xffffffffu && foreign_object.f_0ae0 == 0xcafef00du,
+              "foreign-thread generated actions and raw accessors preserve all shared words and typed object");
 
         std::puts("PASS test_native_typed_v2_retail: strict Stage-B + live session scalar_mode/auxiliary/open-frontier checks passed");
         return 0;

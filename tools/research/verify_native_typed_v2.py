@@ -29,6 +29,12 @@ FORBIDDEN_STAGE_B_TOKENS = (
 )
 
 ALLOWED_SESSION_UNDEFS = frozenset({
+    "mka::retail::NativeRetailGameSession::record_word_64deb8(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::record_word_64e500(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::record_word_64e0dc(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64deb8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e500_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e0dc_from_source(int, mka::retail::RetailGameSessionFailure&)",
     "mka::retail::NativeRetailGameSession::auxiliary_first(mka::retail::RetailGameSessionFailure&) const",
     "mka::retail::NativeRetailGameSession::auxiliary_second(mka::retail::RetailGameSessionFailure&) const",
     "mka::retail::NativeRetailGameSession::record_word_64e180(mka::retail::RetailGameSessionFailure&) const",

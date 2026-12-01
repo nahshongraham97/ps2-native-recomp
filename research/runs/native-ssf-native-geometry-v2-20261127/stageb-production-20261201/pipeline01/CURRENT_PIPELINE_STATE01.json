@@ -1,0 +1,75 @@
+{
+  "schema": "mkar.stageb.current-pipeline-state.v1",
+  "status": "MEASURED_GATES_PASS_WAIT_FINAL_VALIDATION_PUBLICATION_GO",
+  "measured": {
+    "baseline_variants": 65,
+    "baseline_passed": 65,
+    "suite_targets": 82,
+    "suite_clients31_passed": 31,
+    "additional_cases_passed": 7,
+    "canonical_all_passed": 31,
+    "strict_functions": 613,
+    "strict_e2": 604,
+    "strict_session": 9,
+    "legacy_transformations": 2,
+    "lighting_model_tests": 6,
+    "lighting_model_defects_rejected": 4
+  },
+  "negative_scope": "Canonical negative phase build actually returned0; link-only fixture built, not executed; actual unresolved-symbol set empty. No missing-link-refusal or gameplay claim.",
+  "pending": [
+    "Final root canonical proof/measurement paths and bounded/sync join",
+    "Full existence validation against final published evidence"
+  ],
+  "artifacts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite01\\RESULT.json",
+      "sha256": "a64f19d9382aca343d7d31677d25bdf9389dbfecf418dc024383e632ae2bc83e",
+      "bytes": 152600
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\all-01\\RESULT.json",
+      "sha256": "b3754264465b4fecb309f606c595fdf5437bd81653a6a5eadfae3242680062be",
+      "bytes": 13294
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\headless-01\\RESULT.json",
+      "sha256": "5a2f493d74b7f8d5397dd1aeda16e31867eff7a09af3e3c0e89796ea764863a9",
+      "bytes": 1907
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\negative-01\\RESULT.json",
+      "sha256": "e3d7494332b0231875dca3aa825e7dd41468ec4f11910800957905c1111c1853",
+      "bytes": 2073
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\lighting01\\armory_lighting_proof.json",
+      "sha256": "a100139bc112b037fe0faf04475e917519cae76e5f0123e53f212add553ff44d",
+      "bytes": 2197
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof03\\V2_STAGE_B_PROOF.json",
+      "sha256": "5fc93586b84b96b079166ce09e6e983223171ba48eea480b45086b992f51a3ea",
+      "bytes": 78837
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof03\\V2_STAGE_B_RECEIPT.json",
+      "sha256": "5f1c5bfb63fa796cc779df69cbe8d56ce69347ab131f6741d3d20dbb4fe3114e",
+      "bytes": 70559
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\verification03\\VERIFICATION.json",
+      "sha256": "e440dd5d34951cc5b5e0d7cc608141b4d7b897537a22908c062a7e723eac50c1",
+      "bytes": 138261
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\pipeline01\\final-settle01.RESULT.json",
+      "sha256": "afd52957262e02f09ba7e60cada272b3593094e4d51ed30808d134acfe6a40ac",
+      "bytes": 4038
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\model-review\\resume02\\MODEL_STATUS01.json",
+      "sha256": "554979551bcd1ed501ace924acbe90ddfd59d8767453ce138c92a49cce290e4f",
+      "bytes": 3483
+    }
+  ]
+}
