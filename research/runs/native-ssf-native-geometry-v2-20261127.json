@@ -4400,7 +4400,13 @@
         },
         "index_update_scope": "Append9thexacthistoricalevent+recheck; rawfollowups03 remainspinned to its original8-event75f20bb2index, preservedexactlyhere asGENERATION_CORRECTION_DELIVERY02.json. No rawreceipt repin."
       },
-      "verification_scope": "Compiled native component/lifetime checks only. No EngineOpen/Start, source world lifecycle, full game frames/audio or whole-function/native admission."
+      "verification_scope": "Compiled native component/lifetime checks only. No EngineOpen/Start, source world lifecycle, full game frames/audio or whole-function/native admission.",
+      "source_publication": {
+        "implementation_commit": "03c41f5f2160ad624098b40daabd2800e9017f20",
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/registry-admission/SOURCE_PUBLICATION.json",
+        "sha256": "72d16b195c75c3970bb4f3e7d1053e432d2d9eac8e2a6c12ac077ba21732987f",
+        "fresh_clean_checkout_rebuild": false
+      }
     }
   }
 }
