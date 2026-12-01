@@ -86,7 +86,7 @@ std::uint32_t elf_word(std::span<const std::uint8_t> b, const std::vector<ElfSeg
 constexpr std::uint32_t kStackBase = 0x7FFF0000u;
 constexpr std::uint32_t kStackSize = 0x00010000u;
 constexpr std::uint32_t kRetSentinel = 0xDEAD0000u;
-constexpr std::uint32_t kSpanBufSize = 256u;
+constexpr std::uint32_t kSpanBufSize = 512u;
 
 struct RefVm {
     std::span<const std::uint8_t> elf;
@@ -469,7 +469,12 @@ int main(int argc, char** argv) {
                     cpp_bufs[k].resize(kSpanBufSize);
                     vm.spans[k].resize(kSpanBufSize);
                     for (std::uint32_t b = 0; b < kSpanBufSize; ++b) {
-                        const std::uint8_t val = (tc == 0) ? 0u : ((tc == 1) ? static_cast<std::uint8_t>(next_rng() & 0x0Fu) : static_cast<std::uint8_t>(next_rng() & 0xFFu));
+                        std::uint8_t val = 0u;
+                        if (tc == 1) val = static_cast<std::uint8_t>(next_rng() & 0x0Fu);
+                        else if (tc >= 2) {
+                            const std::uint32_t r = next_rng();
+                            val = static_cast<std::uint8_t>((b & 3u) == 3u ? (r & 0x7Fu) : (r & 0xFFu));
+                        }
                         cpp_bufs[k][b] = val;
                         vm.spans[k][b] = val;
                     }

@@ -114,6 +114,54 @@ int main(int argc, char** argv) {
                 "RetailGameSessionFailure",
                 recomp::NativeValueType::signed_word,
             };
+            session_gp[0x0064e180u] = recomp::NativeFieldContract{
+                0x0064e180u,
+                "mka::retail::NativeRetailGameSession",
+                "record_word_64e180",
+                "store_record_word_64e180_from_source",
+                "RetailGameSessionFailure",
+                recomp::NativeValueType::signed_word,
+            };
+            session_gp[0x0064e1f0u] = recomp::NativeFieldContract{
+                0x0064e1f0u,
+                "mka::retail::NativeRetailGameSession",
+                "record_word_64e1f0",
+                "store_record_word_64e1f0_from_source",
+                "RetailGameSessionFailure",
+                recomp::NativeValueType::signed_word,
+            };
+            session_gp[0x0064e290u] = recomp::NativeFieldContract{
+                0x0064e290u,
+                "mka::retail::NativeRetailGameSession",
+                "record_word_64e290",
+                "store_record_word_64e290_from_source",
+                "RetailGameSessionFailure",
+                recomp::NativeValueType::signed_word,
+            };
+            session_gp[0x0064e2a0u] = recomp::NativeFieldContract{
+                0x0064e2a0u,
+                "mka::retail::NativeRetailGameSession",
+                "record_word_64e2a0",
+                "store_record_word_64e2a0_from_source",
+                "RetailGameSessionFailure",
+                recomp::NativeValueType::signed_word,
+            };
+            session_gp[0x0064eac0u] = recomp::NativeFieldContract{
+                0x0064eac0u,
+                "mka::retail::NativeRetailGameSession",
+                "record_word_64eac0",
+                "store_record_word_64eac0_from_source",
+                "RetailGameSessionFailure",
+                recomp::NativeValueType::signed_word,
+            };
+            session_gp[0x0064eac4u] = recomp::NativeFieldContract{
+                0x0064eac4u,
+                "mka::retail::NativeRetailGameSession",
+                "record_word_64eac4",
+                "store_record_word_64eac4_from_source",
+                "RetailGameSessionFailure",
+                recomp::NativeValueType::signed_word,
+            };
         }
 
         std::unordered_map<std::uint32_t, CalleeSpec> known_callees;
@@ -196,6 +244,9 @@ int main(int argc, char** argv) {
 
         std::ostringstream e2;
         e2 << "// Generated E2 differential verification dispatch table\n";
+        auto field_bytes = [](StructFieldType t) -> unsigned {
+            return (t == StructFieldType::f32) ? 4u : static_cast<unsigned>(t);
+        };
         std::vector<std::size_t> pure_indices;
         for (std::size_t idx = 0; idx < sources->analyzed.size(); ++idx) {
             const auto& a = sources->analyzed[idx];
@@ -206,6 +257,7 @@ int main(int argc, char** argv) {
                << "    E2Result res{};\n"
                << "    res.ret_kind = " << int(a.ret) << ";\n";
             std::ostringstream call_args;
+            std::vector<const ParamSpec*> mut_structs;
             for (std::size_t pi = 0; pi < a.params.size(); ++pi) {
                 if (pi) call_args << ", ";
                 const auto& p = a.params[pi];
@@ -219,6 +271,25 @@ int main(int argc, char** argv) {
                 case ParamKind::mem_const:
                     if (!strict_stage_b) call_args << "mka::retail::generated_v2::ConstMemSpan(spans[" << unsigned(p.reg_index - 4) << "])";
                     break;
+                case ParamKind::struct_mut:
+                case ParamKind::struct_const: {
+                    const unsigned k = p.reg_index - 4u;
+                    const std::string sname = std::format("sarg_{}", unsigned(p.reg_index));
+                    e2 << "    mka::retail::generated_v2::" << a.native_name << "_arg" << unsigned(p.reg_index) << ' ' << sname << "{};\n";
+                    for (const auto& sf : p.struct_fields) {
+                        const unsigned nbytes = field_bytes(sf.type);
+                        e2 << "    { std::uint64_t raw = 0; for (unsigned bi = 0; bi < " << nbytes << "u; ++bi) raw |= static_cast<std::uint64_t>(spans[" << k << "].data[" << sf.offset << "u + bi]) << (bi * 8u); "
+                           << sname << '.' << std::format("f_{:04x}", sf.offset) << " = ";
+                        if (sf.type == StructFieldType::f32) e2 << "std::bit_cast<float>(static_cast<std::uint32_t>(raw)); }\n";
+                        else if (sf.type == StructFieldType::u8) e2 << "static_cast<std::uint8_t>(raw); }\n";
+                        else if (sf.type == StructFieldType::u16) e2 << "static_cast<std::uint16_t>(raw); }\n";
+                        else if (sf.type == StructFieldType::u32) e2 << "static_cast<std::uint32_t>(raw); }\n";
+                        else e2 << "raw; }\n";
+                    }
+                    call_args << (p.nullable ? ("&" + sname) : sname);
+                    if (p.kind == ParamKind::struct_mut) mut_structs.push_back(&p);
+                    break;
+                }
                 }
             }
             switch (a.ret) {
@@ -242,6 +313,17 @@ int main(int argc, char** argv) {
                 }
                 break;
             }
+            for (const ParamSpec* mp : mut_structs) {
+                const unsigned k = mp->reg_index - 4u;
+                const std::string sname = std::format("sarg_{}", unsigned(mp->reg_index));
+                for (const auto& sf : mp->struct_fields) {
+                    const unsigned nbytes = field_bytes(sf.type);
+                    const std::string fval = sname + '.' + std::format("f_{:04x}", sf.offset);
+                    e2 << "    { const std::uint64_t raw = "
+                       << (sf.type == StructFieldType::f32 ? std::format("std::bit_cast<std::uint32_t>({})", fval) : std::format("static_cast<std::uint64_t>({})", fval))
+                       << "; for (unsigned bi = 0; bi < " << nbytes << "u; ++bi) spans[" << k << "].data[" << sf.offset << "u + bi] = static_cast<std::uint8_t>(raw >> (bi * 8u)); }\n";
+                }
+            }
             e2 << "    return res;\n}\n";
         }
         e2 << "const E2Entry kE2Entries[] = {\n";
@@ -249,7 +331,8 @@ int main(int argc, char** argv) {
             const auto& a = sources->analyzed[idx];
             std::uint32_t mem_mask = 0;
             for (const auto& p : a.params) {
-                if (p.kind == ParamKind::mem_mut || p.kind == ParamKind::mem_const) {
+                if (p.kind == ParamKind::mem_mut || p.kind == ParamKind::mem_const ||
+                    p.kind == ParamKind::struct_mut || p.kind == ParamKind::struct_const) {
                     mem_mask |= (1u << (p.reg_index - 4));
                 }
             }

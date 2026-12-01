@@ -98,6 +98,72 @@ bool NativeRetailGameSession::store_auxiliary_second_from_source(
     auxiliary_.second = std::bit_cast<std::uint32_t>(value);
     return true;
 }
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e180(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(game_records_values_.word_64e180);
+}
+bool NativeRetailGameSession::store_record_word_64e180_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    game_records_values_.word_64e180 = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e1f0(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(game_records_values_.word_64e1f0);
+}
+bool NativeRetailGameSession::store_record_word_64e1f0_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    game_records_values_.word_64e1f0 = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e290(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(game_records_values_.word_64e290);
+}
+bool NativeRetailGameSession::store_record_word_64e290_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    game_records_values_.word_64e290 = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e2a0(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(game_records_values_.word_64e2a0);
+}
+bool NativeRetailGameSession::store_record_word_64e2a0_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    game_records_values_.word_64e2a0 = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eac0(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(game_records_values_.word_64eac0);
+}
+bool NativeRetailGameSession::store_record_word_64eac0_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    game_records_values_.word_64eac0 = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eac4(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(game_records_values_.word_64eac4);
+}
+bool NativeRetailGameSession::store_record_word_64eac4_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    game_records_values_.word_64eac4 = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
 std::optional<game::MaterialScalarWord> NativeRetailGameSession::current_scene_scalar(
     RetailGameSessionFailure& failure) const noexcept {
     if (!validate_current_thread(failure)) return {};

@@ -44,7 +44,15 @@ int main() {
               "fn_0026ed50 returns 0");
         check(aux->second == 2u, "fn_0026ed50 incremented auxiliary_second twice");
 
+        // Verify lifted record_word_64e1f0 reset (0x00173570) on live NativeRetailGameSession::game_records_values()
+        auto* rec = session->game_records_values(failure);
+        check(rec != nullptr, "session game_records_values");
+        rec->word_64e1f0 = 0xCAFE1234u;
+        check(fn_00173570(*session, failure), "fn_00173570 reset record_word_64e1f0");
+        check(rec->word_64e1f0 == 0u, "fn_00173570 cleared record_word_64e1f0");
+
         // Cross-thread safety: foreign thread must fail closed without mutating session
+        rec->word_64e1f0 = 0xBEEF4321u;
         check(fn_00185cc0(*session, failure, 14u), "set known mode 14");
         bool foreign_refused = false;
         std::thread([&] {
@@ -54,11 +62,13 @@ int main() {
             foreign_refused = foreign_refused && !fn_0026ed50(*session, f3).has_value() && f3.kind == RetailGameSessionError::wrong_thread;
             RetailGameSessionFailure f4;
             foreign_refused = foreign_refused && !fn_0026f1e0(*session, f4) && f4.kind == RetailGameSessionError::wrong_thread;
+            RetailGameSessionFailure f5;
+            foreign_refused = foreign_refused && !fn_00173570(*session, f5) && f5.kind == RetailGameSessionError::wrong_thread;
         }).join();
         check(foreign_refused, "foreign-thread v2 session calls refuse by wrong_thread");
         const auto kept = fn_00342fb0(*session, failure);
-        check(kept.has_value() && *kept == 1u && aux->second == 2u,
-              "foreign-thread refusal preserved scalar_mode == 14 and auxiliary_second == 2");
+        check(kept.has_value() && *kept == 1u && aux->second == 2u && rec->word_64e1f0 == 0xBEEF4321u,
+              "foreign-thread refusal preserved scalar_mode == 14, auxiliary_second == 2, and record_word_64e1f0");
 
         std::puts("PASS test_native_typed_v2_retail: strict Stage-B + live session scalar_mode/auxiliary/open-frontier checks passed");
         return 0;

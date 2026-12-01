@@ -60,6 +60,19 @@ public:
     bool store_auxiliary_first_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
     std::optional<std::int32_t> auxiliary_second(RetailGameSessionFailure&) const noexcept;
     bool store_auxiliary_second_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    // Verified RetailGameRecordsValues scalar globals bound for Stage-B functions.
+    std::optional<std::int32_t> record_word_64e180(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e180_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e1f0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e1f0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e290(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e290_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e2a0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e2a0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eac0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eac0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eac4(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eac4_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
     // Distinct raw source values: the current scene scalar and its explicit
     // particle publication. Neither is the material/physics game-step delta.
     std::optional<game::MaterialScalarWord> current_scene_scalar(

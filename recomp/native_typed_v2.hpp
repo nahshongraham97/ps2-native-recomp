@@ -18,6 +18,22 @@ enum class ParamKind {
     fpr_f32,
     mem_mut,
     mem_const,
+    struct_mut,
+    struct_const,
+};
+
+enum class StructFieldType : std::uint8_t {
+    u8 = 1,
+    u16 = 2,
+    u32 = 4,
+    u64 = 8,
+    f32 = 9,
+};
+
+struct StructFieldSpec {
+    std::uint32_t offset{};
+    StructFieldType type{StructFieldType::u32};
+    bool operator==(const StructFieldSpec&) const = default;
 };
 
 enum class ReturnKind {
@@ -43,6 +59,8 @@ enum class MemWidth : std::uint8_t {
 struct ParamSpec {
     std::uint8_t reg_index{}; // GPR 4..11 (a0..t3) or FPR 12..19
     ParamKind kind{ParamKind::gpr_u32};
+    bool nullable{false};
+    std::vector<StructFieldSpec> struct_fields;
 };
 
 struct ConstDataRegion {

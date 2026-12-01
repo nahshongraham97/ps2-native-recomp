@@ -138,7 +138,7 @@ int main(int argc, char** argv) {
             mb.source_sha256 = good_sha;
             mb.shared_const_regions.push_back(ConstDataRegion{0x00530000u, 0x00598110u, "kSharedRodata_0"});
             mb.strict_stage_b = true;
-            for (const std::uint32_t va : {0x00102478u, 0x00121d30u, 0x00296d08u}) {
+            for (const std::uint32_t va : {0x00102478u, 0x00102be0u, 0x00121d30u, 0x00296d08u}) {
                 FunctionSpec fn;
                 fn.native_name = "sb_" + std::to_string(va);
                 fn.source_entry = va;
@@ -155,6 +155,9 @@ int main(int argc, char** argv) {
             }
             const std::string all_b = outb->header + "\n" + outb->implementation;
             require(all_b.find("stk_w_0") != std::string::npos, "expected scalarized stk_w_0 in 0x00296d08");
+            require(all_b.find("sb_1059808_arg4") != std::string::npos || all_b.find("arg_s4.f_0004") != std::string::npos,
+                    "expected typed struct arg_s4.f_0004 in 0x00102be0");
+            require(all_b.find("arg_s4.f_0000") != std::string::npos, "expected typed struct arg_s4.f_0000 in 0x00102be0");
             require(all_b.find("MemSpan") == std::string::npos, "strict_stage_b forbids MemSpan");
             require(all_b.find("buf_ld") == std::string::npos, "strict_stage_b forbids buf_ld");
             require(all_b.find("buf_st") == std::string::npos, "strict_stage_b forbids buf_st");
@@ -164,7 +167,7 @@ int main(int argc, char** argv) {
             require(all_b.find("0x10000000") == std::string::npos, "strict_stage_b forbids synthetic span tags");
 
             // Guest ELF/BSS pointer returns must fail closed under strict_stage_b
-            for (const std::uint32_t bad_va : {0x00100500u, 0x001534b0u}) {
+            for (const std::uint32_t bad_va : {0x00100500u, 0x001534b0u, 0x003be970u}) {
                 FunctionSpec sp;
                 sp.native_name = "ptr_ret_reject";
                 sp.source_entry = bad_va;
