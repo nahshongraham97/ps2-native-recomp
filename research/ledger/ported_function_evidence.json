@@ -401,11 +401,6 @@
       "what_is_missing": "Live gameplay fight mode transitions and arcade ladder dispatch"
     },
     {
-      "function": "00210570",
-      "owning_symbol": "mka::retail::main_binding::service_retail_frame_input",
-      "what_is_missing": "Raw current-scene scalar6600B4 publication to native particle scalar500/787BF0; actual source scene-value producers and particle consumers remain required"
-    },
-    {
       "function": "00130000",
       "owning_symbol": "mka::retail::main_binding::create_retail_action_task",
       "what_is_missing": "Dynamic task priority queue scheduling and fiber execution"

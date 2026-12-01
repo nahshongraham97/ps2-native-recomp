@@ -6,6 +6,8 @@ Current Armory rock raw/build/matching evidence remains on D:\Codex\work\mkar-ar
 
 The current reset raw/build/matching data is under D:\Codex\work\mkar-retail-scene-reset-20261130. Its authored publication extends the same existing native-SSF work-item record; original assets, reference bodies/vectors, compilers and oracle data remain private and in place.
 
+Current particle scene-scalar working data and build output are in D:\Codex\work\mkar-particle-scene-scalar-20261201. The compact authored publication is nested in the existing work item at armory-light-research/particle-scene-scalar/. Original instruction tables, retained-AOT source, reference vectors, compiler binaries and raw compiler diagnostics remain private; no oracle route or launch package is changed.
+
 **Audited & Consolidated: 2026-11-24 (Phase 2).**
 This document defines the physical directory layout, repository boundaries, Phase 2 move map, and the relationship between the parent integration repository, the consolidated active fork, and the separate playable oracle dataset.
 

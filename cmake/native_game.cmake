@@ -761,3 +761,6 @@ if(WIN32)
                 $<TARGET_FILE_DIR:${_client}> VERBATIM)
     endforeach()
 endif()
+
+add_executable(test_native_retail_particle_scene_scalar EXCLUDE_FROM_ALL tests/test_retail_particle_scene_scalar.cpp)
+target_link_libraries(test_native_retail_particle_scene_scalar PRIVATE mka_native_retail_startup)

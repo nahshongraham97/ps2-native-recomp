@@ -1,0 +1,14 @@
+from pathlib import Path
+import hashlib,json,subprocess,os,time
+R=Path(r'D:\Codex\work\mkar-particle-scene-scalar-20261201');F=Path(r'C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\external\forks\ps2-native-recomp');O=R/'reference-input-negatives01';O.mkdir();ref=R/'input-source-review/reference01/REFERENCE_SCALAR_ROWS.tsv';exe=R/'build/test_native_retail_particle_scene_scalar.exe'
+def pin(p):return dict(path=str(p),bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+before=pin(ref);binary=pin(exe);lines=ref.read_text().splitlines();assert len(lines)==2129
+cases=[('missing',None,'required retained-AOT reference file missing',False),('header','wrong\n','retained-AOT reference schema',False),('empty',lines[0]+'\n','complete retained-AOT constructed reference cohort required',False),('truncated','\n'.join(lines[:-1])+'\n','complete retained-AOT constructed reference cohort required',False),('duplicate','\n'.join([lines[0],lines[1],lines[1],*lines[3:]])+'\n','retained-AOT reference unique unsigned row identity',False),('wide-word','\n'.join([lines[0],lines[1].replace(lines[1].split()[1],'100000000',1),*lines[2:]])+'\n','retained-AOT reference requires exact lowercase32bit word',False),('extra-token','\n'.join([lines[0],lines[1]+' extra',*lines[2:]])+'\n','retained-AOT reference requires exactly4fields',False),('overflow-id','\n'.join([lines[0],'18446744073709551616\t'+'\t'.join(lines[1].split()[1:]),*lines[2:]])+'\n','retained-AOT reference unique unsigned row identity',False)]
+wrong=lines[1].split();wrong[3]=format(int(wrong[3],16)^1,'08x');cases.append(('wrong-expected-output','\n'.join([lines[0],'\t'.join(wrong),*lines[2:]])+'\n','actual Main raw publication matches independently retained-AOT output',True))
+env=dict(os.environ,TEMP=str(R/'temp'),TMP=str(R/'temp'));rows=[]
+for name,text,assertion,ready in cases:
+ path=O/(name+'.private.tsv')
+ if text is not None:path.write_text(text,newline='\n')
+ x=subprocess.run([str(exe),str(F),str(path)],cwd=F,env=env,capture_output=True,timeout=30);out=O/(name+'.log');out.write_bytes(x.stdout+x.stderr);output=(x.stdout+x.stderr).decode();assert x.returncode==1 and assertion in output and ('NATIVE_RETAIL_PARTICLE_SCALAR_READY'in output)==ready,(name,x.returncode,output[-300:]);rows.append(dict(name=name,exit_code=1,expected_assertion=assertion,ready=ready,log=pin(out),input=pin(path)if path.exists()else'ABSENT'))
+assert before==pin(ref)and binary==pin(exe)
+(O/'RESULT.json').write_text(json.dumps(dict(status='PASS_9_REFERENCE_INPUT_AND_EXPECTED_OUTPUT_NEGATIVES',reference=before,binary=binary,cases=rows,native_source_plants=0,original_vector_modified=False,scope='Private malformed reference copies and one altered expected-output input; separate from13CPPplants and no admission.'),indent=2)+'\n',newline='\n');print('PASS_9_SEPARATE_REFERENCE_INPUT_NEGATIVES')

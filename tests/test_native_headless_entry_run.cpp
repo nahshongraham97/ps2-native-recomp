@@ -312,7 +312,7 @@ int main(int argc, char** argv) {
         }
     }
 
-    std::printf("\n--- Distinct Placeholders Encountered (%zu of 26 registered) ---\n", seen_ids.size());
+    std::printf("\n--- Distinct Placeholders Encountered (%zu of 25 registered) ---\n", seen_ids.size());
     for (const auto& [id, count] : hit_counts) {
         std::printf("  Placeholder #%u: called %u time(s)\n", id, count);
     }
@@ -378,18 +378,19 @@ int main(int argc, char** argv) {
     // Assert pinned expected stop point:
     // With task 0x18e100 wired and input_assignments bound, execution reaches the bounded frame limit
     // (MKA_HEADLESS_MAX_FRAMES=60), executing 60 frames cleanly (StartupFailure kind: 0),
-    // encountering exactly 13 distinct placeholders across 369 total invocations.
+    // encountering exactly 12 distinct placeholders across 309 total invocations.
     const bool reached_expected_frame_limit = (f.kind == mka::retail::StartupError::none &&
-                                              seen_ids.size() == 13 &&
-                                              log.size() == 369);
+                                              seen_ids.size() == 12 &&
+                                              seen_ids.count(18) == 0 &&
+                                              log.size() == 309);
     if (!reached_expected_frame_limit) {
         std::fprintf(stderr, "FAIL: Headless run diverged from pinned expected stop point!\n");
-        std::fprintf(stderr, "  Expected: frame limit 60 reached, failure kind 0, 13 distinct placeholders, 369 invocations\n");
+        std::fprintf(stderr, "  Expected: frame limit 60 reached, failure kind 0, 12 distinct placeholders, 309 invocations\n");
         std::fprintf(stderr, "  Observed: failure kind %d, %zu distinct placeholders, %zu invocations\n",
             static_cast<int>(f.kind), seen_ids.size(), log.size());
         return 1;
     }
 
-    std::printf("[headless-gate] Pinned expected stop verified: bounded 60-frame run completed cleanly with task 0x18e100 dispatched at frame 5 (13 distinct placeholders, 369 invocations).\n");
+    std::printf("[headless-gate] Pinned expected stop verified: bounded 60-frame run completed cleanly with task 0x18e100 dispatched at frame 5 (12 distinct placeholders, 309 invocations).\n");
     return 0;
 }

@@ -46,7 +46,7 @@ The target architecture uses AOT static C++ transformed to typed native memory a
 
 ### Tier 5 · Verified Vectors & Acceptance Placeholders
 - **Verified Differential Vectors**: **72 / 72** bit-exact match on xemu movie-variant oracle (`LOGON`/`LOGOW` selector); **0** dual-platform whole-function vectors awarding donor credit (`ps2_xbox_map.csv`: `17,519` rows = `0` exact, `0` structural, `0` composite, `51` mapped-by-role, `17,468` unmapped)
-- **Acceptance Placeholders**: **26** registered unrecovered placeholders (`0` undefined link symbols; `13` hit across 369 calls in 60-frame headless probe); whole-game acceptance strictly **OPEN**
+- **Acceptance Placeholders**: **25** registered unrecovered placeholders (`0` undefined link symbols; `12` hit across 309 calls in 60-frame headless probe); whole-game acceptance strictly **OPEN**
 
 ### Xbox Reference (`default.xbe` — read-only identification and comparison; no completion percentage)
 - **Reference Catalog**: **22,579** `default.xbe` routines inspected (`21,321` in non-XONLINE candidate set, `0` donor-credited, `51` role-mapped candidates). Read-only library identification and measured Xbox-versus-PS2 capability comparisons are authorized. Algorithm adoption remains limited to renderer, viewport, and HD presentation after the per-capability comparison; the owner decides the route. GS packet decoding is an interim concession only.
@@ -79,4 +79,4 @@ Windows verification clones must preserve LF bytes: use `git -c core.autocrlf=fa
 
 The Armory rock component now includes source-proved emission, motion, full transforms and fixed smoke with native resource ownership. Authentic hidden-window GPU readbacks and34source plants pass; diagnostic unlit rawRGBA8 is explicit. Full scene-reset/globalFX scheduling, retail lighting/VU equivalence and native gameplay remain OPEN. Ledger20/2/236 unchanged. See [live status](PORT_STATUS.md).
 
-The native125D60 scalar reset and pre-GPU active-fog refusal pass the current focused, baseline and project gates; full1861B0 and activefog rendering remainOPEN. Source review also corrects the210570 input-polling label: it is a separate scene-scalar publication effect. Current checks and limits remain in the existing work-item record and live status; no new native credit.
+The native125D60 scalar reset and pre-GPU active-fog refusal pass their component gates. The subsequent210570 binding now publishes a distinct Session-owned scene scalar to the particle system;32,057 checks,2,128 retained-AOT constructed rows and13 source plants pass. Full scene producers, particle consumers,1861B0 and native gameplay remain OPEN; component tests and byte matches add no credit. See the existing work-item record and live status.

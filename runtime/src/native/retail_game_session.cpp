@@ -73,6 +73,30 @@ bool NativeRetailGameSession::store_scalar_mode_from_source(
     scalar_mode_ = mode;
     return true;
 }
+std::optional<game::MaterialScalarWord> NativeRetailGameSession::current_scene_scalar(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return current_scene_scalar_;
+}
+bool NativeRetailGameSession::store_current_scene_scalar_from_source(
+    game::MaterialScalarWord value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    current_scene_scalar_ = value;
+    return true;
+}
+std::optional<game::MaterialScalarWord> NativeRetailGameSession::published_particle_scene_scalar(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return published_particle_scene_scalar_;
+}
+bool NativeRetailGameSession::publish_particle_scene_scalar_from_210570(
+    RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    // Complete selected210570 ->2E98E0 ->2EA650 path: raw32-bit load/store.
+    // No arithmetic, field dispatcher, dynamic output handle or clock sample.
+    published_particle_scene_scalar_ = current_scene_scalar_;
+    return true;
+}
 NativeRetailGameOptions* NativeRetailGameSession::game_options(RetailGameSessionFailure& failure) noexcept {
     if (!validate_current_thread(failure)) return nullptr;
     return &game_options_;

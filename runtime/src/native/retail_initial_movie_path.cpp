@@ -674,11 +674,24 @@ bool dispatch_retail_enabled_mode(NativeRetailMainState& main, StartupFailure& f
     return true;
 }
 
-// [unrecovered-placeholder] Source210570 copies scene scalar6600B4 to PFX scalar500.
-// Historical name only: no input polling/calibration or Xbox role is established; the actual scalar effect is still required.
-bool service_retail_frame_input(NativeRetailMainState& main, StartupFailure&) {
-    record_placeholder_hit(18, "service_retail_frame_input", main.iteration);
-    if (!main.lifetime) {
+// Complete selected PS2 210570 effect: publish the current scene scalar to
+// shared particle parameters before12E4E0. The legacy function name remains;
+// controller polling is a separate2214D0 boundary. This does not implement
+// the scene writers' mode/index gates or their other animation/camera effects.
+bool service_retail_frame_input(NativeRetailMainState& main, StartupFailure& f) {
+    f = {};
+    if (!main.lifetime || !main.lifetime->active_on_owner_thread()) {
+        f = {StartupError::game_session, "Main210570 owner thread/lifetime"};
+        return false;
+    }
+    const auto session = main.startup.game_session;
+    if (!session) {
+        f = {StartupError::game_session, "Main210570 actual Session missing"};
+        return false;
+    }
+    if (!session->publish_particle_scene_scalar_from_210570(f.game)) {
+        f.kind = StartupError::game_session;
+        f.operation = "Main210570 particle scene scalar publication";
         return false;
     }
     return true;

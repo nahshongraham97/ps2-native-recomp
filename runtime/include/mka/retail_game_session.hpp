@@ -54,6 +54,18 @@ public:
     // 185CB0/185CC0 scalar game mode; distinct from history, reentry and profile.
     std::optional<std::int32_t> scalar_mode(RetailGameSessionFailure&) const noexcept;
     bool store_scalar_mode_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    // Distinct raw source values: the current scene scalar and its explicit
+    // particle publication. Neither is the material/physics game-step delta.
+    std::optional<game::MaterialScalarWord> current_scene_scalar(
+        RetailGameSessionFailure&) const noexcept;
+    // Storage leaf only. The actual scene producer must supply its own proved
+    // mode/index gates and required animation/camera effects before calling.
+    bool store_current_scene_scalar_from_source(
+        game::MaterialScalarWord, RetailGameSessionFailure&) noexcept;
+    std::optional<game::MaterialScalarWord> published_particle_scene_scalar(
+        RetailGameSessionFailure&) const noexcept;
+    bool publish_particle_scene_scalar_from_210570(
+        RetailGameSessionFailure&) noexcept;
     // Borrowed values require this retained session to span the call.
     NativeRetailGameOptions* game_options(RetailGameSessionFailure&) noexcept;
     NativeRetailRandom* random(RetailGameSessionFailure&) noexcept;
@@ -121,6 +133,10 @@ private:
     std::shared_ptr<NativeRetailInitialGameTasks> initial_game_tasks_;
     std::shared_ptr<NativeRetailTaskObject> source_task_1588c0_;
     std::int32_t scalar_mode_{}; // Source scalar has BSS zero birth, no guest storage.
+    // Separate loader-zero births; later scene writes do not alter an already
+    // published particle value until the next explicit210570 call.
+    game::MaterialScalarWord current_scene_scalar_{0};
+    game::MaterialScalarWord published_particle_scene_scalar_{0};
     const std::thread::id owner_thread_{std::this_thread::get_id()};
 };
 } // namespace mka::retail
