@@ -141,7 +141,7 @@ KNOWN_CLIENTS = {
     "test_native_retail_display_movie_presentation": {
         "args": lambda root, out: [],
     },
-    "test_native_retail_first_scene_pipeline": {"args": lambda root,out: []},
+    "test_native_retail_first_scene_pipeline": {"args": lambda root,out: [str(out/"fixtures_first_scene_pipeline")]},
     "test_native_retail_archive": {
         "args": lambda root,out: [str(out/"fixtures_archive")],
         "clean_fixtures": lambda out: [out/"fixtures_archive"],

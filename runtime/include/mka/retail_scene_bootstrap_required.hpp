@@ -7,8 +7,8 @@ class NativeRetailRendererAllocatorService;
 class NativeRetailRendererCore;
 enum class RetailStartupGate;
 namespace scene_bootstrap_required {
-// Native181A30 camera/world-link detach, then the entire remaining1861B0
-// suffix is required at125D60. A test fixture cannot close either remainder.
+// Native181A30 camera/world-link detach and the complete125D60 scalar reset,
+// then the remaining1861B0 suffix. A fixture cannot close that remainder.
 bool continue_scene_reset_at_181a30(NativeRetailMainState&, StartupFailure&);
 // Entire remaining127260 after its count1 store; starts at220900.
 RetailStartupGate continue_first_scene_at_220900(NativeRetailMainState&, StartupFailure&);
@@ -21,7 +21,9 @@ RetailStartupGate continue_first_scene_at_1a6dd0(NativeRetailMainState&,
 // pluginsetup/EngineOpen/Start/everyerrorunwind/finalgame effects.
 RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState&,
     std::shared_ptr<NativeRetailRendererCore>,StartupFailure&);
-// Entire remaining1861B0 after completed181A30; starts at125D60.
+// Historical name: follows native181A30 and125D60 scalar effects. The current
+// implementation is a diagnostic resource-release seam, not the full1861B0
+// suffix (including21F9C0,126F90 and later effects), which remains required.
 bool continue_scene_reset_at_125d60(NativeRetailMainState&, StartupFailure&);
 }
 }

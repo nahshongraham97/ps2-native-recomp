@@ -75,4 +75,9 @@ bool clear_retail_game_records_13c180_late_words(
 bool clear_retail_game_records_16c1b0_word(
     NativeRetailGameSession&,RetailGameRecordsFailure&) noexcept;
 
+// Complete125D60 scalar body only. No task cancellation, GPU state change or
+// scene teardown. The original final auxiliary-word store is in JR's delay slot.
+bool reset_retail_scene_fog_125d60(
+    NativeRetailGameSession&,RetailGameRecordsFailure&) noexcept;
+
 } // namespace mka::retail

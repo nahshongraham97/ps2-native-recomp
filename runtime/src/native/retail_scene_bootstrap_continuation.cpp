@@ -1,5 +1,6 @@
 #include "mka/retail_main.hpp"
 #include "mka/retail_scene_bootstrap_required.hpp"
+#include "mka/retail_game_records.hpp"
 #include "native_retail_startup.hpp"
 namespace mka::retail {
 namespace {
@@ -25,6 +26,10 @@ namespace scene_bootstrap_required {
 bool continue_scene_reset_at_181a30(NativeRetailMainState& main,StartupFailure& f){
  auto* cameras=domain(main,f);if(!cameras)return false;RetailCameraWorldFailure cf;
  if(!result(cameras->detach_cameras_from_181a30(cf),cf,f))return false;
+ RetailGameRecordsFailure rf;
+ if(!reset_retail_scene_fog_125d60(*main.startup.game_session,rf)){
+  f={StartupError::game_session,rf.operation};f.game=rf.session;return false;
+ }
  return continue_scene_reset_at_125d60(main,f);
 }
 }

@@ -220,11 +220,19 @@ struct PipelineHarness {
 
 } // namespace
 
-int main() {
+int main(int argc,char** argv) try {
     using namespace mka::retail;
-    const std::filesystem::path base = std::filesystem::current_path() / "b" / "check-temp" / "first_scene_pipeline";
     std::error_code ec;
-    std::filesystem::remove_all(base, ec);
+    check(argc==2,"first-scene fixture requires explicit fresh D output");
+    const auto work_root=std::filesystem::weakly_canonical(std::filesystem::path("D:/Codex"),ec);
+    check(!ec,"first-scene fixture resolves owner-selected D work root");
+    const auto output=std::filesystem::weakly_canonical(std::filesystem::absolute(argv[1]),ec);
+    check(!ec,"first-scene fixture resolves explicit output");
+    const auto relative=output.lexically_relative(work_root);
+    check(!relative.empty()&&relative!="."&&!relative.is_absolute()&&*relative.begin()!="..",
+          "first-scene fixture output stays below D Codex");
+    const auto base=output/"first_scene_pipeline";
+    check(!std::filesystem::exists(base,ec)&&!ec,"first-scene fixture preserves an existing output");
 
     // 1. Asset-less headless mode: must succeed without failing startup and keep has_world == false.
     {
@@ -317,6 +325,28 @@ int main() {
         const GLuint tex_id = static_cast<GLuint>(h.main_state->scene->world->gpu_texture_cache()[0].gl_texture_id);
         check(glIsTexture(tex_id) == GL_TRUE, "uploaded GL texture handle is valid");
 
+        RetailGameSessionFailure fog_failure;
+        auto* fog_values=h.main_state->startup.game_session->game_records_values(fog_failure);
+        check(fog_values!=nullptr,"GPU scene uses actual Session fog values");
+        const auto fog_telemetry_before=display->telemetry();
+        std::puts("NATIVE_SCENE_FOG_GUARD_GPU_READY");std::fflush(stdout);
+        for(const auto enabled:std::array<std::uint32_t,3>{1u,0x80000000u,0xffffffffu}){
+            fog_values->scene_fog.enabled_word=enabled;
+            check(!main_binding::render_retail_frame(*h.main_state,sf)&&
+                  sf.kind==StartupError::content&&sf.operation&&
+                  std::string_view(sf.operation)=="125BA0 active retail fog rendering is unbound"&&
+                  h.main_state->scene->frames_rendered==1,
+                  "active fog refuses before GPU frame publication for every nonzero flag");
+            const auto after=display->telemetry();
+            check(after.gl_draw_calls==fog_telemetry_before.gl_draw_calls&&
+                  after.frame_readbacks==fog_telemetry_before.frame_readbacks&&
+                  after.diagnostic_readbacks==fog_telemetry_before.diagnostic_readbacks&&
+                  after.cpu_composited_pixels==fog_telemetry_before.cpu_composited_pixels&&
+                  after.fallback_pixels==fog_telemetry_before.fallback_pixels,
+                  "active fog refusal leaves actual display telemetry unchanged");
+        }
+        fog_values->scene_fog.enabled_word=0;
+
         RetailRendererCameraFailure rcf;
         check(h.main_state->scene->cameras->begin_update(h.main_state->scene->camera_init->primary.camera, rcf),
               "rebind primary FBO for readback");
@@ -349,7 +379,13 @@ int main() {
     }
 #endif
 
+    check(std::filesystem::weakly_canonical(base,ec)==base&&!ec,
+          "first-scene fixture cleanup retains verified absolute task target");
     std::filesystem::remove_all(base, ec);
+    check(!ec,"first-scene fixture removes only its newly created D data");
     std::printf("PASS: test_retail_first_scene_pipeline (headless, fail-closed, PS2 unswizzle, live GPU + teardown)\n");
     return 0;
+} catch(const std::exception& error) {
+    std::fprintf(stderr,"FAIL first-scene pipeline: %s\n",error.what());
+    return 1;
 }

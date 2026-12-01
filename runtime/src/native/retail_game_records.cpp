@@ -120,4 +120,21 @@ bool clear_retail_game_records_16c1b0_word(
     state->word_64e180=0;
     return true;
 }
+bool reset_retail_scene_fog_125d60(
+    NativeRetailGameSession& session,RetailGameRecordsFailure& f) noexcept {
+    f={};
+    auto* state=session.game_records_values(f.session);
+    if(!state)
+        return fail(f,RetailGameRecordsError::session,
+                    "125D60 same-Session scene fog values");
+    // Preserve the five original stores, including the final return-delay
+    // effect. No floating arithmetic, invented fourth-field meaning or GPU
+    // operation is introduced by this scalar reset.
+    state->scene_fog.red=0.0f;
+    state->scene_fog.green=0.0f;
+    state->scene_fog.enabled_word=0;
+    state->scene_fog.blue=0.0f;
+    state->scene_fog.auxiliary_word=0;
+    return true;
+}
 } // namespace mka::retail

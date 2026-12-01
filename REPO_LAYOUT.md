@@ -4,6 +4,8 @@
 
 Current Armory rock raw/build/matching evidence remains on D:\Codex\work\mkar-armory-rocks-emitter-20261130; the authored compact publication is nested in the existing fork work-item record under armory-light-research/rocks-emitter/. Original assets, compiler binaries, instruction listings, reference vectors and oracle data remain private and in place. The runtime additions use the existing native Session, task, Frame, World and Scene owners; no new oracle route or executable package is introduced.
 
+The current reset raw/build/matching data is under D:\Codex\work\mkar-retail-scene-reset-20261130. Its authored publication extends the same existing native-SSF work-item record; original assets, reference bodies/vectors, compilers and oracle data remain private and in place.
+
 **Audited & Consolidated: 2026-11-24 (Phase 2).**
 This document defines the physical directory layout, repository boundaries, Phase 2 move map, and the relationship between the parent integration repository, the consolidated active fork, and the separate playable oracle dataset.
 

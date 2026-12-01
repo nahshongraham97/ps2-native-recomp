@@ -577,12 +577,29 @@ namespace main_binding {
 // geometry submission remains an unrecovered placeholder awaiting connected Clump and 3D draw paths.
 bool render_retail_frame(NativeRetailMainState& main, StartupFailure& f) {
     record_placeholder_hit(2, "render_retail_frame", main.iteration);
-    if (!main.lifetime) {
+    if (!main.lifetime || !main.lifetime->active_on_owner_thread()) {
+        f={StartupError::game_session,"scene frame requires live Main owner/thread"};
         return false;
     }
     const auto scene=main.scene; // Retain the actual caller owner across native display callouts.
     if (scene && scene->scene_loaded && scene->world &&
         scene->cameras && scene->frames && scene->camera_init) {
+        if(!scene->core||!scene->core->same_session(main.startup.game_session)){
+            f={StartupError::game_session,"scene frame fog settings require actual Scene Session"};return false;
+        }
+        RetailGameSessionFailure fog_failure;
+        auto* values=main.startup.game_session?
+            main.startup.game_session->game_records_values(fog_failure):nullptr;
+        if(!values){
+            f={StartupError::game_session,"scene frame requires same-Session fog settings"};
+            f.game=fog_failure;return false;
+        }
+        //125BA0's active fog renderer is not supplied by the diagnostic scene
+        // policy. Refuse before any GPU/display call instead of silently
+        // presenting an unfogged frame. Inactive color bits are not evaluated.
+        if(values->scene_fog.enabled_word!=0){
+            f={StartupError::content,"125BA0 active retail fog rendering is unbound"};return false;
+        }
         if(main.mode_scene_routes&&main.mode_scene_routes->render_pending()){
             f={StartupError::content,"mode scene transition must finish before frame submission"};return false;
         }
@@ -657,8 +674,8 @@ bool dispatch_retail_enabled_mode(NativeRetailMainState& main, StartupFailure& f
     return true;
 }
 
-// [unrecovered-placeholder] Recovered from PS2 0x00210570 and Xbox 0x0026a9c0:
-// Services frame input participants. Unrecovered remainder: hardware gamepad analog calibration and port polling.
+// [unrecovered-placeholder] Source210570 copies scene scalar6600B4 to PFX scalar500.
+// Historical name only: no input polling/calibration or Xbox role is established; the actual scalar effect is still required.
 bool service_retail_frame_input(NativeRetailMainState& main, StartupFailure&) {
     record_placeholder_hit(18, "service_retail_frame_input", main.iteration);
     if (!main.lifetime) {

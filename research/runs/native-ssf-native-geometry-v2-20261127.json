@@ -2791,5 +2791,222 @@
       "fresh_clean_checkout_rebuild": false,
       "scope": "Measured native component source identity; admission/gameplay OPEN."
     }
+  },
+  "native_scene_reset_fog_20261130": {
+    "status": "PASS_NATIVE_SCENE_FOG_COMPONENT; GAMEPLAY_AND_ADMISSION_OPEN",
+    "parent_goal": "Complete the unchanged native-only retail boot/gameplay objective; this component does not redefine its scope or close acceptance.",
+    "previous_goal_turn": "progress",
+    "previous_progress": "Published Armory emitter/motion/transform/smoke source and verified component checkpoint on bothmain repositories.",
+    "starting_heads": {
+      "fork": "f19a00431d9118a3baf3b043818226d53cf79487",
+      "parent": "05463702958beed98a04e53cb9e382b8404cae11"
+    },
+    "work_root": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130",
+    "source_contract": {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\source-review\\SCENE_RESET_SOURCE_REVIEW01.json",
+      "bytes": 11727,
+      "sha256": "56dafb09b5f4a1a033d12781c40a39e6945573eb1da8bd663a413cb5b9608d07"
+    },
+    "word_join": {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\source-review\\WORD_JOIN_RECEIPT.json",
+      "bytes": 37689,
+      "sha256": "900279823795ea129fe11b2459ae8b5750f6b71268cb9202fc7f9ba56547962a"
+    },
+    "reference": {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-reference01\\REFERENCE_RECEIPT.json",
+      "bytes": 6775,
+      "sha256": "4bbacec5565c996bf50c7c3102b8c4674d69a1c025257ca9d2c7beda56d0a172"
+    },
+    "matching": [
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\matching01\\RESULT.json",
+        "bytes": 10042,
+        "sha256": "ad22d1440ce75822a16b8e8ad0e76e9440001c5fce8aa36b147c7e89777d2901"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\matching02\\RESULT.json",
+        "bytes": 16036,
+        "sha256": "13a651d7e06bcb34112c074f0302925c0cb8e7474ea738e0f5387b9d3016e53b"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\matching03\\RESULT.json",
+        "bytes": 23411,
+        "sha256": "35d4c013f376aad822d4409501822ca4d2e6f7ab68678b0245dd3392521e2dd1"
+      }
+    ],
+    "focused": {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\focused02\\RESULT.json",
+      "bytes": 7831,
+      "sha256": "683adc200ff8340407c1f95f8d3a8dc5240f271c9f47bf4fab79e14849a7fb59"
+    },
+    "implemented": [
+      "One persistent native Session-owned scene fog value, shared across Main owners. File-backed RGB/auxiliary birth is3F800000 each; enable is loader-zeroBSS. Fourth field remains an uninterpreted32-bit word.",
+      "Complete125D60 five-field reset, orderedRGB/enable stores including final return-delay auxiliary clear; no floating arithmetic or GPU operation.",
+      "Actual181A30 camera-detach continuation calls125D60 before the legacy diagnostic resource-release seam. Failed camera detach does not clear values; later failure/MainReentry retains the completed stores.",
+      "Actual Main scene submission checks SceneCore/Session identity and refuses every nonzero active fog flag before GPU/display calls; fog shading is not implemented.",
+      "First-scene component fixture requires explicit D-only output, fresh child data and checked absolute cleanup; priorCfixtures remain untouched."
+    ],
+    "measured": {
+      "component_clients": 5,
+      "native_reset_checks": 37477,
+      "retained_AOT_constructed_rows": 1385,
+      "actual_entry_captures": 0,
+      "matching_exact": 0,
+      "matching_data_range_refusals": 6,
+      "matching_attribute_compile_refusals": 6,
+      "matching_full_compares": 6,
+      "matching_mismatches": 6,
+      "source_plants": 12,
+      "private_positive_controls": 2,
+      "locked_files": 3893
+    },
+    "safety_divergences": [
+      "Native owner/thread/session and explicit named failure replace always-present original global memory; original125D60 isvoid, nativebool reports only host admission.",
+      "Unbound active fog fails closed rather than showing an unfogged diagnostic frame.",
+      "Fixture output/cleanup is bounded to new task-owned D data; no game data is removed."
+    ],
+    "not_verified": [
+      "Full1861B0 suffix, including post125D60 stores, actual21F9C0 auxiliary texture/raster/residency owner and126F90 two completion/callback boundaries.",
+      "21FEA0 actual producer and reference/residency lifetimes; no arbitraryScene content texture substituted.",
+      "Full source125BA0 fog numeric packing/render-state/camera producer behavior, active fog shading, originalVU/raster parity.",
+      "Native actualFXgroup construction/scheduling and all8factory kinds/24children. Torch predecessor source research is not an implementation.",
+      "Ownership/transformation/whole-function differential admission; source-seeded vectors are not actualentry captures. Full native game/audio/input and one-build acceptance remainOPEN."
+    ],
+    "failed_attempts": [
+      "Firstfocused invocation supplied checkoutroot to GameRecordsMain, which requires originalGAMER module directory; it refusedbyname. Corrected actualprivate-inputroot passed; no fixture/source assertion weakened.",
+      "Firstmatching draft retained GPout-of-range refusals for far globals in6cells. Seconddata-section attribute draft failedcompilation6cells. Small-data-threshold0 allowed6full comparisons, allmismatched44B versusoriginal40B; no compiler identity/matching claim.",
+      "Two prepared shell snippets failedquoting before compilers/reference execution; saved file-based controllers used afterward.",
+      "Raw object/archive equality after the two-comment correction failed because AMD64COFF TimeDateStamp changed. Replacing only that4-byte metadata field recovers both exact prior pinned SHA256 values; executable/data/symbol/relocation bytes are identical, and a .text bit-flip is rejected. Raw-hash failure is preserved and no general normalization/credit rule changed.",
+      "After correcting exactly2misleading210570 comments, rawobject/archive SHA comparison failed; preserved failure. Exact prior hashes were recovered by changing only the4byteAMD64COFFTimeDateStamp in memory. A.text codeflip was rejected. Original12plant receipts remain raw/different; this joins identicalcode, not a matching/admission normalization."
+    ],
+    "contradictions": [
+      "125D60 doesnot freeScene resources or cancel tasks; the historical continuation name denotes a broader diagnostic seam. The actual scalar body now exists separately and is called after181A30; full1861B0 remainsrequired.",
+      "Original4color-related words startat1.0, notzero. Only enable iszero-born; scalarreset explicitlyclearsallfive.",
+      "The fourth source word isnot proven fogdensity/distance; native code preserves its bits without interpreting it.",
+      "Torch source fx(3) islookup, notstart; its size list uses a separate full NativeRetailRandom draw, and itskind26 behavior consumer remainsunproved.",
+      "Historical210570 input-polling/calibration and Xbox26A9C0 role were unproved; complete16B original publishes scene6600B4 to particle500/787BF0. Both aredistinct from material-step64DE94.",
+      "Current12plant locked3893file equality was measured at its completedaudit, before the later2comment-only source correction. Currentbaseline passes correctedsource; exact timestamp-only join connects identicalcode, without claiming rawhash equality."
+    ],
+    "source_support": {
+      "fx_scheduler": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fx-review\\FX_PRODUCTION_SEAM_REVIEW01.json",
+        "bytes": 18724,
+        "sha256": "c0f8394111875bc710ca9b40339f3ab836a9eaafacd2f1db857b11bf7acadcf2"
+      },
+      "torch_predecessor": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fx-torch01\\TORCH_FACTORY50_CONTRACT01.json",
+        "bytes": 28485,
+        "sha256": "61d228e3525892da87c40a438d38892a986cecc7cac2e6b98e43cdf057d785ef"
+      },
+      "misclassified_input_slot": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\input-review\\INPUT_PLACEHOLDER_SOURCE_CONTRACT01.json",
+        "bytes": 32557,
+        "sha256": "6f6f6465e66cd4eaed7da2309810f5aa66160abcd8fe7f6170290abef49a88e5"
+      },
+      "unbuilt_210570_proposal": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\input-review\\proposal01\\PROPOSAL_RECEIPT01.json",
+        "bytes": 3387,
+        "sha256": "5c1f57a23fb835d4a5de97e688f9b134bb179d43958d8092c4655a03d49c58bb"
+      }
+    },
+    "provenance": {
+      "owner_amendments": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+        "bytes": 51309,
+        "sha256": "3d69ea55c089bb0348cc056cbc4c3755d13da98e4774774999621768f999bfd0"
+      },
+      "matching_source_pilot": "Existing AGENTS.md bounded matching-source/native-data pilot; no rule changes.",
+      "arithmetic": "Same retained-AOT policy as3b41f4a3; newresetperformsbit clears only.",
+      "xbox": "No Xbox game-logic algorithm, structure offset or cross-map adopted. This scalar binding uses selectedPS2 game callers; read-only Xbox rendering reference remainsseparate."
+    },
+    "ledger": {
+      "verified_owners": 20,
+      "transformed": 2,
+      "native": 236,
+      "delta": 0
+    },
+    "whole_game_acceptance": "OPEN",
+    "remaining": "Publish this verified component on bothmain; then implement actual210570 publication using its distinct Session fields, without inventing scene-scalar producers/consumers or input polling. Full native-only objective remainsACTIVE andOPEN.",
+    "falsification": {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-falsification02\\RESULT.json",
+      "bytes": 1741,
+      "sha256": "352210c50e6577af5196c1c0ce759784c1431a66db380bd6f3d7c10d807e666e"
+    },
+    "independent_recheck": {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-falsification02\\INDEPENDENT_RECHECK.json",
+      "bytes": 9417,
+      "sha256": "367d97795359ff0d07508d357928525c196d6fee0d5a25c5bec415c59056407c"
+    },
+    "comment_only_code_join": {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\source-comment-correction01\\TIMESTAMP_ONLY_JOIN01.json",
+      "bytes": 1894,
+      "sha256": "673dd3dc1ccaf509f5fbbdbf742d0c2a15feba9fb13eaed754320f6b38184c3a"
+    },
+    "implementation_status": "The actual125D60 five-field scalar reset is implemented after181A30 camera detachment in one persistent nativeSession fog state; originalRGB/auxiliary birth is1.0, enableBSSzero. Five focused clients pass:37477reset checks include1385 retained-AOT constructed rows. All12runtime-source plants,2canonical and2private positives pass; active fog refuses byname beforeGPU submission. Fresh59-target/65-variant baseline,28component clients,headless,negative,fullvalidation,ledger sync and4730protected hashes pass. Source210570 is a separate scene-scalar-to-particle500 publication, not input polling; its source-proved unbuilt replacement is next. Full1861B0/residency/completion,activefog/lighting/VU equivalence,FX32 ownership/scheduling and nativegameplay/admission remainOPEN. Ledger20/2/236 unchanged; component verification grants no admission or credit.",
+    "final_verification": {
+      "baseline": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\baseline-01\\RESULT.json",
+        "bytes": 87801,
+        "sha256": "5403cf8aac6381cf2d7ffdb463301329a99deda32ca76644a61918f8ddc80e2e"
+      },
+      "all_components": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\all-01\\RESULT.json",
+        "bytes": 12573,
+        "sha256": "5b8a3dd8f5d2771dd886ee897fdd2f52a201f64c6ac18eb907914e6880cee665"
+      },
+      "headless": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\headless-01\\RESULT.json",
+        "bytes": 1927,
+        "sha256": "aabca5884b41f5921f10a731aefd73cdd89656abd05f8a3be13128772ec4dac3"
+      },
+      "negative": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\negative-01\\RESULT.json",
+        "bytes": 2096,
+        "sha256": "efc1da870b5bf2550b0a9bd9bc73f2b6253318df4a47000a84673839d269daea"
+      },
+      "validation": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\validation-01\\RESULT.json",
+        "bytes": 4250,
+        "sha256": "b8ae19beb372a0b5308d21d1a3fc2c9f78321197898e6c66559aaff9a387b458"
+      },
+      "prototype_regression": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\prototype-refresh-01\\VERIFICATION.json",
+        "bytes": 130660,
+        "sha256": "c3ddbdbd9ab8fcef71e1cf5de03831acee8cbb6a4e22cf47d9b5aa2fa185c6c6"
+      },
+      "strict12_source_plants": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-falsification02\\RESULT.json",
+        "bytes": 1741,
+        "sha256": "352210c50e6577af5196c1c0ce759784c1431a66db380bd6f3d7c10d807e666e"
+      },
+      "independent_recheck": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-falsification02\\INDEPENDENT_RECHECK.json",
+        "bytes": 9417,
+        "sha256": "367d97795359ff0d07508d357928525c196d6fee0d5a25c5bec415c59056407c"
+      },
+      "timestamp_only_join": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\source-comment-correction01\\TIMESTAMP_ONLY_JOIN01.json",
+        "bytes": 1894,
+        "sha256": "673dd3dc1ccaf509f5fbbdbf742d0c2a15feba9fb13eaed754320f6b38184c3a"
+      },
+      "source_audit": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\final-source-audit01\\AUDIT01.json",
+        "bytes": 6529,
+        "sha256": "05b59926c16c45021ca92cc7586836db212ab291002869c0d137ca1defbd1b12"
+      },
+      "closeout": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\final-gates01\\RESULT.json",
+        "bytes": 3506,
+        "sha256": "60bfe18696e2d78abf75f58234fb2bfdb2b9e31612c8d2eb69439c4b3963e4fc"
+      }
+    },
+    "reference_kind": "1385 independently retained-AOT constructed inputs;0actual-entrycaptures, not original61state whole-function acceptance.",
+    "portable_evidence": {
+      "index": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/scene-reset-fog/INDEX.json",
+      "sha256": "8aa1054c4e51f382556288170fbf1f903809a3750e2b68ef72ad23194f8f2ad5",
+      "authored_text_files": 218,
+      "stored_bytes": 3453104,
+      "scope": "Authored text/receipts only; originalwords/listings/referencevectors/AOTreference/binaries/assets remain private. No admission."
+    }
   }
 }

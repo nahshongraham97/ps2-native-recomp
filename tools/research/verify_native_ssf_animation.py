@@ -107,6 +107,8 @@ def main():
     parser.add_argument("--build-receipt", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--original-volume", type=Path, required=True)
+    parser.add_argument("--reference-vectors", type=Path,
+                        help="Explicit already-pinned D: TSV for the scene-fog target only")
     parser.add_argument("--plant-plan", type=Path, required=True)
     parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
@@ -123,6 +125,11 @@ def main():
     source_pins = checked_pin_map(receipt.get("source_pins"), "source_pins", root)
     artifact_pins = checked_pin_map(receipt.get("artifact_pins"), "artifact_pins")
     locked = source_pins | artifact_pins
+    reference_vectors = None
+    if args.reference_vectors is not None:
+        reference_vectors = d_path(args.reference_vectors)
+        need(reference_vectors.is_file() and str(reference_vectors) in artifact_pins,
+             "explicit reference TSV must exist on D: and join the locked artifact map")
     need(all(str(root / relative) in source_pins for relative in REQUIRED), "runtime/header/fixture source pins required")
     plan = json.loads(args.plant_plan.read_bytes())
     need(isinstance(plan, dict) and plan.get("schema") == PLAN_SCHEMA, "inspected explicit plant-plan schema")
@@ -142,6 +149,8 @@ def main():
                  ("target", "ready_marker", "positive_assertion")), "exact target and output markers")
         need(re.fullmatch(r"test_[A-Za-z0-9_]+", family["target"]), "bounded component target only")
         allowed = {
+            "test_native_retail_scene_fog_reset": ("tests/test_retail_scene_fog_reset.cpp", [["{original_volume}", "{reference_vectors}"]]),
+            "test_native_retail_first_scene_pipeline": ("tests/test_retail_first_scene_pipeline.cpp", [["{output}"]]),
             "test_native_retail_ssf_animation": ("tests/test_retail_ssf_animation.cpp", [["{original_volume}"], ["{original_volume}", "--unit-only"]]),
             "test_native_retail_ssf_native_geometry": ("tests/test_retail_ssf_native_geometry.cpp", [["{original_volume}", "{output}"], ["{original_volume}", "{output}", "--combined-only"], ["{original_volume}", "{output}", "--armory-lit-only"]]),
             "test_native_retail_mka_interpolation": ("tests/test_retail_mka_interpolation.cpp", [[]]),
@@ -172,6 +181,8 @@ def main():
                 ("SSF_ARMORY_LIT_GPU_READY", "SSF_ARMORY_LIT_GPU_PASS"),
             }, "only inspected Armory lighting readiness/positive marker tuples")
         if family["target"] in {
+                "test_native_retail_scene_fog_reset",
+                "test_native_retail_first_scene_pipeline",
                 "test_native_retail_scene_lighting",
                 "test_native_retail_source_raster",
                 "test_native_retail_light_producers_gpu",
@@ -189,6 +200,8 @@ def main():
                 'test_native_retail_armory_rocks_emitter',
                 'test_native_retail_armory_background_topology'}:
             expected_markers = {
+                "test_native_retail_scene_fog_reset": ("READY_SCENE_FOG_RESET", "PASS scene fog reset"),
+                "test_native_retail_first_scene_pipeline": ("NATIVE_SCENE_FOG_GUARD_GPU_READY", "PASS: test_retail_first_scene_pipeline (headless, fail-closed, PS2 unswizzle, live GPU + teardown)"),
                 "test_native_retail_scene_lighting": ("NATIVE_LIGHTING_ASSET_INPUT_READY", "PASS_NATIVE_SCENE_LIGHTING"),
                 "test_native_retail_source_raster": ("SOURCE_RASTER_VECTOR_READY", "native_factory_vectors"),
                 "test_native_retail_light_producers_gpu": ("SOURCE_LIGHT_PRODUCER_INPUT_READY", "PASS_NATIVE_RETAIL_LIGHT_PRODUCERS_GPU"),
@@ -211,6 +224,9 @@ def main():
         fixture_text = fixture.read_text(encoding="utf-8")
         need(family["ready_marker"] in fixture_text and family["positive_assertion"] in fixture_text,
              "positive/readiness markers present in original immutable fixture")
+    need((reference_vectors is not None) == any(
+             family["target"] == "test_native_retail_scene_fog_reset" for family in families.values()),
+         "reference_vectors is required only by the exact inspected scene-fog target/argv tuple")
     for plant in plants:
         need(isinstance(plant, dict), "typed source plant")
         name = plant["name"]
@@ -340,7 +356,8 @@ def main():
     save(out / "PLAN.json", {"schema": SCHEMA, "build_receipt": pin(args.build_receipt), "plant_plan": pin(args.plant_plan),
          "source_pins": before, "families": families, "plants": plants, "oracle_runs": 0, "native_credit_added": 0,
          "authentic_retail_binding": plan.get("authentic_retail_binding", "OPEN"),
-         "fixture_mutations": 0, "build_dir": str(binary), "source_root": str(root), "sequential_compilers": True})
+         "fixture_mutations": 0, "build_dir": str(binary), "source_root": str(root), "sequential_compilers": True,
+         "reference_vectors": pin(reference_vectors) if reference_vectors is not None else None})
     if args.preflight_only:
         save(out / "RESULT.json", {"schema": SCHEMA, "status": "PREFLIGHT_ONLY_NO_COMPILE_OR_TEST", "commands": commands})
         print("PREFLIGHT_ONLY_NO_COMPILE_OR_TEST")
@@ -434,6 +451,10 @@ def main():
         run = None
         if built:
             substitutions = {"original_volume": str(original_volume), "output": str(directory / "fixtures")}
+            if reference_vectors is not None:
+                need(sha(reference_vectors) == artifact_pins[str(reference_vectors)],
+                     "locked original reference TSV unchanged before fixture execution")
+                substitutions["reference_vectors"] = str(reference_vectors)
             run = command([exe, *[argument.format(**substitutions) for argument in family["argv"]]],
                           directory / "run.log", out / "cwd")
         artifacts_postrun = [pin(path) for path in paths]

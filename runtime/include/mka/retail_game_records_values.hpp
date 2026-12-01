@@ -4,6 +4,15 @@
 #include "mka/retail_profile_preferences.hpp"
 
 namespace mka::retail {
+//125BA0 consumes the three color components and the enable word. The fourth
+// serialized word is preserved by273E70/273FA0; its interpretation is unbound.
+// File-backed59B560..56C are all1.0 at birth, while64DEB8 is loader-zero BSS.
+// These are native values, not offsets into a retained address space.
+struct RetailSceneFogState {
+    float red{1.0f}, green{1.0f}, blue{1.0f};
+    std::uint32_t auxiliary_word{0x3f800000u};
+    std::uint32_t enabled_word{};
+};
 // Source-proven persistent words outside the 185EE0 reset block. Names carry
 // provenance, not inferred gameplay meaning or a guest-memory access API.
 struct RetailGameRecordsValues {
@@ -27,5 +36,6 @@ struct RetailGameRecordsValues {
     std::uint32_t word_64e00c{}, word_64e008{}, word_64e004{};
     std::uint32_t word_64dfec{}, word_64dfe8{};
     std::uint32_t word_64e180{};
+    RetailSceneFogState scene_fog;
 };
 } // namespace mka::retail
