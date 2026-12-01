@@ -1,0 +1,27 @@
+{
+  "name": "test_native_retail_renderer_core",
+  "argv": [
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_core.exe",
+    "research/runs/parallel-renderer-engine-init-20261122"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "seconds": 0.10394180000002962,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_core.exe",
+    "sha256": "2cd14373c02debe30781c7a998f7831ec3a6796bc948a962aa53540ddce4d2f8",
+    "bytes": 3360768
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_retail_renderer_core.stdout.log",
+    "sha256": "7d64e1cf5d24d6ffb751ec174c7fd8e67a19623b31c40eac955eaff032f705ec",
+    "bytes": 121
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_retail_renderer_core.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "status": "PASS"
+}

@@ -17,9 +17,12 @@ unsigned calls{};
 int effect{};
 bool expected_fifty{};
 void factors(const NativeRetailMainState& main,bool fifty) {
-    check(std::bit_cast<std::uint32_t>(main.timing_factors[0])==(fifty?0x3f8c378cu:0x3f800000u),"122B4C root bits");
-    check(std::bit_cast<std::uint32_t>(main.timing_factors[1])==(fifty?0x3f555555u:0x3f800000u),"122B38 inverse bits");
-    check(std::bit_cast<std::uint32_t>(main.timing_factors[2])==(fifty?0x3f99999au:0x3f800000u),"122B40 scale bits");
+    RetailGameSessionFailure sf; mka::game::MaterialMaintenanceFailure mf;
+    auto step=main.startup.game_session->game_step(sf);
+    const auto values=step?step->snapshot(mf):std::nullopt;
+    check(values&&values->companion_b.bits==(fifty?0x3f8c378cu:0x3f800000u),"122B4C root bits");
+    check(values&&values->companion_a.bits==(fifty?0x3f555555u:0x3f800000u),"122B38 inverse bits");
+    check(values&&values->material.value.bits==(fifty?0x3f99999au:0x3f800000u),"122B40 scale bits");
 }
 }
 namespace mka::retail::scene_bootstrap_required {
@@ -68,6 +71,15 @@ int main(int argc,char** argv) { try {
     catch(const detail::NativeMainReentry& r) {transfer=r.owner==&main&&r.value==7;}
     check(transfer&&calls==5&&values->word_64e2a0==1,"actual native Main reentry propagates");
     effect=0;check(main_binding::initialize_retail_post_scene_timing(main,f)&&calls==6,"reentry does not poison next source entry");
+    const auto retained_step=session->game_step(sf);
+    mka::game::MaterialMaintenanceFailure mf;
+    check(retained_step&&session->clear_game_step_from_17a9a0(sf),"actual Session step-only zero producer");
+    const auto stopped=retained_step->snapshot(mf);
+    check(stopped&&stopped->material.value.bits==0&&stopped->companion_a.bits==0x3f555555&&stopped->companion_b.bits==0x3f8c378c,
+        "step-only zero is immediately observed through retained shared owner and preserves companions");
+    check(main_binding::refresh_retail_timing_factors_122ad0(main,f)&&session->game_step(sf)==retained_step,
+        "Main refresh updates the same Session owner, not a replacement or copied clock");
+    factors(main,true);
     startup.game_session.reset();values->word_64e2a0=77;
     check(!main_binding::initialize_retail_post_scene_timing(main,f)&&calls==6&&values->word_64e2a0==77,"missing Session no store/call");
     startup.game_session=session;

@@ -1,0 +1,386 @@
+{
+  "schema": "mkar.armory.random-float-adapters.source.v1",
+  "status": "SOURCE_MAPPING_PROVEN_BINARY32_ADAPTER_BINDING_OPEN",
+  "word_joins": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\WORD_JOINS.json",
+    "bytes": 13605,
+    "sha256": "9f7a3536e15dfd90a92c44db7d0bef820764febd7e233b8836878d131b9bc1a2"
+  },
+  "existing_rocks_boundary": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ROCKS_BOUNDARY_CONTRACT.json",
+    "bytes": 16416,
+    "sha256": "1ca79463ccccb3550694b536faf6d880000cc1735941bdf487979cd3413e5fc2"
+  },
+  "source_ABI": {
+    "adapters": "185B70 and185BE0 take amplitude in f12 and return scalar float in f0. Each calls26D4A0 once; next returns the random word in v0. Save/restore f20/f21 and return delay slots are included in original bodies.",
+    "low_bits": "ANDI v1,v0,FFFF zero-extends the low16 bits to0..65535 before MTC1/CVT.S.W. This signed conversion is exact throughout that range because all integers fit binary32 exactly.",
+    "denominator_bits": "477FFF00",
+    "denominator_value": 65535,
+    "amplitude_sign": "185B70 subtracts ORIGINAL signed f12, not ABS(f12). Negative amplitudes are not symmetric around zero."
+  },
+  "graphs": {
+    "adapter185B70": [
+      {
+        "pc": "185B88",
+        "operation": "twice=MUL(binary32bits40000000,originalAmplitude)"
+      },
+      {
+        "pc": "185B90/94",
+        "operation": "One next draw; delay-slot range=ABS(twice)."
+      },
+      {
+        "pc": "185B98..BA8",
+        "operation": "u=CVT.S.W(nextWord & FFFF)"
+      },
+      {
+        "pc": "185BB0",
+        "operation": "product=MUL(range,u)"
+      },
+      {
+        "pc": "185BBC",
+        "operation": "quotient=DIV(product,binary32bits477FFF00)"
+      },
+      {
+        "pc": "185BC0",
+        "operation": "result=SUB(quotient,originalAmplitude)"
+      }
+    ],
+    "adapter185BE0": [
+      {
+        "pc": "185BEC/BF0",
+        "operation": "One next draw; delay-slot range=ABS(originalAmplitude)."
+      },
+      {
+        "pc": "185BF4..5C04",
+        "operation": "u=CVT.S.W(nextWord & FFFF)"
+      },
+      {
+        "pc": "185C0C",
+        "operation": "product=MUL(range,u)"
+      },
+      {
+        "pc": "185C18",
+        "operation": "result=DIV(product,binary32bits477FFF00)"
+      }
+    ]
+  },
+  "draws": {
+    "per_adapter_call": 1,
+    "zero_amplitude_still_consumes": true,
+    "no_rejection_sampling": true,
+    "no_local_seed": true,
+    "high16_discarded": true,
+    "shared_native_service": "Use the Session-owned NativeRetailRandom.next once in original call order. Do not create a private generator, reseed, substitute low16_range, use uniform_real_distribution, divide by65536, or clamp/retry."
+  },
+  "nominal_ranges": {
+    "adapter185BE0": "Real-number graph: [0,abs(a)] over u16=0..65535.",
+    "adapter185B70_nonnegative_a": "Real-number graph: [-a,a].",
+    "adapter185B70_negative_a": "For a=-A<0: [A,3A], not[-A,A].",
+    "endpoints": "Input samples include u16=0 and65535; source has no upper-end exclusion or output clamp. Do not claim exact rounded endpoint bits for arbitrary amplitude from this real-number range.",
+    "timer": "The caller computes low+ABS(high-low)*u/65535. It does not sort or swap low/high when high<low."
+  },
+  "numeric_contract": {
+    "exact": "The raw RNG word, ANDI result, signed integer-to-float conversion and constant65535 are proved exactly.",
+    "ordered": "Keep MUL, DIV and final SUB as distinct source operations. Multiplying by reciprocal, normalizing u first, reassociation, host FMA and abs(a) subtraction are not proved equivalent.",
+    "finite_domain": "For an initial bounded numeric provider, zero or normal amplitudes with 2^-100<=abs(a)<=2^100 avoid nonzero intermediate under/overflow in these graphs; callers have small positive literal amplitudes except the live timer difference. This is an analysis domain, not an implementation admission.",
+    "unbound": "Exact EE MUL/DIV/SUB rounding, sign-zero behavior and exceptional/subnormal/clamped paths are not established by the existing integer RNG component. They require an explicit typed numeric policy and independent adapter comparisons before native source-equivalence claims."
+  },
+  "caller_sites": [
+    {
+      "function": "00292090",
+      "pc": "00292148",
+      "target": "00185B70",
+      "amplitude": "3F19999A",
+      "use": "emission X displacement",
+      "delay_slot": "_nop",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292090",
+      "pc": "00292164",
+      "target": "00185B70",
+      "amplitude": "3F19999A",
+      "use": "emission Z displacement before constant addition",
+      "delay_slot": "_swc1 f0,0x80(sp)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292090",
+      "pc": "002921CC",
+      "target": "00185B70",
+      "amplitude": "41200000",
+      "use": "spin X",
+      "delay_slot": "_sw zero,0x2c(s0)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292090",
+      "pc": "002921DC",
+      "target": "00185B70",
+      "amplitude": "41200000",
+      "use": "spin Y",
+      "delay_slot": "_swc1 f0,0x20(s0)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292090",
+      "pc": "002921EC",
+      "target": "00185B70",
+      "amplitude": "41200000",
+      "use": "spin Z",
+      "delay_slot": "_swc1 f0,0x24(s0)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292090",
+      "pc": "002921FC",
+      "target": "00185BE0",
+      "amplitude": "40840000",
+      "use": "scale before addition1.875",
+      "delay_slot": "_swc1 f0,0x28(s0)",
+      "call_word_sha256": "e0e10ca08874c9f4ea4709436afbd46cda5f6122cc89740f7876e555e94abaab"
+    },
+    {
+      "function": "00292090",
+      "pc": "00292254",
+      "target": "00185BE0",
+      "amplitude": "LIVE:SUB(data+34,data+30)",
+      "use": "next timer before additiondata+30",
+      "delay_slot": "_sub.S f12,f1,f0",
+      "call_word_sha256": "e0e10ca08874c9f4ea4709436afbd46cda5f6122cc89740f7876e555e94abaab"
+    },
+    {
+      "function": "002923e0",
+      "pc": "002924E8",
+      "target": "00185BE0",
+      "amplitude": "3E4CCCCD",
+      "use": "impact owner field+34 addition",
+      "delay_slot": "_sb v1,0x8(s0)",
+      "call_word_sha256": "e0e10ca08874c9f4ea4709436afbd46cda5f6122cc89740f7876e555e94abaab"
+    },
+    {
+      "function": "00292620",
+      "pc": "0029269C",
+      "target": "00185B70",
+      "amplitude": "3F000000",
+      "use": "fragment X displacement",
+      "delay_slot": "_swc1 f0,0x78(sp)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292620",
+      "pc": "002926DC",
+      "target": "00185B70",
+      "amplitude": "3D4CCCCD",
+      "use": "fragment component+8",
+      "delay_slot": "_sw zero,0x0(s2)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292620",
+      "pc": "002926F0",
+      "target": "00185BE0",
+      "amplitude": "3DCCCCCD",
+      "use": "fragment component+C before addition0.1",
+      "delay_slot": "_swc1 f0,0x8(s2)",
+      "call_word_sha256": "e0e10ca08874c9f4ea4709436afbd46cda5f6122cc89740f7876e555e94abaab"
+    },
+    {
+      "function": "00292620",
+      "pc": "0029270C",
+      "target": "00185BE0",
+      "amplitude": "3DCCCCCD",
+      "use": "fragment component+10 before addition0.15",
+      "delay_slot": "_swc1 f0,0xc(s2)",
+      "call_word_sha256": "e0e10ca08874c9f4ea4709436afbd46cda5f6122cc89740f7876e555e94abaab"
+    },
+    {
+      "function": "00292620",
+      "pc": "0029273C",
+      "target": "00185B70",
+      "amplitude": "41A00000",
+      "use": "fragment spin X",
+      "delay_slot": "_sw zero,0x2c(s2)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292620",
+      "pc": "0029274C",
+      "target": "00185B70",
+      "amplitude": "41A00000",
+      "use": "fragment spin Y",
+      "delay_slot": "_swc1 f0,0x20(s2)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292620",
+      "pc": "0029275C",
+      "target": "00185B70",
+      "amplitude": "41A00000",
+      "use": "fragment spin Z",
+      "delay_slot": "_swc1 f0,0x24(s2)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "00292620",
+      "pc": "0029276C",
+      "target": "00185BE0",
+      "amplitude": "40400000",
+      "use": "fragment scale before addition1",
+      "delay_slot": "_swc1 f0,0x28(s2)",
+      "call_word_sha256": "e0e10ca08874c9f4ea4709436afbd46cda5f6122cc89740f7876e555e94abaab"
+    },
+    {
+      "function": "002927d0",
+      "pc": "002929A8",
+      "target": "00185B70",
+      "amplitude": "41700000",
+      "use": "bounce spin X",
+      "delay_slot": "_nop",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "002927d0",
+      "pc": "002929C0",
+      "target": "00185B70",
+      "amplitude": "41700000",
+      "use": "bounce spin Y",
+      "delay_slot": "_nop",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "002927d0",
+      "pc": "002929D0",
+      "target": "00185B70",
+      "amplitude": "41700000",
+      "use": "bounce spin Z",
+      "delay_slot": "_swc1 f0,0x0(s6)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "002927d0",
+      "pc": "002929EC",
+      "target": "00185B70",
+      "amplitude": "3ECCCCCD",
+      "use": "bounce horizontal component before count multiplication/div3",
+      "delay_slot": "_swc1 f0,0x0(s4)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    },
+    {
+      "function": "002927d0",
+      "pc": "00292A1C",
+      "target": "00185B70",
+      "amplitude": "3E4CCCCD",
+      "use": "bounce other component before count multiplication/div3",
+      "delay_slot": "_swc1 f0,0x0(s7)",
+      "call_word_sha256": "36a4711d531d5153dbb78948d19b26f803a4fa35eea2a5f32b140498a7528f6c"
+    }
+  ],
+  "conditional_direct_draw_counts": [
+    {
+      "function": "292090",
+      "condition": "New emission allowed: data+44==0, timer<=0, selected pool has space.",
+      "count": 7,
+      "note": "2displacements,3spins,1scale,1timer; suppressed/full/not-due skips these7 but existing objects still update."
+    },
+    {
+      "function": "292620",
+      "condition": "For each fragment actually admitted before capacity check returns.",
+      "count": 8,
+      "note": "Zero requested count or no room consumes no direct adapter draws; no forced fixed8*n beyond actual admissions."
+    },
+    {
+      "function": "2927D0",
+      "condition": "Floor-hit branch and decremented bounce counter remains>=1.",
+      "count": 5,
+      "note": "3spins plus2velocity components; exhausted/no-hit branch has0direct adapter calls."
+    },
+    {
+      "function": "2923E0",
+      "condition": "Below removal height and caller arg a2!=0.",
+      "count": 1,
+      "note": "Then invokes292620(request7), contributing8 per admitted fragment; extra FX callees are not proved RNG-free. a2==0 skips impact random/fragment creation."
+    }
+  ],
+  "composition_with_native": {
+    "service_source": [
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_random.hpp",
+        "bytes": 1280,
+        "sha256": "1c654a7d2703a69e9fa9073c44c9d5a8849b2680b415029553158b95cf79c014"
+      },
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_random.cpp",
+        "bytes": 2968,
+        "sha256": "8640389a7403d7c7425b43b730dfabf15805e9934864d466f66ecec38df2379b"
+      }
+    ],
+    "historical_reference": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\INDEPENDENT_NATIVE_REVIEW.json",
+      "bytes": 4947,
+      "sha256": "2180b3a6da306bc3734a9ce2599cd59a6ecc46f6dd9b3635a1209ed40e2d8e33"
+    },
+    "current_source_and_fixture_pins_rechecked": [
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_random.hpp",
+        "bytes": 1280,
+        "sha256": "1c654a7d2703a69e9fa9073c44c9d5a8849b2680b415029553158b95cf79c014"
+      },
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_random.cpp",
+        "bytes": 2968,
+        "sha256": "8640389a7403d7c7425b43b730dfabf15805e9934864d466f66ecec38df2379b"
+      },
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_random.cpp",
+        "bytes": 5876,
+        "sha256": "94c6f71a4f5ead988deaef7a0bb5ac8aa5fee8a3b266d45b3721d0017c58d61a"
+      },
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\reference-01\\reference-vectors.tsv",
+        "bytes": 525881,
+        "sha256": "4077398fe5d5a4917c97c58c4204f31f4a8a1579a44d25aa4be8a26aed951f94"
+      }
+    ],
+    "historical_scope": "Existing20252 original-AOT CPP/native integer RNG operations, including16202NEXT,4025RANGE16,25SEED. No new run and no floating-adapter comparison is implied.",
+    "failure": "Native next is thread-affine and returns an optional word. Wrong-thread refusal does not advance its state. Production composition needs a validated total numeric mapping for admitted inputs; no random fallback or silent resampling on failure."
+  },
+  "matching_review": {
+    "existing_private_evidence": [
+      {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\light-matching01\\MATCHING_SUMMARY.json",
+        "bytes": 8394,
+        "sha256": "65fc8f0ea7b980a4dc96f1ec3b0e2a959a72815a82de0d419198bdc6724fa7da"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-material-light-20261130\\matching\\matrix-01\\RESULT.json",
+        "bytes": 17176,
+        "sha256": "420a946c44fee6d85e564c1356a9d0df296628e34e7f12057c0b4b3e4e5d1edb"
+      }
+    ],
+    "finding": "Existing bounded CodeWarrior light-helper matrices were inspected before new source work; their results do not apply to these two adapters. No adapter byte-match evidence or new compiler run is claimed."
+  },
+  "expectations": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\UNROUNDED_EXPECTATIONS.json",
+    "bytes": 6736,
+    "sha256": "307e05aab234835e57afe982c85fc71ad281f05de014cad01778d1ab2a7b13c5"
+  },
+  "retained_failed_hypotheses": [
+    "Symmetric-adapter naming is conditional on nonnegative amplitude; negative-a graph is offset positive.",
+    "Native low16_range uses integer product >>16 and truncated limit; it is not this float divisor65535 graph.",
+    "Rounded endpoints cannot be inferred by rewriting the graph as abs(a)*(u/65535) or by clamping."
+  ],
+  "limits": [
+    "Eight original bodies only; no expansion into generic FX RNG call closure.",
+    "Direct caller counts do not prove the full callback has no other RNG consumption in unexamined callees.",
+    "Actual Session seed chronology, shared callers, source timebase/task cadence, FX geometry and complete ARMORY_ROCKS integration remain separately bound.",
+    "No compiler/build/game/oracle execution, no runtime implementation, no native credit."
+  ],
+  "original_runs": 0,
+  "builds": 0,
+  "source_execution_comparisons": 0,
+  "native_adapter_comparisons": 0,
+  "canonical_edits": 0,
+  "native_credit": 0,
+  "live_process_handles": []
+}

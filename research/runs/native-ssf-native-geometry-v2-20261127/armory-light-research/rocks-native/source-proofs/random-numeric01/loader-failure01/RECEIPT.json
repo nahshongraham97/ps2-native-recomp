@@ -1,0 +1,10 @@
+{
+  "status": "RETAINED_LOADER_FAILURE_BEFORE_MAIN",
+  "exit_code": 3221225781,
+  "windows_status": "0xC0000135",
+  "reason": "Compiler runtime DLL path missing from child PATH; no numerical comparisons executed.",
+  "binary_sha256": "f9cf44b63ab96d5dea06677fdef6674da077ff6a0f5ef5ef9468e386ac52c087",
+  "compile_exit": 0,
+  "correction": "Rerun identical binary; prepend compiler/bin in per-process PATH only.",
+  "source_controller_sha256": "8392d15030626628189e4c12754787765ed010baf21338882f1e32fea71267f9"
+}

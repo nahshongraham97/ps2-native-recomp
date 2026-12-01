@@ -146,7 +146,8 @@ struct NativeRetailMainState {
     std::uint32_t sound_auxiliary_word{}; // only the12D7E0 clear is established
     bool game_sound_state_prepared{};
 
-    std::array<float, 3> timing_factors{};
+    // Source step/root/inverse live in startup.game_session->game_step().
+    // Main does not maintain a separately refreshed factor array.
     float milliseconds_per_frame{};
     std::optional<RetailLogicalViewport> logical_viewport;
     std::uint32_t iteration{}, ordinary_iteration{}, reentry_value{};

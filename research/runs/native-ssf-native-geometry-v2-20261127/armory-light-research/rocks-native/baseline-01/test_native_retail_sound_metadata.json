@@ -1,0 +1,28 @@
+{
+  "name": "test_native_retail_sound_metadata",
+  "argv": [
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_sound_metadata.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-sound-metadata-resolver-20261122\\expected-metadata.tsv"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "seconds": 0.13471579999895766,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_sound_metadata.exe",
+    "sha256": "b325c7c3c36105617f5d834c55227168223da0827139c6d0d98a3b6c88cbaf32",
+    "bytes": 3069440
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_retail_sound_metadata.stdout.log",
+    "sha256": "02d31cfaf5d0678946a14dc4547c6fce9b58ed3b7fae001dfd348525194ea0f2",
+    "bytes": 150
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_retail_sound_metadata.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "status": "PASS"
+}

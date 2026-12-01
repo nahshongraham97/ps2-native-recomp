@@ -1,0 +1,101 @@
+{
+  "status": "EXISTING_NATIVE_API_REFERENCE_NOT_ADMISSION",
+  "items": [
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main.hpp",
+        "bytes": 17147,
+        "sha256": "f2e501f44d54035acb8ac693279769cfcb7131ecd5c8afe3f0c0d808e05a770c"
+      },
+      "reusable_boundary_and_limit": "NativeRetailMainState.timing_factors[2] is existing normal source step; milliseconds_per_frame is a distinct field."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_bootstrap_prefix.cpp",
+        "bytes": 2385,
+        "sha256": "77312724445470653355b756f12ff42e5c208015b7a6c9101e2f4aaf86a450f8"
+      },
+      "reusable_boundary_and_limit": "refresh_retail_timing_factors_122ad0 implements normal factor refresh in root,inverse,scale array order; later manual setter/zero ingress is not supplied here."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\material_maintenance.hpp",
+        "bytes": 10879,
+        "sha256": "20344e2580bf274c4e846bc9c37f1f6ec9cbaaef0cb6058544750a91db329988"
+      },
+      "reusable_boundary_and_limit": "NativeMaterialGameStep exposes source-selected normal refresh/snapshot only; does not expose full122B90/17A9A0 mutable scalar state."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\material_maintenance.cpp",
+        "bytes": 23534,
+        "sha256": "6718cf5c5c7739b1c7817284fdb1298e01c3f966cf1dfebaf876ea0dd99e9502"
+      },
+      "reusable_boundary_and_limit": "Normal factor literal producer; do not invent two independently refreshed live clocks."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_domain.hpp",
+        "bytes": 4356,
+        "sha256": "b83eef67d58434210a2f9d63c4891cae465e70c658990962273aa5b5b59f09e4"
+      },
+      "reusable_boundary_and_limit": "Native task-domain and live control/root gate surface already exist."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_domain.cpp",
+        "bytes": 8803,
+        "sha256": "bed23b2c134c8863b19872507b7a41edd76d6d2425ca4480a5d93f4d0fcb24c0"
+      },
+      "reusable_boundary_and_limit": "Current domain first-root zero-flag dispatch and source session controls; A010 required-data producer remains separate."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_registry.hpp",
+        "bytes": 10627,
+        "sha256": "dcad4b5de667d2ca00b3a505536b3da24fccd04f3096bbf6bac18a7d74bad51a"
+      },
+      "reusable_boundary_and_limit": "Existing real body/observed E8/EC identity/lifetime publication and ordered registry."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_registry.cpp",
+        "bytes": 33752,
+        "sha256": "78ad6077984f365ac76afc28cdd6e96e803dd0a7df78291986704bba994eca70"
+      },
+      "reusable_boundary_and_limit": "Only admitted zero-flag source branches. Captures next before callout; original live12E670 reads next after callout. No automatic correspondence for effectfulA010."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_execution.hpp",
+        "bytes": 2585,
+        "sha256": "5253c0a7bc56ea382e0a3e804c829dee1248b7354f9acf14462246e49c0a0264"
+      },
+      "reusable_boundary_and_limit": "Existing explicit returned/yield/wait native continuation boundary, no VM."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_execution.cpp",
+        "bytes": 11012,
+        "sha256": "19e9ac8d2b9540dd5f26b833c92a9880356f5448e087b4626961cde6745be5b4"
+      },
+      "reusable_boundary_and_limit": "Existing plain/retained finite callback return/cleanup logic. Source readiness is separate; A010 runtime binding not created."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_dispatch_main.cpp",
+        "bytes": 1481,
+        "sha256": "908eafb9245e9cf1d52c908b242815c3ff946349dccc263b5bb05d3ae34e0e12"
+      },
+      "reusable_boundary_and_limit": "Current first-root zero-flag-only caller explicitly refuses unsupported producers; no complete A010 source-bearing data/cadence admission."
+    },
+    {
+      "file": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_main_frame_gates.cpp",
+        "bytes": 3090,
+        "sha256": "12450f18c4fe1ddaff417c72f22c4f7400afcebf1bf004b16f23399ba5257b8c"
+      },
+      "reusable_boundary_and_limit": "Live task-dispatch inhibition via Session controls/root wait; factor0 is distinct from those gates."
+    }
+  ]
+}

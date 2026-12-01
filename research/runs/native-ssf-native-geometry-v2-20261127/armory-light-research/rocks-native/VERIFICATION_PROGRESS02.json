@@ -1,0 +1,83 @@
+[
+  {
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\run_validation02.py"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\validation-driver02.log",
+    "seconds": 58.42999239999335,
+    "executable_sha256_before": "d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd",
+    "executable_sha256_after": "d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd"
+  },
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+      "--build",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build",
+      "--target",
+      "test_native_retail_scene_lighting",
+      "test_native_retail_source_raster",
+      "test_native_retail_light_producers_gpu",
+      "test_native_retail_directional_light_frame",
+      "test_native_retail_renderer_world",
+      "--parallel",
+      "4"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression-build01.log",
+    "seconds": 3.083245799993165,
+    "executable_sha256_before": "84935c0b7cb09c140de0d3b042d4e93e5fac4e6371e75bf28eae3d841f79dfb3",
+    "executable_sha256_after": "84935c0b7cb09c140de0d3b042d4e93e5fac4e6371e75bf28eae3d841f79dfb3"
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_light_producers_gpu.exe",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01.log",
+    "seconds": 0.4246922000020277,
+    "executable_sha256_before": "e2353392cf0d9812bf463085b55d73b0b1c43caf729ca0aed2d13a2f8320fb8f",
+    "executable_sha256_after": "e2353392cf0d9812bf463085b55d73b0b1c43caf729ca0aed2d13a2f8320fb8f"
+  },
+  {
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\collect_dependency_receipt01.py"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\dependency-receipt-driver01.log",
+    "seconds": 50.79760800000804,
+    "executable_sha256_before": "d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd",
+    "executable_sha256_after": "d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd"
+  },
+  {
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\verify_native_ssf_animation.py",
+      "--source-root",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "--build-dir",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build",
+      "--build-receipt",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\dependency-build-01\\BUILD.json",
+      "--original-volume",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01",
+      "--plant-plan",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\SOURCE_PLANTS41.json",
+      "--output",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\falsifier-preflight01",
+      "--preflight-only"
+    ],
+    "exit_code": 1,
+    "log": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\falsifier-preflight-driver01.log",
+    "seconds": 3.516633899998851,
+    "executable_sha256_before": "d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd",
+    "executable_sha256_after": "d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd"
+  }
+]

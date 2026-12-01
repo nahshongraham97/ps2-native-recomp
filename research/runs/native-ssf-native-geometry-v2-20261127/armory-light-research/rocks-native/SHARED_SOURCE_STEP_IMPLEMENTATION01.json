@@ -1,0 +1,55 @@
+{
+  "status": "IMPLEMENTED_UNBUILT_SHARED_SESSION_SOURCE_STEP",
+  "files": [
+    {
+      "path": "runtime/include/mka/material_maintenance.hpp",
+      "sha256": "ab1f5269e26a4c2a6e672e9e7cdad9a49fa19edea77e938786d4e3f9b4811b80"
+    },
+    {
+      "path": "runtime/src/native/material_maintenance.cpp",
+      "sha256": "78677327dc1a71abb8e15853f78bf9bb04ef64b4d4ca80458f944b5bccc4db07"
+    },
+    {
+      "path": "runtime/include/mka/retail_game_session.hpp",
+      "sha256": "c1fcdaa1f83601b3256897c68842630d392c65483fd32ee784b8d4d7d20f0a6c"
+    },
+    {
+      "path": "runtime/src/native/retail_game_session.cpp",
+      "sha256": "a17a4e3d00133925801ef2f7b94f51d966f30be642eb2e32a3d9210cc512b202"
+    },
+    {
+      "path": "runtime/include/mka/retail_main.hpp",
+      "sha256": "2a14c4f37b7865a29cff416af0122ef3f2adbc19ea762a9caaee7e5be6d41a0a"
+    },
+    {
+      "path": "runtime/src/native/retail_scene_bootstrap_prefix.cpp",
+      "sha256": "60a68faac9a12c856a99b06e9c79f9c87c57638f8636b0ff518d276a59ba0029"
+    },
+    {
+      "path": "tests/test_retail_scene_bootstrap_prefix.cpp",
+      "sha256": "178aecf3eb8f0cdaedeb8bd2dc5821e815e0f92e271fa32e07b5f8762e0613b8"
+    },
+    {
+      "path": "tests/test_retail_main_settings.cpp",
+      "sha256": "43a1c8a742db36ea0729fbbd666fef60b5159b5be61198a1d47c2f4c8dfb35ec"
+    },
+    {
+      "path": "cmake/native_game.cmake",
+      "sha256": "6163a0197274eaedbc926aefc19e67da218ffe10092d2948ac1106b3b5a1ce81"
+    }
+  ],
+  "source_contract": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\CLOCK_AND_A010_SOURCE_CONTRACT.json",
+  "changes": [
+    "One lazy Session-owned NativeMaterialGameStep; Main normal refresh uses same owner, no duplicate authoritative factor array.",
+    "Normal literal tuple reuse;17A9A0 step-only zero;122B90 signed-zero branch distinct companion tuple/returned input only.",
+    "No snapshot-time/per-loop refresh; positive/nonzero122B90 numeric policy remains a named refusal.",
+    "Actual source18... call sites still require integration; no whole-function/gameplay/credit admission."
+  ],
+  "intentional_divergences": [
+    "Uninitialized/mid-publication/foreign-thread states refuse; object/control-block allocation failure publishes nothing.",
+    "Nonzero manual setter is an explicit unbound branch, refusing before any write; this is not whole122B90 implementation."
+  ],
+  "oracle_runs": 0,
+  "builds": 0,
+  "ledger_delta": 0
+}

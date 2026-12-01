@@ -1,0 +1,194 @@
+{
+  "utc": "2026-11-30T23:14:36.148228+00:00",
+  "status": "SOURCE_BOUND_SINGLE_GAME_STEP_OWNER_RECOMMENDATION_NATIVE_INGRESS_AND_NUMERICS_BOUNDED",
+  "server_receipt": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\SERVER_STATUS01.json",
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\material_maintenance.hpp",
+      "bytes": 10879,
+      "sha256": "20344e2580bf274c4e846bc9c37f1f6ec9cbaaef0cb6058544750a91db329988"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\material_maintenance.cpp",
+      "bytes": 23534,
+      "sha256": "6718cf5c5c7739b1c7817284fdb1298e01c3f966cf1dfebaf876ea0dd99e9502"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\material_translation.hpp",
+      "bytes": 1411,
+      "sha256": "aa02ed26a30c9f341ccca9c6bd08e4a4c6d6ef11386386c34545f2991de4cf1c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main.hpp",
+      "bytes": 17147,
+      "sha256": "f2e501f44d54035acb8ac693279769cfcb7131ecd5c8afe3f0c0d808e05a770c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_bootstrap_prefix.cpp",
+      "bytes": 2385,
+      "sha256": "77312724445470653355b756f12ff42e5c208015b7a6c9101e2f4aaf86a450f8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_main.cpp",
+      "bytes": 10121,
+      "sha256": "9deb13caaa640e4b0dc45a8f85918f78ad4edb0b6729fb318ae5b7e0fc34d399"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main_timing.hpp",
+      "bytes": 1669,
+      "sha256": "e2cdb7e66cf3be9312f9c24d1940236d394d98d4a17a8282f3794375557f56b7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_main_timing.cpp",
+      "bytes": 7266,
+      "sha256": "a7c580cad447021015a8e8743da80db43f1f0a6eb1a8630d2523b8336c01f4e0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+      "bytes": 6284,
+      "sha256": "38c2e7b65282891cdd45edc11cd305b22abe38b207aa59242228b6aa0d80ceb1"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp",
+      "bytes": 9584,
+      "sha256": "4c554a696d86c32935cb8b4443a4b448a091fe1a06c1183995ebe1c095338d53"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main_settings.hpp",
+      "bytes": 2485,
+      "sha256": "5b0e84a677f6a46427b8f8ee501562fdeb240c0e68e6a063bcc747d766c2195e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_main_settings.cpp",
+      "bytes": 3998,
+      "sha256": "0d0fa3bf4abee94cd75ddd2d5fdef717649c8a92ad4d0d612c5998081d92c991"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_main_settings_binding.cpp",
+      "bytes": 3759,
+      "sha256": "8ba60ebf8fdaaaa69f7e2a920ed46dfe74cfb73ba924a317c9bdc7dd76f1c904"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_controls.hpp",
+      "bytes": 2971,
+      "sha256": "34198932f6d5aa0d866a5ce943d0f8462ea993a6a27230a7f02f1ceb38cd79e9"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_random.hpp",
+      "bytes": 1280,
+      "sha256": "1c654a7d2703a69e9fa9073c44c9d5a8849b2680b415029553158b95cf79c014"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_random.cpp",
+      "bytes": 2968,
+      "sha256": "8640389a7403d7c7425b43b730dfabf15805e9934864d466f66ecec38df2379b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_registry.cpp",
+      "bytes": 33752,
+      "sha256": "78ad6077984f365ac76afc28cdd6e96e803dd0a7df78291986704bba994eca70"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_main_frame_gates.cpp",
+      "bytes": 3090,
+      "sha256": "12450f18c4fe1ddaff417c72f22c4f7400afcebf1bf004b16f23399ba5257b8c"
+    }
+  ],
+  "contract_pins": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\CLOCK_AND_A010_SOURCE_CONTRACT.json",
+      "bytes": 12307,
+      "sha256": "71f6b7c57b16e947810d4fdbf86a6ca94873acfc41a1e43f7e9eaef0cdaa24b4"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\RANDOM_ADAPTER_SOURCE_CONTRACT.json",
+      "bytes": 16945,
+      "sha256": "5e2f45c94eff0118912f5ccc226b5380f006300127893924cc2e79a984e98909"
+    }
+  ],
+  "actual_native_gap": [
+    {
+      "state": "Main timing_factors",
+      "declaration": "retail_main.hpp:149",
+      "writer": "retail_scene_bootstrap_prefix.cpp:23-40",
+      "behavior": "Independent writable array root,inverse,step. Normal refresh reproduces source literal branch; called by Main initialization and scene reset prefix."
+    },
+    {
+      "state": "NativeMaterialGameStep",
+      "declaration": "material_maintenance.hpp:20-32",
+      "writer": "material_maintenance.cpp:11-18,25-34",
+      "behavior": "Separate thread-affine state containing policy/material/companions, created/refreshed independently by duplicated normal selection algorithm. Material task reads this owner only; no Session binding or Main connection."
+    },
+    {
+      "state": "Missing writer transitions",
+      "behavior": "Neither native owner exposes source122B90 setter or17A9A0 step-only zero. A fresh normal-policy snapshot therefore cannot represent complete mutable64DE94 state."
+    }
+  ],
+  "minimal_recommendation": [
+    "Retain exactly one current factor record per actual Session, using raw typed words. Reuse/extend the existing NativeMaterialGameStep implementation as that owner (or move its storage under Session); do not create a rocks-specific counter, timer or factor copy.",
+    "Main refresh122AD0 and the existing material task plus future rocks consumer must access that same identity. Remove Main.timing_factors as authoritative storage; if compatibility needs an array, return a derived observation from the current owner, never a separately refreshed cache.",
+    "Use named current fields step, reciprocal,root. Existing array indexes0/1/2 map to snapshot.companion_b/companion_a/material.value. A normal-policy field becomes last-normal-selection metadata after manual writes, not an alternative current-state truth.",
+    "Expose three source-named writes only: normal refresh122AD0, setter122B90 with explicit admitted numeric policy, step-only zero17A9A0. Snapshot/read is side-effect-free and never refreshes from settings.",
+    "Preserve actual owner-thread/Session admission. If production consumers retain a shared step after Session lifetime, add weak Session authentication or retain/validate actual Session across each borrowed use; no strong Session->step->Session cycle. Existing standalone material fixtures need not be relabelled as live retail integration.",
+    "Keep NativeRetailMainTiming CRT stopwatches/coarse milliseconds and Main.milliseconds_per_frame separate. They are elapsed/presentation observations, not64DE94. No host clock, display refresh or elapsed delta conversion is needed.",
+    "Refresh only at actual source callsites already admitted. Do not overwrite setter/zero effects every read or ordinary Main pass. Other discovered xrefs still need full caller/selection proof."
+  ],
+  "writer_contracts": {
+    "normal122740_122ad0": {
+      "policy": "override=(selection_flags&1)!=0 && override_word!=0; active ->all factors1; inactive and stored_game_rate50 ->step3F99999A,inverse3F555555,root sourceSQRT.S(step); otherwiseall1.",
+      "current_native_evidence": "Normal native root3F8C378C is existing prior evidence, not newly proved generalSQRT in this review.",
+      "writes": "All3 factors; source step literal bits, never60/rate division."
+    },
+    "setter122b90": {
+      "input_return": "f12 raw binary32 stored tostep unconditionally in branch delay; f0 returns same input in JRdelay.",
+      "zero": "Both signedzero compareequal; stored step keeps input sign, root becomes+0, inverse raw4E6E6B28.",
+      "nonzero": "inverse=DIV.S(1,input),root=SQRT.S(input), requiring explicit admitted numeric policy. Original does not clamp or positivity/finite guard; unsupported native numeric input must refuse by name rather than claim original exceptional semantics."
+    },
+    "zero17a9a0": {
+      "writes": "Only step raw00000000 in JRdelay.",
+      "preserves": "Existing inverse and root, including manually set companions. It does not apply122B90 zero companion updates."
+    }
+  },
+  "existing_api_seams": [
+    {
+      "file": "retail_game_session.hpp:48-59",
+      "apis": "validate_current_thread; controls; settings; borrowed random/task_domain. A current step accessor can follow this existing persistent owner pattern."
+    },
+    {
+      "file": "retail_main_settings.hpp:33-49 / retail_main_settings.cpp:44-84",
+      "apis": "stored_frame_rate;override_word;timing_override_active;effective_frame_rate; actual override reads live controls selection bit0."
+    },
+    {
+      "file": "retail_game_controls.hpp:27,46-49",
+      "apis": "selection_flags;task_dispatch_inhibited_bit5;task_wait_frame_delta_bit3. These are separate policies, not duplicated clocks."
+    },
+    {
+      "file": "material_translation.hpp:5,16",
+      "apis": "MaterialScalarWord rawbits;MaterialStepDelta typed value."
+    },
+    {
+      "file": "material_maintenance.cpp:278-294",
+      "apis": "NativeMaterialMaintenanceTask::create retains one shared NativeMaterialGameStep; update reads its snapshot.material for registry.step. This can consume the Session-authoritative owner unchanged in principle."
+    },
+    {
+      "file": "retail_main_settings_binding.cpp:31-49 / retail_scene_bootstrap_prefix.cpp:23-40",
+      "apis": "Current actual Session settings read wrappers and the normal refresh ingress to redirect to that owner."
+    }
+  ],
+  "exact_open_limits": [
+    "122B90 nonzero DIV/SQRT numeric policy, exceptional/negative/NaN/Inf/subnormal/sign-zero details and arbitrary floating arithmetic are not established by clock literal proof. Do not silently implement general host divide/sqrt as source-equivalent.",
+    "Actual selected Armory calls to122B90 xref22CC84,17A9A0 xref23C830, and other refresh/flag writers remain unproved. Source bodies and direct GP writer scan are not exhaustive alias/reachability proof.",
+    "Born A010 D0flag1 requires actual observed data and has fixed1 wait countdown, unlike current zero-flag native dispatcher. Native task readiness/flags/live-next-after-callout ordering remain separate admission work.",
+    "One first-root pass per reached original Main iteration is proved; milliseconds/Hz/display sync and first emission same-vs-next pass are not.",
+    "Step0 does not inhibit fixed1 dispatcher countdown or existing rock motion; it only makes emittertimer subtraction zero. Callback31 suppression and dispatcher pause remain distinct.",
+    "Floating random adapters must consume Session NativeRetailRandom.next exactly once per original adapter call in original order, including zero amplitude. No reseed/private generator/low16_range/65536/clamp/retry.",
+    "Random low16 conversion and divisor65535 exactness do not prove EE MUL/DIV/SUB adapter rounding. Preserve separate ordered operations; existing integer RNG comparison evidence does not establish floating adapter or full FX-call closure.",
+    "Actual shared RNG seed chronology, other callers, smoke/FX geometry, resources/render/cleanup and complete ARMORY_ROCKS source integration remain independently bound."
+  ],
+  "model_requests": 0,
+  "canonical_edits": 0,
+  "builds": 0,
+  "oracle_runs": 0,
+  "tests_executed": false,
+  "native_credit": 0
+}

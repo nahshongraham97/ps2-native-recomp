@@ -1,0 +1,94 @@
+{
+  "status": "PRESERVED_EXISTING_SOURCE_AND_ASSERTION_LINES_RELOCATED",
+  "rows": [
+    {
+      "address": "0012e670",
+      "path": "runtime/src/native/retail_task_registry.cpp",
+      "old_line": 426,
+      "new_line": 511,
+      "preserved_line": "bool NativeRetailTaskRegistry::dispatch_first_root_zero_flags_from_12e670("
+    },
+    {
+      "address": "0012e930",
+      "path": "runtime/src/native/retail_task_registry.cpp",
+      "old_line": 641,
+      "new_line": 785,
+      "preserved_line": "NativeRetailTaskRegistry::input_argument_from_12e930("
+    },
+    {
+      "address": "0012efb0",
+      "path": "tests/test_retail_task_registry.cpp",
+      "old_line": 131,
+      "new_line": 437,
+      "preserved_line": "\"12FA00 reaches stock12EFB0 current/flag2 guard before native body release\");"
+    },
+    {
+      "address": "0012f260",
+      "path": "runtime/src/native/retail_task_registry.cpp",
+      "old_line": 329,
+      "new_line": 414,
+      "preserved_line": "// Source 12F260 uses signed slt and retires stale predecessors during its"
+    },
+    {
+      "address": "0012f260",
+      "path": "tests/test_retail_task_registry.cpp",
+      "old_line": 169,
+      "new_line": 475,
+      "preserved_line": "\"12F260 saves next, retires stale predecessor, then inserts by signed priority\");"
+    },
+    {
+      "address": "0012f8d0",
+      "path": "tests/test_retail_task_registry.cpp",
+      "old_line": 53,
+      "new_line": 356,
+      "preserved_line": "check(task&&f.kind==RetailTaskRegistryError::none,\"real native task body published\");"
+    },
+    {
+      "address": "0012ffe0",
+      "path": "runtime/src/native/retail_task_registry.cpp",
+      "old_line": 316,
+      "new_line": 401,
+      "preserved_line": "\"12FFE0 real source pool link allocation\");"
+    },
+    {
+      "address": "0012ffe0",
+      "path": "tests/test_retail_task_registry.cpp",
+      "old_line": 48,
+      "new_line": 351,
+      "preserved_line": "std::shared_ptr<NativeRetailTaskObject> publish(NativeRetailTaskRegistry& registry,"
+    },
+    {
+      "address": "001861b0",
+      "path": "tests/test_retail_scene_bootstrap_prefix.cpp",
+      "old_line": 78,
+      "new_line": 90,
+      "preserved_line": "std::puts(\"PASS production1861B0 prefix: source phase/timing, real Session, errors, thread, lifetime, reentry; suffix fixture only\");return 0;"
+    },
+    {
+      "address": "002168e0",
+      "path": "runtime/src/native/retail_task_registry.cpp",
+      "old_line": 491,
+      "new_line": 630,
+      "preserved_line": "// Original12E8E4 ->2168E0 executes only on normal return,"
+    },
+    {
+      "address": "002168e0",
+      "path": "tests/test_retail_task_registry.cpp",
+      "old_line": 70,
+      "new_line": 376,
+      "preserved_line": "check(bool(registry),\"native dynamic task registry born\");"
+    },
+    {
+      "address": "0031bd10",
+      "path": "runtime/src/native/material_maintenance.cpp",
+      "old_line": 30,
+      "new_line": 37,
+      "preserved_line": "f={};try{return std::shared_ptr<NativeMaterialGameStep>(new NativeMaterialGameStep(p));}"
+    }
+  ],
+  "before_sha256": "e28d7fcc2fd67158fff0fa1f1202bd39645ad4499c06afc536b13e2560b38ab2",
+  "after_sha256": "026be24b5bf94174d14b80d7987a78828e9e51c2976db4ddc0aac56f6cab1b77",
+  "source": "Equal normalized lines in an order-preserving diff from published d9fc989d to current code; no deleted/rewritten evidence accepted.",
+  "new_admission_or_credit": 0,
+  "limits": "Existing legacy component references only. Relocation does not add semantic, ownership or whole-function verification."
+}

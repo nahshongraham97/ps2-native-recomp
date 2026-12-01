@@ -1,0 +1,263 @@
+{
+  "status": "EXACT_RATIONAL_EQUATION_EXPECTATIONS_ONLY",
+  "vectors": [
+    {
+      "amplitude_bits": "00000000",
+      "raw_word": "00000000",
+      "u16": 0,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "0"
+    },
+    {
+      "amplitude_bits": "00000000",
+      "raw_word": "00000001",
+      "u16": 1,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "0"
+    },
+    {
+      "amplitude_bits": "00000000",
+      "raw_word": "00007FFF",
+      "u16": 32767,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "0"
+    },
+    {
+      "amplitude_bits": "00000000",
+      "raw_word": "00008000",
+      "u16": 32768,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "0"
+    },
+    {
+      "amplitude_bits": "00000000",
+      "raw_word": "0000FFFE",
+      "u16": 65534,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "0"
+    },
+    {
+      "amplitude_bits": "00000000",
+      "raw_word": "0000FFFF",
+      "u16": 65535,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "0"
+    },
+    {
+      "amplitude_bits": "00000000",
+      "raw_word": "FFFF0000",
+      "u16": 0,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "0"
+    },
+    {
+      "amplitude_bits": "00000000",
+      "raw_word": "FFFFFFFF",
+      "u16": 65535,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "0"
+    },
+    {
+      "amplitude_bits": "3F800000",
+      "raw_word": "00000000",
+      "u16": 0,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "-1"
+    },
+    {
+      "amplitude_bits": "3F800000",
+      "raw_word": "00000001",
+      "u16": 1,
+      "draws_consumed": 1,
+      "positive_unrounded": "1/65535",
+      "offset_unrounded": "-65533/65535"
+    },
+    {
+      "amplitude_bits": "3F800000",
+      "raw_word": "00007FFF",
+      "u16": 32767,
+      "draws_consumed": 1,
+      "positive_unrounded": "32767/65535",
+      "offset_unrounded": "-1/65535"
+    },
+    {
+      "amplitude_bits": "3F800000",
+      "raw_word": "00008000",
+      "u16": 32768,
+      "draws_consumed": 1,
+      "positive_unrounded": "32768/65535",
+      "offset_unrounded": "1/65535"
+    },
+    {
+      "amplitude_bits": "3F800000",
+      "raw_word": "0000FFFE",
+      "u16": 65534,
+      "draws_consumed": 1,
+      "positive_unrounded": "65534/65535",
+      "offset_unrounded": "65533/65535"
+    },
+    {
+      "amplitude_bits": "3F800000",
+      "raw_word": "0000FFFF",
+      "u16": 65535,
+      "draws_consumed": 1,
+      "positive_unrounded": "1",
+      "offset_unrounded": "1"
+    },
+    {
+      "amplitude_bits": "3F800000",
+      "raw_word": "FFFF0000",
+      "u16": 0,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "-1"
+    },
+    {
+      "amplitude_bits": "3F800000",
+      "raw_word": "FFFFFFFF",
+      "u16": 65535,
+      "draws_consumed": 1,
+      "positive_unrounded": "1",
+      "offset_unrounded": "1"
+    },
+    {
+      "amplitude_bits": "BF800000",
+      "raw_word": "00000000",
+      "u16": 0,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "1"
+    },
+    {
+      "amplitude_bits": "BF800000",
+      "raw_word": "00000001",
+      "u16": 1,
+      "draws_consumed": 1,
+      "positive_unrounded": "1/65535",
+      "offset_unrounded": "65537/65535"
+    },
+    {
+      "amplitude_bits": "BF800000",
+      "raw_word": "00007FFF",
+      "u16": 32767,
+      "draws_consumed": 1,
+      "positive_unrounded": "32767/65535",
+      "offset_unrounded": "131069/65535"
+    },
+    {
+      "amplitude_bits": "BF800000",
+      "raw_word": "00008000",
+      "u16": 32768,
+      "draws_consumed": 1,
+      "positive_unrounded": "32768/65535",
+      "offset_unrounded": "131071/65535"
+    },
+    {
+      "amplitude_bits": "BF800000",
+      "raw_word": "0000FFFE",
+      "u16": 65534,
+      "draws_consumed": 1,
+      "positive_unrounded": "65534/65535",
+      "offset_unrounded": "196603/65535"
+    },
+    {
+      "amplitude_bits": "BF800000",
+      "raw_word": "0000FFFF",
+      "u16": 65535,
+      "draws_consumed": 1,
+      "positive_unrounded": "1",
+      "offset_unrounded": "3"
+    },
+    {
+      "amplitude_bits": "BF800000",
+      "raw_word": "FFFF0000",
+      "u16": 0,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "1"
+    },
+    {
+      "amplitude_bits": "BF800000",
+      "raw_word": "FFFFFFFF",
+      "u16": 65535,
+      "draws_consumed": 1,
+      "positive_unrounded": "1",
+      "offset_unrounded": "3"
+    },
+    {
+      "amplitude_bits": "40000000",
+      "raw_word": "00000000",
+      "u16": 0,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "-2"
+    },
+    {
+      "amplitude_bits": "40000000",
+      "raw_word": "00000001",
+      "u16": 1,
+      "draws_consumed": 1,
+      "positive_unrounded": "2/65535",
+      "offset_unrounded": "-131066/65535"
+    },
+    {
+      "amplitude_bits": "40000000",
+      "raw_word": "00007FFF",
+      "u16": 32767,
+      "draws_consumed": 1,
+      "positive_unrounded": "65534/65535",
+      "offset_unrounded": "-2/65535"
+    },
+    {
+      "amplitude_bits": "40000000",
+      "raw_word": "00008000",
+      "u16": 32768,
+      "draws_consumed": 1,
+      "positive_unrounded": "65536/65535",
+      "offset_unrounded": "2/65535"
+    },
+    {
+      "amplitude_bits": "40000000",
+      "raw_word": "0000FFFE",
+      "u16": 65534,
+      "draws_consumed": 1,
+      "positive_unrounded": "131068/65535",
+      "offset_unrounded": "131066/65535"
+    },
+    {
+      "amplitude_bits": "40000000",
+      "raw_word": "0000FFFF",
+      "u16": 65535,
+      "draws_consumed": 1,
+      "positive_unrounded": "2",
+      "offset_unrounded": "2"
+    },
+    {
+      "amplitude_bits": "40000000",
+      "raw_word": "FFFF0000",
+      "u16": 0,
+      "draws_consumed": 1,
+      "positive_unrounded": "0",
+      "offset_unrounded": "-2"
+    },
+    {
+      "amplitude_bits": "40000000",
+      "raw_word": "FFFFFFFF",
+      "u16": 65535,
+      "draws_consumed": 1,
+      "positive_unrounded": "2",
+      "offset_unrounded": "2"
+    }
+  ],
+  "warning": "Not binary32 endpoint or original execution results. Every MUL/DIV/SUB boundary in the source graph still applies.",
+  "source_execution_comparisons": 0
+}

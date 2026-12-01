@@ -1,0 +1,158 @@
+{
+  "schema": "mkar.armory-rocks.clock-and-task-source.v1",
+  "status": "BOUNDED_ORIGINAL_SOURCE_CLOCK_CADENCE_CONTRACT_NATIVE_INGRESS_OPEN",
+  "scope": "Actual stored step64DE94 producer and plain A010 task control, bounded to10 complete source bodies. No original execution, build or canonical changes.",
+  "source_identity": {
+    "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "word_receipt": "WORD_JOIN_RECEIPT.json",
+    "direct_reference_scan": "DIRECT_STEP_REFERENCES.json",
+    "prior_factory_and_consumer": "../invocation/rocks-boundary/ROCKS_BOUNDARY_CONTRACT.json",
+    "native_boundary_inventory": "NATIVE_BOUNDARY_INVENTORY.json",
+    "word_receipt_sha256": "2478ce6c4bcaa922cdc4a52b5c3a2510ac3ef98a1c5f34cae1059c87493aecd3",
+    "scan_sha256": "8d9f6165eb14211ccb5d1034278cae2be431bf0f50810100e5e9bfe271f96cd9"
+  },
+  "direct_step_writers": {
+    "method": "Exact pinned ELF file-backed PT_LOAD scan for baseGP28, signedoffset9DA4 andLW/SW/LWC1/SWC1. Eight candidate stores all joined to actual source bodies; all selected direct writers accounted for. Not exhaustive pointer-alias/absolute-store analysis.",
+    "normal_initialization": [
+      "1227D0",
+      "122814",
+      "122824"
+    ],
+    "normal_refresh": [
+      "122AFC",
+      "122B40",
+      "122B50"
+    ],
+    "explicit_setter": "122BA0",
+    "explicit_zero_writer": "17A9A4"
+  },
+  "normal_step_producer": {
+    "bodies": [
+      "00122740..00122ac8 exclusive",
+      "00122ad0..00122b70 exclusive"
+    ],
+    "fields": {
+      "step": "0064de94",
+      "reciprocal_companion": "0064de90",
+      "root_companion": "0064de8c",
+      "override": "u8 at660084 mask01 AND u32 at64DEC4 !=0",
+      "stored_game_rate": "0064c67c"
+    },
+    "condition": "If override active, all three normal factors become1. Otherwise2207E0 returns stored game-rate selection; selection==50 writes step bits3F99999A and reciprocal bits3F555555, otherwise step/inverse3F800000. Root companion is SQRT.S(step) in original source.",
+    "effective_rate_getter": "2207E0 returns integer60 when same override active; otherwise stored64C67C. No host display/timer call in this getter.",
+    "units": "Stored per-callback game-step scalar, normally1 or1.2. Source does not measure elapsed seconds here. A conceptual60/50 normalization is an interpretation of literals, not measured wall-clock cadence.",
+    "refresh_frequency": "122740 initializes once before main loop.122AD0 refreshes on explicit callers; no refresh inside each loop at1229C4..122AB4.",
+    "callers": "Ghidra xrefs identify1861BC(scene reset),220660,18D388,488AF4,488EF4,23BFF0,17A990. They are reference locations, not complete caller-behavior proofs in this bounded slice.",
+    "rounding": "Step itself is an exact binary32 literal store, not division60/rate. CompanionSQRT.S arithmetic/numerical policy is separate from literal step proof; existing native root literal is retained prior implementation evidence, not newly proved hardware arithmetic.",
+    "storage_limit": "64DE94 lies beyond original file-backed PT_LOAD end64DE80: runtime BSS state. Factors are established by joined instructions, not by reading embedded field constants."
+  },
+  "manual_step_writers": {
+    "setter": {
+      "body": "00122b90..00122bdc exclusive",
+      "ABI": "f12 binary32 input; f0 returns same input in JR delay.",
+      "ordering": "C.EQ.S(0,f12), thenSWC1 f12 tostep in branch delay ALWAYS. Nonzero:inverse=DIV.S(1,f12);root=SQRT.S(f12). Zero:root+0,inverse raw4E6E6B28. Return input.",
+      "limits": "No clamp/positivity/finite guard in original body. Native admission must define/refuse exceptional input by name; negative/NaN/Inf/denormal or division/root exceptional policy is not proved by this source listing."
+    },
+    "zero": {
+      "body": "0017a9a0..0017a9a8 exclusive",
+      "operation": "JR RA delaySW ZERO tostep; inverse/root companions are left unchanged.",
+      "xref": "23C830 tail reference; actual Armory command selection/invocation is not proved here."
+    },
+    "invocation_limit": "122B90 has reference22CC84; zero writer has23C830. Actual selected Armory calls to these and later flag writers remain unproved, so normal-policy snapshot alone cannot stand for complete live source step state."
+  },
+  "task_birth": {
+    "reused_source": "291C00 ->12DE80(tagA010,priority0x20,callback292090,data72B,outData). Existing sealed source proof reused.",
+    "constructor": "12DE80 with nonnull outData invokes12EC50(1); allocates observed data;12F100 attaches it.12EC50 stores raw flag word1, wait+0C0,prebody+D8null,postbody+DCnull,listsE8/ECnull, vtable59FC70.",
+    "vtable": "Original59FC70+10=12DFF0, explicitly joined data word.",
+    "meaning": "D0mask0x01 requires callback data. D0mask0x08 isclear(fixed1 countdown),mask10clear(no pause bypass),mask20clear(no2168F0 before body). These are source birth values, not proof no later setter changes them.",
+    "publication": "12F100 storespriority+D4,kind+8,callback+E0; attachesnon-null data via12FEE0(task+E8); inserts12F260 into firstroot64DF60. Source absent required data can trigger cleanup rather than create a live no-data callback."
+  },
+  "outer_order": {
+    "main_loop": "1229C4..122AB4 loops. 122A70 service210570 ->122A78 dispatch12E4E0 ->122A80 pump328CE0 ->122A88 sound3152C0 ->conditional126940 render ->1304F0 associationprune ->loop.",
+    "dispatch": "12E4E0 first traverses64DF60 via12E670, then64DF5C,then12F8A0(secondroot), then clears selectedtask64DF54/currentdata64DF4C.",
+    "rate_limit": "One source first-root pass per reached Main loop iteration. No constant number of milliseconds/Hz is proved for the iteration or actual display synchronization.",
+    "birth_timing_open": "Whether a newly inserted A010 is reached later in the current pass or next depends on12F260 insertion/current live-link mutation and creation context. Do not promise immediate or next-frame first emission from these bodies alone."
+  },
+  "eligibility_and_wait": {
+    "body": "0012e670..0012e924 exclusive",
+    "lifetime": "Check current link cachedgeneration+10 versus task+4; mismatch retires source wrapper via12FA00. Sets selectedtask and clearscurrenttask before eligibility.",
+    "eligibility": "(!source byte660081 mask0x20 && global64DF64==0) OR taskD0 mask0x10. If false, skip wait subtraction AND body.",
+    "fixed_path": "If D0mask0x08 clear:wait=SUB.S(wait,3F800000). If set:wait=SUB.S(wait,currentStep64DE94). Both are raw binary32LWC1/SUB.S/SWC1, no CVT/int countdown.",
+    "ready": "Only wait<=0 runs data resolution/prebody and virtual+10.130700(task+E8) resultwrapper'sword0 becomes currentdata64DF4C. For no wrapper andD0mask0x01, invoke virtualcleanup+C instead of callback. Nullreturneddata also invokes cleanup.",
+    "before_after": "Prebody+D8 ifpresent;recheckcookie afterit. Set currenttask64DF50;D0mask0x20 invokes2168F0;virtual+10;then2168E0 onnormalreturn.",
+    "iteration": "Stale-link path saves next before12FA00 at12E6B8. Live path reads current wrapper's next at12E8F0/12E8F4 AFTER body/context clear. Do not substitute a saved-next-before-callout interpretation.",
+    "live_flag_limits": "Later producers of D0mask0x08/mask10/mask20 orD8/DC callbacks are not traced here. Born A010 correspondence is conditional on retaining the proved birth flags/callbacks."
+  },
+  "plain_callback_return": {
+    "body": "0012dff0..0012e084 exclusive",
+    "zero": "Calls task+E0; C.EQ.S(0,f0) true causes immediate repeatedcallback in same task invocation. Both signedzeros compareequal in ordinary finite source semantics.",
+    "nonzero": "Stores rawf0 atwait+0C. If postbody+DCnull(birth), compare0<=f0:nonnegative returns to dispatcher;negative invokes virtualcleanup+C after clearingcurrenttask.",
+    "A010": "292090 with validdata returns f0+1.0 ->storedwait1. On next reached eligible pass fixed SUB(1,1)=0 ->runonce again. Missingdata callback returns-1, but required-data dispatcher normally cleans before calling if missing.",
+    "special_policy": "NaN/Inf/denormal/overflow and arbitraryfloating waits remain outside bounded numeric admission. For A010's 0/1 countdown operations are exactly representable; emittertimer/random arithmetic remains a separate policy."
+  },
+  "pause_distinctions": [
+    "Dispatcher-inhibited A010 does not decrement taskwait, invoke callback, move rocks, consume emitter RNG, or subtract emittertimer on that pass.",
+    "Source17A9A0 step0 alone does NOT inhibit dispatcher or fixed1 task countdown. When callback runs,timer subtract0;existingrock motion stillupdates. If timeralready<=0, emission can occur before timer is reset.",
+    "Callback31 suppression prevents new-primary emission but stillsubtracts emittertimer andupdatesexisting primary/secondary instances; it is neither task pause nor owner retirement.",
+    "No host elapsed-time delta, wall-clock seconds, display Hz, or variable-delta physics may substitute for these separate source controls."
+  ],
+  "source_derived_projections": [
+    {
+      "label": "born firsteligible pass",
+      "initial_wait_bits": "00000000",
+      "task_mask08": false,
+      "step_bits": "3f800000",
+      "inhibited": false,
+      "result": "waitSUB(0,1)=-1;callbackruns;valid callbackstores+1"
+    },
+    {
+      "label": "normal eligible repeat",
+      "initial_wait_bits": "3f800000",
+      "task_mask08": false,
+      "step_bits": "3f99999a",
+      "inhibited": false,
+      "result": "waitSUB(1,1)=0;callbackruns once;emitter timer separatelySUB(timer,1.2);valid callbackstores+1"
+    },
+    {
+      "label": "pause gate",
+      "initial_wait_bits": "3f800000",
+      "task_mask10": false,
+      "inhibited": true,
+      "result": "no wait/timer/RNG/motion effects"
+    },
+    {
+      "label": "zero-step is not task pause",
+      "initial_wait_bits": "3f800000",
+      "task_mask08": false,
+      "step_bits": "00000000",
+      "inhibited": false,
+      "result": "waitSUB(1,1)=0;callbackruns;timerSUB(timer,0);rockmotionupdates"
+    },
+    {
+      "label": "suppressed emission",
+      "suppressed": true,
+      "inhibited": false,
+      "result": "eligiblecallbacksubtractstimerandupdatesexistingrocks;no newprimaryemission"
+    }
+  ],
+  "integration_blockers": [
+    "Actual current-step owner must include normalrefresh,122B90 override and17A9A0 zero/restoration transitions when selected. Existing normal-only factor service does not expose all of them.",
+    "Typed A010 required-data sourcebirth, flags and observed-data/lifetime branch are not covered by a zero-flag-only native task admission.",
+    "Preserve original live-node next-link load after callout, or separately prove effects cannot change relevant link order. Existing native saved-next policy is not automatically source correspondence.",
+    "Actual game-loop cadence/display synchronization and exact Armory step/flag setter ingress remain open.",
+    "Full effect arithmetic/transform/random/smoke/resource/rendering/cleanup closure remains in the preceding rocks boundary."
+  ],
+  "native_boundary_candidate": "Reuse existing Main.timing_factors[2] normal source refresh, NativeMaterialGameStep normal policy, native Session game controls/root gate, TaskRegistry/TaskExecution/lifetime primitives. Add only explicitly proved typed current-step state transitions and A010 required-data readiness/iteration behavior in a later approved implementation. No generic clock infrastructure, console scheduler/VM/state machine, guest globals, or default host time conversion is proposed.",
+  "limits": [
+    "Read-only static proof, not observed original execution or same-scenario game equivalence.",
+    "Ten complete source bodies only; caller xrefs/reference classifications and targetwordscan are not reachability or exhaustivealias proofs.",
+    "No canonical repositories/docs/settings/inputs/projects/locks changed; no build/oracle/model run; current published native visibility component is separate.",
+    "No new transformed/native credit."
+  ],
+  "canonical_edits": 0,
+  "builds_run": 0,
+  "oracle_runs": 0,
+  "original_executions": 0,
+  "native_credit_added": 0,
+  "live_process_handles": []
+}

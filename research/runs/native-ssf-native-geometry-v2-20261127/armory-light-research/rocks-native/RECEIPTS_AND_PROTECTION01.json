@@ -1,0 +1,97 @@
+{
+  "status": "PASS_CURRENT_NATIVE_ARMORY_DEPENDENCY_RECEIPTS",
+  "baseline_targets": 59,
+  "baseline_variants": 65,
+  "clients": 28,
+  "focused_clients": 9,
+  "source_plants": 41,
+  "positive_controls": 8,
+  "earlier_plant_groups": 25,
+  "random_unique_outputs": 851968,
+  "random_native_checks": 1704065,
+  "source_pins": 1596,
+  "artifact_pins": 2299,
+  "gpu_readbacks": [
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\authentic-background.depth",
+      "bytes": 12288,
+      "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\authentic-background.rgba",
+      "bytes": 12288,
+      "sha256": "0058eec1d1bc989996841e31d6fb62d99a6b3e26c854f9604e2d010dc9439be3"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\scoped-authored-spec-control.depth",
+      "bytes": 12288,
+      "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\scoped-authored-spec-control.rgba",
+      "bytes": 12288,
+      "sha256": "86c2ffbf938dede241747da72b4b22f3c7307f6310e9be3217068588c4f7e24f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-axis-hidden-b1.depth",
+      "bytes": 12288,
+      "sha256": "83343ed0f6123c1b9be3da8f7d30468fb4a3c49efd0ec60439ce0bd703a49b4d"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-axis-hidden-b1.rgba",
+      "bytes": 12288,
+      "sha256": "e94700da37442872b13d4a07118cb390f3e49863683c053be7981388887ed5eb"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-axis-shown-b1.depth",
+      "bytes": 12288,
+      "sha256": "104ac0629e6de8532e6df1935b6820730961caec9d99364b65e870b18440725e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-axis-shown-b1.rgba",
+      "bytes": 12288,
+      "sha256": "0058eec1d1bc989996841e31d6fb62d99a6b3e26c854f9604e2d010dc9439be3"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-queue-equal-first-draw.depth",
+      "bytes": 12288,
+      "sha256": "5b8219be1a12f4cac104f2601f62f0320fa792e90f64f930de639a8ac5f784af"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-queue-group-one.depth",
+      "bytes": 12288,
+      "sha256": "38dc08027b3856e6a636cd01ace25f2346659389b5899680c2a80a1d0c1cb92f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-queue-group-one.rgba",
+      "bytes": 12288,
+      "sha256": "70a6386a8bbaa1a07922d3ca5cea7524e66b51f4fca05f8dc66ffa36f30f85e8"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-queue-group-zero.depth",
+      "bytes": 12288,
+      "sha256": "5b8219be1a12f4cac104f2601f62f0320fa792e90f64f930de639a8ac5f784af"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-queue-group-zero.rgba",
+      "bytes": 12288,
+      "sha256": "f02ad14b4297db74a9b76399c96a980958e74e014ce2e738831099345457504e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\gpu-regression01\\captures\\source-queue-signed-first-draw.depth",
+      "bytes": 12288,
+      "sha256": "38dc08027b3856e6a636cd01ace25f2346659389b5899680c2a80a1d0c1cb92f"
+    }
+  ],
+  "no_new_credit": true,
+  "whole_game_acceptance": "OPEN",
+  "protection": {
+    "status": "PASS",
+    "protected_files": 4730,
+    "changes": [],
+    "inventory_sha256": "d9bc544615a65ffe3701c9f22690f9e51a818264ba3fa9acab5461eab2325542",
+    "untracked_ownership_sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343",
+    "frozen_branch": "31d087fa59274d15e35dba1e6c62fe1c53001563",
+    "free_bytes": 829938933760
+  }
+}

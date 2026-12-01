@@ -1,0 +1,51 @@
+{
+  "status": "PASS_CHANGED_NATIVE_SOURCE_NO_GUEST_RUNTIME_DEPENDENCY",
+  "production": [
+    {
+      "path": "runtime/include/mka/material_maintenance.hpp",
+      "sha256": "ebbbd15b8c60ffebfb457c1c3a1a5c02cff79f91f7b37cc979d96e1598093d50"
+    },
+    {
+      "path": "runtime/include/mka/retail_armory_rocks_random.hpp",
+      "sha256": "88c860bfd05c2fccf1d7f83685e7c5b2d5683d10ffc3c05d784592cf979a795e"
+    },
+    {
+      "path": "runtime/include/mka/retail_game_session.hpp",
+      "sha256": "39c1e972826d26fa1f7b83ea842efab9e5569ad43e4f6253a3962a0e3718edc3"
+    },
+    {
+      "path": "runtime/include/mka/retail_main.hpp",
+      "sha256": "2a14c4f37b7865a29cff416af0122ef3f2adbc19ea762a9caaee7e5be6d41a0a"
+    },
+    {
+      "path": "runtime/include/mka/retail_task_registry.hpp",
+      "sha256": "9b60678582c6393ecd8529356733755c566ee550e005dcf6d70f7f017f2ee592"
+    },
+    {
+      "path": "runtime/src/native/material_maintenance.cpp",
+      "sha256": "05ea333535e04b4ecbbf5581ceae34e7a899930908ffa33c09009f6a9afac5df"
+    },
+    {
+      "path": "runtime/src/native/retail_armory_rocks_random.cpp",
+      "sha256": "a290fbafec61f91465ec250239ae9b69435fd50d01faeeb1e88ab1260e3045d2"
+    },
+    {
+      "path": "runtime/src/native/retail_game_session.cpp",
+      "sha256": "75352196e0f516f4dbeba7a5b198d1a404f9151848934f5a753d056c1886af79"
+    },
+    {
+      "path": "runtime/src/native/retail_scene_bootstrap_prefix.cpp",
+      "sha256": "60a68faac9a12c856a99b06e9c79f9c87c57638f8636b0ff518d276a59ba0029"
+    },
+    {
+      "path": "runtime/src/native/retail_task_dispatch_main.cpp",
+      "sha256": "4750857bc992735b19f92e42e1927a72376b022c799386be6de7c0bb27285768"
+    },
+    {
+      "path": "runtime/src/native/retail_task_registry.cpp",
+      "sha256": "3bacad27ee6e0ccd6a2a8da4b229ff6eff5f7daa1ee398deaa0c5f3758ee8866"
+    }
+  ],
+  "cpu_raster_exit": 0,
+  "limits": "Changed source audit only; full accepted boot/gameplay route remains OPEN. Test-only retained-AOT reference is isolated on D and absent from production linkage."
+}

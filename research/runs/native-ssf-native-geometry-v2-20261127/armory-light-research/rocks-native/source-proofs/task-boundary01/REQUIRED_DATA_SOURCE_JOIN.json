@@ -1,0 +1,134 @@
+{
+  "status": "ORIGINAL_130700_WRAPPER_SELECTION_JOINED",
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "entry": "00130700",
+  "start": "00130700",
+  "end_exclusive": "00130858",
+  "listed_words": 86,
+  "span_sha256": "7343a58e6d20fc7355f145e0f24bc9e6ed0125f57d09d3990f17d759233166e2",
+  "listing": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\ins_00130700.json",
+    "bytes": 11178,
+    "sha256": "64ae554c8ca5db0dd49128b289d358884e6025fc8fa3670d649b84909c201a28"
+  },
+  "gaps": [],
+  "delays": [
+    {
+      "pc": "00130714",
+      "delay_pc": "00130718",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "00130720",
+      "delay_pc": "00130724",
+      "listed": true,
+      "original_hex": "0400308e"
+    },
+    {
+      "pc": "00130730",
+      "delay_pc": "00130734",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "00130738",
+      "delay_pc": "0013073c",
+      "listed": true,
+      "original_hex": "2d102002"
+    },
+    {
+      "pc": "00130758",
+      "delay_pc": "0013075c",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "00130764",
+      "delay_pc": "00130768",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "0013076c",
+      "delay_pc": "00130770",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "00130778",
+      "delay_pc": "0013077c",
+      "listed": true,
+      "original_hex": "0400228e"
+    },
+    {
+      "pc": "00130780",
+      "delay_pc": "00130784",
+      "listed": true,
+      "original_hex": "040062ac"
+    },
+    {
+      "pc": "00130790",
+      "delay_pc": "00130794",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "001307b4",
+      "delay_pc": "001307b8",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "001307c4",
+      "delay_pc": "001307c8",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "001307d4",
+      "delay_pc": "001307d8",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "001307dc",
+      "delay_pc": "001307e0",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "001307e4",
+      "delay_pc": "001307e8",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "001307f4",
+      "delay_pc": "001307f8",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "00130824",
+      "delay_pc": "00130828",
+      "listed": true,
+      "original_hex": "00000000"
+    },
+    {
+      "pc": "00130838",
+      "delay_pc": "0013083c",
+      "listed": true,
+      "original_hex": "2d880002"
+    },
+    {
+      "pc": "00130850",
+      "delay_pc": "00130854",
+      "listed": true,
+      "original_hex": "3000bd27"
+    }
+  ],
+  "meaning": "130700 returns first wrapper whose nonnull object+4 equals cachedidentity; stale path pre-saves next,writescached1,conditionallyunlinks/invokesvirtualcleanupandrecycleswrapper.12E824thenloadsreturnedwrapperword0ascurrentdata.",
+  "native_mapping": "Existing NativeRetailObserverList::first_live_from_130860 exposes that same first generation-valid ObservedObject directly. No virtual+4 cast or guest wrapper is introduced.",
+  "limits": "Static original-word and consumer join only; not original execution or hardware/native equivalence."
+}

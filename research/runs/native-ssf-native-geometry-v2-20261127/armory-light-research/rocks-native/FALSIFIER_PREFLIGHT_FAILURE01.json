@@ -1,0 +1,8 @@
+{
+  "status": "PREFLIGHT_REFUSED_MISSING_ASSET_PIN",
+  "native_component_failures": 0,
+  "source_changes": [],
+  "original_build_receipt_sha256": "4f65bf81c2a39bf153a599b14b180e217d3b55d135934f5cd27aec7b85405a2b",
+  "reason": "New phase collector retained a relative asset path from prior D namespace; missing file was not added to artifact map. Verifier correctly refused before compilation/test.",
+  "correction": "Pin the unchanged actual original-volume armory.lit by exactSHA; new receipt02, prior receipt/preflight/failure preserved. No fixture or native code/checker change."
+}

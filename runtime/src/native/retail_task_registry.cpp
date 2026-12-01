@@ -124,6 +124,42 @@ bool NativeRetailTaskRegistry::release_task_payload(
     return true;
 }
 
+bool NativeRetailTaskRegistry::cleanup_missing_required_data(
+    NativeRetailTaskObject& task, RetailTaskRegistryFailure& f) {
+    // 12E7F0/12E850 call the plain virtual+C without unlinking this live
+    // wrapper. Both current/bit2 guards have already been checked here.
+    task.cookie_=0;
+    task.retired_=true;
+    const bool prior_callout=in_callout_;
+    const bool prior_unknown=after_effect_unknown_;
+    in_callout_=after_effect_unknown_=true;
+    try {
+        if(!release_task_payload(task,f)) {
+            in_callout_=prior_callout;
+            return false;
+        }
+    } catch(const detail::NativeMainReentry&) {
+        in_callout_=prior_callout;
+        after_effect_unknown_=prior_unknown;
+        throw;
+    } catch(...) {
+        in_callout_=prior_callout;
+        return fail(f,RetailTaskRegistryError::native_exception,
+                    "12E670 required data task cleanup after-effect exception");
+    }
+    in_callout_=prior_callout;
+    after_effect_unknown_=prior_unknown;
+    if(selective_failure_latched_) {
+        after_effect_unknown_=true;
+        return fail(f,RetailTaskRegistryError::after_effect_unknown,
+                    "12E670 nested required data cleanup unresolved");
+    }
+    task.body_.reset();
+    task.continuation_.reset();
+    task.wait_resume_.reset();
+    return true;
+}
+
 bool NativeRetailTaskRegistry::retire_active(
     std::list<Link>::iterator it, RetailTaskRegistryFailure& f) {
     // Source 12FA00 flag bit1 returns without unlink or recycle.
@@ -233,6 +269,55 @@ std::shared_ptr<NativeRetailTaskObject> NativeRetailTaskRegistry::publish_task(
     return publish_task_class(RetailTaskProgramClass::plain_12ec50,
         kind,priority,source_cookie,std::move(body),
         std::move(observers_e8),std::move(observers_ec),f);
+}
+
+std::shared_ptr<NativeRetailTaskObject>
+NativeRetailTaskRegistry::publish_armory_rocks_task_from_12de80(
+    std::uint32_t source_cookie, std::shared_ptr<NativeRetailTaskBody> body,
+    std::shared_ptr<NativeRetailArmoryRockTaskData> data,
+    RetailTaskRegistryFailure& f) {
+    if(!access(f)) return {};
+    if(!body || !data) {
+        fail(f,RetailTaskRegistryError::invalid_body,
+             "A010 publication requires actual native body and owned data");
+        return {};
+    }
+    if(!pool_) {
+        fail(f,RetailTaskRegistryError::game_pool,
+             "A010 required data needs actual owned observer pool");
+        return {};
+    }
+    // A zero source cookie is not manufactured into a fresh native life.
+    // Current execution requires the proved live, nonzero source identity.
+    const auto data_cookie=data->source_cookie();
+    if(source_cookie==0 || data_cookie==0) {
+        fail(f,RetailTaskRegistryError::unsupported_source_branch,
+             "A010 publication requires live source task and data cookies");
+        return {};
+    }
+    std::shared_ptr<NativeRetailObserverList> e8,ec;
+    try {
+        e8=std::make_shared<NativeRetailObserverList>(pool_);
+        ec=std::make_shared<NativeRetailObserverList>(pool_);
+    } catch(const std::bad_alloc&) {
+        fail(f,RetailTaskRegistryError::allocation,"A010 owned observer root allocation");
+        return {};
+    } catch(...) {
+        fail(f,RetailTaskRegistryError::native_exception,"A010 owned observer root construction");
+        return {};
+    }
+    if(!e8->insert_owned_argument_from_12fee0(data,f.observer)) {
+        fail(f,RetailTaskRegistryError::observer_list,"A010 source required data attachment");
+        return {};
+    }
+    auto task=publish_task_class(RetailTaskProgramClass::plain_12ec50,
+        0xa010,0x20,source_cookie,std::move(body),std::move(e8),std::move(ec),f);
+    if(task) {
+        task->armory_rocks_required_data_=true;
+        task->required_data_=data;
+        task->required_data_cookie_=data_cookie;
+    }
+    return task;
 }
 
 std::shared_ptr<NativeRetailTaskObject>
@@ -427,27 +512,33 @@ bool NativeRetailTaskRegistry::dispatch_first_root_zero_flags_from_12e670(
     bool source_bit5_inhibited, bool source_root_wait_inhibited,
     NativeRetailTaskScriptContextState& script_context,
     RetailTaskRegistryFailure& f) {
+    if(!owner_thread(f)) return false;
+    // Refuse before selected/current/wait stores, including direct execution
+    // callouts which did not enter this dispatch method.
+    if(dispatch_active_ || execution_call_active_)
+        return fail(f,RetailTaskRegistryError::callout_active,
+                    "12E670 recursive task dispatch before state changes");
     if(!access(f)) return false;
     // Validate the same persistent context owner before any dispatch effect.
     if(!script_context.validate_current_thread(f.script_context))
         return fail(f,RetailTaskRegistryError::script_context,
                     "12E670 native script context unavailable");
+    dispatch_active_=true;
+    struct DispatchGuard {
+        bool& active;
+        ~DispatchGuard() { active=false; }
+    } dispatch_guard{dispatch_active_};
     NativeRetailTaskExecution execution(*this);
     for(auto it=active_.begin();it!=active_.end();) {
-        // Source 12E670 saves next before any callback or stale retirement.
+        // Only the stale source path saves next before retirement. Retain a
+        // native object identity, not an iterator into another owned list.
         auto next=std::next(it);
         const bool has_next=next!=active_.end();
-        const auto* saved_next=has_next ? std::addressof(*next) : nullptr;
         const auto saved_next_object=has_next ? next->object
                                               : std::shared_ptr<NativeRetailTaskObject>{};
         const auto advance_to_saved_next=[&]() {
             if(!has_next) return active_.end();
-            // A body can retire or move the saved link. A list iterator from
-            // another list cannot be used as the next active iterator.
-            for(auto candidate=active_.begin();candidate!=active_.end();++candidate)
-                if(std::addressof(*candidate)==saved_next &&
-                   candidate->object==saved_next_object) return candidate;
-            return active_.end();
+            return find_active(saved_next_object);
         };
         auto task=it->object;
         if(!task)
@@ -470,9 +561,9 @@ bool NativeRetailTaskRegistry::dispatch_first_root_zero_flags_from_12e670(
             return fail(f,RetailTaskRegistryError::unsupported_source_branch,
                         "12E670 nonzero source task/link flags");
         }
-        // The admitted 12EC50(0) births have task bit4/bit3 clear, no
-        // script, prebody callback, or context. Later producers must expose
-        // their real flags and effects before reaching this dispatcher.
+        // Existing zero-flag births and the separately typed A010 birth
+        // both have scaled-wait/pause-bypass/script/pre/post hooks absent.
+        // Only A010 additionally requires its actual owned first E8 data.
         if(!source_bit5_inhibited && !source_root_wait_inhibited) {
             task->stored_wait_-=1.0f;
             const auto bits=std::bit_cast<std::uint32_t>(task->stored_wait_);
@@ -484,26 +575,79 @@ bool NativeRetailTaskRegistry::dispatch_first_root_zero_flags_from_12e670(
                             "12E670 special float wait behavior unproved");
             }
             if(task->stored_wait_<=0.0f) {
-                const auto outcome=execution.invoke_virtual_10_initial(task,f.execution);
-                if(!outcome)
-                    return fail(f,RetailTaskRegistryError::execution,
-                                "12E670 real task virtual+10");
-                // Original12E8E4 ->2168E0 executes only on normal return,
-                // after this task and before the next saved link. A Main
-                // transfer or failed body must leave the context untouched.
-                if(!script_context.clear_from_2168e0(f.script_context)) {
-                    after_effect_unknown_=true;
-                    return fail(f,RetailTaskRegistryError::script_context,
-                                "12E8E4 source task script context release");
+                std::shared_ptr<NativeRetailArmoryRockTaskData> data_borrow;
+                bool missing_required_data=false;
+                if(task->armory_rocks_required_data_) {
+                    if(task->kind_!=0xa010 || task->priority_!=0x20 ||
+                       task->program_class_!=RetailTaskProgramClass::plain_12ec50 ||
+                       !task->observers_e8_ || !task->observers_ec_) {
+                        after_effect_unknown_=true;
+                        return fail(f,RetailTaskRegistryError::unsupported_source_branch,
+                                    "A010 required data birth policy unavailable");
+                    }
+                    const auto cookie_before=task->cookie_;
+                    // 130700 returns the first generation-valid wrapper;
+                    // 12E824 loads that wrapper's actual object as data.
+                    // The existing native traversal exposes that same object
+                    // directly, without a guest wrapper/getter/pointer model.
+                    std::optional<std::shared_ptr<NativeRetailObservedObject>> first;
+                    {
+                        const bool prior_callout=in_callout_;
+                        in_callout_=true;
+                        struct DataResolutionGuard {
+                            bool& active;
+                            bool prior;
+                            ~DataResolutionGuard() { active=prior; }
+                        } resolution_guard{in_callout_,prior_callout};
+                        first=task->observers_e8_->first_live_from_130860(f.observer);
+                    }
+                    if(!first) {
+                        after_effect_unknown_=true;
+                        return fail(f,RetailTaskRegistryError::observer_list,
+                                    "A010 effectful required data resolution failed");
+                    }
+                    if(find_active(task)==active_.end() || task->cookie_!=cookie_before) {
+                        after_effect_unknown_=true;
+                        return fail(f,RetailTaskRegistryError::after_effect_unknown,
+                                    "A010 task identity changed during data resolution");
+                    }
+                    missing_required_data=!*first;
+                    if(missing_required_data) {
+                        if(!cleanup_missing_required_data(*task,f)) return false;
+                    } else {
+                        data_borrow=task->required_data_.lock();
+                        if(!data_borrow || *first!=data_borrow ||
+                           data_borrow->source_cookie()!=task->required_data_cookie_)
+                            return fail(f,RetailTaskRegistryError::unsupported_source_branch,
+                                        "A010 first live required data replaced or unbound");
+                    }
+                }
+                if(!missing_required_data) {
+                    const auto outcome=execution.invoke_virtual_10_initial(task,f.execution);
+                    if(!outcome)
+                        return fail(f,RetailTaskRegistryError::execution,
+                                    "12E670 real task virtual+10");
+                    // Original12E8E4 ->2168E0 executes only on normal return,
+                    // after this task and before loading its live next. A Main
+                    // transfer or failed body must leave the context untouched.
+                    if(!script_context.clear_from_2168e0(f.script_context)) {
+                        after_effect_unknown_=true;
+                        return fail(f,RetailTaskRegistryError::script_context,
+                                    "12E8E4 source task script context release");
+                    }
                 }
             }
         }
-        it=advance_to_saved_next();
-        if(has_next && it==active_.end()) {
+        // 12E8F0/F4 reload the current live wrapper's next AFTER all body
+        // effects. Publication/removal of a neighbor therefore changes this
+        // pass. A source current-wrapper recycle is deliberately unbound.
+        it=find_active(task);
+        if(it==active_.end()) {
             after_effect_unknown_=true;
             return fail(f,RetailTaskRegistryError::after_effect_unknown,
-                        "12E670 saved next link retired during callback");
+                        "12E670 current live link unlinked or replaced during callback");
         }
+        it=std::next(it);
     }
     // Source 12E4E0 clears selected after its second-root pass. That root is
     // BSS-empty for the admitted first task branch; a live producer remains

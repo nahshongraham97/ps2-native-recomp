@@ -1,0 +1,61 @@
+{
+  "status": "FROZEN_THREE_PROPOSAL_FILES_READY_ROOT_ADOPTION",
+  "proposed_files": [
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\runtime\\include\\mka\\retail_armory_rocks_random.hpp",
+      "bytes": 1448,
+      "sha256": "88c860bfd05c2fccf1d7f83685e7c5b2d5683d10ffc3c05d784592cf979a795e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\runtime\\src\\native\\retail_armory_rocks_random.cpp",
+      "bytes": 6972,
+      "sha256": "a290fbafec61f91465ec250239ae9b69435fd50d01faeeb1e88ab1260e3045d2"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\tests\\test_retail_armory_rocks_random.cpp",
+      "bytes": 11379,
+      "sha256": "f71f1ab9d9c1196ab397a5251075fc6f81dc8bbcc2d7ac746066b3e306a3246f"
+    }
+  ],
+  "current_derivation": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\NUMERIC_PROPOSAL_REVISION02.json",
+    "bytes": 15760,
+    "sha256": "4326f010fbab1e248428348046057ca71eda40f15df270735171dab98ae282d8"
+  },
+  "portable_test_expectations": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\PORTABLE_TEST_EXPECTATIONS.json",
+    "bytes": 4935,
+    "sha256": "da876ad5cc630ff20658fbefebeba6b2b5445d4d384b9467d0ec7d76869079c1"
+  },
+  "independent_pre_candidate_freeze": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\REFERENCE_FREEZE_BEFORE_CANDIDATE.json",
+    "bytes": 1109,
+    "sha256": "b3c916651478ea1ac211993caaff5d6599b1029f8f31bc231068c4794f4621ac"
+  },
+  "frozen_raw_vector": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\reference-outputs.private.bin",
+    "bytes": 3407872,
+    "sha256": "d725d1576cae371f0ad1ff05717c171ba30cd8f2d12bdae67d4d006a40d3ec15"
+  },
+  "measured01": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\RESULT.json",
+    "bytes": 6480,
+    "sha256": "14b8188c1bb43aa4b8b6d443ff23267bbb0510565f09034c05aa6203108edf21"
+  },
+  "measured01_CPP_archive": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal-before-static-assert01\\retail_armory_rocks_random.cpp",
+    "bytes": 6655,
+    "sha256": "7b7db0c4d1c95e36227aff15c17e94c0acdbe621e26fb1e07c359ac165e00d5b"
+  },
+  "historical_pin_mapping": {
+    "original_measured_path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\runtime\\src\\native\\retail_armory_rocks_random.cpp",
+    "measured_sha256": "7b7db0c4d1c95e36227aff15c17e94c0acdbe621e26fb1e07c359ac165e00d5b",
+    "archive_path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal-before-static-assert01\\retail_armory_rocks_random.cpp",
+    "reason": "Current implementation adds only limits include and binary32 static_assert; measured01receipt and old source bytes retained unchanged."
+  },
+  "current_CPP_and_portable_test_built": false,
+  "new_builds_after_candidate01": 0,
+  "canonical_edits": 0,
+  "physical_EE_equivalence": "OPEN",
+  "live_process_handles": []
+}

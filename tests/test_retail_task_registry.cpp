@@ -3,6 +3,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <functional>
 #include <memory>
 #include <new>
 #include <stdexcept>
@@ -45,6 +46,308 @@ struct RetainedObserved final: NativeRetailObservedObject {
     std::uint32_t source_cookie() const noexcept override { return 1; }
     void cleanup_from_12fa00() override {}
 };
+struct CallbackBody final: NativeRetailTaskBody {
+    NativeTaskStep run() override { ++runs; return action ? action() : NativeTaskStep::returned(1); }
+    void cleanup(bool allowed) override {
+        ++cleanups;
+        if(on_cleanup) on_cleanup(allowed);
+    }
+    std::function<NativeTaskStep()> action;
+    std::function<void(bool)> on_cleanup;
+    int runs{},cleanups{};
+};
+struct RockData final: NativeRetailArmoryRockTaskData {
+    explicit RockData(std::uint32_t value):cookie(value) {}
+    std::uint32_t source_cookie() const noexcept override { return cookie; }
+    void cleanup_from_12fa00() override {
+        ++cleanups; cookie=0;
+        if(on_cleanup) on_cleanup();
+    }
+    std::uint32_t cookie;
+    int cleanups{};
+    std::function<void()> on_cleanup;
+};
+struct Context final: NativeRetailTaskScriptContext {
+    std::uint32_t source_cookie() const noexcept override { return 7; }
+    void cleanup_from_12fa00() override {}
+};
+void check_live_dispatch_mutations() {
+    RetailTaskRegistryFailure f;
+    NativeRetailTaskScriptContextState context;
+    auto registry=NativeRetailTaskRegistry::create(f);
+    std::vector<int> order;
+    auto first=std::make_shared<CallbackBody>();
+    auto tail=std::make_shared<CallbackBody>();
+    auto before=std::make_shared<CallbackBody>();
+    auto between=std::make_shared<CallbackBody>();
+    bool inserted=false;
+    before->action=[&] { order.push_back(0); return NativeTaskStep::returned(1); };
+    between->action=[&] { order.push_back(2); return NativeTaskStep::returned(1); };
+    tail->action=[&] { order.push_back(3); return NativeTaskStep::returned(1); };
+    first->action=[&] {
+        order.push_back(1);
+        if(!inserted) {
+            inserted=true;
+            check(bool(registry->publish_task(20,0,2,before,f)),"callback inserts before current");
+            check(bool(registry->publish_task(21,20,3,between,f)),"callback inserts after current");
+        }
+        return NativeTaskStep::returned(1);
+    };
+    check(bool(registry->publish_task(10,10,1,first,f))&&
+          bool(registry->publish_task(30,30,4,tail,f)),"mutation fixture tasks published");
+    check(registry->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          order==std::vector<int>({1,2,3}),
+          "live next after callback includes inserted successor and defers new predecessor");
+    order.clear();
+    check(registry->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          order==std::vector<int>({0,1,2,3}),"next pass uses actual updated task order");
+
+    auto tail_registry=NativeRetailTaskRegistry::create(f);
+    auto only=std::make_shared<CallbackBody>();
+    auto appended=std::make_shared<CallbackBody>();
+    only->action=[&] {
+        check(bool(tail_registry->publish_task(2,20,22,appended,f)),"last callback appends successor");
+        return NativeTaskStep::returned(1);
+    };
+    check(bool(tail_registry->publish_task(1,10,21,only,f))&&
+          tail_registry->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          appended->runs==1,"live last link reads newly appended next in same pass");
+
+    auto removals=NativeRetailTaskRegistry::create(f);
+    auto remover=std::make_shared<CallbackBody>();
+    auto removed=std::make_shared<CallbackBody>();
+    auto survivor=std::make_shared<CallbackBody>();
+    auto r0=removals->publish_task(1,0,31,remover,f);
+    auto r1=removals->publish_task(2,1,32,removed,f);
+    auto r2=removals->publish_task(3,2,33,survivor,f);
+    remover->action=[&] {
+        check(removals->retire_link(r1,f),"callback unlinks its next neighbor");
+        return NativeTaskStep::returned(1);
+    };
+    check(r0&&r1&&r2&&removals->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          removed->runs==0&&removed->cleanups==1&&survivor->runs==1,
+          "live successor removal follows new next and does not treat saved next as failure");
+
+    auto stale=NativeRetailTaskRegistry::create(f);
+    auto writer=std::make_shared<CallbackBody>();
+    auto invalidated=std::make_shared<CallbackBody>();
+    auto after=std::make_shared<CallbackBody>();
+    auto s0=stale->publish_task(1,0,41,writer,f);
+    auto s1=stale->publish_task(2,1,42,invalidated,f);
+    auto s2=stale->publish_task(3,2,43,after,f);
+    writer->action=[&] {
+        check(stale->store_object_cookie_from_source(s1,1,f),"body invalidates next source cookie");
+        return NativeTaskStep::returned(1);
+    };
+    check(s0&&s1&&s2&&stale->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          invalidated->runs==0&&invalidated->cleanups==1&&after->runs==1,
+          "stale next saves its successor before cookie-one cleanup and continues");
+
+    auto self=NativeRetailTaskRegistry::create(f);
+    auto self_body=std::make_shared<CallbackBody>();
+    auto skipped=std::make_shared<CallbackBody>();
+    auto self_task=self->publish_task(1,0,51,self_body,f);
+    check(bool(self->publish_task(2,1,52,skipped,f)),"self unlink successor prepared");
+    self_body->action=[&] {
+        check(self->retire_link(self_task,f),"current unlink performs source current guard");
+        return NativeTaskStep::returned(1);
+    };
+    check(!self->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          f.kind==RetailTaskRegistryError::after_effect_unknown&&
+          self->observe(f)->after_effect_unknown&&skipped->runs==0&&self_body->cleanups==0,
+          "self-unlinked current link refuses recycled-link correspondence after source effects");
+    check(!self->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          f.kind==RetailTaskRegistryError::after_effect_unknown,"self unlink refusal cannot replay task");
+
+    auto recursive=NativeRetailTaskRegistry::create(f);
+    auto recursive_body=std::make_shared<CallbackBody>();
+    auto recursive_task=recursive->publish_task(1,0,61,recursive_body,f);
+    NativeRetailTaskExecution execution(*recursive);
+    recursive_body->action=[&] {
+        RetailTaskExecutionFailure ef;
+        const auto before=execution.observe(recursive_task,ef);
+        RetailTaskRegistryFailure nested;
+        check(before&&!recursive->dispatch_first_root_zero_flags_from_12e670(false,false,context,nested)&&
+              nested.kind==RetailTaskRegistryError::callout_active,
+              "recursive dispatcher refuses before source state mutation");
+        const auto after=execution.observe(recursive_task,ef);
+        check(after&&after->stored_wait==before->stored_wait&&after->running==before->running,
+              "recursive refusal preserves current wait and execution state");
+        return NativeTaskStep::returned(1);
+    };
+    check(recursive_task&&recursive->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          recursive_body->runs==1&&!recursive->observe(f)->after_effect_unknown,
+          "guarded recursive dispatch leaves ordinary outer dispatch usable");
+}
+
+void check_armory_required_data() {
+    RetailTaskRegistryFailure f;
+    RetailGamePoolFailure pf;
+    RetailObserverListFailure of;
+    NativeRetailTaskScriptContextState context;
+    auto no_pool=NativeRetailTaskRegistry::create(f);
+    auto body=std::make_shared<CallbackBody>();
+    auto data=std::make_shared<RockData>(71);
+    check(!no_pool->publish_armory_rocks_task_from_12de80(72,body,data,f)&&
+          f.kind==RetailTaskRegistryError::game_pool,
+          "A010 required data cannot bypass real owned observer pool");
+    std::shared_ptr<NativeRetailGamePool> pool(NativeRetailGamePool::initialize(2,pf));
+    auto registry=NativeRetailTaskRegistry::create(pool,f);
+    check(registry&&!registry->publish_armory_rocks_task_from_12de80(72,body,{},f)&&
+          f.kind==RetailTaskRegistryError::invalid_body&&
+          !registry->publish_armory_rocks_task_from_12de80(0,body,data,f)&&
+          f.kind==RetailTaskRegistryError::unsupported_source_branch,
+          "A010 missing data and unproved zero source cookie refuse without publication");
+    std::shared_ptr<NativeRetailObserverList> actual_e8;
+    body->action=[&] {
+        actual_e8=registry->current_task_observers_from_158080(f);
+        const auto actual=actual_e8 ? actual_e8->first_live_from_130860(of) :
+            std::optional<std::shared_ptr<NativeRetailObservedObject>>{};
+        check(actual&&*actual==data,"A010 body resolves actual owned E8 data identity");
+        return NativeTaskStep::returned(1);
+    };
+    auto task=registry->publish_armory_rocks_task_from_12de80(72,body,data,f);
+    auto observed=registry->observe(f);
+    check(task&&observed&&observed->ordered.size()==1&&observed->ordered[0].kind==0xa010&&
+          observed->ordered[0].priority==32&&observed->ordered[0].program_class==RetailTaskProgramClass::plain_12ec50,
+          "A010 publication fixes only proved plain kind and priority");
+    check(registry->store_link_flags_from_source(task,0x80,f)&&
+          !registry->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          f.kind==RetailTaskRegistryError::unsupported_source_branch&&body->runs==0&&
+          registry->store_link_flags_from_source(task,0,f),
+          "A010 publication does not admit unknown later task-link flags");
+    check(registry->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&body->runs==1&&
+          registry->dispatch_first_root_zero_flags_from_12e670(true,false,context,f)&&body->runs==1&&
+          registry->dispatch_first_root_zero_flags_from_12e670(false,true,context,f)&&body->runs==1&&
+          registry->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&body->runs==2,
+          "A010 required-data policy preserves fixed-one readiness and both live pause gates");
+    std::vector<int> cleanup_order;
+    data->on_cleanup=[&] { cleanup_order.push_back(1); };
+    body->on_cleanup=[&](bool allowed) { check(allowed,"A010 source cleanup release permitted");cleanup_order.push_back(2); };
+    body->action=[] { return NativeTaskStep::returned(-1); };
+    check(registry->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          cleanup_order==std::vector<int>({1,2})&&data->cleanups==1&&body->cleanups==1,
+          "A010 negative return drains owned E8 data before plain body cleanup");
+    check(registry->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          registry->observe(f)->ordered.empty()&&body->cleanups==1&&data->cleanups==1,
+          "later stale wrapper recycling never repeats required data or body cleanup");
+
+    auto expired=NativeRetailTaskRegistry::create(pool,f);
+    auto expired_body=std::make_shared<CallbackBody>();
+    auto expired_data=std::make_shared<RockData>(81);
+    auto expired_task=expired->publish_armory_rocks_task_from_12de80(82,expired_body,expired_data,f);
+    auto source_context=std::make_shared<Context>();
+    RetailTaskScriptContextFailure cf;
+    check(context.publish_matched_context_from_2168f0(source_context,cf),"pre-existing typed context prepared");
+    expired_data->cookie=0;
+    check(expired_task&&expired->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          expired_body->runs==0&&expired_body->cleanups==1&&expired_data->cleanups==0&&
+          context.active_context(cf)&&*context.active_context(cf)==source_context,
+          "expired required data cleans task before body and skips normal-return context clear");
+    check(expired->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          expired->observe(f)->ordered.empty()&&expired_body->cleanups==1,
+          "expired required data task wrapper is recycled only on later stale pass");
+
+    auto stale=NativeRetailTaskRegistry::create(pool,f);
+    auto stale_body=std::make_shared<CallbackBody>();
+    auto stale_data=std::make_shared<RockData>(91);
+    auto stale_task=stale->publish_armory_rocks_task_from_12de80(92,stale_body,stale_data,f);
+    std::vector<int> expired_order;
+    stale_data->on_cleanup=[&] {
+        expired_order.push_back(1);
+        RetailTaskRegistryFailure nested;
+        check(!stale->find_first_live(0xa010,nested)&&
+              nested.kind==RetailTaskRegistryError::callout_active,
+              "required-data stale cleanup cannot introduce unproved registry mutation");
+    };
+    stale_body->on_cleanup=[&](bool) { expired_order.push_back(2); };
+    stale_data->cookie=1;
+    check(stale_task&&stale->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          stale_body->runs==0&&expired_order==std::vector<int>({1,2}),
+          "required-data stale cookie-one traversal performs actual observer cleanup before task cleanup");
+
+    auto replaced=NativeRetailTaskRegistry::create(pool,f);
+    auto replacement_body=std::make_shared<CallbackBody>();
+    auto original_data=std::make_shared<RockData>(101);
+    auto other_data=std::make_shared<RockData>(102);
+    replacement_body->action=[&] {
+        auto root=replaced->current_task_observers_from_158080(f);
+        check(root&&root->insert_owned_argument_from_12fee0(other_data,of),"fixture inserts unbound first data");
+        return NativeTaskStep::returned(1);
+    };
+    auto replacement_task=replaced->publish_armory_rocks_task_from_12de80(103,replacement_body,original_data,f);
+    check(replacement_task&&replaced->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          !replaced->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          f.kind==RetailTaskRegistryError::unsupported_source_branch&&replacement_body->runs==1,
+          "A010 replacement first live data refuses without captured-data fallback");
+
+    auto rebound=NativeRetailTaskRegistry::create(pool,f);
+    auto rebound_body=std::make_shared<CallbackBody>();
+    auto rebound_data=std::make_shared<RockData>(104);
+    rebound_body->action=[&] {
+        auto root=rebound->current_task_observers_from_158080(f);
+        rebound_data->cookie=105;
+        check(root&&root->insert_owned_argument_from_12fee0(rebound_data,of),
+              "fixture relinks same data object with different source lifetime");
+        return NativeTaskStep::returned(1);
+    };
+    auto rebound_task=rebound->publish_armory_rocks_task_from_12de80(106,rebound_body,rebound_data,f);
+    check(rebound_task&&rebound->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          !rebound->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          f.kind==RetailTaskRegistryError::unsupported_source_branch&&rebound_body->runs==1,
+          "A010 born data policy refuses same-object relink into an unproved new lifetime");
+
+    auto transfer=NativeRetailTaskRegistry::create(pool,f);
+    auto transfer_body=std::make_shared<CallbackBody>();
+    auto transfer_data=std::make_shared<RockData>(111);
+    auto transfer_task=transfer->publish_armory_rocks_task_from_12de80(112,transfer_body,transfer_data,f);
+    transfer_data->cookie=0;
+    transfer_body->on_cleanup=[](bool) { throw detail::NativeMainReentry{nullptr,19}; };
+    bool transferred=false;
+    try { transfer->dispatch_first_root_zero_flags_from_12e670(false,false,context,f); }
+    catch(const detail::NativeMainReentry& why) {transferred=why.owner==nullptr&&why.value==19;}
+    check(transfer_task&&transferred&&transfer_body->cleanups==1&&transfer_body->runs==0&&
+          transfer->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          transfer_body->cleanups==1,"required-data cleanup preserves Main transfer without replay");
+
+    auto failure=NativeRetailTaskRegistry::create(pool,f);
+    auto failure_body=std::make_shared<CallbackBody>();
+    auto failure_data=std::make_shared<RockData>(121);
+    auto failure_task=failure->publish_armory_rocks_task_from_12de80(122,failure_body,failure_data,f);
+    failure_data->cookie=0;
+    failure_body->on_cleanup=[](bool) { throw std::runtime_error("required cleanup failure"); };
+    check(failure_task&&!failure->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          f.kind==RetailTaskRegistryError::native_exception&&failure_body->cleanups==1&&
+          !failure->dispatch_first_root_zero_flags_from_12e670(false,false,context,f)&&
+          f.kind==RetailTaskRegistryError::after_effect_unknown&&failure_body->cleanups==1,
+          "required-data cleanup failure latches partial effect and cannot replay");
+
+    // Publication is transactional native staging. The actual data producer
+    // retains rollback responsibility until the task becomes observable.
+    std::shared_ptr<NativeRetailGamePool> measured_pool(NativeRetailGamePool::initialize(2,pf));
+    auto measured=NativeRetailTaskRegistry::create(measured_pool,f);
+    auto measured_body=std::make_shared<CallbackBody>();
+    auto measured_data=std::make_shared<RockData>(131);
+    allocation_attempts=0;fail_allocation_at=-1;count_allocations=true;
+    auto measured_task=measured->publish_armory_rocks_task_from_12de80(132,measured_body,measured_data,f);
+    count_allocations=false;
+    const auto cuts=allocation_attempts;
+    check(measured_task&&cuts>0,"A010 publication measures owned-root/data/task staging allocations");
+    for(long cut=0;cut<cuts;++cut) {
+        std::shared_ptr<NativeRetailGamePool> fault_pool(NativeRetailGamePool::initialize(2,pf));
+        auto fault_registry=NativeRetailTaskRegistry::create(fault_pool,f);
+        auto fault_body=std::make_shared<CallbackBody>();
+        auto fault_data=std::make_shared<RockData>(141);
+        allocation_attempts=0;fail_allocation_at=cut;count_allocations=true;
+        auto refused=fault_registry->publish_armory_rocks_task_from_12de80(142,fault_body,fault_data,f);
+        count_allocations=false;fail_allocation_at=-1;
+        check(!refused&&f.kind!=RetailTaskRegistryError::none&&
+              fault_registry->observe(f)->ordered.empty()&&
+              fault_pool->observe(pf)->active_records==0&&fault_data->cookie==141&&
+              fault_data->cleanups==0&&fault_body->cleanups==0,
+              "each A010 staging cut leaves roots empty and unpublished producer data owned by caller");
+    }
+}
 std::shared_ptr<NativeRetailTaskObject> publish(NativeRetailTaskRegistry& registry,
     std::uint32_t kind,std::int32_t priority,std::uint32_t cookie,
     const std::shared_ptr<TestBody>& body) {
@@ -65,6 +368,9 @@ void operator delete(void* p,std::size_t) noexcept { std::free(p); }
 
 int main() {
     try {
+        std::puts("SOURCE_ARMORY_TASK_BOUNDARY_READY");
+        check_live_dispatch_mutations();
+        check_armory_required_data();
         RetailTaskRegistryFailure f;
         auto registry=NativeRetailTaskRegistry::create(f);
         check(bool(registry),"native dynamic task registry born");
@@ -242,6 +548,7 @@ int main() {
                   fault_registry->observe(f)->ordered.empty(),
                   "each pre-publication allocation cut leaves source root empty");
         }
+        std::puts("PASS_NATIVE_ARMORY_TASK_BOUNDARY");
         std::printf("PASS native retail ordered task registry: %ld publication allocation cuts; actual task producers/dispatch/main gate open\n",cuts);
         return 0;
     } catch(const std::exception& e) {

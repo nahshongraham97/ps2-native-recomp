@@ -1,0 +1,30 @@
+{
+  "status": "PREPARED_EXISTING_ASSERTIONS_UNCHANGED",
+  "runners": [
+    {
+      "original": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\baseline-02\\run_baseline.py",
+      "original_sha256": "a310716c97b81789c857754f1207dec4f046d4320b66aefd22ff639ef69bf183",
+      "adapted": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\run_baseline.py",
+      "adapted_sha256": "87613f892e01c52615745186f98c65877fce4f25325b58cc983ddb0b4b9639de"
+    },
+    {
+      "original": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\refresh_prototypes02.py",
+      "original_sha256": "492937335b73130200f861e8e95aea38140afd37bdcb3c6216db600597743839",
+      "adapted": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\refresh_prototypes01.py",
+      "adapted_sha256": "7307a1d7c9e6e7a934d064e1bd6c03e18882b4cf69384066e96ec19d64de0229"
+    },
+    {
+      "original": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\run_validation01.py",
+      "original_sha256": "069abd7316cc939bba189a6abd2e292adbc20479415dd43ea18766761b21dc51",
+      "adapted": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\run_validation01.py",
+      "adapted_sha256": "78afbb3177149839d7f1d98bed1c23ad753ba6959adc018d9980d11929b182bd"
+    },
+    {
+      "original": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\update_prototype_measurement02.py",
+      "original_sha256": "170ed193bbf74ee498b19ca066b73b211f4d235027c69421101beed7a4ce7bfe",
+      "adapted": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\update_prototype_measurement01.py",
+      "adapted_sha256": "a5df803232608eba423b676cba447e2e3d30027a595e4f22176916f54f6a7464"
+    }
+  ],
+  "prior_preparation_refusal": "One absent backup-name replacement was refused before script creation. Actual original uses before-01 already; preserved, no check weakening or native change."
+}

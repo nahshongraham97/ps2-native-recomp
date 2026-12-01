@@ -1,0 +1,118 @@
+{
+  "status": "PASS_CLOSED_ADAPTER_POLICY",
+  "reference_freeze": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\REFERENCE_FREEZE_BEFORE_CANDIDATE.json",
+    "bytes": 1109,
+    "sha256": "b3c916651478ea1ac211993caaff5d6599b1029f8f31bc231068c4794f4621ac"
+  },
+  "source_pins": [
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\runtime\\include\\mka\\retail_armory_rocks_random.hpp",
+      "bytes": 1448,
+      "sha256": "88c860bfd05c2fccf1d7f83685e7c5b2d5683d10ffc3c05d784592cf979a795e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\runtime\\src\\native\\retail_armory_rocks_random.cpp",
+      "bytes": 6655,
+      "sha256": "7b7db0c4d1c95e36227aff15c17e94c0acdbe621e26fb1e07c359ac165e00d5b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_random.cpp",
+      "bytes": 2968,
+      "sha256": "8640389a7403d7c7425b43b730dfabf15805e9934864d466f66ecec38df2379b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_random.hpp",
+      "bytes": 1280,
+      "sha256": "1c654a7d2703a69e9fa9073c44c9d5a8849b2680b415029553158b95cf79c014"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp-backup-20261110\\runtime\\include\\ps2\\cpu.hpp",
+      "bytes": 2040,
+      "sha256": "2eb8c482859337add6480f0a1f0ad79ab908dda6d878d575f84f554ecf81c0fe"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp-backup-20261110\\runtime\\include\\ps2\\fpu.hpp",
+      "bytes": 12437,
+      "sha256": "c318a2e548f8b8473719c4cde9b414980c75ca53ac9ec52781b72c1792099c5c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "bytes": 13824,
+      "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\candidate_driver.private.cpp",
+      "bytes": 6258,
+      "sha256": "cf7fedfbad763604b7b67cc3acd260ab56d28cf7684f4cdaf16a5ae88e074fb6"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\reference_support.private.inc",
+      "bytes": 3983,
+      "sha256": "d015aa23cf4c329e8be7b7e89fc51e13e214b4c23c227d549e2908192a92734c"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "--target=x86_64-w64-windows-gnu",
+        "-std=c++20",
+        "-O2",
+        "-ffp-contract=off",
+        "-frounding-math",
+        "-ID:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\runtime\\include",
+        "-IC:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include",
+        "-IC:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp-backup-20261110\\runtime\\include",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\candidate_driver.private.cpp",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\runtime\\src\\native\\retail_armory_rocks_random.cpp",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_random.cpp",
+        "-o",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\candidate.exe"
+      ],
+      "exit": 0,
+      "seconds": 1.4748442999989493,
+      "affinity": "0xF0",
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\compile.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\compile.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\candidate.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\reference-outputs.private.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.06222639999759849,
+      "affinity": "0xF0",
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\run.stdout.log",
+        "bytes": 382,
+        "sha256": "9ee9867f04330f876e6dd012b65d4ed309218526a2ce77a37eda456929b0e405"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\candidate.exe",
+    "bytes": 107008,
+    "sha256": "920108f666d77a05f42c879e33889c7f29314930e04fff1682cf6af173b7c4e4"
+  },
+  "result_stdout": "ROCKS_CLOSED_RANDOM_READY\r\nPAIR 1 3D4CCCCD 0\r\nPAIR 1 3E4CCCCD 0\r\nPAIR 1 3ECCCCCD 0\r\nPAIR 1 3F000000 0\r\nPAIR 1 3F19999A 0\r\nPAIR 1 41200000 0\r\nPAIR 1 41700000 0\r\nPAIR 1 41A00000 0\r\nPAIR 0 3DCCCCCD 0\r\nPAIR 0 3E4CCCCD 0\r\nPAIR 0 40400000 0\r\nPAIR 0 40840000 0\r\nPAIR 0 41200000 0\r\nTOTAL 851968 MISMATCHES 0 ZERO_REFERENCE 16 ZERO_SAMPLING 4 REFUSALS 9 ROUNDING_CONTROLS 52 CHECKS 1704096\r\n",
+  "canonical_edits": 0,
+  "physical_EE_equivalence": "OPEN",
+  "whole_function_admission": "OPEN",
+  "source_program_execution": false,
+  "production_candidate_has_no_PS2_dependency": true
+}

@@ -15,13 +15,14 @@
 #include "mka/retail_live_scene_reference.hpp"
 #include "mka/retail_camera_world.hpp"
 #include "mka/retail_arcade_ladder.hpp"
+#include "mka/material_maintenance.hpp"
 #include <cstdint>
 #include <memory>
 #include <optional>
 #include <thread>
 
 namespace mka::retail {
-enum class RetailGameSessionError { none, wrong_thread, allocation, controls, settings, native_exception, task_domain, task_lists, initial_game_tasks, options, profile_records };
+enum class RetailGameSessionError { none, wrong_thread, allocation, controls, settings, native_exception, task_domain, task_lists, initial_game_tasks, options, profile_records, game_step };
 struct RetailGameSessionFailure {
     RetailGameSessionError kind{RetailGameSessionError::none};
     const char* operation{""};
@@ -32,6 +33,7 @@ struct RetailGameSessionFailure {
     RetailTaskDomainFailure task_domain;
     RetailGameTaskListFailure task_lists;
     RetailInitialGameTaskFailure initial_game_tasks;
+    game::MaterialMaintenanceFailure game_step;
 };
 // Native game globals outlive an individual main/frame-control object. This
 // owner has no guest address map, register state or platform device model.
@@ -39,7 +41,7 @@ struct RetailGameSessionFailure {
 class NativeRetailRendererCore;
 class NativeRetailSavedProfileRecords;
 class NativeRetailLoadedSystemArt;
-class NativeRetailGameSession final {
+class NativeRetailGameSession final : public std::enable_shared_from_this<NativeRetailGameSession> {
 public:
     static std::shared_ptr<NativeRetailGameSession> create(RetailGameSessionFailure&) noexcept;
     ~NativeRetailGameSession();
@@ -54,6 +56,13 @@ public:
     // Borrowed values require this retained session to span the call.
     NativeRetailGameOptions* game_options(RetailGameSessionFailure&) noexcept;
     NativeRetailRandom* random(RetailGameSessionFailure&) noexcept;
+    // One current source-step owner shared by Main/materials/effects. Reads do
+    // not refresh. Before the actual source initialization it refuses by name.
+    std::shared_ptr<game::NativeMaterialGameStep> game_step(RetailGameSessionFailure&) const noexcept;
+    bool refresh_game_step_from_122ad0(RetailGameSessionFailure&) noexcept;
+    bool clear_game_step_from_17a9a0(RetailGameSessionFailure&) noexcept;
+    std::optional<game::MaterialScalarWord> apply_zero_game_step_from_122b90(
+        game::MaterialScalarWord,RetailGameSessionFailure&) noexcept;
     NativeRetailAuxiliaryWords* auxiliary_words(RetailGameSessionFailure&) noexcept;
     NativeRetailInitialTaskState* initial_task_state(RetailGameSessionFailure&) noexcept;
     NativeRetailTaskDomain* task_domain(RetailGameSessionFailure&) noexcept;
@@ -92,6 +101,8 @@ private:
     std::unique_ptr<NativeRetailTaskDomain> task_domain_;
     NativeRetailGameOptions game_options_;
     NativeRetailRandom random_;
+    std::shared_ptr<game::NativeMaterialGameStep> game_step_;
+    bool game_step_mutation_active_{};
     NativeRetailAuxiliaryWords auxiliary_;
     NativeRetailInitialTaskState initial_task_state_;
     RetailGameRecordResetSnapshot game_record_values_;

@@ -1,0 +1,1058 @@
+{
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "bytes": 13824
+  },
+  "ninja": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+    "sha256": "e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8",
+    "bytes": 603648
+  },
+  "cache": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\CMakeCache.txt",
+    "sha256": "40303203ed5d0b12fab40ed39c4c0a372aee4126a87beab3a7dcbe052e70f34f",
+    "bytes": 20156
+  },
+  "build_ninja": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\build.ninja",
+    "sha256": "642658dfa0851ba9f7af12fdcddf4dea182f6186056c52239ce4f21a076aada6",
+    "bytes": 2743759
+  },
+  "build_argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+    "-C",
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build",
+    "-j4",
+    "-k0",
+    "-v",
+    "test_generated_stack_frames.exe",
+    "test_native_allocation_class.exe",
+    "test_native_content_volume_owner.exe",
+    "test_native_file.exe",
+    "test_native_headless_entry_run.exe",
+    "test_native_movie_gl_device.exe",
+    "test_native_retail_action_history.exe",
+    "test_native_retail_active_overlay.exe",
+    "test_native_retail_camera_bootstrap.exe",
+    "test_native_retail_display_movie_presentation.exe",
+    "test_native_retail_frame_work_storage.exe",
+    "test_native_retail_game_pool.exe",
+    "test_native_retail_game_resource_registry.exe",
+    "test_native_retail_game_session.exe",
+    "test_native_retail_initial_game_tasks.exe",
+    "test_native_retail_initial_reset_arcade.exe",
+    "test_native_retail_input_admission.exe",
+    "test_native_retail_input_assignments.exe",
+    "test_native_retail_input_poll.exe",
+    "test_native_retail_input_roles.exe",
+    "test_native_retail_input_selection.exe",
+    "test_native_retail_input_task_argument.exe",
+    "test_native_retail_loaded_system_art.exe",
+    "test_native_retail_main_frame_gates.exe",
+    "test_native_retail_mode_service.exe",
+    "test_native_retail_movie_variant_oracle.exe",
+    "test_native_retail_online_stub.exe",
+    "test_native_retail_pad_control.exe",
+    "test_native_retail_permanent_strings.exe",
+    "test_native_retail_profile_aggregate_main.exe",
+    "test_native_retail_profile_image.exe",
+    "test_native_retail_profile_input_reset.exe",
+    "test_native_retail_random.exe",
+    "test_native_retail_renderer_allocator.exe",
+    "test_native_retail_renderer_cameras.exe",
+    "test_native_retail_renderer_core.exe",
+    "test_native_retail_renderer_frames.exe",
+    "test_native_retail_renderer_geometry.exe",
+    "test_native_retail_renderer_images.exe",
+    "test_native_retail_renderer_materials.exe",
+    "test_native_retail_renderer_matrix.exe",
+    "test_native_retail_renderer_raster_registration.exe",
+    "test_native_retail_renderer_rasters.exe",
+    "test_native_retail_renderer_streams.exe",
+    "test_native_retail_renderer_texture_dictionaries.exe",
+    "test_native_retail_renderer_textures.exe",
+    "test_native_retail_renderer_world.exe",
+    "test_native_retail_reset_sound.exe",
+    "test_native_retail_saved_profile_child.exe",
+    "test_native_retail_saved_profile_records.exe",
+    "test_native_retail_sound_metadata.exe",
+    "test_native_retail_startup_initialization.exe",
+    "test_native_retail_task_domain.exe",
+    "test_native_retail_task_registry.exe",
+    "test_native_retail_text_storage.exe",
+    "test_native_startup_missing_bindings.exe",
+    "test_phase4_aot_equivalence.exe",
+    "test_phase5_generated_transform.exe",
+    "test_phase5_index_transform.exe"
+  ],
+  "recipe_argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+    "-C",
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build",
+    "-t",
+    "commands",
+    "test_generated_stack_frames.exe",
+    "test_native_allocation_class.exe",
+    "test_native_content_volume_owner.exe",
+    "test_native_file.exe",
+    "test_native_headless_entry_run.exe",
+    "test_native_movie_gl_device.exe",
+    "test_native_retail_action_history.exe",
+    "test_native_retail_active_overlay.exe",
+    "test_native_retail_camera_bootstrap.exe",
+    "test_native_retail_display_movie_presentation.exe",
+    "test_native_retail_frame_work_storage.exe",
+    "test_native_retail_game_pool.exe",
+    "test_native_retail_game_resource_registry.exe",
+    "test_native_retail_game_session.exe",
+    "test_native_retail_initial_game_tasks.exe",
+    "test_native_retail_initial_reset_arcade.exe",
+    "test_native_retail_input_admission.exe",
+    "test_native_retail_input_assignments.exe",
+    "test_native_retail_input_poll.exe",
+    "test_native_retail_input_roles.exe",
+    "test_native_retail_input_selection.exe",
+    "test_native_retail_input_task_argument.exe",
+    "test_native_retail_loaded_system_art.exe",
+    "test_native_retail_main_frame_gates.exe",
+    "test_native_retail_mode_service.exe",
+    "test_native_retail_movie_variant_oracle.exe",
+    "test_native_retail_online_stub.exe",
+    "test_native_retail_pad_control.exe",
+    "test_native_retail_permanent_strings.exe",
+    "test_native_retail_profile_aggregate_main.exe",
+    "test_native_retail_profile_image.exe",
+    "test_native_retail_profile_input_reset.exe",
+    "test_native_retail_random.exe",
+    "test_native_retail_renderer_allocator.exe",
+    "test_native_retail_renderer_cameras.exe",
+    "test_native_retail_renderer_core.exe",
+    "test_native_retail_renderer_frames.exe",
+    "test_native_retail_renderer_geometry.exe",
+    "test_native_retail_renderer_images.exe",
+    "test_native_retail_renderer_materials.exe",
+    "test_native_retail_renderer_matrix.exe",
+    "test_native_retail_renderer_raster_registration.exe",
+    "test_native_retail_renderer_rasters.exe",
+    "test_native_retail_renderer_streams.exe",
+    "test_native_retail_renderer_texture_dictionaries.exe",
+    "test_native_retail_renderer_textures.exe",
+    "test_native_retail_renderer_world.exe",
+    "test_native_retail_reset_sound.exe",
+    "test_native_retail_saved_profile_child.exe",
+    "test_native_retail_saved_profile_records.exe",
+    "test_native_retail_sound_metadata.exe",
+    "test_native_retail_startup_initialization.exe",
+    "test_native_retail_task_domain.exe",
+    "test_native_retail_task_registry.exe",
+    "test_native_retail_text_storage.exe",
+    "test_native_startup_missing_bindings.exe",
+    "test_phase4_aot_equivalence.exe",
+    "test_phase5_generated_transform.exe",
+    "test_phase5_index_transform.exe"
+  ],
+  "invocations": [
+    {
+      "name": "test_native_allocation_class",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_allocation_class.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_content_volume_owner",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_content_volume_owner.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f065df3\\fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_file",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_file.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_movie_gl_device",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_movie_gl_device.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\modules\\MOVIER.ovl",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-movie-decode-20261119\\decoded-02"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_action_history",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_action_history.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_camera_bootstrap",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_camera_bootstrap.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\ffd7ed9\\empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_frame_work_storage",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_frame_work_storage.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\fa4b4b6\\empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_game_pool",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_game_pool.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_game_resource_registry",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_game_resource_registry.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_game_session",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_game_session.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_initial_game_tasks",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_initial_game_tasks.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_initial_reset_arcade",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_initial_reset_arcade.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f58d2e5\\empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_input_admission",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_admission.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f2bf7f3\\empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_input_assignments",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_assignments.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_input_poll",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_poll.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_input_roles",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_roles.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_input_selection",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_selection.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_input_task_argument",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_task_argument.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_loaded_system_art",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_loaded_system_art.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f7b9300\\fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_main_frame_gates",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_main_frame_gates.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f2a1541\\empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_mode_service",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_mode_service.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_online_stub",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_online_stub.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_pad_control",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_pad_control.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_permanent_strings",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_permanent_strings.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f2941a7\\strings.tsv",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f2941a7\\fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_profile_aggregate_main",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_profile_aggregate_main.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f868a32\\empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_profile_image",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_profile_image.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_profile_input_reset",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_profile_input_reset.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_random",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_random.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\reference-01\\reference-vectors.tsv"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_reset_sound",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_reset_sound.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f439fe5\\fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_saved_profile_child",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_saved_profile_child.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_saved_profile_records",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_saved_profile_records.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\fa28ced\\fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_sound_metadata",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_sound_metadata.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-sound-metadata-resolver-20261122\\expected-metadata.tsv"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_startup_initialization",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_startup_initialization.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_task_domain",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_domain.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_task_registry",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_registry.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_text_storage",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_text_storage.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_allocator",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_allocator.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_core",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_core.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_matrix",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_matrix.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_frames",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_frames.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_streams",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_streams.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\fd2bb26\\fixture"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_cameras",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_cameras.exe",
+        ".",
+        "research/runs/native-xbox-renderer-0405-20261122/depth-expected.tsv"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_images",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_images.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f8f87dc\\fixture",
+        "research/runs/native-xbox-renderer-0406-implementation-20261122/gamma-one-expected.json"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_raster_registration",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_raster_registration.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_rasters",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_rasters.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_textures",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_textures.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_texture_dictionaries",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_texture_dictionaries.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_world",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_world.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_materials",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_materials.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_renderer_geometry",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_geometry.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_display_movie_presentation",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_display_movie_presentation.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_headless_entry_run",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_headless_entry_run.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_retail_movie_variant_oracle",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_movie_variant_oracle.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_native_startup_missing_bindings",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_startup_missing_bindings.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_phase4_aot_equivalence-states",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase4_aot_equivalence.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\vu1\\vu1_table.cpp"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_phase4_aot_equivalence-planted-packet",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase4_aot_equivalence.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\vu1\\vu1_table.cpp",
+        "--planted-failure-vu-packet"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "name": "test_native_retail_active_overlay",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_active_overlay.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\actual-overlay"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_phase5_generated_transform-normal",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase5_generated_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_phase5_generated_transform-planted-mode",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase5_generated_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "--planted-failure-mode"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "name": "test_phase5_index_transform-corpus-inapplicable",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase5_index_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "name": "test_phase5_index_transform-planted-value",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase5_index_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10",
+        "--planted-value"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "name": "test_phase5_index_transform-planted-field",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase5_index_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10",
+        "--planted-field"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "name": "test_generated_stack_frames-normal",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_generated_stack_frames.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "name": "test_generated_stack_frames-planted-frame-size",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_generated_stack_frames.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "--planted-frame-size"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "name": "test_generated_stack_frames-planted-ra-clobber",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_generated_stack_frames.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "--planted-ra-clobber"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    }
+  ],
+  "before_binaries": [
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_generated_stack_frames.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_allocation_class.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_content_volume_owner.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_file.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_headless_entry_run.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_movie_gl_device.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_action_history.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_active_overlay.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_camera_bootstrap.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_display_movie_presentation.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_frame_work_storage.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_game_pool.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_game_resource_registry.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_game_session.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_initial_game_tasks.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_initial_reset_arcade.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_admission.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_assignments.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_poll.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_roles.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_selection.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_input_task_argument.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_loaded_system_art.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_main_frame_gates.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_mode_service.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_movie_variant_oracle.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_online_stub.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_pad_control.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_permanent_strings.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_profile_aggregate_main.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_profile_image.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_profile_input_reset.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_random.exe",
+      "sha256": "0ee62ec01768d239da707fb43e76b411f535cb1ed0a297286a4e8979850f0bae",
+      "bytes": 1483264
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_allocator.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_cameras.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_core.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_frames.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_geometry.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_images.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_materials.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_matrix.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_raster_registration.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_rasters.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_streams.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_texture_dictionaries.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_textures.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_world.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_reset_sound.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_saved_profile_child.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_saved_profile_records.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_sound_metadata.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_startup_initialization.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_domain.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_registry.exe",
+      "sha256": "30c9e883de7c52ffa647b53fa125d88cfc86c67f06d28ec4cd819b9d6cca1d4f",
+      "bytes": 963072
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_text_storage.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_startup_missing_bindings.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase4_aot_equivalence.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase5_generated_transform.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase5_index_transform.exe",
+      "missing_before": true,
+      "reason": "Prior failed actual linker removed output; all59target build still mandatory"
+    }
+  ],
+  "source_join": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\SOURCES_BEFORE.json",
+    "sha256": "2f5662f4d15e69d2d81453b9fd5839bc68382ada9497ef6c9f4bc213fb911cc8",
+    "bytes": 126175
+  },
+  "generated": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\GENERATED_BEFORE.json",
+    "sha256": "9c602ba5c1b52d865f9c0c9ac635cc74a35166ee28c27cf18df7b30b4d0cad19",
+    "bytes": 101751
+  },
+  "protected": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\PROTECTED_BEFORE.json",
+    "sha256": "8d257fca0734565f6d2c90237541219d46786e21e5ef6af984471b21f27e0741",
+    "bytes": 1390829
+  },
+  "affinity_mask": 15,
+  "max_jobs": 4,
+  "head": "d9fc989d7df7d3630c69522ea856aac3fe820348",
+  "branch": "main",
+  "runner": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\run_baseline.py",
+    "sha256": "87613f892e01c52615745186f98c65877fce4f25325b58cc983ddb0b4b9639de",
+    "bytes": 9949
+  },
+  "scope": "All59existing native component targets/65variants; actualNinja graph rebuilds affected dependencies. Native component regression only, no oracle/game."
+}

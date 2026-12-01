@@ -1,0 +1,24 @@
+{
+  "status": "RUNNER_MISSING_FROZEN_RANDOM_TSV_ARGUMENT",
+  "build_passed": true,
+  "native_component_failures": 0,
+  "completed_unchanged_clients": 7,
+  "failed_command": {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_random.exe"
+    ],
+    "exit_code": 1,
+    "seconds": 0.02803180000046268,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_random.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_random.stderr.log",
+      "sha256": "f31af0c07bf1b914e9150c759ea0db48b089d8ae48478f70da7664ed2b57bab5",
+      "bytes": 33
+    }
+  },
+  "correction": "Supply the already-pinned original random TSV; rerun only this refused invocation and the not-yet-run new adapter test. Preserve all earlier passed clients/build/source snapshots."
+}

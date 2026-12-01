@@ -1,0 +1,113 @@
+{
+  "utc": "2026-11-30T23:24:14.812744+00:00",
+  "status": "READ_ONLY_FINAL_SHARED_STEP_REVIEW_NO_UNRESOLVED_CONCRETE_DEFECT_FOUND",
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\material_maintenance.hpp",
+      "snapshot": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\runtime\\include\\mka\\material_maintenance.hpp",
+      "sha256": "ebbbd15b8c60ffebfb457c1c3a1a5c02cff79f91f7b37cc979d96e1598093d50",
+      "initial_implementation_sha256": "ab1f5269e26a4c2a6e672e9e7cdad9a49fa19edea77e938786d4e3f9b4811b80",
+      "current_source_still_matches_snapshot": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\material_maintenance.cpp",
+      "snapshot": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\runtime\\src\\native\\material_maintenance.cpp",
+      "sha256": "05ea333535e04b4ecbbf5581ceae34e7a899930908ffa33c09009f6a9afac5df",
+      "initial_implementation_sha256": "78677327dc1a71abb8e15853f78bf9bb04ef64b4d4ca80458f944b5bccc4db07",
+      "current_source_still_matches_snapshot": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+      "snapshot": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\runtime\\include\\mka\\retail_game_session.hpp",
+      "sha256": "39c1e972826d26fa1f7b83ea842efab9e5569ad43e4f6253a3962a0e3718edc3",
+      "initial_implementation_sha256": "c1fcdaa1f83601b3256897c68842630d392c65483fd32ee784b8d4d7d20f0a6c",
+      "current_source_still_matches_snapshot": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp",
+      "snapshot": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\runtime\\src\\native\\retail_game_session.cpp",
+      "sha256": "75352196e0f516f4dbeba7a5b198d1a404f9151848934f5a753d056c1886af79",
+      "initial_implementation_sha256": "a17a4e3d00133925801ef2f7b94f51d966f30be642eb2e32a3d9210cc512b202",
+      "current_source_still_matches_snapshot": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main.hpp",
+      "snapshot": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\runtime\\include\\mka\\retail_main.hpp",
+      "sha256": "2a14c4f37b7865a29cff416af0122ef3f2adbc19ea762a9caaee7e5be6d41a0a",
+      "initial_implementation_sha256": "2a14c4f37b7865a29cff416af0122ef3f2adbc19ea762a9caaee7e5be6d41a0a",
+      "current_source_still_matches_snapshot": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_bootstrap_prefix.cpp",
+      "snapshot": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\runtime\\src\\native\\retail_scene_bootstrap_prefix.cpp",
+      "sha256": "60a68faac9a12c856a99b06e9c79f9c87c57638f8636b0ff518d276a59ba0029",
+      "initial_implementation_sha256": "60a68faac9a12c856a99b06e9c79f9c87c57638f8636b0ff518d276a59ba0029",
+      "current_source_still_matches_snapshot": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_scene_bootstrap_prefix.cpp",
+      "snapshot": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\tests\\test_retail_scene_bootstrap_prefix.cpp",
+      "sha256": "178aecf3eb8f0cdaedeb8bd2dc5821e815e0f92e271fa32e07b5f8762e0613b8",
+      "initial_implementation_sha256": "178aecf3eb8f0cdaedeb8bd2dc5821e815e0f92e271fa32e07b5f8762e0613b8",
+      "current_source_still_matches_snapshot": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_main_settings.cpp",
+      "snapshot": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\tests\\test_retail_main_settings.cpp",
+      "sha256": "f3ac251c74ffb93aea81b3ca1a90de8baf097832d9afb5b90ce817a160082eb3",
+      "initial_implementation_sha256": "43a1c8a742db36ea0729fbbd666fef60b5159b5be61198a1d47c2f4c8dfb35ec",
+      "current_source_still_matches_snapshot": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\cmake\\native_game.cmake",
+      "snapshot": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\cmake\\native_game.cmake",
+      "sha256": "6163a0197274eaedbc926aefc19e67da218ffe10092d2948ac1106b3b5a1ce81",
+      "initial_implementation_sha256": "6163a0197274eaedbc926aefc19e67da218ffe10092d2948ac1106b3b5a1ce81",
+      "current_source_still_matches_snapshot": true
+    }
+  ],
+  "snapshot_manifest": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\source-review02\\MANIFEST.json",
+  "snapshot_manifest_sha256": "d9c02fa9d826834015dc0f8027032d7f4948b509a7f1556f57b38325d35feb13",
+  "retained_initial_finding_receipt": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\SHARED_SOURCE_STEP_IMPLEMENTATION_REVIEW01.json",
+  "resolved_findings": [
+    {
+      "issue": "Retained production step outlived Session admission",
+      "resolution": "Session now privately creates bound step using actual weak_from_this; public arbitrary lifetime-token binding is absent. All bound snapshot/refresh/zero methods lock and retain this weak Session through operation. Standalone create remains an explicitly separate component mode. Actual Session expiry/no-cycle/public-method refusal tests added.",
+      "files": [
+        "material_maintenance.hpp:37-47",
+        "material_maintenance.cpp:25-49,51-74",
+        "retail_game_session.cpp:111",
+        "test_retail_main_settings.cpp:110-118"
+      ]
+    },
+    {
+      "issue": "Lazy allocation callback could drop last external Session before enclosing mutation guard finished",
+      "resolution": "Session refresh locks its own actual shared owner at entry and retains it beyond Mutation destruction. Local declaration order ensures Mutation dies before retained Session. Test calls actual raw Session pointer and drops its external owner during allocation, checks retained during callback and expired after method return.",
+      "files": [
+        "retail_game_session.cpp:94-112",
+        "test_retail_main_settings.cpp:36-45"
+      ]
+    }
+  ],
+  "confirmed_source_semantics": [
+    "One lazy Session game_step owner; initialized normal refresh preserves its pointer identity. Main authoritative timing array removed. Main initialization/scene prefix delegate to actual Session normal refresh; no per-loop or snapshot-time refresh.",
+    "Normal branch uses live flags bit0, override word and stored-rate policy. Literal step1/1.2, inverse and preexisting established normal root tuples are reused; no host delta/rate division introduced for current step.",
+    "Zero122B90 admits exactly signedzeros by bit mask; returns/stores original step bits and writes inverse4E6E6B28/root+0. Nonzero explicitly refuses before all writes, preserving policy/factors/origin.",
+    "17A9A0 only clears current step to+0, preserves latest companions, and records origin. Normal refresh resets tuple/origin; policy remains last normal provenance after explicit writes.",
+    "Initial raw object/control-block allocations finish before Session pointer publication. Both cuts tested, shared_ptr constructor cleans raw object on control-block failure. Session mutation guard rejects nested Session read/refresh/zero calls.",
+    "Main wrapper strongly retains Session through owner construction and rechecks Main lifetime/startup Session identity afterward. Phase store before refresh and ordinary error/NativeMainReentry propagation through real prefix are retained.",
+    "CMake Session library PUBLIC-links material; material PUBLIC-links game-actions/scheduler. No missing static dependency or cycle identified by read-only inspection. No build/compiled claim."
+  ],
+  "actual_integration_and_limits": [
+    "Main normal initialization/scene refresh now uses the Session owner. Existing material task accepts the same shared type but has no production construction callsite yet; its sole caller found is test_logon_frontend_task.cpp158. This is shared-owner/normal-ingress foundation, not complete material/rocks task integration.",
+    "Nonzero122B90 DIV/SQRT policy and exceptional numeric input remain explicit refusal, not whole-function implementation. Known signedzero branch is admitted without general host floating arithmetic.",
+    "Actual selected Armory setter/zero/other refresh caller ingress, A010 required data/flags/live-next source traversal, original loop cadence, floating RNG adapters and full rocks effect/FX/resource closure remain separately OPEN.",
+    "No original execution, compiler/build/test run, oracle comparison or native-credit claim from this review."
+  ],
+  "unresolved_concrete_defects": [],
+  "canonical_edits": 0,
+  "builds": 0,
+  "tests_executed": false,
+  "model_requests": 0,
+  "oracle_runs": 0
+}

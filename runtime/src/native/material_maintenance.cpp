@@ -22,16 +22,56 @@ NativeMaterialMatrix identity_matrix(std::uint32_t flags,std::array<std::uint32_
 }
 bool any(MaterialLayerSelection s) noexcept {return s.first||s.second;}
 }
-NativeMaterialGameStep::NativeMaterialGameStep(MaterialGameStepPolicy p) noexcept:state_(scales(p)){}
-bool NativeMaterialGameStep::access(MaterialMaintenanceFailure& f) const noexcept {
-    f={};return owner_==std::this_thread::get_id()||fail(f,MaterialMaintenanceError::wrong_thread,"material step owner thread");
+NativeMaterialGameStep::NativeMaterialGameStep(MaterialGameStepPolicy p,std::weak_ptr<const void> session,bool bound) noexcept
+    :state_(scales(p)),session_(std::move(session)),session_bound_(bound){}
+bool NativeMaterialGameStep::access(MaterialMaintenanceFailure& f,std::shared_ptr<const void>& retained) const noexcept {
+    f={};
+    if(owner_!=std::this_thread::get_id())return fail(f,MaterialMaintenanceError::wrong_thread,"material step owner thread");
+    if(session_bound_){
+        retained=session_.lock();
+        if(!retained)return fail(f,MaterialMaintenanceError::expired_target,"current source game-step Session expired");
+    }
+    return true;
 }
 std::shared_ptr<NativeMaterialGameStep> NativeMaterialGameStep::create(MaterialGameStepPolicy p,MaterialMaintenanceFailure& f) noexcept {
     f={};try{return std::shared_ptr<NativeMaterialGameStep>(new NativeMaterialGameStep(p));}
     catch(const std::bad_alloc&){fail(f,MaterialMaintenanceError::allocation,"material step allocation");return {};}
 }
-bool NativeMaterialGameStep::refresh(MaterialGameStepPolicy p,MaterialMaintenanceFailure& f) noexcept {if(!access(f))return false;state_=scales(p);return true;}
-std::optional<MaterialGameStepSnapshot> NativeMaterialGameStep::snapshot(MaterialMaintenanceFailure& f) const noexcept {if(!access(f))return {};return state_;}
+std::shared_ptr<NativeMaterialGameStep> NativeMaterialGameStep::create_for_session(
+    MaterialGameStepPolicy p,std::weak_ptr<const void> session,MaterialMaintenanceFailure& f) noexcept {
+    f={};const auto retained=session.lock();
+    if(!retained){fail(f,MaterialMaintenanceError::expired_target,"source game-step actual Session missing");return {};}
+    try{return std::shared_ptr<NativeMaterialGameStep>(new NativeMaterialGameStep(p,std::move(session),true));}
+    catch(const std::bad_alloc&){fail(f,MaterialMaintenanceError::allocation,"material step allocation");return {};}
+}
+bool NativeMaterialGameStep::refresh(MaterialGameStepPolicy p,MaterialMaintenanceFailure& f) noexcept {
+    std::shared_ptr<const void> retained;
+    if(!access(f,retained))return false;state_=scales(p);return true;
+}
+std::optional<MaterialScalarWord> NativeMaterialGameStep::apply_zero_step_from_122b90(
+    MaterialScalarWord input,MaterialMaintenanceFailure& f) noexcept {
+    std::shared_ptr<const void> retained;
+    if(!access(f,retained))return {};
+    if((input.bits&0x7fffffffu)!=0){
+        fail(f,MaterialMaintenanceError::step_state,"122B90 nonzero inverse/root numeric binding is unimplemented");return {};
+    }
+    state_.material.value=input;
+    state_.companion_a={0x4e6e6b28u};
+    state_.companion_b={0};
+    state_.origin=MaterialGameStepOrigin::zero_setter_122b90;
+    return input;
+}
+bool NativeMaterialGameStep::clear_step_from_17a9a0(MaterialMaintenanceFailure& f) noexcept {
+    std::shared_ptr<const void> retained;
+    if(!access(f,retained))return false;
+    state_.material.value={0};
+    state_.origin=MaterialGameStepOrigin::step_only_zero_17a9a0;
+    return true;
+}
+std::optional<MaterialGameStepSnapshot> NativeMaterialGameStep::snapshot(MaterialMaintenanceFailure& f) const noexcept {
+    std::shared_ptr<const void> retained;
+    if(!access(f,retained))return {};return state_;
+}
 
 std::shared_ptr<NativeMaterialGroup> NativeMaterialGroup::create(std::vector<std::shared_ptr<NativeMatFxBinding>> values,MaterialMaintenanceFailure& f) noexcept {
     f={};for(const auto& x:values){if(!x){fail(f,MaterialMaintenanceError::invalid_input,"material group null binding");return {};}

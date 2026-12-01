@@ -1,0 +1,1174 @@
+{
+  "status": "BOUNDED_CLOCK_AND_A010_ORIGINAL_WORDS_JOINED",
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "file_backed_PT_LOAD": [
+    {
+      "offset": 256,
+      "vma": 1048576,
+      "file_bytes": 5561984
+    },
+    {
+      "offset": 5562240,
+      "vma": 8145024,
+      "file_bytes": 0
+    },
+    {
+      "offset": 5562240,
+      "vma": 8145024,
+      "file_bytes": 0
+    },
+    {
+      "offset": 5562240,
+      "vma": 8145024,
+      "file_bytes": 0
+    },
+    {
+      "offset": 5562240,
+      "vma": 10242560,
+      "file_bytes": 0
+    }
+  ],
+  "bodies": [
+    {
+      "entry": "00122740",
+      "start": "00122740",
+      "end_exclusive": "00122ac8",
+      "listed_words": 226,
+      "span_sha256": "1cc3e79adca3782abf2aa4f1745cf8d601281d8fcec2ceb576d825977046ad44",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\ins_00122740.json",
+        "sha256": "6c37a5261737465fd0d2b41d164d46b7c44c836f858be8e000312fb7d2475116"
+      },
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0012274c",
+          "delay_pc": "00122750",
+          "listed": true,
+          "original_hex": "2d80a000"
+        },
+        {
+          "pc": "00122754",
+          "delay_pc": "00122758",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012275c",
+          "delay_pc": "00122760",
+          "listed": true,
+          "original_hex": "0000048e"
+        },
+        {
+          "pc": "00122764",
+          "delay_pc": "00122768",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012276c",
+          "delay_pc": "00122770",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122774",
+          "delay_pc": "00122778",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012277c",
+          "delay_pc": "00122780",
+          "listed": true,
+          "original_hex": "03000424"
+        },
+        {
+          "pc": "00122784",
+          "delay_pc": "00122788",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012278c",
+          "delay_pc": "00122790",
+          "listed": true,
+          "original_hex": "2d200000"
+        },
+        {
+          "pc": "00122794",
+          "delay_pc": "00122798",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012279c",
+          "delay_pc": "001227a0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001227a4",
+          "delay_pc": "001227a8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001227b8",
+          "delay_pc": "001227bc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001227c4",
+          "delay_pc": "001227c8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001227e0",
+          "delay_pc": "001227e4",
+          "listed": true,
+          "original_hex": "9c9d80e7"
+        },
+        {
+          "pc": "001227e8",
+          "delay_pc": "001227ec",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001227f4",
+          "delay_pc": "001227f8",
+          "listed": true,
+          "original_hex": "803f023c"
+        },
+        {
+          "pc": "0012281c",
+          "delay_pc": "00122820",
+          "listed": true,
+          "original_hex": "9c9d80e7"
+        },
+        {
+          "pc": "00122838",
+          "delay_pc": "0012283c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122864",
+          "delay_pc": "00122868",
+          "listed": true,
+          "original_hex": "b89d80e7"
+        },
+        {
+          "pc": "0012286c",
+          "delay_pc": "00122870",
+          "listed": true,
+          "original_hex": "2d200000"
+        },
+        {
+          "pc": "00122874",
+          "delay_pc": "00122878",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012287c",
+          "delay_pc": "00122880",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122884",
+          "delay_pc": "00122888",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012288c",
+          "delay_pc": "00122890",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122894",
+          "delay_pc": "00122898",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012289c",
+          "delay_pc": "001228a0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001228a4",
+          "delay_pc": "001228a8",
+          "listed": true,
+          "original_hex": "2d100000"
+        },
+        {
+          "pc": "001228ac",
+          "delay_pc": "001228b0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001228b4",
+          "delay_pc": "001228b8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001228bc",
+          "delay_pc": "001228c0",
+          "listed": true,
+          "original_hex": "01000424"
+        },
+        {
+          "pc": "001228c4",
+          "delay_pc": "001228c8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001228cc",
+          "delay_pc": "001228d0",
+          "listed": true,
+          "original_hex": "2d100000"
+        },
+        {
+          "pc": "001228d4",
+          "delay_pc": "001228d8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "001228dc",
+          "delay_pc": "001228e0",
+          "listed": true,
+          "original_hex": "50ab828f"
+        },
+        {
+          "pc": "001228e4",
+          "delay_pc": "001228e8",
+          "listed": true,
+          "original_hex": "2d100000"
+        },
+        {
+          "pc": "00122900",
+          "delay_pc": "00122904",
+          "listed": true,
+          "original_hex": "3000a2af"
+        },
+        {
+          "pc": "00122908",
+          "delay_pc": "0012290c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122910",
+          "delay_pc": "00122914",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122918",
+          "delay_pc": "0012291c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122920",
+          "delay_pc": "00122924",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122928",
+          "delay_pc": "0012292c",
+          "listed": true,
+          "original_hex": "2d200000"
+        },
+        {
+          "pc": "00122930",
+          "delay_pc": "00122934",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122938",
+          "delay_pc": "0012293c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122940",
+          "delay_pc": "00122944",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122948",
+          "delay_pc": "0012294c",
+          "listed": true,
+          "original_hex": "2d100000"
+        },
+        {
+          "pc": "00122950",
+          "delay_pc": "00122954",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122958",
+          "delay_pc": "0012295c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122964",
+          "delay_pc": "00122968",
+          "listed": true,
+          "original_hex": "909d82af"
+        },
+        {
+          "pc": "0012296c",
+          "delay_pc": "00122970",
+          "listed": true,
+          "original_hex": "03000424"
+        },
+        {
+          "pc": "00122988",
+          "delay_pc": "0012298c",
+          "listed": true,
+          "original_hex": "25206200"
+        },
+        {
+          "pc": "001229a4",
+          "delay_pc": "001229a8",
+          "listed": true,
+          "original_hex": "2d400000"
+        },
+        {
+          "pc": "001229b8",
+          "delay_pc": "001229bc",
+          "listed": true,
+          "original_hex": "c09d80af"
+        },
+        {
+          "pc": "001229dc",
+          "delay_pc": "001229e0",
+          "listed": true,
+          "original_hex": "c49d83af"
+        },
+        {
+          "pc": "001229e8",
+          "delay_pc": "001229ec",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a00",
+          "delay_pc": "00122a04",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a08",
+          "delay_pc": "00122a0c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a10",
+          "delay_pc": "00122a14",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a18",
+          "delay_pc": "00122a1c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a20",
+          "delay_pc": "00122a24",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a28",
+          "delay_pc": "00122a2c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a30",
+          "delay_pc": "00122a34",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a38",
+          "delay_pc": "00122a3c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a40",
+          "delay_pc": "00122a44",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a48",
+          "delay_pc": "00122a4c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a60",
+          "delay_pc": "00122a64",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a68",
+          "delay_pc": "00122a6c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a70",
+          "delay_pc": "00122a74",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a78",
+          "delay_pc": "00122a7c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a80",
+          "delay_pc": "00122a84",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a88",
+          "delay_pc": "00122a8c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a94",
+          "delay_pc": "00122a98",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122a9c",
+          "delay_pc": "00122aa0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122aa8",
+          "delay_pc": "00122aac",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122ab0",
+          "delay_pc": "00122ab4",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122ac0",
+          "delay_pc": "00122ac4",
+          "listed": true,
+          "original_hex": "4000bd27"
+        }
+      ],
+      "source_kind": "complete Ghidra body + explicit original omitted spanwords"
+    },
+    {
+      "entry": "00122ad0",
+      "start": "00122ad0",
+      "end_exclusive": "00122b70",
+      "listed_words": 40,
+      "span_sha256": "179c3d21c176b86001d9be717f3efb6777772bd222b6588719329889f9123a31",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\ins_00122ad0.json",
+        "sha256": "2d257584d995c5a9b4c61619a246c51c099ea6ccd372bc114db2644ba34eba7a"
+      },
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00122ae4",
+          "delay_pc": "00122ae8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122af0",
+          "delay_pc": "00122af4",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122b0c",
+          "delay_pc": "00122b10",
+          "listed": true,
+          "original_hex": "9c9d80e7"
+        },
+        {
+          "pc": "00122b14",
+          "delay_pc": "00122b18",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00122b20",
+          "delay_pc": "00122b24",
+          "listed": true,
+          "original_hex": "803f033c"
+        },
+        {
+          "pc": "00122b48",
+          "delay_pc": "00122b4c",
+          "listed": true,
+          "original_hex": "9c9d80e7"
+        },
+        {
+          "pc": "00122b68",
+          "delay_pc": "00122b6c",
+          "listed": true,
+          "original_hex": "1000bd27"
+        }
+      ],
+      "source_kind": "complete Ghidra body + explicit original omitted spanwords"
+    },
+    {
+      "entry": "0012e4e0",
+      "start": "0012e4e0",
+      "end_exclusive": "0012e664",
+      "listed_words": 97,
+      "span_sha256": "87604f8e53d465aec177fbcb22f8b4a1885484ce7645d29d1d72cf1d02f7c806",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\ins_0012e4e0.json",
+        "sha256": "d6884d096d007d9128b8fb748df9dd0618f41a832cc3cb013d80b4283db292fc"
+      },
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0012e58c",
+          "delay_pc": "0012e590",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e598",
+          "delay_pc": "0012e59c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e5a4",
+          "delay_pc": "0012e5a8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e65c",
+          "delay_pc": "0012e660",
+          "listed": true,
+          "original_hex": "00000000"
+        }
+      ],
+      "source_kind": "complete Ghidra body + explicit original omitted spanwords"
+    },
+    {
+      "entry": "0012e670",
+      "start": "0012e670",
+      "end_exclusive": "0012e924",
+      "listed_words": 171,
+      "span_sha256": "f23d9e6d90a4b4c7737676e4e9d7dad704aa0540352f06e04c9fa8546bbf8d5e",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\ins_0012e670.json",
+        "sha256": "b67424b1bf7de890711af58ff55ad957537e69036d2c3b7725f0f216b52a294c"
+      },
+      "gaps": [
+        {
+          "pc": "0012e764",
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e81c",
+          "original_hex": "00000000"
+        }
+      ],
+      "delays": [
+        {
+          "pc": "0012e680",
+          "delay_pc": "0012e684",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e690",
+          "delay_pc": "0012e694",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e6ac",
+          "delay_pc": "0012e6b0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e6cc",
+          "delay_pc": "0012e6d0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e6d8",
+          "delay_pc": "0012e6dc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e6e8",
+          "delay_pc": "0012e6ec",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e700",
+          "delay_pc": "0012e704",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e70c",
+          "delay_pc": "0012e710",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e728",
+          "delay_pc": "0012e72c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e740",
+          "delay_pc": "0012e744",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e75c",
+          "delay_pc": "0012e760",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e79c",
+          "delay_pc": "0012e7a0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e7ac",
+          "delay_pc": "0012e7b0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e7b8",
+          "delay_pc": "0012e7bc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e7cc",
+          "delay_pc": "0012e7d0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e7d8",
+          "delay_pc": "0012e7dc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e7e8",
+          "delay_pc": "0012e7ec",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e800",
+          "delay_pc": "0012e804",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e808",
+          "delay_pc": "0012e80c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e814",
+          "delay_pc": "0012e818",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e82c",
+          "delay_pc": "0012e830",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e838",
+          "delay_pc": "0012e83c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e848",
+          "delay_pc": "0012e84c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e860",
+          "delay_pc": "0012e864",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e868",
+          "delay_pc": "0012e86c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e87c",
+          "delay_pc": "0012e880",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e88c",
+          "delay_pc": "0012e890",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e89c",
+          "delay_pc": "0012e8a0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e8c0",
+          "delay_pc": "0012e8c4",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e8c8",
+          "delay_pc": "0012e8cc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e8dc",
+          "delay_pc": "0012e8e0",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e8e4",
+          "delay_pc": "0012e8e8",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e908",
+          "delay_pc": "0012e90c",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e91c",
+          "delay_pc": "0012e920",
+          "listed": true,
+          "original_hex": "00000000"
+        }
+      ],
+      "source_kind": "complete Ghidra body + explicit original omitted spanwords"
+    },
+    {
+      "entry": "0012ec50",
+      "start": "0012ec50",
+      "end_exclusive": "0012ece8",
+      "listed_words": 38,
+      "span_sha256": "717bc62c90ac3c0dc851e86adad135f564d21e31ee8f4a9ca32288190c7be7ef",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\ins_0012ec50.json",
+        "sha256": "1ae42e5c35fa72362eddcf9b04b4b4ace65bca64cc12ce82ec13804a7b9d2117"
+      },
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0012ec74",
+          "delay_pc": "0012ec78",
+          "listed": true,
+          "original_hex": "2d480000"
+        },
+        {
+          "pc": "0012ec80",
+          "delay_pc": "0012ec84",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012ec8c",
+          "delay_pc": "0012ec90",
+          "listed": true,
+          "original_hex": "000000ae"
+        },
+        {
+          "pc": "0012ecac",
+          "delay_pc": "0012ecb0",
+          "listed": true,
+          "original_hex": "2d100002"
+        },
+        {
+          "pc": "0012ece0",
+          "delay_pc": "0012ece4",
+          "listed": true,
+          "original_hex": "3000bd27"
+        }
+      ],
+      "source_kind": "complete Ghidra body + explicit original omitted spanwords"
+    },
+    {
+      "entry": "0012f100",
+      "start": "0012f100",
+      "end_exclusive": "0012f1e0",
+      "listed_words": 56,
+      "span_sha256": "32f878b6db2a18dfde76e657148b8c971ce1146cec03f9234755a1bd697e4267",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\ins_0012f100.json",
+        "sha256": "355d68d3dadc08d579e8dc34d682e4b0fd2997c92e13c084507ba0d850638418"
+      },
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0012f110",
+          "delay_pc": "0012f114",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012f124",
+          "delay_pc": "0012f128",
+          "listed": true,
+          "original_hex": "d40004ae"
+        },
+        {
+          "pc": "0012f148",
+          "delay_pc": "0012f14c",
+          "listed": true,
+          "original_hex": "080006ae"
+        },
+        {
+          "pc": "0012f154",
+          "delay_pc": "0012f158",
+          "listed": true,
+          "original_hex": "e8000526"
+        },
+        {
+          "pc": "0012f15c",
+          "delay_pc": "0012f160",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012f16c",
+          "delay_pc": "0012f170",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012f174",
+          "delay_pc": "0012f178",
+          "listed": true,
+          "original_hex": "2d800000"
+        },
+        {
+          "pc": "0012f180",
+          "delay_pc": "0012f184",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012f190",
+          "delay_pc": "0012f194",
+          "listed": true,
+          "original_hex": "2d200002"
+        },
+        {
+          "pc": "0012f19c",
+          "delay_pc": "0012f1a0",
+          "listed": true,
+          "original_hex": "2d100002"
+        },
+        {
+          "pc": "0012f1a8",
+          "delay_pc": "0012f1ac",
+          "listed": true,
+          "original_hex": "709e8527"
+        },
+        {
+          "pc": "0012f1b0",
+          "delay_pc": "0012f1b4",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012f1b8",
+          "delay_pc": "0012f1bc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012f1c4",
+          "delay_pc": "0012f1c8",
+          "listed": true,
+          "original_hex": "2d200001"
+        },
+        {
+          "pc": "0012f1d8",
+          "delay_pc": "0012f1dc",
+          "listed": true,
+          "original_hex": "2000bd27"
+        }
+      ],
+      "source_kind": "complete Ghidra body + explicit original omitted spanwords"
+    },
+    {
+      "entry": "002207e0",
+      "start": "002207e0",
+      "end_exclusive": "00220814",
+      "listed_words": 13,
+      "span_sha256": "146d53682135939ad930491ff0a9879236a8d9fe91277ec72bd875eeea74b93b",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\ins_002207e0.json",
+        "sha256": "dcf83cfa78647acfe2723cc04bed2ffd5639b843ac8398ed4e5f5b1256bf19e1"
+      },
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "002207ec",
+          "delay_pc": "002207f0",
+          "listed": true,
+          "original_hex": "8c85828f"
+        },
+        {
+          "pc": "002207f8",
+          "delay_pc": "002207fc",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "00220800",
+          "delay_pc": "00220804",
+          "listed": true,
+          "original_hex": "3c000224"
+        },
+        {
+          "pc": "0022080c",
+          "delay_pc": "00220810",
+          "listed": true,
+          "original_hex": "00000000"
+        }
+      ],
+      "source_kind": "complete Ghidra body + explicit original omitted spanwords"
+    },
+    {
+      "entry": "0012dff0",
+      "start": "0012dff0",
+      "end_exclusive": "0012e084",
+      "listed_words": 37,
+      "span_sha256": "8ad8b8e8db67841e7e6be8f049d1809d166aa080c6f5d34584be476d06c1a514",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\plain-task-execution.private.objdump.txt",
+        "sha256": "fbf0e8a23a4d3e258072ed4da03c2af04a8a65ea1bc7417fd397e32f1597ded3"
+      },
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0012dff8",
+          "delay_pc": "0012dffc",
+          "listed": true,
+          "original_hex": "1300083c"
+        },
+        {
+          "pc": "0012e010",
+          "delay_pc": "0012e014",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e024",
+          "delay_pc": "0012e028",
+          "listed": true,
+          "original_hex": "649e848f"
+        },
+        {
+          "pc": "0012e034",
+          "delay_pc": "0012e038",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e03c",
+          "delay_pc": "0012e040",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e04c",
+          "delay_pc": "0012e050",
+          "listed": true,
+          "original_hex": "0c0080c4"
+        },
+        {
+          "pc": "0012e060",
+          "delay_pc": "0012e064",
+          "listed": true,
+          "original_hex": "0000888c"
+        },
+        {
+          "pc": "0012e070",
+          "delay_pc": "0012e074",
+          "listed": true,
+          "original_hex": "00000000"
+        },
+        {
+          "pc": "0012e07c",
+          "delay_pc": "0012e080",
+          "listed": true,
+          "original_hex": "00000000"
+        }
+      ],
+      "source_kind": "Complete original body bounded through JR RA+delay, unanalysed inGhidra; rawobjdump may render SQRT.S generically"
+    },
+    {
+      "entry": "00122b90",
+      "start": "00122b90",
+      "end_exclusive": "00122bdc",
+      "listed_words": 19,
+      "span_sha256": "8225e1a4a11b0a1dba0b8ec99d8a2a6b7c31738edb01037c1f62cb3c35be8bf1",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\step-factor-setter.private.objdump.txt",
+        "sha256": "ccc5fceb6eab637f8f8df0015d4a9ad5ed9828d9bc6a6beaa018ac321c8102be"
+      },
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "00122b9c",
+          "delay_pc": "00122ba0",
+          "listed": true,
+          "original_hex": "a49d8ce7"
+        },
+        {
+          "pc": "00122bbc",
+          "delay_pc": "00122bc0",
+          "listed": true,
+          "original_hex": "9c9d80e7"
+        },
+        {
+          "pc": "00122bd4",
+          "delay_pc": "00122bd8",
+          "listed": true,
+          "original_hex": "06600046"
+        }
+      ],
+      "source_kind": "Complete original body bounded through JR RA+delay, unanalysed inGhidra; rawobjdump may render SQRT.S generically"
+    },
+    {
+      "entry": "0017a9a0",
+      "start": "0017a9a0",
+      "end_exclusive": "0017a9a8",
+      "listed_words": 2,
+      "span_sha256": "fd10a86696ea69f79a25fa3a4d32c190b8651016a9e5bef2182f2c97696d0132",
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\zero-step-writer.private.objdump.txt",
+        "sha256": "8448a49c88d2f78dd1e70e44abe6f95733be82589e4e9f3da4ed3dd1b97c8b9d"
+      },
+      "gaps": [],
+      "delays": [
+        {
+          "pc": "0017a9a0",
+          "delay_pc": "0017a9a4",
+          "listed": true,
+          "original_hex": "a49d80af"
+        }
+      ],
+      "source_kind": "Complete original body bounded through JR RA+delay, unanalysed inGhidra; rawobjdump may render SQRT.S generically"
+    }
+  ],
+  "complete_body_count": 10,
+  "listed_words": 699,
+  "omitted_words": 2,
+  "missing_delay_slots": 0,
+  "constants": {
+    "task_vtable": {
+      "start": "0059fc70",
+      "bytes": 20,
+      "sha256": "164bbc712a7f113f3609d0e63c4046a5ac9a7340bb5719e563d3aacac5140882",
+      "virtual10": "0012dff0"
+    },
+    "step_initializer": "3f99999a or3f800000",
+    "reciprocal_zero_sentinel": "4e6e6b28",
+    "exact_producer_pcs": [
+      "001227d0",
+      "00122814",
+      "00122824",
+      "00122afc",
+      "00122b40",
+      "00122b50",
+      "00122ba0",
+      "0017a9a4"
+    ]
+  },
+  "reused_required_source_pins": {
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\WORD_JOINS.json": "66a5c5d225b6b3f461c64c421f5f78da2c8d546f92a72bd3cc022cc91b03b912",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ROCKS_BOUNDARY_CONTRACT.json": "1ca79463ccccb3550694b536faf6d880000cc1735941bdf487979cd3413e5fc2"
+  },
+  "count_scope": "7 complete Ghidra bodies +3 complete unanalysed original bodies. Exploratory selected objdump ranges included neighboring padding/tails; no additional body proof claimed. Existing sealed factory/getter/rock callback reused by pinned references.",
+  "original_executions": 0,
+  "canonical_edits": 0
+}

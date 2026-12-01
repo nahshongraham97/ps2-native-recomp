@@ -1,0 +1,447 @@
+{
+  "schema": "mkar.native-ssf-animation.source-plans.v1",
+  "families": {
+    "asset": {
+      "target": "test_native_retail_scene_lighting",
+      "fixture": "tests/test_retail_scene_lighting.cpp",
+      "argv": [
+        "{original_volume}"
+      ],
+      "ready_marker": "NATIVE_LIGHTING_ASSET_INPUT_READY",
+      "positive_assertion": "PASS_NATIVE_SCENE_LIGHTING"
+    },
+    "raster": {
+      "target": "test_native_retail_source_raster",
+      "fixture": "tests/test_retail_source_raster.cpp",
+      "argv": [],
+      "ready_marker": "SOURCE_RASTER_VECTOR_READY",
+      "positive_assertion": "native_factory_vectors"
+    },
+    "frame": {
+      "target": "test_native_retail_directional_light_frame",
+      "fixture": "tests/test_retail_directional_light_frame.cpp",
+      "argv": [],
+      "ready_marker": "RETAIL_DIRECTIONAL_FRAME_READY",
+      "positive_assertion": "RETAIL_DIRECTIONAL_FRAME_PASS"
+    },
+    "gpu": {
+      "target": "test_native_retail_light_producers_gpu",
+      "fixture": "tests/test_retail_light_producers_gpu.cpp",
+      "argv": [
+        "{original_volume}",
+        "{output}"
+      ],
+      "ready_marker": "SOURCE_LIGHT_PRODUCER_INPUT_READY",
+      "positive_assertion": "PASS_NATIVE_RETAIL_LIGHT_PRODUCERS_GPU"
+    },
+    "world": {
+      "target": "test_native_retail_renderer_world",
+      "fixture": "tests/test_retail_renderer_world.cpp",
+      "argv": [],
+      "ready_marker": "SOURCE_SCENE_SUBMISSION_INPUT_READY",
+      "positive_assertion": "PASS_NATIVE_SOURCE_SCENE_VALUES"
+    },
+    "step": {
+      "target": "test_native_retail_main_settings",
+      "fixture": "tests/test_retail_main_settings.cpp",
+      "argv": [],
+      "ready_marker": "SOURCE_SHARED_GAME_STEP_READY",
+      "positive_assertion": "PASS_NATIVE_SHARED_SOURCE_STEP"
+    },
+    "tasks": {
+      "target": "test_native_retail_task_registry",
+      "fixture": "tests/test_retail_task_registry.cpp",
+      "argv": [],
+      "ready_marker": "SOURCE_ARMORY_TASK_BOUNDARY_READY",
+      "positive_assertion": "PASS_NATIVE_ARMORY_TASK_BOUNDARY"
+    },
+    "random": {
+      "target": "test_native_retail_armory_rocks_random",
+      "fixture": "tests/test_retail_armory_rocks_random.cpp",
+      "argv": [],
+      "ready_marker": "NATIVE_ARMORY_ROCKS_RANDOM_READY",
+      "positive_assertion": "PASS retained-AOT random policy"
+    }
+  },
+  "plants": [
+    {
+      "name": "unknown_native_light_magic_accepted",
+      "family": "asset",
+      "source": "runtime/src/native/retail_scene_lighting.cpp",
+      "before": "if (std::memcmp(bytes.data(),\"MKARLIT1\",8)) {",
+      "after": "if (false) {",
+      "expected_exit": 1,
+      "expected_assertion": "unknown magic/version refused"
+    },
+    {
+      "name": "unknown_light_kind_accepted",
+      "family": "asset",
+      "source": "runtime/src/native/retail_scene_lighting.cpp",
+      "before": "if (kind!=std::uint32_t(RetailWorldLightType::ambient) &&\n            kind!=std::uint32_t(RetailWorldLightType::directional)) {",
+      "after": "if (false) {",
+      "expected_exit": 1,
+      "expected_assertion": "point or unknown kind refused"
+    },
+    {
+      "name": "duplicate_native_key_accepted",
+      "family": "asset",
+      "source": "runtime/src/native/retail_scene_lighting.cpp",
+      "before": "return prior.key==light.key;",
+      "after": "return false;",
+      "expected_exit": 1,
+      "expected_assertion": "duplicate native owner key refused"
+    },
+    {
+      "name": "invalid_group_reference_accepted",
+      "family": "asset",
+      "source": "runtime/src/native/retail_scene_lighting.cpp",
+      "before": "if (index>asset.definitions.size()) {",
+      "after": "if (false) {",
+      "expected_exit": 1,
+      "expected_assertion": "definition reference outside six records refused"
+    },
+    {
+      "name": "retail_world_prepend_changed_to_append",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_world.cpp",
+      "before": "return insert_light(light, true, f);",
+      "after": "return insert_light(light, false, f);",
+      "expected_exit": 1,
+      "expected_assertion": "source creation order and reverse world attachment order"
+    },
+    {
+      "name": "light_creation_enabled_early",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_scene_light_owners.cpp",
+      "before": "r.world_at,r.enabled,r.identity};",
+      "after": "r.world_at,true,r.identity};",
+      "expected_exit": 1,
+      "expected_assertion": "creation is not activation"
+    },
+    {
+      "name": "all_source_groups_enabled",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_scene_light_owners.cpp",
+      "before": "s.publication[i].enabled=(mask&s.owned[i].group_mask)!=0;",
+      "after": "s.publication[i].enabled=mask!=0;",
+      "expected_exit": 1,
+      "expected_assertion": "Main draws source-light/source-raster Armory component"
+    },
+    {
+      "name": "source_end_of_object_deactivation_skipped",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_scene_light_owners.cpp",
+      "before": "for(auto& l:publication)l.enabled=false;",
+      "after": "for(auto& l:publication)l.enabled=l.enabled;",
+      "expected_exit": 1,
+      "expected_assertion": "source end-of-object deactivates groups"
+    },
+    {
+      "name": "owner_close_false_success",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_scene_light_owners.cpp",
+      "before": "f={};if(!state_||state_->closed)return true;auto& s=*state_;",
+      "after": "f={};return true;auto& s=*state_;",
+      "expected_exit": 1,
+      "expected_assertion": "125D60 releases native light/world and restores CPU/GL baselines"
+    },
+    {
+      "name": "source_framebuffer_alpha_writes_enabled",
+      "family": "raster",
+      "source": "runtime/src/native/retail_armory_lighting.cpp",
+      "before": "true,RetailArmoryDepthComparison::less_or_equal,false};",
+      "after": "true,RetailArmoryDepthComparison::less_or_equal,true};",
+      "expected_exit": 1,
+      "expected_assertion": "source raster vector failure"
+    },
+    {
+      "name": "source_depth_ties_rejected",
+      "family": "raster",
+      "source": "runtime/src/native/retail_armory_lighting.cpp",
+      "before": "true,RetailArmoryDepthComparison::less_or_equal,false};",
+      "after": "true,RetailArmoryDepthComparison::less,false};",
+      "expected_exit": 1,
+      "expected_assertion": "source raster vector failure"
+    },
+    {
+      "name": "stale_texture_classification_accepted",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": "if(!live_texture||draw.source_texture.empty()||!draw.source_texture.same_identity(*live_texture)){",
+      "after": "if(false){",
+      "expected_exit": 1,
+      "expected_assertion": "changed live texture refuses stale source alpha classification"
+    },
+    {
+      "name": "unrelated_enabled_light_accepted",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": "if(light.enabled&&!light_scope.owner->contains_light(light.id)){",
+      "after": "if(false){",
+      "expected_exit": 1,
+      "expected_assertion": "source draw rejects enabled light outside bound groups"
+    },
+    {
+      "name": "frame_normalization_step",
+      "family": "frame",
+      "source": "runtime/src/native/retail_directional_light_frame.cpp",
+      "before": "n[i]=mul(0x36c90fdau,",
+      "after": "n[i]=mul(0x36c90fdbu,",
+      "expected_exit": 1,
+      "expected_assertion": "source fixed Armory Euler normalization matches saved exact bits"
+    },
+    {
+      "name": "frame_at_y_sign",
+      "family": "frame",
+      "source": "runtime/src/native/retail_directional_light_frame.cpp",
+      "before": "value(x.sine^sign_bit)",
+      "after": "value(x.sine)",
+      "expected_exit": 1,
+      "expected_assertion": "saved Armory fixed directional AT matches exact refreshed model bits"
+    },
+    {
+      "name": "frame_multiply_rounding",
+      "family": "frame",
+      "source": "runtime/src/native/retail_directional_light_frame.cpp",
+      "before": "if(m>>47){m>>=24;++e;}else m>>=23;",
+      "after": "if(m>>47){m+=1ull<<23;m>>=24;++e;}else{m+=1ull<<22;m>>=23;}",
+      "expected_exit": 1,
+      "expected_assertion": "saved Armory fixed directional AT matches exact refreshed model bits"
+    },
+    {
+      "name": "frame_yaw_reassociation",
+      "family": "frame",
+      "source": "runtime/src/native/retail_directional_light_frame.cpp",
+      "before": "return value(add(relative,offset));",
+      "after": "return value(opposed?add(add(yaw,offset),0xc0490fdbu):add(yaw,offset));",
+      "expected_exit": 1,
+      "expected_assertion": "player yaw composition preserves source integer arithmetic and operation order"
+    },
+    {
+      "name": "frame_yaw_host_add",
+      "family": "frame",
+      "source": "runtime/src/native/retail_directional_light_frame.cpp",
+      "before": "return value(add(relative,offset));",
+      "after": "return value(bits(value(relative)+value(offset)));",
+      "expected_exit": 1,
+      "expected_assertion": "player yaw composition preserves source integer arithmetic and operation order"
+    },
+    {
+      "name": "source_key_unsigned_compare",
+      "family": "world",
+      "source": "runtime/src/native/retail_scene_submission.cpp",
+      "before": "left.key < right.key",
+      "after": "static_cast<std::uint32_t>(left.key) < static_cast<std::uint32_t>(right.key)",
+      "expected_exit": 1,
+      "expected_assertion": "source signed queue keys and equal-key enqueue order"
+    },
+    {
+      "name": "source_key_equal_order_reversed",
+      "family": "world",
+      "source": "runtime/src/native/retail_scene_submission.cpp",
+      "before": "left.enqueue_order < right.enqueue_order",
+      "after": "left.enqueue_order > right.enqueue_order",
+      "expected_exit": 1,
+      "expected_assertion": "source signed queue keys and equal-key enqueue order"
+    },
+    {
+      "name": "axis_plane_equality_accepted",
+      "family": "world",
+      "source": "runtime/src/native/retail_scene_submission.cpp",
+      "before": "position.x>plane",
+      "after": "position.x>=plane",
+      "expected_exit": 1,
+      "expected_assertion": "source axis strict threshold equality adjacent sign and domain edges"
+    },
+    {
+      "name": "axis_unproved_domain_accepted",
+      "family": "world",
+      "source": "runtime/src/native/retail_scene_submission.cpp",
+      "before": "if((magnitude!=0&&magnitude<0x00800000u)||magnitude>0x5d800000u) {",
+      "after": "if(false) {",
+      "expected_exit": 1,
+      "expected_assertion": "unproved denormal nonfinite or oversized position refuses on every component"
+    },
+    {
+      "name": "scene_object_supplied_stale_identity_retained",
+      "family": "world",
+      "source": "runtime/src/native/retail_renderer_world.cpp",
+      "before": "obj.identity=NativeRetailWorldSceneObjectHandle(record);",
+      "after": "if(obj.identity.empty())obj.identity=NativeRetailWorldSceneObjectHandle(record);",
+      "expected_exit": 1,
+      "expected_assertion": "insertion ignores supplied stale identity and allocates fresh lifetime"
+    },
+    {
+      "name": "scene_batch_effect_before_final_validation",
+      "family": "world",
+      "source": "runtime/src/native/retail_renderer_world.cpp",
+      "before": "bool NativeRetailWorld::set_scene_object_submission(\n    std::span<const NativeRetailWorldSceneObjectHandle> handles,\n    RetailWorldSceneObjectSubmission submission, RetailRendererWorldFailure& f) noexcept {\n    if(!access_world(f))return false;\n    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){\n        f.kind=RetailRendererWorldError::reentrant;f.operation=\"0412 scene submission scope or object mutation active\";return false;\n    }\n    // No callouts or allocations occur in either pass. A live foreign handle\n    // cannot be substituted for a current same-ID object in this world.\n    for(const auto& handle:handles) {\n        const auto record=handle.record_.lock();\n        if(!record){f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 live scene object identity required\";return false;}\n        if(std::find(scene_object_records_.begin(),scene_object_records_.end(),record)==scene_object_records_.end()){\n            f.kind=RetailRendererWorldError::foreign_owner;f.operation=\"0412 scene object identity belongs to another world\";return false;\n        }\n        if(std::none_of(scene_objects_.begin(),scene_objects_.end(),[&](const auto& object){return object.identity.same_identity(handle);})){\n            f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 scene object lifetime record missing\";return false;\n        }\n    }\n    for(const auto& handle:handles) {\n        const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),\n            [&](const auto& value){return value.identity.same_identity(handle);});\n        object->visible=submission.visible;\n        object->source_queue_key=submission.source_queue_key;\n    }\n    return true;\n}\n\n",
+      "after": "bool NativeRetailWorld::set_scene_object_submission(\n    std::span<const NativeRetailWorldSceneObjectHandle> handles,\n    RetailWorldSceneObjectSubmission submission, RetailRendererWorldFailure& f) noexcept {\n    if(!access_world(f))return false;\n    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){\n        f.kind=RetailRendererWorldError::reentrant;f.operation=\"0412 scene submission scope or object mutation active\";return false;\n    }\n    // No callouts or allocations occur in either pass. A live foreign handle\n    // cannot be substituted for a current same-ID object in this world.\n    for(const auto& handle:handles) {\n        const auto record=handle.record_.lock();\n        if(!record){f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 live scene object identity required\";return false;}\n        if(std::find(scene_object_records_.begin(),scene_object_records_.end(),record)==scene_object_records_.end()){\n            f.kind=RetailRendererWorldError::foreign_owner;f.operation=\"0412 scene object identity belongs to another world\";return false;\n        }\n        for(auto& object:scene_objects_)if(object.identity.same_identity(handle)){object.visible=submission.visible;object.source_queue_key=submission.source_queue_key;}\n        if(std::none_of(scene_objects_.begin(),scene_objects_.end(),[&](const auto& object){return object.identity.same_identity(handle);})){\n            f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 scene object lifetime record missing\";return false;\n        }\n    }\n    for(const auto& handle:handles) {\n        const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),\n            [&](const auto& value){return value.identity.same_identity(handle);});\n        object->visible=submission.visible;\n        object->source_queue_key=submission.source_queue_key;\n    }\n    return true;\n}\n\n",
+      "expected_exit": 1,
+      "expected_assertion": "invalid trailing batch identity cannot partially publish visibility or key"
+    },
+    {
+      "name": "scene_borrow_allows_display_queue_mutation",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_world.cpp",
+      "before": "bool NativeRetailWorld::set_scene_object_submission(\n    std::span<const NativeRetailWorldSceneObjectHandle> handles,\n    RetailWorldSceneObjectSubmission submission, RetailRendererWorldFailure& f) noexcept {\n    if(!access_world(f))return false;\n    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){\n        f.kind=RetailRendererWorldError::reentrant;f.operation=\"0412 scene submission scope or object mutation active\";return false;\n    }\n    // No callouts or allocations occur in either pass. A live foreign handle\n    // cannot be substituted for a current same-ID object in this world.\n    for(const auto& handle:handles) {\n        const auto record=handle.record_.lock();\n        if(!record){f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 live scene object identity required\";return false;}\n        if(std::find(scene_object_records_.begin(),scene_object_records_.end(),record)==scene_object_records_.end()){\n            f.kind=RetailRendererWorldError::foreign_owner;f.operation=\"0412 scene object identity belongs to another world\";return false;\n        }\n        if(std::none_of(scene_objects_.begin(),scene_objects_.end(),[&](const auto& object){return object.identity.same_identity(handle);})){\n            f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 scene object lifetime record missing\";return false;\n        }\n    }\n    for(const auto& handle:handles) {\n        const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),\n            [&](const auto& value){return value.identity.same_identity(handle);});\n        object->visible=submission.visible;\n        object->source_queue_key=submission.source_queue_key;\n    }\n    return true;\n}\n\n",
+      "after": "bool NativeRetailWorld::set_scene_object_submission(\n    std::span<const NativeRetailWorldSceneObjectHandle> handles,\n    RetailWorldSceneObjectSubmission submission, RetailRendererWorldFailure& f) noexcept {\n    if(!access_world(f))return false;\n    if(scene_object_mutation_active_){\n        f.kind=RetailRendererWorldError::reentrant;f.operation=\"0412 scene submission scope or object mutation active\";return false;\n    }\n    // No callouts or allocations occur in either pass. A live foreign handle\n    // cannot be substituted for a current same-ID object in this world.\n    for(const auto& handle:handles) {\n        const auto record=handle.record_.lock();\n        if(!record){f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 live scene object identity required\";return false;}\n        if(std::find(scene_object_records_.begin(),scene_object_records_.end(),record)==scene_object_records_.end()){\n            f.kind=RetailRendererWorldError::foreign_owner;f.operation=\"0412 scene object identity belongs to another world\";return false;\n        }\n        if(std::none_of(scene_objects_.begin(),scene_objects_.end(),[&](const auto& object){return object.identity.same_identity(handle);})){\n            f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 scene object lifetime record missing\";return false;\n        }\n    }\n    for(const auto& handle:handles) {\n        const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),\n            [&](const auto& value){return value.identity.same_identity(handle);});\n        object->visible=submission.visible;\n        object->source_queue_key=submission.source_queue_key;\n    }\n    return true;\n}\n\n",
+      "expected_exit": 1,
+      "expected_assertion": "display begin clear and draw callbacks cannot mutate the borrowed source submission"
+    },
+    {
+      "name": "scene_allocation_session_revalidation_removed",
+      "family": "world",
+      "source": "runtime/src/native/retail_renderer_world.cpp",
+      "before": "bool NativeRetailWorld::add_scene_object(RetailWorldSceneObject obj, RetailRendererWorldFailure& f) noexcept {\n    if(!access_world(f))return false;\n    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){\n        f.kind=RetailRendererWorldError::reentrant;f.operation=\"0412 scene submission scope or object mutation active\";return false;\n    }\n    if (obj.id == 0 || obj.frame.empty() || obj.triangles.empty() || (obj.triangles.size() % 3) != 0 ||\n        !std::isfinite(obj.bounding_radius) || obj.bounding_radius < 0.0f ||\n        !std::isfinite(obj.local_center.x)||!std::isfinite(obj.local_center.y)||!std::isfinite(obj.local_center.z)) {\n        f.kind = RetailRendererWorldError::invalid_handle;\n        f.operation = \"0412 valid scene object id, frame, non-empty triangles, and finite radius required\";\n        return false;\n    }\n    for (const auto& existing : scene_objects_) {\n        if (existing.id == obj.id) {\n            f.kind = RetailRendererWorldError::reentrant;\n            f.operation = \"0412 duplicate scene object id\";\n            return false;\n        }\n    }\n    if (!obj.bone_frames.empty() && !obj.inv_bind_matrices.empty() &&\n        obj.bone_frames.size() != obj.inv_bind_matrices.size()) {\n        f.kind = RetailRendererWorldError::invalid_handle;\n        f.operation = \"0412 skin bone_frames and inv_bind_matrices size mismatch\";\n        return false;\n    }\n    const std::size_t bone_count = !obj.bone_frames.empty() ? obj.bone_frames.size() : obj.bone_matrices.size();\n    for (const auto& v : obj.triangles) {\n        if (!std::isfinite(v.position.x) || !std::isfinite(v.position.y) || !std::isfinite(v.position.z) ||\n            !std::isfinite(v.normal.x) || !std::isfinite(v.normal.y) || !std::isfinite(v.normal.z) ||\n            !std::isfinite(v.u) || !std::isfinite(v.v)) {\n            f.kind = RetailRendererWorldError::invalid_handle;\n            f.operation = \"0412 non-finite scene vertex attribute\";\n            return false;\n        }\n        for (int k = 0; k < 4; ++k) {\n            if(!std::isfinite(v.color[k])||v.color[k]<0||v.color[k]>1){\n                f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 normalized finite scene color required\";return false;\n            }\n            if (!std::isfinite(v.bone_weights[k]) || v.bone_weights[k] < 0.0f) {\n                f.kind = RetailRendererWorldError::invalid_handle;\n                f.operation = \"0412 invalid negative or non-finite bone weight\";\n                return false;\n            }\n            if (v.bone_weights[k] > 0.0f && (bone_count == 0 || v.bone_indices[k] >= bone_count)) {\n                f.kind = RetailRendererWorldError::invalid_handle;\n                f.operation = \"0412 skin bone index out of range\";\n                return false;\n            }\n        }\n    }\n    static_assert(std::is_nothrow_move_constructible_v<RetailWorldSceneObject>);\n    scene_object_mutation_active_=true;\n    struct MutationGuard {\n        bool& active;\n        const bool& retired;\n        std::vector<std::shared_ptr<NativeRetailWorldSceneObjectRecord>>& records;\n        ~MutationGuard(){active=false;if(retired)records.clear();}\n    } guard{scene_object_mutation_active_,retired_,scene_object_records_};\n    try {\n        // Ignore an aggregate's supplied identity: every insertion is fresh.\n        auto record=std::make_shared<NativeRetailWorldSceneObjectRecord>();\n        if(!access_world(f))return false;\n        const auto reserve_next=[](auto& values){\n            if(values.size()==values.capacity()) {\n                const auto limit=values.max_size();\n                if(values.size()==limit)throw std::bad_alloc();\n                const auto capacity=values.capacity();\n                values.reserve(capacity==0?1:(capacity>limit/2?limit:capacity*2));\n            }\n        };\n        reserve_next(scene_object_records_);\n        if(!access_world(f))return false;\n        reserve_next(scene_objects_);\n        if(!access_world(f))return false;\n        // All allocations finished; these moves/copies cannot call user code.\n        obj.identity=NativeRetailWorldSceneObjectHandle(record);\n        scene_objects_.push_back(std::move(obj));\n        scene_object_records_.push_back(std::move(record));\n        return true;\n    } catch (const std::bad_alloc&) {\n        f.kind = RetailRendererWorldError::allocation;\n        f.operation = \"0412 scene object allocation\";\n    } catch (...) {\n        f.kind = RetailRendererWorldError::native_exception;\n        f.operation = \"0412 scene object insertion\";\n    }\n    return false;\n}\n\n",
+      "after": "bool NativeRetailWorld::add_scene_object(RetailWorldSceneObject obj, RetailRendererWorldFailure& f) noexcept {\n    if(!access_world(f))return false;\n    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){\n        f.kind=RetailRendererWorldError::reentrant;f.operation=\"0412 scene submission scope or object mutation active\";return false;\n    }\n    if (obj.id == 0 || obj.frame.empty() || obj.triangles.empty() || (obj.triangles.size() % 3) != 0 ||\n        !std::isfinite(obj.bounding_radius) || obj.bounding_radius < 0.0f ||\n        !std::isfinite(obj.local_center.x)||!std::isfinite(obj.local_center.y)||!std::isfinite(obj.local_center.z)) {\n        f.kind = RetailRendererWorldError::invalid_handle;\n        f.operation = \"0412 valid scene object id, frame, non-empty triangles, and finite radius required\";\n        return false;\n    }\n    for (const auto& existing : scene_objects_) {\n        if (existing.id == obj.id) {\n            f.kind = RetailRendererWorldError::reentrant;\n            f.operation = \"0412 duplicate scene object id\";\n            return false;\n        }\n    }\n    if (!obj.bone_frames.empty() && !obj.inv_bind_matrices.empty() &&\n        obj.bone_frames.size() != obj.inv_bind_matrices.size()) {\n        f.kind = RetailRendererWorldError::invalid_handle;\n        f.operation = \"0412 skin bone_frames and inv_bind_matrices size mismatch\";\n        return false;\n    }\n    const std::size_t bone_count = !obj.bone_frames.empty() ? obj.bone_frames.size() : obj.bone_matrices.size();\n    for (const auto& v : obj.triangles) {\n        if (!std::isfinite(v.position.x) || !std::isfinite(v.position.y) || !std::isfinite(v.position.z) ||\n            !std::isfinite(v.normal.x) || !std::isfinite(v.normal.y) || !std::isfinite(v.normal.z) ||\n            !std::isfinite(v.u) || !std::isfinite(v.v)) {\n            f.kind = RetailRendererWorldError::invalid_handle;\n            f.operation = \"0412 non-finite scene vertex attribute\";\n            return false;\n        }\n        for (int k = 0; k < 4; ++k) {\n            if(!std::isfinite(v.color[k])||v.color[k]<0||v.color[k]>1){\n                f.kind=RetailRendererWorldError::invalid_handle;f.operation=\"0412 normalized finite scene color required\";return false;\n            }\n            if (!std::isfinite(v.bone_weights[k]) || v.bone_weights[k] < 0.0f) {\n                f.kind = RetailRendererWorldError::invalid_handle;\n                f.operation = \"0412 invalid negative or non-finite bone weight\";\n                return false;\n            }\n            if (v.bone_weights[k] > 0.0f && (bone_count == 0 || v.bone_indices[k] >= bone_count)) {\n                f.kind = RetailRendererWorldError::invalid_handle;\n                f.operation = \"0412 skin bone index out of range\";\n                return false;\n            }\n        }\n    }\n    static_assert(std::is_nothrow_move_constructible_v<RetailWorldSceneObject>);\n    scene_object_mutation_active_=true;\n    struct MutationGuard {\n        bool& active;\n        const bool& retired;\n        std::vector<std::shared_ptr<NativeRetailWorldSceneObjectRecord>>& records;\n        ~MutationGuard(){active=false;if(retired)records.clear();}\n    } guard{scene_object_mutation_active_,retired_,scene_object_records_};\n    try {\n        // Ignore an aggregate's supplied identity: every insertion is fresh.\n        auto record=std::make_shared<NativeRetailWorldSceneObjectRecord>();\n        \n        const auto reserve_next=[](auto& values){\n            if(values.size()==values.capacity()) {\n                const auto limit=values.max_size();\n                if(values.size()==limit)throw std::bad_alloc();\n                const auto capacity=values.capacity();\n                values.reserve(capacity==0?1:(capacity>limit/2?limit:capacity*2));\n            }\n        };\n        reserve_next(scene_object_records_);\n        \n        reserve_next(scene_objects_);\n        \n        // All allocations finished; these moves/copies cannot call user code.\n        obj.identity=NativeRetailWorldSceneObjectHandle(record);\n        scene_objects_.push_back(std::move(obj));\n        scene_object_records_.push_back(std::move(record));\n        return true;\n    } catch (const std::bad_alloc&) {\n        f.kind = RetailRendererWorldError::allocation;\n        f.operation = \"0412 scene object allocation\";\n    } catch (...) {\n        f.kind = RetailRendererWorldError::native_exception;\n        f.operation = \"0412 scene object insertion\";\n    }\n    return false;\n}\n\n",
+      "expected_exit": 1,
+      "expected_assertion": "Session expiry during identity allocation is revalidated before publication"
+    },
+    {
+      "name": "renderer_source_sort_uses_enqueue_only",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": "return retail_constant_depth_scene_precedes(left.position,right.position);",
+      "after": "return left.position.enqueue_order<right.position.enqueue_order;",
+      "expected_exit": 1,
+      "expected_assertion": "GPU first source draw follows signed queue key rather than insertion order"
+    },
+    {
+      "name": "renderer_hidden_source_still_submitted",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": "if(!obj.visible)continue;",
+      "after": "if(false)continue;",
+      "expected_exit": 1,
+      "expected_assertion": "source-derived hidden inverse has no depth-written GPU pixels"
+    },
+    {
+      "name": "renderer_key45_depth_refusal_removed",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": "if(object.source_queue_key&&!retail_scene_key_has_constant_depth(*object.source_queue_key)){",
+      "after": "if(false){",
+      "expected_exit": 1,
+      "expected_assertion": "source queue key45 depth producer refuses before submission"
+    },
+    {
+      "name": "renderer_missing_source_key_accepted",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": "if(object.armory_lit&&object.armory_lit->source_raster&&!object.source_queue_key){",
+      "after": "if(false){",
+      "expected_exit": 1,
+      "expected_assertion": "source queue missing producer refuses before submission"
+    },
+    {
+      "name": "renderer_source_queue_submission_skipped",
+      "family": "gpu",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": "if(!submit_object(objs[entry.object_index],entry.model_world)){",
+      "after": "if(false){",
+      "expected_exit": 1,
+      "expected_assertion": "source scene yield cannot be skipped"
+    },
+    {
+      "name": "world_force_retire_invalidates_borrowed_hud",
+      "family": "world",
+      "source": "runtime/src/native/retail_renderer_world.cpp",
+      "before": "if(scene_submission_active_.load(std::memory_order_acquire))return;",
+      "after": "if(false)return;",
+      "expected_exit": 1,
+      "expected_assertion": "forced Module retirement revokes admission immediately but retains borrowed storage"
+    },
+    {
+      "name": "task_saved_successor_instead_of_live",
+      "family": "tasks",
+      "source": "runtime/src/native/retail_task_registry.cpp",
+      "before": "bool NativeRetailTaskRegistry::dispatch_first_root_zero_flags_from_12e670(\n    bool source_bit5_inhibited, bool source_root_wait_inhibited,\n    NativeRetailTaskScriptContextState& script_context,\n    RetailTaskRegistryFailure& f) {\n    if(!owner_thread(f)) return false;\n    // Refuse before selected/current/wait stores, including direct execution\n    // callouts which did not enter this dispatch method.\n    if(dispatch_active_ || execution_call_active_)\n        return fail(f,RetailTaskRegistryError::callout_active,\n                    \"12E670 recursive task dispatch before state changes\");\n    if(!access(f)) return false;\n    // Validate the same persistent context owner before any dispatch effect.\n    if(!script_context.validate_current_thread(f.script_context))\n        return fail(f,RetailTaskRegistryError::script_context,\n                    \"12E670 native script context unavailable\");\n    dispatch_active_=true;\n    struct DispatchGuard {\n        bool& active;\n        ~DispatchGuard() { active=false; }\n    } dispatch_guard{dispatch_active_};\n    NativeRetailTaskExecution execution(*this);\n    for(auto it=active_.begin();it!=active_.end();) {\n        // Only the stale source path saves next before retirement. Retain a\n        // native object identity, not an iterator into another owned list.\n        auto next=std::next(it);\n        const bool has_next=next!=active_.end();\n        const auto saved_next_object=has_next ? next->object\n                                              : std::shared_ptr<NativeRetailTaskObject>{};\n        const auto advance_to_saved_next=[&]() {\n            if(!has_next) return active_.end();\n            return find_active(saved_next_object);\n        };\n        auto task=it->object;\n        if(!task)\n            return fail(f,RetailTaskRegistryError::invalid_body,\n                        \"12E670 active link missing real object\");\n        if(it->cached_cookie!=task->cookie_) {\n            it->cached_cookie=1;\n            if(!retire_active(it,f)) return false;\n            it=advance_to_saved_next();\n            if(has_next && it==active_.end()) {\n                after_effect_unknown_=true;\n                return fail(f,RetailTaskRegistryError::after_effect_unknown,\n                            \"12E670 saved next link retired during callback\");\n            }\n            continue;\n        }\n        current_.reset();\n        selected_=task;\n        if(it->flags!=0 || task->retain_flag2_) {\n            return fail(f,RetailTaskRegistryError::unsupported_source_branch,\n                        \"12E670 nonzero source task/link flags\");\n        }\n        // Existing zero-flag births and the separately typed A010 birth\n        // both have scaled-wait/pause-bypass/script/pre/post hooks absent.\n        // Only A010 additionally requires its actual owned first E8 data.\n        if(!source_bit5_inhibited && !source_root_wait_inhibited) {\n            task->stored_wait_-=1.0f;\n            const auto bits=std::bit_cast<std::uint32_t>(task->stored_wait_);\n            const auto exponent=bits&0x7f800000u;\n            const auto fraction=bits&0x007fffffu;\n            if(exponent==0x7f800000u || (exponent==0 && fraction!=0)) {\n                after_effect_unknown_=true;\n                return fail(f,RetailTaskRegistryError::unsupported_source_branch,\n                            \"12E670 special float wait behavior unproved\");\n            }\n            if(task->stored_wait_<=0.0f) {\n                std::shared_ptr<NativeRetailArmoryRockTaskData> data_borrow;\n                bool missing_required_data=false;\n                if(task->armory_rocks_required_data_) {\n                    if(task->kind_!=0xa010 || task->priority_!=0x20 ||\n                       task->program_class_!=RetailTaskProgramClass::plain_12ec50 ||\n                       !task->observers_e8_ || !task->observers_ec_) {\n                        after_effect_unknown_=true;\n                        return fail(f,RetailTaskRegistryError::unsupported_source_branch,\n                                    \"A010 required data birth policy unavailable\");\n                    }\n                    const auto cookie_before=task->cookie_;\n                    // 130700 returns the first generation-valid wrapper;\n                    // 12E824 loads that wrapper's actual object as data.\n                    // The existing native traversal exposes that same object\n                    // directly, without a guest wrapper/getter/pointer model.\n                    std::optional<std::shared_ptr<NativeRetailObservedObject>> first;\n                    {\n                        const bool prior_callout=in_callout_;\n                        in_callout_=true;\n                        struct DataResolutionGuard {\n                            bool& active;\n                            bool prior;\n                            ~DataResolutionGuard() { active=prior; }\n                        } resolution_guard{in_callout_,prior_callout};\n                        first=task->observers_e8_->first_live_from_130860(f.observer);\n                    }\n                    if(!first) {\n                        after_effect_unknown_=true;\n                        return fail(f,RetailTaskRegistryError::observer_list,\n                                    \"A010 effectful required data resolution failed\");\n                    }\n                    if(find_active(task)==active_.end() || task->cookie_!=cookie_before) {\n                        after_effect_unknown_=true;\n                        return fail(f,RetailTaskRegistryError::after_effect_unknown,\n                                    \"A010 task identity changed during data resolution\");\n                    }\n                    missing_required_data=!*first;\n                    if(missing_required_data) {\n                        if(!cleanup_missing_required_data(*task,f)) return false;\n                    } else {\n                        data_borrow=task->required_data_.lock();\n                        if(!data_borrow || *first!=data_borrow ||\n                           data_borrow->source_cookie()!=task->required_data_cookie_)\n                            return fail(f,RetailTaskRegistryError::unsupported_source_branch,\n                                        \"A010 first live required data replaced or unbound\");\n                    }\n                }\n                if(!missing_required_data) {\n                    const auto outcome=execution.invoke_virtual_10_initial(task,f.execution);\n                    if(!outcome)\n                        return fail(f,RetailTaskRegistryError::execution,\n                                    \"12E670 real task virtual+10\");\n                    // Original12E8E4 ->2168E0 executes only on normal return,\n                    // after this task and before loading its live next. A Main\n                    // transfer or failed body must leave the context untouched.\n                    if(!script_context.clear_from_2168e0(f.script_context)) {\n                        after_effect_unknown_=true;\n                        return fail(f,RetailTaskRegistryError::script_context,\n                                    \"12E8E4 source task script context release\");\n                    }\n                }\n            }\n        }\n        // 12E8F0/F4 reload the current live wrapper's next AFTER all body\n        // effects. Publication/removal of a neighbor therefore changes this\n        // pass. A source current-wrapper recycle is deliberately unbound.\n        it=find_active(task);\n        if(it==active_.end()) {\n            after_effect_unknown_=true;\n            return fail(f,RetailTaskRegistryError::after_effect_unknown,\n                        \"12E670 current live link unlinked or replaced during callback\");\n        }\n        it=std::next(it);\n    }\n    // Source 12E4E0 clears selected after its second-root pass. That root is\n    // BSS-empty for the admitted first task branch; a live producer remains\n    // an explicit separate binding rather than a fabricated empty callback.\n    selected_.reset();\n    return true;\n}\n\n",
+      "after": "bool NativeRetailTaskRegistry::dispatch_first_root_zero_flags_from_12e670(\n    bool source_bit5_inhibited, bool source_root_wait_inhibited,\n    NativeRetailTaskScriptContextState& script_context,\n    RetailTaskRegistryFailure& f) {\n    if(!owner_thread(f)) return false;\n    // Refuse before selected/current/wait stores, including direct execution\n    // callouts which did not enter this dispatch method.\n    if(dispatch_active_ || execution_call_active_)\n        return fail(f,RetailTaskRegistryError::callout_active,\n                    \"12E670 recursive task dispatch before state changes\");\n    if(!access(f)) return false;\n    // Validate the same persistent context owner before any dispatch effect.\n    if(!script_context.validate_current_thread(f.script_context))\n        return fail(f,RetailTaskRegistryError::script_context,\n                    \"12E670 native script context unavailable\");\n    dispatch_active_=true;\n    struct DispatchGuard {\n        bool& active;\n        ~DispatchGuard() { active=false; }\n    } dispatch_guard{dispatch_active_};\n    NativeRetailTaskExecution execution(*this);\n    for(auto it=active_.begin();it!=active_.end();) {\n        // Only the stale source path saves next before retirement. Retain a\n        // native object identity, not an iterator into another owned list.\n        auto next=std::next(it);\n        const bool has_next=next!=active_.end();\n        const auto saved_next_object=has_next ? next->object\n                                              : std::shared_ptr<NativeRetailTaskObject>{};\n        const auto advance_to_saved_next=[&]() {\n            if(!has_next) return active_.end();\n            return find_active(saved_next_object);\n        };\n        auto task=it->object;\n        if(!task)\n            return fail(f,RetailTaskRegistryError::invalid_body,\n                        \"12E670 active link missing real object\");\n        if(it->cached_cookie!=task->cookie_) {\n            it->cached_cookie=1;\n            if(!retire_active(it,f)) return false;\n            it=advance_to_saved_next();\n            if(has_next && it==active_.end()) {\n                after_effect_unknown_=true;\n                return fail(f,RetailTaskRegistryError::after_effect_unknown,\n                            \"12E670 saved next link retired during callback\");\n            }\n            continue;\n        }\n        current_.reset();\n        selected_=task;\n        if(it->flags!=0 || task->retain_flag2_) {\n            return fail(f,RetailTaskRegistryError::unsupported_source_branch,\n                        \"12E670 nonzero source task/link flags\");\n        }\n        // Existing zero-flag births and the separately typed A010 birth\n        // both have scaled-wait/pause-bypass/script/pre/post hooks absent.\n        // Only A010 additionally requires its actual owned first E8 data.\n        if(!source_bit5_inhibited && !source_root_wait_inhibited) {\n            task->stored_wait_-=1.0f;\n            const auto bits=std::bit_cast<std::uint32_t>(task->stored_wait_);\n            const auto exponent=bits&0x7f800000u;\n            const auto fraction=bits&0x007fffffu;\n            if(exponent==0x7f800000u || (exponent==0 && fraction!=0)) {\n                after_effect_unknown_=true;\n                return fail(f,RetailTaskRegistryError::unsupported_source_branch,\n                            \"12E670 special float wait behavior unproved\");\n            }\n            if(task->stored_wait_<=0.0f) {\n                std::shared_ptr<NativeRetailArmoryRockTaskData> data_borrow;\n                bool missing_required_data=false;\n                if(task->armory_rocks_required_data_) {\n                    if(task->kind_!=0xa010 || task->priority_!=0x20 ||\n                       task->program_class_!=RetailTaskProgramClass::plain_12ec50 ||\n                       !task->observers_e8_ || !task->observers_ec_) {\n                        after_effect_unknown_=true;\n                        return fail(f,RetailTaskRegistryError::unsupported_source_branch,\n                                    \"A010 required data birth policy unavailable\");\n                    }\n                    const auto cookie_before=task->cookie_;\n                    // 130700 returns the first generation-valid wrapper;\n                    // 12E824 loads that wrapper's actual object as data.\n                    // The existing native traversal exposes that same object\n                    // directly, without a guest wrapper/getter/pointer model.\n                    std::optional<std::shared_ptr<NativeRetailObservedObject>> first;\n                    {\n                        const bool prior_callout=in_callout_;\n                        in_callout_=true;\n                        struct DataResolutionGuard {\n                            bool& active;\n                            bool prior;\n                            ~DataResolutionGuard() { active=prior; }\n                        } resolution_guard{in_callout_,prior_callout};\n                        first=task->observers_e8_->first_live_from_130860(f.observer);\n                    }\n                    if(!first) {\n                        after_effect_unknown_=true;\n                        return fail(f,RetailTaskRegistryError::observer_list,\n                                    \"A010 effectful required data resolution failed\");\n                    }\n                    if(find_active(task)==active_.end() || task->cookie_!=cookie_before) {\n                        after_effect_unknown_=true;\n                        return fail(f,RetailTaskRegistryError::after_effect_unknown,\n                                    \"A010 task identity changed during data resolution\");\n                    }\n                    missing_required_data=!*first;\n                    if(missing_required_data) {\n                        if(!cleanup_missing_required_data(*task,f)) return false;\n                    } else {\n                        data_borrow=task->required_data_.lock();\n                        if(!data_borrow || *first!=data_borrow ||\n                           data_borrow->source_cookie()!=task->required_data_cookie_)\n                            return fail(f,RetailTaskRegistryError::unsupported_source_branch,\n                                        \"A010 first live required data replaced or unbound\");\n                    }\n                }\n                if(!missing_required_data) {\n                    const auto outcome=execution.invoke_virtual_10_initial(task,f.execution);\n                    if(!outcome)\n                        return fail(f,RetailTaskRegistryError::execution,\n                                    \"12E670 real task virtual+10\");\n                    // Original12E8E4 ->2168E0 executes only on normal return,\n                    // after this task and before loading its live next. A Main\n                    // transfer or failed body must leave the context untouched.\n                    if(!script_context.clear_from_2168e0(f.script_context)) {\n                        after_effect_unknown_=true;\n                        return fail(f,RetailTaskRegistryError::script_context,\n                                    \"12E8E4 source task script context release\");\n                    }\n                }\n            }\n        }\n        // 12E8F0/F4 reload the current live wrapper's next AFTER all body\n        // effects. Publication/removal of a neighbor therefore changes this\n        // pass. A source current-wrapper recycle is deliberately unbound.\n        it=find_active(task);\n        if(it==active_.end()) {\n            after_effect_unknown_=true;\n            return fail(f,RetailTaskRegistryError::after_effect_unknown,\n                        \"12E670 current live link unlinked or replaced during callback\");\n        }\n        it=advance_to_saved_next();\n    }\n    // Source 12E4E0 clears selected after its second-root pass. That root is\n    // BSS-empty for the admitted first task branch; a live producer remains\n    // an explicit separate binding rather than a fabricated empty callback.\n    selected_.reset();\n    return true;\n}\n\n",
+      "expected_exit": 1,
+      "expected_assertion": "live next after callback includes inserted successor and defers new predecessor"
+    },
+    {
+      "name": "task_required_data_policy_removed",
+      "family": "tasks",
+      "source": "runtime/src/native/retail_task_registry.cpp",
+      "before": "task->armory_rocks_required_data_=true;",
+      "after": "task->armory_rocks_required_data_=false;",
+      "expected_exit": 1,
+      "expected_assertion": "expired required data cleans task before body and skips normal-return context clear"
+    },
+    {
+      "name": "task_missing_data_cleanup_skipped",
+      "family": "tasks",
+      "source": "runtime/src/native/retail_task_registry.cpp",
+      "before": "if(missing_required_data) {",
+      "after": "if(false) {",
+      "expected_exit": 1,
+      "expected_assertion": "expired required data cleans task before body and skips normal-return context clear"
+    },
+    {
+      "name": "step_session_expiry_ignored",
+      "family": "step",
+      "source": "runtime/src/native/material_maintenance.cpp",
+      "before": "if(session_bound_){",
+      "after": "if(false){",
+      "expected_exit": 1,
+      "expected_assertion": "retained shared step refuses after actual Session expiry"
+    },
+    {
+      "name": "step_only_zero_clobbers_companions",
+      "family": "step",
+      "source": "runtime/src/native/material_maintenance.cpp",
+      "before": "state_.origin=MaterialGameStepOrigin::step_only_zero_17a9a0;",
+      "after": "state_.companion_a={0};\n    state_.companion_b={0};\n    state_.origin=MaterialGameStepOrigin::step_only_zero_17a9a0;",
+      "expected_exit": 1,
+      "expected_assertion": "17A9A0 only zeros step; no reciprocal/root recalculation"
+    },
+    {
+      "name": "step_zero_setter_discards_sign",
+      "family": "step",
+      "source": "runtime/src/native/material_maintenance.cpp",
+      "before": "state_.material.value=input;",
+      "after": "state_.material.value={0};",
+      "expected_exit": 1,
+      "expected_assertion": "122B90 zero branch preserves input/return sign and writes distinct zero companions"
+    },
+    {
+      "name": "random_wrong_fixed_denominator",
+      "family": "random",
+      "source": "runtime/src/native/retail_armory_rocks_random.cpp",
+      "before": "numerator / 65535u",
+      "after": "numerator / 65536u",
+      "expected_exit": 1,
+      "expected_assertion": "frozen independent random output SHA256 mismatch"
+    },
+    {
+      "name": "random_host_doubled_point_six",
+      "family": "random",
+      "source": "runtime/src/native/retail_armory_rocks_random.cpp",
+      "before": "{offset, 0x3F19999Au, 0x3F999999u}",
+      "after": "{offset, 0x3F19999Au, 0x3F99999Au}",
+      "expected_exit": 1,
+      "expected_assertion": "frozen independent random output SHA256 mismatch"
+    },
+    {
+      "name": "random_second_entropy_draw",
+      "family": "random",
+      "source": "runtime/src/native/retail_armory_rocks_random.cpp",
+      "before": "const auto word = random.next(random_failure);",
+      "after": "random.next(random_failure);\n    const auto word = random.next(random_failure);",
+      "expected_exit": 1,
+      "expected_assertion": "shared first draw maps frozen reference word"
+    }
+  ],
+  "authentic_retail_binding": "Original Armory light/MKO data, explicit bounded mode4 common inputs, native asset and source raster selection. Bounded frame arithmetic/manual continuation; no game/native admission.",
+  "limits": [
+    "Compiler/link failure never counts as plant rejection. Fixtures are unchanged, independently pinned clones.",
+    "Depth tie state/equation vectors are not a GPU quantization equivalence claim.",
+    "Actual task scheduler, mode7, skinned, points, ID138, activeUV and full native acceptance remain OPEN.",
+    "All18 source plants use the same immutable fixture-object/build-receipt verifier; no assertion mutation or compiler failure counts as rejection.",
+    "Plan02 records the unchanged fixture earliest source-queue skip rejection. Plan01 expected a later draw-count assertion; the mutant already exited1 at the earlier scene-yield assertion. Original failure and fixture/binary hashes preserved; no source/test assertion changed."
+  ],
+  "scope": "Earlier32 source defects plus9new native task/current-step/closed-random defects. Component evidence only; full native game and actual ARMORY_ROCKS remain OPEN.",
+  "native_credit_added": 0
+}

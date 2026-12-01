@@ -1,0 +1,641 @@
+{
+  "status": "MEASURED_PINNED_AOT_POLICY_VS_EXPLICIT_HOST_BINARY32",
+  "scope": "Unchanged two AOT source bodies with pinned protected FPU policy, isolated next-word injection and private CPU/stack ABI. Not a game/oracle run or hardware equivalence.",
+  "input_source_contract": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\RANDOM_ADAPTER_SOURCE_CONTRACT.json",
+    "bytes": 16945,
+    "sha256": "5e2f45c94eff0118912f5ccc226b5380f006300127893924cc2e79a984e98909"
+  },
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp-backup-20261110\\generated\\mkarmageddon\\unit_0021.cpp",
+      "bytes": 270713,
+      "sha256": "63e46b36f96375be48e39a5cfafb393fdd08379736a267997be749c6e1762d34"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp-backup-20261110\\runtime\\include\\ps2\\cpu.hpp",
+      "bytes": 2040,
+      "sha256": "2eb8c482859337add6480f0a1f0ad79ab908dda6d878d575f84f554ecf81c0fe"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp-backup-20261110\\runtime\\include\\ps2\\fpu.hpp",
+      "bytes": 12437,
+      "sha256": "c318a2e548f8b8473719c4cde9b414980c75ca53ac9ec52781b72c1792099c5c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "bytes": 13824,
+      "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+    }
+  ],
+  "exact_body_slice": {
+    "file": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\adapter_bodies.private.cpp.txt",
+      "bytes": 2159,
+      "sha256": "dff51506ba7fa82c933af77b390017a86e67f81653fe2ddc7631d30ba91e64d6"
+    },
+    "start_byte": 129586,
+    "end_byte_exclusive": 131745,
+    "unmodified_in_probe": true
+  },
+  "probe_source": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\probe.private.cpp",
+    "bytes": 6431,
+    "sha256": "f3e73cf005904a405ea999919e15ee5e97f0800278c9dda26af847e1f9c10bba"
+  },
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\probe.exe",
+    "bytes": 96768,
+    "sha256": "f9cf44b63ab96d5dea06677fdef6674da077ff6a0f5ef5ef9468e386ac52c087"
+  },
+  "original_compile_argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "--target=x86_64-w64-windows-gnu",
+    "-std=c++20",
+    "-O2",
+    "-ffp-contract=off",
+    "-frounding-math",
+    "-IC:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp-backup-20261110\\runtime\\include",
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\probe.private.cpp",
+    "-o",
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\probe.exe"
+  ],
+  "compile_exit": 0,
+  "compile_stdout": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\compile.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile_stderr": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\compile.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "commands": [
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\probe.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.07587499999499414,
+      "affinity_mask": "0xF0",
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\run02.stdout.log",
+        "bytes": 3135,
+        "sha256": "303add7726b8bf49ad31a74aa94dfbc97ced7c932fac7bb147b389aab53e0455"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\run02.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "retained_loader_failure": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\loader-failure01\\RECEIPT.json",
+    "bytes": 522,
+    "sha256": "f18d42e841cfc8835aa87e4d2dc4f1b95081cf473de11f5728c95ed622bca3e4"
+  },
+  "process_PATH_prefix": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin",
+  "pairs": [
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3D4CCCCD",
+      "samples": 65536,
+      "mismatches": 30840,
+      "reference_fnv1a64": "1B3E91C713198510",
+      "host_fnv1a64": "22EC3E4603AA2D53"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3E4CCCCD",
+      "samples": 65536,
+      "mismatches": 30840,
+      "reference_fnv1a64": "6C45FA5FEFC60C48",
+      "host_fnv1a64": "F5CAF172E57F638F"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3ECCCCCD",
+      "samples": 65536,
+      "mismatches": 30840,
+      "reference_fnv1a64": "74D5A180AA4AC878",
+      "host_fnv1a64": "0CBCD9ACD71C69CB"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F000000",
+      "samples": 65536,
+      "mismatches": 5461,
+      "reference_fnv1a64": "1EADAB224E66B7D3",
+      "host_fnv1a64": "93936417B8CCEAE9"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F19999A",
+      "samples": 65536,
+      "mismatches": 59915,
+      "reference_fnv1a64": "337A73AE42F6B051",
+      "host_fnv1a64": "3BE97EE4452221BD"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41200000",
+      "samples": 65536,
+      "mismatches": 1910,
+      "reference_fnv1a64": "8A2EE10A9C8459C7",
+      "host_fnv1a64": "EA042AA11EDBB167"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41700000",
+      "samples": 65536,
+      "mismatches": 2360,
+      "reference_fnv1a64": "9860E160B1CA87E5",
+      "host_fnv1a64": "A638622845806099"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41A00000",
+      "samples": 65536,
+      "mismatches": 1910,
+      "reference_fnv1a64": "2899D83F056CF5B7",
+      "host_fnv1a64": "4D6A10DE29BB2D4B"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3DCCCCCD",
+      "samples": 65536,
+      "mismatches": 36036,
+      "reference_fnv1a64": "CE8819E6D64B6946",
+      "host_fnv1a64": "D40F6ABA6D38DEC7"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3E4CCCCD",
+      "samples": 65536,
+      "mismatches": 36036,
+      "reference_fnv1a64": "0C8C895F1218F0E3",
+      "host_fnv1a64": "48ACAB53576669E2"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "40400000",
+      "samples": 65536,
+      "mismatches": 0,
+      "reference_fnv1a64": "975A9C240FA02E12",
+      "host_fnv1a64": "975A9C240FA02E12"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "40840000",
+      "samples": 65536,
+      "mismatches": 0,
+      "reference_fnv1a64": "2140FA404C05FA19",
+      "host_fnv1a64": "2140FA404C05FA19"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "41200000",
+      "samples": 65536,
+      "mismatches": 0,
+      "reference_fnv1a64": "D63F21C065342F3B",
+      "host_fnv1a64": "D63F21C065342F3B"
+    }
+  ],
+  "examples": [
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3D4CCCCD",
+      "u16": 207,
+      "reference_bits": "BD4B8199",
+      "host_bits": "BD4B8198"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3D4CCCCD",
+      "u16": 240,
+      "reference_bits": "BD4B4CCB",
+      "host_bits": "BD4B4CCC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3D4CCCCD",
+      "u16": 334,
+      "reference_bits": "BD4AB665",
+      "host_bits": "BD4AB664"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3D4CCCCD",
+      "u16": 433,
+      "reference_bits": "BD4A17FD",
+      "host_bits": "BD4A17FE"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3D4CCCCD",
+      "u16": 560,
+      "reference_bits": "BD494CC9",
+      "host_bits": "BD494CCA"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3D4CCCCD",
+      "u16": 654,
+      "reference_bits": "BD48B663",
+      "host_bits": "BD48B662"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 207,
+      "reference_bits": "BE4B8199",
+      "host_bits": "BE4B8198"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 240,
+      "reference_bits": "BE4B4CCB",
+      "host_bits": "BE4B4CCC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 334,
+      "reference_bits": "BE4AB665",
+      "host_bits": "BE4AB664"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 433,
+      "reference_bits": "BE4A17FD",
+      "host_bits": "BE4A17FE"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 560,
+      "reference_bits": "BE494CC9",
+      "host_bits": "BE494CCA"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 654,
+      "reference_bits": "BE48B663",
+      "host_bits": "BE48B662"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3ECCCCCD",
+      "u16": 207,
+      "reference_bits": "BECB8199",
+      "host_bits": "BECB8198"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3ECCCCCD",
+      "u16": 240,
+      "reference_bits": "BECB4CCB",
+      "host_bits": "BECB4CCC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3ECCCCCD",
+      "u16": 334,
+      "reference_bits": "BECAB665",
+      "host_bits": "BECAB664"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3ECCCCCD",
+      "u16": 433,
+      "reference_bits": "BECA17FD",
+      "host_bits": "BECA17FE"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3ECCCCCD",
+      "u16": 560,
+      "reference_bits": "BEC94CC9",
+      "host_bits": "BEC94CCA"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3ECCCCCD",
+      "u16": 654,
+      "reference_bits": "BEC8B663",
+      "host_bits": "BEC8B662"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F000000",
+      "u16": 65,
+      "reference_bits": "BEFF7E00",
+      "host_bits": "BEFF7DFF"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F000000",
+      "u16": 66,
+      "reference_bits": "BEFF7C00",
+      "host_bits": "BEFF7BFF"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F000000",
+      "u16": 67,
+      "reference_bits": "BEFF7A00",
+      "host_bits": "BEFF79FF"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F000000",
+      "u16": 68,
+      "reference_bits": "BEFF7800",
+      "host_bits": "BEFF77FF"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F000000",
+      "u16": 69,
+      "reference_bits": "BEFF7600",
+      "host_bits": "BEFF75FF"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F000000",
+      "u16": 70,
+      "reference_bits": "BEFF7400",
+      "host_bits": "BEFF73FF"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F19999A",
+      "u16": 149,
+      "reference_bits": "BF18E6CD",
+      "host_bits": "BF18E6CC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F19999A",
+      "u16": 320,
+      "reference_bits": "BF181999",
+      "host_bits": "BF181998"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F19999A",
+      "u16": 364,
+      "reference_bits": "BF17E4CC",
+      "host_bits": "BF17E4CB"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F19999A",
+      "u16": 491,
+      "reference_bits": "BF174C65",
+      "host_bits": "BF174C64"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F19999A",
+      "u16": 574,
+      "reference_bits": "BF16E8CB",
+      "host_bits": "BF16E8CA"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F19999A",
+      "u16": 662,
+      "reference_bits": "BF167F31",
+      "host_bits": "BF167F30"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41200000",
+      "u16": 511,
+      "reference_bits": "C11D813D",
+      "host_bits": "C11D813E"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41200000",
+      "u16": 512,
+      "reference_bits": "C11D7FFD",
+      "host_bits": "C11D7FFE"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41200000",
+      "u16": 513,
+      "reference_bits": "C11D7EBD",
+      "host_bits": "C11D7EBE"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41200000",
+      "u16": 919,
+      "reference_bits": "C11B833B",
+      "host_bits": "C11B833C"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41200000",
+      "u16": 920,
+      "reference_bits": "C11B81FB",
+      "host_bits": "C11B81FC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41200000",
+      "u16": 921,
+      "reference_bits": "C11B80BB",
+      "host_bits": "C11B80BC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41700000",
+      "u16": 341,
+      "reference_bits": "C16D809D",
+      "host_bits": "C16D809E"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41700000",
+      "u16": 342,
+      "reference_bits": "C16D7EBD",
+      "host_bits": "C16D7EBE"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41700000",
+      "u16": 613,
+      "reference_bits": "C16B829B",
+      "host_bits": "C16B829C"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41700000",
+      "u16": 614,
+      "reference_bits": "C16B80BB",
+      "host_bits": "C16B80BC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41700000",
+      "u16": 615,
+      "reference_bits": "C16B7EDB",
+      "host_bits": "C16B7EDC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41700000",
+      "u16": 616,
+      "reference_bits": "C16B7CFB",
+      "host_bits": "C16B7CFC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41A00000",
+      "u16": 511,
+      "reference_bits": "C19D813D",
+      "host_bits": "C19D813E"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41A00000",
+      "u16": 512,
+      "reference_bits": "C19D7FFD",
+      "host_bits": "C19D7FFE"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41A00000",
+      "u16": 513,
+      "reference_bits": "C19D7EBD",
+      "host_bits": "C19D7EBE"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41A00000",
+      "u16": 919,
+      "reference_bits": "C19B833B",
+      "host_bits": "C19B833C"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41A00000",
+      "u16": 920,
+      "reference_bits": "C19B81FB",
+      "host_bits": "C19B81FC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41A00000",
+      "u16": 921,
+      "reference_bits": "C19B80BB",
+      "host_bits": "C19B80BC"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3DCCCCCD",
+      "u16": 3,
+      "reference_bits": "36999A33",
+      "host_bits": "36999A34"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3DCCCCCD",
+      "u16": 6,
+      "reference_bits": "37199A33",
+      "host_bits": "37199A34"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3DCCCCCD",
+      "u16": 9,
+      "reference_bits": "3766674C",
+      "host_bits": "3766674D"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3DCCCCCD",
+      "u16": 11,
+      "reference_bits": "378CCD59",
+      "host_bits": "378CCD5A"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3DCCCCCD",
+      "u16": 12,
+      "reference_bits": "37999A33",
+      "host_bits": "37999A34"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3DCCCCCD",
+      "u16": 13,
+      "reference_bits": "37A6670C",
+      "host_bits": "37A6670D"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 3,
+      "reference_bits": "37199A33",
+      "host_bits": "37199A34"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 6,
+      "reference_bits": "37999A33",
+      "host_bits": "37999A34"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 9,
+      "reference_bits": "37E6674C",
+      "host_bits": "37E6674D"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 11,
+      "reference_bits": "380CCD59",
+      "host_bits": "380CCD5A"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 12,
+      "reference_bits": "38199A33",
+      "host_bits": "38199A34"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3E4CCCCD",
+      "u16": 13,
+      "reference_bits": "3826670C",
+      "host_bits": "3826670D"
+    }
+  ],
+  "total_samples": 851968,
+  "total_mismatches": 236148,
+  "zero_amplitude_count1_and_high16_controls": 16,
+  "private_reference_vector": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\reference-outputs.private.bin",
+    "bytes": 3407872,
+    "sha256": "d725d1576cae371f0ad1ff05717c171ba30cd8f2d12bdae67d4d006a40d3ec15"
+  },
+  "physical_EE_equivalence": "OPEN",
+  "native_candidate_implementation": false,
+  "canonical_edits": 0,
+  "game_runs": 0,
+  "original_executable_runs": 0
+}

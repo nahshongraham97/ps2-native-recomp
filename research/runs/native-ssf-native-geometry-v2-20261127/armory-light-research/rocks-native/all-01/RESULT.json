@@ -1,0 +1,292 @@
+{
+  "status": "PASS",
+  "clients_passed": 28,
+  "clients_total": 28,
+  "seconds": 49.16812060000666,
+  "client_results": [
+    {
+      "target": "test_native_retail_renderer_allocator",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_allocator.exe",
+        "."
+      ],
+      "executable_sha256": "c723035857a04e7c032c8b83755e37d8a8d7e21ecb5435d28ca43b60934ab8bc"
+    },
+    {
+      "target": "test_native_retail_renderer_core",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_core.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "executable_sha256": "2cd14373c02debe30781c7a998f7831ec3a6796bc948a962aa53540ddce4d2f8"
+    },
+    {
+      "target": "test_native_retail_renderer_matrix",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_matrix.exe",
+        "."
+      ],
+      "executable_sha256": "2ef55176700c8cdf3a8b3e40d9b61fa6784261624b45d6e6672c7c546a1b27bb"
+    },
+    {
+      "target": "test_native_retail_renderer_frames",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_frames.exe",
+        "."
+      ],
+      "executable_sha256": "cb6974773271d4f4596c9f2b7300b6ba7c9af1e3bb0305dc9ae0d560f6bc9694"
+    },
+    {
+      "target": "test_native_retail_renderer_streams",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_streams.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\all-01\\fixtures"
+      ],
+      "executable_sha256": "1c6e1322dfe7712ca810c59b32ec78c9cfb40925f162ca09b117559ad82d22e9"
+    },
+    {
+      "target": "test_native_retail_renderer_cameras",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_cameras.exe",
+        ".",
+        "research/runs/native-xbox-renderer-0405-20261122/depth-expected.tsv"
+      ],
+      "executable_sha256": "8fc045ead4099b054ebf4b683b8da050e1364866388e280dff43f5e6b807028f"
+    },
+    {
+      "target": "test_native_retail_renderer_images",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_images.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\all-01\\fixtures",
+        "research/runs/native-xbox-renderer-0406-implementation-20261122/gamma-one-expected.json"
+      ],
+      "executable_sha256": "0ce7487623016fe6132e98b6160c61250772f4935b8f490205c362c1e06723d4"
+    },
+    {
+      "target": "test_native_retail_renderer_raster_registration",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_raster_registration.exe",
+        "."
+      ],
+      "executable_sha256": "ec6904a505c51b62b7c9242633fde54f5dcc7174311c4495e4637057821de2bd"
+    },
+    {
+      "target": "test_native_retail_renderer_rasters",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_rasters.exe"
+      ],
+      "executable_sha256": "210a6f3377aecbadf32b5a746494cefcba3baf737316726cf57f86ead1647c49"
+    },
+    {
+      "target": "test_native_retail_renderer_textures",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_textures.exe"
+      ],
+      "executable_sha256": "8e0fbc5a1a26a99df5992b9ce369620869ef8b7f6f6403138950d77b329c2afa"
+    },
+    {
+      "target": "test_native_retail_renderer_texture_dictionaries",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_texture_dictionaries.exe"
+      ],
+      "executable_sha256": "70c7d6ecee0055c2389ff8ee5a4b01534276c8eab9510fd5dade41ecdcf74ad9"
+    },
+    {
+      "target": "test_native_retail_renderer_world",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_world.exe"
+      ],
+      "executable_sha256": "a7fc431c8feb31d454d719ea0fefbec85bbb88fac4f6a52047d3de4edd7e2c20"
+    },
+    {
+      "target": "test_native_retail_renderer_materials",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_materials.exe"
+      ],
+      "executable_sha256": "51ec104e586c2f2e1b3fb08358ab8c53434222c4b9158aab57ab23b9deccf6bb"
+    },
+    {
+      "target": "test_native_retail_renderer_geometry",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_renderer_geometry.exe"
+      ],
+      "executable_sha256": "efacb3b92b8ab54c7a49743f6dc6c78345f7718f8e4a0a9c06930eea60e04317"
+    },
+    {
+      "target": "test_native_retail_display_movie_presentation",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_display_movie_presentation.exe"
+      ],
+      "executable_sha256": "c104aa6d73914317b11b5f6a74eed0e705143cf4758a06e6132f94b8088fa3cf"
+    },
+    {
+      "target": "test_native_retail_first_scene_pipeline",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_first_scene_pipeline.exe"
+      ],
+      "executable_sha256": "0099708481aa636da4e271d80dd182a53aa9fc8c58bdef9213a7d6c96ce20a8c"
+    },
+    {
+      "target": "test_native_retail_archive",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_archive.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\all-01\\fixtures_archive"
+      ],
+      "executable_sha256": "2ca9470c96e5c55b091bc795f8083c81af8791e65b33c3a17f6b236bd2b06fcb"
+    },
+    {
+      "target": "test_native_retail_scene_archive",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_scene_archive.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\all-01\\fixtures_scene_archive"
+      ],
+      "executable_sha256": "b89c20cf45f14d769cd5742371cdbf41de24c56441acafd38842c4ae3ab9a111"
+    },
+    {
+      "target": "test_native_retail_archive_mode",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_archive_mode.exe",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\all-01\\fixtures_archive_mode"
+      ],
+      "executable_sha256": "4303a25303c5e2c55b908e42d65f0e43c5b8c22b86e0db009e20449fa924cf4c"
+    },
+    {
+      "target": "test_native_retail_hud_submission",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_hud_submission.exe",
+        "."
+      ],
+      "executable_sha256": "c9822034db51d4904d820ad41e06f72d1f00434617ce7e0aa0dd137f073265fd"
+    },
+    {
+      "target": "test_native_retail_ssf_bundle",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_ssf_bundle.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "executable_sha256": "e1627e7c9fe826cb08f7d830d5bd401bf6484413b7b26c533edfdb46f31c358b"
+    },
+    {
+      "target": "test_native_retail_ssf_texture",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_ssf_texture.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\mkda.pak"
+      ],
+      "executable_sha256": "ecf8e1fa96d7eef94115b15dc417df32a9453419adc37feec7a8961315dd1066"
+    },
+    {
+      "target": "test_native_retail_ssf_scene",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_ssf_scene.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\all-01\\fixtures_ssf_scene"
+      ],
+      "executable_sha256": "1fce1005866c181e8e41e4140e068afaaa9fdfcc45ce4a85f16a8fe6aaae38d2"
+    },
+    {
+      "target": "test_native_retail_ssf_animation",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_ssf_animation.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "executable_sha256": "761c1b3cc6b210fe88e5f88d46111c16aba2deba9f321783960696c81d8020ba"
+    },
+    {
+      "target": "test_native_retail_mka_interpolation",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_mka_interpolation.exe"
+      ],
+      "executable_sha256": "ce6c48408c13f9e5b77ab4e4288f575740ccf1df4baa191c71c240e67de133b3"
+    },
+    {
+      "target": "test_native_retail_mka_binding",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_mka_binding.exe"
+      ],
+      "executable_sha256": "26efec4e39f5392430e99c6df21e8cf9252f5606f8fd602006be3ec05c18740a"
+    },
+    {
+      "target": "test_native_retail_mka_selectors",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_mka_selectors.exe"
+      ],
+      "executable_sha256": "7667e778c93a88a90d8e143c2c28ff9e7105266637ae1053748e08923b07054c"
+    },
+    {
+      "target": "test_native_retail_ssf_native_geometry",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_ssf_native_geometry.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\all-01\\fixtures_ssf_native_geometry"
+      ],
+      "executable_sha256": "db8aa90e4afd17162c180db9c965232418d981e084faf59b5a8323fa15553abe"
+    }
+  ],
+  "source_commit": "d9fc989d7df7d3630c69522ea856aac3fe820348",
+  "tracked_status": "M AGENTS.md\n M HANDOFF.md\n M PORT_STATUS.md\n M ROADMAP.md\n M TASK_BOARD.md\n M cmake/native_game.cmake\n M research/runs/native-ssf-native-geometry-v2-20261127.json\n M runtime/include/mka/material_maintenance.hpp\n M runtime/include/mka/retail_game_session.hpp\n M runtime/include/mka/retail_main.hpp\n M runtime/include/mka/retail_task_registry.hpp\n M runtime/src/native/material_maintenance.cpp\n M runtime/src/native/retail_game_session.cpp\n M runtime/src/native/retail_scene_bootstrap_prefix.cpp\n M runtime/src/native/retail_task_dispatch_main.cpp\n M runtime/src/native/retail_task_registry.cpp\n M tests/test_retail_main_settings.cpp\n M tests/test_retail_scene_bootstrap_prefix.cpp\n M tests/test_retail_task_registry.cpp\n M tools/research/verify_native_ssf_animation.py",
+  "phase": "all",
+  "source_manifest_sha256": "aa2fa83365c83ddb16e4beedddb04b9bdb0ca5bbb00890a3d389d132ca570012",
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "cache_sha256": "40303203ed5d0b12fab40ed39c4c0a372aee4126a87beab3a7dcbe052e70f34f",
+  "runner_sha256": "8f480fa98bf6be0eea66493c06cbac83ac15621018441a5c80cca3ca25cd5af2",
+  "game_run": false,
+  "visible_window": false,
+  "audio_endpoint": false,
+  "acceptance": "OPEN"
+}

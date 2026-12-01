@@ -1,0 +1,232 @@
+{
+  "schema": "mkar.armory.rocks.random.numeric-proposal.v1",
+  "status": "CURRENT_PRIVATE_PROPOSAL_UNBUILT_FLOAT_ASSERT_AND_PORTABLE_UNIT_ADDED",
+  "proposal": {
+    "header": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\runtime\\include\\mka\\retail_armory_rocks_random.hpp",
+      "bytes": 1448,
+      "sha256": "88c860bfd05c2fccf1d7f83685e7c5b2d5683d10ffc3c05d784592cf979a795e"
+    },
+    "implementation": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\runtime\\src\\native\\retail_armory_rocks_random.cpp",
+      "bytes": 6972,
+      "sha256": "a290fbafec61f91465ec250239ae9b69435fd50d01faeeb1e88ab1260e3045d2"
+    },
+    "portable_unit": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\tests\\test_retail_armory_rocks_random.cpp",
+      "bytes": 11379,
+      "sha256": "f71f1ab9d9c1196ab397a5251075fc6f81dc8bbcc2d7ac746066b3e306a3246f"
+    },
+    "automatic_installation": false
+  },
+  "reference": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\REFERENCE_HOST_RESULT.json",
+    "bytes": 18254,
+    "sha256": "c955385d75b20f13799da6047894f52bdc52f29203be5ab7940e6404ff7c0d6c"
+  },
+  "frozen_before_candidate": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\REFERENCE_FREEZE_BEFORE_CANDIDATE.json",
+    "bytes": 1109,
+    "sha256": "b3c916651478ea1ac211993caaff5d6599b1029f8f31bc231068c4794f4621ac"
+  },
+  "candidate": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\RESULT.json",
+    "bytes": 6480,
+    "sha256": "14b8188c1bb43aa4b8b6d443ff23267bbb0510565f09034c05aa6203108edf21"
+  },
+  "input_source": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\RANDOM_ADAPTER_SOURCE_CONTRACT.json",
+    "bytes": 16945,
+    "sha256": "5e2f45c94eff0118912f5ccc226b5380f006300127893924cc2e79a984e98909"
+  },
+  "measured": {
+    "reference_host_samples": 851968,
+    "ordinary_host_differences": 236148,
+    "candidate_independent_comparisons": 851968,
+    "candidate_differences": 0,
+    "adapter_amplitude_pairs": 13,
+    "low16_samples_per_pair": 65536,
+    "zero_signed_reference_controls": 16,
+    "shared_random_zero_sampling_controls": 4,
+    "named_parameter_refusals": 9,
+    "host_rounding_controls": 52,
+    "wrong_thread_control": true
+  },
+  "range_derivation": {
+    "table": [
+      {
+        "adapter": "offset",
+        "amplitude_bits": "3D4CCCCD",
+        "span_bits": "3DCCCCCD",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "offset",
+        "amplitude_bits": "3E4CCCCD",
+        "span_bits": "3ECCCCCD",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "offset",
+        "amplitude_bits": "3ECCCCCD",
+        "span_bits": "3F4CCCCD",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "offset",
+        "amplitude_bits": "3F000000",
+        "span_bits": "3F800000",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "offset",
+        "amplitude_bits": "3F19999A",
+        "span_bits": "3F999999",
+        "initial_range_adjustment": 1
+      },
+      {
+        "adapter": "offset",
+        "amplitude_bits": "41200000",
+        "span_bits": "41A00000",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "offset",
+        "amplitude_bits": "41700000",
+        "span_bits": "41F00000",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "offset",
+        "amplitude_bits": "41A00000",
+        "span_bits": "42200000",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "nonnegative",
+        "amplitude_bits": "3DCCCCCD",
+        "span_bits": "3DCCCCCD",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "nonnegative",
+        "amplitude_bits": "3E4CCCCD",
+        "span_bits": "3E4CCCCD",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "nonnegative",
+        "amplitude_bits": "40400000",
+        "span_bits": "40400000",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "nonnegative",
+        "amplitude_bits": "40840000",
+        "span_bits": "40840000",
+        "initial_range_adjustment": 0
+      },
+      {
+        "adapter": "nonnegative",
+        "amplitude_bits": "41200000",
+        "span_bits": "41200000",
+        "initial_range_adjustment": 0
+      }
+    ],
+    "source": "185B70 initial f0=2 and f21=amplitude, MULf0,f0,f21. The retained AOT calls its pinned multiply policy with amplitude as the second operand. 185BE0 starts from the absolute amplitude.",
+    "retained_policy": "Pinned fpu.hpp mul_value subtracts ((second_significand>>1)&1) from the exact significand product before truncation. For the initial positive constant2 this makes span mantissa M_a-bit1(M_a), exponent E_a+1. Only actual .6 has that bit set; range becomes3F999999. This is a retained software policy, not hardware proof from its comment."
+  },
+  "closed_algorithm": [
+    "Resolve only the13 authenticated adapter/amplitude pairs, plus both signed-zero amplitudes. Refuse unknown policy, adapter, nonnormal/nonfinite value, negative nonzero amplitude and other finite amplitudes before sampling.",
+    "The exact low16 integer conversion has normalized significand u<<(23-floor(log2(u))). For1<=u<=65535 it has at least8 trailing zero bits. Therefore the retained second-operand product adjustment is zero in every sample multiply.",
+    "Form exact integer P=spanSignificand*u in uint64. Its highest-bit index is23..39. Keep its leading24 bits, which performs the source sample-product truncation without an emulated floating operator.",
+    "The sole divisor is65535. Normalize the product-significand rational with shift16, or15 for the top small interval. Divide a <=40-bit integer by65535 and round using twice the remainder. Because65535 is odd, this rational cannot land on a half-integer tie.",
+    "For the offset adapter only, compare this positive ratio with its fixed positive amplitude. Align the smaller24-bit significand with one guard bit, subtract integer magnitudes, normalize and attach the result sign. This is the proved fixed-amplitude offset projection, not an exported generic ADD/SUB operation.",
+    "Zero sample returns -amplitude for offset or+0 for nonnegative. Either signed-zero amplitude maps to+0, matching the test-only retained AOT controls. The sampling wrapper still consumes exactly one Session-owned NativeRetailRandom.next call for zero amplitudes."
+  ],
+  "mechanical_bounds": [
+    "For nonzero u, (2^23)*u<=P<(2^24)*(2^16)=2^40. P is nonzero, so countl_zero and right shifts are defined; product_shift is0..16.",
+    "The retained product significand is in[2^23,2^24). The normalized division numerator is below2^40; remainder<65535 and twice-remainder<2^17. The quotient requires at most one normalization carry.",
+    "All span exponents are123..132. Before fixed division the product exponent is123..148; after division the conservative bound107..134 is normal and far from overflow.",
+    "For nonzero u the ratio lies between approximately amplitude*2^-15 and2*amplitude. Its separation from the fixed amplitude is at most16 exponent steps; the code has a named defensive refusal if this closed bound is violated.",
+    "The nonzero guarded magnitude difference is an integer below2^25. Its cancellation shift is0..24, and normalization moves its leading bit only tobit24, so the left shift remains within25 bits. The larger operand has exponent at least122; the final exponent is therefore at least98 and at most134. There are no subnormal, exceptional or overflow paths in the admitted table domain."
+  ],
+  "native_API": {
+    "policy": "RetailArmoryRocksRandomPolicy::pinned_aot_finite, explicit argument; no default installation.",
+    "pure_mapping": "map_retail_armory_rocks_random_word(adapter,floatAmplitude,uint32Word,policy,failure)->optional<float>",
+    "shared_sampling": "sample_retail_armory_rocks_random(NativeRetailRandom&,adapter,floatAmplitude,policy,failure)->optional<float>",
+    "failures": "Named unbound policy, invalid adapter/value, negative amplitude, unadmitted amplitude, Random service failure and defensive numeric bound failure.",
+    "production_dependencies": "Only ordinary C++ standard integer/bit/optional facilities and the existing typed NativeRetailRandom service. No Cpu, source address map, instruction decoder, device, generic FPU implementation or runtime code generation."
+  },
+  "reference_provenance_limits": [
+    "All851968 expected values were generated and hash-frozen before candidate authoring by the unchanged two retained AOT bodies and pinned protected CPU/FPU headers. The only callee replacement supplies one chosen raw random word under the separately proved26D4A0 return contract.",
+    "The private test-only original CPU/stack ABI and numerical policy remain in the reference driver only. They are not candidate dependencies.",
+    "The reference source policy is not a physical console measurement. No original ELF/PE/game or machine runtime was launched. Agreement with these outputs does not resolve the separate physical EE equivalence gate.",
+    "The field source_program_execution=false in the first candidate controller receipt means no original ELF execution. It does not deny the16 test-only retained-AOT zero evaluations in that driver; all expected exhaustive outputs came from the earlier source-only reference experiment."
+  ],
+  "retained_failure": {
+    "receipt": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\loader-failure01\\RECEIPT.json",
+      "bytes": 522,
+      "sha256": "f18d42e841cfc8835aa87e4d2dc4f1b95081cf473de11f5728c95ed622bca3e4"
+    },
+    "meaning": "The first reference binary launch failed before main due to absent compiler runtime DLL directory. The same binary then ran with compiler/bin prepended in that child environment. No numerical expectation was changed."
+  },
+  "open_bindings": [
+    "Unknown live timer amplitudes remain a named source binding gap. Initial source timer low0/high10 uses the admitted nonnegative10 pair; any later owner change to a different difference is not silently accepted.",
+    "Caller arithmetic surrounding the adapters, emission/update cadence, current time step, FX ownership, transforms and source seed chronology require their connected source/native contracts.",
+    "General negative, subnormal, exceptional, saturating or unlisted-amplitude mappings are not implemented by this proposal.",
+    "Whole-function admission, physical EE equivalence, full ARMORY_ROCKS integration and native gameplay acceptance remain OPEN. No native or ownership credit is added."
+  ],
+  "source_compilation_jobs": 2,
+  "reference_loader_retry_same_binary": true,
+  "candidate_compilation_jobs": 1,
+  "maximum_process_affinity": "0xF0 (four logical CPUs)",
+  "all_working_output": "D:",
+  "canonical_edits": 0,
+  "game_runs": 0,
+  "original_executable_runs": 0,
+  "native_credit_added": 0,
+  "live_process_handles": [],
+  "previous_measured_receipt": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\NUMERIC_PROPOSAL_RECEIPT.json",
+    "bytes": 11136,
+    "sha256": "9a92b709c41ab7245d9a6c483b7c4eb817494a41052bc705d2f65d71227034d5"
+  },
+  "measured_implementation_archived": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal-before-static-assert01\\retail_armory_rocks_random.cpp",
+    "bytes": 6655,
+    "sha256": "7b7db0c4d1c95e36227aff15c17e94c0acdbe621e26fb1e07c359ac165e00d5b"
+  },
+  "current_change_from_measured": "Only include<limits> and compile-time binary32 format assertion were added to implementation. All numeric/runtime statements are text-identical. The new portable test and current implementation revision were NOT built or run.",
+  "portable_expectations": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\PORTABLE_TEST_EXPECTATIONS.json",
+    "bytes": 4935,
+    "sha256": "da876ad5cc630ff20658fbefebeba6b2b5445d4d384b9467d0ec7d76869079c1"
+  },
+  "canonical_SHA_helper": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\native_test_sha256.hpp",
+    "bytes": 2063,
+    "sha256": "f90189e16a9ab989bd2228e752d65e9935dad0250ac1cbdc0a76ead8e3504bf7"
+  },
+  "new_builds": 0,
+  "new_runs": 0,
+  "no_integer_undefined_behavior": [
+    "Resolution admits only fixed positive normal coefficients or signed zero. Zero amplitude/span and sample0 return before product normalization. All other paths have 1<=sample<=65535 and 2^23<=spanSignificand<2^24.",
+    "P=uint64(spanSignificand)*sample is nonzero and <2^40. Thus countl_zero(P) is24..40, product_shift=40-countl_zero(P) is0..16, and the right shift is defined. Cast of P>>shift fits24 bits.",
+    "The fixed comparison65535u<<8 equals0xFFFF00 and fits32 bits. ratio_shift is15 or16. uint64(productSignificand)<<ratio_shift is<2^40, so division/remainder by the nonzero constant65535 cannot overflow. Twice-remainder<2^17. Quotient rounding produces at most2^24 before one carry normalization.",
+    "Product/division exponents use small signed integers, conservatively107..134 after division; conversion to unsigned and exponent<<23 are therefore defined, positive and within binary32 exponent range.",
+    "The ratio and fixed amplitude are positive normal numbers. Unsigned bit-pattern order agrees with magnitude order. larger exponent>=smaller exponent, so unsigned separation does not wrap. The explicit separation<=16 check precedes the right shift.",
+    "Each significand<<1 is<2^25. Magnitude ordering and alignment make their difference nonnegative without unsigned wrap. Difference0 returns before cancellation normalization. For nonzero difference<2^25, countl_zero(difference)-7 is0..24.",
+    "The cancellation left shift moves the leading bit only tobit24. Its result remains<2^25, then shift>>1 fits24 bits. Since the larger magnitude is at least the fixed amplitude, its exponent>=122; subtracting at most24 gives a result exponent>=98, so unsigned exponent subtraction cannot wrap. Result exponent<=134; exponent<<23 and sign/mantissa OR fituint32.",
+    "No floating arithmetic, generic ISA/FPU operations, pointer reinterpretation, signed-overflow dependence, allocation or mutable shared numeric state is present in the mapping. float ingress/egress uses bit_cast, guarded by the explicit IEC55932-bit format assertion."
+  ],
+  "portable_unit_scope": {
+    "expected_data": "All13SHA256LE32streams are sliced solely from pre-candidate frozen vector. Wrapper sample goldens index that same vector using the first seed1raw word from the independent historical integer-RNG fixture.",
+    "coverage": "26streamdigests: all65536values for13pairs in nearest mode and again downward with high16=A5A5. Three explicit reference-vs-ordinary-nearest differences; signed-zero bits; actual shared sampling outputs/count1; named refusal/no-draw controls; thread ownership/no-draw.",
+    "external_link_requirement": "Existing tests/native_test_sha256.hpp uses Windows BCrypt; the root-owned test target must link bcrypt.",
+    "test_argument_count": 0,
+    "no_original_private_headers_or_state": true,
+    "physical_EE_equivalence": "OPEN"
+  }
+}

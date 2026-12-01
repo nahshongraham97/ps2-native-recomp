@@ -49,6 +49,11 @@ public:
     virtual void cleanup(bool release_allowed) = 0;
 };
 
+// Capability for the actual owned 291C00/12DE80 A010 data producer. The
+// emitter supplies its typed fields, source cookie and real retirement;
+// this marker neither creates an emitter nor interprets a source layout.
+class NativeRetailArmoryRockTaskData : public NativeRetailObservedObject {};
+
 class NativeRetailTaskObject final {
 public:
     ~NativeRetailTaskObject() = default;
@@ -69,6 +74,12 @@ private:
     std::shared_ptr<NativeRetailTaskBody> body_;
     // Both constructors clear distinct E8 and EC observer heads.
     std::shared_ptr<NativeRetailObserverList> observers_e8_, observers_ec_;
+    // Only the separately proved 12EC50(1) A010 birth requires this data.
+    // E8 owns it; this weak identity never substitutes an expired/replaced
+    // first live observer with a captured body pointer.
+    bool armory_rocks_required_data_{};
+    std::weak_ptr<NativeRetailArmoryRockTaskData> required_data_;
+    std::uint32_t required_data_cookie_{};
     std::shared_ptr<NativeRetailTaskContinuation> continuation_, wait_resume_;
     float stored_wait_{};
     bool resume_pending_{}, execution_active_{}, execution_transfer_pending_{};
@@ -90,8 +101,9 @@ struct RetailTaskRegistryObservation {
 
 // Native owned ordered links for the source 12ED10 lookup and 12F260 insert
 // subset. No source task kind is born here. Publication requires an actual
-// native body. The initial zero-flag 12E670 branch is available; other task
-// branches and the second root need their real producers. The source cookie
+// native body. The zero-flag 12E670 branch and separately typed born A010
+// required-data branch are available; others and the second root need their
+// real producers. The source cookie
 // is supplied by its real producer; this owner never manufactures a
 // monotonic generation or a 32-bit task capacity.
 class NativeRetailTaskRegistry final {
@@ -117,6 +129,15 @@ public:
         std::shared_ptr<NativeRetailTaskBody> body,
         std::shared_ptr<NativeRetailObserverList> observers_e8,
         std::shared_ptr<NativeRetailObserverList> observers_ec,
+        RetailTaskRegistryFailure&);
+    // Fixed born A010/plain/priority32 policy, requiring the real source
+    // cookie, executable body, owned data and pool. The producer retains
+    // rollback responsibility on publication failure; success attaches data
+    // to a distinct E8 root before exposing the task. No later flags/hooks,
+    // scaled waits, script context or emitter success binding is inferred.
+    std::shared_ptr<NativeRetailTaskObject> publish_armory_rocks_task_from_12de80(
+        std::uint32_t source_cookie, std::shared_ptr<NativeRetailTaskBody>,
+        std::shared_ptr<NativeRetailArmoryRockTaskData>,
         RetailTaskRegistryFailure&);
     // Source 12EA90 retained-frame birth. A real native body owns its typed
     // continuation/frame; no guest-sized stack is allocated by this owner.
@@ -159,6 +180,11 @@ public:
     // Source 12F030 clears selected/current, then 130AC0 retires first-root
     // live tasks through their actual virtual cleanup before link recycling.
     bool cancel_first_root_from_12f030(RetailTaskRegistryFailure&);
+    // Historical name includes only the separately typed A010 data policy;
+    // no generic source task flags/hooks or game-step wait branch is exposed.
+    // These booleans are explicit stable-pass component inputs. Original
+    // 12E670 reloads both gates for each live node; the actual live-control
+    // provider is still required before mixed callbacks may change them.
     bool dispatch_first_root_zero_flags_from_12e670(
         bool source_bit5_inhibited, bool source_root_wait_inhibited,
         NativeRetailTaskScriptContextState&,
@@ -192,6 +218,8 @@ private:
     // dropped by that caller only after this returns normally.
     bool release_task_payload(NativeRetailTaskObject&,
         RetailTaskRegistryFailure&);
+    bool cleanup_missing_required_data(NativeRetailTaskObject&,
+        RetailTaskRegistryFailure&);
     std::shared_ptr<NativeRetailTaskObject> publish_task_class(
         RetailTaskProgramClass, std::uint32_t, std::int32_t, std::uint32_t,
         std::shared_ptr<NativeRetailTaskBody>,
@@ -204,7 +232,7 @@ private:
     std::uint32_t selective_kind_{}; // 64DF44, source BSS zero.
     std::uint32_t selective_mask_{}; // 64DF40, source BSS zero.
     bool selective_failure_latched_{}; // Nested after-effect refusal survives outer return.
-    bool in_callout_{}, after_effect_unknown_{}, execution_call_active_{};
+    bool in_callout_{}, after_effect_unknown_{}, execution_call_active_{}, dispatch_active_{};
     const std::thread::id owner_thread_{std::this_thread::get_id()};
 };
 

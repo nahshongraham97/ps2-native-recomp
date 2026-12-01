@@ -152,6 +152,9 @@ def main():
             "test_native_retail_light_producers_gpu": ("tests/test_retail_light_producers_gpu.cpp", [["{original_volume}", "{output}"]]),
             "test_native_retail_directional_light_frame": ("tests/test_retail_directional_light_frame.cpp", [[]]),
             "test_native_retail_renderer_world": ("tests/test_retail_renderer_world.cpp", [[]]),
+            "test_native_retail_main_settings": ("tests/test_retail_main_settings.cpp", [[]]),
+            "test_native_retail_task_registry": ("tests/test_retail_task_registry.cpp", [[]]),
+            "test_native_retail_armory_rocks_random": ("tests/test_retail_armory_rocks_random.cpp", [[]]),
         }
         need(family["target"] in allowed and family["fixture"] == allowed[family["target"]][0] and family["argv"] in allowed[family["target"]][1],
              "only inspected animation/GPU fixture argv; all generated fixture files receive D: output")
@@ -165,13 +168,19 @@ def main():
                 "test_native_retail_source_raster",
                 "test_native_retail_light_producers_gpu",
                 "test_native_retail_directional_light_frame",
-                "test_native_retail_renderer_world"}:
+                "test_native_retail_renderer_world",
+                "test_native_retail_main_settings",
+                "test_native_retail_task_registry",
+                "test_native_retail_armory_rocks_random"}:
             expected_markers = {
                 "test_native_retail_scene_lighting": ("NATIVE_LIGHTING_ASSET_INPUT_READY", "PASS_NATIVE_SCENE_LIGHTING"),
                 "test_native_retail_source_raster": ("SOURCE_RASTER_VECTOR_READY", "native_factory_vectors"),
                 "test_native_retail_light_producers_gpu": ("SOURCE_LIGHT_PRODUCER_INPUT_READY", "PASS_NATIVE_RETAIL_LIGHT_PRODUCERS_GPU"),
                 "test_native_retail_directional_light_frame": ("RETAIL_DIRECTIONAL_FRAME_READY", "RETAIL_DIRECTIONAL_FRAME_PASS"),
                 "test_native_retail_renderer_world": ("SOURCE_SCENE_SUBMISSION_INPUT_READY", "PASS_NATIVE_SOURCE_SCENE_VALUES"),
+                "test_native_retail_main_settings": ("SOURCE_SHARED_GAME_STEP_READY", "PASS_NATIVE_SHARED_SOURCE_STEP"),
+                "test_native_retail_task_registry": ("SOURCE_ARMORY_TASK_BOUNDARY_READY", "PASS_NATIVE_ARMORY_TASK_BOUNDARY"),
+                "test_native_retail_armory_rocks_random": ("NATIVE_ARMORY_ROCKS_RANDOM_READY", "PASS retained-AOT random policy"),
             }
             need((family["ready_marker"], family["positive_assertion"]) == expected_markers[family["target"]],
                  "only inspected native light/raster marker tuples")

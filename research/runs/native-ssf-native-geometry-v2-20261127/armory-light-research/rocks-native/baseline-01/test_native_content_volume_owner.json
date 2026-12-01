@@ -1,0 +1,27 @@
+{
+  "name": "test_native_content_volume_owner",
+  "argv": [
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_content_volume_owner.exe",
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f065df3\\fixture"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "seconds": 0.04955789999803528,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_content_volume_owner.exe",
+    "sha256": "ba05e40b7e3d77a26b5f076f3a4f8fedd3b5b740975bc1c5d4374c93b8565a4d",
+    "bytes": 1591296
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_content_volume_owner.stdout.log",
+    "sha256": "42a434f1cdf859f7cca96cd57ede81c547c64e2c290b0e12f28a6298bcece717",
+    "bytes": 167
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_content_volume_owner.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "status": "PASS"
+}

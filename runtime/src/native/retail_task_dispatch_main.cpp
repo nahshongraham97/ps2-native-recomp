@@ -20,11 +20,15 @@ bool dispatch_retail_task_lists(NativeRetailMainState& main,StartupFailure& f) {
         f.operation="Main12E4E0 persistent task domain";
         return false;
     }
-    // The admitted source-born task classes have no script/task flags; the
-    // second root is original BSS-empty and has no native12F250 producer.
-    // That later producer and the full script/delta branches remain strong
-    // missing implementations, never silently published into this route.
-    // The existing domain performs real wait/body/cleanup/context effects.
+    // Historical zero-flags API name: the registry also admits only the
+    // separately typed born A010 required-data publication. Its real body,
+    // cookie, data and retirement producers are still required; metadata does
+    // not create an emitter. Both policies use fixed-one readiness and live
+    // next-after-callout order. Other flags/hooks/scaled waits and the second
+    // root's12F250 producer remain explicit missing implementations.
+    // Domain currently snapshots gates for this component pass. Original
+    // reloads them per live node: actual A010/Main ingress across callbacks
+    // which can change live controls remains unbound, not a stability claim.
     if(!domain->dispatch_first_root_zero_flags_from_12e4e0(f.game.task_domain)) {
         f.kind=StartupError::game_session;
         f.game.kind=RetailGameSessionError::task_domain;

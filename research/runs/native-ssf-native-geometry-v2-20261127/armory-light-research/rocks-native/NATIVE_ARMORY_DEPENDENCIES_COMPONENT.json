@@ -1,0 +1,166 @@
+{
+  "schema": "mkar.native-armory-rocks.dependencies.v1",
+  "status": "PASS_NATIVE_DEPENDENCIES_ONLY_ACTUAL_EMITTER_OPEN",
+  "starting_repos": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation",
+      "head": "38769baed396062229d882c7b99c027071af3c42",
+      "origin_main": "38769baed396062229d882c7b99c027071af3c42",
+      "tracked_status": ""
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "head": "d9fc989d7df7d3630c69522ea856aac3fe820348",
+      "origin_main": "d9fc989d7df7d3630c69522ea856aac3fe820348",
+      "tracked_status": ""
+    }
+  ],
+  "source_authority": "Pinned PS2 ELF and original Armory inputs; original words/callers and retained AOT arithmetic policy are kept as different evidence tiers.",
+  "source_contracts": {
+    "next-clock01\\CLOCK_AND_A010_SOURCE_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\CLOCK_AND_A010_SOURCE_CONTRACT.json",
+      "bytes": 12307,
+      "sha256": "71f6b7c57b16e947810d4fdbf86a6ca94873acfc41a1e43f7e9eaef0cdaa24b4"
+    },
+    "next-random01\\RANDOM_ADAPTER_SOURCE_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\RANDOM_ADAPTER_SOURCE_CONTRACT.json",
+      "bytes": 16945,
+      "sha256": "5e2f45c94eff0118912f5ccc226b5380f006300127893924cc2e79a984e98909"
+    },
+    "invocation\\rocks-boundary\\ROCKS_BOUNDARY_CONTRACT.json": {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ROCKS_BOUNDARY_CONTRACT.json",
+      "bytes": 16416,
+      "sha256": "1ca79463ccccb3550694b536faf6d880000cc1735941bdf487979cd3413e5fc2"
+    }
+  },
+  "implementation": [
+    "NativeRegistry live successor after callouts, typed born A010 required-data policy, same-data lifetime validation, ordered E8/EC/plain-body cleanup and guarded reentry.",
+    "One Session-bound native current-step owner; Main uses its actual source refresh.17A9A0 changes only step;122B90 signed-zero branch writes its distinct companions and returns input. Reads do not refresh.",
+    "Weak actual Session identity on retained step with per-operation strong leases; refresh retains its Session until its mutation guard is destroyed.",
+    "Closed adapter-specific integer scalar mapping for13source amplitude/adapter pairs and signed-zero controls, one shared NativeRetailRandom draw. No generic CPU/FPU/ISA/device helper or private reference dependency in production."
+  ],
+  "verified": {
+    "focused_clients": 9,
+    "baseline_targets": 59,
+    "baseline_variants": 65,
+    "run_check_clients": 28,
+    "source_plants": 41,
+    "positive_controls": 8,
+    "earlier_plant_groups": 25,
+    "random_unique_outputs": 851968,
+    "random_native_checks": 1704065,
+    "fresh_integer_rng_rows": 20252,
+    "gpu_checks": 6307,
+    "gpu_depth_pixels": 42,
+    "gpu_spec_changed_pixels": 42,
+    "gpu_main_frames": 12,
+    "gpu_direct_queue_frames": 1
+  },
+  "run_records": {
+    "focused-02/RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-02\\RESULT.json",
+      "bytes": 16043,
+      "sha256": "334db76e0ccd54b254be4ec76faf97cbfacaf850867d7a7307e615f12326444a"
+    },
+    "baseline-01/RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\RESULT.json",
+      "bytes": 88128,
+      "sha256": "b0349fc15053297393d4ac9216831986521b8d2ca658b66832253332e999aba3"
+    },
+    "all-01/RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\all-01\\RESULT.json",
+      "bytes": 12550,
+      "sha256": "13940fbe9b68d94f5e859ddce26c56bfc42ec8aa10725ba210d25cbb8a45e7db"
+    },
+    "headless-01/RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\headless-01\\RESULT.json",
+      "bytes": 1972,
+      "sha256": "99400cd54f2442ff388935066b67256f28930dbe0d7c3aa007e418dc5f804297"
+    },
+    "negative-01/RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\negative-01\\RESULT.json",
+      "bytes": 2139,
+      "sha256": "5f296ce745bce74f464c20ccff95e20385171363193903c066e587598a06ed19"
+    },
+    "validation-02/RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\validation-02\\RESULT.json",
+      "bytes": 4250,
+      "sha256": "e96e8a7722dd2264a91d8a33675448353ac33ac9ec0831014586581fa0f36174"
+    },
+    "prototype-refresh-01/VERIFICATION.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\prototype-refresh-01\\VERIFICATION.json",
+      "bytes": 126770,
+      "sha256": "23df49ada062f5ded4c500b6624565c7a8d5fa95d231f07deb539f6ffffd781c"
+    },
+    "dependency-build-03/BUILD.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\dependency-build-03\\BUILD.json",
+      "bytes": 686039,
+      "sha256": "d956e5d546b0b3041e2de0d2b7037a398a7a5e60a9bffc918d417aacb7788e56"
+    },
+    "falsifier-01/RESULT.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\falsifier-01\\RESULT.json",
+      "bytes": 20692910,
+      "sha256": "0de79bae75580087e5529c0af6b978b969e8da0128f619db0d54b8a7fd70a44a"
+    },
+    "RECEIPTS_AND_PROTECTION01.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\RECEIPTS_AND_PROTECTION01.json",
+      "bytes": 4253,
+      "sha256": "470e86660010fddbe29ca8784f557f35b61357c9fa7b6dd04e3611a48138d32f"
+    },
+    "PRODUCTION_SOURCE_AUDIT01.json": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\PRODUCTION_SOURCE_AUDIT01.json",
+      "bytes": 2042,
+      "sha256": "4b02b1089441fbd29d9a15060b296d853d2063181e9904eec1ad24c48811ed6b"
+    }
+  },
+  "policy_comparison": {
+    "host_nearest_mismatches": 236148,
+    "total_reference_outputs": 851968,
+    "private_candidate_mismatches": 0,
+    "physical_EE_equivalence": "OPEN",
+    "original_game_runs": 0
+  },
+  "frames": "12 Main plus1 direct queue diagnostic GPU frames. Headless60-frame prefix is asset-less and not gameplay. No new accepted-game frames.",
+  "audio": "NONE; no endpoint/audio verification",
+  "intentional_divergences": [
+    "Unknown/later task flags, self-unlinked/replaced current links, missing/unproved data bindings and unresolved numeric policies refuse explicitly.",
+    "Nonzero manual-step branch refuses before writes; this is an explicitly partial zero-branch API, not whole122B90.",
+    "Host lifetime/allocation/reentry guards protect source publication. There are no source pool/PS2 memory/device limits added."
+  ],
+  "not_verified": [
+    "Actual ARMORY_ROCKS owner creation/body, its transform and per-instance motion, smoke/fragment effects, render pipeline and lifetime retirement.",
+    "Actual callback31/wall-task/FX ingress, dynamic per-node task gates, birth/first-pass timing and full source game-loop cadence.",
+    "Nonzero manual122B90 arithmetic and selected manual-step/zero writer ingress.",
+    "General/random physical EE equivalence, ownership/full-function transformation/differential admission and complete native game/audio/input."
+  ],
+  "contradictions": [
+    "Independent ordinary host floating-point graph is not equivalent to retained AOT adapter policy:236148of851968differ. Do not use ordinary RNE as the default for these source mappings.",
+    "Zero game step is not dispatcher pause or emission suppression. Existing rock updates and fixed-one task readiness are distinct.",
+    "Native traversal previously saved next before all callouts. Original live path reloads after callouts; stale path still saves next.",
+    "Old Main factor array and independently refreshed material step were two writable states. Main now uses the same Session owner, but no production material/rock task construction is claimed.",
+    "Existing line-bound legacy evidence moved after source/test additions; only identical preserved lines were mechanically relocated. This is reference maintenance, not new credit."
+  ],
+  "failed_attempts": [
+    "Private reference first loader failed before main due missing per-process compiler-bin DLL path; same pinned binary then passed.",
+    "Focused runner initially omitted the frozen integer-RNG TSV argument; corrected only the refused invocation and not-yet-run adapter client, preserving earlier passes.",
+    "First validation found stale legacy line references; original assertions were preserved and exact line mapping repaired before fresh validation.",
+    "Ledger reference preview refused an assumed count; exact inspected address/path set used instead.",
+    "First falsifier preflight refused a missing authentic lighting asset pin; collector path escaping failed once before creating its replacement receipt. Both failed records preserved; exact source/asset/checker/fixture unchanged."
+  ],
+  "provenance": {
+    "owner_amendments": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+      "bytes": 51309,
+      "sha256": "3d69ea55c089bb0348cc056cbc4c3755d13da98e4774774999621768f999bfd0"
+    },
+    "matching_source_pilot": "Existing AGENTS.md/contract rules retained. No new compiler byte-match or ownership/native admission claimed.",
+    "xbox": "No Xbox algorithm adopted for these PS2-specific game/runtime effects; Xbox renderer comparison remains separate."
+  },
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236,
+    "delta": 0
+  },
+  "whole_game_acceptance": "OPEN"
+}

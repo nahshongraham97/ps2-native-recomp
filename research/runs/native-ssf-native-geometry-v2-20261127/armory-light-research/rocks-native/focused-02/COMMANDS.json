@@ -1,0 +1,308 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+      "-S",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "-B",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_CXX_COMPILER=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-DCMAKE_MAKE_PROGRAM=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+      "-DMKA_NATIVE_MEDIA_HEADERS=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\native-media\\ffmpeg-7.1.4",
+      "-DMKA_NATIVE_TYPED_ELF=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+      "-DPS2_STACK_REFERENCE_MANIFEST=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\oracle-telemetry\\stack-frame-analysis-current\\SLICES.json"
+    ],
+    "exit_code": 0,
+    "seconds": 3.9770318000082625,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\configure.stdout.log",
+      "sha256": "c330ce6782c8ed4f3c6435da1d5e6258932f5cbafc1c723420049c54ee42448a",
+      "bytes": 904
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\configure.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+      "--build",
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build",
+      "--target",
+      "test_native_retail_main_settings",
+      "test_native_retail_scene_bootstrap_prefix",
+      "test_native_retail_task_registry",
+      "test_native_retail_task_execution",
+      "test_native_retail_stock_task_execution",
+      "test_native_retail_task_dispatch_main",
+      "test_native_material_maintenance",
+      "test_native_retail_random",
+      "test_native_retail_armory_rocks_random",
+      "--parallel",
+      "3"
+    ],
+    "exit_code": 0,
+    "seconds": 89.912301999997,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\build.stdout.log",
+      "sha256": "62b62cfde0a6a0d5d3e0f8066a680ca1aecc1834112470b23ebd1b017e4b4c9e",
+      "bytes": 27997
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\build.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_main_settings.exe"
+    ],
+    "exit_code": 0,
+    "seconds": 0.034825800001272,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_main_settings.stdout.log",
+      "sha256": "1612c97c4036fc71a1f9163586b756e3c43a88718d0f2ec094027297beac3195",
+      "bytes": 218
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_main_settings.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "binary_before_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_main_settings.exe",
+      "sha256": "2fafeb8bf3de49a7fc28cefbaf4eaf14298044e223dee34a7d5bb44418432825",
+      "bytes": 1061888
+    },
+    "binary_after_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_main_settings.exe",
+      "sha256": "2fafeb8bf3de49a7fc28cefbaf4eaf14298044e223dee34a7d5bb44418432825",
+      "bytes": 1061888
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_scene_bootstrap_prefix.exe",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01"
+    ],
+    "exit_code": 0,
+    "seconds": 0.16389880000497214,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_scene_bootstrap_prefix.stdout.log",
+      "sha256": "ce57846b30c28d82f68a459ec25cfdb1f736e408eafa83ca8336c622e2cffdf0",
+      "bytes": 121
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_scene_bootstrap_prefix.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "binary_before_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_scene_bootstrap_prefix.exe",
+      "sha256": "60359377bca6c3737ca5fbf6b90c22cd89429ae5456ce3479e447941b1b37536",
+      "bytes": 3046912
+    },
+    "binary_after_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_scene_bootstrap_prefix.exe",
+      "sha256": "60359377bca6c3737ca5fbf6b90c22cd89429ae5456ce3479e447941b1b37536",
+      "bytes": 3046912
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_registry.exe"
+    ],
+    "exit_code": 0,
+    "seconds": 0.030363700003363192,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_task_registry.stdout.log",
+      "sha256": "51952eecafdf2b63a231850c68387cef5390dc4c31f32a44569bb44faedd27ed",
+      "bytes": 189
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_task_registry.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "binary_before_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_registry.exe",
+      "sha256": "30c9e883de7c52ffa647b53fa125d88cfc86c67f06d28ec4cd819b9d6cca1d4f",
+      "bytes": 963072
+    },
+    "binary_after_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_registry.exe",
+      "sha256": "30c9e883de7c52ffa647b53fa125d88cfc86c67f06d28ec4cd819b9d6cca1d4f",
+      "bytes": 963072
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_execution.exe"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0277224000019487,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_task_execution.stdout.log",
+      "sha256": "2c3b1c040db63c834174962a3da5158409987625237aed9967681c05bb5c28f3",
+      "bytes": 134
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_task_execution.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "binary_before_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_execution.exe",
+      "sha256": "a77408a9350eaca97b4ffae8490843d15501594bd96b7999c49e4e4e511c0ebc",
+      "bytes": 879104
+    },
+    "binary_after_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_execution.exe",
+      "sha256": "a77408a9350eaca97b4ffae8490843d15501594bd96b7999c49e4e4e511c0ebc",
+      "bytes": 879104
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_stock_task_execution.exe"
+    ],
+    "exit_code": 0,
+    "seconds": 0.031222899997374043,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_stock_task_execution.stdout.log",
+      "sha256": "d673d748c6b8f7ff73f693793b3156e50f5235b9cd3a92a724772b6d275bfded",
+      "bytes": 51
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_stock_task_execution.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "binary_before_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_stock_task_execution.exe",
+      "sha256": "33e876405012b71ee78cad6d9389591c9538ced039fb12b1c67371dd69f5e51c",
+      "bytes": 1583616
+    },
+    "binary_after_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_stock_task_execution.exe",
+      "sha256": "33e876405012b71ee78cad6d9389591c9538ced039fb12b1c67371dd69f5e51c",
+      "bytes": 1583616
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_dispatch_main.exe",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09222029999364167,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_task_dispatch_main.stdout.log",
+      "sha256": "5094aec1f214bc132fa396127e9f25bd80b4e13f29f763f04cb4e90f111d7fad",
+      "bytes": 84
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_retail_task_dispatch_main.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "binary_before_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_dispatch_main.exe",
+      "sha256": "1a0abbf1e68b9ad4409d953d1afdeb31698da1b1f636026f671ce799565d2056",
+      "bytes": 3006464
+    },
+    "binary_after_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_task_dispatch_main.exe",
+      "sha256": "1a0abbf1e68b9ad4409d953d1afdeb31698da1b1f636026f671ce799565d2056",
+      "bytes": 3006464
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_material_maintenance.exe"
+    ],
+    "exit_code": 0,
+    "seconds": 0.030499399988912046,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_material_maintenance.stdout.log",
+      "sha256": "dbb2e7e57848b04e7f6ff312454ecb692b5d26beb69e41b1e8535321cba3eb34",
+      "bytes": 121
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\test_native_material_maintenance.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "binary_before_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_material_maintenance.exe",
+      "sha256": "5554acd285d74c202281b4fd10f469abe3729c5e1cc5ccfbafbd981f48e2d59c",
+      "bytes": 914944
+    },
+    "binary_after_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_material_maintenance.exe",
+      "sha256": "5554acd285d74c202281b4fd10f469abe3729c5e1cc5ccfbafbd981f48e2d59c",
+      "bytes": 914944
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_random.exe",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\reference-01\\reference-vectors.tsv"
+    ],
+    "exit_code": 0,
+    "seconds": 0.030053800001041964,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-02\\test_native_retail_random.stdout.log",
+      "bytes": 39,
+      "sha256": "bf22b2b34e961a72065a0aace8f6ea78bdcaf95bd9190e1a7289c1b870546c22"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-02\\test_native_retail_random.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "binary_before_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_random.exe",
+      "bytes": 1483264,
+      "sha256": "0ee62ec01768d239da707fb43e76b411f535cb1ed0a297286a4e8979850f0bae"
+    },
+    "binary_after_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_random.exe",
+      "bytes": 1483264,
+      "sha256": "0ee62ec01768d239da707fb43e76b411f535cb1ed0a297286a4e8979850f0bae"
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_armory_rocks_random.exe"
+    ],
+    "exit_code": 0,
+    "seconds": 0.04555310000432655,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-02\\test_native_retail_armory_rocks_random.stdout.log",
+      "bytes": 128,
+      "sha256": "44698d33e50e958e473413de10b42c6fa27a7c4e48d7fcade6b16968f59d82e0"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-02\\test_native_retail_armory_rocks_random.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "binary_before_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_armory_rocks_random.exe",
+      "bytes": 1492992,
+      "sha256": "01c53cbbf5523d6de3a27fd15e18ae09d20e94dd2f9192a4c00dc35e6ee87db9"
+    },
+    "binary_after_run": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_armory_rocks_random.exe",
+      "bytes": 1492992,
+      "sha256": "01c53cbbf5523d6de3a27fd15e18ae09d20e94dd2f9192a4c00dc35e6ee87db9"
+    }
+  }
+]

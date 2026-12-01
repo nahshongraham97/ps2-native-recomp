@@ -1,0 +1,29 @@
+{
+  "name": "test_native_retail_permanent_strings",
+  "argv": [
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_permanent_strings.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f2941a7\\strings.tsv",
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\f2941a7\\fixture"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\cwd",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "seconds": 0.8891657999920426,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_retail_permanent_strings.exe",
+    "sha256": "ed45cdcb28d54b437f89b60ed7b7651690ad844e5aca34986251f7351c9e5c91",
+    "bytes": 3025408
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_retail_permanent_strings.stdout.log",
+    "sha256": "33dd02e550ecb53273f9b4d8bb2d018e501ef91b92a1ede2be0e9cc726bfbec9",
+    "bytes": 198
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_retail_permanent_strings.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "status": "PASS"
+}

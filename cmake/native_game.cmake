@@ -151,16 +151,19 @@ add_library(mka_native_retail_game_session STATIC EXCLUDE_FROM_ALL
     runtime/src/native/retail_game_options.cpp
     runtime/src/native/retail_main_settings.cpp
     runtime/src/native/retail_random.cpp
+    runtime/src/native/retail_armory_rocks_random.cpp
     runtime/src/native/retail_game_session.cpp runtime/src/native/retail_initial_task_state.cpp
     runtime/src/native/retail_live_scene_reference.cpp runtime/src/native/retail_profile_scene_object.cpp
     runtime/src/native/retail_task_domain.cpp runtime/src/native/retail_initial_game_tasks.cpp)
 target_include_directories(mka_native_retail_game_session PUBLIC runtime/include)
 target_compile_features(mka_native_retail_game_session PUBLIC cxx_std_20)
 target_link_libraries(mka_native_retail_game_session PUBLIC Threads::Threads mka_native_retail_task_registry
-    mka_native_profile_aggregate mka_native_profile_preferences mka_native_saved_profile_child)
+    mka_native_profile_aggregate mka_native_profile_preferences mka_native_saved_profile_child mka_native_material)
 add_executable(test_native_retail_main_settings EXCLUDE_FROM_ALL tests/test_retail_main_settings.cpp)
 target_link_libraries(test_native_retail_main_settings PRIVATE mka_native_retail_game_session)
 add_executable(test_native_retail_random EXCLUDE_FROM_ALL tests/test_retail_random.cpp)
+add_executable(test_native_retail_armory_rocks_random EXCLUDE_FROM_ALL tests/test_retail_armory_rocks_random.cpp)
+target_link_libraries(test_native_retail_armory_rocks_random PRIVATE mka_native_retail_game_session bcrypt)
 target_link_libraries(test_native_retail_random PRIVATE mka_native_retail_game_session)
 add_executable(test_native_retail_game_session EXCLUDE_FROM_ALL tests/test_retail_game_session.cpp)
 target_link_libraries(test_native_retail_game_session PRIVATE mka_native_retail_game_session)

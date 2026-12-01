@@ -6,6 +6,7 @@
 #include <thread>
 #include <vector>
 
+namespace mka::retail {class NativeRetailGameSession;}
 namespace mka::game {
 enum class MaterialMaintenanceError {none,wrong_thread,reentry,invalid_input,
     foreign_owner,stale_record,expired_target,allocation,overflow,binding,step_state,
@@ -18,16 +19,32 @@ struct MaterialMaintenanceFailure {
 };
 // Source game selection, never the host monitor rate or a sampled wall clock.
 struct MaterialGameStepPolicy {bool game_flag0,scaling_override;std::int32_t stored_game_rate;};
-struct MaterialGameStepSnapshot {MaterialGameStepPolicy policy;MaterialStepDelta material;MaterialScalarWord companion_a,companion_b;};
+enum class MaterialGameStepOrigin {normal_refresh,zero_setter_122b90,step_only_zero_17a9a0};
+// policy identifies the last normal refresh. Explicit writes below change the
+// current factors without re-reading settings or replacing that provenance.
+struct MaterialGameStepSnapshot {MaterialGameStepPolicy policy;MaterialStepDelta material;MaterialScalarWord companion_a,companion_b;MaterialGameStepOrigin origin=MaterialGameStepOrigin::normal_refresh;};
 class NativeMaterialGameStep final {
 public:
     static std::shared_ptr<NativeMaterialGameStep> create(MaterialGameStepPolicy,MaterialMaintenanceFailure&) noexcept;
     bool refresh(MaterialGameStepPolicy,MaterialMaintenanceFailure&) noexcept;
+    // Proved zero-input branch only. Nonzero DIV/SQRT remains unbound; refusal
+    // occurs before writes. Signed zero is retained as the returned/input step.
+    std::optional<MaterialScalarWord> apply_zero_step_from_122b90(
+        MaterialScalarWord,MaterialMaintenanceFailure&) noexcept;
+    // Source17A9A0 writes only the step, leaving both companion factors alone.
+    bool clear_step_from_17a9a0(MaterialMaintenanceFailure&) noexcept;
     std::optional<MaterialGameStepSnapshot> snapshot(MaterialMaintenanceFailure&) const noexcept;
 private:
-    explicit NativeMaterialGameStep(MaterialGameStepPolicy) noexcept;
-    bool access(MaterialMaintenanceFailure&) const noexcept;
+    friend class mka::retail::NativeRetailGameSession;
+    // Only the actual Session can bind this weak lifetime capability. The
+    // ordinary create() remains an explicit standalone native value owner.
+    static std::shared_ptr<NativeMaterialGameStep> create_for_session(
+        MaterialGameStepPolicy,std::weak_ptr<const void>,MaterialMaintenanceFailure&) noexcept;
+    explicit NativeMaterialGameStep(MaterialGameStepPolicy,std::weak_ptr<const void> = {},bool = false) noexcept;
+    bool access(MaterialMaintenanceFailure&,std::shared_ptr<const void>&) const noexcept;
     MaterialGameStepSnapshot state_;
+    std::weak_ptr<const void> session_;
+    bool session_bound_{};
     const std::thread::id owner_=std::this_thread::get_id();
 };
 

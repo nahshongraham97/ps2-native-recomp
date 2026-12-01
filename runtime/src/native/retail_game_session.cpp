@@ -2,6 +2,7 @@
 #include "mka/retail_saved_profile_records.hpp"
 #include <new>
 #include <utility>
+#include <bit>
 
 namespace mka::retail {
 NativeRetailGameSession::NativeRetailGameSession(std::shared_ptr<NativeRetailGameControls> controls,
@@ -79,6 +80,50 @@ NativeRetailGameOptions* NativeRetailGameSession::game_options(RetailGameSession
 NativeRetailRandom* NativeRetailGameSession::random(RetailGameSessionFailure& failure) noexcept {
     if (!validate_current_thread(failure)) return nullptr;
     return &random_;
+}
+std::shared_ptr<game::NativeMaterialGameStep> NativeRetailGameSession::game_step(
+    RetailGameSessionFailure& failure) const noexcept {
+    if(!validate_current_thread(failure))return {};
+    if(game_step_mutation_active_||!game_step_){
+        failure.kind=RetailGameSessionError::game_step;
+        failure.operation=game_step_mutation_active_?"source game-step mutation active":"source game step not initialized by122740/122AD0";
+        return {};
+    }
+    return game_step_;
+}
+bool NativeRetailGameSession::refresh_game_step_from_122ad0(RetailGameSessionFailure& failure) noexcept {
+    if(!validate_current_thread(failure))return false;
+    // Native allocation can reenter caller code and drop its external Session
+    // reference. Retain this actual owner until the mutation guard is gone.
+    const auto retained=weak_from_this().lock();
+    if(!retained){failure.kind=RetailGameSessionError::game_step;failure.operation="source game-step actual Session retention";return false;}
+    if(game_step_mutation_active_){failure.kind=RetailGameSessionError::game_step;failure.operation="source game-step refresh reentry";return false;}
+    struct Mutation {bool& active;explicit Mutation(bool& flag):active(flag){active=true;}~Mutation(){active=false;}} mutation(game_step_mutation_active_);
+    const auto flags=controls_->selection_flags(failure.controls);
+    if(!flags){failure.kind=RetailGameSessionError::controls;failure.operation="source game-step selection flags";return false;}
+    const auto override_word=settings_->override_word(failure.settings);
+    const auto rate=settings_->stored_frame_rate(failure.settings);
+    if(!override_word||!rate){failure.kind=RetailGameSessionError::settings;failure.operation="source game-step settings";return false;}
+    const game::MaterialGameStepPolicy policy{bool(*flags&1u),*override_word!=0,std::bit_cast<std::int32_t>(*rate)};
+    if(game_step_){
+        if(game_step_->refresh(policy,failure.game_step))return true;
+    }else{
+        auto value=game::NativeMaterialGameStep::create_for_session(policy,weak_from_this(),failure.game_step);
+        if(value){game_step_=std::move(value);return true;}
+    }
+    failure.kind=RetailGameSessionError::game_step;failure.operation="source game-step owner refresh";return false;
+}
+bool NativeRetailGameSession::clear_game_step_from_17a9a0(RetailGameSessionFailure& failure) noexcept {
+    auto step=game_step(failure);if(!step)return false;
+    if(step->clear_step_from_17a9a0(failure.game_step))return true;
+    failure.kind=RetailGameSessionError::game_step;failure.operation="source17A9A0 current step";return false;
+}
+std::optional<game::MaterialScalarWord> NativeRetailGameSession::apply_zero_game_step_from_122b90(
+    game::MaterialScalarWord input,RetailGameSessionFailure& failure) noexcept {
+    auto step=game_step(failure);if(!step)return {};
+    auto result=step->apply_zero_step_from_122b90(input,failure.game_step);
+    if(result)return result;
+    failure.kind=RetailGameSessionError::game_step;failure.operation="source122B90 zero branch only; nonzero numeric binding unimplemented";return {};
 }
 NativeRetailAuxiliaryWords* NativeRetailGameSession::auxiliary_words(RetailGameSessionFailure& failure) noexcept {
     if (!validate_current_thread(failure)) return nullptr;

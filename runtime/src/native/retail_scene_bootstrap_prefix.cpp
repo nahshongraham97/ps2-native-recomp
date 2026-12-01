@@ -23,21 +23,18 @@ bool require_main(NativeRetailMainState& main, StartupFailure& failure) {
 bool refresh_retail_timing_factors_122ad0(NativeRetailMainState& main,
     StartupFailure& failure) {
     if (!require_main(main, failure)) return false;
-    const auto override_active = retail_timing_override_active(main, failure);
-    if (!override_active) return false;
-    bool fifty = false;
-    if (!*override_active) {
-        const auto rate = read_retail_frame_rate(main, failure);
-        if (!rate) return false;
-        fifty = *rate == 50;
+    const auto session=main.startup.game_session;
+    if(!session->refresh_game_step_from_122ad0(failure.game)){
+        failure.kind=StartupError::game_session;
+        failure.operation="122AD0 actual Session current game-step owner";
+        return false;
     }
-    //122B38/40/4C: binary32 5/6,6/5,sqrt(6/5). The EE-rounded root
-    // is0x3F8C378C, already established by the existing Main timing evidence.
-    // The array order is root,inverse,scale, matching the existing consumer.
-    main.timing_factors = fifty ? std::array<float,3>{
-        std::bit_cast<float>(0x3f8c378cu),
-        std::bit_cast<float>(0x3f555555u),
-        std::bit_cast<float>(0x3f99999au)} : std::array<float,3>{1,1,1};
+    // No per-loop refresh or snapshot-time settings query. Existing material
+    // and later effect callers retain this same live native value owner.
+    if(!require_main(main,failure))return false;
+    if(main.startup.game_session!=session){
+        failure={StartupError::game_session,"122AD0 Session changed during native owner construction"};return false;
+    }
     return true;
 }
 bool initialize_retail_post_scene_timing(NativeRetailMainState& main,

@@ -1,0 +1,600 @@
+{
+  "schema": "mkar.armory-rocks.authored-source-proof-selection.v1",
+  "status": "EXPLICIT_CLOSEOUT_ALLOWLIST_NOT_ADMISSION",
+  "source_roots": [
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01",
+    "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01",
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01",
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01"
+  ],
+  "destination_rule": "Parent chooses package root; append the exact destination_suffix. Recheck source bytes/SHA256 before copy. No directory/glob/manifest/reference expansion.",
+  "files": [
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\IMPLEMENTATION_RECEIPT.json",
+        "bytes": 10819,
+        "sha256": "2a9b23c7fcd2a2166f26f06c76a4e620936337aff9227383afdbe9a6789d7a6d"
+      },
+      "destination_suffix": "source-proofs/task-boundary01/IMPLEMENTATION_RECEIPT.json",
+      "category": "authored_receipt",
+      "coverage": "Historical assigned-source implementation handoff, explicitly unbuilt at creation; its pins are not a claim about current canonical source.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\REQUIRED_DATA_SOURCE_JOIN.json",
+        "bytes": 3588,
+        "sha256": "eff9f1fa697b7bab8942edc4f4bf8ab002f5e6b4b54acd8d931a0fcaefbd7f09"
+      },
+      "destination_suffix": "source-proofs/task-boundary01/REQUIRED_DATA_SOURCE_JOIN.json",
+      "category": "authored_receipt",
+      "coverage": "Authored130700 body/range/hash/delay summary and typed consumer mapping.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\SOURCE_BEFORE.json",
+        "bytes": 646,
+        "sha256": "8bdfbf2cdc02c20f6106c8d7063c058bc65190997ac60ee768809199b27af87c"
+      },
+      "destination_suffix": "source-proofs/task-boundary01/SOURCE_BEFORE.json",
+      "category": "authored_receipt",
+      "coverage": "Authored pre-change source size/hash metadata only.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\MANIFEST.json",
+        "bytes": 2082,
+        "sha256": "2fe1d1d44792f71e834fd1a70f6d552438201541d3f389982e7af31ce8bbbe39"
+      },
+      "destination_suffix": "source-proofs/task-boundary01/MANIFEST.json",
+      "category": "authored_receipt",
+      "coverage": "Historical file-pin metadata; no referenced private file is authorized for copying.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\seal_task_boundary.py",
+        "bytes": 10366,
+        "sha256": "ce752cd183d16fa9e6407634f2d623fcdcfad900bbdf98c84e74dafc322bef36"
+      },
+      "destination_suffix": "source-proofs/task-boundary01/seal_task_boundary.py",
+      "category": "authored_controller",
+      "coverage": "Exact authored original-word/source-diff handoff controller; reference inputs remain private; do not rerun for packaging.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\CLOCK_AND_A010_SOURCE_CONTRACT.json",
+        "bytes": 12307,
+        "sha256": "71f6b7c57b16e947810d4fdbf86a6ca94873acfc41a1e43f7e9eaef0cdaa24b4"
+      },
+      "destination_suffix": "source-proofs/next-clock01/CLOCK_AND_A010_SOURCE_CONTRACT.json",
+      "category": "authored_receipt",
+      "coverage": "Full authored clock writer/cadence/pause/rounding/task contract; original unresolved limits preserved.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\WORD_JOIN_RECEIPT.json",
+        "bytes": 32536,
+        "sha256": "2478ce6c4bcaa922cdc4a52b5c3a2510ac3ef98a1c5f34cae1059c87493aecd3"
+      },
+      "destination_suffix": "source-proofs/next-clock01/WORD_JOIN_RECEIPT.json",
+      "category": "authored_receipt",
+      "coverage": "Ten-body authored ranges/hashes/delay/count summary, not raw disassembly.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\NATIVE_BOUNDARY_INVENTORY.json",
+        "bytes": 5916,
+        "sha256": "49e5d6cce05134bd21317eea5fd11c6e5e2a7d8184e45c574de4efa5c5134f19"
+      },
+      "destination_suffix": "source-proofs/next-clock01/NATIVE_BOUNDARY_INVENTORY.json",
+      "category": "authored_receipt",
+      "coverage": "Authored existing native API pins/capabilities and correspondence limits.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\MANIFEST.json",
+        "bytes": 8493,
+        "sha256": "02a23099387e47d6dc60455f00480619f89af5b5b99f6d99cf62a73b9c050e56"
+      },
+      "destination_suffix": "source-proofs/next-clock01/MANIFEST.json",
+      "category": "authored_receipt",
+      "coverage": "Historical metadata-only source-evidence manifest, no recursive publication authority.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\scan_direct_step_references.py",
+        "bytes": 1267,
+        "sha256": "b1311ab50b6fb27de64dc2e55f073e1a00b073acfe6b64c6fe1f1484960db79e"
+      },
+      "destination_suffix": "source-proofs/next-clock01/scan_direct_step_references.py",
+      "category": "authored_controller",
+      "coverage": "Authored exact-step reference scanner; raw per-instruction output remains private.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\join_clock_source.py",
+        "bytes": 5070,
+        "sha256": "530fdd7ff88c51716677b3a8d30c5206f4b73c88b501c73aea13986b1a3e77d0"
+      },
+      "destination_suffix": "source-proofs/next-clock01/join_clock_source.py",
+      "category": "authored_controller",
+      "coverage": "Authored original body/selected-span verifier controller; no original code payload embedded.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\seal_clock_contract.py",
+        "bytes": 4530,
+        "sha256": "abf50785b806380baff155e797c026f96409caf0b9e4766de92e7a18f8f7a42b"
+      },
+      "destination_suffix": "source-proofs/next-clock01/seal_clock_contract.py",
+      "category": "authored_controller",
+      "coverage": "Authored original contract/native-boundary inventory sealer.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\RANDOM_ADAPTER_SOURCE_CONTRACT.json",
+        "bytes": 16945,
+        "sha256": "5e2f45c94eff0118912f5ccc226b5380f006300127893924cc2e79a984e98909"
+      },
+      "destination_suffix": "source-proofs/next-random01/RANDOM_ADAPTER_SOURCE_CONTRACT.json",
+      "category": "authored_receipt",
+      "coverage": "Full authored adapter operation graph/ABI/draw-count/caller/amplitude contract with numeric admission limits.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\WORD_JOINS.json",
+        "bytes": 13605,
+        "sha256": "9f7a3536e15dfd90a92c44db7d0bef820764febd7e233b8836878d131b9bc1a2"
+      },
+      "destination_suffix": "source-proofs/next-random01/WORD_JOINS.json",
+      "category": "authored_receipt",
+      "coverage": "Eight-body authored complete-body/range/hash/direct-call summary; no raw listing rows.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\UNROUNDED_EXPECTATIONS.json",
+        "bytes": 6736,
+        "sha256": "307e05aab234835e57afe982c85fc71ad281f05de014cad01778d1ab2a7b13c5"
+      },
+      "destination_suffix": "source-proofs/next-random01/UNROUNDED_EXPECTATIONS.json",
+      "category": "authored_receipt",
+      "coverage": "Explicitly unrounded rational expectations, historical analytical aid only; NOT final binary32 expected outputs.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\MANIFEST.json",
+        "bytes": 1528,
+        "sha256": "ddec94c1abaafb7174b9d85155282c93725e8ddc66691b673f856d9d9bfdb296"
+      },
+      "destination_suffix": "source-proofs/next-random01/MANIFEST.json",
+      "category": "authored_receipt",
+      "coverage": "Historical authored/private input metadata; PROGRAM_INFO/raw listings referenced here remain excluded.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\seal_random_adapters.py",
+        "bytes": 12449,
+        "sha256": "1cbe0874b024bc984a8f7cf5a93972fb8ae2e590244c508517c91d444f85a6fd"
+      },
+      "destination_suffix": "source-proofs/next-random01/seal_random_adapters.py",
+      "category": "authored_controller",
+      "coverage": "Authored source graph/word-join/rational-expectation verifier.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\FINAL_FREEZE.json",
+        "bytes": 3266,
+        "sha256": "0dc875392c0f7d6b9913ff024b576cd75eed5949c518c42df74f7c59c5fbc9fa"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/FINAL_FREEZE.json",
+      "category": "authored_receipt",
+      "coverage": "Final three-proposal freeze/current derivation/reference expectation pins and explicit historical measured-file mapping.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\NUMERIC_PROPOSAL_REVISION02.json",
+        "bytes": 15760,
+        "sha256": "4326f010fbab1e248428348046057ca71eda40f15df270735171dab98ae282d8"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/NUMERIC_PROPOSAL_REVISION02.json",
+      "category": "authored_receipt",
+      "coverage": "Final authored closed numeric derivation, amplitude domain, proof bounds, retained measured experiment and hardware limits.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\PORTABLE_TEST_EXPECTATIONS.json",
+        "bytes": 4935,
+        "sha256": "da876ad5cc630ff20658fbefebeba6b2b5445d4d384b9467d0ec7d76869079c1"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/PORTABLE_TEST_EXPECTATIONS.json",
+      "category": "authored_receipt",
+      "coverage": "Authored portable hashes/small independent expected-output/control metadata; raw reference vector binary excluded.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\REFERENCE_FREEZE_BEFORE_CANDIDATE.json",
+        "bytes": 1109,
+        "sha256": "b3c916651478ea1ac211993caaff5d6599b1029f8f31bc231068c4794f4621ac"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/REFERENCE_FREEZE_BEFORE_CANDIDATE.json",
+      "category": "authored_receipt",
+      "coverage": "Authored independent pre-candidate reference freeze pins; no vector/executable payload.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\REFERENCE_HOST_RESULT.json",
+        "bytes": 18254,
+        "sha256": "c955385d75b20f13799da6047894f52bdc52f29203be5ab7940e6404ff7c0d6c"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/REFERENCE_HOST_RESULT.json",
+      "category": "authored_receipt",
+      "coverage": "Authored measured isolated AOT-policy-vs-host experiment receipt and exact source/binary/range pins, not original source or binary support.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\NUMERIC_PROPOSAL_RECEIPT.json",
+        "bytes": 11136,
+        "sha256": "9a92b709c41ab7245d9a6c483b7c4eb817494a41052bc705d2f65d71227034d5"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/NUMERIC_PROPOSAL_RECEIPT.json",
+      "category": "authored_receipt",
+      "coverage": "Historical measured initial proposal receipt; final REVISION02/FINAL_FREEZE retain its scope and later source mapping.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\DELIVERABLES.json",
+        "bytes": 4737,
+        "sha256": "8d324f28280126658d63ce9339f9c1ac33bd2831b608d67a56ecfee17ccd6b3e"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/DELIVERABLES.json",
+      "category": "authored_receipt",
+      "coverage": "Historical deliverable pin map only; current revision/freeze is separately selected.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\DELIVERABLES_REVISION02.json",
+        "bytes": 2204,
+        "sha256": "fa0350020e7f639cd1b9ec39f1194782a00fc1caf74da6c7ab4b5b8d760c8391"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/DELIVERABLES_REVISION02.json",
+      "category": "authored_receipt",
+      "coverage": "Revision02 deliverable pins and retained historical experiment distinction.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\RESULT.json",
+        "bytes": 6480,
+        "sha256": "14b8188c1bb43aa4b8b6d443ff23267bbb0510565f09034c05aa6203108edf21"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/candidate-run01/RESULT.json",
+      "category": "authored_receipt",
+      "coverage": "Authored closed-adapter experiment result/commands/source pins; private driver/reference support/executable/logs excluded.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\loader-failure01\\RECEIPT.json",
+        "bytes": 522,
+        "sha256": "f18d42e841cfc8835aa87e4d2dc4f1b95081cf473de11f5728c95ed622bca3e4"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/loader-failure01/RECEIPT.json",
+      "category": "authored_receipt",
+      "coverage": "Retained authored failed-loader attempt; preserves failure before corrected reference experiment.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\loader-failure01\\run_reference_host_probe.py",
+        "bytes": 8414,
+        "sha256": "8392d15030626628189e4c12754787765ed010baf21338882f1e32fea71267f9"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/loader-failure01/run_reference_host_probe.py",
+      "category": "authored_controller",
+      "coverage": "Historical authored failed-loader experiment controller; explicitly not a successful experiment recipe.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\run_reference_host_probe.py",
+        "bytes": 8822,
+        "sha256": "f60ddabc0999d80ecf009e8254c93b847bb06ed4140e081dde2a5b2797ee87f2"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/run_reference_host_probe.py",
+      "category": "authored_controller",
+      "coverage": "Corrected authored private-reference experiment controller; extracts pinned AOT from private source at run time, no original AOT bodies included.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\run_closed_candidate.py",
+        "bytes": 9598,
+        "sha256": "628da2343268ab23ac9124bacdf16d108fc112d2c0c1b938363904819cdaeb5f"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/run_closed_candidate.py",
+      "category": "authored_controller",
+      "coverage": "Authored closed-candidate comparison controller; private reference support/vector/executable excluded.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\seal_numeric_proposal.py",
+        "bytes": 9749,
+        "sha256": "55aef51e754c0e6051047b61646f92107c2c5bd468db314a8e413196cab5cc01"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/seal_numeric_proposal.py",
+      "category": "authored_controller",
+      "coverage": "Authored numeric derivation/measurement summary sealer.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\prepare_portable_test.py",
+        "bytes": 12628,
+        "sha256": "b56bae343e57be992d8508be95165de3192093a0da8729c1c123b64eb855b3eb"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/prepare_portable_test.py",
+      "category": "authored_controller",
+      "coverage": "Authored portable expectation/test preparation controller, no original binary reference vector embedded.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\seal_portable_proposal.py",
+        "bytes": 5702,
+        "sha256": "acb8fe4f8d3d15ffc504debc942ed29675f1b49ed3a1248080cf023345579123"
+      },
+      "destination_suffix": "source-proofs/random-numeric01/seal_portable_proposal.py",
+      "category": "authored_controller",
+      "coverage": "Authored final portable proposal/derivation/reference pin sealer.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\SERVER_STATUS01.json",
+        "bytes": 1521,
+        "sha256": "ff82afea658bc4fcd8cebf212f89fcedd5e48b222bf04df6dee53374f6a1ce02"
+      },
+      "destination_suffix": "source-proofs/model01/SERVER_STATUS01.json",
+      "category": "authored_receipt",
+      "coverage": "Recorded server/authorized-model status and zero-request/configuration-change metadata; no new model call made for packaging.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\GAME_STEP_SINGLE_OWNER_REVIEW01.json",
+        "bytes": 13305,
+        "sha256": "f6767ce05bd2240b00075b963af9602e650872820cb6d02448156eae541c90d2"
+      },
+      "destination_suffix": "source-proofs/model01/GAME_STEP_SINGLE_OWNER_REVIEW01.json",
+      "category": "authored_receipt",
+      "coverage": "Authored independent single-owner gap/recommendation/source-contract review with stated limits.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\SHARED_SOURCE_STEP_IMPLEMENTATION_REVIEW01.json",
+        "bytes": 10866,
+        "sha256": "b000fcc3f225dd62166a2b2278b7a061008fcf1e49330b0e79d54986df38beb2"
+      },
+      "destination_suffix": "source-proofs/model01/SHARED_SOURCE_STEP_IMPLEMENTATION_REVIEW01.json",
+      "category": "authored_receipt",
+      "coverage": "Retained initial source implementation review findings and source pins.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\SHARED_SOURCE_STEP_IMPLEMENTATION_REVIEW02.json",
+        "bytes": 9604,
+        "sha256": "60d9f93e154fe92de78d3ea9043ba5e53e8725b84ad1652c337ca7c60d408cad"
+      },
+      "destination_suffix": "source-proofs/model01/SHARED_SOURCE_STEP_IMPLEMENTATION_REVIEW02.json",
+      "category": "authored_receipt",
+      "coverage": "Follow-up authored review, resolved-findings mapping and remaining actual integration limits.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\prepare_source_proof_selection.py",
+        "bytes": 12900,
+        "sha256": "ca3a8b9d8b466f090378f67fed98b10bfd902cdab148134130b1b779f0398207"
+      },
+      "destination_suffix": "source-proofs/prepare_source_proof_selection.py",
+      "category": "authored_selection_controller",
+      "coverage": "Exact authored nonrecursive allowlist controller; no experiment execution.",
+      "reference_following_authorized": false
+    },
+    {
+      "source": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\inspect_closeout_publication.py",
+        "bytes": 1152,
+        "sha256": "13b0564289a19055dbf50066b698fe61a28f284f18b6e0dbccb31e1694d159ef"
+      },
+      "destination_suffix": "source-proofs/inspect_closeout_publication.py",
+      "category": "authored_selection_controller",
+      "coverage": "Authored read-only schema inspection controller.",
+      "reference_following_authorized": false
+    }
+  ],
+  "selected_files": 39,
+  "selected_bytes": 321547,
+  "selection_groups": {
+    "task-boundary01": 5,
+    "next-clock01": 7,
+    "next-random01": 5,
+    "random-numeric01": 16,
+    "model01": 4,
+    "prepare_source_proof_selection.py": 1,
+    "inspect_closeout_publication.py": 1
+  },
+  "schema_inspection": {
+    "parsed_authored_json_receipts": 26,
+    "embedded_raw_listing_arrays": 0,
+    "method": "Exact selected JSON files parsed and recursively inspected by this retained controller; no raw listing-row projection required."
+  },
+  "selected_manifest_entry_checks": [
+    {
+      "manifest": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\MANIFEST.json",
+        "bytes": 2082,
+        "sha256": "2fe1d1d44792f71e834fd1a70f6d552438201541d3f389982e7af31ce8bbbe39"
+      },
+      "selected_entries_verified": 4,
+      "limit": "Only selected exact entries verified. Historical/private/proposal references are not followed or admitted."
+    },
+    {
+      "manifest": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\MANIFEST.json",
+        "bytes": 8493,
+        "sha256": "02a23099387e47d6dc60455f00480619f89af5b5b99f6d99cf62a73b9c050e56"
+      },
+      "selected_entries_verified": 6,
+      "limit": "Only selected exact entries verified. Historical/private/proposal references are not followed or admitted."
+    },
+    {
+      "manifest": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-random01\\MANIFEST.json",
+        "bytes": 1528,
+        "sha256": "ddec94c1abaafb7174b9d85155282c93725e8ddc66691b673f856d9d9bfdb296"
+      },
+      "selected_entries_verified": 4,
+      "limit": "Only selected exact entries verified. Historical/private/proposal references are not followed or admitted."
+    },
+    {
+      "manifest": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\DELIVERABLES.json",
+        "bytes": 4737,
+        "sha256": "8d324f28280126658d63ce9339f9c1ac33bd2831b608d67a56ecfee17ccd6b3e"
+      },
+      "selected_entries_verified": 8,
+      "limit": "Only selected exact entries verified. Historical/private/proposal references are not followed or admitted."
+    },
+    {
+      "manifest": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\DELIVERABLES_REVISION02.json",
+        "bytes": 2204,
+        "sha256": "fa0350020e7f639cd1b9ec39f1194782a00fc1caf74da6c7ab4b5b8d760c8391"
+      },
+      "selected_entries_verified": 4,
+      "limit": "Only selected exact entries verified. Historical/private/proposal references are not followed or admitted."
+    }
+  ],
+  "projections": [],
+  "projection_reason": "All selected word-join receipts contain authored summary metadata without raw instruction listing row arrays; no projection needed.",
+  "exclusions": [
+    "Raw original Ghidra/decompiler/disassembly/objdump/joined listings and raw instruction scans; raw AOT/Cpu/FPU private support.",
+    "Original ELF/MKO/SSF/PAK/assets/states/manuals/binaries and full reference output .bin.",
+    "Executable/object/archive/DLL/build/cache outputs, raw GPU captures and all unlisted files.",
+    "Proposal C++/tests and historical source copies/diffs: canonical source packaging belongs to root.",
+    "Baseline/falsifier/build/runtime logs and receipts are outside this source-proof allowlist and remain roots separate closeout task."
+  ],
+  "excluded_private_examples": [
+    {
+      "private_artifact_pin": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\DIRECT_STEP_REFERENCES.json",
+        "bytes": 46393,
+        "sha256": "8d9f6165eb14211ccb5d1034278cae2be431bf0f50810100e5e9bfe271f96cd9"
+      },
+      "reason": "Direct extracted source instruction-word reference scan is private; authored contract/word-join summaries and scanner controller are selected.",
+      "copy_authorized": false
+    },
+    {
+      "private_artifact_pin": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\reference-outputs.private.bin",
+        "bytes": 3407872,
+        "sha256": "d725d1576cae371f0ad1ff05717c171ba30cd8f2d12bdae67d4d006a40d3ec15"
+      },
+      "reason": "Private full reference output stream; only original pin/portable authored expectations selected.",
+      "copy_authorized": false
+    },
+    {
+      "private_artifact_pin": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\adapter_bodies.private.cpp.txt",
+        "bytes": 2159,
+        "sha256": "dff51506ba7fa82c933af77b390017a86e67f81653fe2ddc7631d30ba91e64d6"
+      },
+      "reason": "Extracted original AOT bodies excluded.",
+      "copy_authorized": false
+    },
+    {
+      "private_artifact_pin": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\probe.private.cpp",
+        "bytes": 6431,
+        "sha256": "f3e73cf005904a405ea999919e15ee5e97f0800278c9dda26af847e1f9c10bba"
+      },
+      "reason": "Private generated AOT/Cpu/FPU reference harness excluded.",
+      "copy_authorized": false
+    },
+    {
+      "private_artifact_pin": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\reference_support.private.inc",
+        "bytes": 3983,
+        "sha256": "d015aa23cf4c329e8be7b7e89fc51e13e214b4c23c227d549e2908192a92734c"
+      },
+      "reason": "Private original FPU/reference support excluded.",
+      "copy_authorized": false
+    },
+    {
+      "private_artifact_pin": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\candidate-run01\\candidate_driver.private.cpp",
+        "bytes": 6258,
+        "sha256": "cf7fedfbad763604b7b67cc3acd260ab56d28cf7684f4cdaf16a5ae88e074fb6"
+      },
+      "reason": "Private generated comparison driver excluded; authored controlling script selected.",
+      "copy_authorized": false
+    },
+    {
+      "private_artifact_pin": {
+        "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\ASSIGNED_SOURCE_DIFF.patch",
+        "bytes": 39632,
+        "sha256": "70cf0ae098ee8d7e5bdd65608e23305fd019c992264388703d02a246cab2bb48"
+      },
+      "reason": "Historical authored source diff is outside requested proof receipt/script selection; root packages canonical source separately.",
+      "copy_authorized": false
+    }
+  ],
+  "coverage": [
+    "Task-boundary original helper and implementation handoff/source-pin evidence.",
+    "Original stored clock/task cadence/pause and random adapter operation/draw-order contracts.",
+    "Final closed numeric derivation and frozen-reference/portable-expectation receipts plus retained historical failure and experiment controllers.",
+    "Recorded model availability and authored independent single-owner/implementation review receipts."
+  ],
+  "limitations": [
+    "Selection is not proof of correctness, a fresh experiment, hardware equality, native gameplay admission or new credit.",
+    "Historical unbuilt/initial receipts preserve their original status; later final freeze/review records are separate exact files.",
+    "Scripts are publication/review artifacts only. They require private pinned inputs and explicit separate execution authorization; none is run here.",
+    "Source-derived numeric metadata, short constant/delay evidence, expected hashes and authored samples are retained; raw original body/listing and binary streams are not selected.",
+    "Private paths/hashes in selected receipts/manifests provide provenance only and authorize no copying."
+  ],
+  "original_selected_files_rehashed_unchanged": 37,
+  "canonical_changes": 0,
+  "builds_run": 0,
+  "experiment_scripts_run": 0,
+  "oracle_runs": 0,
+  "model_requests": 0,
+  "live_process_handles": []
+}

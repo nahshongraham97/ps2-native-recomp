@@ -1,0 +1,28 @@
+{
+  "name": "test_phase5_index_transform-corpus-inapplicable",
+  "argv": [
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase5_index_transform.exe",
+    "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 1,
+  "exit_code": 1,
+  "seconds": 9.881282599992119,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_phase5_index_transform.exe",
+    "sha256": "01d031a4d25a7d061ebe731456aba2657e60fc9192cad85c3da3a2b42fce9868",
+    "bytes": 97886208
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_phase5_index_transform-corpus-inapplicable.stdout.log",
+    "sha256": "5387b34c3293a50c5d2d25fca27fa1577df5b58902c214acf58dcf3ac43d4219",
+    "bytes": 8318
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_phase5_index_transform-corpus-inapplicable.stderr.log",
+    "sha256": "730ee0d6299b753accded40a5330d64bc6782653e8d754e884d8cc765bab2230",
+    "bytes": 139
+  },
+  "status": "PASS"
+}

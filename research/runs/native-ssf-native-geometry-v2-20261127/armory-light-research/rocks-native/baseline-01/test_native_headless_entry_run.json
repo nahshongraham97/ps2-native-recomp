@@ -1,0 +1,26 @@
+{
+  "name": "test_native_headless_entry_run",
+  "argv": [
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_headless_entry_run.exe"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "seconds": 3.2184581000037724,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_headless_entry_run.exe",
+    "sha256": "edd56d5b6b5b6569eb3ea9b8dc81b6393e2647fa3cc901e5306e6395e6ff71ea",
+    "bytes": 6965248
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_headless_entry_run.stdout.log",
+    "sha256": "22b53a007a97df810dfa41251e76c294d19e5565e4919bb5cc7ca7868cedd210",
+    "bytes": 3309
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\test_native_headless_entry_run.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "status": "PASS"
+}

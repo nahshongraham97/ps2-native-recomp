@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "argv": [
+    "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\build\\test_native_headless_entry_run.exe"
+  ],
+  "exit": 0,
+  "deadline_seconds": 90,
+  "seconds": 2.6679434000106994,
+  "executable_sha256": "edd56d5b6b5b6569eb3ea9b8dc81b6393e2647fa3cc901e5306e6395e6ff71ea",
+  "uncompressed_log_sha256": "c359157138ed544b0e6b45cb111c42766a01d656cd1e15c7edf8a5cd35cb057b",
+  "log_sha256": "c359157138ed544b0e6b45cb111c42766a01d656cd1e15c7edf8a5cd35cb057b",
+  "log_stream_order": "stdout_stderr_interleaved",
+  "source_commit": "d9fc989d7df7d3630c69522ea856aac3fe820348",
+  "tracked_status": "M AGENTS.md\n M HANDOFF.md\n M PORT_STATUS.md\n M ROADMAP.md\n M TASK_BOARD.md\n M cmake/native_game.cmake\n M research/runs/native-ssf-native-geometry-v2-20261127.json\n M runtime/include/mka/material_maintenance.hpp\n M runtime/include/mka/retail_game_session.hpp\n M runtime/include/mka/retail_main.hpp\n M runtime/include/mka/retail_task_registry.hpp\n M runtime/src/native/material_maintenance.cpp\n M runtime/src/native/retail_game_session.cpp\n M runtime/src/native/retail_scene_bootstrap_prefix.cpp\n M runtime/src/native/retail_task_dispatch_main.cpp\n M runtime/src/native/retail_task_registry.cpp\n M tests/test_retail_main_settings.cpp\n M tests/test_retail_scene_bootstrap_prefix.cpp\n M tests/test_retail_task_registry.cpp\n M tools/research/verify_native_ssf_animation.py",
+  "source_manifest_sha256": "aa2fa83365c83ddb16e4beedddb04b9bdb0ca5bbb00890a3d389d132ca570012",
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "cache_sha256": "40303203ed5d0b12fab40ed39c4c0a372aee4126a87beab3a7dcbe052e70f34f",
+  "runner_sha256": "8f480fa98bf6be0eea66493c06cbac83ac15621018441a5c80cca3ca25cd5af2",
+  "process_temp": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\check-temp",
+  "phase": "headless",
+  "game_run": false,
+  "visible_window": false,
+  "audio_endpoint": false,
+  "acceptance": "OPEN"
+}

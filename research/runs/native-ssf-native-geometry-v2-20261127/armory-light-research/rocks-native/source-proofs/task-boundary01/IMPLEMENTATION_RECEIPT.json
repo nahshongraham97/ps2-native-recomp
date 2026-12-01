@@ -1,0 +1,187 @@
+{
+  "schema": "mkar.armory-rocks.native-task-boundary.v1",
+  "status": "SOURCE_IMPLEMENTED_STATIC_CHECKED_NOT_BUILT_NOT_RUN",
+  "assigned_sources_before": {
+    "runtime/include/mka/retail_task_registry.hpp": {
+      "bytes": 10627,
+      "sha256": "dcad4b5de667d2ca00b3a505536b3da24fccd04f3096bbf6bac18a7d74bad51a"
+    },
+    "runtime/src/native/retail_task_registry.cpp": {
+      "bytes": 33752,
+      "sha256": "78ad6077984f365ac76afc28cdd6e96e803dd0a7df78291986704bba994eca70"
+    },
+    "runtime/src/native/retail_task_dispatch_main.cpp": {
+      "bytes": 1481,
+      "sha256": "908eafb9245e9cf1d52c908b242815c3ff946349dccc263b5bb05d3ae34e0e12"
+    },
+    "tests/test_retail_task_registry.cpp": {
+      "bytes": 12969,
+      "sha256": "4d1b02c36c940b8dfba1420dc9be946c03f570252f7269b5ddc060392c6dff5c"
+    }
+  },
+  "assigned_sources_after": {
+    "runtime/include/mka/retail_task_registry.hpp": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_registry.hpp",
+      "bytes": 12449,
+      "sha256": "9b60678582c6393ecd8529356733755c566ee550e005dcf6d70f7f017f2ee592"
+    },
+    "runtime/src/native/retail_task_registry.cpp": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_registry.cpp",
+      "bytes": 40560,
+      "sha256": "3bacad27ee6e0ccd6a2a8da4b229ff6eff5f7daa1ee398deaa0c5f3758ee8866"
+    },
+    "runtime/src/native/retail_task_dispatch_main.cpp": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_dispatch_main.cpp",
+      "bytes": 1787,
+      "sha256": "4750857bc992735b19f92e42e1927a72376b022c799386be6de7c0bb27285768"
+    },
+    "tests/test_retail_task_registry.cpp": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_task_registry.cpp",
+      "bytes": 31201,
+      "sha256": "a9252d92cac62428a44bcd8d6aaab47987ed933a55f64830fdf3444c323bf53d"
+    }
+  },
+  "source_diff": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\ASSIGNED_SOURCE_DIFF.patch",
+    "bytes": 39632,
+    "sha256": "70cf0ae098ee8d7e5bdd65608e23305fd019c992264388703d02a246cab2bb48"
+  },
+  "source_evidence": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\CLOCK_AND_A010_SOURCE_CONTRACT.json",
+      "bytes": 12307,
+      "sha256": "71f6b7c57b16e947810d4fdbf86a6ca94873acfc41a1e43f7e9eaef0cdaa24b4"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\WORD_JOIN_RECEIPT.json",
+      "bytes": 32536,
+      "sha256": "2478ce6c4bcaa922cdc4a52b5c3a2510ac3ef98a1c5f34cae1059c87493aecd3"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\ROCKS_BOUNDARY_CONTRACT.json",
+      "bytes": 16416,
+      "sha256": "1ca79463ccccb3550694b536faf6d880000cc1735941bdf487979cd3413e5fc2"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\invocation\\rocks-boundary\\WORD_JOINS.json",
+      "bytes": 55917,
+      "sha256": "66a5c5d225b6b3f461c64c421f5f78da2c8d546f92a72bd3cc022cc91b03b912"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\REQUIRED_DATA_SOURCE_JOIN.json",
+      "bytes": 3588,
+      "sha256": "eff9f1fa697b7bab8942edc4f4bf8ab002f5e6b4b54acd8d931a0fcaefbd7f09"
+    }
+  ],
+  "existing_reference_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_execution.cpp",
+      "bytes": 11012,
+      "sha256": "19e9ac8d2b9540dd5f26b833c92a9880356f5448e087b4626961cde6745be5b4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_observer_list.cpp",
+      "bytes": 14137,
+      "sha256": "56daea6a9e831950ad9be617e216710ad73a0606f330be4f32c09198aaa6c782"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_observer_list.hpp",
+      "bytes": 4979,
+      "sha256": "0f4b244b015647a1f350e1bf71795a4ad6eff9411379685db336551d16b4a8b8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_task_domain.cpp",
+      "bytes": 8803,
+      "sha256": "bed23b2c134c8863b19872507b7a41edd76d6d2425ca4480a5d93f4d0fcb24c0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_domain.hpp",
+      "bytes": 4356,
+      "sha256": "b83eef67d58434210a2f9d63c4891cae465e70c658990962273aa5b5b59f09e4"
+    }
+  ],
+  "API": {
+    "data": "NativeRetailArmoryRockTaskData : NativeRetailObservedObject; actual producer supplies fields/sourcecookie/cleanup",
+    "publish": "NativeRetailTaskRegistry::publish_armory_rocks_task_from_12de80(source_cookie,body,data,f)",
+    "policy": "FixedA010,priority32,plain12EC50(1),requiredownedE8data,fixed1wait,no laterflags/hooks. Apublicationcapability,notanemitteroractualMainbinding.",
+    "failure": "Publication is native staging: caller retains actual data/body rollback responsibility until success. No fabricatedcleanupsourceonfailedpublication. Zero task/data cookies explicitlyrefusedasoutsidecurrentexecutionadmission."
+  },
+  "per_source_mapping": [
+    {
+      "source": "291C00/12DE80 +12EC50 +12F100",
+      "native": "fixedtypedA010publication",
+      "proof": "Pinnedpreviousfactory/clockbodies. Realcookie/body/data/poolrequired;12FEE0ownedE8attachmentbeforepublication;distinctECroot. Incomingdataweakidentity+capturedsourcecookiepreventsreplacementorrelinknewlifetime."
+    },
+    {
+      "source": "12E670:6F0..72C,748..780,7A4..864",
+      "native": "required-datareadiness andcleanup_missing_required_data",
+      "proof": "Existingstable-passgateinputs,fixed1countdown,firstvalidE8objectby130700/nativeobservertraversal;missingdatacleansbeforebody;unboundreplacementrefuses. Observerlookupguardspreventunprovedordinaryregistrymutation;knownMaintransferpropagates."
+    },
+    {
+      "source": "12EFB0/12EE70 existing release order",
+      "native": "reuse release_task_payload",
+      "proof": "Newmissingdataplainpathzerosrealcookiebeforecleanup,drainsE8thenECthenbodycleanup. No immediatewrapperrecycle;laterstaletaskpassrecycleswithoutreplayingcleanup. Existingnormal/exception/transferpathsretained."
+    },
+    {
+      "source": "12E670:6B8 and8F0/8F4",
+      "native": "stale savedsuccessor vs live next-after-callout",
+      "proof": "CurrentnativeTaskObjectstrongidentityretainedacrossbody. Findstill-activecurrentlinkthenstd::nextreflectsneighborinsert/remove. Stalepathusespresavedsuccessoridentity. Currentunlink/replacementisnamedafter-effectrefusal."
+    },
+    {
+      "source": "native lifetime/reentry safety boundary",
+      "native": "dispatch_active_/execution_call_active guard",
+      "proof": "Recursivedispatchrefusedbeforecurrent/selected/waitstores. Scopeguardrestoresonordinaryreturn,error,Maintransfer. No guessedrecycledguestlinkmodel."
+    },
+    {
+      "source": "current public/native API identity",
+      "native": "find_active(task) invariant",
+      "proof": "TaskObjectconstructorprivate;everypublicpublicationallocatesanewTaskObjectandstagedLinkthroughoneprivatepublish_task_class. NoAPIrelinksexistingTaskObject. TaskExecutionfrienddoesnotinsert/relink. Strongreferencepreventsaddressreuse;numericcookieisnotlinkidentity."
+    }
+  ],
+  "tests_added_not_run": [
+    "live successor/predecessor insertion and updatednextpassorder",
+    "append after previouslylastcurrentlink in samepass",
+    "neighbor unlink/cleanup andnewnext",
+    "stalenextcookie1cleanupandpresavedsuccessor",
+    "self-unlink namedaftereffectno-replay",
+    "recursive dispatch pre-storeguard",
+    "actualpool/E8requireddata lookup and fixedA010class/kind/priority",
+    "requireddata missingpool/null/zerocookie refusal",
+    "unknownlaterlinkflags namedrefusal",
+    "bothstablepausegates andfixed1readiness",
+    "negative return E8-before-bodycleanup andlaterstale recycle",
+    "expireddata0skipbody/cleanup/no2168E0clear",
+    "cookie1effectful data retirement before taskcleanup andcleanupreentryguard",
+    "replacementfirstdata nofallback",
+    "sameobjectdifferent-lifetime relink refusal",
+    "Maintransfer frommissingdatacleanup no replay",
+    "ordinarymissingdatacleanupfailure latched",
+    "per-allocationcut A010atomicstaging rollback preservingproducer data"
+  ],
+  "static_checks": {
+    "diff_check_exit": 0,
+    "old_test_literals_preserved": 35,
+    "single_task_constructor_site": true,
+    "TaskExecution_inserts_or_relinks": false
+  },
+  "critical_open_limits": [
+    "Actual live-control ingestion:original12E670reloadsgatesforeachlive node;currentDomainpassesonesnapshotpairforthepass. Noarbitrarymixed-callbackgate-stabilitycorrespondenceoractualA010/Mainingressclaim. SubsequentDomainproviderworkrequired.",
+    "Sourcecurrentwrapperrecycleduringbodyremainsunbound;explicitnamedafter-effectrefusalpreservespartialnativeeffectswithoutguestfreelistemulation.",
+    "ActualArmoryRockowner/datafieldproducer/body/resource/transform/random/smoke/render/lifetimefactoryandrealcookieproducerstillrequired. Thiscapabilitydoesnotcreateanemitter.",
+    "LaterD0flags/scaledwait/pausebypass/scriptcontext/pre/posthooksremainunsupported;no genericflagacceptanceadded.",
+    "Publicationfailureproducerrollbackisexplicit;actualfactoryfailure/freebehaviorisnotreplacedwithanunprovedsuccessfulowner.",
+    "No builds/tests/oracle/originalexecution or behavioral/nativecredit claimed;rootcoordinatescurrentbuild/Session/regressionverification."
+  ],
+  "canonical_files_changed": [
+    "runtime/include/mka/retail_task_registry.hpp",
+    "runtime/src/native/retail_task_registry.cpp",
+    "runtime/src/native/retail_task_dispatch_main.cpp",
+    "tests/test_retail_task_registry.cpp"
+  ],
+  "canonical_edits_outside_assigned_files": 0,
+  "builds_run": 0,
+  "tests_run": [],
+  "oracle_runs": 0,
+  "commits": 0,
+  "live_process_handles": []
+}

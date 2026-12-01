@@ -1,0 +1,145 @@
+{
+  "utc": "2026-11-30T23:21:37.450885+00:00",
+  "status": "INITIAL_IMPLEMENTATION_SESSION_LIFETIME_FINDING_RETAINED_OWNER_FIX_LANDED",
+  "implementation_receipt": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\SHARED_SOURCE_STEP_IMPLEMENTATION01.json",
+    "bytes": 2454,
+    "sha256": "80374427bdc5b80fbb700324059376d781fbb991ecf9eeb4836cfdcea2f871b5"
+  },
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\material_maintenance.hpp",
+      "sha256": "ab1f5269e26a4c2a6e672e9e7cdad9a49fa19edea77e938786d4e3f9b4811b80"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\material_maintenance.cpp",
+      "sha256": "78677327dc1a71abb8e15853f78bf9bb04ef64b4d4ca80458f944b5bccc4db07"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+      "sha256": "c1fcdaa1f83601b3256897c68842630d392c65483fd32ee784b8d4d7d20f0a6c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp",
+      "sha256": "a17a4e3d00133925801ef2f7b94f51d966f30be642eb2e32a3d9210cc512b202"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main.hpp",
+      "sha256": "2a14c4f37b7865a29cff416af0122ef3f2adbc19ea762a9caaee7e5be6d41a0a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_bootstrap_prefix.cpp",
+      "sha256": "60a68faac9a12c856a99b06e9c79f9c87c57638f8636b0ff518d276a59ba0029"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_scene_bootstrap_prefix.cpp",
+      "sha256": "178aecf3eb8f0cdaedeb8bd2dc5821e815e0f92e271fa32e07b5f8762e0613b8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_main_settings.cpp",
+      "sha256": "43a1c8a742db36ea0729fbbd666fef60b5159b5be61198a1d47c2f4c8dfb35ec"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\cmake\\native_game.cmake",
+      "sha256": "6163a0197274eaedbc926aefc19e67da218ffe10092d2948ac1106b3b5a1ce81"
+    }
+  ],
+  "source_contract": {
+    "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\CLOCK_AND_A010_SOURCE_CONTRACT.json",
+    "bytes": 12307,
+    "sha256": "71f6b7c57b16e947810d4fdbf86a6ca94873acfc41a1e43f7e9eaef0cdaa24b4"
+  },
+  "findings": [
+    {
+      "priority": "P2",
+      "title": "Retained Session game-step owner is not revoked when Session expires",
+      "locations": [
+        "retail_game_session.cpp:84-92",
+        "material_maintenance.cpp:26-27,33-52",
+        "material_maintenance.cpp:305-311"
+      ],
+      "literal_trigger": "Create Session, normal-refresh once, retain the shared pointer returned by Session.game_step(), drop the last Session strong reference, then call retained.snapshot()/refresh()/clear_step_from17a9a0/apply_zero_step_from122b90. All still admit on the original thread because the step owner stores only a thread id and no Session binding.",
+      "consequence": "A production retained material/effect consumer can read or mutate a detached former Session current value instead of rejecting dead Session ownership. Existing NativeMaterialMaintenanceTask retains the same pointer and snapshots it without any Session validation.",
+      "scope": "Static direct API path, not executed reproduction. Standalone component fixtures may intentionally remain thread-only, but production Session-bound ownership needs a separate authenticated mode/consumer admission.",
+      "suggested_resolution": "Bind Session-owned step weakly to the actual Session without a strong cycle, or require a retained/validated actual Session adapter for every consumer. Add actual Session expiry test; current tests do not cover this lifetime.",
+      "disposition": "Owner subsequently added private weak Session binding and expiry tests; revised review02 will verify final bytes."
+    }
+  ],
+  "confirmed": [
+    "Exactly one lazy game_step_ exists in Session. Main.timing_factors authoritative array is removed; Main normal refresh delegates to that Session owner and does not replace an initialized owner identity.",
+    "Normal policy reads actual controls.selection_flags/settings.override_word/settings.stored_frame_rate. scales() matches source override/fifty branch using literal raw factors. Main performs no per-loop refresh and game_step()/snapshot() do not refresh on read.",
+    "122B90 admits only +/-zero. Raw input/return/step sign retained, inverse4E6E6B28/root+0. Nonzero input refuses before writes, including negative/NaN/Inf/subnormal examples; this is explicitly a partial writer admission.",
+    "17A9A0 stores only step+0 and marks origin, preserving both current companions and last-normal-policy metadata. Normal refresh resets tuple/origin through aggregate default member initialization.",
+    "Initial object and shared-control-block allocation failures return no published Session step. shared_ptr raw-pointer constructor deletes its object if control-block allocation fails. Mutation flag rejects nested Session refresh/read/zero calls during construction; initialized refresh and zero writes allocate/call out nowhere.",
+    "Main retains a strong local Session around lazy allocation, rechecks Main lifetime and startup Session identity after return, and preserves source phase store before refresh. Existing ordinary suffix error/NativeMainReentry propagation tests remain.",
+    "CMake Session PUBLIC dependency on mka_native_material is present; material PUBLIC game_actions dependency supplies its existing scheduler/action symbols. No static missing dependency or cycle found by source inspection; no compilation claim."
+  ],
+  "coverage_and_admission_limits": [
+    "New main-settings tests cover both object/control-block allocation cuts, nested Session APIs, pointer identity, snapshots not refreshing settings, both writer distinctions, nonzero no-write refusal and wrong-thread Session APIs. They do not test retained step after actual Session expiry.",
+    "No production NativeMaterialMaintenanceTask construction was found; the only caller is tests/test_logon_frontend_task.cpp158. This checkpoint is a shared-owner/Main normal ingress foundation, not complete material/rocks production task integration.",
+    "No additional concrete exception-boundary mismatch found in admitted zero/normal writes; nonzero DIV/SQRT remains explicitly unbound. Allocation-probe callbacks in added tests do not exercise a throwing Main reentry inside the existing noexcept NativeMaterialGameStep factory.",
+    "Actual selected setter/zero Armory callers, fullA010 required-data/flags/live-next behavior, random float numeric policy and complete rocks effect closure remain OPEN. No whole-function/whole-game/source-execution comparison credit."
+  ],
+  "canonical_edits": 0,
+  "builds": 0,
+  "tests_executed": false,
+  "model_requests": 0,
+  "oracle_runs": 0,
+  "capture_note": "Source changed during receipt pinning after the initial code review. Original finding applies to implementation01 bytes below, not to later lifetime-fix bytes observed during pinning.",
+  "observed_changed_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\material_maintenance.hpp",
+      "bytes": 12206,
+      "sha256": "ffd639371fe1596effedc0bdeb143572b5afdf759b7cff75370381c6d0cf86e5",
+      "matches_implementation01": false
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\material_maintenance.cpp",
+      "bytes": 25463,
+      "sha256": "05ea333535e04b4ecbbf5581ceae34e7a899930908ffa33c09009f6a9afac5df",
+      "matches_implementation01": false
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+      "bytes": 7108,
+      "sha256": "39c1e972826d26fa1f7b83ea842efab9e5569ad43e4f6253a3962a0e3718edc3",
+      "matches_implementation01": false
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp",
+      "bytes": 12371,
+      "sha256": "1c014f031c93f7e5525e1bf7c98f5c786d3578cf445174bd329e845135977d04",
+      "matches_implementation01": false
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main.hpp",
+      "bytes": 17246,
+      "sha256": "2a14c4f37b7865a29cff416af0122ef3f2adbc19ea762a9caaee7e5be6d41a0a",
+      "matches_implementation01": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_bootstrap_prefix.cpp",
+      "bytes": 2274,
+      "sha256": "60a68faac9a12c856a99b06e9c79f9c87c57638f8636b0ff518d276a59ba0029",
+      "matches_implementation01": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_scene_bootstrap_prefix.cpp",
+      "bytes": 5644,
+      "sha256": "178aecf3eb8f0cdaedeb8bd2dc5821e815e0f92e271fa32e07b5f8762e0613b8",
+      "matches_implementation01": true
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_main_settings.cpp",
+      "bytes": 14282,
+      "sha256": "4722f435dca2b5d196a0d07861aaa8d473326922342ceb9307fd1bc73831ce49",
+      "matches_implementation01": false
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\cmake\\native_game.cmake",
+      "bytes": 60962,
+      "sha256": "6163a0197274eaedbc926aefc19e67da218ffe10092d2948ac1106b3b5a1ce81",
+      "matches_implementation01": true
+    }
+  ]
+}

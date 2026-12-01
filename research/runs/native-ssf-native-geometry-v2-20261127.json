@@ -2044,5 +2044,136 @@
       "fresh_clean_checkout_rebuild": false,
       "scope": "Measured authored source identity; bounded diagnostic component, no actual source wall task/draw or gameplay admission."
     }
+  },
+  "retail_armory_rocks_20261130": {
+    "status": "PASS_NATIVE_DEPENDENCIES_ONLY_ACTUAL_EMITTER_OPEN",
+    "starting_repos": [
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation",
+        "head": "38769baed396062229d882c7b99c027071af3c42",
+        "origin_main": "38769baed396062229d882c7b99c027071af3c42",
+        "tracked_status": ""
+      },
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "head": "d9fc989d7df7d3630c69522ea856aac3fe820348",
+        "origin_main": "d9fc989d7df7d3630c69522ea856aac3fe820348",
+        "tracked_status": ""
+      }
+    ],
+    "source_authority": "Prior sealed rocks-boundary, next-clock01 and next-random01 contracts under D; original ELF hash a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "work_root": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130",
+    "ledger": {
+      "verified_owners": 20,
+      "transformed": 2,
+      "native": 236,
+      "delta": 0
+    },
+    "whole_game_acceptance": "OPEN",
+    "scope": "Task/data lifetime and source-step dependencies first; no native effect success stub.",
+    "shared_step_implementation": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\SHARED_SOURCE_STEP_IMPLEMENTATION01.json",
+      "sha256": "80374427bdc5b80fbb700324059376d781fbb991ecf9eeb4836cfdcea2f871b5",
+      "status": "IMPLEMENTED_UNBUILT_SHARED_SESSION_SOURCE_STEP"
+    },
+    "findings": [
+      "Normal refresh now updates a single Session-bound step owner, reused by Main; explicit zero branches preserve their distinct companion writes.",
+      "Review found two native lifetime gaps: retained step after Session expiry, and Session destruction during allocation. Both are fixed in source and await compiled tests.",
+      "Typed A010 required-data/lifetime and live-successor task boundaries implemented; actual emitter body/data/cookie publication and per-node gate ingress remain required.",
+      "Ordinary host graph mismatched236148/851968 retained-AOT-policy adapter outputs; private closed end-to-end scalar candidate matched851968. Canonical adoption/build pending."
+    ],
+    "limits": [
+      "No new accepted boot/gameplay route. Actual ARMORY_ROCKS transforms, motion, smoke, resource/render ownership and complete wall task integration remain required.",
+      "Nonzero122B90 numeric binding and actual setter ingress remain unbound.",
+      "Native task bool gates currently represent explicit stable-pass component inputs; Main/domain does not yet prove arbitrary per-node live control changes."
+    ],
+    "task_implementation": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\task-boundary01\\IMPLEMENTATION_RECEIPT.json",
+      "sha256": "2a9b23c7fcd2a2166f26f06c76a4e620936337aff9227383afdbe9a6789d7a6d"
+    },
+    "step_review": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\model01\\SHARED_SOURCE_STEP_IMPLEMENTATION_REVIEW02.json",
+      "sha256": "60d9f93e154fe92de78d3ea9043ba5e53e8725b84ad1652c337ca7c60d408cad"
+    },
+    "focused": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-02\\RESULT.json",
+      "sha256": "334db76e0ccd54b254be4ec76faf97cbfacaf850867d7a7307e615f12326444a",
+      "bytes": 16043
+    },
+    "baseline": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\baseline-01\\RESULT.json",
+      "sha256": "b0349fc15053297393d4ac9216831986521b8d2ca658b66832253332e999aba3",
+      "bytes": 88128
+    },
+    "random_adoption": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\RANDOM_ADOPTION01.json",
+      "sha256": "25952b34a8640f75abd4a0d15122394f3e90c856d90c10a6fbd0ceb05c87be98",
+      "bytes": 623
+    },
+    "measured": {
+      "focused_clients": 9,
+      "baseline_targets": 59,
+      "baseline_variants": 65,
+      "closed_random_pairs": 13,
+      "low16_per_pair": 65536,
+      "unique_random_outputs": 851968,
+      "native_random_test_checks": 1704065,
+      "fresh_integer_random_oracle_rows": 20252
+    },
+    "wrapper_failure": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\focused-01\\FAILURE.json",
+      "sha256": "8e960171b1158d4a7bd71047f396d60a6497a60e11f335487533505fe1dfdb85",
+      "bytes": 1038
+    },
+    "component": {
+      "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\NATIVE_ARMORY_DEPENDENCIES_COMPONENT.json",
+      "bytes": 9693,
+      "sha256": "78e188598b0f864183342114732a4dceb453a40c83a055c1381e87ba5075cb9f"
+    },
+    "verified": {
+      "focused_clients": 9,
+      "baseline_targets": 59,
+      "baseline_variants": 65,
+      "run_check_clients": 28,
+      "source_plants": 41,
+      "positive_controls": 8,
+      "earlier_plant_groups": 25,
+      "random_unique_outputs": 851968,
+      "random_native_checks": 1704065,
+      "fresh_integer_rng_rows": 20252,
+      "gpu_checks": 6307,
+      "gpu_depth_pixels": 42,
+      "gpu_spec_changed_pixels": 42,
+      "gpu_main_frames": 12,
+      "gpu_direct_queue_frames": 1
+    },
+    "not_verified": [
+      "Actual ARMORY_ROCKS owner creation/body, its transform and per-instance motion, smoke/fragment effects, render pipeline and lifetime retirement.",
+      "Actual callback31/wall-task/FX ingress, dynamic per-node task gates, birth/first-pass timing and full source game-loop cadence.",
+      "Nonzero manual122B90 arithmetic and selected manual-step/zero writer ingress.",
+      "General/random physical EE equivalence, ownership/full-function transformation/differential admission and complete native game/audio/input."
+    ],
+    "contradictions": [
+      "Independent ordinary host floating-point graph is not equivalent to retained AOT adapter policy:236148of851968differ. Do not use ordinary RNE as the default for these source mappings.",
+      "Zero game step is not dispatcher pause or emission suppression. Existing rock updates and fixed-one task readiness are distinct.",
+      "Native traversal previously saved next before all callouts. Original live path reloads after callouts; stale path still saves next.",
+      "Old Main factor array and independently refreshed material step were two writable states. Main now uses the same Session owner, but no production material/rock task construction is claimed.",
+      "Existing line-bound legacy evidence moved after source/test additions; only identical preserved lines were mechanically relocated. This is reference maintenance, not new credit."
+    ],
+    "failed_attempts": [
+      "Private reference first loader failed before main due missing per-process compiler-bin DLL path; same pinned binary then passed.",
+      "Focused runner initially omitted the frozen integer-RNG TSV argument; corrected only the refused invocation and not-yet-run adapter client, preserving earlier passes.",
+      "First validation found stale legacy line references; original assertions were preserved and exact line mapping repaired before fresh validation.",
+      "Ledger reference preview refused an assumed count; exact inspected address/path set used instead.",
+      "First falsifier preflight refused a missing authentic lighting asset pin; collector path escaping failed once before creating its replacement receipt. Both failed records preserved; exact source/asset/checker/fixture unchanged."
+    ],
+    "next": "Implement actual typed ARMORY_ROCKS emitter, motion/transform/smoke/render ownership and callback31/task ingress from sealed source; bind per-node live controls and current-step callers. No no-op effects, guessed cadence or fallback.",
+    "published_evidence": {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/rocks-native/INDEX.json",
+      "sha256": "63a62a1b1518de015aa184b69b9c923c2acfe7be3639657dee16bebbb2110fb8",
+      "files": 543,
+      "stored_bytes": 6798671,
+      "raw_bytes": 41486082
+    }
   }
 }

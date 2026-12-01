@@ -1,0 +1,140 @@
+{
+  "status": "EXPECTED_DATA_DERIVED_ONLY_FROM_FROZEN_REFERENCES_NOT_CANDIDATE",
+  "raw_vector": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\reference-outputs.private.bin",
+    "bytes": 3407872,
+    "sha256": "d725d1576cae371f0ad1ff05717c171ba30cd8f2d12bdae67d4d006a40d3ec15"
+  },
+  "freeze_receipt": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\REFERENCE_FREEZE_BEFORE_CANDIDATE.json",
+    "bytes": 1109,
+    "sha256": "b3c916651478ea1ac211993caaff5d6599b1029f8f31bc231068c4794f4621ac"
+  },
+  "pair_streams": [
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3D4CCCCD",
+      "sha256": "faa1190a580e294ddbbceb4e4beec20ba3e3f74bdf18ca928f5c512f04e1d38e",
+      "wrapper_first_bits": "BD4BE4CC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3E4CCCCD",
+      "sha256": "596543c965c9fa53684a18a3a788917cb4056fc96b7439c2a51a7526e954db84",
+      "wrapper_first_bits": "BE4BE4CC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3ECCCCCD",
+      "sha256": "2c509141a1771b3a3064c73668bb6efa400101f13f899ec63abf29be074dd639",
+      "wrapper_first_bits": "BECBE4CC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F000000",
+      "sha256": "b388e8d5f06218098112c679d78a6d6fa123321383bf2fb9f61e733598b3b179",
+      "wrapper_first_bits": "BEFEDDFF"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F19999A",
+      "sha256": "0a0f4579add3413a95edd2db80a15cd8c681a72d8b8125a02d18bbb3e478ad1f",
+      "wrapper_first_bits": "BF18EB99"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41200000",
+      "sha256": "f01dee4801d58b19979db62148ff9397f595bdada549013c45cb76d759bc40a0",
+      "wrapper_first_bits": "C11F4ABF"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41700000",
+      "sha256": "aa05cdd2714101f7fbac889fd7e589199d74e29c2659737135a584b9b58f7cbe",
+      "wrapper_first_bits": "C16EF01F"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "41A00000",
+      "sha256": "98683b0412e4abdea1cc0734c578174017eccafb4816f73bc8b16801bdb8b2d3",
+      "wrapper_first_bits": "C19F4ABF"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3DCCCCCD",
+      "sha256": "2706ae7a142e341fb992685cfb0a2114011e426d48b37f15004f17d2830b1bf7",
+      "wrapper_first_bits": "396800E8"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3E4CCCCD",
+      "sha256": "49d5382e34d59309f51d03195204e7ee495144c846188bcb32c58716c157f870",
+      "wrapper_first_bits": "39E800E8"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "40400000",
+      "sha256": "76bb47fba30c75345ed6e957bc6a71e27bc5a87911228ec8dc500735abd3c270",
+      "wrapper_first_bits": "3BD980DA"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "40840000",
+      "sha256": "3b13f777f5d05c38803f9baca74eb915cd26e3bc4d0c0136dc4fedccfa2b6248",
+      "wrapper_first_bits": "3C158896"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "41200000",
+      "sha256": "ae73a652b900ec621c2c6a9d519a80ceac23e56bd3e3bdae2258073731ab4ea2",
+      "wrapper_first_bits": "3CB540B5"
+    }
+  ],
+  "explicit_reference_vs_ordinary_nearest": [
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F19999A",
+      "u16": 149,
+      "reference_bits": "BF18E6CD",
+      "host_bits": "BF18E6CC"
+    },
+    {
+      "adapter": "185B70",
+      "amplitude_bits": "3F000000",
+      "u16": 65,
+      "reference_bits": "BEFF7E00",
+      "host_bits": "BEFF7DFF"
+    },
+    {
+      "adapter": "185BE0",
+      "amplitude_bits": "3DCCCCCD",
+      "u16": 3,
+      "reference_bits": "36999A33",
+      "host_bits": "36999A34"
+    }
+  ],
+  "integer_random_fixture": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\reference-01\\reference-vectors.tsv",
+    "bytes": 525881,
+    "sha256": "4077398fe5d5a4917c97c58c4204f31f4a8a1579a44d25aa4be8a26aed951f94"
+  },
+  "fresh_seed": 1,
+  "first_three_raw": [
+    4194449,
+    1728641009,
+    1405994548
+  ],
+  "output_protocol": "SHA256 of65536 LE32 float-bit outputs per pair, ascending low16 input.",
+  "test": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\proposal\\tests\\test_retail_armory_rocks_random.cpp",
+    "bytes": 11379,
+    "sha256": "f71f1ab9d9c1196ab397a5251075fc6f81dc8bbcc2d7ac746066b3e306a3246f"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-armory-rocks-native-20261130\\random-numeric01\\prepare_portable_test.py",
+    "bytes": 12628,
+    "sha256": "b56bae343e57be992d8508be95165de3192093a0da8729c1c123b64eb855b3eb"
+  },
+  "test_built": false,
+  "test_run": false
+}
