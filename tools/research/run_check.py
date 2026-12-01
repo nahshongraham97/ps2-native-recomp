@@ -100,6 +100,9 @@ KNOWN_CLIENTS = {
     "test_native_retail_renderer_core": {
         "args": lambda root, out: ["research/runs/parallel-renderer-engine-init-20261122"],
     },
+    "test_native_retail_renderer_notifications": {
+        "args": lambda root, out: [],
+    },
     "test_native_retail_renderer_matrix": {
         "args": lambda root, out: ["."],
     },

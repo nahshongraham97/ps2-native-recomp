@@ -1,0 +1,31 @@
+{
+  "name": "test_native_headless_entry_run",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_headless_entry_run.exe"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "inherited_binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_headless_entry_run.exe",
+    "bytes": 7401472,
+    "sha256": "d79b0b0954bc07347e86b3f55406bcb454ede0fd214a4504bfe6e46a3d27d2d9"
+  },
+  "exit_code": 1,
+  "seconds": 3.173571000006632,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_headless_entry_run.exe",
+    "bytes": 7453696,
+    "sha256": "2292cfcfd36f1f7020fe981e479f926f547d99cefe4047e9473de2800b4c0b00"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\test_native_headless_entry_run.stdout.log",
+    "bytes": 916,
+    "sha256": "e64ea442ed5b28cfbd6d070151c3e27d03a467afd954c394f92dfd427d6ad50c"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\test_native_headless_entry_run.stderr.log",
+    "bytes": 390,
+    "sha256": "3d998da11cb795950024cbe140a641443acb247a12f69b44ea9c33b291b253bb"
+  },
+  "status": "FAIL"
+}

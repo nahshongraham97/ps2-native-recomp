@@ -1,0 +1,52 @@
+--- checker01
++++ checker02
+@@ -173,18 +173,46 @@
+         _, dry = checked([*link,'-###'], 'linker_sdk_dry_recipe')
+         driver_lines = [line.strip() for line in dry.splitlines() if line.strip().startswith('"') and ('ld.lld' in line or 'ld.exe' in line)]
+         need(len(driver_lines) == 1, 'unique compiler-resolved native linker recipe')
+-        ld = argv(driver_lines[0]); lock(ld[0])
++        ld = argv(driver_lines[0])
++        raw_linker = Path(ld[0])
++        resolved_linker = raw_linker
++        resolution = 'exact_existing_driver_path'
++        if not raw_linker.is_file():
++            need(os.name == 'nt' and raw_linker.is_absolute() and raw_linker.suffix.lower() != '.exe',
++                 'only exact Windows qualified executable suffix resolution permitted')
++            resolved_linker = Path(str(raw_linker) + '.exe')
++            need(resolved_linker.is_file(), 'exact driver-qualified executable plus .exe must exist')
++            resolution = 'windows_qualified_exe_suffix'
++        lock(resolved_linker)
++        result['linker_resolution'] = dict(raw_driver_name=ld[0], resolution=resolution,
++                                           resolved_executable=pin(resolved_linker))
+         search = []
++        output_indices = set()
++        declared_outputs = []
++        for i,token in enumerate(ld):
++            if token in ('-o','--output','--out-implib'):
++                need(i+1 < len(ld), 'explicit linker output operand')
++                output_indices.add(i+1)
++                declared_outputs.append(dict(option=token, raw=ld[i+1], path=str((build/ld[i+1]).resolve())))
++        result['driver_declared_outputs'] = declared_outputs
+         for i,token in enumerate(ld):
+             if token.startswith('-L') and len(token)>2: search.append(Path(token[2:]).resolve())
+             elif token == '-L': search.append(Path(ld[i+1]).resolve())
+-            elif not token.startswith('-') and Path(token).suffix.lower() in ('.a','.lib','.obj','.o'):
++            elif i not in output_indices and not token.startswith('-') and Path(token).suffix.lower() in ('.a','.lib','.obj','.o'):
+                 lock(build/token)
++        static = False
++        selected_libraries = []
+         for token in ld:
++            if token in ('-Bstatic','--Bstatic','-static'): static = True
++            elif token in ('-Bdynamic','--Bdynamic'): static = False
+             if token.startswith('-l'):
+-                name=token[2:]; names=[name[1:]] if name.startswith(':') else ['lib'+name+'.dll.a','lib'+name+'.a']
++                name=token[2:]
++                names=([name[1:]] if name.startswith(':') else
++                       ['lib'+name+'.a'] if static else ['lib'+name+'.dll.a','lib'+name+'.a'])
+                 found=next((directory/name for directory in search for name in names if (directory/name).is_file()),None)
+                 need(found is not None,'resolved actual SDK/runtime library: '+token); lock(found)
++                selected_libraries.append(dict(argument=token, static=static, input=pin(found)))
++        result['selected_sdk_libraries'] = selected_libraries
+         need(not unchanged(), 'closure changed during preflight')
+         plan = dict(result, status='PINNED_PREFLIGHT', fixture_source=pin(root/FIXTURE), fixture_object=pin(build/fixture['output']),
+                     helper_object=pin(build/helper['output']), compile_recipe=compile_command, link_recipe=link,

@@ -1,0 +1,40 @@
+{
+  "status": "PASS_FOCUSED_AUXILIARY_TEXTURE20_FALSIFICATION",
+  "focused_positive_count": 1,
+  "private_positive_count": 1,
+  "source_plant_count": 20,
+  "driver_result": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-falsification02\\plants\\RESULT.json",
+    "sha256": "70fedf08c8744df2e631be9b929cd1e6a69e6529144b2904103ecbc56e217daa",
+    "bytes": 12974974
+  },
+  "focused_receipt": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-falsification02\\FOCUSED_BUILD_RECEIPT.json",
+    "sha256": "233d0611058ef105a2b5834ac265f5ea4369c8bf76b2d8475062d52c7e4f19ab",
+    "bytes": 934869
+  },
+  "source_changes": [],
+  "locked_input_count": 5029,
+  "locked_input_changes": [],
+  "sources_before": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-falsification02\\SOURCES_BEFORE.json",
+    "sha256": "1f4f75b677a84e4b144fdb5a81bf75d78fbbf0c695e53149ee6a585ca6da4533",
+    "bytes": 128350
+  },
+  "sources_after": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-falsification02\\SOURCES_AFTER_ALL.json",
+    "sha256": "1f4f75b677a84e4b144fdb5a81bf75d78fbbf0c695e53149ee6a585ca6da4533",
+    "bytes": 128350
+  },
+  "commands": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-falsification02\\COMMANDS.json",
+    "sha256": "b84af1dd39d71b8789e988f9cc984f231a92796dace292ba116b139e2ef922c5",
+    "bytes": 8311
+  },
+  "fixture_mutations": 0,
+  "canonical_edits": 0,
+  "oracle_runs": 0,
+  "native_credit_added": 0,
+  "whole_game_acceptance": "OPEN",
+  "publish_exclusions": "Original assets, compiler/SDK binaries, objects/archives/executables/DLLs and private run clones remain private; publish authored plan/controllers and selected receipts/logs only."
+}

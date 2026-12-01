@@ -1,0 +1,4 @@
+PHASE5_ORIGINAL module=GAMER pc=007C4980 entry=1 file_offset=00000100 words=24030001,03E00008,AF83B0B0
+PHASE5_ORIGINAL module=MOVIER pc=0084A100 entry=8 file_offset=00085880 words=24030002,03E00008,AF83B0B0
+PHASE5_BENCH iterations=200000 calls_per_route=400000 generated_ns=1040800 typed_ns=414500 checksum=1200000 typed_owner_bytes=4 typed_liveout_bytes=8 reference_cpu_bytes=1456 reference_ram_bytes=33554432 scope=isolated_repeated_initializer_not_frame_or_process_memory
+PASS_PHASE5_GENERATED_TRANSFORM states=61 generated_typed_comparisons=122 synthetic_comparisons=8 modules=GAMER_007C4980_entry1,MOVIER_0084A100_entry8 liveout=V1_low64 full_register_fields=PASS full_RAM_bytes=33554432 scope=selected_snapshot_seeded_boundaries_not_gameplay

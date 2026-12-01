@@ -17,9 +17,12 @@ RetailStartupGate continue_first_scene_at_220900(NativeRetailMainState&, Startup
 // native allocation service with the actual renderer owner;no arena ceiling.
 RetailStartupGate continue_first_scene_at_1a6dd0(NativeRetailMainState&,
     std::shared_ptr<NativeRetailRendererAllocatorService>,StartupFailure&);
-// Entire remaining127260 after completedCoreInit;starts225D40 and includes
-// pluginsetup/EngineOpen/Start/everyerrorunwind/finalgame effects.
-RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState&,
+// Real127260 after CoreInit:225D40 registration,225DA0 flag, then required
+// game-plugin setup126420 and every EngineOpen/Start/unwind/finalgame effect.
+RetailStartupGate continue_first_scene_after_core_init(NativeRetailMainState&,
+    std::shared_ptr<NativeRetailRendererCore>,StartupFailure&);
+// Required remainder beginning126420. A diagnostic scene is not a substitute.
+RetailStartupGate continue_first_scene_at_126420(NativeRetailMainState&,
     std::shared_ptr<NativeRetailRendererCore>,StartupFailure&);
 // Source1861D4/1861DC clears and live auxiliary cleanup21F9C0; the real126F90
 // native queue/deferred-effect owner remains a named required boundary.
@@ -28,5 +31,11 @@ bool continue_scene_reset_after_125d60(NativeRetailMainState&,StartupFailure&);
 // implementation is a diagnostic resource-release seam, not the full1861B0
 // suffix (including21F9C0,126F90 and later effects), which remains required.
 bool continue_scene_reset_at_125d60(NativeRetailMainState&, StartupFailure&);
+}
+namespace scene_diagnostics {
+// Authored asset/renderer component seam. Not original225D40,127260 or a
+// successful retail EngineOpen/Start. Asset-less ready applies only here.
+RetailStartupGate initialize_native_scene(NativeRetailMainState&,
+    std::shared_ptr<NativeRetailRendererCore>,StartupFailure&);
 }
 }

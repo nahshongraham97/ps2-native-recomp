@@ -1,0 +1,91 @@
+{
+  "schema": "mkar.renderer-notifications.focused.v1",
+  "status": "PASS",
+  "target": "test_native_retail_renderer_notifications",
+  "build": {
+    "argv": [
+      "C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+      "-C",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build",
+      "-j3",
+      "-k1",
+      "-v",
+      "test_native_retail_renderer_notifications.exe"
+    ],
+    "exit_code": 0,
+    "seconds": 1.957865500007756,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-focused01\\BUILD.stdout.log",
+      "bytes": 4161,
+      "sha256": "66202dd119103fc3e697078b980574790bbac09491ee9a4836ccb58ceb95b2d4"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-focused01\\BUILD.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "run": {
+    "argv": [
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_renderer_notifications.exe"
+    ],
+    "exit_code": 0,
+    "seconds": 0.046615100000053644,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-focused01\\RUN.stdout.log",
+      "bytes": 151,
+      "sha256": "5d8f40dd12ad15dec17c3fe0bd612fab5d54c01069564f3a322d45ce90f05cdf"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-focused01\\RUN.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actual_counts": {
+    "checks": 254,
+    "constructed_source_derived_vectors": 73
+  },
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_renderer_notifications.exe",
+    "bytes": 1068544,
+    "sha256": "72af3d0f118f10ca67557e0d0303fc69935282c535d662abcee9dd2aad39d59b"
+  },
+  "source_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-focused01\\SOURCE_FILES.json",
+    "bytes": 132665,
+    "sha256": "cb44acf1582bd957023e610a98342aaf75a4bb24ef360a629a248e4fd740dd3c"
+  },
+  "sources_unchanged": true,
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "bytes": 13824,
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+  },
+  "ninja": {
+    "path": "C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+    "bytes": 603648,
+    "sha256": "e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8"
+  },
+  "cache": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\CMakeCache.txt",
+    "bytes": 20512,
+    "sha256": "7232112fed1175c375eac0f42c8fa6b799300310b33a4382b1a0c8543adea537"
+  },
+  "build_ninja": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\build.ninja",
+    "bytes": 2881329,
+    "sha256": "e76a88baff1abb242ddcd55574c2b7a9e4b8cf9c3759f2de360f5f211f86cd17"
+  },
+  "baseline59_65": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\RESULT.json",
+    "bytes": 112460,
+    "sha256": "9a0388b40ececd3c2a27ea1879fa16215ae38c9bb93eae68e5a228b98de1b25d"
+  },
+  "affinity_mask": 15,
+  "max_jobs": 3,
+  "run_flags": [],
+  "live_oracle_runs": 0,
+  "game_runs": 0,
+  "scope": "Separate actual native notification component/no-flags client. Existing59/65 baseline count unchanged. No GPU/completion/126F90 full-owner/gameplay or physical EE claim."
+}

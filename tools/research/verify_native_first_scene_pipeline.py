@@ -265,8 +265,8 @@ def main() -> int:
                 "00126940": {"role": "render_retail_frame (RwCameraClear/BeginUpdate/EndUpdate/ShowRaster)"},
             },
             "intentional_native_safety_divergences": [
-                "continue_first_scene_at_225d40 and ingest_rw_tex_dictionary_stream enforce fail-closed stream/TOC/pixel-swizzle bounds checks and clean rollback on malformed assets.",
-                "In asset-less headless mode (no scene TXD/BSP/DFF in NativeContentVolume), continue_first_scene_at_225d40 leaves has_world=false and returns ready so the 60-frame headless gate completes cleanly.",
+                "scene_diagnostics::initialize_native_scene and ingest_rw_tex_dictionary_stream enforce fail-closed stream/TOC/pixel-swizzle bounds checks and clean rollback on malformed assets.",
+                "In the asset-less diagnostic component only, scene_diagnostics::initialize_native_scene leaves has_world=false and returns ready. This is not original225D40 and does not close production127260 or authorize a60-frame gameplay claim.",
                 "In asset-loaded headless mode without an active GL context, render_retail_frame skips GPU submission cleanly without GL errors.",
                 "continue_scene_reset_at_125d60 explicitly detaches cameras, clears published world state, and releases NativeRetailWorld GPU resources to prevent GL texture leaks."
             ],

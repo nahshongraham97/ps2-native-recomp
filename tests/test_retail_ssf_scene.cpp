@@ -333,16 +333,16 @@ int main(int argc,char** argv) try {
     auto& main=*connected.main_state;
     main.scene=std::make_shared<NativeRetailSceneOwners>();main.scene->config=config;
     main.scene->config.archive_streams=RetailArchiveSceneStreams{};
-    ssf_check(scene_bootstrap_required::continue_first_scene_at_225d40(main,connected.renderer,sf)==RetailStartupGate::native_failure&&
+    ssf_check(scene_diagnostics::initialize_native_scene(main,connected.renderer,sf)==RetailStartupGate::native_failure&&
         main.scene&&!main.scene->scene_loaded&&sf.kind==StartupError::content,
         "connected ambiguous archive and SSF sources refuse without fallback");
     main.scene->config=config;
-    ssf_check(scene_bootstrap_required::continue_first_scene_at_225d40(main,connected.renderer,sf)==RetailStartupGate::native_failure&&
+    ssf_check(scene_diagnostics::initialize_native_scene(main,connected.renderer,sf)==RetailStartupGate::native_failure&&
         main.scene&&!main.scene->scene_loaded&&sf.kind==StartupError::content&&
         connected_textures->active_count()==connected_texture_baseline&&connected_materials->active_count()==connected_material_baseline,
         "connected default retail render policy remains unbound without partial publication");
     main.scene->config.ssf_scene->render_policy=RetailSsfSceneRenderPolicy::diagnostic_unlit_raw_rgba8;
-    ssf_check(scene_bootstrap_required::continue_first_scene_at_225d40(main,connected.renderer,sf)==RetailStartupGate::ready&&
+    ssf_check(scene_diagnostics::initialize_native_scene(main,connected.renderer,sf)==RetailStartupGate::ready&&
         main.scene&&main.scene->scene_loaded&&main.scene->ssf_data&&main.scene->geometry_ingested,
         "SSF_CONNECTED_LOAD: 225D40 retains actual decoded SSF scene");
     source_checks(*main.scene->ssf_data);

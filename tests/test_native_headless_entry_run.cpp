@@ -211,7 +211,7 @@ int main(int argc, char** argv) {
 
     // This is a required-source-boundary test, not a completed game/frame run.
     constexpr std::string_view expected_operation =
-        "1861B0: native renderer queue completion 126F90 is unbound";
+        "127260: native game-plugin setup 126420 and later engine effects are unbound";
     const bool expected_stop = !result &&
         f.kind == mka::retail::StartupError::memory_owners && f.operation &&
         std::string_view(f.operation) == expected_operation;
@@ -223,12 +223,25 @@ int main(int argc, char** argv) {
     mka::retail::RetailGameSessionFailure sf;
     const auto session = state.game_session;
     auto* words = session ? session->game_records_values(sf) : nullptr;
-    const bool source_prefix_effects = words && words->word_64e2a0 == 1 &&
+    // Original Main calls127260 before1861B0. The required126420 stop must
+    // retain225D40/225DA0 effects and leave later1861C0/125D60 effects absent.
+    // Independent birth goldens:64E2A0/64E290/64E500 are BSS zero;
+    // file-backed59B560..56C are four0x3f800000 words (including auxiliary).
+    const bool source_prefix_effects = words && words->word_64e2a0 == 0 &&
         words->word_64e290 == 0 &&
-        std::bit_cast<std::uint32_t>(words->scene_fog.red) == 0 &&
-        std::bit_cast<std::uint32_t>(words->scene_fog.green) == 0 &&
-        std::bit_cast<std::uint32_t>(words->scene_fog.blue) == 0 &&
-        words->scene_fog.auxiliary_word == 0 && words->scene_fog.enabled_word == 0;
+        std::bit_cast<std::uint32_t>(words->scene_fog.red) == 0x3f800000u &&
+        std::bit_cast<std::uint32_t>(words->scene_fog.green) == 0x3f800000u &&
+        std::bit_cast<std::uint32_t>(words->scene_fog.blue) == 0x3f800000u &&
+        words->scene_fog.auxiliary_word == 0x3f800000u && words->scene_fog.enabled_word == 0 &&
+        words->renderer_notification_registration == mka::retail::RetailRendererNotificationRegistration::scene_poll_225d50 &&
+        words->renderer_source_flag == 1 && words->renderer_notice == 0;
+    mka::retail::RetailCameraWorldFailure camera_failure;
+    auto* cameras = session ? session->render_cameras(sf) : nullptr;
+    const auto camera_state = cameras ? cameras->observe(camera_failure) :
+        std::optional<mka::retail::RetailRenderCameraObservation>{};
+    const bool actual_first_scene_count = camera_state && camera_state->count_producer_admitted && camera_state->count == 1;
+    const bool actual_required_call = log.size() == 1 && log.front().placeholder_id == 0 &&
+        log.front().frame_hit == 0 && std::string_view(log.front().name) == "continue_first_scene_at_126420";
     // Read the one actual Session-owned auxiliary owner. Missing owner or
     // failed observation is a failure, not inferred source absence.
     auto* auxiliary = session ? session->auxiliary_texture(sf) : nullptr;
@@ -239,18 +252,18 @@ int main(int argc, char** argv) {
         auxiliary_state->gate_word == 0 && !auxiliary_state->has_texture &&
         !auxiliary_state->has_cached_raster && !auxiliary_state->residency_retained &&
         !auxiliary_state->clearing;
-    // Initial BSS-null full-entry assertions do not prove live-alias cleanup;
+    // Untouched BSS-null owner assertions do not prove live-alias cleanup;
     // that remains the connected real Texture/Raster resource-owner fixture.
     if (!fixture_root.empty()) std::filesystem::remove_all(fixture_root, ec);
-    if (!expected_stop || !no_game_frames || !no_movie_work || !source_prefix_effects || !auxiliary_prefix_effects) {
-        std::fprintf(stderr, "FAIL: Headless required126F90 source frontier mismatch!\n");
-        std::fprintf(stderr, "  Expected: no result, memory_owners, exact126F90 operation, completed source prefix and actual auxiliary null state, no game/movie frames\n");
+    if (!expected_stop || !no_game_frames || !no_movie_work || !source_prefix_effects || !auxiliary_prefix_effects || !actual_first_scene_count || !actual_required_call) {
+        std::fprintf(stderr, "FAIL: Headless required126420 source frontier mismatch!\n");
+        std::fprintf(stderr, "  Expected: no result, memory_owners, exact126420 operation, registration/flag/count prefix, untouched later reset state and actual auxiliary null state, no game/movie frames\n");
         std::fprintf(stderr, "  Observed: kind=%d operation=%s prefix=%d auxiliary=%d no_game_frames=%d no_movie_work=%d placeholders=%zu distinct/%zu calls\n",
             static_cast<int>(f.kind), f.operation ? f.operation : "(none)",
             source_prefix_effects, auxiliary_prefix_effects, no_game_frames, no_movie_work, seen_ids.size(), log.size());
         return 1;
     }
-    std::printf("[headless-gate] PASS_REQUIRED_126F90_STOP: exact source boundary; completed reset prefix; zero game/movie frames; %zu distinct placeholders/%zu calls (observed, not whole-game acceptance).\n",
+    std::printf("[headless-gate] PASS_REQUIRED_126420_STOP: exact source boundary; registration/flag/count prefix; later reset not reached; zero game/movie frames; %zu distinct placeholders/%zu calls (observed, not whole-game acceptance).\n",
         seen_ids.size(), log.size());
     return 0;
 }

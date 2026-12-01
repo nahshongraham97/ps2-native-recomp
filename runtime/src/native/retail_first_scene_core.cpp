@@ -27,6 +27,6 @@ RetailStartupGate continue_first_scene_at_1a6dd0(NativeRetailMainState& main,
  if(!main.lifetime->active_on_owner_thread()||main.startup.game_session!=session){f={StartupError::game_session,"1A6DD0 Main identity changed after initialization"};return RetailStartupGate::native_failure;}
  //1A6DD0 success is CoreInit only. Every later127260 effect including
  // realEngineOpen/Start,their errorunwinds and finalgame effects is required.
- return continue_first_scene_at_225d40(main,std::move(core),f);
+ return continue_first_scene_after_core_init(main,std::move(core),f);
 }
 }

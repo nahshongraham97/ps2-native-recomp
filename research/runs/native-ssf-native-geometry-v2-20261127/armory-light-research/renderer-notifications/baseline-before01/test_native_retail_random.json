@@ -1,0 +1,28 @@
+{
+  "name": "test_native_retail_random",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_retail_random.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\reference-01\\reference-vectors.tsv"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\cwd",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "seconds": 0.03334280000126455,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_retail_random.exe",
+    "bytes": 1483264,
+    "sha256": "0624ec19b1a9bd4bfc8a0f2e866e9315a594a23c01de58345d13e41bc1bf04bd"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\test_native_retail_random.stdout.log",
+    "bytes": 39,
+    "sha256": "bf22b2b34e961a72065a0aace8f6ea78bdcaf95bd9190e1a7289c1b870546c22"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\test_native_retail_random.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -240,7 +240,7 @@ int main(int argc,char** argv) try {
         std::filesystem::create_directories(empty_root);
         PipelineHarness h(empty_root);
         StartupFailure sf;
-        auto gate = scene_bootstrap_required::continue_first_scene_at_225d40(*h.main_state, h.core, sf);
+        auto gate = scene_diagnostics::initialize_native_scene(*h.main_state, h.core, sf);
         check(gate == RetailStartupGate::ready, "asset-less headless returns ready");
         check(h.main_state->scene && !h.main_state->scene->scene_loaded, "asset-less headless leaves scene_loaded false");
         auto re = main_binding::retail_render_enabled(*h.main_state, sf);
@@ -254,7 +254,7 @@ int main(int argc,char** argv) try {
         write_bytes(bad_root / "scene" / "first.txd", std::vector<std::byte>(16, std::byte{0x11}));
         PipelineHarness h(bad_root);
         StartupFailure sf;
-        auto gate = scene_bootstrap_required::continue_first_scene_at_225d40(*h.main_state, h.core, sf);
+        auto gate = scene_diagnostics::initialize_native_scene(*h.main_state, h.core, sf);
         check(gate == RetailStartupGate::native_failure && sf.kind == StartupError::content,
               "corrupt first-scene TXD fails closed");
         auto re = main_binding::retail_render_enabled(*h.main_state, sf);
@@ -270,7 +270,7 @@ int main(int argc,char** argv) try {
         h.main_state->scene=std::make_shared<NativeRetailSceneOwners>();
         h.main_state->scene->config.diagnostic_headless_without_display=true;
         StartupFailure sf;
-        auto gate = scene_bootstrap_required::continue_first_scene_at_225d40(*h.main_state, h.core, sf);
+        auto gate = scene_diagnostics::initialize_native_scene(*h.main_state, h.core, sf);
         if (gate != RetailStartupGate::ready) {
             std::fprintf(stderr, "debug sf.operation=%s\n", sf.operation ? sf.operation : "(null)");
         }
@@ -286,7 +286,7 @@ int main(int argc,char** argv) try {
         check(h.main_state->scene->frames_rendered == 0, "headless fallback without GL context skips GPU draw");
     }
 
-    // 4. Live hidden-window GPU path: continue_first_scene_at_225d40 -> render_retail_frame -> render_world_scene_frame -> teardown.
+    // 4. Hidden-window diagnostic component: initialize_native_scene -> render_retail_frame -> render_world_scene_frame -> teardown.
 #ifdef _WIN32
     {
         DisplayServiceFailure df;
@@ -301,7 +301,7 @@ int main(int argc,char** argv) try {
         h.main_state->scene->config.display = display;
 
         StartupFailure sf;
-        auto gate = scene_bootstrap_required::continue_first_scene_at_225d40(*h.main_state, h.core, sf);
+        auto gate = scene_diagnostics::initialize_native_scene(*h.main_state, h.core, sf);
         check(gate == RetailStartupGate::ready, "GPU first-scene load returns ready");
         check(h.main_state->scene && h.main_state->scene->scene_loaded && h.main_state->scene->gl_context_active,
               "GPU first-scene loaded with active GL context");

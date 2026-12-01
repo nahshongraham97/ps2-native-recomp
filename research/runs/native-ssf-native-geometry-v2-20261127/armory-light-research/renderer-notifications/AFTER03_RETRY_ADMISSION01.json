@@ -1,0 +1,42 @@
+{
+  "status": "READY_AUTHORIZED_STRICT_FRONTIER_RETRY",
+  "failed_attempt": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\RESULT.json",
+    "bytes": 97192,
+    "sha256": "ecdf39d53c56f8ff2612cc2f02bf7096f96b47dfb624f35889b8f075e830b9f2"
+  },
+  "failed_runner_archived": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\run_baseline_after02.py",
+    "bytes": 11481,
+    "sha256": "b782ad97631842262f9565ab11dc89351eb562cbda4319c5111c77f62f32e915"
+  },
+  "only_source_changes_since_failed_freeze": [
+    "tests/test_native_headless_entry_run.cpp",
+    "tools/research/generate_ledgers.py"
+  ],
+  "new_sources": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_native_headless_entry_run.cpp",
+      "bytes": 13334,
+      "sha256": "9a01c6dce7e33eb6c0d9ae2155a021579559b48ee4ce094214d6d215ada1cfff"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\generate_ledgers.py",
+      "bytes": 107351,
+      "sha256": "4c3bbad8ddbc1615a90b853fa0c20067d2ad8c4bed93304cf19502dc2f4fe4ba"
+    }
+  ],
+  "runner": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\run_baseline_after03.py",
+    "bytes": 11543,
+    "sha256": "3d66e1dcc2bf9766f07530f552ea7305b681de4a4f37af42ce42fae07477123c"
+  },
+  "focused_runner": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\run_notifications_focused03.py",
+    "bytes": 4393,
+    "sha256": "6d253cd78fbc767587196423fa5b61cddb089b37dd956ea2b9b74a04622f2b71"
+  },
+  "reuse": "Current fully built private R/build; no Q copy/modification",
+  "scope": "Fresh59/65 attempt; actual earlier126420 assertions/source generator corrected by root. Earlier failures retained. New notification client separately counted after PASS.",
+  "tests_run": 0
+}

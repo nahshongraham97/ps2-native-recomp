@@ -1,0 +1,33 @@
+{
+  "name": "test_native_retail_loaded_system_art",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_loaded_system_art.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\f7b9300\\fixture"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\cwd",
+  "expected_exit": 0,
+  "inherited_binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_retail_loaded_system_art.exe",
+    "bytes": 3155968,
+    "sha256": "c86979b9d0f26e4702b08a7a5061459fa24b3cb7ee87a95eda01e5d67df99c3c"
+  },
+  "exit_code": 0,
+  "seconds": 0.9937490000011167,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_loaded_system_art.exe",
+    "bytes": 3155968,
+    "sha256": "aea52e2e05121eaacfe8a293e86cfaf8787f349265256e87aed2de51d257c965"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\test_native_retail_loaded_system_art.stdout.log",
+    "bytes": 196,
+    "sha256": "058180c79b02f51d57efedaa7bd2c0b3292eefbab882fa2a995935c6b953c66a"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\test_native_retail_loaded_system_art.stderr.log",
+    "bytes": 139,
+    "sha256": "bb613e90fdf91d43e66d0b261abb6be1deaee144aba3f92962206df7ec9b6b65"
+  },
+  "status": "PASS"
+}

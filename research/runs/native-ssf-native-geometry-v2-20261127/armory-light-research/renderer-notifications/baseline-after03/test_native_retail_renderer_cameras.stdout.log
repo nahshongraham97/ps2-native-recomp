@@ -1,0 +1,6 @@
+PASS_NATIVE_CAMERA_FRAME_ASSOCIATION scenarios=5 checks=144; actual0403/0405 membership/order/rebind/detach,weak identity,Session/thread/retirement refusals,hierarchy deletion guard,nested dirty roots,source window prefix on stale frame; full synchronization/game OPEN
+NATIVE_CAMERA_GPU_CAPABILITY depth_bits=24 alpha_bits=8 physical=64x48 logical=640x448
+NATIVE_CAMERA_GPU_INDEXED_STATE draw_buffers=8 viewports=16
+NATIVE_CAMERA_GPU_DEFAULT_TWO_BUFFER_MAP admitted=1 gl_error=0
+PASS_NATIVE_CAMERA_GPU_TARGET scenarios=5 checks=313; actual0405/0407/native hidden displays,physical viewport,scissored RGBA/depth readback,state restoration,exclusive camera ownership,Session/type/lifetime/error refusal; no scene/frustum or whole-game claim
+PASS_NATIVE0405_CAMERA_RESOURCE_BASE; actual Core/Main prefix,64 real records,source defaults/window/7 exact SSE cases,physical release,allocation cuts module=3 camera=4,thread/foreign/lifetime/Main transfer/task lookup; depth provider/plugins/frame/sync/scene/game OPEN; hidden native display GPU checks separate,no audio

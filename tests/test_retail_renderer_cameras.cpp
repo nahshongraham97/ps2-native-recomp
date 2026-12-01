@@ -1391,7 +1391,7 @@ bool classify_matrix_1a0240(RetailRendererMatrixValue&,const RetailRendererMatri
 bool invert_nonidentity_matrix_1a07a0(RetailRendererMatrixValue&,const RetailRendererMatrixValue&,RetailRendererMatrixFailure&){std::abort();}
 }
 namespace mka::retail::scene_bootstrap_required {
-RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState&,std::shared_ptr<NativeRetailRendererCore> c,StartupFailure& f){
+RetailStartupGate continue_first_scene_at_126420(NativeRetailMainState&,std::shared_ptr<NativeRetailRendererCore> c,StartupFailure& f){
  ++suffix_calls;RetailRendererCoreFailure cf;check(!c->construct_registered(cf),"explicit later0408 refusal after actual0403..0407");
  f={StartupError::memory_owners,"test-only0408/full renderer suffix refusal"};return RetailStartupGate::native_failure;
 }

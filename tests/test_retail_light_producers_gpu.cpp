@@ -171,11 +171,11 @@ int main(int argc,char** argv) try {
     config.lighting=request;
     StartupFailure sf;
     config.lighting->common_groups.pop_back();
-    check(scene_bootstrap_required::continue_first_scene_at_225d40(*x.main,x.core,sf)==RetailStartupGate::native_failure,
+    check(scene_diagnostics::initialize_native_scene(*x.main,x.core,sf)==RetailStartupGate::native_failure,
         "missing explicit common group refuses source scene");
     check(counts()==before,"failed source scene restores native resource baseline");
     config.lighting=request;
-    check(scene_bootstrap_required::continue_first_scene_at_225d40(*x.main,x.core,sf)==RetailStartupGate::ready,
+    check(scene_diagnostics::initialize_native_scene(*x.main,x.core,sf)==RetailStartupGate::ready,
         "225D40 creates authentic Armory scene and native light owners");
     auto& scene=*x.main->scene;
     check(scene.lights&&scene.world&&scene.ssf_data&&scene.world->scene_objects().size()==2,

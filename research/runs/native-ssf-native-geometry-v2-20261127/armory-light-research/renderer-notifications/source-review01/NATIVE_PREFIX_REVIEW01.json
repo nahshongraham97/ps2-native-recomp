@@ -1,0 +1,199 @@
+{
+  "schema": "MKA_NATIVE_RENDERER_PREFIX_INDEPENDENT_REVIEW_V1",
+  "status": "PASS_SCOPED_SOURCE_REVIEW_NO_BLOCKING_DEFECT_FOUND",
+  "reviewer_scope": "Read-only actualcanonicalfiles; no source/build/run/canonical modifications. Root implementation and independent source proof separated.",
+  "review_controller": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\review_native_prefix01.py",
+    "bytes": 8136,
+    "sha256": "5bd87f83dfcafea6c1bf1d328e06ee72be668c833026621e064b79f6066a398c"
+  },
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_notifications.cpp",
+      "bytes": 1717,
+      "sha256": "009b2e824944d15f8388cd35f8b9188983a275c19a46392669434a530fe1b81f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_game_plugins_required.cpp",
+      "bytes": 637,
+      "sha256": "6be67e4857947f5ff56a7835d02ecede124353acfc0a7ab9f5dd712d69ac71ef"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_core.cpp",
+      "bytes": 2440,
+      "sha256": "bc8f8bfe0fc4fbe22ffb34f5b41070c73afe06e3b6a2fbb47c1974f02cdb11ee"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_notifications.hpp",
+      "bytes": 1497,
+      "sha256": "df75e681c3dcda265ddbbe5457e77e53c7b20fdcd10c54de7234e0a041cabf4d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_notifications.cpp",
+      "bytes": 2835,
+      "sha256": "c7f78a6b2ccbc5454caf1fa6a4b1ee7d5cd5fa845319b4f363bb1a966be0dff6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_records_values.hpp",
+      "bytes": 2550,
+      "sha256": "3ecebeded6ab7528da1eaf459cf2be4f22d48d6b1fc448a593d8b2a63bdf06cd"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+      "bytes": 8565,
+      "sha256": "914ee73b38a2eb28671ab4a263a5e0bc0af2464d279c4ba262c8b9a6fe487958"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp",
+      "bytes": 14275,
+      "sha256": "a664ef49bc07fc4afdbae16af7598a5cb6f4c139e06fbd04652ab8d5bb4eac03"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_core.hpp",
+      "bytes": 20333,
+      "sha256": "8de8376d7e13d58ab047f25307524af5b893c67e098be3089d05871e4170470f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_bootstrap_required.hpp",
+      "bytes": 2386,
+      "sha256": "93c80d3b9578b1ccbc31581c9fe4f2a03659210a9a5c8365498762a8272b00f7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_continuations.cpp",
+      "bytes": 21554,
+      "sha256": "137113838193d2e88240947463cae764d56b7729409f04eafe41addca0cd5118"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_mode_scene.cpp",
+      "bytes": 6066,
+      "sha256": "75589c7d331f72c1a94023163089871845c87552fabf593318506f54c38e4ce6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_bootstrap_continuation.cpp",
+      "bytes": 2880,
+      "sha256": "50bd7a753954fe95ceb1013a7cdffdcc13ff53fa0a5b60d78434ea2fda10db01"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_notifications.cpp",
+      "bytes": 11621,
+      "sha256": "a64dc222f3542634a13d641c51b6fa3591182c2b119a3ac65271ff4ce4b4f12d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_core.cpp",
+      "bytes": 37129,
+      "sha256": "72953c9e4945faa52de2de544d04ca34f69f52b3a4d09d227fa54b5d00ebadd5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_first_scene_pipeline.cpp",
+      "bytes": 18934,
+      "sha256": "373fe8b1ca4eeca896b4954dfeaa87311666231626c4ac5a8555f0828300477c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\cmake\\native_game.cmake",
+      "bytes": 65776,
+      "sha256": "3e1448ed9e8ce4c8962c470e1cbc0d5b66008f7a27121cecae2cfeee36855ac9"
+    }
+  ],
+  "source_authority": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\SOURCE_CONTRACT01.json",
+      "bytes": 15807,
+      "sha256": "6c8f2a0320ef9c26526e8f2bb75186084c72f854cfaa0ef86b51e8c2302c429f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\WORD_JOIN_RECEIPT01.json",
+      "bytes": 77164,
+      "sha256": "c9b6e8379179c8f30cd440beb951b31c54d78ea8486be6795e2bb43088a0815d"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\MATCHING_SUMMARY01.json",
+      "bytes": 4721,
+      "sha256": "00e4d364a9ea86164b5f020c3df854f245531f33f3b413b16c5d24bba6e6dadd"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\GAMEWORD_64E0DC_REVIEW01.json",
+      "bytes": 2717,
+      "sha256": "2fc9d6dbdc968d4afc14a8d5a42025870f98a6f9e6c55c6991ac4f4cb1b2ae43"
+    }
+  ],
+  "blocking_issues": [],
+  "observations": [
+    {
+      "subject": "BSS birth/shared native owner",
+      "result": "PASS",
+      "evidence": "RetailGameRecordsValues inactualSession hasdefaultzero enumregistration/uint32flag/uint32notice. Sessiongame_records_values returnsactualmember onlyafter ownerthreadvalidation. NoMain-localreplacement orguestaddress-backedlayout. BSSfreshbirth doesnotclaimlivequeueabsence."
+    },
+    {
+      "subject": "225D40/1AD1B0",
+      "result": "PASS",
+      "evidence": "register helperretainsactualSession via shared_ptrcopy, validatesownerthread, overwritesonlyclosedknownscene_poll_225d50 identity. Othernotice/flag andunrelatedwords preserved. No callbackexecution/allocation/devicebirth."
+    },
+    {
+      "subject": "225DA0",
+      "result": "PASS",
+      "evidence": "Exactfullwordliteral1 store torenderer_source_flag; no bitset/booleanalias andno consumerinterpretation. Theactualsourceconsumer remainsunknown asrequired byrawgamewordreview."
+    },
+    {
+      "subject": "225D50",
+      "result": "PASS",
+      "evidence": "Fullword==1 thenORI2 gives3; everyotheruint32unchanged, includinghighbitcontrols. OriginalLWsignextension/64-bitcompare equalsnativeuint32comparison onlyforvalue1. Noignoredpollinput isreinterpreted.163CC0isnoeffect; noqueue/drain/4Fbehavior invented."
+    },
+    {
+      "subject": "Absent/unknown identity",
+      "result": "PASS",
+      "evidence": "Native dispatchhelperexplicitlyrefusesnone/unsupportedregistration. Headercorrectlyseparatessourcequeueabsent-callback branch fromknowncallbackdispatch; source225D40canoverwriteanunknownidentity justasoriginalsetterdoes."
+    },
+    {
+      "subject": "Actual127260 prefix/order",
+      "result": "PASS",
+      "evidence": "CoreInitcallerbranchesfalseintosource_refused, revalidatesMain/Session afterpotentialCorecallouts, thenrealnotificationprefix. PrefixvalidatesactualMain/CoreSessionidentity, retainsSession/Core byvalue, performsregistration\u2192flag\u2192required126420. Originalcalls127294/12729CNOPdelaysand1272A4orderagreewithjoinedwords."
+    },
+    {
+      "subject": "Requiredremainder/non-success",
+      "result": "PASS",
+      "evidence": "Production126420TUrecordsnamedplaceholder andreturnsnative_failure; noEngineOpen/Start/defaultready/diagnosticloaderfallback. Initialrequiredhelper isonlyreachedfromvalidatednewprefix inproduction. Unknowngameplugins126420andlaterplatformeffectsremainrequired."
+    },
+    {
+      "subject": "Nativeerrors/borrowed lifetime",
+      "result": "PASS",
+      "evidence": "Sourceleavesarevoid/noerrorbranch. Bool/nativefailureareadmission/safetyonly. HelperscopySession beforeaccessanddo noexternalcalloutorallocation. PrefixretainsSession andCore acrosstherequiredsuffix call; nocatchswallowsMainReentry orundoescompletedstores. Public Main reference remainscallerowned underexistingMainlifetimecontract."
+    },
+    {
+      "subject": "Diagnosticnamespace/modecaller",
+      "result": "PASS",
+      "evidence": "Existing authoredloaderisrenamedscene_diagnostics::initialize_native_scene; allruntimecallsusethatname. Modecomponentcaller remainsanexplicitconfiguredasset/presentationseam. ActualCoreInitproductionpathnevercallsthediagnosticloader. Diagnosticreadydoesnotproveoriginal225D40/127260/EngineStart."
+    },
+    {
+      "subject": "Testsindependent state expectations",
+      "result": "PASS_SOURCE_INSPECTION_ONLY",
+      "evidence": "NotificationclienttestsexactBSSbirth,registration-onlywrites,fullwordflagstore,73source-derivednoticevectorsincludingbitneighbors/highbits,separateSessions,null/foreignthread/unsupportedidentityrefusalsandpreservationofunrelatednamedfields. Coreclientrequired126420fixturechecksactualSessionregistration/flagandnoticezero, actual14Coremetadata/count1; ittestsforeignCore-beforewrites, normalnamedfailure andrealMaintransfer. Fixturesexplicitlyexclude1B72B0/math/126420platformsuccess."
+    },
+    {
+      "subject": "Forbiddenmodel/scope",
+      "result": "PASS_SCOPED_INSPECTION",
+      "evidence": "Newhelpers/prefixcontainordinarynativeSession/enum/u32/sharedownership. No guestmemory/register/device/queueinterpreter, numericcallbackaddresses, fakeemptyGPUqueue, glFlush/glFinishfallback orresourcequota. Earlieractual1861B0stillendsnamed126F90unbound; queueproofremainsOPEN."
+    }
+  ],
+  "nonblocking_notes": [
+    {
+      "path": "tests/test_retail_first_scene_pipeline.cpp",
+      "line": 289,
+      "note": "Historicalunchangedcommentstillnamescontinue_first_scene_at_225d40. Actualcallsnowusescene_diagnostics::initialize_native_scene andcurrentheaders/docsstatecomponentscope. Commentdoesnotchangeexecutedbehavior orcreateadmission; optionalwordingcleanup only."
+    }
+  ],
+  "test_needs_and_limits": [
+    "Thisreviewran0builds/tests; parentfreshbaseline/focusedchecks/falsifierremainverificationauthority.",
+    "Coreclient126420functionisexplicitfixture anddoesnotexerciseproductionrequiredTUfailureitself; productionstubsourceinspectionconfirmsnamedfailure.",
+    "No newclaimforactualEngineOpen/Start/two-pass126F90/deferred4F/presentation/remaining1861B0/gameplay.",
+    "No allocation-callout/reentryharnessneededfornewleafhelpers: theyallocate0/callout0byinspectedcode; existingCorecalloutguardsremainpreexisting.",
+    "Unchangedresource code andwholemodeimplementationnotre-reviewed; onlynamespacecallerwiringinscope."
+  ],
+  "counts": {
+    "canonical_edits": 0,
+    "builds": 0,
+    "test_runs": 0,
+    "oracle_runs": 0,
+    "model_calls": 0,
+    "source_files_pinned": 17
+  }
+}

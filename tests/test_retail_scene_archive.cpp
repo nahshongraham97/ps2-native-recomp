@@ -99,7 +99,7 @@ bool classify_matrix_1a0240(RetailRendererMatrixValue&,const RetailRendererMatri
 bool invert_nonidentity_matrix_1a07a0(RetailRendererMatrixValue&,const RetailRendererMatrixValue&,RetailRendererMatrixFailure&){std::abort();}
 }
 namespace mka::retail::scene_bootstrap_required {
-RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState&,std::shared_ptr<NativeRetailRendererCore>,StartupFailure&){std::abort();}
+RetailStartupGate continue_first_scene_at_126420(NativeRetailMainState&,std::shared_ptr<NativeRetailRendererCore>,StartupFailure&){std::abort();}
 bool continue_scene_reset_at_125d60(NativeRetailMainState&,StartupFailure&){std::abort();}
 }
 

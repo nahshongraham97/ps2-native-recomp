@@ -1,4 +1,5 @@
 #include "mka/retail_renderer_core.hpp"
+#include "mka/retail_renderer_notifications.hpp"
 #include "mka/retail_renderer_transforms.hpp"
 #include "mka/retail_renderer_matrix.hpp"
 #include "mka/retail_main.hpp"
@@ -120,12 +121,17 @@ std::optional<bool> register_object_extensions_1b72b0(NativeRetailRendererCore& 
 }
 }
 namespace mka::retail::scene_bootstrap_required {
-RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,std::shared_ptr<NativeRetailRendererCore> core,StartupFailure& f){
- ++suffix_calls;RetailRendererCoreFailure cf;const auto rows=core->registered(cf);
+RetailStartupGate continue_first_scene_at_126420(NativeRetailMainState& main,std::shared_ptr<NativeRetailRendererCore> core,StartupFailure& f){
+ ++suffix_calls;
+ RetailGameSessionFailure notification_failure;
+ auto* notifications=main.startup.game_session->game_records_values(notification_failure);
+ check(notifications&&notifications->renderer_notification_registration==RetailRendererNotificationRegistration::scene_poll_225d50&&notifications->renderer_source_flag==1,"real225D40 registration and225DA0 flag precede required126420 fixture");
+ check(notifications->renderer_notice==0,"registration does not run poll callback or invent completion");
+ RetailRendererCoreFailure cf;const auto rows=core->registered(cf);
  check(rows&&rows->size()==14,"all14 actual core metadata registrations precede entire suffix fixture");
  RetailGameSessionFailure gf;RetailCameraWorldFailure wf;const auto camera=main.startup.game_session->render_cameras(gf)->observe(wf);
  check(camera&&camera->count==1,"actual sourcecount1 before CoreInit");
- if(suffix_mode==1){f={StartupError::game_session,"test-only entire225D40 suffix failure"};return RetailStartupGate::native_failure;}
+ if(suffix_mode==1){f={StartupError::game_session,"test-only required126420 suffix failure"};return RetailStartupGate::native_failure;}
  if(suffix_mode==2)reenter_native_retail_main(main,19);
  return RetailStartupGate::ready; // Fixture only;no EngineOpen/Start/game success.
 }
@@ -253,8 +259,15 @@ int main(int argc,char** argv)try{
  check(!ec->construct_registered(native_exception.f)&&native_exception.f.kind==RetailRendererCoreError::after_effect_unknown,"ordinary native exception remains an error-only partial-effect latch");callback_native_exception=false;
  check(!ec->registered(native_exception.f)&&native_exception.f.kind==RetailRendererCoreError::after_effect_unknown&&!ec->destroy_constructed(native_exception.f),"native exception remains blocked rather than being mistaken for legitimate Main transfer");allow_plugin_fixtures=false;
  Fixture moved_content(path);auto removed_root=std::optional<mka::content::NativeContentVolume>(std::move(moved_content.startup.content));removed_root.reset();check(main_binding::initialize_retail_first_scene(moved_content.main,moved_content.sf)==RetailStartupGate::native_failure&&moved_content.sf.kind==StartupError::content&&moved_content.sf.content.kind==mka::content::ContentVolumeError::moved_volume,"connected content failure preserves actual cause after count producer");
+ Fixture rejected_prefix(path);auto rejected_core=rejected_prefix.core();
+ Fixture foreign_prefix(path);auto foreign_core=foreign_prefix.core();
+ RetailGameSessionFailure prefix_failure;auto* prefix_values=rejected_prefix.startup.game_session->game_records_values(prefix_failure);
+ check(prefix_values&&prefix_values->renderer_notification_registration==RetailRendererNotificationRegistration::none&&prefix_values->renderer_source_flag==0,"source BSS notification state before actual prefix");
+ const auto rejected_suffix=suffix_calls;
+ check(scene_bootstrap_required::continue_first_scene_after_core_init(rejected_prefix.main,foreign_core,rejected_prefix.sf)==RetailStartupGate::native_failure&&suffix_calls==rejected_suffix,"foreign Core rejected before notification effects");
+ check(prefix_values->renderer_notification_registration==RetailRendererNotificationRegistration::none&&prefix_values->renderer_source_flag==0,"foreign Core cannot publish actual Session notifications");
  Fixture connected(path);tail_mode=0;suffix_mode=1;const auto before_suffix=suffix_calls;
- check(main_binding::initialize_retail_first_scene(connected.main,connected.sf)==RetailStartupGate::native_failure&&suffix_calls==before_suffix+1,"connected actual count/allocator/CoreInit then whole225D40 error fixture");
+ check(main_binding::initialize_retail_first_scene(connected.main,connected.sf)==RetailStartupGate::native_failure&&suffix_calls==before_suffix+1,"connected actual count/allocator/CoreInit then required126420 error fixture after real notifications");
  check(main_binding::initialize_retail_first_scene(connected.main,connected.sf)==RetailStartupGate::source_refused&&suffix_calls==before_suffix+1,"coreinitialized state survives suffix failure and Main reentry");
  Fixture transfer(path);suffix_mode=2;bool transferred=false;try{main_binding::initialize_retail_first_scene(transfer.main,transfer.sf);}catch(const detail::NativeMainReentry& e){transferred=e.owner==&transfer.main&&e.value==19;}check(transferred,"actual Main transfer propagates after real CoreInit");
  check(main_binding::initialize_retail_first_scene(transfer.main,transfer.sf)==RetailStartupGate::source_refused,"persistent core source state after transfer");suffix_mode=0;
@@ -263,5 +276,5 @@ int main(int argc,char** argv)try{
  auto old_session=initialization.startup.game_session;auto old_heap=initialization.allocator;
  Fixture other(path);check(!NativeRetailRendererCore::for_session(initialization.startup.game_session,other.allocator,initialization.startup.content,initialization.f),"foreign actual Permanent heap refused");
  std::weak_ptr<NativeRetailGameSession> retired=old_session;old_session.reset();initialization.startup.game_record_reset.reset();initialization.startup.game_session.reset();check(retired.expired(),"actual reset companion also released before Session destruction");check(!ic->registered(initialization.f)&&initialization.f.kind==RetailRendererCoreError::owner,"retained registry refuses after Session destruction");
- std::puts("PASS_NATIVE_RENDERER_REGISTRY_ERROR_DOMAIN_SOURCE; otherfactories/1B72B0/225D40 are explicit fixtures;no platform start");return 0;
+ std::puts("PASS_NATIVE_RENDERER_REGISTRY_ERROR_DOMAIN_SOURCE; otherfactories/1B72B0/126420 are explicit fixtures;no platform start");return 0;
 }catch(const std::exception& e){fail_new=false;std::fprintf(stderr,"renderer core: %s\n",e.what());return 1;}

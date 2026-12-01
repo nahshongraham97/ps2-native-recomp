@@ -105,7 +105,7 @@ bool invert_nonidentity_matrix_1a07a0(RetailRendererMatrixValue&, const RetailRe
 } // namespace mka::retail::renderer_required
 
 namespace mka::retail::scene_bootstrap_required {
-RetailStartupGate continue_first_scene_at_225d40(
+RetailStartupGate continue_first_scene_at_126420(
     NativeRetailMainState&,
     std::shared_ptr<NativeRetailRendererCore> c,
     StartupFailure& f) {

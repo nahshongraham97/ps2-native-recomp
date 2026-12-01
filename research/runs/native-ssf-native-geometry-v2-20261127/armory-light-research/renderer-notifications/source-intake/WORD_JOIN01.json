@@ -1,0 +1,140 @@
+{
+  "status": "PASS_ORIGINAL_WORDS_COMPLETE_SELECTED_FUNCTION_RANGES",
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "listings": [
+    {
+      "listing": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00126420.private.json",
+      "sha256": "911ef9a21c29c3d2429e30f60c17b1ed8c7e11ccee1463918ea1213d7fd575e4",
+      "words": 187,
+      "ranges": [
+        {
+          "start": "00126420",
+          "end_exclusive": "0012670c",
+          "bytes": 748,
+          "sha256": "e687ee9dae91f7c8b506b09cefbed92c882d4fb70009942cada4ed504834f4ed"
+        }
+      ],
+      "original_words_private": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00126420.private.words.private.json",
+      "original_words_sha256": "7c096d6ac7147e14c1c18d058df543f368cf6b5f411f66987ebf0c5fe75de56e"
+    },
+    {
+      "listing": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00127260.private.json",
+      "sha256": "bb43d895108700e27ab8741635705464713b77fe9315e2504a37fed66abdb2dd",
+      "words": 65,
+      "ranges": [
+        {
+          "start": "00127260",
+          "end_exclusive": "00127364",
+          "bytes": 260,
+          "sha256": "82a9ac8786ca4190d5bebce665665fbcacb2816edba6508756f4b5afd7477a6e"
+        }
+      ],
+      "original_words_private": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00127260.private.words.private.json",
+      "original_words_sha256": "1aad98ca7faa5833b6c7a80b2a798e0b1c43ee5fc541b8d75e3791d77df86aa2"
+    },
+    {
+      "listing": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00225d40.private.json",
+      "sha256": "7927901432d642bf2f84421bac9a781c3d298b97ad6a268c0017706b51499c54",
+      "words": 5,
+      "ranges": [
+        {
+          "start": "001ad1b0",
+          "end_exclusive": "001ad1b8",
+          "bytes": 8,
+          "sha256": "d88502c877bfe1e498e0766a59b8a3457b6f74c106d876d28f19184e7194cc1a"
+        },
+        {
+          "start": "00225d40",
+          "end_exclusive": "00225d4c",
+          "bytes": 12,
+          "sha256": "91770e920d744d1aa06d1099012ea918c2471e6a8a49655d8f8384fcd7c63542"
+        }
+      ],
+      "original_words_private": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00225d40.private.words.private.json",
+      "original_words_sha256": "d8be41d405d8d598239e13e37689d70ea7f7e6e16574c5ef28d54d684ab90ea9"
+    },
+    {
+      "listing": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00225d90.private.json",
+      "sha256": "76e07a7cde159d713d7469648e3b3de4202e9b151d6806f7ee415071864ddb2e",
+      "words": 2,
+      "ranges": [
+        {
+          "start": "00225d90",
+          "end_exclusive": "00225d98",
+          "bytes": 8,
+          "sha256": "5ce5ad86d452c4d2422bd63e15223d5d6b3dfb77f224a88c1f476e9fb34e359d"
+        }
+      ],
+      "original_words_private": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00225d90.private.words.private.json",
+      "original_words_sha256": "31193e2065f26ecfbec3329d96ddecef877fa56b025a7caf3062ea4bf1abd06d"
+    },
+    {
+      "listing": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00225da0.private.json",
+      "sha256": "e6267a9914d94bf13c80f527a0f1038d61ca62618721f470c2c9224018a967ff",
+      "words": 3,
+      "ranges": [
+        {
+          "start": "00225da0",
+          "end_exclusive": "00225dac",
+          "bytes": 12,
+          "sha256": "7a6a4ea8b3e473358aa6971c0a898957cf9747b50f79f924a4f041c99bbae9b9"
+        }
+      ],
+      "original_words_private": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00225da0.private.words.private.json",
+      "original_words_sha256": "81a61a22865025dae574d5bfc4fe1c51d16aa011597f880c60d3749dcb560707"
+    }
+  ],
+  "listed_words": 262,
+  "birth": [
+    {
+      "address": "0064e0dc",
+      "origin": "PT_LOAD zero-fill tail",
+      "initial_word": "00000000",
+      "file_backed_end": "0064de80",
+      "memory_end": "007c4880"
+    },
+    {
+      "address": "0064e4fc",
+      "origin": "PT_LOAD zero-fill tail",
+      "initial_word": "00000000",
+      "file_backed_end": "0064de80",
+      "memory_end": "007c4880"
+    },
+    {
+      "address": "0064e500",
+      "origin": "PT_LOAD zero-fill tail",
+      "initial_word": "00000000",
+      "file_backed_end": "0064de80",
+      "memory_end": "007c4880"
+    }
+  ],
+  "known_callback_reused": {
+    "name": "actual-known-callback225D50",
+    "start": "00225d50",
+    "end_exclusive": "00225d88",
+    "words": 14,
+    "elf_offset": 1203792,
+    "span_sha256": "58b16ec90cf0b3c9fa4c5f85b32a62898b3a801caddb4bf78d595be2c8c54477",
+    "listing": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\queue-source01\\actual-known-callback225D50.private.objdump.txt",
+      "bytes": 662,
+      "sha256": "89c7b8caaccdfb0b2e581e763237d4c9a63db5123a7325bdc33b8ead99654f6e"
+    },
+    "boundary": "Decoded entry through JR and its delay; Ghidra FUNCTION_NOT_FOUND retained separately"
+  },
+  "callback_policy": "Incoming a0 busy/a1difference unused; LWword64E500==1 thenORI2/store3 thenNOP163CC0; otherwords unchanged. No GPUwait/enginebirth claimed.",
+  "consumer_candidates": {
+    "0064e0dc": [
+      {
+        "pc": "00225da8",
+        "opcode": 43,
+        "word": "af839fec",
+        "candidate_only": true
+      }
+    ]
+  },
+  "limits": "Exactselectedwordjoins including split225D40/1AD1B0; GPscan is candidate-only over RWX bytes, no wholeprogram absence claim. Native queue/EngineOpen/Start/gameplugin126420 remains required."
+}

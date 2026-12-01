@@ -1,0 +1,33 @@
+{
+  "name": "test_phase5_index_transform-corpus-inapplicable",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_phase5_index_transform.exe",
+    "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 1,
+  "inherited_binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_phase5_index_transform.exe",
+    "bytes": 97886208,
+    "sha256": "c688d2bd8249f12b05ba4c062be0304408127c4d4527b94c4d010cfe4e61c0ed"
+  },
+  "exit_code": 1,
+  "seconds": 10.30254160000186,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_phase5_index_transform.exe",
+    "bytes": 97886208,
+    "sha256": "6e2bbc2bbc29cbda0bcba60b3f41be807379114690c6b31d2906f8879fdc1fa3"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\test_phase5_index_transform-corpus-inapplicable.stdout.log",
+    "bytes": 8319,
+    "sha256": "2f1eed6b667da739bfab898220037b03f075fae63875035238c6b6417d5c9bcf"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\test_phase5_index_transform-corpus-inapplicable.stderr.log",
+    "bytes": 139,
+    "sha256": "730ee0d6299b753accded40a5330d64bc6782653e8d754e884d8cc765bab2230"
+  },
+  "status": "PASS"
+}

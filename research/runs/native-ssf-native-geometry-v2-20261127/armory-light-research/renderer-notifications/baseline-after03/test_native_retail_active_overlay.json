@@ -1,0 +1,33 @@
+{
+  "name": "test_native_retail_active_overlay",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_active_overlay.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\actual-overlay"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "inherited_binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_retail_active_overlay.exe",
+    "bytes": 1622016,
+    "sha256": "8e71abbe16d816415ae545d1783e15dbea94e958fff5b1d0384c55d16a63f97d"
+  },
+  "exit_code": 0,
+  "seconds": 0.04378390000783838,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_active_overlay.exe",
+    "bytes": 1622016,
+    "sha256": "4b277a3cfc2e97eb87fd9d4881746cd6956e73522f0cd2b1e42c857d925ba073"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\test_native_retail_active_overlay.stdout.log",
+    "bytes": 36,
+    "sha256": "6151d22c909555dbc77a8f1ec883cbb464e0f56ad070877d79b5f9544e7402ad"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\test_native_retail_active_overlay.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status": "PASS"
+}

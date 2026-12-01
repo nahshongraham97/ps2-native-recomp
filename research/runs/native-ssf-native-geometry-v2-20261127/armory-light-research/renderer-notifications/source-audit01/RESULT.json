@@ -1,0 +1,50 @@
+{
+  "status": "PASS_SCOPED_TYPED_NOTIFICATION_PREFIX_SOURCE_OBJECT_AUDIT",
+  "source_sha256": {
+    "runtime/include/mka/retail_renderer_notifications.hpp": "df75e681c3dcda265ddbbe5457e77e53c7b20fdcd10c54de7234e0a041cabf4d",
+    "runtime/src/native/retail_renderer_notifications.cpp": "c7f78a6b2ccbc5454caf1fa6a4b1ee7d5cd5fa845319b4f363bb1a966be0dff6",
+    "runtime/src/native/retail_first_scene_notifications.cpp": "009b2e824944d15f8388cd35f8b9188983a275c19a46392669434a530fe1b81f",
+    "runtime/src/native/retail_first_scene_game_plugins_required.cpp": "72555a686d0523f0e55f8da1f036425b18fad87efe1e62fbdb99a4b6471f358f"
+  },
+  "forbidden_matches": [],
+  "objects": [
+    {
+      "source": "runtime/src/native/retail_renderer_notifications.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_notifications.cpp.obj",
+        "sha256": "e89b7957e795f716cdfc444b5a57f7f3d51487e648bc8988f0987d24c96ee400"
+      },
+      "undefined_log": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-audit01\\retail_renderer_notifications.undefined.log",
+        "sha256": "99f9d717c4218adc7a475ce6db49f84328865757c566966149f1e4e83a940339"
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_first_scene_notifications.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_first_scene_notifications.cpp.obj",
+        "sha256": "0c34417903ac874879a5f14bdb7c73b4b7076bdd78e6ec0da26aab4b8094c172"
+      },
+      "undefined_log": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-audit01\\retail_first_scene_notifications.undefined.log",
+        "sha256": "76d166bc648f1fffe0a5f208be7e9db7812a24beb291e7410ec2647cec68509d"
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_first_scene_game_plugins_required.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_first_scene_game_plugins_required.cpp.obj",
+        "sha256": "c4ee5a9004e3b3a5879f5926e70de83f3421ba5cf421596b452dd68770c63bcb"
+      },
+      "undefined_log": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-audit01\\retail_first_scene_game_plugins_required.undefined.log",
+        "sha256": "50f63664ca439119e791fd290e500dd99f9ff222412faa0824fe15fa4e43c648"
+      }
+    }
+  ],
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "scope": "Only new typed Session registration/notification and required126420 prefix. Native game boot still refuses; no accepted gameplay or whole-program equivalence claim.",
+  "guest_address_layouts": 0,
+  "oracle_runs": 0,
+  "ledger_delta": 0
+}

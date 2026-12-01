@@ -1,0 +1,63 @@
+{
+  "status": "PASS_NATIVE_RENDERER_NOTIFICATION_PREFIX_CLOSEOUT",
+  "baseline_targets": 59,
+  "baseline_variants": 65,
+  "component_clients": 29,
+  "notification_vectors": 73,
+  "notification_checks": 254,
+  "new_source_plants": 9,
+  "retained_auxiliary_source_plants": 20,
+  "private_positives": 2,
+  "checks": [
+    {
+      "name": "cpu-raster",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\final-gates01\\cpu-raster.log",
+        "bytes": 82,
+        "sha256": "ca3945d599dfb5f1f750d1e3f1922c448ea189a48af1651197b49912376ffe0c"
+      }
+    },
+    {
+      "name": "acceptance-open",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\final-gates01\\acceptance-open.log",
+        "bytes": 76,
+        "sha256": "e5c7ecbb7df9f75cf4d6cf629f36512daafc42a77bd1fab84bd6f66fec7bf457"
+      }
+    },
+    {
+      "name": "sync",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\final-gates01\\sync.log",
+        "bytes": 80,
+        "sha256": "0cf2a0eabb215ab426d8f85738777abb799c70c9f31b9e3f640e2725c06f7f37"
+      }
+    }
+  ],
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "ledger_delta": 0,
+  "protected": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\final-gates01\\PROTECTION.json",
+    "bytes": 350,
+    "sha256": "b3043f0c02faa6d28d997c76fc8b0a86359da4506045158e9f18b4146becb591"
+  },
+  "untracked_tool_status": "UNTRACKED_PRESERVED",
+  "connected_headless_frontier": "REQUIRED126420_BEFORE1861B0",
+  "direct_reset_component_frontier": "REQUIRED126F90",
+  "game_frames": 0,
+  "movie_frames": 0,
+  "audio": "NONE",
+  "oracle_runs": 0,
+  "whole_game_acceptance": "OPEN",
+  "free_bytes": 810237210624
+}

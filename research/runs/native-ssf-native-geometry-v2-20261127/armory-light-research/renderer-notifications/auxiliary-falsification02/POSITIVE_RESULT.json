@@ -1,0 +1,38 @@
+{
+  "status": "PASS_ONE_FOCUSED_AUXILIARY_TEXTURE_CLIENT",
+  "positive_count": 1,
+  "clients": [
+    {
+      "family": "auxiliary_texture",
+      "target": "test_native_retail_auxiliary_texture",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_auxiliary_texture.exe",
+        "sha256": "7427710b8b9419dd7b00d4e2952fc0995f86e8bdee2971de50775112287e3cf4",
+        "bytes": 4246528
+      },
+      "run": {
+        "argv": [
+          "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_auxiliary_texture.exe",
+          "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01",
+          "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\aux-reference01\\REFERENCE_AUX_ROWS.private.tsv"
+        ],
+        "cwd": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-falsification02\\cwd",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.12162140000145882,
+        "stdout": {
+          "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-falsification02\\positive_auxiliary_texture.stdout.log",
+          "sha256": "ffaf04cb0d1897ee38adc24a10417b8fc47c09c1c268d689f0b476a5475a8ab3",
+          "bytes": 219
+        },
+        "stderr": {
+          "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-falsification02\\positive_auxiliary_texture.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "stdout_verbatim": "NATIVE_AUXILIARY_TEXTURE_READY\nPASS_NATIVE_AUXILIARY_TEXTURE 57234 checks; 24 live/72 null-cache0 original-AOT projected rows; 3 allocation cuts; actual resource prefix stops126F90; no GPU/fullcallee/physicalEE claim\n"
+    }
+  ],
+  "source_changes": []
+}

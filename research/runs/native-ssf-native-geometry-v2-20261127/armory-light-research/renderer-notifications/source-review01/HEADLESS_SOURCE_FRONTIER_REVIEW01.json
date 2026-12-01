@@ -1,0 +1,178 @@
+{
+  "schema": "MKA_HEADLESS_SOURCE_FRONTIER_INDEPENDENT_REVIEW_V1",
+  "status": "PASS_BOUNDED_SOURCE_AND_ASSERTION_REVIEW_NOT_EXECUTED",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\review_addendum_headless01.py",
+    "bytes": 8392,
+    "sha256": "17b9c8f80ff64fb92b3290ea579f5422e26c9b64995e52aff0876fa22357e9a9"
+  },
+  "test": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_native_headless_entry_run.cpp",
+    "bytes": 13334,
+    "sha256": "9a01c6dce7e33eb6c0d9ae2155a021579559b48ee4ce094214d6d215ada1cfff"
+  },
+  "native_main": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_main.cpp",
+    "bytes": 10121,
+    "sha256": "9deb13caaa640e4b0dc45a8f85918f78ad4edb0b6729fb318ae5b7e0fc34d399"
+  },
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "bytes": 5562792,
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "rejoined_source_bodies": [
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\ins_00122740.json",
+        "bytes": 29005,
+        "sha256": "6c37a5261737465fd0d2b41d164d46b7c44c836f858be8e000312fb7d2475116"
+      },
+      "entry": "00122740",
+      "end_exclusive": "00122ac8",
+      "words": 226,
+      "original_body_sha256": "1cc3e79adca3782abf2aa4f1745cf8d601281d8fcec2ceb576d825977046ad44"
+    },
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00127260.private.json",
+        "bytes": 5639,
+        "sha256": "bb43d895108700e27ab8741635705464713b77fe9315e2504a37fed66abdb2dd"
+      },
+      "entry": "00127260",
+      "end_exclusive": "00127364",
+      "words": 65,
+      "original_body_sha256": "82a9ac8786ca4190d5bebce665665fbcacb2816edba6508756f4b5afd7477a6e"
+    },
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\source\\ins_001861b0.private.json",
+        "bytes": 22196,
+        "sha256": "a48cb171bca6f942185d7b7e1dac5fae222a60ca4ff09370514b001211601628"
+      },
+      "entry": "001861b0",
+      "end_exclusive": "00186464",
+      "words": 173,
+      "original_body_sha256": "9f204652ebd337823f7cb167dcb7d609cfe9c17c02c93a999d5c764746a61fd8"
+    }
+  ],
+  "reused_evidence": [
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\wall-visibility01\\next-clock01\\WORD_JOIN_RECEIPT.json",
+      "bytes": 32536,
+      "sha256": "2478ce6c4bcaa922cdc4a52b5c3a2510ac3ef98a1c5f34cae1059c87493aecd3"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-reference01\\REFERENCE_RECEIPT.json",
+      "bytes": 6775,
+      "sha256": "4bbacec5565c996bf50c7c3102b8c4674d69a1c025257ca9d2c7beda56d0a172"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\source-review\\SCENE_RESET_SOURCE_REVIEW01.json",
+      "bytes": 11727,
+      "sha256": "56dafb09b5f4a1a033d12781c40a39e6945573eb1da8bd663a413cb5b9608d07"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\SOURCE_CONTRACT01.json",
+      "bytes": 15807,
+      "sha256": "6c8f2a0320ef9c26526e8f2bb75186084c72f854cfaa0ef86b51e8c2302c429f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\GAMEWORD_64E0DC_REVIEW01.json",
+      "bytes": 2717,
+      "sha256": "2fc9d6dbdc968d4afc14a8d5a42025870f98a6f9e6c55c6991ac4f4cb1b2ae43"
+    }
+  ],
+  "original_order": {
+    "first_scene": "JAL127260@122938;12293CNOPdelay.",
+    "source_return": "BNEV0,0@122940 to122950 withNOPdelay; zero goes122948branchreturn122AB8 withV0=0delay12294C.",
+    "later_reset": "JAL1861B0@122950 onlyon127260success;122954NOPdelay. Later task/gameframe loop1229C4isnotreachedbythecurrentnative126420requiredstop.",
+    "source_first_scene_prefix": "127264LI1;12726CJAL220900 delay127270SW1->64DEFC(count). AfterCoreInit1A6DD0success:127294registration225D40,12729Cflag225DA0,1272A4required126420. No proved225D50polldispatch beforethatrequirededge.",
+    "later_reset_effects": "Actual1861B0 setsphase64E2A0=1 at1861C0 in122AD0calldelay;181A30detachthen125D60zeroesfog;laterclears64E290/auxgatebefore21F9C0;126F90later. Noneisreachedbycurrentnative126420stop."
+  },
+  "birth": {
+    "fog_address": "0059b560",
+    "fog_bytes": 16,
+    "fog_original_sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4",
+    "four_words": [
+      "3f800000",
+      "3f800000",
+      "3f800000",
+      "3f800000"
+    ],
+    "zero_fill": [
+      {
+        "address": "0064deb8",
+        "role": "fog_enable",
+        "initial_word": "00000000",
+        "authority": "OriginalELFPT_LOADzero-fill atfreshprocessbirthonly"
+      },
+      {
+        "address": "0064e2a0",
+        "role": "later_reset_phase",
+        "initial_word": "00000000",
+        "authority": "OriginalELFPT_LOADzero-fill atfreshprocessbirthonly"
+      },
+      {
+        "address": "0064e290",
+        "role": "later_reset_word",
+        "initial_word": "00000000",
+        "authority": "OriginalELFPT_LOADzero-fill atfreshprocessbirthonly"
+      },
+      {
+        "address": "0064e500",
+        "role": "notice",
+        "initial_word": "00000000",
+        "authority": "OriginalELFPT_LOADzero-fill atfreshprocessbirthonly"
+      },
+      {
+        "address": "0064e4fc",
+        "role": "registration",
+        "initial_word": "00000000",
+        "authority": "OriginalELFPT_LOADzero-fill atfreshprocessbirthonly"
+      },
+      {
+        "address": "0064e0dc",
+        "role": "source_gameword",
+        "initial_word": "00000000",
+        "authority": "OriginalELFPT_LOADzero-fill atfreshprocessbirthonly"
+      },
+      {
+        "address": "0064e860",
+        "role": "auxiliary_gate",
+        "initial_word": "00000000",
+        "authority": "OriginalELFPT_LOADzero-fill atfreshprocessbirthonly"
+      },
+      {
+        "address": "0064e864",
+        "role": "auxiliary_texture",
+        "initial_word": "00000000",
+        "authority": "OriginalELFPT_LOADzero-fill atfreshprocessbirthonly"
+      },
+      {
+        "address": "0064e868",
+        "role": "auxiliary_rasteralias",
+        "initial_word": "00000000",
+        "authority": "OriginalELFPT_LOADzero-fill atfreshprocessbirthonly"
+      }
+    ]
+  },
+  "assertion_assessment": [
+    "Expectednamed126420failure replacesearlier126F90frontierbecauseearlierproductionCoreprefixisnowhonest. Unknown126420doesnotbecomesourcefalse/success; native_failureisrequiredunboundservice.",
+    "Registrationknownidentity/flag1/notice0/count1 followactualboundprefix; polling/EngineStart/completion arenotfabricated.",
+    "Fogfour1.0/enable0 andphase0 areindependentoriginalbirthgoldens; expectingoldresetclears/phase1 wouldcontradictthejoinedMaincallorder.",
+    "Auxiliaryownerisobserveddirectly; bornnullaliases/gate0dontclaimlivealiascleanup orcomplete21F9C0execution.",
+    "ExactsingleID0/frame0placeholder pluszeroMovieGPUtelemetry assertthisnativebootfrontieronly. No completedgame/movie/frame orfull1861B0equivalenceclaim."
+  ],
+  "limitations": [
+    "Read-onlyreview:0builds/tests/oracle/originalexecution. Parentfreshretrymustverifyactualoutcome.",
+    "Existingheadlessfixtureusesdisposableauthoredcontent; thisreviewdoesnotauthenticatealloriginalbootresourcesorprovewholeoriginalMaincalleenoninterference.",
+    "Thebirthdataandselectedcallorderareexactsourceproof; untouchedstateaftertheearlieralreadyadmittednativeprefixistheboundedcomponentexpectation, notanoriginalruntimecapture/aliasclosure.",
+    "No neednew12E4E0bodytracing: selectedMainbranchpreventsentrytothegame/taskloop; itslatersemanticsremainindependent.",
+    "Originalpriorrunwrongfrontierfailureandearliercompiledeclarationfailurearehistoryretainedbyparent; notrerunoroverwrittenhere."
+  ],
+  "blocking_issues": [],
+  "canonical_edits": 0,
+  "builds": 0,
+  "test_runs": 0
+}

@@ -753,7 +753,7 @@ void run_armory_lit_gpu(const std::filesystem::path& original,const std::shared_
     }
     check(owner_counts()==baseline_owners,"Armory lit failed load restores actual owner counts");
     StartupFailure sf;
-    check(scene_bootstrap_required::continue_first_scene_at_225d40(*x.main_state,x.renderer,sf)==RetailStartupGate::ready,
+    check(scene_diagnostics::initialize_native_scene(*x.main_state,x.renderer,sf)==RetailStartupGate::ready,
         "Armory lit225D40 loads authentic BACKGROUND base material groups");
     auto& scene=*x.main_state->scene;const auto& geometry=scene.ssf_data->geometry;
     check(geometry.atomic_plugin_words[3]==135&&scene.world->scene_objects().size()==2,
@@ -989,7 +989,7 @@ int main(int argc, char** argv) try {
         x.main_state->scene->config.ssf_scene = sel;
 
         StartupFailure sf;
-        auto gate = scene_bootstrap_required::continue_first_scene_at_225d40(*x.main_state, x.renderer, sf);
+        auto gate = scene_diagnostics::initialize_native_scene(*x.main_state, x.renderer, sf);
         if (gate != RetailStartupGate::ready) {
             std::fprintf(stderr, "Armory 225D40 failed: %s\n", sf.operation ? sf.operation : "(null)");
         }
@@ -1085,7 +1085,7 @@ int main(int argc, char** argv) try {
         x.main_state->scene->config.ssf_scene = sel;
 
         StartupFailure sf;
-        auto gate = scene_bootstrap_required::continue_first_scene_at_225d40(*x.main_state, x.renderer, sf);
+        auto gate = scene_diagnostics::initialize_native_scene(*x.main_state, x.renderer, sf);
         if (gate != RetailStartupGate::ready) {
             std::fprintf(stderr, "Armory multi-atomic 225D40 failed: %s\n", sf.operation ? sf.operation : "(null)");
         }
@@ -1278,7 +1278,7 @@ int main(int argc, char** argv) try {
         armory.render_policy=RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8;
         config.ssf_scene=armory;
         StartupFailure sf;
-        check(scene_bootstrap_required::continue_first_scene_at_225d40(*x.main_state,x.renderer,sf)==RetailStartupGate::ready,
+        check(scene_diagnostics::initialize_native_scene(*x.main_state,x.renderer,sf)==RetailStartupGate::ready,
               "combined225D40 loaded Armory into Main scene");
         auto& scene=*x.main_state->scene;
         check(scene.scene_loaded&&scene.ssf_data&&scene.world,"combined Main owns actual Armory world");

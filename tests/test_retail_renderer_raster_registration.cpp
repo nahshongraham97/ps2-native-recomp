@@ -68,7 +68,7 @@ bool invert_nonidentity_matrix_1a07a0(RetailRendererMatrixValue&,const RetailRen
 // NO object-extension registration/cleanup fixtures: both are production.
 }
 namespace mka::retail::scene_bootstrap_required {
-RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState&,
+RetailStartupGate continue_first_scene_at_126420(NativeRetailMainState&,
  std::shared_ptr<NativeRetailRendererCore> core,StartupFailure& f){
  ++suffix_calls;RetailRendererCoreFailure cf;auto definition=core->raster_extension(cf);
  check(bool(definition),"actual CoreInit publishes real metadata before still-required suffix");

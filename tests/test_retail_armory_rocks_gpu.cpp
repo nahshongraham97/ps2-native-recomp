@@ -98,7 +98,7 @@ EffectsResult run(const std::filesystem::path& root,const std::shared_ptr<Native
  selection.texture_resource_indices={66,67,68,69,70};selection.render_policy=RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8;
  selection.native_topology=RetailSsfNativeTopologyProfile::armory_background_single_dual_copy;
  config.ssf_scene=selection;StartupFailure sf;
- const auto loaded=scene_bootstrap_required::continue_first_scene_at_225d40(*x.main,x.core,sf);
+ const auto loaded=scene_diagnostics::initialize_native_scene(*x.main,x.core,sf);
  if(loaded!=RetailStartupGate::ready)std::fprintf(stderr,"effects Background load refusal: %s\n",sf.operation);
  check(loaded==RetailStartupGate::ready,"effects225D40 authentic Background103/104 native shared graph");
  auto& scene=*x.main->scene;

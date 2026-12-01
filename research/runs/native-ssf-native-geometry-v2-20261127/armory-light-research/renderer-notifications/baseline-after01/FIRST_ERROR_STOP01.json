@@ -1,0 +1,50 @@
+{
+  "schema": "mkar.native-build.first-error-stop.v1",
+  "reason": "First compile failure at retail_first_scene_game_plugins_required.cpp:8 undeclared record_placeholder_hit",
+  "owned_build_processes": [
+    {
+      "ProcessId": 4020,
+      "ParentProcessId": 6156,
+      "Name": "ninja.exe"
+    },
+    {
+      "ProcessId": 36876,
+      "ParentProcessId": 4020,
+      "Name": "conhost.exe"
+    },
+    {
+      "ProcessId": 37768,
+      "ParentProcessId": 4020,
+      "Name": "cmd.exe"
+    },
+    {
+      "ProcessId": 16928,
+      "ParentProcessId": 4020,
+      "Name": "clang++.exe"
+    },
+    {
+      "ProcessId": 37328,
+      "ParentProcessId": 4020,
+      "Name": "clang++.exe"
+    },
+    {
+      "ProcessId": 27352,
+      "ParentProcessId": 37768,
+      "Name": "python.exe"
+    },
+    {
+      "ProcessId": 36676,
+      "ParentProcessId": 16928,
+      "Name": "clang-23.exe"
+    },
+    {
+      "ProcessId": 31884,
+      "ParentProcessId": 37328,
+      "Name": "clang-23.exe"
+    }
+  ],
+  "canonical_edits": 0,
+  "tests_run": 0,
+  "new_focused_client_run": false,
+  "utc": "2026-12-01T09:14:28.4870511Z"
+}

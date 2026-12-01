@@ -1,0 +1,33 @@
+{
+  "name": "test_native_retail_reset_sound",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_reset_sound.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\f439fe5\\fixture"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\cwd",
+  "expected_exit": 0,
+  "inherited_binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_retail_reset_sound.exe",
+    "bytes": 3297792,
+    "sha256": "818b020b0268b5ff6ccc10b75b551afc10cd284bed9906b54a4fc57ee3c27427"
+  },
+  "exit_code": 0,
+  "seconds": 0.11316439999791328,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_reset_sound.exe",
+    "bytes": 3297792,
+    "sha256": "3ccf064997ea3ca350b10308f7625e506314ecbaadcd31bad23441e8a7c54ea1"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\test_native_retail_reset_sound.stdout.log",
+    "bytes": 144,
+    "sha256": "1a36832a93a7b89bc117a34ab53cc3144e8e779a5ebbda6e3cf28ded6348c0a2"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\test_native_retail_reset_sound.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status": "PASS"
+}

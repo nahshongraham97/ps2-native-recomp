@@ -1,0 +1,49 @@
+{
+  "status": "RECORDED_INTENTIONAL_AFTER_CHANGE_SOURCE_DELTA",
+  "paths": [
+    "cmake/native_game.cmake",
+    "runtime/include/mka/retail_game_records_values.hpp",
+    "runtime/include/mka/retail_renderer_notifications.hpp",
+    "runtime/include/mka/retail_scene_bootstrap_required.hpp",
+    "runtime/src/native/retail_first_scene_continuations.cpp",
+    "runtime/src/native/retail_first_scene_core.cpp",
+    "runtime/src/native/retail_first_scene_game_plugins_required.cpp",
+    "runtime/src/native/retail_first_scene_notifications.cpp",
+    "runtime/src/native/retail_mode_scene.cpp",
+    "runtime/src/native/retail_renderer_notifications.cpp",
+    "tests/test_retail_armory_rocks_gpu.cpp",
+    "tests/test_retail_auxiliary_texture.cpp",
+    "tests/test_retail_first_scene_pipeline.cpp",
+    "tests/test_retail_light_producers_gpu.cpp",
+    "tests/test_retail_renderer_cameras.cpp",
+    "tests/test_retail_renderer_core.cpp",
+    "tests/test_retail_renderer_frames.cpp",
+    "tests/test_retail_renderer_geometry.cpp",
+    "tests/test_retail_renderer_images.cpp",
+    "tests/test_retail_renderer_materials.cpp",
+    "tests/test_retail_renderer_notifications.cpp",
+    "tests/test_retail_renderer_raster_registration.cpp",
+    "tests/test_retail_renderer_rasters.cpp",
+    "tests/test_retail_renderer_streams.cpp",
+    "tests/test_retail_renderer_texture_dictionaries.cpp",
+    "tests/test_retail_renderer_textures.cpp",
+    "tests/test_retail_renderer_world.cpp",
+    "tests/test_retail_scene_archive.cpp",
+    "tests/test_retail_scene_light_owners.cpp",
+    "tests/test_retail_ssf_native_geometry.cpp",
+    "tests/test_retail_ssf_scene.cpp",
+    "tools/research/run_check.py",
+    "tools/research/verify_native_first_scene_pipeline.py",
+    "tools/research/verify_native_renderer_notifications.py"
+  ],
+  "before_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\SOURCES_BEFORE.json",
+    "bytes": 130736,
+    "sha256": "ecbc742cd17f76641d8c14603e6616240bd1b1a0414588b940fac429e1761d54"
+  },
+  "frozen_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after01\\SOURCES_BEFORE.json",
+    "bytes": 131501,
+    "sha256": "6b8ce75112a55d428b7d5ec3f7287f9bfe0aed6cca0b2af44e91838d2e502e6d"
+  }
+}

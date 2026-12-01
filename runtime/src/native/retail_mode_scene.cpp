@@ -82,7 +82,7 @@ bool NativeRetailModeSceneRoutes::dispatch(NativeRetailMainState& main,StartupFa
         auto candidate=std::make_shared<NativeRetailSceneOwners>();
         candidate->config=plan.scene;
         main.scene=std::move(candidate);
-        if(scene_bootstrap_required::continue_first_scene_at_225d40(main,core_,f)!=RetailStartupGate::ready){
+        if(scene_diagnostics::initialize_native_scene(main,core_,f)!=RetailStartupGate::ready){
             StartupFailure cleanup;
             (void)scene_bootstrap_required::continue_scene_reset_at_125d60(main,cleanup);
             return false;

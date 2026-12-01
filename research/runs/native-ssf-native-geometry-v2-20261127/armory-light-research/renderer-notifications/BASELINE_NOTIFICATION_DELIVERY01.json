@@ -1,0 +1,103 @@
+{
+  "schema": "mkar.queue-notifications.baseline-and-focus.delivery.v1",
+  "utc": "2026-12-01T09:24:02.643049+00:00",
+  "status": "PASS_BOUNDED_BASELINE_AND_FOCUSED_COMPONENT",
+  "baseline_before": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\RESULT.json",
+    "bytes": 88890,
+    "sha256": "3a2cf70546f31014f3260b558de70816cab47b9b8604f9b5e8ba9fb830ded279"
+  },
+  "baseline_after": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\RESULT.json",
+    "bytes": 112460,
+    "sha256": "9a0388b40ececd3c2a27ea1879fa16215ae38c9bb93eae68e5a228b98de1b25d"
+  },
+  "baseline_targets": 59,
+  "baseline_variants_passed": 65,
+  "baseline_source_changes": [],
+  "baseline_current_headless": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\test_native_headless_entry_run.stdout.log",
+    "bytes": 1135,
+    "sha256": "4b4a26230678506431f51cd38109c3befd891a168577d4246ecb9be79a5cb6b4"
+  },
+  "focused": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-focused01\\RESULT.json",
+    "bytes": 3743,
+    "sha256": "994a37f3c811370910ae4cf6a9f3fc824745377ae932b5c0edc30a947a7daaf0"
+  },
+  "focused_stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-focused01\\RUN.stdout.log",
+    "bytes": 151,
+    "sha256": "5d8f40dd12ad15dec17c3fe0bd612fab5d54c01069564f3a322d45ce90f05cdf"
+  },
+  "focused_binary": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_renderer_notifications.exe",
+    "bytes": 1068544,
+    "sha256": "72af3d0f118f10ca67557e0d0303fc69935282c535d662abcee9dd2aad39d59b"
+  },
+  "focused_checks": 254,
+  "focused_constructed_vectors": 73,
+  "focused_run_flags": [],
+  "copy_provenance": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\BUILD_COPY_PROVENANCE01.json",
+    "bytes": 1310,
+    "sha256": "3f088a7ad116fd0ff22aa1d1bd22ed2d4ad4b17d0d787a8e9d0a2f3fe2e2957b"
+  },
+  "configure": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\CONFIGURE_PRIVATE01.json",
+    "bytes": 2587,
+    "sha256": "d8f24f1c80a8932f056ba2ae6296fecfad9dc603f91e6394fe34aac6e4d5d8a2"
+  },
+  "retained_Q_final": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\RETAINED_Q_FINAL01.json",
+    "bytes": 200999,
+    "sha256": "e438abbaa576952f3ff6109cb8eb4d4ed468e7017930e42a82053f65085144ad"
+  },
+  "retained_Q_build_unchanged": true,
+  "retained_Q_files": 1029,
+  "failed_attempts": [
+    {
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after01\\RESULT.json",
+        "bytes": 30883,
+        "sha256": "3282c1df54677b8c014603ebb00ee8bd55b3e09cd52312d4e5f9d8255f4b33f2"
+      },
+      "build_error": "undeclared record_placeholder_hit; owned build stopped,0variants executed"
+    },
+    {
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\RESULT.json",
+        "bytes": 97192,
+        "sha256": "ecdf39d53c56f8ff2612cc2f02bf7096f96b47dfb624f35889b8f075e830b9f2"
+      },
+      "variants_executed": 52,
+      "variants_passed": 51,
+      "remaining_unrun": 13,
+      "error": "old126F90 headless expectation contradicted actual earlier126420 source boundary"
+    }
+  ],
+  "retry_admissions": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\AFTER02_RETRY_ADMISSION01.json",
+      "bytes": 1716,
+      "sha256": "ebc53f7e52aa90e160586a711c5ea10c6f6fdf58003efdac04a124be4f823694"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\AFTER03_RETRY_ADMISSION01.json",
+      "bytes": 2033,
+      "sha256": "41c00273e7f848a3da3864da13caa2f61b95029f8184d2b0b510955fbe47f122"
+    }
+  ],
+  "fresh_build_scope": "Incremental private copy of Q objects, followed by actual Ninja recipes/verbose builds. First failed attempt left partial private objects reused by authorized retries. No fresh-all-object claim.",
+  "new_focused_count_separate_from_59_65": true,
+  "falsifier_executed_by_coordinator": false,
+  "canonical_edits_by_coordinator": 0,
+  "live_oracle_runs": 0,
+  "local_model_advisory": "Previously closed unresolved duplicate-read cancellation; no repeat inference/settings changes during baseline work",
+  "all_owned_build_test_processes_ended": true,
+  "limits": [
+    "Notification client proves pure Session helper behaviors, not GPU completion or full126F90/deferred-effect ownership.",
+    "Current complete-entry observation stops at required126420 with registration/flag/count prefix; later1861B0reset not reached.",
+    "No gameplay/whole-game/native credit/physical EE parity claimed."
+  ]
+}

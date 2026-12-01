@@ -1,0 +1,153 @@
+{
+  "schema": "MKA_NATIVE_QUEUE_SOURCE_CONTRACT_V1",
+  "status": "BOUNDED_SOURCE_PROOF_AND_NATIVE_PROPOSAL_NO_IMPLEMENTATION",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\WORD_JOIN_RECEIPT01.json",
+    "bytes": 77164,
+    "sha256": "c9b6e8379179c8f30cd440beb951b31c54d78ea8486be6795e2bb43088a0815d"
+  },
+  "source_authority": {
+    "elf": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+      "bytes": 5562792,
+      "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+    },
+    "gp": "006540f0",
+    "all_selected_delay_words_joined": true
+  },
+  "scope": {
+    "original_execution": 0,
+    "oracle_runs": 0,
+    "compiles": 0,
+    "canonical_changes": 0,
+    "ownership_credit_change": 0
+  },
+  "production_entry": {
+    "caller": "1861E0 calls126F90 after real125D60 fog reset/rawclears/21F9C0 and before19D8D0; whole1861B0/reset suffix not admitted.",
+    "completion": "126F90 invokes1AD520 twice; sourcevoid, no return/error branch. First pass waits old work then publishes current work; second pass covers that newly published work. Not two display swaps.",
+    "current_native": "Current actual after-fog continuation reaches named126F90 unbound stop. Diagnostic125D60 cleanup is separate and cannot substitute."
+  },
+  "registration_and_birth": {
+    "ordering": "Full reused127260 body: after successfulCoreInit1A6DD0, actual225D40@127294,225DA0@12729C,126420@1272A4 precedeEngineOpen1A6C30@1272BC andEngineStart1A6B30@1272FC. These are real source operations, not the historically named native diagnostic225D40 scene builder.",
+    "callback": {
+      "producer": "225D40 split body[1AD1B0,1AD1B8)+[225D40,225D4C); tailjumpdelay setsA0=225D50, JRsetterdelay storesA0->64E4FC.",
+      "known_behavior": "225D50 only changes native-equivalent controlword1->3, then calls163CC0(5FE800), whose original body isJR/NOP. Incomingbusy and sourcecapacitydifference ignored; callback result ignored by1AD520. Other registration identities stayunbound.",
+      "birth": "64E4FC/64E500 originalPT_LOADzero-fill at processbirth.1AED80 doesnotclear either, so preceding actual225D40 registration survives queuebirth.1AF010 later clears64E4FC, not64E500.",
+      "separation": "225DA0 sets64E0DC=1; not queue allocation/handlerbirth.126420 semantics are outside this queue proof and must not be skipped in the real127260 prefix."
+    },
+    "engine_dispatch": {
+      "original_device": "Filebacked5A4134=1B9CF0; runtimecopieddevice69F2A0+4 dispatcher called by1A68F0.",
+      "open": "EngineOpen1A6C30 invokesselector0 ->5FD160[0]=1B9EF4 ->JAL1B7370. It is not the queuebirth edge.",
+      "start": "Complete1A6B30 invokesselector2 withdevice69F2A0, out/in/count0. Table5FD160[2]=1B9F0C invokes1B81F0. Joined selectedcallerwindow containsJAL1AED80@1B9BE0, delaySW0->6A3F70. The returnedboolean is tested; false calls1C2DF0 andreturnsfailure.",
+      "start_remaining": "1B81F0 islarge platformsetup; onlyselectedcallwindow joined here. EngineStart subsequently constructsplugins1A3480; failure invokesselector3 rollback; success1A8380,selector0x11,sourceengine_state69F3E0=3. Queuebirth alone is not wholeEngineStart equivalence.",
+      "stop": "Tableindex3=1B9F1C invokes1AF010, not a fake clear.1AF010 calls1AEBA0 drain/detach then releasesownedbacking andclearsinitialized/callback fields. Full1AF010 originalwordproof reused from priorreceipt."
+    },
+    "storage": {
+      "entry": "1AED80 complete[1AED80,1AF004),644B",
+      "allocation": "If64E508==0 allocate64E50C-or-0x100000 plus0x80 through69F3C4; alignpointerto128B. Ifcallerowned64E508 exists reuseit with64E50C. These are platformtransport capacities, not native limits.",
+      "failure": "Allocationfailure returns0. Handlerinstallationfailure frees internallyownedallocation when64E50C==0 andreturns0; source doesnotclear64E508 onthatpath. Nativeproposal must not copydangling-global retry behavior: retain a failedconstruction journal/oneway failedstate andneverclaimsuccessfulbirth.",
+      "initialized_state": "After successful1AEA70, stores64E4F8 alignedprefix,build/backing pointers,zero deferred16bitread/write64E524/520,zero selectedbuildpendingwords andbyte64E554 transfercount/64E550 pendingdisplay/64E530. Buildsoriginal transportprefix andfixedcommands; native must not reconstruct consolepacketmemory.",
+      "fresh_vs_restart": "1AED80 doesNOTwrite64E540 consumer_cursor or64E544 published_end. Theirfreshzero equality comesonlyfromPT_LOADBSS andvalidinitialbirthsequence. Restartrequires completed stop/drain history; never inferliveempty fromfreshBSS ormissingnativeowner.",
+      "source_capacity": "FilebackedLHU64C4C4=0x400 is originaldeferredpointerring capacity only; do not carry1024 into a native fixedresource quota."
+    },
+    "completion_handlers": {
+      "entry": "1AEA70 complete300B",
+      "ordered": "SaveGP64E51C; AddIntcHandler(2,1ACF60,0), AddDmacHandler(1,1ACA60,0), AddDmacHandler(2,1ACA60,0). Storeids64C4C8/CC/D0. Eachlaterfailure removespriorhandlers andsetsremovedidsFFFFFFFF; success stores64E52C=1 andpreviousinterruptenable states64E510/514/518, thenplatformregistersetup.",
+      "birth_constants": "Initialhandlerids allFFFFFFFF in filebackeddata64C4C8/CC/D0, notBSS. Native replacement uses real context/completion ownership, not consoleinterruptIDs/GP/registers."
+    }
+  },
+  "drain_and_teardown": {
+    "entry": "1AEBA0 complete320B;1AECE0 complete152B",
+    "ordered": "FinalizependingCPU/transportbuilder with1AD1C0;1AC980 emits deferredcounts; ifselectedbankbase differsfrombuildcursor call1AD520; busywaituntilbothbyte64E554==0 andbyte64E550==0; onlythencall1AECE0.",
+    "handler_retirement": "1AECE0 restores previouslyenabledinterrupt states whereflagset, clearsflags, removesDMAC2,DMAC1,INTC2, settingidsFFFFFFFF.1AF010 subsequently freesownedstorage/clearsqueueinitialization andcallback. Context/backing mustremainuntilactualeffectscomplete.",
+    "source_wait_error": "Originalbusywaits and1AD520 callbackpoll have no timeout/false status/reentry/contextadmission. Namednative wrongthread/session/context/retired/reentry/aftereffectfailure are explicit safetydivergences andmustretainownership, not fabricatedsourceerrorbehavior."
+  },
+  "resource_counter_42": {
+    "typed_closed_path": "One actual Raster resourcepath is closed. Do not generalizeallremaining1AD8C0 callers toRaster.",
+    "constructor": "Filebackedstandardcallbacktable5A4050 mapsselector4->1B34C0 and5->1B53D0. AUX1B72B0 registersRasterplugin size0x5C atoffset64E650. Selected1B34C0 entrywindow derivespluginpointer; successfultail1B4F84..1B4FA0 storeszero toplugin+0@1B4F90 andplugin+4@1B4F9C. WholelargeRastercreator remainsoutside thisnewwindowproof.",
+    "use": "Complete1C2660 selectedcachedRaster/request0 branch derivesRaster+64E650; underinterruptguard incrementsLW32/SW32plugin+0@1C26F8, then incrementsplugin+4@1C270C. Ifnew+4==1 calls1AD8C0(pluginpointer)@1C2710. Otherbranches/hardwarecachemanager are notnativeadmission.",
+    "batching": "1AD8C0 recordspointer in deferredarray64E528 using16bitwriteindex64E520,wraps atLHU64C4C4; oncollision flusheshalf sourcehistory via1AD1C0.1AC980 resetsread/writeindices, loadsamountfrompointer+4, clears+4 BEFORE posting, emits1AD710(pointer,(chunk<<12)|0x42) withchunk<=FFFF untilpositiveamountcovered.",
+    "consume": "1ACA60 op42 readsLW32*pointer, subtracts1 forzero encodedamount orbits12..27 otherwise, SW32wraps. No clamp. Payloadpointermustremainvaliduntilcompletion.",
+    "destruction": "Full reused1B53D0 rootstorage branch readsplugin+0. Ifpositive, sets64E500=1 in first1AD520 calldelay, calls1AD520 again, stores64E500=0, reloads+0 andloopswhilepositive; onlythenfreesstorage. This is real resource-lifetime effect missedbyflush-only reset.",
+    "native_replacement": "Each actualnativeRasteruse must retain a strong rootresidencylease/resource receipt through issuedGPUwork until actualcompletion; typed completion release replacesliteral guestcounter decrement, not a runtimecommand42decoder. TextureCurrentRaster/rootRasteridentity andsubrasterroot mustremainactual. ExistingCPU-scopedSceneSubmission borrowalone doesnotproveGPUcompletion.",
+    "remaining": "14otherentryxrefsites to1AD8C0 are preserved inrefs_001ad8c0.json but not semanticallyclosed. Callerlist is not a whole-alias census; unsupported actualproducer mustrefuse byname beforepublication."
+  },
+  "deferred_4f": {
+    "consumer": "1ACA60 op4F loadsword+4 callback, JALR1ACEDC withdelayA0=(event!=-1); selectedpump1ACA60(-1) passesfalse. Return0 setsbusybyte1, nonzero clears; advancescursor8. CPUeffects cannot be erasedbyGPUfence.",
+    "producer_status": "UNPROVED. Direct1AD710xrefcallers1AC9F8/1ADA40/1ADA54 emit42/40/41. BoundedexecutableLI4Fscan andqueueAPIregion scan findconsumerbutnoclosedproducer; nofilebackedalignedwordpoints1AD710. Neitherresult proves4F absent or unreachable; runtime/indirect/buildersstillopen.",
+    "identity": "4F payloadcallback differsfromknowncompletionpoll225D50. Do not substitute knownpollcallback/returnignoredsemantics for4F result-bearingcallback.",
+    "native_requirement": "Proveandcompile selectedCPUeffects as typednativeoperations withactualowner/lifetime before admitting theirsourceproducer. Unknownproducer/callback remainsnamedunbound; nogenericguestqueue/CPUcallbackVM andnofakeemptyqueue."
+  },
+  "presentation_40_41": {
+    "producer": "Complete1AD960 buildsdisplaycontrol, sets64E530, emits1AD710(payload,40or41), incrementsbyte64E534 andpumps1ACA60(-1) ifnoinflighttransfer/pendingdisplay.",
+    "actual_caller": "Filebackedstandardcallbacktable5A4050 selector0x14->1B16E0. Complete1B16E0 calls1C2F80, incrementsbuffersequence,1AD960(6A3BB0,priorlowbyte),1BA2C0 andrecordsflags. Lowerhelpers are notnewlyclosed.",
+    "completion": "InstalledINTC2 body1ACF60 clears64E550 onlywhenmatchingdisplayevent/fieldgates, updatesdisplayregisterstate andeitherpumps1ACA60(-1) orstartsnexttransporttransfer. Whole592Bjoined; hardwarefield/registersemantics notportedhere.",
+    "native_requirement": "Real retainedNativeDisplay/presentationwork receipt withcontext/currentthread/completionstate, notjustglFinish forGPUcommands. Source40/41 presentationsequencing remainsnamedrequired unlessselectednativesubmissionpathdirectlyprovidesitsgamevisibleeffects."
+  },
+  "native_proposal": {
+    "minimal_next": "Firstbindactual127260 operations: actual225D40 installs closedSession-ownedknownpollbehavior; preserveactual225DA0/126420/CoreOpen/EngineStart order. Onlysource-backedEngineStart successcanbirtha renderercompletionowner. Existingdiagnostic225D40 cannotdoeitherbyhistoricalname.",
+    "owner": "One typed Session/Core/actualdisplaycontext completionowner; statesunborn,configured,active,closing,drained/retired. Callbackconfig canprecedebirth. Strongcontext/resourceowners survivecallback/waitfailure. Nocallerprovidedemptybool,sourceaddresses,ringcapacity orcommandopcodesinshippingAPI.",
+    "submission": "Actualnativecamera/drawsubmission creates realworkreceipts atcommandissue andretainsrootRaster/Texture/Material/Frames/World resources asrequired; completionreleasesonlyrealcompletedreceipts. Realpresentationreceiptsseparatewhenpresentpathused. MovieGLsync mechanics canbereusedonlyafterremovingMovie-specificVideoFrameadmission assumptions.",
+    "completion": "Typed complete_prior_and_current_from_126f90 must preserve two orderedsourcepasses andatleastone knownpollcallperpass, evenidle. Completeactualpreviouswork, publish/issueactualcurrentwork/effects, completeit, propagateMainreentry andnamedfailures retainingeffectstate. AglFinish/GLsync backend canprovideGPUportionONLY, notautomatic4F/presentation/sourceCoreStart coverage.",
+    "blockers": [
+      "Actual127260 platformopen/start/nativeownerbinding notyetimplemented bythisproof.",
+      "Actualsubmission-ownedGPUresource receipts/completionprovider notinstalled inSession.",
+      "4F producer/semanticCPUeffect contextunproved.",
+      "NonRaster42producersemanticowners notallclosed.",
+      "Selected40/41 NativeDisplay/presentationcompletionservice notbound.",
+      "Broader1B81F0/EngineStart platformsetup effects notadmitted fromselectedbirthwindow.",
+      "After126F90 actual1861B0 stillrequires19D8D0 andremainingorderedreset suffix."
+    ],
+    "correction_to_previous_proposal": "Priorqueue-source01 proposedglFinishasminimalbackend only. Thisreceipt expresslylimitsittotheGPUportion: itcannotbyitselfbindwhole1ACA60/126F90/EngineStart or dischargeunknownCPU/presentationeffects. Previousmatching6exact126F90wrappercellsunchanged; no newmatchingattempt."
+  },
+  "required_tests": [
+    "ActualbirthbeforeCoreStartmustrefuse;realcallbackconfigpersistsacrossbirth;unsupportedregistrationnamesfailure.",
+    "Freshprocessstatevsstop/restartdrainedhistory, no guessedemptyqueue.",
+    "ActualGPUresourceuse survivesCPUsubmissionborrow anddirectRasterdestroy;completiondischargesactualreceipt only.",
+    "Priorandcurrentissuedworkbothcomplete;knownpollinvokedperpassonidleandbusy;callbackword1->3effectpreservedonfailure.",
+    "Ownerthread/currentcontext/Sessionretirement/Mainreentry guardsbeforewrites;retainstrongworkownersandpartialcleanupjournal.",
+    "Pendingpresentation/unsupportedCPUeffectmustnotbesilentlyskipped;sourceunknownstaynamed."
+  ],
+  "limitations": [
+    "Sourceinterpretation only;nooriginalexecution/statecapture/hardwareequivalence/newnativeadmission.",
+    "Whole1B81F0/1B34C0decompilationorientationisnotcompletewordevidence; selectedwindowsareexplicit.",
+    "FreshBSSzeroisnotalivequeueobservation.",
+    "No genericGS/DMAC/guestcallbackqueue emulator orresource-limitsmodelproposed."
+  ],
+  "observed_native_source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_display_service.cpp",
+      "bytes": 26315,
+      "sha256": "bea8e9249d85587d4de0260a65150da871f1779ab9d1d50545e7a2e658dcb3c6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_display_service.hpp",
+      "bytes": 7675,
+      "sha256": "ef93e152f6d61d81627e331cf4f3c26a5fceb22bd50827092b9a7ccf38818b56"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_scene_bootstrap_continuation.cpp",
+      "bytes": 2880,
+      "sha256": "50bd7a753954fe95ceb1013a7cdffdcc13ff53fa0a5b60d78434ea2fda10db01"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+      "bytes": 8565,
+      "sha256": "914ee73b38a2eb28671ab4a263a5e0bc0af2464d279c4ba262c8b9a6fe487958"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_gpu_completion.hpp",
+      "bytes": 6017,
+      "sha256": "1f5fec4cbefdbbbb535e6cf39efd12ec15847327f05ecf9364c5e6651839d1a1"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\movie_gpu_completion.cpp",
+      "bytes": 14755,
+      "sha256": "b8c0dfcce4c7f085e3ffba9a094cb5219741c6d40ebdd0ff072446c389b31a1f"
+    }
+  ],
+  "observed_native_notes": [
+    "swap_buffers currentlyglFlushonly; commentfencewordingdoesnotmakeitcompletion.",
+    "Current actualcontinuation named126F90stopis truthful; noimplementation/sourcecodechangebythisresearch."
+  ]
+}

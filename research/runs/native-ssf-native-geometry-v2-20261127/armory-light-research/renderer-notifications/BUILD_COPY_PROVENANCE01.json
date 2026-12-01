@@ -1,0 +1,27 @@
+{
+  "status": "PASS_PRIVATE_COPY_Q_UNCHANGED",
+  "source": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build",
+  "destination": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build",
+  "source_file_count": 1029,
+  "source_bytes": 914781629,
+  "copy_verified_before_cache_removal": true,
+  "source_snapshot": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\RETAINED_BUILD_AFTER.json",
+    "bytes": 196881,
+    "sha256": "690c850ad535a7fc536f44138a217a0385e7c42a40ab240308006001ae36ae2c"
+  },
+  "copied_prior_cache": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\COPIED_PRIOR_CMAKE_CACHE.txt",
+    "bytes": 20459,
+    "sha256": "af6d7c1d11e3ef00899c8e8ff86c1615e56186a194e8ebcf0dad617fdc120efe"
+  },
+  "only_explicit_removal": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\CMakeCache.txt",
+    "bytes": 20459,
+    "sha256": "af6d7c1d11e3ef00899c8e8ff86c1615e56186a194e8ebcf0dad617fdc120efe"
+  },
+  "seconds": 8.435069099999964,
+  "builds": 0,
+  "fresh_compilation": false,
+  "scope": "Exact retained-object copy; configure/build happen later in R only. Inherited objects are not fresh compilation. No private inputs or binary files copied outside this D build."
+}

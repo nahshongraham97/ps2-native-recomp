@@ -1,0 +1,32 @@
+{
+  "name": "test_native_retail_initial_reset_arcade",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_initial_reset_arcade.exe",
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\f58d2e5\\empty"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\cwd",
+  "expected_exit": 0,
+  "inherited_binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_retail_initial_reset_arcade.exe",
+    "bytes": 3246080,
+    "sha256": "57a5441536c04749ddd45960aa7063f2e1db5b508b3d59130975f282378862a4"
+  },
+  "exit_code": 0,
+  "seconds": 0.08784279999963474,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_native_retail_initial_reset_arcade.exe",
+    "bytes": 3246080,
+    "sha256": "c29a9e16a5b155c1cdb46eff0c4fc8dff4520935bb5b07b40da6530db7904be6"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\test_native_retail_initial_reset_arcade.stdout.log",
+    "bytes": 138,
+    "sha256": "bb06c9ce02fc7c24f027992aa2ca97303ef9047f1becbd8681c341094a58c03f"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\test_native_retail_initial_reset_arcade.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status": "PASS"
+}

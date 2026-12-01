@@ -1,0 +1,160 @@
+[
+  {
+    "name": "notifications-falsification",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\verify_native_renderer_notifications.py",
+      "--build-dir",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build",
+      "--work-dir",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-falsification03",
+      "--compiler",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-falsification-driver02.log",
+    "seconds": 32.962101600001915
+  },
+  {
+    "name": "auxiliary-falsification",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\run_auxiliary_falsification01.py"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-falsification-driver02.log",
+    "seconds": 144.34084910000092
+  },
+  {
+    "name": "auxiliary-independent-recheck",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\independent_falsification_recheck01.py"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\auxiliary-independent-recheck-driver02.log",
+    "seconds": 1.7084978999919258
+  },
+  {
+    "name": "prototype-refresh",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\refresh_prototypes02.py"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\prototype-refresh-driver02.log",
+    "seconds": 0.8375204000039957
+  },
+  {
+    "name": "prototype-measurement",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\update_prototype_measurement02.py"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\prototype-measurement-driver02.log",
+    "seconds": 0.081814300006954
+  },
+  {
+    "name": "preserved-evidence-lines",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\relocate_preserved_evidence01.py",
+      "--apply"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\preserved-evidence-lines-driver02.log",
+    "seconds": 0.6936266999982763
+  },
+  {
+    "name": "ledger-generation",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\generate_ledgers.py",
+      "--bounded"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\ledger-generation-driver02.log",
+    "seconds": 14.131660400002147
+  },
+  {
+    "name": "sync-before-gates",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\sync_verify.py",
+      "--sync-to-fork"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\sync-before-gates-driver02.log",
+    "seconds": 0.42113259999314323
+  },
+  {
+    "name": "all",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\run_check.py",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\all-01",
+      "all"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\all-driver02.log",
+    "seconds": 44.979435700006434
+  },
+  {
+    "name": "headless",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\run_check.py",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\headless-01",
+      "headless"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\headless-driver02.log",
+    "seconds": 3.289625799996429
+  },
+  {
+    "name": "negative",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\run_check.py",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\negative-01",
+      "negative"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\negative-driver02.log",
+    "seconds": 0.7395405999996001
+  },
+  {
+    "name": "validation",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\run_validation01.py"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\validation-driver02.log",
+    "seconds": 51.84566409999388
+  },
+  {
+    "name": "source-audit",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source_audit01.py"
+    ],
+    "exit_code": 0,
+    "log": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-audit-driver02.log",
+    "seconds": 0.18268670000543352
+  }
+]

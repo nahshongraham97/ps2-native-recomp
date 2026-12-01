@@ -1,0 +1,29 @@
+{
+  "name": "test_native_movie_gl_device",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_movie_gl_device.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\modules\\MOVIER.ovl",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-movie-decode-20261119\\decoded-02"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\cwd",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "seconds": 0.3215979999949923,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_movie_gl_device.exe",
+    "bytes": 1601024,
+    "sha256": "f3c0dbf667097cf4f7586722072c188cdb859ee2ca46e49f46d179b845957c8e"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\test_native_movie_gl_device.stdout.log",
+    "bytes": 266,
+    "sha256": "046ce8d2dceace50d277260114efdc50e8931464f2e5d9b896772e4db8b61ea6"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\test_native_movie_gl_device.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "status": "READY_EXACT_AUTHORIZED_INCLUDE_RETRY",
+  "failed_attempt": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after01\\RESULT.json",
+    "bytes": 30883,
+    "sha256": "3282c1df54677b8c014603ebb00ee8bd55b3e09cd52312d4e5f9d8255f4b33f2"
+  },
+  "failed_runner_archived": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after01\\run_baseline_after01.py",
+    "bytes": 11098,
+    "sha256": "e35a324480755649875f1e8c79c604366aeaaac565bd78e45edca3a739a61e72"
+  },
+  "only_source_change_since_failed_freeze": [
+    "runtime/src/native/retail_first_scene_game_plugins_required.cpp"
+  ],
+  "include_only_mechanically_verified": true,
+  "changed_source": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_game_plugins_required.cpp",
+    "bytes": 680,
+    "sha256": "72555a686d0523f0e55f8da1f036425b18fad87efe1e62fbdb99a4b6471f358f"
+  },
+  "runner": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\run_baseline_after02.py",
+    "bytes": 11481,
+    "sha256": "b782ad97631842262f9565ab11dc89351eb562cbda4319c5111c77f62f32e915"
+  },
+  "focused_runner": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\run_notifications_focused02.py",
+    "bytes": 4393,
+    "sha256": "841a633f39be506b6c4d7b36508c28ad6fed3aeb38747e129dea29d481950ee3"
+  },
+  "reuse": "Current partially compiled private R/build only; no Q copy or modification",
+  "build_failure_policy": "Ninja -k1; first failed variant stops; no focused execution after failed baseline",
+  "tests_run": 0
+}

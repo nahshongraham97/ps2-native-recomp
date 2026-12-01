@@ -1,0 +1,18 @@
+=== Headless Offscreen Full-Entry Run (Zero Visible Windows, Zero Audio Endpoints) ===
+TASK_BOARD.md row 10 compliance: offscreen SDL_WINDOW_HIDDEN context only.
+
+[headless-setup] Frame limit bounded by MKA_HEADLESS_MAX_FRAMES = 60
+[headless-setup] Content volume root: D:\Codex\work\mkar-native-queue-completion-20261201\baseline-after03\temp\mka_headless_retail_fixture
+[headless-run] Calling run_native_retail...
+
+=== Headless Run Execution Telemetry ===
+  run_native_retail returned: no value (inspect exact StartupFailure below)
+  StartupFailure kind: 8, operation: 127260: native game-plugin setup 126420 and later engine effects are unbound
+  Total placeholder invocations recorded: 1
+
+--- Ordered Sequence of Placeholders Hit ---
+  [1] First hit at frame 0: #0 continue_first_scene_at_126420
+
+--- Distinct Placeholders Encountered (1 of 25 registered) ---
+  Placeholder #0: called 1 time(s)
+[headless-gate] PASS_REQUIRED_126420_STOP: exact source boundary; registration/flag/count prefix; later reset not reached; zero game/movie frames; 1 distinct placeholders/1 calls (observed, not whole-game acceptance).

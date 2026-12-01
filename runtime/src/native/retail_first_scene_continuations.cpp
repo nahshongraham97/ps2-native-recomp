@@ -108,7 +108,7 @@ NativeRetailSceneOwners::~NativeRetailSceneOwners() noexcept {
 
 } // namespace mka::retail
 
-namespace mka::retail::scene_bootstrap_required {
+namespace mka::retail::scene_diagnostics {
 
 namespace {
 
@@ -127,16 +127,15 @@ bool resource_exists(const content::NativeContentVolume& volume, std::string_vie
 
 } // namespace
 
-RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
+RetailStartupGate initialize_native_scene(NativeRetailMainState& main,
     std::shared_ptr<NativeRetailRendererCore> core, StartupFailure& f) try {
-    record_placeholder_hit(0, "continue_first_scene_at_225d40", main.iteration);
     f = {};
     if (!main.lifetime || !main.lifetime->active_on_owner_thread() || !main.startup.game_session) {
-        f = {StartupError::game_session, "225D40: Main lifetime/thread/Session required"};
+        f = {StartupError::game_session, "diagnostic scene: Main lifetime/thread/Session required"};
         return RetailStartupGate::native_failure;
     }
     if (!core || !core->same_session(main.startup.game_session)) {
-        f = {StartupError::memory_owners, "225D40: renderer Core must belong to Main Session"};
+        f = {StartupError::memory_owners, "diagnostic scene: renderer Core must belong to Main Session"};
         return RetailStartupGate::native_failure;
     }
 
@@ -154,12 +153,12 @@ RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
     auto cam_mod = core->camera_module(cf);
     if (!world_mod || !tex_mod || !mat_mod || !raster_mod || !frame_mod || !cam_mod) {
         f.kind = StartupError::memory_owners;
-        f.operation = cf.operation && *cf.operation ? cf.operation : "225D40: required renderer modules unavailable";
+        f.operation = cf.operation && *cf.operation ? cf.operation : "diagnostic scene: required renderer modules unavailable";
         return RetailStartupGate::native_failure;
     }
 
     if(main.scene && main.scene->scene_loaded) {
-        f={StartupError::already_initialized,"225D40: reset existing scene before loading another"};
+        f={StartupError::already_initialized,"diagnostic scene: reset existing scene before loading another"};
         return RetailStartupGate::native_failure;
     }
     // Prepare separately; a failed load cannot publish a half-built Scene.
@@ -186,7 +185,7 @@ RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
     if(scene->config.lighting) {
         if(!selected_ssf || !selected_ssf->armory_source_raster ||
            scene->config.lighting->resource_key.empty()) {
-            f={StartupError::content,"225D40: source lighting requires explicit native asset and source SSF raster policy"};
+            f={StartupError::content,"diagnostic scene: source lighting requires explicit native asset and source SSF raster policy"};
             return RetailStartupGate::native_failure;
         }
         RetailSceneLightingFailure lf;
@@ -195,16 +194,16 @@ RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
         if(!lighting_asset){f={StartupError::content,lf.operation};return RetailStartupGate::native_failure;}
         if(selected_ssf->armory_object_light_mask &&
            *selected_ssf->armory_object_light_mask!=lighting_asset->background_mask) {
-            f={StartupError::content,"225D40: source object mask disagrees with native scene lighting asset"};
+            f={StartupError::content,"diagnostic scene: source object mask disagrees with native scene lighting asset"};
             return RetailStartupGate::native_failure;
         }
         selected_ssf->armory_object_light_mask=lighting_asset->background_mask;
     } else if(selected_ssf && selected_ssf->armory_source_raster) {
-        f={StartupError::content,"225D40: source SSF raster requires native scene lighting owners"};
+        f={StartupError::content,"diagnostic scene: source SSF raster requires native scene lighting owners"};
         return RetailStartupGate::native_failure;
     }
     if(selected_archive&&selected_ssf){
-        f={StartupError::content,"225D40: ambiguous direct archive and SSF scene sources"};return RetailStartupGate::native_failure;
+        f={StartupError::content,"diagnostic scene: ambiguous direct archive and SSF scene sources"};return RetailStartupGate::native_failure;
     }
     const bool has_txd = selected_ssf ? false : selected_archive ? bool(selected_archive->txd) : resource_exists(main.startup.content, scene->config.txd_resource_key);
     const bool has_world_stream = selected_ssf ? false : selected_archive ? bool(selected_archive->world) : resource_exists(main.startup.content, scene->config.world_resource_key);
@@ -240,7 +239,7 @@ RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
             video::MovieGpuError error;
             scene->gpu_retirement=video::NativeMovieGpuRetirementOwner::create(error);
             if(!scene->gpu_retirement) {
-                f={StartupError::allocation,"225D40: native GPU retirement owner allocation"};return RetailStartupGate::native_failure;
+                f={StartupError::allocation,"diagnostic scene: native GPU retirement owner allocation"};return RetailStartupGate::native_failure;
             }
         }
         if(!world->bind_gpu_resources(scene->display,scene->gpu_retirement,wf)) {
@@ -292,14 +291,14 @@ RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
         const auto geom_len = geom_file ? geom_file->length(cvf) : std::optional<std::uint64_t>{};
         if (!geom_len || *geom_len < 12 || *geom_len > (64ull * 1024ull * 1024ull)) {
             scene.reset();
-            f = {StartupError::content, "225D40: geometry stream length invalid or out of bounds"};
+            f = {StartupError::content, "diagnostic scene: geometry stream length invalid or out of bounds"};
             return RetailStartupGate::native_failure;
         }
         std::vector<std::byte> geom_bytes(static_cast<std::size_t>(*geom_len));
         const auto rd = geom_file->read(geom_bytes.data(), geom_bytes.size(), cvf);
         if (cvf.kind != content::ContentVolumeError::none || rd.bytes != geom_bytes.size()) {
             scene.reset();
-            f = {StartupError::content, "225D40: geometry stream read truncated"};
+            f = {StartupError::content, "diagnostic scene: geometry stream read truncated"};
             return RetailStartupGate::native_failure;
         }
         if (!ingest_rw_geometry_stream(
@@ -399,10 +398,14 @@ RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
 } catch(const detail::NativeMainReentry&) {
     throw;
 } catch(const std::bad_alloc&) {
-    f={StartupError::allocation,"225D40: scene allocation failed before publication"};return RetailStartupGate::native_failure;
+    f={StartupError::allocation,"diagnostic scene: scene allocation failed before publication"};return RetailStartupGate::native_failure;
 } catch(...) {
-    f={StartupError::native_exception,"225D40: native scene load exception"};return RetailStartupGate::native_failure;
+    f={StartupError::native_exception,"diagnostic scene: native scene load exception"};return RetailStartupGate::native_failure;
 }
+
+} // namespace mka::retail::scene_diagnostics
+
+namespace mka::retail::scene_bootstrap_required {
 
 // Native diagnostic Scene resource-release seam retained under its historical
 // continuation name. Original125D60 is five scalar clears, not task cancellation.

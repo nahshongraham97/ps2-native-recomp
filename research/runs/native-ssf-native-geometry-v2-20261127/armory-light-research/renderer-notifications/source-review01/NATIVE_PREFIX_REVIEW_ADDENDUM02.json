@@ -1,0 +1,49 @@
+{
+  "schema": "MKA_NATIVE_PREFIX_REVIEW_ADDENDUM_V2",
+  "status": "PASS_RECHECK_INCLUDE_ONLY_AND_RETRACT_OBSOLETE_NOTE",
+  "original_review": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\NATIVE_PREFIX_REVIEW01.json",
+    "bytes": 12079,
+    "sha256": "5eb417a3dbbb310296e4ea56c63782e5667a699ad33eeb5812ed7094ce48b0dc"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\review_addendum_headless01.py",
+    "bytes": 8392,
+    "sha256": "17b9c8f80ff64fb92b3290ea579f5422e26c9b64995e52aff0876fa22357e9a9"
+  },
+  "pins_rechecked": 17,
+  "unchanged_pins": 16,
+  "changed_pins": 1,
+  "change": {
+    "before": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_game_plugins_required.cpp",
+      "bytes": 637,
+      "sha256": "6be67e4857947f5ff56a7835d02ecede124353acfc0a7ab9f5dd712d69ac71ef"
+    },
+    "after": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_game_plugins_required.cpp",
+      "bytes": 680,
+      "sha256": "72555a686d0523f0e55f8da1f036425b18fad87efe1e62fbdb99a4b6471f358f"
+    },
+    "reconstructed_old_full_file_bytes": 637,
+    "reconstructed_old_full_file_sha256": "6be67e4857947f5ff56a7835d02ecede124353acfc0a7ab9f5dd712d69ac71ef",
+    "exact_diff": "--- review01-pinned\n+++ current\n@@ -1,5 +1,6 @@\n #include \"mka/retail_scene_bootstrap_required.hpp\"\n #include \"mka/retail_main.hpp\"\n+#include \"mka/retail_movie_controller.hpp\"\n #include \"native_retail_startup.hpp\"\n \n namespace mka::retail::scene_bootstrap_required {\n",
+    "meaning": "Adds existingdeclarationheader forrecord_placeholder_hit; functionbody/callorder/state/failuresemanticsbyteidentical afterheaderline removal. Firstcompiledeclarationfailureisparent-reportedhistory, not a testfailureor sourcebehaviorchange."
+  },
+  "declaration_header": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_movie_controller.hpp",
+    "bytes": 4797,
+    "sha256": "686fb557eb1701078cf57de6cdb3be224660756f4b040b5de4d1aaf501c8fd80"
+  },
+  "comment_note_correction": {
+    "file": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_first_scene_pipeline.cpp",
+      "bytes": 18934,
+      "sha256": "373fe8b1ca4eeca896b4954dfeaa87311666231626c4ac5a8555f0828300477c"
+    },
+    "line": 289,
+    "current_literal": "// 4. Hidden-window diagnostic component: initialize_native_scene -> render_retail_frame -> render_world_scene_frame -> teardown.",
+    "note": "Currentfilealreadyequalsoriginalreviewpin. Parentfixedcommentafterreviewerobservedoldtextbutbeforepincollection. Originalreviewnonblockingstalecommentnote was already obsolete atsealing andisexplicitlyretracted. No inventedsecondpinchange orunchangedlineclaim."
+  },
+  "scope": "No builds/runs/edits; firstreviewretainedverbatim. Existing no-blockerreviewremainsscopedsourcereview, notexecutionverification."
+}

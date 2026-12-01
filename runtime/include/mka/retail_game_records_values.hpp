@@ -13,6 +13,12 @@ struct RetailSceneFogState {
     std::uint32_t auxiliary_word{0x3f800000u};
     std::uint32_t enabled_word{};
 };
+// Closed native callback identity installed by actual225D40/1AD1B0. This is
+// not a code address, a general callback registry or proof of device startup.
+enum class RetailRendererNotificationRegistration : std::uint32_t {
+    none,
+    scene_poll_225d50
+};
 // Source-proven persistent words outside the 185EE0 reset block. Names carry
 // provenance, not inferred gameplay meaning or a guest-memory access API.
 struct RetailGameRecordsValues {
@@ -38,5 +44,10 @@ struct RetailGameRecordsValues {
     std::uint32_t word_64e180{};
     std::uint32_t word_64e290{}; //1861D4 full-word clear; proved loader-zero birth.
     RetailSceneFogState scene_fog;
+    // Source64E4FC/64E0DC/64E500 are loader-zero BSS. The source flag's
+    // consumers remain unbound; it is not a viewport or vsync setting.
+    RetailRendererNotificationRegistration renderer_notification_registration{};
+    std::uint32_t renderer_source_flag{};
+    std::uint32_t renderer_notice{};
 };
 } // namespace mka::retail

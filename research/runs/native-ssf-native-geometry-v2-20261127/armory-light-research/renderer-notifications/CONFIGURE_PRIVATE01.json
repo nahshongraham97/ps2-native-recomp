@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+    "-S",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+    "-B",
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build",
+    "-G",
+    "Ninja",
+    "-DCMAKE_CXX_COMPILER=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-DCMAKE_MAKE_PROGRAM=C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+    "-DCMAKE_BUILD_TYPE=Release"
+  ],
+  "exit_code": 0,
+  "seconds": 5.088932700004079,
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\configure-01\\stdout.log",
+    "sha256": "9f7563a681279f555d47b07cb6b95b772cf5f13cc9780f6971439a54ed7d65da",
+    "bytes": 908
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\configure-01\\stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "cache": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\CMakeCache.txt",
+    "sha256": "7232112fed1175c375eac0f42c8fa6b799300310b33a4382b1a0c8543adea537",
+    "bytes": 20512
+  },
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "bytes": 13824
+  },
+  "ninja": {
+    "path": "C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+    "sha256": "e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8",
+    "bytes": 603648
+  },
+  "cmake": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+    "sha256": "84935c0b7cb09c140de0d3b042d4e93e5fac4e6371e75bf28eae3d841f79dfb3",
+    "bytes": 13465672
+  },
+  "compiled_sources": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\configure-01\\COMPILED_SOURCES_AFTER.json",
+    "sha256": "c492bb717a331e9136d9bade55264da5e6012110af78fe9720d39879b56ef713",
+    "bytes": 120817
+  },
+  "compiled_sources_unchanged": true,
+  "scope": "Configure only after explicit root compiled-source freeze. Full tools snapshot deliberately waits final noncompiled verifier handoff. No native component target built or executed here."
+}

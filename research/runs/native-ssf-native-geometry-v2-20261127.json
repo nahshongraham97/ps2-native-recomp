@@ -3755,5 +3755,112 @@
       "fresh_clean_checkout_rebuild": false,
       "scope": "Measured native component source identity; admission/gameplay OPEN."
     }
+  },
+  "native_queue_completion_20261201": {
+    "status": "VERIFIED_NATIVE_NOTIFICATION_PREFIX_COMPONENT_NO_ADMISSION",
+    "prior_goal_turn": "PROGRESS: published actual native reset/resource effects; whole-game objective remains active",
+    "starting_fork": "658e710acf4a75ed760232dfe14671f2e2365f7b",
+    "starting_parent": "1765c5049d0da334e41ea6c71d31ad22ef2f2612",
+    "original_words": {
+      "receipt": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\WORD_JOIN01.json",
+      "sha256": "d2167fbba4ab80cdb0cb731104fa6f3ad4c017d594db5c6b3f0f79347fd15aaf"
+    },
+    "queue_source": {
+      "receipt": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\SOURCE_CONTRACT01.json",
+      "sha256": "6c8f2a0320ef9c26526e8f2bb75186084c72f854cfaa0ef86b51e8c2302c429f"
+    },
+    "plan": "Correct real127260 ordering after CoreInit: typed225D40 callback registration then225DA0 scalar store then explicit required126420 game-plugin remainder. Preserve diagnostic scene rendering under an honest name. No fake plugin/EngineOpen/Start/completion success.",
+    "contradictions": [
+      "Existing production225D40 binding loads a diagnostic scene; original225D40 installs only known225D50 callback through1AD1B0.",
+      "EngineStart birth preserves callback and cursor fields; fresh BSS does not prove a restarted empty queue.",
+      "Cached completed native image drains must be resumed before a fresh command tail can be measured.",
+      "An earlier root plan incorrectly placed1861B0 reset before this startup stop; originalMain and freshheadless confirm126420 precedes reset.",
+      "Earlier225D50 matching publication covered52bytes; this full56-byte comparison includes final delay word.",
+      "The before59/65 tool snapshot contains the unused preflight checker before repair; its explicit tool-only delta is separate from unchanged compiled native sources."
+    ],
+    "open": [
+      "126420 game-plugin setup and all later127260 engine/unwind/game effects",
+      "126F90 paired completion and real deferred CPU producers",
+      "4F producer and other42 owners",
+      "renderer-wide admission and retained actual platform context lifetime",
+      "full native gameplay/admission"
+    ],
+    "ledger": {
+      "verified_owners": 20,
+      "transformed": 2,
+      "native": 236,
+      "delta": 0
+    },
+    "untracked_ownership_tool": {
+      "status": "UNTRACKED_PRESERVED",
+      "sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343"
+    },
+    "protection": "No oracle runs or protected writes; main only. All new bulk/scratch on D.",
+    "provenance": "research/decisions/DECISION_OWNER_CORRECTIONS_20261124.json; AGENTS.md matching-source pilot; matching alone adds no admission.",
+    "implementation": [
+      "runtime/src/native/retail_first_scene_notifications.cpp",
+      "runtime/src/native/retail_first_scene_game_plugins_required.cpp",
+      "runtime/src/native/retail_renderer_notifications.cpp",
+      "runtime/include/mka/retail_renderer_notifications.hpp",
+      "runtime/include/mka/retail_game_records_values.hpp",
+      "runtime/src/native/retail_first_scene_core.cpp",
+      "runtime/src/native/retail_first_scene_continuations.cpp",
+      "runtime/src/native/retail_mode_scene.cpp"
+    ],
+    "tests_authored": [
+      "tests/test_retail_renderer_notifications.cpp: independent instruction-derived73noticevectors, Session birth, fields/thread/refusal checks",
+      "tests/test_retail_renderer_core.cpp: actual registration+flag before explicit126420 remainder fixture, foreignCore rejection, connected original CoreInit error/reentry checks retained"
+    ],
+    "verification": {
+      "baseline_targets": 59,
+      "baseline_variants": 65,
+      "component_clients": 29,
+      "notification_checks": 254,
+      "notification_constructed_vectors": 73,
+      "new_notification_source_plants": 9,
+      "retained_auxiliary_source_plants": 20,
+      "private_positive_controls": 2,
+      "matching_new_complete_bodies": 4,
+      "matching_new_exact_cells": 24,
+      "reused_225d90_exact_cells": 6,
+      "oracle_runs": 0,
+      "game_frames": 0,
+      "movie_frames": 0,
+      "audio": "NONE"
+    },
+    "frontier": "Connected headless reaches required126420 BEFORE1861B0 reset. Direct reset-component tests retain actual126F90 refusal. EngineOpen/Start, deferred completion and gameplay remain unbound.",
+    "failed_attempts": [
+      {
+        "receipt": "D:/Codex/work/mkar-native-queue-completion-20261201/baseline-after01/FIRST_ERROR_STOP01.json",
+        "failure": "Missing declaration include for record_placeholder_hit in new required126420 TU; zero baseline tests executed",
+        "correction": "Include existing authoritative mka/retail_movie_controller.hpp; preserve failed build and retry in a fresh evidence directory"
+      },
+      {
+        "receipt": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after02\\RESULT.json",
+        "failure": "Build passed;51variants passed, headless failed at stale126F90/reset-prefix expectation;13later variants unrun.",
+        "correction": "Source order proves127260 precedes1861B0. New strict headless assertion requires126420, realregistration/flag/count, untouched BSS/file-backed fog/reset state, exactsingleplaceholder, zerogame/movie work. No production fallback restored."
+      },
+      {
+        "receipt": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/renderer-notifications/notifications-falsification01/RESULT.json",
+        "failure": "Falsifier Windows linker/SDK preflight refused before any compile/plant.",
+        "correction": "Exact Windows .exe resolution, explicit output operand classification and actual static/dynamic library mode; private positive and9plants passed under pinned closure."
+      }
+    ],
+    "evidence_index": {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/renderer-notifications/INDEX.json",
+      "sha256": "b20b575877544deafe8de46ad2a9a6221dc77a1f77efb73ecdc4ef2997617e3d"
+    },
+    "tool_only_delta": {
+      "receipt": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/renderer-notifications/notifications-tool-delta02/TOOL_DELTA_ADDENDUM02.json",
+      "scope": "Post-baseline unused falsifier changes only; native compiled sources unchanged; nine source plants separately pass. Historical native baseline receipt is not rewritten."
+    },
+    "native_safety_divergences": [
+      "Closed typed registration replaces selected known callback code address; unbound identities refuse. Generic1AD1B0 address setter is not implemented.",
+      "Actual Session retains ownership and thread admission; no source address map or capacity/CPU/device simulation.",
+      "Source225D50 ignored arguments and no-effect163CC0 are elided; exact32-bit equality and OR/store preserved. Native bool is error status, not incidental original return register.",
+      "Original225DA0 scalar remains raw gameword; no guessed viewport/vsync consumer.",
+      "Unknown126420/remainder fails by name before EngineOpen/Start instead of substituting diagnostic scene success."
+    ],
+    "next": "Recover actual126420 native plugin owners/constructors/readers and remaining127260 EngineOpen/Start effects before renderer queue birth/completion can be connected. Preserve actual126F90 and later1861B0 effects as required; no glFinish/empty-queue substitute."
   }
 }

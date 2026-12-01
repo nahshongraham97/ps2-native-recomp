@@ -1,0 +1,29 @@
+{
+  "name": "test_native_retail_renderer_images",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_retail_renderer_images.exe",
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\f8f87dc\\fixture",
+    "research/runs/native-xbox-renderer-0406-implementation-20261122/gamma-one-expected.json"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "seconds": 0.10934119999001268,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_native_retail_renderer_images.exe",
+    "bytes": 4259840,
+    "sha256": "9f2ab83d4bcdbfd70241fcee61bc980e116b2bc907c0ae120eaa0ac69e1d55f3"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\test_native_retail_renderer_images.stdout.log",
+    "bytes": 360,
+    "sha256": "98b66d6149ed8dcc15b31f0795f6ad318cc69d5adf792b1f9693f4311846a752"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-before01\\test_native_retail_renderer_images.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

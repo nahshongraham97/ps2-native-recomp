@@ -1,0 +1,189 @@
+{
+  "schema": "mkar.preserved-evidence-line-relocation.v1",
+  "status": "FULL_STRICT_PUBLISHED_LINE_JOINS_PROVED",
+  "published_fork": "658e710acf4a75ed760232dfe14671f2e2365f7b",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\relocate_preserved_evidence01.py",
+    "bytes": 7647,
+    "sha256": "16185503ecca378cc4c967bd951bcac33cd5f13c39672a0d79be0258e74db52a"
+  },
+  "before": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50559,
+      "sha256": "7dd3580aff06a2ab3bb77b2250faa6dfe9e3d6c20d905502235370614befce27"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py",
+      "bytes": 76944,
+      "sha256": "139d6da0d0a7076a8bf83c63172ec126b75d66f2cbed653d95360c26ab9bcf11"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50559,
+      "sha256": "7dd3580aff06a2ab3bb77b2250faa6dfe9e3d6c20d905502235370614befce27"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\test_full_existence_validation.py": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\test_full_existence_validation.py",
+      "bytes": 76944,
+      "sha256": "139d6da0d0a7076a8bf83c63172ec126b75d66f2cbed653d95360c26ab9bcf11"
+    }
+  },
+  "source_files": [
+    {
+      "path": "tests/test_retail_renderer_core.cpp",
+      "published_commit": "658e710acf4a75ed760232dfe14671f2e2365f7b",
+      "published_sha256": "318f132d1ceb3ef898f932e175a9fe4b5b209af7c4a6858ef075ecaa41c27e8b",
+      "current_sha256": "72953c9e4945faa52de2de544d04ca34f69f52b3a4d09d227fa54b5d00ebadd5"
+    },
+    {
+      "path": "runtime/src/native/retail_first_scene_core.cpp",
+      "published_commit": "658e710acf4a75ed760232dfe14671f2e2365f7b",
+      "published_sha256": "baea46755c0de53a0f8bb2d31048cd47e04d0b5293cf025b7a08456d6078c34b",
+      "current_sha256": "bc8f8bfe0fc4fbe22ffb34f5b41070c73afe06e3b6a2fbb47c1974f02cdb11ee"
+    }
+  ],
+  "all_changed_file_anchor_joins": [
+    {
+      "group": "PS2_ledger",
+      "address": "001a3190",
+      "path": "tests/test_retail_renderer_core.cpp",
+      "old_line": 29,
+      "new_line": 30,
+      "normalized_line": "if(id==0x403){RetailRendererCoreFailure nested;auto r=core.register_factory({123,0},{construct_native_renderer_error,destroy_native_renderer_error},nested);recursive_refused=!r&&nested.kind==RetailRendererCoreError::reentrant;}",
+      "normalized_sha256": "6e95b8c363e39fd9d9b8bf23750d72e04872431a0a9e02f5a2b3c4de8ac5c053",
+      "matching_block": {
+        "old_begin": 2,
+        "new_begin": 3,
+        "lines": 121
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001a3480",
+      "path": "tests/test_retail_renderer_core.cpp",
+      "old_line": 147,
+      "new_line": 153,
+      "normalized_line": "if(phase==2)check(raw->construct_registered(diagnostic.f),\"diagnostic prefix before destroy\");",
+      "normalized_sha256": "008399254e917c20d3849cdde4dd766bbdb67932759ddfed6df43ad98a4ecf5e",
+      "matching_block": {
+        "old_begin": 129,
+        "new_begin": 135,
+        "lines": 127
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001a66a0",
+      "path": "tests/test_retail_renderer_core.cpp",
+      "old_line": 125,
+      "new_line": 131,
+      "normalized_line": "check(rows&&rows->size()==14,\"all14 actual core metadata registrations precede entire suffix fixture\");",
+      "normalized_sha256": "a3e416b48555217451093316fe206c3e4409cb4aadcd2de7726f7c405337a8ba",
+      "matching_block": {
+        "old_begin": 125,
+        "new_begin": 131,
+        "lines": 3
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001a6dd0",
+      "path": "runtime/src/native/retail_first_scene_core.cpp",
+      "old_line": 6,
+      "new_line": 6,
+      "normalized_line": "namespace mka::retail::scene_bootstrap_required {",
+      "normalized_sha256": "5cafbe770a4d825cb6f04f732e48cb159e0f999f3f5b22dbb0b1cc176dd38ddd",
+      "matching_block": {
+        "old_begin": 1,
+        "new_begin": 1,
+        "lines": 29
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001b72b0",
+      "path": "tests/test_retail_renderer_core.cpp",
+      "old_line": 116,
+      "new_line": 117,
+      "normalized_line": "if(tail_mode==2){f.kind=RetailRendererCoreError::construction;f.operation=\"test-only whole1B72B0 refusal\";return {};}",
+      "normalized_sha256": "be7265efefbc56625f9bc46869dc8e23e9ee06a5cc4b4859602f210bb005725b",
+      "matching_block": {
+        "old_begin": 2,
+        "new_begin": 3,
+        "lines": 121
+      }
+    }
+  ],
+  "relocations": [
+    {
+      "group": "PS2_ledger",
+      "address": "001a3190",
+      "path": "tests/test_retail_renderer_core.cpp",
+      "old_line": 29,
+      "new_line": 30,
+      "normalized_line": "if(id==0x403){RetailRendererCoreFailure nested;auto r=core.register_factory({123,0},{construct_native_renderer_error,destroy_native_renderer_error},nested);recursive_refused=!r&&nested.kind==RetailRendererCoreError::reentrant;}",
+      "normalized_sha256": "6e95b8c363e39fd9d9b8bf23750d72e04872431a0a9e02f5a2b3c4de8ac5c053",
+      "matching_block": {
+        "old_begin": 2,
+        "new_begin": 3,
+        "lines": 121
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001a3480",
+      "path": "tests/test_retail_renderer_core.cpp",
+      "old_line": 147,
+      "new_line": 153,
+      "normalized_line": "if(phase==2)check(raw->construct_registered(diagnostic.f),\"diagnostic prefix before destroy\");",
+      "normalized_sha256": "008399254e917c20d3849cdde4dd766bbdb67932759ddfed6df43ad98a4ecf5e",
+      "matching_block": {
+        "old_begin": 129,
+        "new_begin": 135,
+        "lines": 127
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001a66a0",
+      "path": "tests/test_retail_renderer_core.cpp",
+      "old_line": 125,
+      "new_line": 131,
+      "normalized_line": "check(rows&&rows->size()==14,\"all14 actual core metadata registrations precede entire suffix fixture\");",
+      "normalized_sha256": "a3e416b48555217451093316fe206c3e4409cb4aadcd2de7726f7c405337a8ba",
+      "matching_block": {
+        "old_begin": 125,
+        "new_begin": 131,
+        "lines": 3
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001b72b0",
+      "path": "tests/test_retail_renderer_core.cpp",
+      "old_line": 116,
+      "new_line": 117,
+      "normalized_line": "if(tail_mode==2){f.kind=RetailRendererCoreError::construction;f.operation=\"test-only whole1B72B0 refusal\";return {};}",
+      "normalized_sha256": "be7265efefbc56625f9bc46869dc8e23e9ee06a5cc4b4859602f210bb005725b",
+      "matching_block": {
+        "old_begin": 2,
+        "new_begin": 3,
+        "lines": 121
+      }
+    }
+  ],
+  "refusals": [],
+  "changed_ledger_entries": 4,
+  "reference_only": true,
+  "assertion_or_logic_changes": 0,
+  "ledger_delta": 0,
+  "current_ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "newline_policy": "Minimal existing JSON string-reference token replacements; source/test assertion text/method and validator logic unchanged.",
+  "limits": "Relocation preserves legacy references only; it adds no semantic/equivalence/admission evidence.",
+  "applied": false
+}

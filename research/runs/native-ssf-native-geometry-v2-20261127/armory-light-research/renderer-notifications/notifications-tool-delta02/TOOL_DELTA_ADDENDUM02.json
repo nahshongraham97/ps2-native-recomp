@@ -1,0 +1,60 @@
+{
+  "scope": "Explicit tool-only delta after frozen native baseline/focused tests; no measurement repinning",
+  "before": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-tool-delta02\\DRIVER_BEFORE02.py",
+    "bytes": 16577,
+    "sha256": "f53d8bf82e2449ee6188a6f90e8bc2d41985f4877e2a7f7467ee3ee664d10920"
+  },
+  "after": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\verify_native_renderer_notifications.py",
+    "bytes": 18231,
+    "sha256": "ba7ca6bafcc3f1cb69513ae7d4bba25e5d95ef91e2806e05fb13dd188c9faa02"
+  },
+  "diff": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-tool-delta02\\DRIVER02.patch",
+    "bytes": 3441,
+    "sha256": "547c45a24aeb22dcf47093d06b2637179ae0dd3132f123aeb67fcd56a188d86f"
+  },
+  "preserved_failed_preflight": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-falsification01\\RESULT.json",
+    "bytes": 380790,
+    "sha256": "7eee46290fa204c4cf7113045ac88084e98da9fe98a3485b0f07c884056b92f0"
+  },
+  "preserved_native_delivery": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\BASELINE_NOTIFICATION_DELIVERY01.json",
+    "bytes": 4862,
+    "sha256": "4f12fb0387139e51749661cd7c06c18afe3f1dbdf22d12788117ce1bd3d2c30a"
+  },
+  "fresh_preflight": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-falsification02\\RESULT.json",
+    "bytes": 399120,
+    "sha256": "599fa4fab033a63f81a4782f20e95341bdbaf05f6c27e2465a99460ef83bee88"
+  },
+  "fresh_plan": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\notifications-falsification02\\PLAN.json",
+    "bytes": 404879,
+    "sha256": "c27cb34799f1305639e05f4ef518b805d303710e037a33888cdf9c0d1fdcc2c7"
+  },
+  "exact_changes": [
+    "Resolve only an existing absolute Windows driver name plus .exe when the raw qualified executable is absent; no PATH search or library fallback.",
+    "Record linker output operands separately; --out-implib is an output, not an omitted library input.",
+    "Honor actual -Bstatic/-Bdynamic mode and ordered -L directories; pin selected SDK/runtime files."
+  ],
+  "linker_resolution": {
+    "raw_driver_name": "C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/bin/ld.lld",
+    "resolution": "windows_qualified_exe_suffix",
+    "resolved_executable": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\ld.lld.exe",
+      "bytes": 5184512,
+      "sha256": "2b75169112a886e55356b18209b66cc1e47f402b7ff36ba3c3bc899ad347cef8"
+    }
+  },
+  "locked_inputs": 1693,
+  "new_compiles": 0,
+  "new_tests": 0,
+  "new_plants": 0,
+  "limits": [
+    "No whole renderer/completion claim. Native baseline59/65 and notification254/73 results retain their original pins and scope.",
+    "Full positive/mutant execution is reserved for root-authorized fresh notifications-falsification03."
+  ]
+}

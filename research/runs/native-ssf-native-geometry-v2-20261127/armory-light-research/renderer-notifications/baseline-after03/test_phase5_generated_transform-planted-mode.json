@@ -1,0 +1,34 @@
+{
+  "name": "test_phase5_generated_transform-planted-mode",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_phase5_generated_transform.exe",
+    "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+    "--planted-failure-mode"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 1,
+  "inherited_binary": {
+    "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\build\\test_phase5_generated_transform.exe",
+    "bytes": 97888256,
+    "sha256": "d0d5c428c8744490a710398d63f29c5c061ea9ad694ea09b3ebe8c9e8cc3ea61"
+  },
+  "exit_code": 1,
+  "seconds": 0.10669069999130443,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\test_phase5_generated_transform.exe",
+    "bytes": 97888256,
+    "sha256": "e81f1ff3488328db039e9330489b2eefeb0f68740a4cac4aa1fca2b568d4528b"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\test_phase5_generated_transform-planted-mode.stdout.log",
+    "bytes": 209,
+    "sha256": "d8716ebf073f7a1b296cd65893d36a4d01e758eb5f34512043e74d3db1cf65bd"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\baseline-after03\\test_phase5_generated_transform-planted-mode.stderr.log",
+    "bytes": 98,
+    "sha256": "529fd8de3810db877ef078c78eed67c9cd7c24bdf596aa0d67fbad9e87600262"
+  },
+  "status": "PASS"
+}

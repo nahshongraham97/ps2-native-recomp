@@ -1,0 +1,48 @@
+{
+  "original": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py",
+  "original_sha256": "139d6da0d0a7076a8bf83c63172ec126b75d66f2cbed653d95360c26ab9bcf11",
+  "changes": [
+    {
+      "before": "REPO / \"research\" / \"test_vectors\" / \"_temp_empty.json\"",
+      "after": "Path('D:\\\\Codex\\\\work\\\\mkar-native-queue-completion-20261201\\\\validation-01\\\\temp\\\\_temp_empty.json')",
+      "start": 15905
+    },
+    {
+      "before": "REPO / \"research\" / \"test_vectors\" / \"_temp_placeholder.json\"",
+      "after": "Path('D:\\\\Codex\\\\work\\\\mkar-native-queue-completion-20261201\\\\validation-01\\\\temp\\\\_temp_placeholder.json')",
+      "start": 16030
+    },
+    {
+      "before": "REPO / \"research\" / \"test_vectors\" / \"_temp_bad_vec.json\"",
+      "after": "Path('D:\\\\Codex\\\\work\\\\mkar-native-queue-completion-20261201\\\\validation-01\\\\temp\\\\_temp_bad_vec.json')",
+      "start": 17145
+    },
+    {
+      "before": "scratch = FORK_ROOT / \"build/oracle-telemetry\"",
+      "after": "scratch = Path('D:\\\\Codex\\\\work\\\\mkar-native-queue-completion-20261201\\\\validation-01\\\\temp')",
+      "start": 33900
+    },
+    {
+      "before": "temp_root = (FORK_ROOT / \"b/check-temp\").resolve()",
+      "after": "temp_root = Path('D:\\\\Codex\\\\work\\\\mkar-native-queue-completion-20261201\\\\validation-01\\\\temp').resolve()",
+      "start": 50072
+    },
+    {
+      "before": "temp_root.is_relative_to(FORK_ROOT.resolve()) and temp_root != FORK_ROOT.resolve()",
+      "after": "temp_root.is_relative_to(Path('D:\\\\Codex\\\\work\\\\mkar-native-queue-completion-20261201\\\\validation-01')) and temp_root != Path('D:\\\\Codex\\\\work\\\\mkar-native-queue-completion-20261201\\\\validation-01')",
+      "start": 50189
+    },
+    {
+      "before": "dir=FORK_ROOT / \"build/oracle-telemetry\"",
+      "after": "dir=Path('D:\\\\Codex\\\\work\\\\mkar-native-queue-completion-20261201\\\\validation-01\\\\temp')",
+      "start": 59552
+    },
+    {
+      "before": "dir=REPO / \"external/forks/ps2-native-recomp/build/oracle-telemetry\"",
+      "after": "dir=Path('D:\\\\Codex\\\\work\\\\mkar-native-queue-completion-20261201\\\\validation-01\\\\temp')",
+      "start": 74120
+    }
+  ],
+  "AST_reversed_exact": true,
+  "scope": "Only disposable path expressions and their matching containment boundary use D; all semantic checks/assertions unchanged."
+}

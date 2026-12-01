@@ -1,0 +1,52 @@
+{
+  "schema": "MKA_RAW_GAMEWORD64E0DC_SOURCE_REVIEW_V1",
+  "status": "PROVED_RAW_STORE_WITH_CONSUMER_SEMANTICS_UNBOUND",
+  "source_intake": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\WORD_JOIN01.json",
+    "bytes": 5806,
+    "sha256": "d2167fbba4ab80cdb0cb731104fa6f3ad4c017d594db5c6b3f0f79347fd15aaf"
+  },
+  "writer_listing": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00225da0.private.json",
+    "bytes": 316,
+    "sha256": "e6267a9914d94bf13c80f527a0f1038d61ca62618721f470c2c9224018a967ff"
+  },
+  "caller_listing": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00127260.private.json",
+    "bytes": 5639,
+    "sha256": "bb43d895108700e27ab8741635705464713b77fe9315e2504a37fed66abdb2dd"
+  },
+  "data_xrefs": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\matching01\\refs_0064e0dc.private.json",
+    "bytes": 84,
+    "sha256": "d1f7e2f22624d40e7d1693cc1f0bab9033d62cd2e669576b5ff949d16cec2dbc"
+  },
+  "writer_xrefs": {
+    "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-review01\\matching01\\refs_00225da0.private.json",
+    "bytes": 256,
+    "sha256": "3e2c8214a80ea796402ccced45fe58f3a5b53ae188ebcc24cf6efbf65649e400"
+  },
+  "facts": [
+    {
+      "pc": "00225da0",
+      "effect": "LIv1,1;JRRA;delaySW32v1->GP-0x6014=0064E0DC. Noinput/resultconsumed."
+    },
+    {
+      "pc": "0012729c",
+      "effect": "Onlyknownentryxref:actual127260 calls225DA0 after225D40 registration andbefore126420; noresultbranch."
+    },
+    {
+      "address": "0064e0dc",
+      "effect": "Raw32bitgameword starts0 fromELFPT_LOADzerofill;225DA0stores1."
+    }
+  ],
+  "consumer_result": "No decodedconsumer wasproved. Ghidra dataxref queryreturnedempty; boundedrawGPcandidate scan returnedonly225DA8store. These facts do not proveabsence ofalias/computed/runtime/indirect consumers.",
+  "semantic_refusals": [
+    "Do not name asGPUenabled,queueborn,notificationready,renderstartorbooleancontract.",
+    "Do not alias to64E4FCcallback or64E500noticeword.",
+    "No provedclear/restart/lifetimeconsumerpath; retain actualSessionrawu32word independently."
+  ],
+  "native_binding": "The exactsource225DA0 operation canstoreliteral1 in an actualSession-ownedrawgameword afterreal225D40 andbeforeactual126420. Anyownerthread/lifetime/reentryguard isexplicitnative safety, notinferredsourceerrorreturn. Sourcebirth0 isfreshSession/processfactonly.",
+  "queue_limit": "No queuebirth/completion or two-pass126F90 admission follows fromthisstore.",
+  "provenance": "Only source-derived metadata; original listings/inputassets remain private."
+}

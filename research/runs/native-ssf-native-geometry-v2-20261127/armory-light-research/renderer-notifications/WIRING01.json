@@ -1,0 +1,26 @@
+{
+  "status": "IMPLEMENTED_UNBUILT",
+  "changed_test_callers": [
+    "tests\\test_retail_armory_rocks_gpu.cpp",
+    "tests\\test_retail_auxiliary_texture.cpp",
+    "tests\\test_retail_first_scene_pipeline.cpp",
+    "tests\\test_retail_light_producers_gpu.cpp",
+    "tests\\test_retail_renderer_cameras.cpp",
+    "tests\\test_retail_renderer_core.cpp",
+    "tests\\test_retail_renderer_frames.cpp",
+    "tests\\test_retail_renderer_geometry.cpp",
+    "tests\\test_retail_renderer_images.cpp",
+    "tests\\test_retail_renderer_materials.cpp",
+    "tests\\test_retail_renderer_raster_registration.cpp",
+    "tests\\test_retail_renderer_rasters.cpp",
+    "tests\\test_retail_renderer_streams.cpp",
+    "tests\\test_retail_renderer_texture_dictionaries.cpp",
+    "tests\\test_retail_renderer_textures.cpp",
+    "tests\\test_retail_renderer_world.cpp",
+    "tests\\test_retail_scene_archive.cpp",
+    "tests\\test_retail_scene_light_owners.cpp",
+    "tests\\test_retail_ssf_native_geometry.cpp",
+    "tests\\test_retail_ssf_scene.cpp"
+  ],
+  "classification": "Five diagnostic direct callers; other files define explicit required126420 test providers. No production fallback."
+}
