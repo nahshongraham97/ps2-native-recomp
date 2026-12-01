@@ -30,18 +30,37 @@ int main() {
             check(is_14.has_value() && *is_14 == expected, "fn_00342fb0 scalar_mode == 14 match");
         }
 
+        // Verify lifted auxiliary word reset (0x0026f1e0) and increment (0x0026ed50)
+        // on live NativeRetailGameSession::auxiliary_words()
+        auto* aux = session->auxiliary_words(failure);
+        check(aux != nullptr, "session auxiliary_words");
+        aux->first = 0x12345678u;
+        aux->second = 9u;
+        check(fn_0026f1e0(*session, failure), "fn_0026f1e0 reset auxiliary_words");
+        check(aux->first == 0u && aux->second == 0u, "fn_0026f1e0 cleared auxiliary first/second");
+        const auto inc1 = fn_0026ed50(*session, failure);
+        const auto inc2 = fn_0026ed50(*session, failure);
+        check(inc1.has_value() && *inc1 == 0ull && inc2.has_value() && *inc2 == 0ull,
+              "fn_0026ed50 returns 0");
+        check(aux->second == 2u, "fn_0026ed50 incremented auxiliary_second twice");
+
         // Cross-thread safety: foreign thread must fail closed without mutating session
         check(fn_00185cc0(*session, failure, 14u), "set known mode 14");
         bool foreign_refused = false;
         std::thread([&] {
             RetailGameSessionFailure f2;
             foreign_refused = !fn_00342fb0(*session, f2).has_value() && f2.kind == RetailGameSessionError::wrong_thread;
+            RetailGameSessionFailure f3;
+            foreign_refused = foreign_refused && !fn_0026ed50(*session, f3).has_value() && f3.kind == RetailGameSessionError::wrong_thread;
+            RetailGameSessionFailure f4;
+            foreign_refused = foreign_refused && !fn_0026f1e0(*session, f4) && f4.kind == RetailGameSessionError::wrong_thread;
         }).join();
-        check(foreign_refused, "foreign-thread fn_00342fb0 refuses by wrong_thread");
+        check(foreign_refused, "foreign-thread v2 session calls refuse by wrong_thread");
         const auto kept = fn_00342fb0(*session, failure);
-        check(kept.has_value() && *kept == 1u, "foreign-thread refusal preserved scalar_mode == 14");
+        check(kept.has_value() && *kept == 1u && aux->second == 2u,
+              "foreign-thread refusal preserved scalar_mode == 14 and auxiliary_second == 2");
 
-        std::puts("PASS test_native_typed_v2_retail: strict Stage-B + live session scalar_mode/open-frontier checks passed");
+        std::puts("PASS test_native_typed_v2_retail: strict Stage-B + live session scalar_mode/auxiliary/open-frontier checks passed");
         return 0;
     } catch (const std::exception& e) {
         std::fprintf(stderr, "FAIL test_native_typed_v2_retail: %s\n", e.what());

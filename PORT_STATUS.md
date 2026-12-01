@@ -9,7 +9,7 @@
 
 ![Porting Progress](progress.svg)
 
-**Verified Fork Commit**: [`5108abc2`](https://github.com/nahshongraham97/ps2-native-recomp/commit/5108abc2510d0cb695bad0fc616dc12da462e0ad) (source and evidence checkpoint)
+**Verified Fork Commit**: [`4e66faf3`](https://github.com/nahshongraham97/ps2-native-recomp/commit/4e66faf354eb22b97e197a45f753521a14482bbc) (source and evidence checkpoint)
 
 ### Tier 1 · Catalogued & Classified (`research/ledger/functions.csv`)
 - Bounded ownership of 15,669 callable entries · verified-renderware 8, verified-game 12, verified-other-library 0, inferred-renderware 140, inferred-game 130, inferred-other 0, unresolved 15,379.
@@ -34,7 +34,7 @@
 | **VU1 Microprograms (Separate VU Domain)** | `493` static keys from `211` hash-admitted input images; state evidence: `CORRECT_SOURCE_AND_INDEPENDENT_SNAPSHOT_REGISTER_MEMORY_PACKET_COMPARISON_PASS`. Independent snapshot replay: `61` state(s), `41,296` exact ordered packet bytes. This is selected-program replay; historical invocations and untested programs remain unverified. | 493 / 493 recorded-input keys | — |
 
 ### Tier 3 · Memory & ABI Transformed (`Phase 5` Target)
-- **Contract-Transformed Functions**: **0.01%** (**2 / 15,670** — authenticated compiled prototype functions only; production integration is separate. Remaining generated AOT units retain `c.r[...]`, `g_ram`, `$gp`, and guest vtables.)
+- **Contract-Transformed Functions**: **1.81%** (**284 / 15,670** — authenticated compiled prototype functions only; production integration is separate. Remaining generated AOT units retain `c.r[...]`, `g_ram`, `$gp`, and guest vtables.)
 
 ### Tier 4 · Credited Native Implementations (`functions.csv` & `ported_function_evidence.json`)
 - **Credited Completion**: **1.51%** (236 / 15,670 in-scope: `226` `ported` + `10` `host-replaced` + `0` `implemented-via-donor`; code partition: `47` `platform-boundary` + `189` `retail-logic`)

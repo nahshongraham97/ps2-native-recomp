@@ -98,6 +98,22 @@ int main(int argc, char** argv) {
                 "RetailGameSessionFailure",
                 recomp::NativeValueType::signed_word,
             };
+            session_gp[0x0064e990u] = recomp::NativeFieldContract{
+                0x0064e990u,
+                "mka::retail::NativeRetailGameSession",
+                "auxiliary_first",
+                "store_auxiliary_first_from_source",
+                "RetailGameSessionFailure",
+                recomp::NativeValueType::signed_word,
+            };
+            session_gp[0x0064e9a8u] = recomp::NativeFieldContract{
+                0x0064e9a8u,
+                "mka::retail::NativeRetailGameSession",
+                "auxiliary_second",
+                "store_auxiliary_second_from_source",
+                "RetailGameSessionFailure",
+                recomp::NativeValueType::signed_word,
+            };
         }
 
         std::unordered_map<std::uint32_t, CalleeSpec> known_callees;

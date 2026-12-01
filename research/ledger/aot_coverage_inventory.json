@@ -31260,7 +31260,7 @@
     }
   },
   "memory_abi_transform": {
-    "transformed_count": 2,
+    "transformed_count": 284,
     "in_scope_total": 15670,
     "note": "Compiled, independently differential-tested actual generated-unit prototype functions. General transformation and production integration remain open.",
     "functions": [
@@ -31273,15 +31273,2846 @@
         "module": "MOVIER.ovl",
         "address": "0084a100",
         "native_name": "initialize_movier"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00102418",
+        "native_name": "fn_00102418"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00102478",
+        "native_name": "fn_00102478"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0010cec8",
+        "native_name": "fn_0010cec8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0010ced8",
+        "native_name": "fn_0010ced8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0010cf90",
+        "native_name": "fn_0010cf90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0010e360",
+        "native_name": "fn_0010e360"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00121910",
+        "native_name": "fn_00121910"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00121a30",
+        "native_name": "fn_00121a30"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00121d30",
+        "native_name": "fn_00121d30"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00121e08",
+        "native_name": "fn_00121e08"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00122240",
+        "native_name": "fn_00122240"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00122288",
+        "native_name": "fn_00122288"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001319a0",
+        "native_name": "fn_001319a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00141a80",
+        "native_name": "fn_00141a80"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00151260",
+        "native_name": "fn_00151260"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00151290",
+        "native_name": "fn_00151290"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001512d0",
+        "native_name": "fn_001512d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001512e0",
+        "native_name": "fn_001512e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00152920",
+        "native_name": "fn_00152920"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001535a0",
+        "native_name": "fn_001535a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00153cc0",
+        "native_name": "fn_00153cc0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001559e0",
+        "native_name": "fn_001559e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001568f0",
+        "native_name": "fn_001568f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00156f60",
+        "native_name": "fn_00156f60"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00159c70",
+        "native_name": "fn_00159c70"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0015eb10",
+        "native_name": "fn_0015eb10"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00163cb0",
+        "native_name": "fn_00163cb0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00163cc0",
+        "native_name": "fn_00163cc0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00164050",
+        "native_name": "fn_00164050"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00185cb0",
+        "native_name": "fn_00185cb0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00185cc0",
+        "native_name": "fn_00185cc0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00189bd0",
+        "native_name": "fn_00189bd0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0019d180",
+        "native_name": "fn_0019d180"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0019f510",
+        "native_name": "fn_0019f510"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0019f670",
+        "native_name": "fn_0019f670"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001a3c40",
+        "native_name": "fn_001a3c40"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001a41d0",
+        "native_name": "fn_001a41d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001af0b0",
+        "native_name": "fn_001af0b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001c10a0",
+        "native_name": "fn_001c10a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001c2f80",
+        "native_name": "fn_001c2f80"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001c4af0",
+        "native_name": "fn_001c4af0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001c4b00",
+        "native_name": "fn_001c4b00"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001c9010",
+        "native_name": "fn_001c9010"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001c9020",
+        "native_name": "fn_001c9020"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001c9030",
+        "native_name": "fn_001c9030"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001c9040",
+        "native_name": "fn_001c9040"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001ccef0",
+        "native_name": "fn_001ccef0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001cdbd0",
+        "native_name": "fn_001cdbd0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001cfa00",
+        "native_name": "fn_001cfa00"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001d66f0",
+        "native_name": "fn_001d66f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001d75e0",
+        "native_name": "fn_001d75e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001d77b0",
+        "native_name": "fn_001d77b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001d77c0",
+        "native_name": "fn_001d77c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001d8e88",
+        "native_name": "fn_001d8e88"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001d8e90",
+        "native_name": "fn_001d8e90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001da8f8",
+        "native_name": "fn_001da8f8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001dbee0",
+        "native_name": "fn_001dbee0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "001f9d80",
+        "native_name": "fn_001f9d80"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00212b30",
+        "native_name": "fn_00212b30"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0021afc0",
+        "native_name": "fn_0021afc0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0021afd0",
+        "native_name": "fn_0021afd0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0021f800",
+        "native_name": "fn_0021f800"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00225d90",
+        "native_name": "fn_00225d90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00226190",
+        "native_name": "fn_00226190"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0022c5d0",
+        "native_name": "fn_0022c5d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0022c5f0",
+        "native_name": "fn_0022c5f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0022c620",
+        "native_name": "fn_0022c620"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0022c650",
+        "native_name": "fn_0022c650"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00241b70",
+        "native_name": "fn_00241b70"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00249a50",
+        "native_name": "fn_00249a50"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0025ba20",
+        "native_name": "fn_0025ba20"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00261090",
+        "native_name": "fn_00261090"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0026dc50",
+        "native_name": "fn_0026dc50"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0026de50",
+        "native_name": "fn_0026de50"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0026df10",
+        "native_name": "fn_0026df10"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0026e230",
+        "native_name": "fn_0026e230"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0026e4a0",
+        "native_name": "fn_0026e4a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0026e8e0",
+        "native_name": "fn_0026e8e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0026ed50",
+        "native_name": "fn_0026ed50"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0026f1e0",
+        "native_name": "fn_0026f1e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00286af0",
+        "native_name": "fn_00286af0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0028e8f0",
+        "native_name": "fn_0028e8f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0028e910",
+        "native_name": "fn_0028e910"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0028e940",
+        "native_name": "fn_0028e940"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0028e960",
+        "native_name": "fn_0028e960"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0028e990",
+        "native_name": "fn_0028e990"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0028e9b0",
+        "native_name": "fn_0028e9b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002956a0",
+        "native_name": "fn_002956a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002956b0",
+        "native_name": "fn_002956b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002960c8",
+        "native_name": "fn_002960c8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00296d08",
+        "native_name": "fn_00296d08"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00296d40",
+        "native_name": "fn_00296d40"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0029bba8",
+        "native_name": "fn_0029bba8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0029bbe0",
+        "native_name": "fn_0029bbe0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002ac7d8",
+        "native_name": "fn_002ac7d8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002b18f0",
+        "native_name": "fn_002b18f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002b78a0",
+        "native_name": "fn_002b78a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002bc810",
+        "native_name": "fn_002bc810"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002d2290",
+        "native_name": "fn_002d2290"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002d22e0",
+        "native_name": "fn_002d22e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002d23c8",
+        "native_name": "fn_002d23c8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002d39a0",
+        "native_name": "fn_002d39a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002dee30",
+        "native_name": "fn_002dee30"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002df460",
+        "native_name": "fn_002df460"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002df5d0",
+        "native_name": "fn_002df5d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e16f0",
+        "native_name": "fn_002e16f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e1700",
+        "native_name": "fn_002e1700"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e1710",
+        "native_name": "fn_002e1710"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e1730",
+        "native_name": "fn_002e1730"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e1740",
+        "native_name": "fn_002e1740"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e1750",
+        "native_name": "fn_002e1750"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e1e90",
+        "native_name": "fn_002e1e90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e8b70",
+        "native_name": "fn_002e8b70"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002e8cd0",
+        "native_name": "fn_002e8cd0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002ec510",
+        "native_name": "fn_002ec510"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002ec5a0",
+        "native_name": "fn_002ec5a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "002f8ee0",
+        "native_name": "fn_002f8ee0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003106d0",
+        "native_name": "fn_003106d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003106e0",
+        "native_name": "fn_003106e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00310710",
+        "native_name": "fn_00310710"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00314b00",
+        "native_name": "fn_00314b00"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00323ff0",
+        "native_name": "fn_00323ff0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00324500",
+        "native_name": "fn_00324500"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00327a30",
+        "native_name": "fn_00327a30"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00328a10",
+        "native_name": "fn_00328a10"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00328b30",
+        "native_name": "fn_00328b30"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0032ba00",
+        "native_name": "fn_0032ba00"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003304d0",
+        "native_name": "fn_003304d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003342d0",
+        "native_name": "fn_003342d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003363c0",
+        "native_name": "fn_003363c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003381d0",
+        "native_name": "fn_003381d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0033f150",
+        "native_name": "fn_0033f150"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0033fc40",
+        "native_name": "fn_0033fc40"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00341a90",
+        "native_name": "fn_00341a90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00342fb0",
+        "native_name": "fn_00342fb0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00343460",
+        "native_name": "fn_00343460"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00343470",
+        "native_name": "fn_00343470"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0034ee30",
+        "native_name": "fn_0034ee30"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003510a0",
+        "native_name": "fn_003510a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00351d70",
+        "native_name": "fn_00351d70"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00351d90",
+        "native_name": "fn_00351d90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003520d0",
+        "native_name": "fn_003520d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003520e0",
+        "native_name": "fn_003520e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00359240",
+        "native_name": "fn_00359240"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00359260",
+        "native_name": "fn_00359260"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00359280",
+        "native_name": "fn_00359280"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003592a0",
+        "native_name": "fn_003592a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00359f70",
+        "native_name": "fn_00359f70"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00359f90",
+        "native_name": "fn_00359f90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035d090",
+        "native_name": "fn_0035d090"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035d0e0",
+        "native_name": "fn_0035d0e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035d0f0",
+        "native_name": "fn_0035d0f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035e120",
+        "native_name": "fn_0035e120"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035eda0",
+        "native_name": "fn_0035eda0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035eec0",
+        "native_name": "fn_0035eec0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035eed0",
+        "native_name": "fn_0035eed0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035f210",
+        "native_name": "fn_0035f210"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035f310",
+        "native_name": "fn_0035f310"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0035f3f0",
+        "native_name": "fn_0035f3f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00361be0",
+        "native_name": "fn_00361be0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00367bb0",
+        "native_name": "fn_00367bb0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003687c0",
+        "native_name": "fn_003687c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00368830",
+        "native_name": "fn_00368830"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003688b0",
+        "native_name": "fn_003688b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00369390",
+        "native_name": "fn_00369390"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00369ad0",
+        "native_name": "fn_00369ad0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00369e00",
+        "native_name": "fn_00369e00"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0036a710",
+        "native_name": "fn_0036a710"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0036a730",
+        "native_name": "fn_0036a730"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0036a750",
+        "native_name": "fn_0036a750"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0036a770",
+        "native_name": "fn_0036a770"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0036a790",
+        "native_name": "fn_0036a790"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0036a7b0",
+        "native_name": "fn_0036a7b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0036b8a0",
+        "native_name": "fn_0036b8a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0036b8b0",
+        "native_name": "fn_0036b8b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0037c440",
+        "native_name": "fn_0037c440"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0037ea90",
+        "native_name": "fn_0037ea90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00383140",
+        "native_name": "fn_00383140"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00383fe0",
+        "native_name": "fn_00383fe0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00384110",
+        "native_name": "fn_00384110"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00385540",
+        "native_name": "fn_00385540"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003856c0",
+        "native_name": "fn_003856c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00386550",
+        "native_name": "fn_00386550"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00388120",
+        "native_name": "fn_00388120"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003904a0",
+        "native_name": "fn_003904a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003904b0",
+        "native_name": "fn_003904b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003904c0",
+        "native_name": "fn_003904c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003904d0",
+        "native_name": "fn_003904d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00395270",
+        "native_name": "fn_00395270"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00396860",
+        "native_name": "fn_00396860"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00399d50",
+        "native_name": "fn_00399d50"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0039cf60",
+        "native_name": "fn_0039cf60"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0039f1f0",
+        "native_name": "fn_0039f1f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0039f240",
+        "native_name": "fn_0039f240"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0039f280",
+        "native_name": "fn_0039f280"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003a71a0",
+        "native_name": "fn_003a71a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003b6a70",
+        "native_name": "fn_003b6a70"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003b80e0",
+        "native_name": "fn_003b80e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003b80f0",
+        "native_name": "fn_003b80f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003ba400",
+        "native_name": "fn_003ba400"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003d99c0",
+        "native_name": "fn_003d99c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003dd6e8",
+        "native_name": "fn_003dd6e8"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003dd768",
+        "native_name": "fn_003dd768"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003dd808",
+        "native_name": "fn_003dd808"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003dd828",
+        "native_name": "fn_003dd828"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003dd848",
+        "native_name": "fn_003dd848"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003dd868",
+        "native_name": "fn_003dd868"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003ddc80",
+        "native_name": "fn_003ddc80"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003de8e0",
+        "native_name": "fn_003de8e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003def20",
+        "native_name": "fn_003def20"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003defa0",
+        "native_name": "fn_003defa0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "003e5240",
+        "native_name": "fn_003e5240"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0042a1a0",
+        "native_name": "fn_0042a1a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0042b3a0",
+        "native_name": "fn_0042b3a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0042c030",
+        "native_name": "fn_0042c030"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0042c070",
+        "native_name": "fn_0042c070"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0042c080",
+        "native_name": "fn_0042c080"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0042c220",
+        "native_name": "fn_0042c220"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00451e50",
+        "native_name": "fn_00451e50"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0045be80",
+        "native_name": "fn_0045be80"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0046f800",
+        "native_name": "fn_0046f800"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "0048b0b0",
+        "native_name": "fn_0048b0b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004af200",
+        "native_name": "fn_004af200"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004b9020",
+        "native_name": "fn_004b9020"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bd5a0",
+        "native_name": "fn_004bd5a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bd5e0",
+        "native_name": "fn_004bd5e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bd6b0",
+        "native_name": "fn_004bd6b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bd7c0",
+        "native_name": "fn_004bd7c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bd820",
+        "native_name": "fn_004bd820"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bd8a0",
+        "native_name": "fn_004bd8a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bd8e0",
+        "native_name": "fn_004bd8e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004bd930",
+        "native_name": "fn_004bd930"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004be070",
+        "native_name": "fn_004be070"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c0b80",
+        "native_name": "fn_004c0b80"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2690",
+        "native_name": "fn_004c2690"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c26b0",
+        "native_name": "fn_004c26b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c26c0",
+        "native_name": "fn_004c26c0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c26d0",
+        "native_name": "fn_004c26d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c26f0",
+        "native_name": "fn_004c26f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2700",
+        "native_name": "fn_004c2700"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2a90",
+        "native_name": "fn_004c2a90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2b50",
+        "native_name": "fn_004c2b50"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2b60",
+        "native_name": "fn_004c2b60"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2b70",
+        "native_name": "fn_004c2b70"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2b90",
+        "native_name": "fn_004c2b90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2c50",
+        "native_name": "fn_004c2c50"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2c70",
+        "native_name": "fn_004c2c70"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c2c90",
+        "native_name": "fn_004c2c90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c4ad0",
+        "native_name": "fn_004c4ad0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c4ae0",
+        "native_name": "fn_004c4ae0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c4af0",
+        "native_name": "fn_004c4af0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c4b00",
+        "native_name": "fn_004c4b00"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c4b10",
+        "native_name": "fn_004c4b10"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c4b20",
+        "native_name": "fn_004c4b20"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c4eb0",
+        "native_name": "fn_004c4eb0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c6ce0",
+        "native_name": "fn_004c6ce0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c6d90",
+        "native_name": "fn_004c6d90"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c6da0",
+        "native_name": "fn_004c6da0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c6db0",
+        "native_name": "fn_004c6db0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c6dc0",
+        "native_name": "fn_004c6dc0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004c8280",
+        "native_name": "fn_004c8280"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004ca8e0",
+        "native_name": "fn_004ca8e0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004cc3f0",
+        "native_name": "fn_004cc3f0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004d4430",
+        "native_name": "fn_004d4430"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004d5a30",
+        "native_name": "fn_004d5a30"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004d7200",
+        "native_name": "fn_004d7200"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004d7850",
+        "native_name": "fn_004d7850"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004dd330",
+        "native_name": "fn_004dd330"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004dd340",
+        "native_name": "fn_004dd340"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004dfea0",
+        "native_name": "fn_004dfea0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e0000",
+        "native_name": "fn_004e0000"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e0020",
+        "native_name": "fn_004e0020"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e0040",
+        "native_name": "fn_004e0040"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e0050",
+        "native_name": "fn_004e0050"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e0070",
+        "native_name": "fn_004e0070"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e0080",
+        "native_name": "fn_004e0080"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e00a0",
+        "native_name": "fn_004e00a0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e0f10",
+        "native_name": "fn_004e0f10"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e38d0",
+        "native_name": "fn_004e38d0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004e52b0",
+        "native_name": "fn_004e52b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "004ef1b0",
+        "native_name": "fn_004ef1b0"
+      },
+      {
+        "module": "SLUS_214.10",
+        "address": "00522320",
+        "native_name": "fn_00522320"
       }
     ],
     "measurement": {
       "proof_path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-overlay-initializers\\transform_proof.json",
       "proof_sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283",
       "receipt_path": "D:\\Codex\\work\\mkar-pivot-20261201\\verification\\VERIFICATION.json",
-      "receipt_sha256": "159523d9573045291fee4268af835cef488122d61dfe66b6a5931c3e0f99d659",
+      "receipt_sha256": "0d4a22e10372c290ce7223edb15b2ad4695d568e91a42ecb72474114b672a53f",
       "external_build_dir": "D:\\Codex\\work\\mkar-pivot-20261201\\build"
-    }
+    },
+    "additional_measurements": [
+      {
+        "schema": "native_typed_v2_stage_b_v1",
+        "functions": [
+          {
+            "module": "SLUS_214.10",
+            "address": "00102418",
+            "native_name": "fn_00102418"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00102478",
+            "native_name": "fn_00102478"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0010cec8",
+            "native_name": "fn_0010cec8"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0010ced8",
+            "native_name": "fn_0010ced8"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0010cf90",
+            "native_name": "fn_0010cf90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0010e360",
+            "native_name": "fn_0010e360"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00121910",
+            "native_name": "fn_00121910"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00121a30",
+            "native_name": "fn_00121a30"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00121d30",
+            "native_name": "fn_00121d30"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00121e08",
+            "native_name": "fn_00121e08"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00122240",
+            "native_name": "fn_00122240"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00122288",
+            "native_name": "fn_00122288"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001319a0",
+            "native_name": "fn_001319a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00141a80",
+            "native_name": "fn_00141a80"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00151260",
+            "native_name": "fn_00151260"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00151290",
+            "native_name": "fn_00151290"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001512d0",
+            "native_name": "fn_001512d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001512e0",
+            "native_name": "fn_001512e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00152920",
+            "native_name": "fn_00152920"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001535a0",
+            "native_name": "fn_001535a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00153cc0",
+            "native_name": "fn_00153cc0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001559e0",
+            "native_name": "fn_001559e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001568f0",
+            "native_name": "fn_001568f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00156f60",
+            "native_name": "fn_00156f60"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00159c70",
+            "native_name": "fn_00159c70"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0015eb10",
+            "native_name": "fn_0015eb10"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00163cb0",
+            "native_name": "fn_00163cb0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00163cc0",
+            "native_name": "fn_00163cc0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00164050",
+            "native_name": "fn_00164050"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00185cb0",
+            "native_name": "fn_00185cb0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00185cc0",
+            "native_name": "fn_00185cc0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00189bd0",
+            "native_name": "fn_00189bd0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0019d180",
+            "native_name": "fn_0019d180"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0019f510",
+            "native_name": "fn_0019f510"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0019f670",
+            "native_name": "fn_0019f670"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001a3c40",
+            "native_name": "fn_001a3c40"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001a41d0",
+            "native_name": "fn_001a41d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001af0b0",
+            "native_name": "fn_001af0b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001c10a0",
+            "native_name": "fn_001c10a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001c2f80",
+            "native_name": "fn_001c2f80"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001c4af0",
+            "native_name": "fn_001c4af0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001c4b00",
+            "native_name": "fn_001c4b00"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001c9010",
+            "native_name": "fn_001c9010"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001c9020",
+            "native_name": "fn_001c9020"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001c9030",
+            "native_name": "fn_001c9030"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001c9040",
+            "native_name": "fn_001c9040"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001ccef0",
+            "native_name": "fn_001ccef0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001cdbd0",
+            "native_name": "fn_001cdbd0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001cfa00",
+            "native_name": "fn_001cfa00"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001d66f0",
+            "native_name": "fn_001d66f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001d75e0",
+            "native_name": "fn_001d75e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001d77b0",
+            "native_name": "fn_001d77b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001d77c0",
+            "native_name": "fn_001d77c0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001d8e88",
+            "native_name": "fn_001d8e88"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001d8e90",
+            "native_name": "fn_001d8e90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001da8f8",
+            "native_name": "fn_001da8f8"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001dbee0",
+            "native_name": "fn_001dbee0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "001f9d80",
+            "native_name": "fn_001f9d80"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00212b30",
+            "native_name": "fn_00212b30"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0021afc0",
+            "native_name": "fn_0021afc0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0021afd0",
+            "native_name": "fn_0021afd0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0021f800",
+            "native_name": "fn_0021f800"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00225d90",
+            "native_name": "fn_00225d90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00226190",
+            "native_name": "fn_00226190"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0022c5d0",
+            "native_name": "fn_0022c5d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0022c5f0",
+            "native_name": "fn_0022c5f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0022c620",
+            "native_name": "fn_0022c620"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0022c650",
+            "native_name": "fn_0022c650"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00241b70",
+            "native_name": "fn_00241b70"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00249a50",
+            "native_name": "fn_00249a50"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0025ba20",
+            "native_name": "fn_0025ba20"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00261090",
+            "native_name": "fn_00261090"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0026dc50",
+            "native_name": "fn_0026dc50"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0026de50",
+            "native_name": "fn_0026de50"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0026df10",
+            "native_name": "fn_0026df10"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0026e230",
+            "native_name": "fn_0026e230"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0026e4a0",
+            "native_name": "fn_0026e4a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0026e8e0",
+            "native_name": "fn_0026e8e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0026ed50",
+            "native_name": "fn_0026ed50"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0026f1e0",
+            "native_name": "fn_0026f1e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00286af0",
+            "native_name": "fn_00286af0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0028e8f0",
+            "native_name": "fn_0028e8f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0028e910",
+            "native_name": "fn_0028e910"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0028e940",
+            "native_name": "fn_0028e940"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0028e960",
+            "native_name": "fn_0028e960"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0028e990",
+            "native_name": "fn_0028e990"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0028e9b0",
+            "native_name": "fn_0028e9b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002956a0",
+            "native_name": "fn_002956a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002956b0",
+            "native_name": "fn_002956b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002960c8",
+            "native_name": "fn_002960c8"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00296d08",
+            "native_name": "fn_00296d08"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00296d40",
+            "native_name": "fn_00296d40"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0029bba8",
+            "native_name": "fn_0029bba8"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0029bbe0",
+            "native_name": "fn_0029bbe0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002ac7d8",
+            "native_name": "fn_002ac7d8"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002b18f0",
+            "native_name": "fn_002b18f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002b78a0",
+            "native_name": "fn_002b78a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002bc810",
+            "native_name": "fn_002bc810"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002d2290",
+            "native_name": "fn_002d2290"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002d22e0",
+            "native_name": "fn_002d22e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002d23c8",
+            "native_name": "fn_002d23c8"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002d39a0",
+            "native_name": "fn_002d39a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002dee30",
+            "native_name": "fn_002dee30"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002df460",
+            "native_name": "fn_002df460"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002df5d0",
+            "native_name": "fn_002df5d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002e16f0",
+            "native_name": "fn_002e16f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002e1700",
+            "native_name": "fn_002e1700"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002e1710",
+            "native_name": "fn_002e1710"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002e1730",
+            "native_name": "fn_002e1730"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002e1740",
+            "native_name": "fn_002e1740"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002e1750",
+            "native_name": "fn_002e1750"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002e1e90",
+            "native_name": "fn_002e1e90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002e8b70",
+            "native_name": "fn_002e8b70"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002e8cd0",
+            "native_name": "fn_002e8cd0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002ec510",
+            "native_name": "fn_002ec510"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002ec5a0",
+            "native_name": "fn_002ec5a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "002f8ee0",
+            "native_name": "fn_002f8ee0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003106d0",
+            "native_name": "fn_003106d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003106e0",
+            "native_name": "fn_003106e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00310710",
+            "native_name": "fn_00310710"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00314b00",
+            "native_name": "fn_00314b00"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00323ff0",
+            "native_name": "fn_00323ff0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00324500",
+            "native_name": "fn_00324500"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00327a30",
+            "native_name": "fn_00327a30"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00328a10",
+            "native_name": "fn_00328a10"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00328b30",
+            "native_name": "fn_00328b30"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0032ba00",
+            "native_name": "fn_0032ba00"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003304d0",
+            "native_name": "fn_003304d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003342d0",
+            "native_name": "fn_003342d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003363c0",
+            "native_name": "fn_003363c0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003381d0",
+            "native_name": "fn_003381d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0033f150",
+            "native_name": "fn_0033f150"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0033fc40",
+            "native_name": "fn_0033fc40"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00341a90",
+            "native_name": "fn_00341a90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00342fb0",
+            "native_name": "fn_00342fb0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00343460",
+            "native_name": "fn_00343460"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00343470",
+            "native_name": "fn_00343470"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0034ee30",
+            "native_name": "fn_0034ee30"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003510a0",
+            "native_name": "fn_003510a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00351d70",
+            "native_name": "fn_00351d70"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00351d90",
+            "native_name": "fn_00351d90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003520d0",
+            "native_name": "fn_003520d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003520e0",
+            "native_name": "fn_003520e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00359240",
+            "native_name": "fn_00359240"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00359260",
+            "native_name": "fn_00359260"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00359280",
+            "native_name": "fn_00359280"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003592a0",
+            "native_name": "fn_003592a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00359f70",
+            "native_name": "fn_00359f70"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00359f90",
+            "native_name": "fn_00359f90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035d090",
+            "native_name": "fn_0035d090"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035d0e0",
+            "native_name": "fn_0035d0e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035d0f0",
+            "native_name": "fn_0035d0f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035e120",
+            "native_name": "fn_0035e120"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035eda0",
+            "native_name": "fn_0035eda0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035eec0",
+            "native_name": "fn_0035eec0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035eed0",
+            "native_name": "fn_0035eed0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035f210",
+            "native_name": "fn_0035f210"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035f310",
+            "native_name": "fn_0035f310"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0035f3f0",
+            "native_name": "fn_0035f3f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00361be0",
+            "native_name": "fn_00361be0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00367bb0",
+            "native_name": "fn_00367bb0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003687c0",
+            "native_name": "fn_003687c0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00368830",
+            "native_name": "fn_00368830"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003688b0",
+            "native_name": "fn_003688b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00369390",
+            "native_name": "fn_00369390"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00369ad0",
+            "native_name": "fn_00369ad0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00369e00",
+            "native_name": "fn_00369e00"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0036a710",
+            "native_name": "fn_0036a710"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0036a730",
+            "native_name": "fn_0036a730"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0036a750",
+            "native_name": "fn_0036a750"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0036a770",
+            "native_name": "fn_0036a770"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0036a790",
+            "native_name": "fn_0036a790"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0036a7b0",
+            "native_name": "fn_0036a7b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0036b8a0",
+            "native_name": "fn_0036b8a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0036b8b0",
+            "native_name": "fn_0036b8b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0037c440",
+            "native_name": "fn_0037c440"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0037ea90",
+            "native_name": "fn_0037ea90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00383140",
+            "native_name": "fn_00383140"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00383fe0",
+            "native_name": "fn_00383fe0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00384110",
+            "native_name": "fn_00384110"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00385540",
+            "native_name": "fn_00385540"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003856c0",
+            "native_name": "fn_003856c0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00386550",
+            "native_name": "fn_00386550"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00388120",
+            "native_name": "fn_00388120"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003904a0",
+            "native_name": "fn_003904a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003904b0",
+            "native_name": "fn_003904b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003904c0",
+            "native_name": "fn_003904c0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003904d0",
+            "native_name": "fn_003904d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00395270",
+            "native_name": "fn_00395270"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00396860",
+            "native_name": "fn_00396860"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00399d50",
+            "native_name": "fn_00399d50"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0039cf60",
+            "native_name": "fn_0039cf60"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0039f1f0",
+            "native_name": "fn_0039f1f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0039f240",
+            "native_name": "fn_0039f240"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0039f280",
+            "native_name": "fn_0039f280"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003a71a0",
+            "native_name": "fn_003a71a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003b6a70",
+            "native_name": "fn_003b6a70"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003b80e0",
+            "native_name": "fn_003b80e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003b80f0",
+            "native_name": "fn_003b80f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003ba400",
+            "native_name": "fn_003ba400"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003d99c0",
+            "native_name": "fn_003d99c0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003dd6e8",
+            "native_name": "fn_003dd6e8"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003dd768",
+            "native_name": "fn_003dd768"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003dd808",
+            "native_name": "fn_003dd808"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003dd828",
+            "native_name": "fn_003dd828"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003dd848",
+            "native_name": "fn_003dd848"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003dd868",
+            "native_name": "fn_003dd868"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003ddc80",
+            "native_name": "fn_003ddc80"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003de8e0",
+            "native_name": "fn_003de8e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003def20",
+            "native_name": "fn_003def20"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003defa0",
+            "native_name": "fn_003defa0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "003e5240",
+            "native_name": "fn_003e5240"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0042a1a0",
+            "native_name": "fn_0042a1a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0042b3a0",
+            "native_name": "fn_0042b3a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0042c030",
+            "native_name": "fn_0042c030"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0042c070",
+            "native_name": "fn_0042c070"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0042c080",
+            "native_name": "fn_0042c080"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0042c220",
+            "native_name": "fn_0042c220"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00451e50",
+            "native_name": "fn_00451e50"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0045be80",
+            "native_name": "fn_0045be80"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0046f800",
+            "native_name": "fn_0046f800"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "0048b0b0",
+            "native_name": "fn_0048b0b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004af200",
+            "native_name": "fn_004af200"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004b9020",
+            "native_name": "fn_004b9020"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004bd5a0",
+            "native_name": "fn_004bd5a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004bd5e0",
+            "native_name": "fn_004bd5e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004bd6b0",
+            "native_name": "fn_004bd6b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004bd7c0",
+            "native_name": "fn_004bd7c0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004bd820",
+            "native_name": "fn_004bd820"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004bd8a0",
+            "native_name": "fn_004bd8a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004bd8e0",
+            "native_name": "fn_004bd8e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004bd930",
+            "native_name": "fn_004bd930"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004be070",
+            "native_name": "fn_004be070"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c0b80",
+            "native_name": "fn_004c0b80"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2690",
+            "native_name": "fn_004c2690"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c26b0",
+            "native_name": "fn_004c26b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c26c0",
+            "native_name": "fn_004c26c0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c26d0",
+            "native_name": "fn_004c26d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c26f0",
+            "native_name": "fn_004c26f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2700",
+            "native_name": "fn_004c2700"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2a90",
+            "native_name": "fn_004c2a90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2b50",
+            "native_name": "fn_004c2b50"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2b60",
+            "native_name": "fn_004c2b60"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2b70",
+            "native_name": "fn_004c2b70"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2b90",
+            "native_name": "fn_004c2b90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2c50",
+            "native_name": "fn_004c2c50"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2c70",
+            "native_name": "fn_004c2c70"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c2c90",
+            "native_name": "fn_004c2c90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c4ad0",
+            "native_name": "fn_004c4ad0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c4ae0",
+            "native_name": "fn_004c4ae0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c4af0",
+            "native_name": "fn_004c4af0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c4b00",
+            "native_name": "fn_004c4b00"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c4b10",
+            "native_name": "fn_004c4b10"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c4b20",
+            "native_name": "fn_004c4b20"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c4eb0",
+            "native_name": "fn_004c4eb0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c6ce0",
+            "native_name": "fn_004c6ce0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c6d90",
+            "native_name": "fn_004c6d90"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c6da0",
+            "native_name": "fn_004c6da0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c6db0",
+            "native_name": "fn_004c6db0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c6dc0",
+            "native_name": "fn_004c6dc0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004c8280",
+            "native_name": "fn_004c8280"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004ca8e0",
+            "native_name": "fn_004ca8e0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004cc3f0",
+            "native_name": "fn_004cc3f0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004d4430",
+            "native_name": "fn_004d4430"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004d5a30",
+            "native_name": "fn_004d5a30"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004d7200",
+            "native_name": "fn_004d7200"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004d7850",
+            "native_name": "fn_004d7850"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004dd330",
+            "native_name": "fn_004dd330"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004dd340",
+            "native_name": "fn_004dd340"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004dfea0",
+            "native_name": "fn_004dfea0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e0000",
+            "native_name": "fn_004e0000"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e0020",
+            "native_name": "fn_004e0020"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e0040",
+            "native_name": "fn_004e0040"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e0050",
+            "native_name": "fn_004e0050"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e0070",
+            "native_name": "fn_004e0070"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e0080",
+            "native_name": "fn_004e0080"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e00a0",
+            "native_name": "fn_004e00a0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e0f10",
+            "native_name": "fn_004e0f10"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e38d0",
+            "native_name": "fn_004e38d0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004e52b0",
+            "native_name": "fn_004e52b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "004ef1b0",
+            "native_name": "fn_004ef1b0"
+          },
+          {
+            "module": "SLUS_214.10",
+            "address": "00522320",
+            "native_name": "fn_00522320"
+          }
+        ],
+        "proof_path": "D:\\Codex\\work\\mkar-pivot-20261201\\verification\\V2_STAGE_B_PROOF.json",
+        "proof_sha256": "a0e0ad282f0299b176918d42dd06e888899cc4e0e8c792abb092f66c191ad4ef",
+        "receipt_path": "D:\\Codex\\work\\mkar-pivot-20261201\\verification\\V2_STAGE_B_RECEIPT.json",
+        "receipt_sha256": "0366b22518a0fc3759f25ea4960cbdc47aba6bb404cfe5284f0a69be957391bc"
+      }
+    ]
   },
   "entry_measurement": {
     "method": "Nonzero generated entry-map element and exact switch target; never unit-range membership",

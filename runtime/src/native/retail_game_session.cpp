@@ -76,6 +76,28 @@ bool NativeRetailGameSession::store_scalar_mode_from_source(
     scalar_mode_ = mode;
     return true;
 }
+std::optional<std::int32_t> NativeRetailGameSession::auxiliary_first(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(auxiliary_.first);
+}
+bool NativeRetailGameSession::store_auxiliary_first_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    auxiliary_.first = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::auxiliary_second(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(auxiliary_.second);
+}
+bool NativeRetailGameSession::store_auxiliary_second_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    auxiliary_.second = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
 std::optional<game::MaterialScalarWord> NativeRetailGameSession::current_scene_scalar(
     RetailGameSessionFailure& failure) const noexcept {
     if (!validate_current_thread(failure)) return {};

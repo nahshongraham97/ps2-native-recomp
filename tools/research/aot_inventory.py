@@ -307,8 +307,97 @@ def verify_transformed_functions(repo: Path, inventory: dict, rows: list[dict]) 
     if checks["native-object"]["archive_sha256"] != sha(admitted_file("b/libmka_transformed_overlay_initializers.a")) or checks["native-object"]["undefined_symbols"]:
         raise AssertionError("Transformed native archive changed or has runtime dependencies")
     for group in additional:
-        verify_relative_receiver_measurement(root, admitted_file, group, originals, sha(original_manifest))
+        schema = group.get("schema")
+        if schema == "relative_receiver_measurement_v1":
+            verify_relative_receiver_measurement(root, admitted_file, group, originals, sha(original_manifest))
+        elif schema == "native_typed_v2_stage_b_v1":
+            verify_native_typed_v2_measurement(admitted_file, group, originals, sha(original_manifest), rows)
+        else:
+            raise AssertionError("Unsupported additional transform ABI/function identity")
     return all_functions
+
+
+def verify_native_typed_v2_measurement(admitted_file, group, originals, input_manifest_sha256, rows):
+    """Fail-closed verifier for strict Stage-B native_typed_v2 C++ outputs and differential/object receipts."""
+    if group.get("schema") != "native_typed_v2_stage_b_v1" or not group.get("functions"):
+        raise AssertionError("Unsupported/empty native_typed_v2_stage_b_v1 group")
+    proof_path, receipt_path = (admitted_file(group[key], evidence=True) for key in ("proof_path", "receipt_path"))
+    if sha(proof_path) != group["proof_sha256"] or sha(receipt_path) != group["receipt_sha256"]:
+        raise AssertionError("Stage-B v2 transform proof/receipt changed")
+    proof, receipt = (json.loads(path.read_text(encoding="utf-8")) for path in (proof_path, receipt_path))
+    if (receipt.get("status") != "PASS" or receipt.get("proof_sha256") != sha(proof_path)
+        or receipt.get("functions") != group["functions"]
+        or receipt.get("input_manifest_sha256") != input_manifest_sha256):
+        raise AssertionError("Stage-B v2 receipt does not pass for credited functions/inputs")
+    expected_elf_sha = originals["games/mkarmageddon/disc/SLUS_214.10"]["sha256"]
+    if (proof.get("schema") != "native_typed_v2_stage_b_proof_v1" or proof.get("status") != "PASS"
+        or proof.get("elf_sha256") != expected_elf_sha or receipt.get("elf_sha256") != expected_elf_sha
+        or proof.get("functions") != group["functions"]):
+        raise AssertionError("Stage-B v2 proof schema, ELF identity, or function list mismatch")
+    sources = receipt["source_sha256"]
+    v2_dir = proof["v2_output_dir"]
+    required_sources = {
+        "recomp/native_typed_v2.hpp", "recomp/native_typed_v2.cpp", "recomp/native_typed_v2_main.cpp",
+        "cmake/native_typed.cmake", "tests/test_native_typed_v2.cpp",
+        "tests/test_native_typed_v2_e2.cpp", "tests/test_native_typed_v2_retail.cpp",
+        "runtime/include/mka/retail_game_session.hpp", "runtime/src/native/retail_game_session.cpp",
+        v2_dir + "/native_typed_retail_v2.hpp", v2_dir + "/native_typed_retail_v2.cpp", v2_dir + "/e2_dispatch.inc",
+    }
+    if not required_sources <= sources.keys():
+        raise AssertionError("Stage-B v2 source manifest omits required compiler/test/session/generated files")
+    for relative, expected in sources.items():
+        if sha(admitted_file(relative)) != expected:
+            raise AssertionError("Stage-B v2 measured source/output changed: " + relative)
+    for name, expected in proof["outputs"].items():
+        if sources.get(v2_dir + "/" + name) != expected:
+            raise AssertionError("Stage-B v2 proof output digest differs from compiled source: " + name)
+    hpp_text = admitted_file(v2_dir + "/native_typed_retail_v2.hpp").read_text(encoding="utf-8")
+    cpp_text = admitted_file(v2_dir + "/native_typed_retail_v2.cpp").read_text(encoding="utf-8")
+    inc_text = admitted_file(v2_dir + "/e2_dispatch.inc").read_text(encoding="utf-8")
+    forbidden = (
+        "MemSpan", "ConstMemSpan", "buf_ld", "buf_st", "buf_lwl", "buf_swl",
+        "frame.data()", "alignas(16) std::array<std::uint8_t", "0x10000000",
+        "std::memcpy", "g_ram", "g_spr", "c.r[", "ld32(", "st32(",
+    )
+    for token in forbidden:
+        if token in hpp_text or token in cpp_text:
+            raise AssertionError("Stage-B v2 zero-emulation token leak: " + token)
+    decls = sorted(set(re.findall(r"\bfn_([0-9a-f]{8})\(", hpp_text)))
+    defs = sorted(set(re.findall(r"^[^\s/][^\n]*\bfn_([0-9a-f]{8})\(", cpp_text, re.M)))
+    e2_addrs = sorted(set(re.findall(r"\{0x([0-9a-f]{8})u,\s*\"fn_[0-9a-f]{8}\"", inc_text)))
+    expected_addrs = sorted(item["address"].lower() for item in group["functions"])
+    if len(expected_addrs) != len(set(expected_addrs)) or decls != expected_addrs or defs != expected_addrs:
+        raise AssertionError("Stage-B v2 credited list does not match generated declarations/definitions")
+    if [item.get("module") for item in group["functions"]].count("SLUS_214.10") != len(group["functions"]):
+        raise AssertionError("Stage-B v2 group contains non-SLUS module entry")
+    if any(item.get("native_name") != "fn_" + item["address"].lower() for item in group["functions"]):
+        raise AssertionError("Stage-B v2 group has noncanonical native function name")
+    in_scope_slus = {r["address"].lower() for r in rows if r["module"] == "SLUS_214.10" and r["status"] != "out-of-scope-stubbed"}
+    if not set(expected_addrs) <= in_scope_slus:
+        raise AssertionError("Stage-B v2 credited function is excluded/uncatalogued")
+    e2_expected = sorted(name.removeprefix("fn_") for name in proof.get("e2_functions", []))
+    sess_expected = sorted(name.removeprefix("fn_") for name in proof.get("session_functions", []))
+    if e2_addrs != e2_expected or sorted(set(decls) - set(e2_addrs)) != sess_expected:
+        raise AssertionError("Stage-B v2 E2/session partition differs from generated dispatch table")
+    checks = {item["name"]: item for item in receipt.get("checks", [])}
+    required_checks = {"v2-unit", "v2-e2", "v2-retail", "native-object"}
+    if not required_checks <= checks.keys() or any(checks[key].get("status") != "PASS" for key in required_checks):
+        raise AssertionError("Stage-B v2 verification checks incomplete")
+    for key, bin_path in (("v2-unit", "b/test_native_typed_v2.exe"),
+                          ("v2-e2", "b/test_native_typed_v2_e2.exe"),
+                          ("v2-retail", "b/test_native_typed_v2_retail.exe")):
+        if checks[key].get("exit_code") != 0 or checks[key].get("binary_sha256") != sha(admitted_file(bin_path)):
+            raise AssertionError("Stage-B v2 test executable changed or failed: " + key)
+    e2_chk = checks["v2-e2"]
+    if (e2_chk.get("total") != len(e2_addrs) or e2_chk.get("passed") != len(e2_addrs)
+        or e2_chk.get("mismatches") != 0 or e2_chk.get("timeouts") != 0
+        or e2_chk.get("planted_defects") != "REJECTED"):
+        raise AssertionError("Stage-B v2 E2 differential summary incomplete or mismatched")
+    obj = checks["native-object"]
+    if (obj.get("archive_sha256") != sha(admitted_file("b/libmka_native_typed_v2_retail.a"))
+        or obj.get("defined_function_count") != len(expected_addrs)
+        or obj.get("disallowed_undefined_symbols")):
+        raise AssertionError("Stage-B v2 static library changed or has disallowed runtime dependencies")
 
 
 def verify_relative_receiver_measurement(root, admitted_file, group, originals, input_manifest_sha256):

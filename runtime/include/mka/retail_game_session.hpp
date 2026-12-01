@@ -55,6 +55,11 @@ public:
     // 185CB0/185CC0 scalar game mode; distinct from history, reentry and profile.
     std::optional<std::int32_t> scalar_mode(RetailGameSessionFailure&) const noexcept;
     bool store_scalar_mode_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    // 26F1E0/26ED50 native auxiliary words stored cleanly on NativeRetailAuxiliaryWords.
+    std::optional<std::int32_t> auxiliary_first(RetailGameSessionFailure&) const noexcept;
+    bool store_auxiliary_first_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> auxiliary_second(RetailGameSessionFailure&) const noexcept;
+    bool store_auxiliary_second_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
     // Distinct raw source values: the current scene scalar and its explicit
     // particle publication. Neither is the material/physics game-step delta.
     std::optional<game::MaterialScalarWord> current_scene_scalar(

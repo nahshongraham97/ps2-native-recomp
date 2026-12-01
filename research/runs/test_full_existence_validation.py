@@ -1041,6 +1041,27 @@ std::uint64_t initialize_movier(OverlaySelection& owner) noexcept {
             assert "proof/measurement changed" in str(error), str(error)
         else:
             raise AssertionError("Unauthenticated transform proof was accepted")
+    for idx, grp in enumerate(tx.get("additional_measurements", [])):
+        if grp.get("schema") == "native_typed_v2_stage_b_v1":
+            forged_v2 = copy.deepcopy(inventory)
+            forged_v2["memory_abi_transform"]["additional_measurements"][idx]["proof_sha256"] = "0" * 64
+            try:
+                verify_transformed_functions(REPO, forged_v2, ledger_rows)
+            except AssertionError as error:
+                assert "Stage-B v2 transform proof/receipt changed" in str(error), str(error)
+            else:
+                raise AssertionError("Unauthenticated Stage-B v2 proof was accepted")
+            forged_v2_fn = copy.deepcopy(inventory)
+            fake_fn = {"module": "SLUS_214.10", "address": "00100008", "native_name": "fn_00100008"}
+            forged_v2_fn["memory_abi_transform"]["additional_measurements"][idx]["functions"][0] = fake_fn
+            pos = len(tx["functions"]) - len(grp["functions"])
+            forged_v2_fn["memory_abi_transform"]["functions"][pos] = fake_fn
+            try:
+                verify_transformed_functions(REPO, forged_v2_fn, ledger_rows)
+            except AssertionError as error:
+                assert "Stage-B v2 receipt does not pass" in str(error), str(error)
+            else:
+                raise AssertionError("Tampered Stage-B v2 function entry was accepted")
     print("  Scalar-only credit and altered proof rejected without changing measured files.")
 
     test_bounded_census_failures(ps2_ledger, ps2_map)
