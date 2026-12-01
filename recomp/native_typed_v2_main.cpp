@@ -1,0 +1,256 @@
+#include "native_typed_v2.hpp"
+
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <filesystem>
+#include <format>
+#include <fstream>
+#include <iterator>
+#include <map>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <string_view>
+#include <unordered_set>
+#include <vector>
+
+using namespace recomp::typed_v2;
+namespace fs = std::filesystem;
+
+namespace {
+
+std::vector<std::uint8_t> read_bytes(const fs::path& path) {
+    std::ifstream in(path, std::ios::binary | std::ios::ate);
+    if (!in) throw std::runtime_error("cannot open input file: " + path.string());
+    const auto sz = in.tellg();
+    in.seekg(0, std::ios::beg);
+    std::vector<std::uint8_t> data(static_cast<std::size_t>(sz));
+    if (sz > 0) in.read(reinterpret_cast<char*>(data.data()), sz);
+    if (in.bad()) throw std::runtime_error("cannot read input file: " + path.string());
+    return data;
+}
+
+std::string read_text(const fs::path& path) {
+    std::ifstream in(path, std::ios::binary);
+    if (!in) throw std::runtime_error("cannot open existing output: " + path.string());
+    return std::string(std::istreambuf_iterator<char>(in), {});
+}
+
+void publish(const fs::path& path, const std::string& bytes) {
+    if (fs::exists(path)) {
+        if (read_text(path) == bytes) return;
+    }
+    std::ofstream out(path, std::ios::binary);
+    if (!out) throw std::runtime_error("cannot create generated output: " + path.string());
+    out.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+    out.close();
+    if (!out) throw std::runtime_error("cannot finish generated output: " + path.string());
+}
+
+std::vector<std::uint32_t> load_slus_addrs(const fs::path& csv_path) {
+    std::ifstream in(csv_path);
+    if (!in) throw std::runtime_error("cannot open ledger CSV: " + csv_path.string());
+    std::vector<std::uint32_t> addrs;
+    std::string line;
+    std::getline(in, line);
+    while (std::getline(in, line)) {
+        if (line.rfind("SLUS_214.10,", 0) != 0) continue;
+        const auto p1 = line.find(',');
+        const auto p2 = line.find(',', p1 + 1);
+        if (p1 == std::string::npos || p2 == std::string::npos) continue;
+        addrs.push_back(static_cast<std::uint32_t>(std::stoul(line.substr(p1 + 1, p2 - p1 - 1), nullptr, 16)));
+    }
+    return addrs;
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    try {
+        if (argc < 5) {
+            std::fprintf(stderr, "usage: native_typed_v2_recomp ELF FUNCTIONS_CSV OUT_DIR ELF_SHA256 [--strict-stage-b] [--with-session-gp]\n");
+            return 2;
+        }
+        const auto elf = read_bytes(argv[1]);
+        const auto addrs = load_slus_addrs(argv[2]);
+        const fs::path out_dir = argv[3];
+        const std::string sha = argv[4];
+        bool strict_stage_b = false;
+        bool with_session_gp = false;
+        for (int i = 5; i < argc; ++i) {
+            const std::string_view arg = argv[i];
+            if (arg == "--strict-stage-b") strict_stage_b = true;
+            else if (arg == "--with-session-gp") with_session_gp = true;
+        }
+
+        std::unordered_set<std::uint32_t> all_entries(addrs.begin(), addrs.end());
+        std::vector<ConstDataRegion> ro_regions = {
+            ConstDataRegion{0x00500000u, 0x00598110u, "kSharedRodata_0"}
+        };
+        std::unordered_map<std::uint32_t, recomp::NativeFieldContract> session_gp;
+        if (with_session_gp) {
+            session_gp[0x0064dea4u] = recomp::NativeFieldContract{
+                0x0064dea4u,
+                "mka::retail::NativeRetailGameSession",
+                "scalar_mode",
+                "store_scalar_mode_from_source",
+                "RetailGameSessionFailure",
+                recomp::NativeValueType::signed_word,
+            };
+        }
+
+        std::unordered_map<std::uint32_t, CalleeSpec> known_callees;
+        std::vector<FunctionSpec> specs;
+        std::map<std::uint32_t, AnalyzedFunction> lifted_by_entry;
+
+        for (int wave = 1; wave <= 12; ++wave) {
+            std::vector<AnalyzedFunction> wave_new;
+            for (const std::uint32_t va : addrs) {
+                if (lifted_by_entry.count(va)) continue;
+                FunctionSpec spec;
+                spec.native_name = std::format("fn_{:08x}", va);
+                spec.source_entry = va;
+                spec.source_gp = 0x006540f0u;
+                spec.infer_signature = true;
+                spec.allow_gp_fields = with_session_gp;
+                if (with_session_gp) spec.shared_gp_fields = &session_gp;
+                spec.allow_direct_calls = (wave > 1);
+                spec.strict_stage_b = strict_stage_b;
+                spec.all_function_entries = &all_entries;
+                spec.shared_const_regions = &ro_regions;
+                if (wave > 1) spec.shared_callees = &known_callees;
+                FailureV2 f;
+                auto a = analyze_function_v2(elf, spec, f);
+                if (a) wave_new.push_back(*a);
+            }
+            if (wave_new.empty()) break;
+            for (const auto& a : wave_new) {
+                lifted_by_entry[a.source_entry] = a;
+                known_callees[a.source_entry] = CalleeSpec{
+                    a.source_entry, a.native_name, a.params, a.ret, a.ret_mem_param_reg, a.needs_session
+                };
+                FunctionSpec fs;
+                fs.native_name = a.native_name;
+                fs.source_entry = a.source_entry;
+                fs.source_gp = 0x006540f0u;
+                fs.params = a.params;
+                fs.ret = a.ret;
+                fs.ret_mem_param_reg = a.ret_mem_param_reg;
+                fs.infer_signature = false;
+                fs.allow_gp_fields = with_session_gp;
+                if (with_session_gp) fs.shared_gp_fields = &session_gp;
+                fs.allow_direct_calls = true;
+                fs.strict_stage_b = strict_stage_b;
+                fs.all_function_entries = &all_entries;
+                fs.shared_callees = &known_callees;
+                specs.push_back(std::move(fs));
+            }
+        }
+
+        ManifestV2 manifest;
+        manifest.source_sha256 = sha;
+        manifest.shared_const_regions = ro_regions;
+        manifest.functions = std::move(specs);
+        manifest.strict_stage_b = strict_stage_b;
+
+        FailureV2 emit_fail;
+        auto sources = emit_native_typed_v2(elf, manifest, emit_fail);
+        if (!sources) {
+            std::fprintf(stderr, "native_typed_v2_recomp failed: %s at 0x%08x (pc 0x%08x): %s\n",
+                         error_kind_name(emit_fail.kind), emit_fail.source_entry,
+                         emit_fail.pc, emit_fail.detail.c_str());
+            return 1;
+        }
+
+        if (strict_stage_b) {
+            const std::string both = sources->header + "\n" + sources->implementation;
+            const char* forbidden[] = {
+                "MemSpan", "ConstMemSpan", "buf_ld", "buf_st", "buf_lwl", "buf_swl",
+                "frame.data()", "alignas(16) std::array<std::uint8_t", "0x10000000",
+                "std::memcpy", "g_ram", "g_spr", "c.r[", "ld32(", "st32("
+            };
+            for (const char* pat : forbidden) {
+                if (both.find(pat) != std::string::npos) {
+                    std::fprintf(stderr, "STRICT STAGE-B VIOLATION: found forbidden token '%s'\n", pat);
+                    return 3;
+                }
+            }
+        }
+
+        std::ostringstream e2;
+        e2 << "// Generated E2 differential verification dispatch table\n";
+        std::vector<std::size_t> pure_indices;
+        for (std::size_t idx = 0; idx < sources->analyzed.size(); ++idx) {
+            const auto& a = sources->analyzed[idx];
+            if (a.needs_session) continue;
+            pure_indices.push_back(idx);
+            e2 << "static E2Result invoke_" << idx << "(std::uint32_t* gpr, float* fpr, E2SpanArg* spans) {\n"
+               << "    (void)gpr; (void)fpr; (void)spans;\n"
+               << "    E2Result res{};\n"
+               << "    res.ret_kind = " << int(a.ret) << ";\n";
+            std::ostringstream call_args;
+            for (std::size_t pi = 0; pi < a.params.size(); ++pi) {
+                if (pi) call_args << ", ";
+                const auto& p = a.params[pi];
+                switch (p.kind) {
+                case ParamKind::gpr_u32: call_args << "gpr[" << unsigned(p.reg_index) << "]"; break;
+                case ParamKind::gpr_u64: call_args << "static_cast<std::uint64_t>(static_cast<std::int64_t>(static_cast<std::int32_t>(gpr[" << unsigned(p.reg_index) << "])))"; break;
+                case ParamKind::fpr_f32: call_args << "fpr[" << unsigned(p.reg_index) << "]"; break;
+                case ParamKind::mem_mut:
+                    if (!strict_stage_b) call_args << "spans[" << unsigned(p.reg_index - 4) << "]";
+                    break;
+                case ParamKind::mem_const:
+                    if (!strict_stage_b) call_args << "mka::retail::generated_v2::ConstMemSpan(spans[" << unsigned(p.reg_index - 4) << "])";
+                    break;
+                }
+            }
+            switch (a.ret) {
+            case ReturnKind::none_void:
+                e2 << "    mka::retail::generated_v2::" << a.native_name << "(" << call_args.str() << ");\n";
+                break;
+            case ReturnKind::gpr_u32:
+            case ReturnKind::gpr_u64:
+                e2 << "    res.ret_u64 = mka::retail::generated_v2::" << a.native_name << "(" << call_args.str() << ");\n";
+                break;
+            case ReturnKind::fpr_f32:
+                e2 << "    res.ret_f32 = std::bit_cast<std::uint32_t>(mka::retail::generated_v2::" << a.native_name << "(" << call_args.str() << "));\n";
+                break;
+            case ReturnKind::mem_mut:
+            case ReturnKind::mem_const:
+                if (!strict_stage_b) {
+                    const unsigned k = a.ret_mem_param_reg - 4u;
+                    e2 << "    { const auto rs = mka::retail::generated_v2::" << a.native_name << "(" << call_args.str() << ");\n"
+                       << "      res.ret_u64 = rs.empty() ? 0ull : (0x" << std::format("{:08x}", 0x10000000u * (k + 1u))
+                       << "ull + static_cast<std::uint32_t>(rs.data - spans[" << k << "].data)); }\n";
+                }
+                break;
+            }
+            e2 << "    return res;\n}\n";
+        }
+        e2 << "const E2Entry kE2Entries[] = {\n";
+        for (const std::size_t idx : pure_indices) {
+            const auto& a = sources->analyzed[idx];
+            std::uint32_t mem_mask = 0;
+            for (const auto& p : a.params) {
+                if (p.kind == ParamKind::mem_mut || p.kind == ParamKind::mem_const) {
+                    mem_mask |= (1u << (p.reg_index - 4));
+                }
+            }
+            e2 << "    {0x" << std::format("{:08x}", a.source_entry) << "u, \"" << a.native_name << "\", "
+               << a.stack_frame_size << "u, " << mem_mask << "u, " << int(a.ret) << ", &invoke_" << idx << "},\n";
+        }
+        e2 << "};\n";
+
+        fs::create_directories(out_dir);
+        publish(out_dir / "native_typed_retail_v2.hpp", sources->header);
+        publish(out_dir / "native_typed_retail_v2.cpp", sources->implementation);
+        publish(out_dir / "e2_dispatch.inc", e2.str());
+        std::printf("native_typed_v2_recomp: emitted %zu functions (strict_stage_b=%d)\n",
+                    sources->analyzed.size(), strict_stage_b ? 1 : 0);
+        return 0;
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "native_typed_v2_recomp error: %s\n", e.what());
+        return 1;
+    }
+}

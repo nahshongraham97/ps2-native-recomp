@@ -1,0 +1,185 @@
+#include "native_typed_v2.hpp"
+
+#include <cstdint>
+#include <cstdio>
+#include <format>
+#include <fstream>
+#include <stdexcept>
+#include <vector>
+
+using namespace recomp::typed_v2;
+
+namespace {
+
+std::vector<std::uint8_t> read_file_bytes(const char* path) {
+    std::ifstream in(path, std::ios::binary | std::ios::ate);
+    if (!in) throw std::runtime_error("cannot read file");
+    const auto sz = in.tellg();
+    in.seekg(0, std::ios::beg);
+    std::vector<std::uint8_t> d(static_cast<std::size_t>(sz));
+    if (sz > 0) in.read(reinterpret_cast<char*>(d.data()), sz);
+    return d;
+}
+
+void require(bool cond, const char* msg) {
+    if (!cond) throw std::runtime_error(msg);
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    try {
+        if (argc < 3) {
+            std::fprintf(stderr, "usage: test_native_typed_v2 ORIGINAL_ELF SHA256\n");
+            return 1;
+        }
+        const auto elf = read_file_bytes(argv[1]);
+        const std::string good_sha = argv[2];
+
+        // 1. Fail-closed: wrong ELF SHA-256
+        {
+            ManifestV2 m;
+            m.source_sha256 = std::string(64, '0');
+            FunctionSpec s;
+            s.native_name = "bad_sha";
+            s.source_entry = 0x00185cb0u;
+            m.functions.push_back(s);
+            FailureV2 f;
+            require(!emit_native_typed_v2(elf, m, f) && f.kind == ErrorKind::source_identity,
+                    "wrong SHA256 must fail closed");
+        }
+
+        // 2. Fail-closed: unbound $gp field (0x00185cb0 reads gp-25164)
+        {
+            FunctionSpec s;
+            s.native_name = "unbound_gp_test";
+            s.source_entry = 0x00185cb0u;
+            s.source_gp = 0x006540f0u;
+            s.allow_gp_fields = true;
+            FailureV2 f;
+            require(!analyze_function_v2(elf, s, f) && f.kind == ErrorKind::unbound_gp_field,
+                    "unbound $gp offset must fail closed");
+        }
+
+        // 3. Fail-closed: setjmp (0x001ddf40 stores uninit $s0..$ra to caller buffer)
+        {
+            FunctionSpec s;
+            s.native_name = "setjmp_refuse";
+            s.source_entry = 0x001ddf40u;
+            FailureV2 f;
+            require(!analyze_function_v2(elf, s, f) && f.kind == ErrorKind::unbound_memory_provenance,
+                    "setjmp uninitialized callee-save capture must fail closed");
+        }
+
+        // 4. Fail-closed: longjmp (0x001ddf98 overwrites $ra from non-$sp buffer)
+        {
+            FunctionSpec s;
+            s.native_name = "longjmp_refuse";
+            s.source_entry = 0x001ddf98u;
+            FailureV2 f;
+            require(!analyze_function_v2(elf, s, f) && f.kind == ErrorKind::unsupported_control_flow,
+                    "longjmp external $ra overwrite must fail closed");
+        }
+
+        // 5. Fail-closed: raw hardware register address 0x1000e000 (0x00102580)
+        {
+            FunctionSpec s;
+            s.native_name = "hwreg_refuse";
+            s.source_entry = 0x00102580u;
+            FailureV2 f;
+            require(!analyze_function_v2(elf, s, f) && f.kind == ErrorKind::unbound_memory_provenance,
+                    "raw hardware register base must fail closed");
+        }
+
+        // 6. Fail-closed: indirect jump / jalr
+        {
+            FunctionSpec s;
+            s.native_name = "bad_pc_refuse";
+            s.source_entry = 0x00001000u; // unmapped non-exec address
+            FailureV2 f;
+            require(!analyze_function_v2(elf, s, f) && f.kind == ErrorKind::decode_error,
+                    "unmapped PC must fail closed");
+        }
+
+        // 7. Positive admission: verify real multi-block + FPU + loop + stack functions lift & emit cleanly
+        {
+            ManifestV2 m;
+            m.source_sha256 = good_sha;
+            m.shared_const_regions.push_back(ConstDataRegion{0x00530000u, 0x00598110u, "kSharedRodata_0"});
+            for (const std::uint32_t va : {0x00102440u, 0x00102478u, 0x00186790u, 0x0026df10u, 0x00296d08u}) {
+                FunctionSpec s;
+                s.native_name = "test_" + std::to_string(va);
+                s.source_entry = va;
+                s.source_gp = 0x006540f0u;
+                s.allow_gp_fields = false;
+                m.functions.push_back(s);
+            }
+            FailureV2 f;
+            auto out = emit_native_typed_v2(elf, m, f);
+            require(bool(out), "positive v2 emission must succeed");
+            require(out->analyzed.size() == 5, "expected 5 emitted functions");
+            require(out->implementation.find("g_ram") == std::string::npos, "zero g_ram allowed");
+            require(out->implementation.find("c.r[") == std::string::npos, "zero c.r[...] allowed");
+        }
+
+        // 8. Strict Stage-B contract: scalar stack lowering + refusal of MemSpan functions
+        {
+            // Function 0x00102440 uses MemSpan (must fail closed under strict_stage_b)
+            FunctionSpec s;
+            s.native_name = "mem_span_reject";
+            s.source_entry = 0x00102440u;
+            s.strict_stage_b = true;
+            FailureV2 f;
+            require(!analyze_function_v2(elf, s, f) && f.kind == ErrorKind::unbound_memory_provenance,
+                    "strict_stage_b must refuse MemSpan provenance");
+
+            // Stack-using leaf/scalar functions (0x00102478, 0x00121d30, 0x00296d08) emit zero frame[]/buf_ld/buf_st/MemSpan/memcpy
+            ManifestV2 mb;
+            mb.source_sha256 = good_sha;
+            mb.shared_const_regions.push_back(ConstDataRegion{0x00530000u, 0x00598110u, "kSharedRodata_0"});
+            mb.strict_stage_b = true;
+            for (const std::uint32_t va : {0x00102478u, 0x00121d30u, 0x00296d08u}) {
+                FunctionSpec fn;
+                fn.native_name = "sb_" + std::to_string(va);
+                fn.source_entry = va;
+                fn.source_gp = 0x006540f0u;
+                fn.allow_gp_fields = false;
+                fn.strict_stage_b = true;
+                mb.functions.push_back(fn);
+            }
+            FailureV2 fb;
+            auto outb = emit_native_typed_v2(elf, mb, fb);
+            if (!outb) {
+                throw std::runtime_error(std::format("strict_stage_b failed at 0x{:08x}: {} ({})",
+                                                     fb.source_entry, error_kind_name(fb.kind), fb.detail));
+            }
+            const std::string all_b = outb->header + "\n" + outb->implementation;
+            require(all_b.find("stk_w_0") != std::string::npos, "expected scalarized stk_w_0 in 0x00296d08");
+            require(all_b.find("MemSpan") == std::string::npos, "strict_stage_b forbids MemSpan");
+            require(all_b.find("buf_ld") == std::string::npos, "strict_stage_b forbids buf_ld");
+            require(all_b.find("buf_st") == std::string::npos, "strict_stage_b forbids buf_st");
+            require(all_b.find("frame.data()") == std::string::npos, "strict_stage_b forbids frame.data()");
+            require(all_b.find("alignas(16) std::array<std::uint8_t") == std::string::npos, "strict_stage_b forbids byte-array frame");
+            require(all_b.find("std::memcpy") == std::string::npos, "strict_stage_b forbids std::memcpy");
+            require(all_b.find("0x10000000") == std::string::npos, "strict_stage_b forbids synthetic span tags");
+
+            // Guest ELF/BSS pointer returns must fail closed under strict_stage_b
+            for (const std::uint32_t bad_va : {0x00100500u, 0x001534b0u}) {
+                FunctionSpec sp;
+                sp.native_name = "ptr_ret_reject";
+                sp.source_entry = bad_va;
+                sp.strict_stage_b = true;
+                sp.shared_const_regions = &mb.shared_const_regions;
+                FailureV2 fp;
+                require(!analyze_function_v2(elf, sp, fp) && fp.kind == ErrorKind::unbound_memory_provenance,
+                        "strict_stage_b must refuse guest ELF/BSS pointer return");
+            }
+        }
+
+        std::puts("PASS test_native_typed_v2: fail-closed refusals + zero-emulation contract checks passed");
+        return 0;
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "FAIL test_native_typed_v2: %s\n", e.what());
+        return 1;
+    }
+}

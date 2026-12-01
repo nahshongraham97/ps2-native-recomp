@@ -45,6 +45,77 @@ endif()
 add_executable(test_native_typed_retail EXCLUDE_FROM_ALL tests/test_native_typed_retail.cpp)
 target_link_libraries(test_native_typed_retail PRIVATE mka_native_typed_retail)
 
+# Isolated typed CFG/provenance v2 compiler (strict Stage-B scalar stack lowering).
+add_library(mka_native_typed_v2_compiler STATIC EXCLUDE_FROM_ALL
+    recomp/native_typed_v2.cpp recomp/native_closure_codegen.cpp recomp/r5900.cpp)
+target_include_directories(mka_native_typed_v2_compiler PUBLIC recomp)
+target_compile_features(mka_native_typed_v2_compiler PUBLIC cxx_std_20)
+if(MSVC)
+    target_compile_options(mka_native_typed_v2_compiler PRIVATE /W4 /WX)
+else()
+    target_compile_options(mka_native_typed_v2_compiler PRIVATE -Wall -Wextra -Werror)
+endif()
+add_executable(native_typed_v2_recomp EXCLUDE_FROM_ALL recomp/native_typed_v2_main.cpp)
+target_link_libraries(native_typed_v2_recomp PRIVATE mka_native_typed_v2_compiler)
+add_executable(test_native_typed_v2 EXCLUDE_FROM_ALL tests/test_native_typed_v2.cpp)
+target_link_libraries(test_native_typed_v2 PRIVATE mka_native_typed_v2_compiler)
+
+set(_typed_v2_inputs
+    recomp/native_typed_v2.hpp recomp/native_typed_v2.cpp
+    recomp/native_typed_v2_main.cpp recomp/native_closure_codegen.hpp
+    recomp/native_closure_codegen.cpp recomp/r5900.hpp recomp/r5900.cpp
+    research/ledger/functions.csv)
+set(_typed_v2_key_data "")
+foreach(_typed_v2_input IN LISTS _typed_v2_inputs)
+    file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/${_typed_v2_input}" _typed_v2_hash)
+    string(APPEND _typed_v2_key_data "${_typed_v2_input}:${_typed_v2_hash}\n")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/${_typed_v2_input}")
+endforeach()
+string(SHA256 _typed_v2_key "${_typed_v2_key_data}${_typed_elf_hash}")
+set(_typed_v2_dir "${CMAKE_CURRENT_BINARY_DIR}/native-typed-v2-${_typed_v2_key}")
+add_custom_command(
+    OUTPUT "${_typed_v2_dir}/native_typed_retail_v2.hpp"
+           "${_typed_v2_dir}/native_typed_retail_v2.cpp"
+           "${_typed_v2_dir}/e2_dispatch.inc"
+    COMMAND $<TARGET_FILE:native_typed_v2_recomp>
+        "${_typed_elf}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/research/ledger/functions.csv"
+        "${_typed_v2_dir}"
+        "${_typed_elf_hash}"
+        --strict-stage-b
+        --with-session-gp
+    DEPENDS native_typed_v2_recomp "${_typed_elf}" ${_typed_v2_inputs}
+    VERBATIM COMMENT "AOT compile strict Stage-B scalar retail functions via native_typed_v2")
+add_custom_target(mka_native_typed_v2_authenticate
+    DEPENDS "${_typed_v2_dir}/native_typed_retail_v2.hpp"
+            "${_typed_v2_dir}/native_typed_retail_v2.cpp"
+            "${_typed_v2_dir}/e2_dispatch.inc")
+set_source_files_properties("${_typed_v2_dir}/native_typed_retail_v2.cpp" PROPERTIES GENERATED TRUE)
+add_library(mka_native_typed_v2_retail STATIC EXCLUDE_FROM_ALL "${_typed_v2_dir}/native_typed_retail_v2.cpp")
+add_dependencies(mka_native_typed_v2_retail mka_native_typed_v2_authenticate)
+target_include_directories(mka_native_typed_v2_retail PUBLIC "${_typed_v2_dir}")
+target_include_directories(mka_native_typed_v2_retail SYSTEM PUBLIC runtime/include)
+if(TARGET mka_native_retail_game_session)
+    target_link_libraries(mka_native_typed_v2_retail PUBLIC mka_native_retail_game_session)
+endif()
+target_compile_features(mka_native_typed_v2_retail PUBLIC cxx_std_20)
+if(MSVC)
+    target_compile_options(mka_native_typed_v2_retail PRIVATE /W4 /WX)
+else()
+    target_compile_options(mka_native_typed_v2_retail PRIVATE -Wall -Wextra -Werror)
+endif()
+add_executable(test_native_typed_v2_e2 EXCLUDE_FROM_ALL
+    tests/test_native_typed_v2_e2.cpp recomp/r5900.cpp)
+target_include_directories(test_native_typed_v2_e2 PRIVATE recomp runtime/include)
+target_compile_definitions(test_native_typed_v2_e2 PRIVATE E2_NO_MEMSPAN=1)
+target_link_libraries(test_native_typed_v2_e2 PRIVATE mka_native_typed_v2_retail)
+if(TARGET mka_native_retail_game_session)
+    add_executable(test_native_typed_v2_retail EXCLUDE_FROM_ALL
+        tests/test_native_typed_v2_retail.cpp)
+    target_link_libraries(test_native_typed_v2_retail PRIVATE mka_native_typed_v2_retail)
+endif()
+
 add_executable(test_native_retail_task_registry EXCLUDE_FROM_ALL tests/test_retail_task_registry.cpp)
 target_link_libraries(test_native_retail_task_registry PRIVATE mka_native_retail_task_registry)
 add_executable(test_native_retail_task_execution EXCLUDE_FROM_ALL tests/test_retail_task_execution.cpp)
