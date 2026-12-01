@@ -151,7 +151,12 @@ add_library(mka_native_retail_game_session STATIC EXCLUDE_FROM_ALL
     runtime/src/native/retail_game_options.cpp
     runtime/src/native/retail_main_settings.cpp
     runtime/src/native/retail_random.cpp
+    runtime/src/native/retail_fx_random.cpp
     runtime/src/native/retail_armory_rocks_random.cpp
+    runtime/src/native/retail_armory_rocks_motion.cpp
+    runtime/src/native/retail_armory_rocks_transform.cpp
+    runtime/src/native/retail_armory_smoke_program.cpp
+    runtime/src/native/retail_armory_smoke_rotation.cpp
     runtime/src/native/retail_game_session.cpp runtime/src/native/retail_initial_task_state.cpp
     runtime/src/native/retail_live_scene_reference.cpp runtime/src/native/retail_profile_scene_object.cpp
     runtime/src/native/retail_task_domain.cpp runtime/src/native/retail_initial_game_tasks.cpp)
@@ -162,7 +167,17 @@ target_link_libraries(mka_native_retail_game_session PUBLIC Threads::Threads mka
 add_executable(test_native_retail_main_settings EXCLUDE_FROM_ALL tests/test_retail_main_settings.cpp)
 target_link_libraries(test_native_retail_main_settings PRIVATE mka_native_retail_game_session)
 add_executable(test_native_retail_random EXCLUDE_FROM_ALL tests/test_retail_random.cpp)
+add_executable(test_native_retail_fx_random EXCLUDE_FROM_ALL tests/test_retail_fx_random.cpp)
+target_link_libraries(test_native_retail_fx_random PRIVATE mka_native_retail_game_session bcrypt)
 add_executable(test_native_retail_armory_rocks_random EXCLUDE_FROM_ALL tests/test_retail_armory_rocks_random.cpp)
+add_executable(test_native_retail_armory_rocks_motion EXCLUDE_FROM_ALL tests/test_retail_armory_rocks_motion.cpp)
+target_link_libraries(test_native_retail_armory_rocks_motion PRIVATE mka_native_retail_game_session bcrypt)
+add_executable(test_native_retail_armory_rocks_transform EXCLUDE_FROM_ALL tests/test_retail_armory_rocks_transform.cpp)
+target_link_libraries(test_native_retail_armory_rocks_transform PRIVATE mka_native_retail_game_session bcrypt)
+add_executable(test_native_retail_armory_smoke_program EXCLUDE_FROM_ALL tests/test_retail_armory_smoke_program.cpp)
+target_link_libraries(test_native_retail_armory_smoke_program PRIVATE mka_native_retail_game_session bcrypt)
+add_executable(test_native_retail_armory_smoke_rotation EXCLUDE_FROM_ALL tests/test_retail_armory_smoke_rotation.cpp)
+target_link_libraries(test_native_retail_armory_smoke_rotation PRIVATE mka_native_retail_game_session bcrypt)
 target_link_libraries(test_native_retail_armory_rocks_random PRIVATE mka_native_retail_game_session bcrypt)
 target_link_libraries(test_native_retail_random PRIVATE mka_native_retail_game_session)
 add_executable(test_native_retail_game_session EXCLUDE_FROM_ALL tests/test_retail_game_session.cpp)
@@ -453,15 +468,25 @@ add_library(mka_native_retail_ssf STATIC EXCLUDE_FROM_ALL
     runtime/src/native/retail_scene_lighting.cpp
     runtime/src/native/retail_armory_lighting.cpp
     runtime/src/native/retail_ssf_texture.cpp
+    runtime/src/native/retail_armory_smoke_definition.cpp
     runtime/src/native/retail_ssf_animation.cpp
     runtime/src/native/retail_ssf_skin_binding.cpp
     runtime/src/native/retail_mka_interpolation.cpp)
 target_include_directories(mka_native_retail_ssf PUBLIC runtime/include)
 target_compile_features(mka_native_retail_ssf PUBLIC cxx_std_20)
 target_link_libraries(mka_native_retail_ssf PUBLIC mka_native_retail_archive mka_native_art_section_data)
+if(WIN32)
+    target_link_libraries(mka_native_retail_ssf PUBLIC bcrypt)
+endif()
+add_executable(test_native_retail_armory_smoke_definition EXCLUDE_FROM_ALL tests/test_retail_armory_smoke_definition.cpp)
+target_link_libraries(test_native_retail_armory_smoke_definition PRIVATE mka_native_retail_ssf)
 add_executable(test_native_retail_ssf_bundle EXCLUDE_FROM_ALL tests/test_retail_ssf_bundle.cpp)
+add_executable(test_native_retail_armory_background_topology EXCLUDE_FROM_ALL tests/test_retail_armory_background_topology.cpp)
+target_link_libraries(test_native_retail_armory_background_topology PRIVATE mka_native_retail_ssf)
 target_link_libraries(test_native_retail_ssf_bundle PRIVATE mka_native_retail_ssf)
 add_executable(test_native_retail_ssf_texture EXCLUDE_FROM_ALL tests/test_retail_ssf_texture.cpp)
+add_executable(test_native_retail_armory_smoke_assets EXCLUDE_FROM_ALL tests/test_retail_armory_smoke_assets.cpp)
+target_link_libraries(test_native_retail_armory_smoke_assets PRIVATE mka_native_retail_ssf bcrypt)
 target_link_libraries(test_native_retail_ssf_texture PRIVATE mka_native_retail_ssf)
 add_executable(test_native_retail_scene_lighting EXCLUDE_FROM_ALL tests/test_retail_scene_lighting.cpp)
 target_link_libraries(test_native_retail_scene_lighting PRIVATE mka_native_retail_ssf)
@@ -471,12 +496,24 @@ target_link_libraries(test_native_retail_source_raster PRIVATE mka_native_retail
 if(TARGET mka_native_retail_startup)
     target_sources(mka_native_retail_startup PRIVATE
         runtime/src/native/retail_scene_archive.cpp
+        runtime/src/native/retail_armory_rocks_render.cpp
+        runtime/src/native/retail_armory_rocks_smoke.cpp
+        runtime/src/native/retail_armory_rocks_emitter.cpp
         runtime/src/native/retail_scene_light_owners.cpp
         runtime/src/native/retail_directional_light_frame.cpp
         runtime/src/native/retail_mode_scene.cpp)
     target_link_libraries(mka_native_retail_startup PUBLIC mka_native_retail_archive mka_native_retail_ssf)
     add_executable(test_native_retail_scene_archive EXCLUDE_FROM_ALL tests/test_retail_scene_archive.cpp)
     target_link_libraries(test_native_retail_scene_archive PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
+    add_executable(test_native_retail_armory_rocks_render EXCLUDE_FROM_ALL tests/test_retail_armory_rocks_render.cpp)
+    target_link_libraries(test_native_retail_armory_rocks_render PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
+    add_executable(test_native_retail_armory_rocks_smoke EXCLUDE_FROM_ALL tests/test_retail_armory_rocks_smoke.cpp)
+    target_link_libraries(test_native_retail_armory_rocks_smoke PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
+    add_executable(test_native_retail_armory_rocks_emitter EXCLUDE_FROM_ALL tests/test_retail_armory_rocks_emitter.cpp)
+    target_include_directories(test_native_retail_armory_rocks_emitter PRIVATE runtime/src/native)
+    target_link_libraries(test_native_retail_armory_rocks_emitter PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
+    add_executable(test_native_retail_armory_rocks_gpu EXCLUDE_FROM_ALL tests/test_retail_armory_rocks_gpu.cpp)
+    target_link_libraries(test_native_retail_armory_rocks_gpu PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
     add_executable(test_native_retail_archive_mode EXCLUDE_FROM_ALL tests/test_retail_archive_mode.cpp)
     target_link_libraries(test_native_retail_archive_mode PRIVATE mka_native_retail_startup opengl32 gdi32 user32)
     add_executable(test_native_retail_hud_submission EXCLUDE_FROM_ALL tests/test_retail_hud_submission.cpp)

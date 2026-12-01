@@ -817,6 +817,80 @@ NativeRetailTaskRegistry::input_argument_from_12e930(
     return self;
 }
 
+std::optional<std::shared_ptr<NativeRetailArmoryRockTaskData>>
+NativeRetailTaskRegistry::armory_rocks_data_from_12e930(
+    const std::shared_ptr<NativeRetailTaskObject>& task,
+    std::uint32_t expected_source_cookie,RetailTaskRegistryFailure& f) {
+    if(!access(f)) return {};
+    // Retain actual lifetime across effectful cleanup, including a caller
+    // callback resetting the public shared_ptr supplied as this argument.
+    const auto retained=task;
+    if(!retained || retained->retired_ || retained->cookie_==0 ||
+       retained->cookie_!=expected_source_cookie)
+        return std::shared_ptr<NativeRetailArmoryRockTaskData>{};
+    if(!owns(retained)) {
+        fail(f,RetailTaskRegistryError::foreign_task,
+             "292030 live matching-cookie A010 task has foreign native owner");
+        return {};
+    }
+    if(!retained->armory_rocks_required_data_ || retained->kind_!=0xa010 ||
+       retained->priority_!=0x20 ||
+       retained->program_class_!=RetailTaskProgramClass::plain_12ec50 ||
+       !retained->observers_e8_ || !retained->observers_ec_ ||
+       retained->required_data_cookie_==0) {
+        fail(f,RetailTaskRegistryError::unsupported_source_branch,
+             "12E930 actual born A010 required-data policy unavailable");
+        return {};
+    }
+    // A previous native transfer may have unlinked a retained pending E8
+    // node. Its empty head is not normal missing-data success.
+    const auto state=retained->observers_e8_->observe(f.observer);
+    if(!state || state->pending || state->after_effect_unknown) {
+        after_effect_unknown_=true;
+        fail(f,RetailTaskRegistryError::observer_list,
+             "12E930 A010 required-data root has unresolved prior cleanup");return {};
+    }
+    std::optional<std::shared_ptr<NativeRetailObservedObject>> first;
+    try {
+        const bool prior=in_callout_;
+        in_callout_=true;
+        struct ResolutionGuard {
+            bool& active;bool prior;
+            ~ResolutionGuard(){active=prior;}
+        } guard{in_callout_,prior};
+        first=retained->observers_e8_->first_live_from_130860(f.observer);
+    } catch(const detail::NativeMainReentry&) {
+        throw; // Preserve the existing native nonlocal-transfer contract.
+    } catch(const std::bad_alloc&) {
+        after_effect_unknown_=true;
+        fail(f,RetailTaskRegistryError::allocation,
+             "12E930 A010 first-live data cleanup allocation failure");return {};
+    } catch(...) {
+        after_effect_unknown_=true;
+        fail(f,RetailTaskRegistryError::native_exception,
+             "12E930 A010 first-live data cleanup exception");return {};
+    }
+    if(!first) {
+        after_effect_unknown_=true;
+        fail(f,RetailTaskRegistryError::observer_list,
+             "12E930 A010 effectful first-live data resolution failed");return {};
+    }
+    if(after_effect_unknown_ || selective_failure_latched_ || !owns(retained) ||
+       retained->retired_ || retained->cookie_!=expected_source_cookie) {
+        after_effect_unknown_=true;
+        fail(f,RetailTaskRegistryError::after_effect_unknown,
+             "12E930 A010 task lifetime or nested cleanup changed during resolution");return {};
+    }
+    if(!*first) return std::shared_ptr<NativeRetailArmoryRockTaskData>{};
+    const auto expected=retained->required_data_.lock();
+    if(!expected || *first!=expected || expected->source_cookie()==0 ||
+       expected->source_cookie()!=retained->required_data_cookie_) {
+        fail(f,RetailTaskRegistryError::unsupported_source_branch,
+             "12E930 A010 first live data replaced or unbound");return {};
+    }
+    return expected;
+}
+
 bool NativeRetailTaskRegistry::store_object_cookie_from_source(
     const std::shared_ptr<NativeRetailTaskObject>& task, std::uint32_t cookie,
     RetailTaskRegistryFailure& f) noexcept {
@@ -856,6 +930,24 @@ bool NativeRetailTaskRegistry::set_current_task(
                     "retail current task already selected");
     current_=task;
     return true;
+}
+std::optional<bool> NativeRetailTaskRegistry::task_payload_release_allowed_from_12ee70(
+    const std::shared_ptr<NativeRetailTaskObject>& task,
+    RetailTaskRegistryFailure& f) const noexcept {
+    if(!access(f)) return {};
+    if(!task || !owns(task)) {
+        fail(f,RetailTaskRegistryError::foreign_task,"12EE70 native retirement task owner");return {};
+    }
+    for(const auto& link:active_) if(link.object==task) {
+        if(link.flags) {
+            fail(f,RetailTaskRegistryError::unsupported_source_branch,"12EE70 native retirement nonzero active link flags unbound");return {};
+        }
+        if(!task->cookie_ || task->retired_ || !task->body_ || link.cached_cookie!=task->cookie_) {
+            fail(f,RetailTaskRegistryError::invalid_body,"12EE70 native retirement active lifetime");return {};
+        }
+        return current_!=task && !task->retain_flag2_;
+    }
+    fail(f,RetailTaskRegistryError::foreign_task,"12EE70 native retirement requires active link");return {};
 }
 bool NativeRetailTaskRegistry::clear_current_task(RetailTaskRegistryFailure& f) noexcept {
     if(!access(f)) return false;

@@ -131,7 +131,14 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
     RetailSsfGeometrySelection selection, RetailSsfGeometryFailure& failure) noexcept {
     failure={};
     try {
-        Reader r{bytes,failure}; const auto roots=r.children(0,bytes.size());
+        Reader r{bytes,failure};
+        r.need(selection.native_topology==RetailSsfNativeTopologyProfile::contiguous||
+            selection.native_topology==RetailSsfNativeTopologyProfile::armory_background_single_dual_copy,
+            RetailSsfGeometryError::selection,"SSF native topology profile is unbound",0);
+        const bool optimized=selection.native_topology==RetailSsfNativeTopologyProfile::armory_background_single_dual_copy;
+        r.need(!optimized||(selection.atomic_index==103||selection.atomic_index==104),
+            RetailSsfGeometryError::selection,"SSF optimized topology only proved for Armory Background103/104",0);
+        const auto roots=r.children(0,bytes.size());
         r.need(roots.size()==1&&roots[0].id==16,RetailSsfGeometryError::chunk,"SSF geometry requires one complete clump",0);
         auto parts=r.children(roots[0].begin,roots[0].end);
         r.need(parts.size()>=4,RetailSsfGeometryError::chunk,"SSF clump required children",0);
@@ -237,10 +244,14 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
         // geometries may have stream-consumer lengths that are not nesting bounds.
         r.need(geometry.end-geometry.begin>=28&&r.word(geometry.begin)==1,RetailSsfGeometryError::geometry,"SSF selected geometry fixed header",geometry.at);
         result.geometry_flags=r.word(geometry.begin+12);
+        r.need(!optimized||(result.geometry_flags&0x01000000u),RetailSsfGeometryError::selection,
+            "SSF optimized topology requires native serialized geometry",geometry.at);
         if(result.geometry_flags&0x01000000u) {
             result.is_native_ps2_vif=true;
+            result.native_topology=selection.native_topology;
             const auto p0=geometry.begin+12;
             const auto flags=r.word(p0),triangle_count=r.word(p0+4),vertex_count=r.word(p0+8),morph_count=r.word(p0+12);
+            result.native_declared_triangle_count=triangle_count;
             r.need(morph_count>=1&&selection.morph_index==0,RetailSsfGeometryError::selection,"SSF native geometry morph selection",p0);
             r.need(vertex_count&&triangle_count,RetailSsfGeometryError::geometry,"SSF native geometry vertex and triangle counts",p0);
             r.need(morph_count<=(geometry.end-(p0+16))/24,RetailSsfGeometryError::range,"SSF native geometry morph extent",p0+16);
@@ -295,6 +306,11 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
 
             auto np=*ex_end;
             const bool is_skinned_pipe=result.right_to_render&&(*result.right_to_render)[0]==0x116u;
+            r.need(!optimized||(!is_skinned_pipe&&strip==1&&
+                !result.right_to_render&&result.geometry_index==selection.atomic_index&&
+                result.frame_index==(selection.atomic_index==103?14u:16u)&&
+                result.atomic_plugin_words==std::array<std::uint32_t,4>{3u,selection.atomic_index==103?16u:15u,0u,135u}),
+                RetailSsfGeometryError::selection,"SSF optimized topology exact unskinned Background source profile required",np);
             for(std::size_t mi=0;mi<meshes;++mi) {
                 r.need(geometry.end-np>=8,RetailSsfGeometryError::vif_bounds,"SSF native mesh packet header",np);
                 const auto pkt_size=r.word(np),align_flag=r.word(np+4);
@@ -311,16 +327,79 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                 struct BatchVertex {
                     RetailSsfGeometryVertex v{};
                     bool adc{false};
-                    bool has_pos{false};
+                    bool has_pos{false},has_normal{false},has_uv{false},has_color{false};
                     std::uint16_t slot0{0},slot1{0};
                     bool has_slot0{false},has_slot1{false},adc0{false},adc1{false};
                     std::uint16_t bone_raw[3]{0,0,0};
                     bool has_w0{false},has_w1{false};
                 };
                 std::vector<BatchVertex> batch;
-                std::uint32_t cl=1,stmask=0;
+                struct ProjectedVertex {RetailSsfGeometryVertex value;bool adc;};
+                // Prior complete output is native owned attribute data. Encoded
+                // source tokens are normalized to bounded ordinals; no VU RAM,
+                // guest pointers, generic address map or instruction execution.
+                std::vector<ProjectedVertex> previous_output;
+                std::vector<std::array<std::uint16_t,4>> copy_rows;
+                std::size_t singles{},duals{},copies{},output_count{},batch_number{},previous_base{};
+                bool has_header{};
+                std::uint32_t cl=1,wl=1,stmask=0;
                 auto flush_batch=[&]() {
                     if(batch.empty())return;
+                    if(optimized) {
+                        r.need(has_header&&copy_rows.size()==copies&&output_count==singles+2*duals+2*copies,
+                            RetailSsfGeometryError::topology,"SSF optimized header/copy/output count mismatch",dp);
+                        const std::size_t base=238u+((batch_number&1u)?485u:0u);
+                        if(!previous_output.empty())r.need(base+output_count*3<=previous_base||
+                            previous_base+previous_output.size()*3<=base,RetailSsfGeometryError::topology,
+                            "SSF optimized overlapping serialized output intervals are unproved",dp);
+                        std::vector<std::optional<ProjectedVertex>> current(output_count);
+                        const auto ordinal=[&](std::uint16_t token,std::size_t origin,std::size_t count) {
+                            const auto slot=std::size_t(token&0x7fffu);
+                            r.need(slot>=origin&&(slot-origin)%3==0&&(slot-origin)/3<count,
+                                RetailSsfGeometryError::topology,"SSF optimized serialized output token outside proved interval",dp);
+                            return (slot-origin)/3;
+                        };
+                        const auto put=[&](std::uint16_t token,ProjectedVertex value,bool destination_adc) {
+                            const auto index=ordinal(token,base,output_count);
+                            r.need(!current[index],RetailSsfGeometryError::topology,
+                                "SSF optimized duplicate output destination",dp);
+                            value.adc=destination_adc;current[index]=std::move(value);
+                        };
+                        // Source common copy helper executes before fresh vertex
+                        // writes; all admitted copies reference the immediately
+                        // preceding complete native output, with source-bit ADC.
+                        for(const auto& row:copy_rows)for(unsigned pair=0;pair<2;++pair) {
+                            const auto source=row[pair*2],dest=row[pair*2+1];
+                            r.need(!previous_output.empty()&&!(dest&0x8000u),RetailSsfGeometryError::topology,
+                                "SSF optimized copy requires previous output and plain destination",dp);
+                            const auto old=previous_output[ordinal(source,previous_base,previous_output.size())];
+                            put(dest,old,bool(source&0x8000u));
+                        }
+                        for(std::size_t i=0;i<batch.size();++i) {
+                            const auto& b=batch[i];
+                            r.need(b.has_pos&&b.has_normal&&b.has_uv&&b.has_color&&b.has_slot0&&
+                                (i<singles||b.has_slot1),RetailSsfGeometryError::geometry,
+                                "SSF optimized vertex lacks proved complete attributes/destinations",dp);
+                            put(b.slot0,{b.v,b.adc0},b.adc0);
+                            if(i>=singles)put(b.slot1,{b.v,b.adc1},b.adc1);
+                        }
+                        r.need(std::all_of(current.begin(),current.end(),[](const auto& x){return x.has_value();}),
+                            RetailSsfGeometryError::topology,"SSF optimized output interval has undefined slots",dp);
+                        const auto first=result.vertices.size();result.vertices.reserve(first+output_count);
+                        std::vector<ProjectedVertex> completed;completed.reserve(output_count);
+                        for(const auto& slot:current){result.vertices.push_back(slot->value);completed.push_back(*slot);}
+                        // ADC suppresses this kick; it advances rather than resets
+                        // the strip queue (SCE GS manual6.0 pp38-42,137-138).
+                        // This is native diagnostic topology, not GS raster parity.
+                        for(std::size_t i=0;i<completed.size();++i) {
+                            if(completed[i].adc){++result.adc_strip_breaks;continue;}
+                            if(i<2)continue;
+                            const auto a=first+i-2,b=first+i-1,c=first+i;
+                            result.triangles.push_back({{(i&1u)?b:a,(i&1u)?a:b,c},mesh_materials[mi]});
+                        }
+                        previous_output=std::move(completed);previous_base=base;++batch_number;
+                        batch.clear();copy_rows.clear();has_header=false;return;
+                    }
                     if(is_skinned_pipe) {
                         std::uint16_t min_s=0xffffu,max_s=0;
                         for(const auto& bv:batch) {
@@ -428,7 +507,7 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                         if(cmd==0x00u||cmd==0x04u||cmd==0x05u||cmd==0x10u||cmd==0x11u||cmd==0x13u) {
                             vp+=4;
                         } else if(cmd==0x01u) {
-                            cl=vw&0xffu;
+                            cl=vw&0xffu;wl=(vw>>8)&0xffu;
                             vp+=4;
                         } else if(cmd==0x20u) {
                             r.need(vend-vp>=8,RetailSsfGeometryError::vif_bounds,"SSF native VIF STMASK truncated",vp);
@@ -453,7 +532,12 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                             if(vnvl==0x6cu&&usn==0&&addr==0x000u) {
                                 // Bounding sphere per batch
                             } else if(vnvl==0x6du&&usn==1&&addr==0x002u&&cl==1u) {
-                                // V4_16 VU1 strip-kick descriptor table preceding vertex batch
+                                if(optimized) {
+                                    r.need(has_header&&num==copies&&dbytes==copies*8&&copy_rows.empty(),
+                                        RetailSsfGeometryError::topology,"SSF optimized copy table extent/count mismatch",vp);
+                                    copy_rows.reserve(num);
+                                    for(std::size_t i=0;i<num;++i)copy_rows.push_back({r.half(dp_off+i*8),r.half(dp_off+i*8+2),r.half(dp_off+i*8+4),r.half(dp_off+i*8+6)});
+                                } // Legacy contiguous/skinned descriptor interpretation unchanged.
                             } else if(vnvl==0x6eu&&usn==1&&addr==0x000u&&cl==1u&&is_skinned_pipe) {
                                 r.need(num==2&&dbytes>=8,RetailSsfGeometryError::vif_bounds,"SSF skinned VIF batch header extent",vp);
                                 const std::size_t bcount=
@@ -466,7 +550,13 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                                 r.need(bcount>0,RetailSsfGeometryError::vif_bounds,"SSF skinned VIF batch vertex count zero",vp);
                                 batch.assign(bcount,BatchVertex{});
                             } else if(vnvl==0x6eu&&usn==1&&addr==0x001u&&cl==1u) {
-                                const std::size_t bcount=std::to_integer<std::size_t>(bytes[dp_off]);
+                                r.need(!optimized||(!has_header&&batch.empty()&&num==1&&dbytes==4),
+                                    RetailSsfGeometryError::topology,"SSF optimized unsigned four-byte header required",vp);
+                                singles=std::to_integer<std::size_t>(bytes[dp_off]);
+                                if(optimized){duals=std::to_integer<std::size_t>(bytes[dp_off+1]);copies=std::to_integer<std::size_t>(bytes[dp_off+2]);output_count=std::to_integer<std::size_t>(bytes[dp_off+3]);has_header=true;
+                                    r.need(output_count&&output_count==singles+2*duals+2*copies,
+                                        RetailSsfGeometryError::topology,"SSF optimized header output count mismatch",vp);}
+                                const std::size_t bcount=singles+(optimized?duals:0u);
                                 r.need(bcount>0,RetailSsfGeometryError::vif_bounds,"SSF native VIF batch vertex count zero",vp);
                                 batch.assign(bcount,BatchVertex{});
                             } else if(vnvl==0x68u&&usn==0&&(addr==0x011u||addr==0x002u||addr==0x000u||(is_skinned_pipe&&(addr==0x00fu||addr==0x016u)))) {
@@ -496,12 +586,12 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                                     const auto sy=static_cast<std::int8_t>(std::to_integer<std::uint8_t>(bytes[dp_off+vi*3+1]));
                                     const auto sz=static_cast<std::int8_t>(std::to_integer<std::uint8_t>(bytes[dp_off+vi*3+2]));
                                     batch[vi].v.quantized_normal=std::array{sx,sy,sz};
-                                    batch[vi].v.normal={float(sx)/127.0f,float(sy)/127.0f,float(sz)/127.0f};
+                                    batch[vi].v.normal={float(sx)/127.0f,float(sy)/127.0f,float(sz)/127.0f};batch[vi].has_normal=true;
                                 }
                             } else if(vnvl==0x64u&&usn==0&&(addr==0x013u||addr==0x004u||addr==0x001u)) {
                                 r.need(num==batch.size(),RetailSsfGeometryError::vif_bounds,"SSF native VIF UV count mismatch",vp);
                                 for(std::size_t vi=0;vi<num;++vi) {
-                                    batch[vi].v.uv={r.scalar(dp_off+vi*8),r.scalar(dp_off+vi*8+4)};
+                                    batch[vi].v.uv={r.scalar(dp_off+vi*8),r.scalar(dp_off+vi*8+4)};batch[vi].has_uv=true;
                                 }
                             } else if(vnvl==0x65u&&usn==0&&is_skinned_pipe&&(addr==0x011u||addr==0x018u||addr==0x004u)) {
                                 r.need(num==batch.size(),RetailSsfGeometryError::vif_bounds,"SSF skinned VIF UV16 count mismatch",vp);
@@ -515,7 +605,7 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                             } else if(vnvl==0x6eu&&((usn==1&&(addr==0x014u||addr==0x002u||addr==0x005u))||((cl==3u||cl==4u)&&addr==0x001u))) {
                                 r.need(num==batch.size(),RetailSsfGeometryError::vif_bounds,"SSF native VIF color count mismatch",vp);
                                 for(std::size_t vi=0;vi<num;++vi) {
-                                    for(unsigned c=0;c<4;++c)batch[vi].v.stored_color[c]=std::to_integer<std::uint8_t>(bytes[dp_off+vi*4+c]);
+                                    for(unsigned c=0;c<4;++c)batch[vi].v.stored_color[c]=std::to_integer<std::uint8_t>(bytes[dp_off+vi*4+c]);batch[vi].has_color=true;
                                 }
                             } else if(vnvl==0x6cu&&usn==0&&addr==0x004u&&(cl==3u||cl==4u)) {
                                 r.need(num==batch.size(),RetailSsfGeometryError::vif_bounds,"SSF native VIF cl3/4 vec4 count mismatch",vp);
@@ -548,7 +638,14 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                                 }
                             } else if(vnvl==0x61u&&(addr==0x011u||addr==0x012u||addr==0x002u||addr==0x003u||addr==0x000u)) {
                                 r.need(num==batch.size(),RetailSsfGeometryError::vif_bounds,"SSF native VIF ADC count mismatch",vp);
-                                if(addr==0x011u||addr==0x002u||addr==0x000u) {
+                                if(optimized) {
+                                    r.need((addr==0x011u||addr==0x012u)&&!usn&&cl==4u&&wl==1u&&stmask==0x3f3f3f3fu,
+                                        RetailSsfGeometryError::unsupported_unpack_format,
+                                        "SSF optimized destination stream address is unbound",vp);
+                                    for(std::size_t i=0;i<num;++i){const auto token=r.half(dp_off+i*2);
+                                        if(addr==0x011u){batch[i].slot0=token;batch[i].adc0=bool(token&0x8000u);batch[i].has_slot0=true;}
+                                        else {batch[i].slot1=token;batch[i].adc1=bool(token&0x8000u);batch[i].has_slot1=true;}}
+                                }else if(addr==0x011u||addr==0x002u||addr==0x000u) {
                                     for(std::size_t vi=0;vi<num;++vi)batch[vi].adc=(r.half(dp_off+vi*2)&0x8000u)!=0;
                                 }
                             } else {

@@ -2,6 +2,7 @@
 #include "mka/retail_game_session.hpp"
 #include <algorithm>
 #include <bit>
+#include <cmath>
 #include <new>
 #include <stdexcept>
 
@@ -251,6 +252,38 @@ bool NativeRetailRendererFrames::set_modelling(const NativeRetailRendererFrameHa
  Busy guard(busy_);
  node->modelling=matrix;
  mark_record(node.get());
+ return true;
+}
+bool NativeRetailRendererFrames::set_root_modelling_batch(
+ std::span<const RetailRendererFrameUpdate> updates,RetailRendererFrameFailure& f)noexcept{
+ const auto lease=admit(f);if(!lease)return false;
+ const auto identity=identity_matrix();
+ for(std::size_t i=0;i<updates.size();++i){
+  const auto& update=updates[i];const auto node=record(update.frame,f);if(!node)return false;
+  if(node->parent||node->root!=node.get()||node->first_child||node->objects_first)
+   return fail(f,RetailRendererFrameError::attached_hierarchy_required,"0403 instance batch requires owned unattached root frames");
+  const auto& a=update.modelling.affine;
+  const RetailRendererPoint3 values[]{a.right,a.up,a.at,a.translation};
+  for(const auto& v:values)if(!std::isfinite(v.x)||!std::isfinite(v.y)||!std::isfinite(v.z))
+   return fail(f,RetailRendererFrameError::invalid_handle,"0403 instance batch finite affine required");
+  const bool identity_basis=a.right==identity.affine.right&&a.up==identity.affine.up&&a.at==identity.affine.at;
+  // Source158050 mode0 placement produces identity basis/properties3;
+  // source157F40 scaled output uses0.20003 additionally promises identity translation.
+  const bool properties_admitted=update.modelling.properties==0u||
+   (update.modelling.properties==3u&&identity_basis)||
+   (update.modelling.properties==identity.properties&&a==identity.affine);
+  if(!properties_admitted)
+   return fail(f,RetailRendererFrameError::invalid_handle,"0403 instance batch unproved matrix property flags");
+  for(std::size_t j=0;j<i;++j)if(update.frame.same_identity(updates[j].frame))
+   return fail(f,RetailRendererFrameError::invalid_handle,"0403 instance batch duplicate root frame");
+ }
+ // records_ owns every validated record. The owner thread, retained Session
+ // and no-allocation/no-callout interval prevent retirement between passes.
+ Busy guard(busy_);
+ for(const auto& update:updates){
+  const auto node=update.frame.record_.lock();
+  node->modelling=update.modelling;mark_record(node.get());
+ }
  return true;
 }
 bool NativeRetailRendererFrames::synchronize_dirty(RetailRendererFrameFailure& f)noexcept{

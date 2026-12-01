@@ -139,6 +139,29 @@ std::shared_ptr<const NativeRetailSsfArtSection> NativeRetailSsfBundle::open_ani
     catch(const std::bad_alloc&){fail(f,RetailSsfBundleError::allocation,"ssf.animation.allocation");}
     catch(...){fail(f,RetailSsfBundleError::native_exception,"ssf.animation.exception");}return {};
 }
+std::optional<std::vector<std::byte>> NativeRetailSsfBundle::copy_script_section(
+    std::size_t index,RetailSsfBundleFailure& f) const noexcept try {
+    f={};
+    if(index>=sections_.size()) {
+        fail(f,RetailSsfBundleError::invalid_section_index,"ssf.script.index");return {};
+    }
+    const auto& section=sections_[index];
+    if(section.raw_type!=2) {
+        fail(f,RetailSsfBundleError::unsupported_section_type,"ssf.script.outer_type2_required");return {};
+    }
+    if(section.offset>bytes_.size()||section.size>bytes_.size()-section.offset) {
+        fail(f,RetailSsfBundleError::invalid_payload_range,"ssf.script.payload_bounds");return {};
+    }
+    const auto payload=std::span<const std::byte>(bytes_).subspan(
+        static_cast<std::size_t>(section.offset),static_cast<std::size_t>(section.size));
+    return std::vector<std::byte>(payload.begin(),payload.end());
+}catch(const std::length_error&) {
+    fail(f,RetailSsfBundleError::host_capacity,"ssf.script.host_capacity");return {};
+}catch(const std::bad_alloc&) {
+    fail(f,RetailSsfBundleError::allocation,"ssf.script.allocation");return {};
+}catch(...) {
+    fail(f,RetailSsfBundleError::native_exception,"ssf.script.exception");return {};
+}
 std::optional<RetailSsfResourceView> NativeRetailSsfArtSection::resource(std::size_t i,RetailSsfBundleFailure& f) const noexcept {
     f={};try {
         if(i>=records().size()){fail(f,RetailSsfBundleError::invalid_resource_index,"ssf.resource.index");return {};}

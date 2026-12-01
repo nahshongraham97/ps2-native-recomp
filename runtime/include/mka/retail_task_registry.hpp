@@ -163,6 +163,14 @@ public:
     std::optional<std::shared_ptr<NativeRetailInputTaskArgument>>
     input_argument_from_12e930(const std::shared_ptr<NativeRetailTaskObject>&,
                              RetailTaskRegistryFailure&);
+    // 292030's actual task/saved-cookie guard precedes effectful12E930.
+    // Engaged null is normal absent/stale/retired/zero/mismatched life. A live
+    // foreign owner is refused. Only the actual born A010 required-data
+    // producer and FIRST liveE8 identity are admitted; no cached fallback.
+    std::optional<std::shared_ptr<NativeRetailArmoryRockTaskData>>
+    armory_rocks_data_from_12e930(
+        const std::shared_ptr<NativeRetailTaskObject>&,
+        std::uint32_t expected_source_cookie,RetailTaskRegistryFailure&);
     bool store_object_cookie_from_source(
         const std::shared_ptr<NativeRetailTaskObject>&, std::uint32_t,
         RetailTaskRegistryFailure&) noexcept;
@@ -174,6 +182,12 @@ public:
         RetailTaskRegistryFailure&) noexcept;
     bool set_current_task(const std::shared_ptr<NativeRetailTaskObject>&,
         RetailTaskRegistryFailure&) noexcept;
+    // Read-only native safety preflight for exact ACTIVE task identity.
+    // Exposes12EE70's current/retentionbit2 guard BEFORE caller unlink; it
+    // neither clearscurrent nor substitutes an inactive/retained task.
+    std::optional<bool> task_payload_release_allowed_from_12ee70(
+        const std::shared_ptr<NativeRetailTaskObject>&,
+        RetailTaskRegistryFailure&) const noexcept;
     bool clear_current_task(RetailTaskRegistryFailure&) noexcept;
     std::shared_ptr<NativeRetailObserverList> current_task_observers_from_158080(
         RetailTaskRegistryFailure&) noexcept;

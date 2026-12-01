@@ -129,6 +129,35 @@ bool NativeRetailInitialGameTasks::bind_callback_from_native_source(
     return true;
 }
 
+bool NativeRetailInitialGameTasks::bind_callback_if_empty_from_native_source(
+    RetailInitialGameTaskCallback which,
+    std::shared_ptr<NativeRetailObserverCallback> callback,
+    RetailInitialGameTaskFailure& f) noexcept {
+    if(!access(f)) return false;
+    const auto index=callback_index(which);
+    if(index>=callbacks_.size() || !callback)
+        return fail(f,RetailInitialGameTaskError::missing_callback,
+                    "initial game task exclusive callback target absent");
+    if(callbacks_[index])
+        return fail(f,RetailInitialGameTaskError::callback_occupied,
+                    "initial game task callback slot already bound");
+    callbacks_[index]=std::move(callback);
+    return true;
+}
+
+bool NativeRetailInitialGameTasks::release_callback_if_same_from_native_source(
+    RetailInitialGameTaskCallback which,
+    const std::shared_ptr<NativeRetailObserverCallback>& expected,
+    RetailInitialGameTaskFailure& f) noexcept {
+    if(!access(f)) return false;
+    const auto index=callback_index(which);
+    if(index>=callbacks_.size() || !expected)
+        return fail(f,RetailInitialGameTaskError::missing_callback,
+                    "initial game task exact callback release target absent");
+    if(callbacks_[index]==expected) callbacks_[index].reset();
+    return true;
+}
+
 std::optional<RetailInitialCameraObservation>
 NativeRetailInitialGameTasks::observe_camera(
     RetailInitialGameTaskFailure& f) const noexcept {

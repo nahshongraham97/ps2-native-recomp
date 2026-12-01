@@ -847,6 +847,10 @@ void run_armory_lit_gpu(const std::filesystem::path& original,const std::shared_
         check(scene.materials->set_color(object.material,{255,255,255,255},mf),"Armory restore native test material");}
     const auto base=capture();
     std::vector<RetailWorldSceneObject> overlays;
+    overlays.reserve(originals.size());
+    scene.stream_resources->scene_objects.reserve(scene.stream_resources->scene_objects.size()+originals.size());
+    scene.stream_resources->frames.reserve(scene.stream_resources->frames.size()+originals.size());
+    scene.stream_resources->materials.reserve(scene.stream_resources->materials.size()+originals.size());
     for(std::size_t i=0;i<originals.size();++i){
         auto overlay=originals[i];overlay.id=1000+i;
         auto overlay_frame=scene.frames->create_base_frame(ff);check(bool(overlay_frame),"Armory overlay frame owner");
@@ -863,7 +867,7 @@ void run_armory_lit_gpu(const std::filesystem::path& original,const std::shared_
             "Armory overlay source partial alpha binding");
         overlay.material=*material;overlay.armory_lit->raster={false,RetailArmoryBlend::opaque,false};
         check(scene.world->add_scene_object(overlay,wf),"Armory overlay authentic geometry added");
-        scene.stream_resources->scene_objects.push_back(overlay.id);overlays.push_back(std::move(overlay));
+        scene.stream_resources->scene_objects.emplace_back(overlay.id,scene.world->scene_objects().back().identity);overlays.push_back(std::move(overlay));
     }
     const auto opaque_overlay=capture();
     for(auto overlay:overlays){check(scene.world->remove_scene_object(overlay.id,wf),"Armory replace test raster binding");

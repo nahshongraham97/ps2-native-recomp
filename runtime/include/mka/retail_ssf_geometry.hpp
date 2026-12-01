@@ -29,10 +29,14 @@ struct RetailSsfGeometryFailure {
     const char* operation{""};
     std::size_t offset{};
 };
+// The optimized profile is a proved serialized attribute/topology format only.
+// It does not execute a microprogram or admit its clip, light or raster policy.
+enum class RetailSsfNativeTopologyProfile { contiguous, armory_background_single_dual_copy };
 struct RetailSsfGeometrySelection {
     std::size_t atomic_index{}, morph_index{};
     // Serialized section coordinate, never a host pointer or inferred PAK base.
     std::uint64_t clump_offset_in_section{};
+    RetailSsfNativeTopologyProfile native_topology{RetailSsfNativeTopologyProfile::contiguous};
 };
 struct RetailSsfGeometryFrame {
     RetailRendererAffine modelling{};
@@ -106,6 +110,8 @@ struct RetailSsfGeometryData {
     bool has_colors{}, has_uv{}, has_normals{};
     bool is_native_ps2_vif{};
     std::size_t adc_strip_breaks{};
+    std::uint32_t native_declared_triangle_count{}; // Metadata, not the native packet draw count.
+    RetailSsfNativeTopologyProfile native_topology{RetailSsfNativeTopologyProfile::contiguous};
     std::optional<RetailSsfSkinData> skin;
     std::optional<std::array<std::uint32_t, 2>> right_to_render;
     std::vector<std::uint32_t> atomic_userdata_words;

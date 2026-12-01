@@ -17,7 +17,7 @@ enum class RetailInitialGameTaskError {
     none, wrong_thread, missing_pool, foreign_pool, missing_lists,
     missing_callback, actor_branch_unbound, observer_list, domain,
     registry, retired_body,
-    allocation, native_exception
+    allocation, native_exception, callback_occupied
 };
 struct RetailInitialGameTaskFailure {
     RetailInitialGameTaskError kind{RetailInitialGameTaskError::none};
@@ -78,6 +78,19 @@ public:
     bool bind_callback_from_native_source(
         RetailInitialGameTaskCallback,
         std::shared_ptr<NativeRetailObserverCallback>,
+        RetailInitialGameTaskFailure&) noexcept;
+    // Native Scene publication lease: never overwrite an existing target.
+    // This operation performs no allocation; stage all observer/Scene owners
+    // before this final callback-slot commit. Generic bind remains unchanged.
+    bool bind_callback_if_empty_from_native_source(
+        RetailInitialGameTaskCallback,
+        std::shared_ptr<NativeRetailObserverCallback>,
+        RetailInitialGameTaskFailure&) noexcept;
+    // Clear only this exact expected target. Already absent or replaced is
+    // successful no-effect release; another producer's target is preserved.
+    bool release_callback_if_same_from_native_source(
+        RetailInitialGameTaskCallback,
+        const std::shared_ptr<NativeRetailObserverCallback>& expected,
         RetailInitialGameTaskFailure&) noexcept;
     std::optional<RetailInitialCameraObservation> observe_camera(
         RetailInitialGameTaskFailure&) const noexcept;

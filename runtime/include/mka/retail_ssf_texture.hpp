@@ -19,6 +19,8 @@ struct RetailSsfTextureFailure {
 // Source raster alpha capability, retained before conversion to host RGBA8.
 enum class RetailSsfTextureAlphaClass { unknown,rgb,rgba };
 struct RetailSsfTextureData {
+    // Embedded name may be empty under original3015E0. Resource-directory
+    // identity is retained by the caller; it is not substituted into this field.
     std::string name;
     std::uint32_t width{}, height{}, sampler_metadata{};
     // Original component values, including alpha, are retained unchanged.

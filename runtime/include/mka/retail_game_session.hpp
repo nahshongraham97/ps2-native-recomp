@@ -9,6 +9,7 @@
 #include "mka/retail_initial_game_tasks.hpp"
 #include "mka/retail_main_settings.hpp"
 #include "mka/retail_random.hpp"
+#include "mka/retail_fx_random.hpp"
 #include "mka/retail_task_domain.hpp"
 #include "mka/retail_profile_resource_ids.hpp"
 #include "mka/retail_profile_aggregate.hpp"
@@ -56,6 +57,8 @@ public:
     // Borrowed values require this retained session to span the call.
     NativeRetailGameOptions* game_options(RetailGameSessionFailure&) noexcept;
     NativeRetailRandom* random(RetailGameSessionFailure&) noexcept;
+    // One separate shared particle stream; never reseeded at Armory birth.
+    NativeRetailFxRandom* fx_random(RetailGameSessionFailure&) noexcept;
     // One current source-step owner shared by Main/materials/effects. Reads do
     // not refresh. Before the actual source initialization it refuses by name.
     std::shared_ptr<game::NativeMaterialGameStep> game_step(RetailGameSessionFailure&) const noexcept;
@@ -101,6 +104,7 @@ private:
     std::unique_ptr<NativeRetailTaskDomain> task_domain_;
     NativeRetailGameOptions game_options_;
     NativeRetailRandom random_;
+    NativeRetailFxRandom fx_random_;
     std::shared_ptr<game::NativeMaterialGameStep> game_step_;
     bool game_step_mutation_active_{};
     NativeRetailAuxiliaryWords auxiliary_;

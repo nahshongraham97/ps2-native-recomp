@@ -1,9 +1,19 @@
 #pragma once
 #include "mka/retail_renderer_world.hpp"
 #include <thread>
+#include <type_traits>
 #include <utility>
 
 namespace mka::retail {
+struct RetailSceneObjectResource final {
+    std::uint64_t id; // Diagnostic lookup key; cleanup authority is identity.
+    NativeRetailWorldSceneObjectHandle identity;
+    RetailSceneObjectResource(std::uint64_t value, NativeRetailWorldSceneObjectHandle handle) noexcept
+        : id(value), identity(std::move(handle)) {}
+};
+static_assert(std::is_nothrow_constructible_v<RetailSceneObjectResource,
+    std::uint64_t,NativeRetailWorldSceneObjectHandle>);
+static_assert(std::is_nothrow_copy_constructible_v<RetailSceneObjectResource>);
 // Scene keeps this owner until explicit cleanup, before retiring its modules.
 // Shared owners also make destructor rollback safe during construction unwind.
 class RetailSceneResources final {
@@ -30,7 +40,7 @@ public:
     std::vector<NativeRetailTextureHandle> textures;
     std::vector<NativeRetailMaterialHandle> materials;
     std::vector<NativeRetailRendererFrameHandle> frames;
-    std::vector<std::uint64_t> scene_objects;
+    std::vector<RetailSceneObjectResource> scene_objects;
     bool owns_bsp{false};
 private:
     std::shared_ptr<NativeRetailRendererRasters> raster_owner;

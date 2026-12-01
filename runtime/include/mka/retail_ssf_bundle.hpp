@@ -97,6 +97,11 @@ public:
     // Same retained named-directory representation, explicitly class3 and
     // outer type3. Its type5 payloads are animation; art type3 is texture.
     std::shared_ptr<const NativeRetailSsfArtSection> open_animation_section(std::size_t,RetailSsfBundleFailure&) const noexcept;
+    // Owned bytes of an explicitly selected original outer type2 script.
+    // This performs no name discovery, inner SEC decoding or script execution;
+    // the fixed native consumer must separately admit its actual MKO layout.
+    std::optional<std::vector<std::byte>> copy_script_section(
+        std::size_t, RetailSsfBundleFailure&) const noexcept;
 private:
     NativeRetailSsfBundle() = default;
     std::vector<std::byte> bytes_;

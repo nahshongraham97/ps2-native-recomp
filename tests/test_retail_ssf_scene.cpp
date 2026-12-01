@@ -241,8 +241,8 @@ int main(int argc,char** argv) try {
     std::printf("SSF_ALLOCATION_PREFIX cuts=%zu texture=%u material=%u frame=%u object=%u\n",
         allocation_cuts,texture_cut,material_cut,frame_cut,object_cut);
     ssf_check(resources->rasters.size()==1&&resources->textures.size()==1&&resources->materials.size()==1&&
-        resources->frames.size()==3&&resources->scene_objects.size()==1&&world->scene_objects().size()==1,
-        "actual resource ownership journal accounts for selected mesh");
+        resources->frames.size()==5&&resources->scene_objects.size()==1&&world->scene_objects().size()==1,
+        "actual resource ownership journal accounts for complete five-frame source clump and selected mesh");
     const auto& object=world->scene_objects().front();
     ssf_check(object.triangles.size()==384&&object.diagnostic_unlit_raw_rgba8&&
         object.triangles.front().color[0]==88.0f/255&&object.triangles.front().color[1]==72.0f/255,

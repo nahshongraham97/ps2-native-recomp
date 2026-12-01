@@ -14,6 +14,10 @@
 namespace mka::retail {
 
 class NativeProductionDisplayService;
+class NativeRetailArmoryRockRenderOwner;
+class NativeRetailArmoryRockSmokeOwner;
+class NativeRetailArmoryRocksSceneRegistration;
+class NativeRetailArmoryRocksEmitter;
 
 struct RetailFirstSceneLightingRequest {
     std::string resource_key;
@@ -61,7 +65,17 @@ struct NativeRetailSceneOwners {
     std::shared_ptr<NativeRetailRendererMaterials> materials;
     std::shared_ptr<NativeProductionDisplayService> display;
     std::shared_ptr<video::NativeMovieGpuRetirementOwner> gpu_retirement;
-    std::unique_ptr<RetailSceneResources> stream_resources;
+    // One journal shared with the actual observed Background owner. Native
+    // task/resource references may retain it across a refused scene cleanup.
+    std::shared_ptr<RetailSceneResources> stream_resources;
+    // Background-scoped resource lifetime is independent of A010 task data.
+    // Also retains a failed creation journal until explicit close can retry.
+    std::shared_ptr<NativeRetailArmoryRockRenderOwner> armory_rocks_render;
+    std::shared_ptr<NativeRetailArmoryRockSmokeOwner> armory_rocks_smoke;
+    // Retire actual registration/task references before orphan resources.
+    // These fields do not install a global FX cadence or default groups.
+    std::shared_ptr<NativeRetailArmoryRocksSceneRegistration> armory_rocks_registration;
+    std::shared_ptr<NativeRetailArmoryRocksEmitter> armory_rocks_emitter;
     std::shared_ptr<NativeRetailSceneLightOwners> lights;
     std::optional<RetailCameraInit180ED0Result> camera_init;
     RetailSceneStreamLoadResult stream_result{};

@@ -3,12 +3,77 @@
 #include "mka/retail_scene_queue.hpp"
 #include <array>
 #include <algorithm>
+#include <bit>
 #include <cstdio>
 #include <cstring>
 #include <limits>
 #include <new>
 
 namespace mka::retail {
+struct RetailLoadedSsfClumpBinding final {
+    std::string archive_key;
+    RetailArchiveMemberSelector member,clump_resource;
+    std::size_t section{};
+    std::vector<RetailSsfGeometryFrame> source_frames;
+    std::vector<NativeRetailRendererFrameHandle> native_frames;
+    NativeRetailRendererFrameHandle parent;
+};
+class RetailSsfSceneBindingBuilder final {
+public:
+    static NativeRetailLoadedSsfAtomicBinding make(std::shared_ptr<const RetailLoadedSsfClumpBinding> clump,
+        const RetailSsfGeometryData& source,std::vector<NativeRetailWorldSceneObjectHandle> objects) {
+        return NativeRetailLoadedSsfAtomicBinding(std::move(clump),source.atomic_index,source.frame_index,
+            source.atomic_plugin_words,std::move(objects));
+    }
+};
+NativeRetailLoadedSsfAtomicBinding::NativeRetailLoadedSsfAtomicBinding(
+    std::shared_ptr<const RetailLoadedSsfClumpBinding> clump,std::size_t atomic,std::size_t frame,
+    std::array<std::uint32_t,4> words,std::vector<NativeRetailWorldSceneObjectHandle> objects)
+    :clump_(std::move(clump)),atomic_(atomic),frame_(frame),words_(words),objects_(std::move(objects)) {}
+NativeRetailRendererFrameHandle NativeRetailLoadedSsfAtomicBinding::frame() const noexcept {
+    return clump_&&frame_<clump_->native_frames.size()?clump_->native_frames[frame_]:NativeRetailRendererFrameHandle{};
+}
+std::optional<NativeRetailRendererFrameHandle> NativeRetailLoadedSsfAtomicBinding::source_frame(std::size_t i) const noexcept {
+    if(!clump_||i>=clump_->native_frames.size())return {};
+    return clump_->native_frames[i];
+}
+bool NativeRetailLoadedSsfAtomicBinding::same_clump(const NativeRetailLoadedSsfAtomicBinding& other) const noexcept {
+    return clump_&&other.clump_&&!clump_.owner_before(other.clump_)&&!other.clump_.owner_before(clump_);
+}
+bool NativeRetailLoadedSsfAtomicBinding::validate(NativeRetailWorld& world,NativeRetailRendererFrames& frames,
+    RetailRendererWorldFailure& f) const noexcept {
+    if(!world.admit_render_modules(nullptr,nullptr,nullptr,f,&frames))return false;
+    const auto refuse=[&](const char* operation){f.kind=RetailRendererWorldError::invalid_handle;f.operation=operation;return false;};
+    if(!clump_||clump_->native_frames.size()!=clump_->source_frames.size()||
+       frame_>=clump_->native_frames.size()||objects_.empty())
+        return refuse("SSF loaded atomic witness is empty or incomplete");
+    for(std::size_t i=0;i<clump_->native_frames.size();++i){
+        const auto observed=frames.observe(clump_->native_frames[i],f.frame);
+        if(!observed)return refuse(f.frame.operation);
+        const auto source_parent=clump_->source_frames[i].parent;
+        const auto& expected=source_parent>=0?clump_->native_frames[std::size_t(source_parent)]:clump_->parent;
+        if(!(expected.empty()?observed->parent.empty():observed->parent.same_identity(expected)))
+            return refuse("SSF loaded source frame topology changed");
+    }
+    for(const auto& object:objects_){
+        const auto found=std::find_if(world.scene_objects().begin(),world.scene_objects().end(),
+            [&](const auto& candidate){return candidate.identity.same_identity(object);});
+        if(found==world.scene_objects().end()||!found->frame.same_identity(frame()))
+            return refuse("SSF loaded atomic World lifetime or frame changed");
+    }
+    return true;
+}
+
+namespace {
+bool same_source_frame(const RetailSsfGeometryFrame& a,const RetailSsfGeometryFrame& b) noexcept {
+    const RetailRendererPoint3 left[]{a.modelling.right,a.modelling.up,a.modelling.at,a.modelling.translation};
+    const RetailRendererPoint3 right[]{b.modelling.right,b.modelling.up,b.modelling.at,b.modelling.translation};
+    for(unsigned i=0;i<4;++i)if(std::bit_cast<std::uint32_t>(left[i].x)!=std::bit_cast<std::uint32_t>(right[i].x)||
+        std::bit_cast<std::uint32_t>(left[i].y)!=std::bit_cast<std::uint32_t>(right[i].y)||
+        std::bit_cast<std::uint32_t>(left[i].z)!=std::bit_cast<std::uint32_t>(right[i].z))return false;
+    return a.parent==b.parent&&a.flags==b.flags&&a.hanim_node_id==b.hanim_node_id&&a.hanim_flags==b.hanim_flags;
+}
+}
 bool RetailSceneResources::empty() const noexcept {
     return rasters.empty() && textures.empty() && materials.empty() && frames.empty() &&
         scene_objects.empty() && !owns_bsp;
@@ -36,7 +101,7 @@ bool RetailSceneResources::cleanup(RetailRendererWorldFailure& failure) noexcept
     try {
         while (!scene_objects.empty()) {
             if (!world_owner) return reject("scene resource cleanup missing world");
-            if (!world_owner->remove_scene_object(scene_objects.back(), failure)) return false;
+            if (!world_owner->remove_scene_object(scene_objects.back().identity, failure)) return false;
             scene_objects.pop_back();
         }
         if (owns_bsp) {
@@ -198,13 +263,13 @@ std::optional<RetailDecodedSsfScene> decode_retail_ssf_scene_from_archive(
             section->clump(*config.clump_resource.index,failure.ssf);
         if(!clump){failure.kind=RetailSceneArchiveError::ssf_bundle;failure.operation=failure.ssf.operation;return {};}
         auto geometry=decode_retail_ssf_geometry(clump->rw_bytes(),
-            {config.atomic_index,config.morph_index,std::uint64_t(clump->resource().record().payload_offset)+8},failure.geometry);
+            {config.atomic_index,config.morph_index,std::uint64_t(clump->resource().record().payload_offset)+8,config.native_topology},failure.geometry);
         if(!geometry){failure.kind=RetailSceneArchiveError::ssf_geometry;failure.operation=failure.geometry.operation;return {};}
         RetailDecodedSsfScene result;result.geometry=std::move(*geometry);result.serialized_resource_bytes=clump->resource().bytes().size();
         result.extra_geometries.reserve(config.extra_atomic_indices.size());
         for(const auto extra_idx:config.extra_atomic_indices) {
             auto extra_geom=decode_retail_ssf_geometry(clump->rw_bytes(),
-                {extra_idx,config.morph_index,std::uint64_t(clump->resource().record().payload_offset)+8},failure.geometry);
+                {extra_idx,config.morph_index,std::uint64_t(clump->resource().record().payload_offset)+8,config.native_topology},failure.geometry);
             if(!extra_geom){failure.kind=RetailSceneArchiveError::ssf_geometry;failure.operation=failure.geometry.operation;return {};}
             result.extra_geometries.push_back(std::move(*extra_geom));
         }
@@ -283,6 +348,10 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
     RetailSceneArchiveFailure& failure, RetailSceneResources& resources) noexcept {
     failure={};
     const bool armory_lit=config.render_policy==RetailSsfSceneRenderPolicy::retail_armory_unskinned;
+    if(config.diagnostic_initial_visibility&&armory_lit){
+        failure.kind=RetailSceneArchiveError::render_policy;
+        failure.operation="SSF diagnostic initial visibility cannot override retail-lit source submission";return {};
+    }
     if(config.render_policy!=RetailSsfSceneRenderPolicy::diagnostic_unlit_raw_rgba8 &&
        config.render_policy!=RetailSsfSceneRenderPolicy::diagnostic_native_vif_unlit_raw_rgba8&&!armory_lit) {
         failure.kind=RetailSceneArchiveError::render_policy;failure.operation="SSF retail rendering policy remains unbound; explicit diagnostic policy required";return {};
@@ -328,6 +397,26 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
         all_geoms.reserve(1+decoded->extra_geometries.size());
         all_geoms.push_back(&decoded->geometry);
         for(const auto& eg:decoded->extra_geometries)all_geoms.push_back(&eg);
+        const bool shared_unskinned=std::none_of(all_geoms.begin(),all_geoms.end(),[](const auto* g){return bool(g->skin);});
+        if(!shared_unskinned&&std::any_of(all_geoms.begin(),all_geoms.end(),[](const auto* g){return !g->skin;})){
+            failure.kind=RetailSceneArchiveError::render_policy;
+            failure.operation="SSF mixed skinned/unskinned clump frame ownership is unbound";return {};
+        }
+        std::optional<std::vector<std::size_t>> shared_order;
+        if(shared_unskinned){
+            const auto& source=decoded->geometry.frames;
+            for(const auto* g:all_geoms){
+                if(g->frames.size()!=source.size()||g->frame_index>=source.size()){
+                    failure.kind=RetailSceneArchiveError::ingestion;failure.operation="SSF selected atomics require the same complete source frame graph";return {};
+                }
+                for(std::size_t i=0;i<source.size();++i)if(!same_source_frame(source[i],g->frames[i])){
+                    failure.kind=RetailSceneArchiveError::ingestion;failure.operation="SSF selected source frame metadata differs bitwise";return {};
+                }
+            }
+            RetailSsfSkinBindingFailure order_failure;
+            shared_order=retail_ssf_parent_first_frame_order(source,order_failure);
+            if(!shared_order){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=order_failure.operation;return {};}
+        }
         std::size_t total_materials=0,total_frames=0;
         for(const auto* gp:all_geoms) {
             const auto& data=*gp;
@@ -361,8 +450,8 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
             }
             for(std::size_t fi=0;fi<(data.skin?data.frames.size():std::size_t{0});++fi)++total_frames;
             if(data.skin)total_frames+=data.skin->bone_count;
-            if(!data.skin)for(auto i=std::int64_t(data.frame_index);i>=0;i=data.frames[std::size_t(i)].parent)++total_frames;
         }
+        if(shared_unskinned)total_frames=decoded->geometry.frames.size();
         for(const auto& t:decoded->textures)if(t.sampler_metadata!=0x1102||!t.width||!t.height||
             t.width>std::uint32_t(std::numeric_limits<std::int32_t>::max())||t.height>std::uint32_t(std::numeric_limits<std::int32_t>::max())||
             std::uint64_t(t.width)*t.height*4!=t.rgba_raw_alpha.size()) {
@@ -390,12 +479,33 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
             resources.textures.push_back(*texture);texture_handles.push_back(*texture);
         }
         const RetailRendererAffine identity{{1,0,0},{0,1,0},{0,0,1},{0,0,0}};
+        std::shared_ptr<RetailLoadedSsfClumpBinding> shared_clump;
+        if(shared_unskinned){
+            shared_clump=std::make_shared<RetailLoadedSsfClumpBinding>();
+            shared_clump->archive_key=config.archive_resource_key;shared_clump->member=config.member;
+            shared_clump->clump_resource=config.clump_resource;shared_clump->section=config.section_index;
+            shared_clump->source_frames=decoded->geometry.frames;shared_clump->parent=parent_frame;
+            shared_clump->native_frames.resize(total_frames);
+            decoded->loaded_atomic_bindings.reserve(all_geoms.size());
+            for(const auto i:*shared_order){
+                RetailRendererFrameFailure ff;auto frame=frames.create_base_frame(ff);
+                if(!frame){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=ff.operation;return {};}
+                resources.frames.push_back(*frame);shared_clump->native_frames[i]=*frame;
+                const auto& affine=shared_clump->source_frames[i].modelling;
+                const auto properties=affine==identity?NativeRetailRendererMatrixDomain::identity_shortcut_mask:0u;
+                if(!frames.set_modelling(*frame,{affine,properties},ff)){
+                    failure.kind=RetailSceneArchiveError::ingestion;failure.operation=ff.operation;return {};
+                }
+                const auto p=shared_clump->source_frames[i].parent;
+                const auto& parent=p>=0?shared_clump->native_frames[std::size_t(p)]:parent_frame;
+                if(!parent.empty()&&!frames.add_child(parent,*frame,ff)){
+                    failure.kind=RetailSceneArchiveError::ingestion;failure.operation=ff.operation;return {};
+                }
+            }
+        }
         std::uint64_t running_object_id=base_object_id;
         for(const auto* gp:all_geoms) {
             const auto& data=*gp;
-            std::vector<std::size_t> ancestry;
-            for(auto i=std::int64_t(data.frame_index);i>=0;i=data.frames[std::size_t(i)].parent)ancestry.push_back(std::size_t(i));
-            std::reverse(ancestry.begin(),ancestry.end());
             std::vector<std::vector<RetailWorldTriangleVertex>> groups(data.materials.size());
             for(const auto& triangle:data.triangles)for(const auto index:triangle.vertices) {
                 const auto& source=data.vertices[index];RetailWorldTriangleVertex vertex;
@@ -461,24 +571,16 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
                         failure.kind=RetailSceneArchiveError::ingestion;failure.operation=ff.operation;return {};
                     }
                 }
-            } else {
-                for(const auto index:ancestry) {
-                    RetailRendererFrameFailure ff;auto frame=frames.create_base_frame(ff);
-                    if(!frame){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=ff.operation;return {};}
-                    resources.frames.push_back(*frame);const auto& affine=data.frames[index].modelling;
-                    const auto properties=affine==identity?NativeRetailRendererMatrixDomain::identity_shortcut_mask:0u;
-                    if(!frames.set_modelling(*frame,{affine,properties},ff)||(!selected_frame.empty()&&!frames.add_child(selected_frame,*frame,ff))) {
-                        failure.kind=RetailSceneArchiveError::ingestion;failure.operation=ff.operation;return {};
-                    }
-                    selected_frame=*frame;
-                }
-            }
+            } else selected_frame=shared_clump->native_frames[data.frame_index];
+            std::vector<NativeRetailWorldSceneObjectHandle> loaded_objects;
+            if(shared_unskinned)loaded_objects.reserve(groups.size());
             for(std::size_t i=0;i<groups.size();++i)if(!groups[i].empty()) {
                 RetailWorldSceneObject object;object.id=running_object_id+i;object.frame=selected_frame;
                 if(config.armory_source_submission){
                     object.visible=config.armory_source_submission->visible;
                     object.source_queue_key=config.armory_source_submission->source_queue_key;
                 }
+                if(config.diagnostic_initial_visibility)object.visible=*config.diagnostic_initial_visibility;
                 object.local_center=data.bound_center;object.bounding_radius=data.bound_radius;object.material=material_handles[i];
                 object.triangles=std::move(groups[i]);object.diagnostic_unlit_raw_rgba8=!armory_lit;
                 if(armory_lit){const auto& m=data.materials[i];
@@ -523,8 +625,11 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
                 // Explicit opaque native preview; source effect/blend policy is not inferred.
                 object.alpha_blended=false;
                 if(!world.add_scene_object(std::move(object),failure.renderer)){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=failure.renderer.operation;return {};}
-                resources.scene_objects.push_back(running_object_id+i);
+                resources.scene_objects.emplace_back(running_object_id+i,world.scene_objects().back().identity);
+                if(shared_unskinned)loaded_objects.push_back(world.scene_objects().back().identity);
             }
+            if(shared_unskinned)decoded->loaded_atomic_bindings.push_back(
+                RetailSsfSceneBindingBuilder::make(shared_clump,data,std::move(loaded_objects)));
             running_object_id+=groups.size();
         }
         committed=true;return decoded;

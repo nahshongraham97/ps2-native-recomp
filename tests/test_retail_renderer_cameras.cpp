@@ -1,6 +1,7 @@
 #include "mka/retail_renderer_cameras.hpp"
 #include "mka/retail_camera_world.hpp"
 #include "mka/retail_renderer_world.hpp"
+#include "mka/retail_scene_resources.hpp"
 #include "mka/retail_renderer_frames.hpp"
 #include "mka/retail_renderer_streams.hpp"
 #include "mka/retail_renderer_transforms.hpp"
@@ -679,10 +680,12 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
    return out;
   };
 
+  RetailSceneResources geometry_owner(x.rasters,tex_mod,mat_mod,frames,world_ptr);
+
   // Truncated stream must fail closed.
   std::vector<std::byte> bad_stream;
   push_u32(bad_stream,0x000Fu);push_u32(bad_stream,9999u);push_u32(bad_stream,0x1803FFFFu);
-  gpu_check(!ingest_rw_geometry_stream(bad_stream,500u,*frames,*mat_mod,*tex_mod,*world_ptr,{},rwf),
+  gpu_check(!ingest_rw_geometry_stream(bad_stream,500u,*frames,*mat_mod,*tex_mod,*world_ptr,{},rwf,&geometry_owner),
             "truncated RW stream rejected fail-closed");
 
   // Out-of-bounds vertex index stream must fail closed.
@@ -693,7 +696,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   push_u32(oob_st,1u);push_u32(oob_st,0u);
   for(int i=0;i<9;++i)push_f32(oob_st,0.0f);
   auto oob_geom=wrap_chunk(0x000Fu,wrap_chunk(0x0001u,oob_st));
-  gpu_check(!ingest_rw_geometry_stream(oob_geom,501u,*frames,*mat_mod,*tex_mod,*world_ptr,{},rwf),
+  gpu_check(!ingest_rw_geometry_stream(oob_geom,501u,*frames,*mat_mod,*tex_mod,*world_ptr,{},rwf,&geometry_owner),
             "out-of-bounds RW vertex index rejected fail-closed");
 
   // Build valid RW Geometry (1 blue-textured triangle in front of camera at z=-0.5).
@@ -740,7 +743,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   gl_payload.insert(gl_payload.end(),rw_geom.begin(),rw_geom.end());
   auto rw_clump=wrap_chunk(0x0010u,wrap_chunk(0x001Au,gl_payload));
 
-  gpu_check(ingest_rw_geometry_stream(rw_clump,100u,*frames,*mat_mod,*tex_mod,*world_ptr,{},rwf),
+  gpu_check(ingest_rw_geometry_stream(rw_clump,100u,*frames,*mat_mod,*tex_mod,*world_ptr,{},rwf,&geometry_owner),
             "ingest valid RW clump geometry with material/texture");
   gpu_check(attach_camera_to_world_1cf300(*x.cameras,*frames,init->primary.camera,init->primary.world_link,world_ptr,pf),
             "reattach camera to world for textured render");
@@ -1242,6 +1245,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   gpu_check(detach_camera_from_world_1cf350(init->primary.world_link,world_ptr,wf),"final 1CF350 detach");
   world_ptr->clear_scene_objects();
   gpu_check(frames->destroy_leaf(*out_frame,ff)&&frames->destroy_leaf(*in_frame,ff),"destroy world scene object frames");
+  gpu_check(geometry_owner.cleanup(rwf)&&geometry_owner.empty(),"persistent geometry journal releases exact lifetimes and typed dependencies");
   gpu_check(world_mod->destroy_world(*world_h,rwf),"destroy NativeRetailWorld");
   renderer_required::destroy_core_plugin_040a(*x.core);
   renderer_required::destroy_core_plugin_0408(*x.core);

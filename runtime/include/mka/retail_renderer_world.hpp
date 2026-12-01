@@ -53,6 +53,7 @@ struct RetailRendererWorldFailure {
     const char* operation{""};
     std::uint32_t source_code{0};
     RetailRendererAllocatorFailure allocator{};
+    RetailRendererFrameFailure frame{};
 };
 
 // Generational typed handle: provides fail-closed lifecycle tracking and prevents
@@ -140,6 +141,10 @@ struct RetailWorldSceneObjectSubmission {
     // Null is explicit native fixture policy, not a recovered retail queue key.
     std::optional<std::int32_t> source_queue_key;
 };
+struct RetailWorldSceneObjectUpdate {
+    NativeRetailWorldSceneObjectHandle object;
+    RetailWorldSceneObjectSubmission submission;
+};
 
 struct RetailWorldSceneObject {
     std::uint64_t id{0};
@@ -158,6 +163,17 @@ struct RetailWorldSceneObject {
     std::optional<RetailArmoryLitDraw> armory_lit;
     std::optional<std::int32_t> source_queue_key;
     NativeRetailWorldSceneObjectHandle identity;
+};
+
+// Fixed topology native diagnostic sprite geometry. The producer owns the
+// source-derived particle/camera/atlas policy; World only commits validated
+// vertices to existing actual unskinned raw-RGBA8 objects without allocations.
+struct RetailWorldDiagnosticBillboardUpdate {
+    NativeRetailWorldSceneObjectHandle object;
+    std::array<RetailWorldTriangleVertex,6> vertices;
+    RetailRendererPoint3 local_center;
+    float bounding_radius{};
+    RetailWorldSceneObjectSubmission submission;
 };
 
 class NativeRetailSceneLightOwners;
@@ -247,6 +263,9 @@ struct RetailWorldBspSector {
 class NativeRetailWorld final : public NativeRetailRenderWorld {
 public:
     ~NativeRetailWorld() override;
+    // Identity observer only. Mutations still require complete live-owner
+    // admission; no numeric key or caller's claimed Session is substituted.
+    bool same_core(const NativeRetailRendererCore*) const noexcept;
 
     std::optional<NativeRetailWorldSceneSubmissionScope> begin_scene_submission(
         const std::shared_ptr<NativeRetailWorld>& self, RetailRendererWorldFailure&) noexcept;
@@ -255,7 +274,17 @@ public:
     // object replacement or list-order changes. No numeric-ID substitution.
     bool set_scene_object_submission(std::span<const NativeRetailWorldSceneObjectHandle>,
         RetailWorldSceneObjectSubmission, RetailRendererWorldFailure&) noexcept;
+    // Validate the complete matching identity/frame batch first. The frame
+    // and visibility commit allocates nothing and makes no external callout.
+    bool set_scene_object_frames_and_submission(NativeRetailRendererFrames&,
+        std::span<const RetailRendererFrameUpdate>,
+        std::span<const RetailWorldSceneObjectUpdate>,RetailRendererWorldFailure&) noexcept;
+    bool set_diagnostic_billboard_vertices(
+        std::span<const RetailWorldDiagnosticBillboardUpdate>,RetailRendererWorldFailure&) noexcept;
     bool remove_scene_object(std::uint64_t id, RetailRendererWorldFailure& f) noexcept;
+    // Exact lifetime cleanup. Only an assigned, expired original is idempotent;
+    // an empty or live foreign handle is refused without numeric-ID fallback.
+    bool remove_scene_object(const NativeRetailWorldSceneObjectHandle&, RetailRendererWorldFailure&) noexcept;
     void clear_scene_objects() noexcept;
     const std::vector<RetailWorldSceneObject>& scene_objects() const noexcept { return scene_objects_; }
     std::optional<std::int32_t> add_bsp_sector(RetailWorldBspSector sector, RetailRendererWorldFailure& f) noexcept;
@@ -297,6 +326,7 @@ public:
 private:
     friend class NativeRetailRendererWorldModule;
     friend class NativeRetailWorldSceneSubmissionScope;
+    friend class NativeRetailArmoryRocksSceneBinding;
     explicit NativeRetailWorld(const std::shared_ptr<NativeRetailGameSession>&,
         std::weak_ptr<NativeRetailRendererCore>) noexcept;
     bool access_world(RetailRendererWorldFailure&) const noexcept;
@@ -360,6 +390,7 @@ private:
         std::weak_ptr<NativeRetailRendererCore> core);
 
     bool access(RetailRendererWorldFailure& f) const noexcept;
+    bool admits_live_world(const NativeRetailWorld*,RetailRendererWorldFailure&) const noexcept;
     std::shared_ptr<NativeRetailWorldRecord> validate(
         NativeRetailWorldHandle handle,
         RetailRendererWorldFailure& f) const noexcept;
@@ -432,6 +463,8 @@ bool ingest_rw_world_bsp_stream(
     RetailRendererWorldFailure& failure,
     RetailSceneResources* ownership = nullptr) noexcept;
 
+// Resource-producing ingestion requires a persistent matching collector;
+// null ownership refuses before allocation so failed rollback remains retryable.
 bool ingest_rw_geometry_stream(
     std::span<const std::byte> stream_bytes,
     std::uint64_t base_object_id,

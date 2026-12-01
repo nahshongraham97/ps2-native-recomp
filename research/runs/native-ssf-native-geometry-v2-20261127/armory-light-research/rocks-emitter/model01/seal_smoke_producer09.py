@@ -1,0 +1,19 @@
+from pathlib import Path
+import json,hashlib,struct
+O=Path(__file__).resolve().parent
+def pin(p):return dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+def local(n):return pin(O/n)
+joined=json.loads((O/'ALL_CAPTURED_ORIGINAL_WORD_JOIN09.json').read_bytes());by={x['address']:x for x in joined['captures']}
+sources=['002fa9d0','002e83d0','002e8190','002e1eb0','002e20a0','002e2210','002e29b0','002f96b0','002e45e0','002fc2b0','002ff060','002ff210']
+assert all(x in by for x in sources)
+out=dict(status='SOURCE_FIXED_SMOKE_CONSTRUCTOR_TRANSFORM_DEFAULTS_AND_UPDATE_CADENCE',original_words=local('ALL_CAPTURED_ORIGINAL_WORD_JOIN09.json'),functions={a:by[a] for a in sources},
+ emitter_zero_birth='2FA9D0 zeroes24-byte config atFAA58..FAA6C and0x380-byte emitter template atFAAF C..FAB08. Fixedseven emitter commands do not set+28/+2C; both start+0.',
+ fields={'20':'source rate1','24':'fractional emission carry, reset0','28':'cumulative emitted time, birth0; not reset by2E29B0','2C':'optional float time cutoff, fixeddefinition0','30':'source slot flag byte','34':'duration2','38':'jitter0','3C':'optional count limit, fixeddefinition0','40':'repeat count1','44':'chosen duration from[2,2]','48':'duration progress reset0','4C':'emitted particle count reset0','50':'repeat progress reset0','370':'optional matrix pointer'},
+ reset='2E29B0 stores0 at+50/+48/+4C/+24; advances scalar FXLCG for[2,2]; chosen+44; setsinactivebit0, clearsstartedbit5. It does NOT clear+28.',
+ actual_flags='2E1EB0 clears fast-emitter bit2. First fixed operator Cartesian kind3 makes2E2210 return0 (neither9,8,nor0), so all-constant fast path cannot setbit2.2E20A0 resolves actualknownfields and setsvalidatedbit1 at2E21C8..21DC. Reset preservesbit1, setsbit0 =>birth3. Start2FC2B0 clearsbit0=>2.2E2350 later setsbit5=>22hex. No bit8 interpretation.',
+ optional_transform_absence=['The authenticated emitter declaration payload11088 hasXYZ all0 andfunctionID9.','2FAAA0..FAAC8 comparesXYZ to0; zero path skipsconfig+8=1 store atFAAD4. Config was zeroed.','2E83D0 zeroeslayout0x48 at2E8420/24. Config+8 check2E85FC skipssettinglayout+10=0x40 whenzero.','2E8190 zeroes allocatedstream bytes at2E81AC..81BC before laying out emitters.','2E8284..8294 writes emitter+370 onlyiflayout+10nonzero; otherwise its zeroed storage remainsnull.','2FA9D0 template copies preserve this actual+370 value, so they do not turnnullinto a matrix.','2F96B0(202) writesXYZ only. No call to the other property path or newmatrix occurs.'],
+ origin_order='2E45E0 fixedCartesian samples produce localXYZ; source field100/400 then ADDs emitterXYZ at4CE4 onward. Optionaltransform follows onlyif+370nonnull. Thus authentic smoke has sampledlocalXYZ ADD impactXYZ, with no matrix stage. Do not fold origin into the earlier LCG MADD.',
+ update='2FF060 task visits livegroups byslot0..14;2FF210 livechildren inappendorder.2E9C00 emits before old-particle behavior; newborns getinitializers andskip oldbehavior thatpass. AGE goesfirst via2E7620. Countcommit belongs2E2350 after actualmake, not2E2740 budget.',
+ cadence='12F260 signedascending priority makes A010priority20 precedeFX7777 on64DF60. Impactstart canemit thissame dispatchpass. Source step64DE94 isread per resource update, not displayseconds.',
+ atlas=local('SMOKE_TEXTURE_ATLAS06.json'),geometry_scale_correction=local('SMOKE_RU_SCALE_CORRECTION07.json'),definition_proposal=pin(O/'definition08/verification01/RESULT.json'),numerical_scope='This is original-source ordering/defaults evidence, not a new numeric reference or physical EE equivalence. Parent-owned retained-AOT numeric proposal and references remain separate.',canonical_edits=0,oracle_runs=0)
+(O/'SMOKE_PRODUCER_CHAIN09.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(local('SMOKE_PRODUCER_CHAIN09.json')))

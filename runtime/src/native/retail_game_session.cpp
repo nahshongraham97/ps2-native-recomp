@@ -81,6 +81,10 @@ NativeRetailRandom* NativeRetailGameSession::random(RetailGameSessionFailure& fa
     if (!validate_current_thread(failure)) return nullptr;
     return &random_;
 }
+NativeRetailFxRandom* NativeRetailGameSession::fx_random(RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return nullptr;
+    return &fx_random_;
+}
 std::shared_ptr<game::NativeMaterialGameStep> NativeRetailGameSession::game_step(
     RetailGameSessionFailure& failure) const noexcept {
     if(!validate_current_thread(failure))return {};

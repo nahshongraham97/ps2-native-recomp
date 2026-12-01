@@ -905,7 +905,7 @@ bool parse_rw_geometry(
  const NativeRetailRendererFrameHandle& parent_frame,
  std::vector<NativeRetailMaterialHandle>& created_mats,
  std::vector<NativeRetailRendererFrameHandle>& created_frames,
- std::vector<std::uint64_t>& created_objs) {
+ std::vector<RetailSceneObjectResource>& created_objs) {
  std::uint32_t st_type=0,st_len=0,st_lib=0;
  if(!cur.read_chunk(st_type,st_len,st_lib)||st_type!=0x0001u||st_len<16)return false;
  RwStreamCursor st{cur.data.subspan(cur.pos,st_len),0};
@@ -1010,7 +1010,7 @@ bool parse_rw_geometry(
   RetailRendererWorldFailure wf;
  reserve_scene_journal(created_objs,1);
  if(!world.add_scene_object(std::move(obj),wf))return false;
- created_objs.push_back(obj_id);
+ created_objs.emplace_back(obj_id,world.scene_objects().back().identity);
  return true;
 }
 
@@ -2025,9 +2025,12 @@ bool ingest_rw_geometry_stream(
  NativeRetailRendererTextures& textures,
  NativeRetailWorld& world,
  const NativeRetailRendererFrameHandle& parent_frame,
- RetailRendererWorldFailure& failure,RetailSceneResources* ownership) noexcept try {
+ RetailRendererWorldFailure& failure,RetailSceneResources* ownership) noexcept {
  failure={};
- if(ownership&&!ownership->matches(nullptr,&textures,&materials,&frames,&world)){
+ if(!ownership){
+  failure.kind=RetailRendererWorldError::owner;failure.operation="geometry ingestion requires a persistent resource collector";return false;
+ }
+ if(!ownership->matches(nullptr,&textures,&materials,&frames,&world)){
   failure.kind=RetailRendererWorldError::owner;failure.operation="geometry collector owner or thread mismatch";return false;
  }
  if(base_object_id==0||stream_bytes.size()<12){
@@ -2035,33 +2038,36 @@ bool ingest_rw_geometry_stream(
   failure.operation="RW stream requires non-zero base_object_id and valid 12-byte chunk header";
   return false;
  }
- std::vector<NativeRetailMaterialHandle> created_mats;
- std::vector<NativeRetailRendererFrameHandle> created_frames;
- std::vector<std::uint64_t> created_objs;
+ // Write ahead into the persistent collector; no failed local rollback can
+ // discard successfully published handles. Only this call's suffix is undone.
+ auto& created_mats=ownership->materials;
+ auto& created_frames=ownership->frames;
+ auto& created_objs=ownership->scene_objects;
+ const auto material_base=created_mats.size(),frame_base=created_frames.size(),object_base=created_objs.size();
  auto rollback=[&]()noexcept{
   RetailRendererWorldFailure wf;
-  for(auto i=created_objs.rbegin();i!=created_objs.rend();++i)(void)world.remove_scene_object(*i,wf);
+  while(created_objs.size()>object_base){
+   if(!world.remove_scene_object(created_objs.back().identity,wf)){failure=wf;return;}
+   created_objs.pop_back();
+  }
   RetailRendererFrameFailure ff;
-  for(auto it=created_frames.rbegin();it!=created_frames.rend();++it){
-   if(!parent_frame.empty())(void)frames.detach(*it,ff);
-   (void)frames.destroy_leaf(*it,ff);
+  while(created_frames.size()>frame_base){
+   if(!frames.destroy_leaf(created_frames.back(),ff)){
+    failure.kind=RetailRendererWorldError::owner;failure.operation=ff.operation;return;
+   }
+   created_frames.pop_back();
   }
   RetailRendererMaterialFailure mf;
-  for(auto i=created_mats.rbegin();i!=created_mats.rend();++i)(void)materials.destroy_material(*i,mf);
-  created_objs.clear();created_frames.clear();created_mats.clear();
+  while(created_mats.size()>material_base){
+   if(!materials.destroy_material(created_mats.back(),mf)){
+    failure.kind=RetailRendererWorldError::owner;failure.operation=mf.operation;return;
+   }
+   created_mats.pop_back();
+  }
  };
  SceneIngestRollback guard{rollback};
- auto commit=[&](){
-  if(ownership){
-   reserve_scene_journal(ownership->materials,created_mats.size());
-   reserve_scene_journal(ownership->frames,created_frames.size());
-   reserve_scene_journal(ownership->scene_objects,created_objs.size());
-   ownership->materials.insert(ownership->materials.end(),created_mats.begin(),created_mats.end());
-   ownership->frames.insert(ownership->frames.end(),created_frames.begin(),created_frames.end());
-   ownership->scene_objects.insert(ownership->scene_objects.end(),created_objs.begin(),created_objs.end());
-  }
-  guard.committed=true;
- };
+ const auto commit=[&]()noexcept{guard.committed=true;};
+ try {
 
  RwStreamCursor cur{stream_bytes,0};
  std::uint32_t type=0,len=0,lib=0;
@@ -2074,7 +2080,6 @@ bool ingest_rw_geometry_stream(
  std::uint64_t next_id=base_object_id;
  if(type==0x000Fu){
   if(!parse_rw_geometry(body,next_id++,frames,materials,textures,world,parent_frame,created_mats,created_frames,created_objs)){
-   rollback();
    failure.kind=RetailRendererWorldError::invalid_handle;
    failure.operation="RW geometry chunk validation/ingestion failed";
    return false;
@@ -2086,25 +2091,25 @@ bool ingest_rw_geometry_stream(
   while(body.remaining()>=12){
    std::uint32_t ct=0,cl=0,clib=0;
    if(!body.read_chunk(ct,cl,clib)){
-    rollback();failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW clump child chunk truncated";return false;
+    failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW clump child chunk truncated";return false;
    }
    RwStreamCursor cbody{body.data.subspan(body.pos,cl),0};
    if(!body.skip(cl))return false;
    if(ct==0x001Au){
     std::uint32_t gt=0,gl=0,glib=0;
     if(!cbody.read_chunk(gt,gl,glib)||gt!=0x0001u||!cbody.skip(gl)){
-     rollback();failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW geometry list header invalid";return false;
+     failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW geometry list header invalid";return false;
     }
     while(cbody.remaining()>=12){
      std::uint32_t gct=0,gcl=0,gclib=0;
      if(!cbody.read_chunk(gct,gcl,gclib)){
-      rollback();failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW geometry list entry truncated";return false;
+      failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW geometry list entry truncated";return false;
      }
      RwStreamCursor gbody{cbody.data.subspan(cbody.pos,gcl),0};
      if(!cbody.skip(gcl))return false;
      if(gct==0x000Fu){
       if(!parse_rw_geometry(gbody,next_id++,frames,materials,textures,world,parent_frame,created_mats,created_frames,created_objs)){
-       rollback();failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW clump geometry ingestion failed";return false;
+       failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW clump geometry ingestion failed";return false;
       }
       parsed_any=true;
      }
@@ -2112,7 +2117,7 @@ bool ingest_rw_geometry_stream(
    }
   }
   if(!parsed_any){
-   rollback();failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW clump contained no geometry chunks";return false;
+   failure.kind=RetailRendererWorldError::invalid_handle;failure.operation="RW clump contained no geometry chunks";return false;
   }
   commit();return true;
  }
@@ -2123,6 +2128,7 @@ bool ingest_rw_geometry_stream(
  failure.kind=RetailRendererWorldError::allocation;failure.operation="geometry native parser allocation";return false;
 }catch(...){
  failure.kind=RetailRendererWorldError::native_exception;failure.operation="geometry native parser exception";return false;
+}
 }
 
 std::optional<RetailWorldRenderStats> render_world_scene_frame(

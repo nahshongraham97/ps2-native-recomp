@@ -216,7 +216,7 @@ def build_xbox_ledger(raw_funcs, scanner_labels):
     # 16 retained service candidates; dual-platform native adoption is unproved.
     xbox_donor_evidence = {
         "0019c680": (
-            "runtime/src/native/retail_initial_game_tasks.cpp:141 [run_camera] (tests/test_retail_initial_game_tasks.cpp:67 \"127120 no-actor BSS branch writes identity camera \")",
+            "runtime/src/native/retail_initial_game_tasks.cpp:170 [run_camera] (tests/test_retail_initial_game_tasks.cpp:107 \"127120 no-actor BSS branch writes identity camera \")",
             "00127120",
         ),
         "002330c0": (

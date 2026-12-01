@@ -137,6 +137,11 @@ NativeRetailWorld::NativeRetailWorld(const std::shared_ptr<NativeRetailGameSessi
     std::weak_ptr<NativeRetailRendererCore> core) noexcept
     : NativeRetailRenderWorld(session),session_(session),core_(std::move(core)) {}
 
+bool NativeRetailWorld::same_core(const NativeRetailRendererCore* expected) const noexcept {
+    if(std::this_thread::get_id()!=thread_||!expected)return false;
+    const auto actual=core_.lock();
+    return !retired_&&actual&&actual.get()==expected;
+}
 bool NativeRetailWorld::access_world(RetailRendererWorldFailure& f) const noexcept {
     f={};
     if(retired_){f.kind=RetailRendererWorldError::retired_world;f.operation="0412 world retired";return false;}
@@ -458,6 +463,109 @@ bool NativeRetailWorld::set_scene_object_submission(
     return true;
 }
 
+bool NativeRetailWorld::set_scene_object_frames_and_submission(
+    NativeRetailRendererFrames& frames,std::span<const RetailRendererFrameUpdate> frame_updates,
+    std::span<const RetailWorldSceneObjectUpdate> updates,RetailRendererWorldFailure& f) noexcept {
+    if(!access_world(f))return false;
+    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 instance update blocked by submission or mutation";return false;
+    }
+    if(frame_updates.size()!=updates.size()){
+        f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 matching instance frame and object update counts required";return false;
+    }
+    const auto session=session_.lock();const auto core=core_.lock();RetailRendererCoreFailure cf;
+    const auto module=core?core->world_module(cf):nullptr;
+    if(!session||!module||!module->access(f)||!admit_render_modules(nullptr,nullptr,nullptr,f,&frames)){
+        if(f.kind==RetailRendererWorldError::none){f.kind=RetailRendererWorldError::owner;f.operation="0412 instance update actual live Core owners required";}return false;
+    }
+    if(!module->admits_live_world(this,f))return false;
+    for(std::size_t i=0;i<updates.size();++i){
+        const auto record=updates[i].object.record_.lock();
+        const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),[&](const auto& o){return o.identity.same_identity(updates[i].object);});
+        if(!record||std::find(scene_object_records_.begin(),scene_object_records_.end(),record)==scene_object_records_.end()||object==scene_objects_.end()){
+            f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 instance update live owned object identity required";return false;
+        }
+        if(!object->frame.same_identity(frame_updates[i].frame)){
+            f.kind=RetailRendererWorldError::foreign_owner;f.operation="0412 instance update must use object's actual frame";return false;
+        }
+        for(std::size_t j=0;j<i;++j)if(updates[i].object.same_identity(updates[j].object)){
+            f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 duplicate instance object update";return false;
+        }
+    }
+    // No allocations or external callouts follow complete World admission.
+    // Frames independently validates every root/matrix before its first write.
+    scene_object_mutation_active_=true;
+    struct Guard {bool& active;~Guard(){active=false;}} guard{scene_object_mutation_active_};
+    if(!frames.set_root_modelling_batch(frame_updates,f.frame)){
+        f.kind=RetailRendererWorldError::invalid_handle;f.operation=f.frame.operation;return false;
+    }
+    for(const auto& update:updates){
+        const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),[&](const auto& o){return o.identity.same_identity(update.object);});
+        object->visible=update.submission.visible;object->source_queue_key=update.submission.source_queue_key;
+    }
+    return true;
+}
+
+bool NativeRetailWorld::set_diagnostic_billboard_vertices(
+    std::span<const RetailWorldDiagnosticBillboardUpdate> updates,
+    RetailRendererWorldFailure& f) noexcept {
+    if(!access_world(f))return false;
+    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_) {
+        f.kind=RetailRendererWorldError::reentrant;f.operation="diagnostic billboard update blocked by actual scene borrow or mutation";return false;
+    }
+    const auto session=session_.lock();const auto core=core_.lock();RetailRendererCoreFailure cf;
+    const auto module=core?core->world_module(cf):nullptr;
+    if(!session||!module||!module->access(f)||!module->admits_live_world(this,f)) {
+        if(f.kind==RetailRendererWorldError::none){f.kind=RetailRendererWorldError::owner;f.operation="diagnostic billboard actual live World/Core/Session required";}return false;
+    }
+    for(std::size_t i=0;i<updates.size();++i) {
+        const auto record=updates[i].object.record_.lock();
+        const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),[&](const auto& o){return o.identity.same_identity(updates[i].object);});
+        if(!record||std::find(scene_object_records_.begin(),scene_object_records_.end(),record)==scene_object_records_.end()||object==scene_objects_.end()) {
+            f.kind=RetailRendererWorldError::invalid_handle;f.operation="diagnostic billboard actual owned object identity required";return false;
+        }
+        if(!object->diagnostic_unlit_raw_rgba8||!object->alpha_blended||object->armory_lit||!object->bone_frames.empty()||!object->bone_matrices.empty()||object->triangles.size()!=6) {
+            f.kind=RetailRendererWorldError::invalid_handle;f.operation="diagnostic billboard requires existing unskinned six-vertex raw-RGBA8 sprite";return false;
+        }
+        for(std::size_t j=0;j<i;++j)if(updates[i].object.same_identity(updates[j].object)) {
+            f.kind=RetailRendererWorldError::invalid_handle;f.operation="duplicate diagnostic billboard object update";return false;
+        }
+        const auto center=updates[i].local_center;
+        const auto radius=updates[i].bounding_radius;
+        if(!std::isfinite(center.x)||!std::isfinite(center.y)||!std::isfinite(center.z)||!std::isfinite(radius)||radius<0) {
+            f.kind=RetailRendererWorldError::invalid_handle;f.operation="diagnostic billboard finite conservative bounds required";return false;
+        }
+        for(const auto& vertex:updates[i].vertices) {
+            const float values[]{vertex.position.x,vertex.position.y,vertex.position.z,vertex.u,vertex.v,vertex.normal.x,vertex.normal.y,vertex.normal.z};
+            if(std::any_of(std::begin(values),std::end(values),[](float x){return !std::isfinite(x);})||
+               std::any_of(vertex.color.begin(),vertex.color.end(),[](float x){return !std::isfinite(x)||x<0||x>1;})||
+               std::any_of(vertex.bone_indices.begin(),vertex.bone_indices.end(),[](auto x){return x!=0;})||
+               std::any_of(vertex.bone_weights.begin(),vertex.bone_weights.end(),[](float x){return x!=0;})) {
+                f.kind=RetailRendererWorldError::invalid_handle;f.operation="diagnostic billboard finite unskinned vertices required";return false;
+            }
+            // Graphics-only conservative L1 bound. This never computes game
+            // motion and prevents publication with a stale culling sphere.
+            const double extent=std::abs(double(vertex.position.x)-center.x)+
+                std::abs(double(vertex.position.y)-center.y)+std::abs(double(vertex.position.z)-center.z);
+            if(extent>double(radius)) {
+                f.kind=RetailRendererWorldError::invalid_handle;f.operation="diagnostic billboard culling bound must contain all vertices";return false;
+            }
+        }
+    }
+    // Complete same-thread owner/identity/data admission precedes every write.
+    // Existing vectors are exactly six vertices; assignment cannot allocate or
+    // call external code, and the strong actual owners span the whole commit.
+    scene_object_mutation_active_=true;
+    struct Guard {bool& active;~Guard(){active=false;}} guard{scene_object_mutation_active_};
+    for(const auto& update:updates) {
+        const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),[&](const auto& o){return o.identity.same_identity(update.object);});
+        std::copy(update.vertices.begin(),update.vertices.end(),object->triangles.begin());
+        object->local_center=update.local_center;object->bounding_radius=update.bounding_radius;
+        object->visible=update.submission.visible;object->source_queue_key=update.submission.source_queue_key;
+    }
+    return true;
+}
+
 bool NativeRetailWorld::remove_scene_object(std::uint64_t id, RetailRendererWorldFailure& f) noexcept {
     if(!access_world(f))return false;
     if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){
@@ -476,6 +584,31 @@ bool NativeRetailWorld::remove_scene_object(std::uint64_t id, RetailRendererWorl
         f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 scene object lifetime record missing";return false;
     }
     scene_objects_.erase(it);
+    scene_object_records_.erase(owned);
+    return true;
+}
+
+bool NativeRetailWorld::remove_scene_object(const NativeRetailWorldSceneObjectHandle& handle,
+    RetailRendererWorldFailure& f) noexcept {
+    if(!access_world(f))return false;
+    if(scene_submission_active_.load(std::memory_order_acquire)||scene_object_mutation_active_){
+        f.kind=RetailRendererWorldError::reentrant;f.operation="0412 scene submission scope or object mutation active";return false;
+    }
+    if(handle.empty()){
+        f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 assigned scene object lifetime required";return false;
+    }
+    const auto record=handle.record_.lock();
+    if(!record)return true; // This original was already removed, even if its ID was reused.
+    const auto owned=std::find(scene_object_records_.begin(),scene_object_records_.end(),record);
+    if(owned==scene_object_records_.end()){
+        f.kind=RetailRendererWorldError::foreign_owner;f.operation="0412 scene object lifetime belongs to another World";return false;
+    }
+    const auto object=std::find_if(scene_objects_.begin(),scene_objects_.end(),
+        [&](const auto& candidate){return candidate.identity.same_identity(handle);});
+    if(object==scene_objects_.end()){
+        f.kind=RetailRendererWorldError::invalid_handle;f.operation="0412 scene object lifetime record has no object";return false;
+    }
+    scene_objects_.erase(object);
     scene_object_records_.erase(owned);
     return true;
 }
@@ -677,6 +810,18 @@ struct NativeRetailWorldRecord final {
 
     NativeRetailWorldRecord() = default;
 };
+
+bool NativeRetailRendererWorldModule::admits_live_world(const NativeRetailWorld* world,
+    RetailRendererWorldFailure& f) const noexcept {
+    if(!access(f))return false;
+    if(std::none_of(records_.begin(),records_.end(),[&](const auto& record){
+        return record&&!record->retired&&!record->destroying&&record->world.get()==world;
+    })){
+        f.kind=RetailRendererWorldError::foreign_owner;
+        f.operation="0412 instance update requires actual module World membership";return false;
+    }
+    return true;
+}
 
 NativeRetailWorldSceneSubmissionScope::NativeRetailWorldSceneSubmissionScope(
     std::shared_ptr<NativeRetailWorld> world,

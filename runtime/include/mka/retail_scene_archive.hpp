@@ -61,6 +61,7 @@ struct RetailSsfSceneSelection {
     RetailArchiveMemberSelector clump_resource;
     std::size_t atomic_index{}, morph_index{};
     std::vector<std::size_t> extra_atomic_indices;
+    RetailSsfNativeTopologyProfile native_topology{RetailSsfNativeTopologyProfile::contiguous};
     std::vector<std::size_t> texture_resource_indices;
     RetailSsfSceneRenderPolicy render_policy{RetailSsfSceneRenderPolicy::unbound_retail};
     std::optional<RetailSsfSkinBindingSelection> skin_binding;
@@ -71,6 +72,34 @@ struct RetailSsfSceneSelection {
     // Actual producer state is explicit. A saved descriptor or constructor
     // alone must not manufacture later visibility or queue selection.
     std::optional<RetailWorldSceneObjectSubmission> armory_source_submission;
+    // Explicit component staging only. No source queue/raster inference;
+    // retail lighting rejects this independent diagnostic override.
+    std::optional<bool> diagnostic_initial_visibility;
+};
+struct RetailLoadedSsfClumpBinding;
+class RetailSsfSceneBindingBuilder;
+// A successful loader's immutable source-to-native ownership witness. No
+// public source-ordinal/handle constructor; a CPU decode cannot mint one.
+class NativeRetailLoadedSsfAtomicBinding final {
+public:
+    bool empty() const noexcept { return !clump_; }
+    std::size_t source_atomic_index() const noexcept { return atomic_; }
+    std::size_t source_frame_index() const noexcept { return frame_; }
+    const std::array<std::uint32_t,4>& source_atomic_words() const noexcept { return words_; }
+    NativeRetailRendererFrameHandle frame() const noexcept;
+    std::optional<NativeRetailRendererFrameHandle> source_frame(std::size_t) const noexcept;
+    std::span<const NativeRetailWorldSceneObjectHandle> objects() const noexcept { return objects_; }
+    bool same_clump(const NativeRetailLoadedSsfAtomicBinding&) const noexcept;
+    bool validate(NativeRetailWorld&,NativeRetailRendererFrames&,RetailRendererWorldFailure&) const noexcept;
+private:
+    friend class RetailSsfSceneBindingBuilder;
+    NativeRetailLoadedSsfAtomicBinding(std::shared_ptr<const RetailLoadedSsfClumpBinding>,
+        std::size_t,std::size_t,std::array<std::uint32_t,4>,
+        std::vector<NativeRetailWorldSceneObjectHandle>);
+    std::shared_ptr<const RetailLoadedSsfClumpBinding> clump_;
+    std::size_t atomic_{},frame_{};
+    std::array<std::uint32_t,4> words_{};
+    std::vector<NativeRetailWorldSceneObjectHandle> objects_;
 };
 struct RetailDecodedSsfScene {
     RetailSsfGeometryData geometry;
@@ -81,6 +110,10 @@ struct RetailDecodedSsfScene {
     // source wrappers and opaque record padding. This is not a file IO receipt
     // or a count of just the bytes inside the RW clump root.
     std::size_t serialized_resource_bytes{};
+    // Filled only after complete successful native loading of one shared
+    // unskinned source frame graph. Skinned rest-palette diagnostics remain
+    // separate and do not claim a source-owner frame-alias witness.
+    std::vector<NativeRetailLoadedSsfAtomicBinding> loaded_atomic_bindings;
 };
 // Explicit table-based selection and CPU decoding. Texture body names must
 // match the selected geometry's material references; SEC directory names are

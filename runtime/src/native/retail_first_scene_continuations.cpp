@@ -1,5 +1,8 @@
 #include "mka/retail_scene_bootstrap_required.hpp"
 #include "mka/retail_scene_owners.hpp"
+#include "mka/retail_armory_rocks_render.hpp"
+#include "mka/retail_armory_rocks_smoke.hpp"
+#include "mka/retail_armory_rocks_emitter.hpp"
 #include "mka/retail_renderer_core.hpp"
 #include "mka/retail_main.hpp"
 #include "mka/retail_camera_world.hpp"
@@ -9,6 +12,8 @@
 #include "native_retail_startup.hpp"
 #include "retail_main_control.hpp"
 #include <new>
+#include <cstdio>
+#include <exception>
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -19,6 +24,41 @@
 namespace mka::retail {
 
 NativeRetailSceneOwners::~NativeRetailSceneOwners() noexcept {
+    // Explicit125D60 retains this Scene on refusal. Last-reference destruction
+    // is best effort only; callers must not drop a borrowed cleanup journal.
+    if (armory_rocks_registration) {
+        try {
+            RetailArmoryRocksEmitterFailure failure;
+            if (!armory_rocks_registration->retire(failure))
+                std::fprintf(stderr,"native Scene rock registration cleanup refused: %s\n",failure.operation);
+        } catch (const std::exception& failure) {
+            std::fprintf(stderr,"native Scene rock registration cleanup threw: %s\n",failure.what());
+        } catch (...) {
+            std::fputs("native Scene rock registration cleanup transferred or threw\n",stderr);
+        }
+    }
+    armory_rocks_registration.reset();
+    if (armory_rocks_emitter) {
+        try {
+            RetailArmoryRocksEmitterFailure failure;
+            if (!armory_rocks_emitter->retire_task(failure))
+                std::fprintf(stderr,"native Scene orphan rock task cleanup refused: %s\n",failure.operation);
+        } catch (...) {
+            std::fputs("native Scene orphan rock task cleanup transferred or threw\n",stderr);
+        }
+    }
+    armory_rocks_emitter.reset();
+    if (armory_rocks_smoke) {
+        RetailArmoryRockSmokeFailure failure;
+        if (!armory_rocks_smoke->retire(failure))
+            std::fprintf(stderr,"native Scene orphan smoke cleanup refused: %s\n",failure.operation);
+    }
+    armory_rocks_smoke.reset();
+    if (armory_rocks_render) {
+        RetailArmoryRockRenderFailure failure;
+        (void)armory_rocks_render->retire(failure);
+    }
+    armory_rocks_render.reset();
     if (lights) {
         RetailSceneLightOwnerFailure lf;
         (void)lights->close(lf);
@@ -364,14 +404,45 @@ RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState& main,
     f={StartupError::native_exception,"225D40: native scene load exception"};return RetailStartupGate::native_failure;
 }
 
-// NOTE / AUDIT: continue_scene_reset_at_125d60 detaches cameras via 181A30 and releases
-// owned first-scene resources, while the 5 retail global words remain unrecovered.
+// Native diagnostic Scene resource-release seam retained under its historical
+// continuation name. Original125D60 is five scalar clears, not task cancellation.
+// Source186328 calls12F030 later inside1861B0. Component callers explicitly
+// preclose their known task root; full1861B0 ordering/scalar bindings remain OPEN.
 bool continue_scene_reset_at_125d60(NativeRetailMainState& main, StartupFailure& f) {
     record_placeholder_hit(1, "continue_scene_reset_at_125d60", main.iteration);
     f = {};
     if (!main.lifetime || !main.lifetime->active_on_owner_thread() || !main.startup.game_session) {
         f = {StartupError::game_session, "125D60 placeholder: Main lifetime/thread/Session required"};
         return false;
+    }
+    // Source registration/task revocation comes FIRST, while all actual
+    // modules and the shared Background journal still live. Any refusal or
+    // nonlocal transfer leaves Main's strong Scene owner available for retry.
+    if(main.scene && main.scene->armory_rocks_registration) {
+        RetailArmoryRocksEmitterFailure failure;
+        if(!main.scene->armory_rocks_registration->retire(failure)) {
+            f={StartupError::memory_owners,failure.operation};return false;
+        }
+    }
+    // Orphan task/resource fields also cover failed construction before the
+    // registration was published. Each successful close is idempotent.
+    if(main.scene && main.scene->armory_rocks_emitter) {
+        RetailArmoryRocksEmitterFailure failure;
+        if(!main.scene->armory_rocks_emitter->retire_task(failure)) {
+            f={StartupError::memory_owners,failure.operation};return false;
+        }
+    }
+    if(main.scene && main.scene->armory_rocks_smoke) {
+        RetailArmoryRockSmokeFailure failure;
+        if(!main.scene->armory_rocks_smoke->retire(failure)) {
+            f={StartupError::memory_owners,failure.operation};return false;
+        }
+    }
+    if(main.scene && main.scene->armory_rocks_render) {
+        RetailArmoryRockRenderFailure failure;
+        if(!main.scene->armory_rocks_render->retire(failure)) {
+            f={StartupError::memory_owners,failure.operation};return false;
+        }
     }
     // Explicit close refuses a wrong context without dropping the old scene.
     if(main.scene && main.scene->lights) {

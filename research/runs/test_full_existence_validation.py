@@ -80,7 +80,7 @@ def test_production_existence():
     pair_pattern = re.compile(r'^(.*?):(\d+)\s*\[(.*?)\]\s*\((.*?):(\d+)\s*"([^"]+)"\)$')
 
     xbox_ev = {
-        "0019c680": ("runtime/src/native/retail_initial_game_tasks.cpp:141 [run_camera] (tests/test_retail_initial_game_tasks.cpp:67 \"127120 no-actor BSS branch writes identity camera \")", "00127120"),
+        "0019c680": ("runtime/src/native/retail_initial_game_tasks.cpp:170 [run_camera] (tests/test_retail_initial_game_tasks.cpp:107 \"127120 no-actor BSS branch writes identity camera \")", "00127120"),
         "002330c0": ("runtime/src/native/retail_game_records.cpp:78 [store_retail_game_records_bytes] (tests/test_retail_game_records_main.cpp:66 \"production1303F0/130350\")", "00127370"),
         "0023d8d0": ("runtime/src/native/retail_initial_reset.cpp:56 [advance] (tests/test_retail_initial_reset.cpp:184 \"empty pending scan returns immediately\")", "0012a4f0"),
         "0023e020": ("runtime/src/native/retail_sound_bank_catalog.cpp:205 [select] (tests/test_retail_sound_context.cpp:123 \"real native cached donor remains owned during queu\")", "0012a560"),

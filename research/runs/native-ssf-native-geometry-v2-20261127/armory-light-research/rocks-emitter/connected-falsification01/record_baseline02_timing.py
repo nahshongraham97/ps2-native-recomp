@@ -1,0 +1,10 @@
+import pathlib,json,datetime,hashlib
+E=pathlib.Path(r'D:\Codex\work\mkar-armory-rocks-emitter-20261130');O=E/'connected-falsification01';audit=O/'INDEPENDENT_CURRENT_RECHECK.json';r=json.loads(audit.read_text());assert not r['locked_current_changes']
+def iso(t):return datetime.datetime.fromtimestamp(t,datetime.timezone.utc).isoformat()
+def pin(p):return {'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size}
+source=E/'baseline-02/SOURCES_BEFORE.json';copies=list((E/'baseline-02').glob('before-*.exe'));assert len(copies)==59
+last=max(copies,key=lambda p:p.stat().st_mtime);end=audit.stat().st_mtime
+script=E/'baseline-02/run_baseline.py';text=script.read_text();assert text.index("shutil.copyfile(executable,O/('before-'+executable.name))")<text.index('build=subprocess.run(build_argv')
+assert last.stat().st_mtime>end
+note={'status':'BASELINE02_SOURCE_HASH_READING_OVERLAPPED_FINAL_AUDIT_NO_BUILD_OVERLAP_SHOWN','root_disclosure':'Root reported baseline02 was started before ALL_DONE confirmation. Existing audit/result pins remain unchanged; no repinning.','audit':pin(audit),'observed_locked_hash_differences':[],'audit_completed_utc':iso(end),'baseline_source_snapshot_written_utc':iso(source.stat().st_mtime),'baseline_last_before_binary_copy':{'path':str(last),'written_utc':iso(last.stat().st_mtime)},'baseline_runner_order':{'file':pin(script),'fact':'The59before-executable copies complete before actual Ninja build subprocess at line84. Last copy timestamp is later than independent audit completion.'},'conclusion':'Baseline runner source/hash preparation overlapped the final read-only audit, but its actual build could not begin before audit finished. All5005current locked hashes matched. No audit, focused receipt, source or expected result repinned.','remaining_scope':'This timing note is filesystem+runner-order evidence, not a new build/run or claim about later prototype changes.'}
+p=O/'BASELINE02_TIMING_NOTE.json';p.write_text(json.dumps(note,indent=2)+'\n');print(json.dumps(pin(p)))

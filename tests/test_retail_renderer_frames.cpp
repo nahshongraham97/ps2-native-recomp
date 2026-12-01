@@ -21,6 +21,12 @@ void* operator new(std::size_t n){
 void operator delete(void* p)noexcept{std::free(p);}
 void operator delete(void* p,std::size_t)noexcept{std::free(p);}
 using namespace mka::retail;
+template<class T> concept ExposesRootBatchWithoutWorld = requires(T& frames,
+ std::span<const RetailRendererFrameUpdate> updates,RetailRendererFrameFailure& failure) {
+ frames.set_root_modelling_batch(updates,failure);
+};
+static_assert(!ExposesRootBatchWithoutWorld<NativeRetailRendererFrames>,
+ "World-associated root batches cannot bypass actual World submission admission");
 namespace {
 void check(bool value,const char* reason){if(!value)throw std::runtime_error(reason);}
 enum class SuffixFixture {refuse_at_0404,transfer_at_0404,allow_unported_factories};

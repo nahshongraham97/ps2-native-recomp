@@ -7,6 +7,7 @@
 #include "native_retail_startup.hpp"
 #include "../runtime/src/native/retail_main_control.hpp"
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -43,7 +44,7 @@ void check(bool v, const char* why) {
     if (!v) throw std::runtime_error(why);
 }
 
-void verify_light_mutation_boundaries(NativeRetailWorld&); void verify_scene_object_submission_boundaries(const std::filesystem::path&); void verify_source_scene_value_kernels(); void verify_scene_submission_scope(const std::filesystem::path&);
+void verify_scene_object_exact_cleanup(const std::filesystem::path&); void verify_world_billboard_negative_batches(const std::filesystem::path&); void verify_light_mutation_boundaries(NativeRetailWorld&); void verify_scene_object_submission_boundaries(const std::filesystem::path&); void verify_source_scene_value_kernels(); void verify_scene_submission_scope(const std::filesystem::path&); void verify_root_frame_submission_transaction(const std::filesystem::path&);
 
 enum class Later { refuse, transfer, allow };
 Later later{Later::refuse};
@@ -191,7 +192,7 @@ int main() { std::puts("SOURCE_SCENE_SUBMISSION_INPUT_READY"); std::fflush(stdou
             check(!core->world_module(cf), "no world module after destroy");
         }
 
-        verify_scene_object_submission_boundaries(root); verify_source_scene_value_kernels(); verify_scene_submission_scope(root); std::puts("PASS: test_native_retail_renderer_world passed all 9 scoped verification stages plus scene-object submission lifetime checks.");
+        verify_scene_object_submission_boundaries(root); verify_source_scene_value_kernels(); verify_scene_submission_scope(root); verify_root_frame_submission_transaction(root); verify_scene_object_exact_cleanup(root); verify_world_billboard_negative_batches(root); std::puts("PASS: test_native_retail_renderer_world passed all 9 scoped verification stages plus scene-object submission lifetime checks.");
         return 0;
     } catch (const std::exception& e) {
         std::fprintf(stderr, "FAIL: %s\n", e.what());
@@ -285,6 +286,57 @@ struct SceneObjectFixture {
         return value;
     }
 };
+
+void verify_root_frame_submission_transaction(const std::filesystem::path& root) {
+    SceneObjectFixture x(root);RetailRendererWorldFailure f;RetailRendererFrameFailure ff;
+    auto second_frame=x.frames->create_base_frame(ff);check(bool(second_frame),"instance second real root");
+    auto a=x.object(101),b=x.object(102);b.frame=*second_frame;
+    check(x.world->add_scene_object(std::move(a),f)&&x.world->add_scene_object(std::move(b),f),"instance actual object lifetimes");
+    const auto first=x.world->scene_objects()[0].identity,second=x.world->scene_objects()[1].identity;
+    const auto original=x.frames->observe(x.frame,ff)->modelling;
+    auto one=original,two=original;one.properties=3;two.properties=0;
+    one.affine.translation={1,2,3};two.affine.translation={4,5,6};
+    std::array frames{RetailRendererFrameUpdate{x.frame,one},RetailRendererFrameUpdate{*second_frame,two}};
+    std::array objects{RetailWorldSceneObjectUpdate{first,{false,17}},RetailWorldSceneObjectUpdate{second,{false,19}}};
+    const auto unchanged=[&]{auto got=x.frames->observe(x.frame,ff);return got&&got->modelling.affine==original.affine&&
+        got->modelling.properties==original.properties&&x.world->scene_objects()[0].visible&&x.world->scene_objects()[1].visible;};
+    frames[1].modelling.affine.at.z=std::numeric_limits<float>::quiet_NaN();
+    check(!x.world->set_scene_object_frames_and_submission(*x.frames,frames,objects,f)&&unchanged(),
+        "instance later nonfinite matrix rejects all frame and visibility writes");
+    frames[1].modelling=two;frames[1].modelling.properties=0x20003u;
+    check(!x.world->set_scene_object_frames_and_submission(*x.frames,frames,objects,f)&&unchanged(),
+        "instance false identity flags reject complete transaction");
+    frames[1].modelling=two;frames[1].modelling.properties=3;frames[1].modelling.affine.right.x=2;
+    check(!x.world->set_scene_object_frames_and_submission(*x.frames,frames,objects,f)&&unchanged(),
+        "instance placement properties3 require an actual identity basis");
+    frames[1].modelling=two;
+    check(x.frames->add_child(x.frame,*second_frame,ff),"instance actual attached topology");
+    check(!x.world->set_scene_object_frames_and_submission(*x.frames,frames,objects,f)&&unchanged(),
+        "instance attached roots reject before earlier frame writes");
+    check(x.frames->detach(*second_frame,ff),"instance detach second root");
+    objects[1].object={};
+    check(!x.world->set_scene_object_frames_and_submission(*x.frames,frames,objects,f)&&unchanged(),
+        "instance later stale identity rejects all writes");objects[1].object=second;
+    SceneObjectFixture foreign(root);
+    check(!x.world->set_scene_object_frames_and_submission(*foreign.frames,frames,objects,f)&&unchanged(),
+        "instance foreign actual Frames module refuses transaction");
+    auto borrow=x.world->begin_scene_submission(x.world,f);check(bool(borrow),"instance real submission borrow");
+    check(!x.world->set_scene_object_frames_and_submission(*x.frames,frames,objects,f)&&unchanged(),
+        "instance active submission borrow refuses complete transaction");borrow.reset();
+    fail_after=0;const bool committed=x.world->set_scene_object_frames_and_submission(*x.frames,frames,objects,f);fail_after=-1;
+    check(committed,"instance complete transaction allocates nothing");
+    auto first_observed=x.frames->observe(x.frame,ff),second_observed=x.frames->observe(*second_frame,ff);
+    check(first_observed&&second_observed&&first_observed->modelling.affine==one.affine&&second_observed->modelling.affine==two.affine&&
+        !x.world->scene_objects()[0].visible&&!x.world->scene_objects()[1].visible&&x.world->scene_objects()[0].source_queue_key==17&&
+        x.world->scene_objects()[1].source_queue_key==19,"instance matrices and visibility publish together");
+    check(x.frames->synchronize_dirty(ff)&&x.frames->observe(x.frame,ff)->world.affine==one.affine,
+        "instance owned root synchronization copies committed model to world");
+    check(x.frames->destroy_leaf(*second_frame,ff),"instance retire second frame identity");
+    objects[0].submission.visible=true;frames[0].modelling.affine.translation.x=99;
+    check(!x.world->set_scene_object_frames_and_submission(*x.frames,frames,objects,f)&&
+        x.frames->observe(x.frame,ff)->modelling.affine==one.affine&&!x.world->scene_objects()[0].visible,
+        "instance expired later frame preserves earlier model and visibility");
+}
 
 void verify_scene_object_submission_boundaries(const std::filesystem::path& root) {
     SceneObjectFixture x(root);RetailRendererWorldFailure f;
@@ -618,5 +670,127 @@ void verify_scene_submission_scope(const std::filesystem::path& root) {
         check(inserted&&context.refused,"scope acquire cannot enter a scene insertion allocation callout");
     }
     std::puts("PASS_NATIVE_SCENE_SUBMISSION_SCOPE lifetime_mutation_move_revocation_checks=passed");
+}
+} // namespace
+
+namespace {
+void verify_scene_object_exact_cleanup(const std::filesystem::path& root) {
+    SceneObjectFixture x(root),foreign(root);RetailRendererWorldFailure f;
+    check(x.world->add_scene_object(x.object(77),f)&&foreign.world->add_scene_object(foreign.object(77),f),
+        "exact cleanup creates real independent World lifetimes");
+    const auto original=x.world->scene_objects()[0].identity;
+    const auto other=foreign.world->scene_objects()[0].identity;
+    check(!x.world->remove_scene_object(NativeRetailWorldSceneObjectHandle{},f)&&
+        f.kind==RetailRendererWorldError::invalid_handle&&x.world->scene_objects().size()==1,
+        "never-issued exact cleanup refuses rather than succeeding as a tombstone");
+    check(!x.world->remove_scene_object(other,f)&&f.kind==RetailRendererWorldError::foreign_owner&&
+        x.world->scene_objects().size()==1&&foreign.world->scene_objects().size()==1,
+        "live foreign exact handle cannot delete a same-ID local object");
+    auto borrow=x.world->begin_scene_submission(x.world,f);check(bool(borrow),"exact cleanup submission borrow");
+    check(!x.world->remove_scene_object(original,f)&&f.kind==RetailRendererWorldError::reentrant&&
+        x.world->scene_objects()[0].identity.same_identity(original),"exact removal refuses borrow without losing original");
+    borrow.reset();
+    check(x.world->remove_scene_object(77,f)&&x.world->add_scene_object(x.object(77),f),
+        "exact cleanup external removal and same-ID replacement");
+    const auto replacement=x.world->scene_objects()[0].identity;
+    fail_after=0;const bool stale_removed=x.world->remove_scene_object(original,f);
+    const bool stale_retried=x.world->remove_scene_object(original,f);fail_after=-1;
+    check(stale_removed&&stale_retried&&x.world->scene_objects().size()==1&&
+        x.world->scene_objects()[0].identity.same_identity(replacement)&&!original.same_identity(replacement),
+        "assigned expired original cleanup is allocation-free idempotent and preserves replacement");
+    bool wrong_thread=false;std::thread([&]{RetailRendererWorldFailure tf;
+        wrong_thread=!x.world->remove_scene_object(original,tf)&&tf.kind==RetailRendererWorldError::wrong_thread;}).join();
+    check(wrong_thread,"even expired exact cleanup requires actual World owner thread");
+    fail_after=0;const bool live_removed=x.world->remove_scene_object(replacement,f);fail_after=-1;
+    check(live_removed&&x.world->scene_objects().empty()&&x.world->remove_scene_object(replacement,f),
+        "live exact cleanup removes only original record without allocation and admits retry");
+    check(foreign.world->remove_scene_object(other,f),"foreign fixture exact owner cleanup");
+}
+} // namespace
+
+namespace {
+bool same_billboard_vertex_for_negative_batch(const RetailWorldTriangleVertex& a,
+    const RetailWorldTriangleVertex& b) noexcept {
+    return a.position==b.position&&a.u==b.u&&a.v==b.v&&a.color==b.color&&a.normal==b.normal&&
+        a.bone_indices==b.bone_indices&&a.bone_weights==b.bone_weights&&
+        a.quantized_normal==b.quantized_normal&&a.stored_color==b.stored_color;
+}
+bool same_billboard_for_negative_batch(const RetailWorldSceneObject& a,
+    const RetailWorldSceneObject& b) noexcept {
+    return a.identity.same_identity(b.identity)&&a.frame.same_identity(b.frame)&&
+        a.local_center==b.local_center&&a.bounding_radius==b.bounding_radius&&
+        a.visible==b.visible&&a.source_queue_key==b.source_queue_key&&
+        a.triangles.size()==b.triangles.size()&&
+        std::equal(a.triangles.begin(),a.triangles.end(),b.triangles.begin(),same_billboard_vertex_for_negative_batch);
+}
+void verify_world_billboard_negative_batches(const std::filesystem::path& root) {
+    SceneObjectFixture x(root),foreign(root);RetailRendererWorldFailure f;
+    const auto sprite=[](const SceneObjectFixture& fixture,std::uint64_t id){
+        auto object=fixture.object(id);object.triangles.resize(6);
+        object.alpha_blended=true;object.diagnostic_unlit_raw_rgba8=true;return object;
+    };
+    check(x.world->add_scene_object(sprite(x,1),f)&&x.world->add_scene_object(sprite(x,2),f)&&
+        foreign.world->add_scene_object(sprite(foreign,3),f),"billboard negative batches use actual six-vertex native sprite lifetimes");
+    const auto first=x.world->scene_objects()[0].identity;
+    const auto second=x.world->scene_objects()[1].identity;
+    const auto make_update=[](NativeRetailWorldSceneObjectHandle identity,float center){
+        RetailWorldDiagnosticBillboardUpdate update{};update.object=identity;update.local_center={center,0,0};
+        update.bounding_radius=1;update.submission={true,52};
+        constexpr unsigned corners[]{0,1,2,2,1,3};
+        constexpr std::array<RetailRendererPoint3,4> points{{{-.25f,-.25f,0},{.25f,-.25f,0},{-.25f,.25f,0},{.25f,.25f,0}}};
+        for(unsigned i=0;i<6;++i){update.vertices[i].position=points[corners[i]];update.vertices[i].position.x+=center;
+            update.vertices[i].u=float(corners[i]&1);update.vertices[i].v=float(corners[i]>>1);
+            update.vertices[i].color={.25f,.5f,.75f,.25f};
+            update.vertices[i].stored_color=std::array<std::uint8_t,4>{1,2,3,4};
+            update.vertices[i].quantized_normal=std::array<std::int8_t,3>{0,0,1};
+        }
+        return update;
+    };
+    std::array initial{make_update(first,0),make_update(second,2)};
+    fail_after=0;const bool initialized=x.world->set_diagnostic_billboard_vertices(initial,f);fail_after=-1;
+    check(initialized,"valid diagnostic billboard batch commits preallocated arrays without allocation");
+    const auto before_first=x.world->scene_objects()[0],before_second=x.world->scene_objects()[1];
+    auto changed_first=make_update(first,.5f);changed_first.bounding_radius=2;changed_first.submission={false,53};
+    const auto unchanged=[&](){return x.world->scene_objects().size()==2&&
+        same_billboard_for_negative_batch(x.world->scene_objects()[0],before_first)&&
+        same_billboard_for_negative_batch(x.world->scene_objects()[1],before_second);};
+    std::array late{changed_first,make_update(second,2)};late[1].bounding_radius=0;
+    check(!x.world->set_diagnostic_billboard_vertices(late,f)&&f.kind==RetailRendererWorldError::invalid_handle&&unchanged(),
+        "late invalid billboard culling bound preserves every earlier vertex bound visibility and queue");
+    late[1]=make_update(second,2);late[1].vertices.back().position.z=std::numeric_limits<float>::quiet_NaN();
+    check(!x.world->set_diagnostic_billboard_vertices(late,f)&&f.kind==RetailRendererWorldError::invalid_handle&&unchanged(),
+        "late nonfinite billboard vertex cannot partially publish earlier geometry");
+    std::array duplicate{changed_first,changed_first};
+    check(!x.world->set_diagnostic_billboard_vertices(duplicate,f)&&f.kind==RetailRendererWorldError::invalid_handle&&unchanged(),
+        "duplicate billboard lifetime rejects whole batch before geometry or submission writes");
+    late[1]=make_update({},2);
+    check(!x.world->set_diagnostic_billboard_vertices(late,f)&&f.kind==RetailRendererWorldError::invalid_handle&&unchanged(),
+        "late never-issued billboard identity preserves admitted earlier object");
+    const auto foreign_before=foreign.world->scene_objects()[0];late[1]=make_update(foreign_before.identity,2);
+    check(!x.world->set_diagnostic_billboard_vertices(late,f)&&f.kind==RetailRendererWorldError::invalid_handle&&unchanged()&&
+        same_billboard_for_negative_batch(foreign.world->scene_objects()[0],foreign_before),
+        "late live foreign World identity cannot mutate either World's billboard storage");
+    check(x.world->remove_scene_object(2,f)&&x.world->add_scene_object(sprite(x,2),f),
+        "billboard negative batch original removed and same diagnostic ID reused");
+    const auto replacement=x.world->scene_objects()[1];late[1]=make_update(second,2);
+    check(!replacement.identity.same_identity(second)&&!x.world->set_diagnostic_billboard_vertices(late,f)&&
+        f.kind==RetailRendererWorldError::invalid_handle&&same_billboard_for_negative_batch(x.world->scene_objects()[0],before_first)&&
+        same_billboard_for_negative_batch(x.world->scene_objects()[1],replacement),
+        "expired billboard lifetime cannot revive through same-ID replacement or partially update earlier object");
+    late[1]=make_update(replacement.identity,2);
+    auto borrow=x.world->begin_scene_submission(x.world,f);check(bool(borrow),"billboard negative batch holds actual World submission scope");
+    check(!x.world->set_diagnostic_billboard_vertices(late,f)&&f.kind==RetailRendererWorldError::reentrant&&
+        same_billboard_for_negative_batch(x.world->scene_objects()[0],before_first)&&
+        same_billboard_for_negative_batch(x.world->scene_objects()[1],replacement)&&borrow->validate(f),
+        "real submission borrow preserves all billboard geometry bounds visibility and queue");
+    borrow.reset();
+    fail_after=0;const bool committed=x.world->set_diagnostic_billboard_vertices(late,f);fail_after=-1;
+    check(committed&&x.world->scene_objects()[0].triangles[0].position==changed_first.vertices[0].position&&
+        x.world->scene_objects()[0].local_center==changed_first.local_center&&
+        x.world->scene_objects()[0].bounding_radius==changed_first.bounding_radius&&
+        !x.world->scene_objects()[0].visible&&x.world->scene_objects()[0].source_queue_key==53&&
+        x.world->scene_objects()[1].identity.same_identity(replacement.identity)&&x.world->scene_objects()[1].visible,
+        "borrow release permits allocation-free complete valid billboard batch commit");
+    x.world->clear_scene_objects();foreign.world->clear_scene_objects();
 }
 } // namespace

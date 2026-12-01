@@ -57,11 +57,11 @@ std::optional<RetailSsfTextureData> decode_retail_ssf_texture(
     failure={};Decoder d{bytes,failure};
     if(!d.range(0,5))return {};
     const auto name_bytes=std::to_integer<std::uint8_t>(bytes[4]);
-    if(!name_bytes||!d.range(5,std::uint64_t(name_bytes)+8)){
-        if(failure.kind==RetailSsfTextureError::none)
-            d.fail(RetailSsfTextureError::malformed_wrapper,"SSF texture empty wrapper name");
-        return {};
-    }
+    // Original3015E0 admits a zero-length embedded wrapper name. In that
+    // case dimensions start at the unaligned offsets5/9 and RW starts13.
+    // Keep the name empty; the containing directory's key is a separate
+    // identity and must never be fabricated as an embedded texture name.
+    if(!d.range(5,std::uint64_t(name_bytes)+8))return {};
     RetailSsfTextureData out;
     out.name.reserve(name_bytes);
     for(std::size_t i=0;i<name_bytes;++i){

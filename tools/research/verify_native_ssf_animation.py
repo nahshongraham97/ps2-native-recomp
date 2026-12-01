@@ -155,6 +155,14 @@ def main():
             "test_native_retail_main_settings": ("tests/test_retail_main_settings.cpp", [[]]),
             "test_native_retail_task_registry": ("tests/test_retail_task_registry.cpp", [[]]),
             "test_native_retail_armory_rocks_random": ("tests/test_retail_armory_rocks_random.cpp", [[]]),
+            'test_native_retail_armory_rocks_motion': ('tests/test_retail_armory_rocks_motion.cpp', [[]]),
+            'test_native_retail_armory_rocks_transform': ('tests/test_retail_armory_rocks_transform.cpp', [[]]),
+            'test_native_retail_armory_smoke_program': ('tests/test_retail_armory_smoke_program.cpp', [[]]),
+            'test_native_retail_armory_smoke_rotation': ('tests/test_retail_armory_smoke_rotation.cpp', [[]]),
+            'test_native_retail_armory_rocks_smoke': ('tests/test_retail_armory_rocks_smoke.cpp', [['{original_volume}']]),
+            'test_native_retail_armory_rocks_gpu': ('tests/test_retail_armory_rocks_gpu.cpp', [['{original_volume}', '{output}']]),
+            'test_native_retail_armory_rocks_emitter': ('tests/test_retail_armory_rocks_emitter.cpp', [['{original_volume}']]),
+            'test_native_retail_armory_background_topology': ('tests/test_retail_armory_background_topology.cpp', [['{original_volume}']]),
         }
         need(family["target"] in allowed and family["fixture"] == allowed[family["target"]][0] and family["argv"] in allowed[family["target"]][1],
              "only inspected animation/GPU fixture argv; all generated fixture files receive D: output")
@@ -171,7 +179,15 @@ def main():
                 "test_native_retail_renderer_world",
                 "test_native_retail_main_settings",
                 "test_native_retail_task_registry",
-                "test_native_retail_armory_rocks_random"}:
+                "test_native_retail_armory_rocks_random",
+                'test_native_retail_armory_rocks_motion',
+                'test_native_retail_armory_rocks_transform',
+                'test_native_retail_armory_smoke_program',
+                'test_native_retail_armory_smoke_rotation',
+                'test_native_retail_armory_rocks_smoke',
+                'test_native_retail_armory_rocks_gpu',
+                'test_native_retail_armory_rocks_emitter',
+                'test_native_retail_armory_background_topology'}:
             expected_markers = {
                 "test_native_retail_scene_lighting": ("NATIVE_LIGHTING_ASSET_INPUT_READY", "PASS_NATIVE_SCENE_LIGHTING"),
                 "test_native_retail_source_raster": ("SOURCE_RASTER_VECTOR_READY", "native_factory_vectors"),
@@ -181,6 +197,14 @@ def main():
                 "test_native_retail_main_settings": ("SOURCE_SHARED_GAME_STEP_READY", "PASS_NATIVE_SHARED_SOURCE_STEP"),
                 "test_native_retail_task_registry": ("SOURCE_ARMORY_TASK_BOUNDARY_READY", "PASS_NATIVE_ARMORY_TASK_BOUNDARY"),
                 "test_native_retail_armory_rocks_random": ("NATIVE_ARMORY_ROCKS_RANDOM_READY", "PASS retained-AOT random policy"),
+                'test_native_retail_armory_rocks_motion': ('NATIVE_ARMORY_ROCKS_MOTION_READY', 'PASS retained-AOT motion policy'),
+                'test_native_retail_armory_rocks_transform': ('NATIVE_ARMORY_ROCKS_TRANSFORM_READY', 'PASS retained-AOT transform policy'),
+                'test_native_retail_armory_smoke_program': ('NATIVE_ARMORY_SMOKE_PROGRAM_READY', 'PASS retained-AOT smoke program'),
+                'test_native_retail_armory_smoke_rotation': ('NATIVE_ARMORY_SMOKE_ROTATION_READY', 'PASS retained-AOT smoke rotation'),
+                'test_native_retail_armory_rocks_smoke': ('NATIVE_ARMORY_ROCK_SMOKE_OWNER_READY', 'PASS actual fixed Armory smoke resource'),
+                'test_native_retail_armory_rocks_gpu': ('NATIVE_ARMORY_ROCK_EFFECTS_GPU_READY', 'PASS_NATIVE_ARMORY_ROCK_EFFECTS_GPU'),
+                'test_native_retail_armory_rocks_emitter': ('NATIVE_ARMORY_ROCKS_EMITTER_READY', 'PASS actual Armory emitter component'),
+                'test_native_retail_armory_background_topology': ('NATIVE_ARMORY_BACKGROUND_TOPOLOGY_READY', 'PASS_NATIVE_ARMORY_BACKGROUND_TOPOLOGY'),
             }
             need((family["ready_marker"], family["positive_assertion"]) == expected_markers[family["target"]],
                  "only inspected native light/raster marker tuples")
@@ -204,6 +228,16 @@ def main():
              and plant["expected_assertion"], "named fixture assertion and exact nonzero exit")
         fixture_text = repo_file(root, families[plant["family"]]["fixture"]).read_text(encoding="utf-8")
         need(plant["expected_assertion"] in fixture_text, "expected assertion exists in unmodified fixture")
+    connected_targets = {"test_native_retail_armory_rocks_emitter",
+                         "test_native_retail_armory_background_topology"}
+    if "frozen_source_pins" in plan or any(
+            family["target"] in connected_targets for family in families.values()):
+        frozen = checked_pin_map(plan.get("frozen_source_pins"), "frozen_source_pins", root)
+        expected = {str(repo_file(root, family["fixture"])) for family in families.values()}
+        expected |= {str(repo_file(root, plant["source"])) for plant in plants}
+        need(set(frozen) == expected, "connected plan pins exactly every fixture and planted runtime source")
+        need(all(source_pins.get(path) == digest for path, digest in frozen.items()),
+             "connected immutable plan pins join the passing focused build")
     original_volume = args.original_volume.resolve()
     pak = original_volume / "MKDA.PAK"
     need(pak.is_file() and sha(pak) == PAK_SHA256, "authenticated original PAK")
@@ -336,6 +370,20 @@ def main():
     cases = [{"name": "positive_" + name, "family": name} for name in families] + plants
     rows = []
     for case in cases:
+        # No mutation is compiled or executed until ALL byte-identical positive
+        # fixture clones have passed their exact runtime/marker assertions.
+        if "source" in case and (len(rows) < len(families) or any(
+                row["status"] != "PASS_EXPECTED_ASSERTION" for row in rows[:len(families)])):
+            changes = [path for path, digest in locked.items()
+                       if not Path(path).is_file() or sha(path) != digest]
+            save(out / "RESULT.json", {"schema": SCHEMA,
+                 "status": "BLOCKED_POSITIVE_FIXTURE_FAILURE_NO_SOURCE_PLANTS",
+                 "cases": rows, "positive_count": len(families),
+                 "planned_source_plant_count": len(plants), "source_plant_count": 0,
+                 "source_changes": changes, "commands": commands,
+                 "fixture_mutations": 0, "oracle_runs": 0, "native_credit_added": 0})
+            print("BLOCKED_POSITIVE_FIXTURE_FAILURE_NO_SOURCE_PLANTS", flush=True)
+            return 1
         name, family_name = case["name"], case["family"]
         family = families[family_name]
         directory = out / name

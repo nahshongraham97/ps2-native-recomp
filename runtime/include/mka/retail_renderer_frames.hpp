@@ -3,6 +3,7 @@
 #include <atomic>
 #include <memory>
 #include <optional>
+#include <span>
 #include <thread>
 #include <utility>
 #include <vector>
@@ -85,6 +86,10 @@ struct RetailRendererFrameObservation {
  NativeRetailRendererFrameHandle parent,first_child,next_sibling,root;
 };
 struct RetailRendererFrameModuleObservation {std::size_t live_base_frames{},dirty_roots{};};
+struct RetailRendererFrameUpdate {
+ NativeRetailRendererFrameHandle frame;
+ RetailRendererMatrixValue modelling;
+};
 
 class NativeRetailRendererFrames final:public std::enable_shared_from_this<NativeRetailRendererFrames> {
 public:
@@ -113,6 +118,7 @@ public:
 private:
  friend class NativeRetailRendererCameraModule;
  friend class NativeRetailRendererFrameObjectLink;
+ friend class NativeRetailWorld;
  friend bool renderer_required::construct_core_plugin_0403(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend void renderer_required::destroy_core_plugin_0403(NativeRetailRendererCore&)noexcept;
  NativeRetailRendererFrames(std::weak_ptr<NativeRetailGameSession>,
@@ -123,6 +129,10 @@ private:
  std::shared_ptr<NativeRetailGameSession> admit(RetailRendererFrameFailure&)const noexcept;
  std::shared_ptr<NativeRetailRendererFrameRecord> record(
      const NativeRetailRendererFrameHandle&,RetailRendererFrameFailure&)const noexcept;
+ // Only the World combined publication admits this root-only batch. All
+ // inputs are checked before allocation-free, callout-free model/dirty writes.
+ bool set_root_modelling_batch(std::span<const RetailRendererFrameUpdate>,
+     RetailRendererFrameFailure&)noexcept;
  NativeRetailRendererFrameHandle handle(NativeRetailRendererFrameRecord*)const noexcept;
  void mark_record(NativeRetailRendererFrameRecord*)noexcept;
  void unlink_dirty(NativeRetailRendererFrameRecord*)noexcept;
