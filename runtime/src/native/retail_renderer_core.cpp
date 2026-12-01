@@ -91,9 +91,20 @@ std::optional<std::shared_ptr<const NativeRetailRendererPluginRegistration>> Nat
  if(sealed_){store_error({1,0x80000017u});fail(f,RetailRendererCoreError::registration_closed,"1A3190 native registration closed");return {};}
  for(const auto& entry:entries_)if(entry->spec_.id==spec.id){store_error({1,0x80000017u});return entry;}
  if(!callbacks.construct||!callbacks.destroy){fail(f,RetailRendererCoreError::unbound_factory,"1A3190 required typed native factory");return {};}
+ // Registration has fallible host preparation before publication. Keep the
+ // actual Session (and its Core) alive and close mutation before allocation
+ // observers can recurse, seal construction or release the external owners.
+ const auto session_lease=session_.lock();
+ if(!session_lease||session_lease->renderer_core_.get()!=this){fail(f,RetailRendererCoreError::owner,"1A3190 actual Session Core required");return {};}
+ Busy guard(busy_);
  auto entry=heap_object<NativeRetailRendererPluginRegistration>(allocator_,f,[&](void* p){return new(p)NativeRetailRendererPluginRegistration(spec,callbacks);});
  if(!entry)return {};
- try{entries_.push_back(entry);return entry;}catch(const std::bad_alloc&){fail(f,RetailRendererCoreError::allocation,"1A3190 native ordered registry growth");}
+ if(!access(f))return {};
+ try{
+  entries_.push_back(entry);
+  if(!access(f)){entries_.pop_back();return {};}
+  return entry;
+ }catch(const std::bad_alloc&){fail(f,RetailRendererCoreError::allocation,"1A3190 native ordered registry growth");}
  catch(...){fail(f,RetailRendererCoreError::native_exception,"1A3190 native ordered registry growth");}
  return {};
 }

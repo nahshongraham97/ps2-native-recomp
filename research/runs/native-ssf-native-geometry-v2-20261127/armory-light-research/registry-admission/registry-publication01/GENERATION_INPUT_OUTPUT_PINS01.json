@@ -1,0 +1,2600 @@
+{
+  "schema": "mkar.registry-generation.input-output-pins.v1",
+  "scripts": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\transform_generated_units.py",
+      "bytes": 90176,
+      "sha256": "026afc41c2ff36d7e6640d7e9b58a84f9e97289f89e262b0889e628c46d9ac1f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\generate_stack_reference_slices.py",
+      "bytes": 12158,
+      "sha256": "8ac83600a3b9aabeaad905374df5a546f71b8e292ce2070efdbbaa267aa47593"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\native_build_paths.py",
+      "bytes": 1196,
+      "sha256": "c2102d9dfa73ffc26c9e8be96d8578a4eb60d66ac1e5f928abe6946d481ff864"
+    }
+  ],
+  "recomp_head_unchanged": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\analysis.cpp",
+      "bytes": 12325,
+      "sha256": "bb5d4294809e7f00f166b5ce4dfc042b2a2f5d360fdc9bf3351fa37f89414b27"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\analysis.hpp",
+      "bytes": 1386,
+      "sha256": "bca5cd4ce408ba5b829eb8fe0eb096729474a21697de38443985105d70fffa14"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\codegen.cpp",
+      "bytes": 59250,
+      "sha256": "1e792c7da5f63ea080bdbe42ee15723ea2e9e376be60002477020199b41dc7fd"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\codegen.hpp",
+      "bytes": 1769,
+      "sha256": "2b42b3de7118a822c9f98dca7d47fd7707f02864b34ed06c1124de75e1102a47"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\eerecomp_gen.cpp",
+      "bytes": 12217,
+      "sha256": "46aece20051776cb3ce403f20b71752353170f4be451ceadfc7550d372f039d9"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\eerecomp_gen.hpp",
+      "bytes": 6089,
+      "sha256": "ffbcd209181edae34c65a05ff1af590c83992fea0b0a5156ba6447c5de93a090"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\elf.cpp",
+      "bytes": 4801,
+      "sha256": "7e265104d3e1a6b8cd3e470cf0ce20ee64dcc7c2888abfa0531373776040faaf"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\elf.hpp",
+      "bytes": 1174,
+      "sha256": "8aa39dd364eb89af90e61ae0637f6cd49a13fb3417e2318e4029117e9fe84396"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\index_selection_contract.json",
+      "bytes": 3621,
+      "sha256": "1b8dbfafdfed6b9a34c078a453105e5a9e8a396a822044aea336ade4dacef715"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\main.cpp",
+      "bytes": 26935,
+      "sha256": "cf107d74ba51fbd9a4460ab93be3c02d3b55840827df8791dc20602f272ce143"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\mkarmageddon_all_entries.txt",
+      "bytes": 41255,
+      "sha256": "7aad95df6b17fcde32425575e67593c9383bb7d9db126948d8d1473f2c9265e5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\mkarmageddon_entries.txt",
+      "bytes": 648,
+      "sha256": "51b96ed520382dd3e637e2740217ab6de348144f78e8a1dce22c0ba75086745b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_closure_codegen.cpp",
+      "bytes": 27267,
+      "sha256": "6a53940679dc0d9cb6d5a464c4c010f7f3f9ada9782ea9979a7972e8a34f03a3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_closure_codegen.hpp",
+      "bytes": 1574,
+      "sha256": "6ec3f9b99b14f3d27ba6e86dfe355c65407e48b218c29e447f355911688ce79e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_startup_codegen.cpp",
+      "bytes": 17224,
+      "sha256": "2299f08433ec0fa7ab4973d85d933fc49606aa208abe3da023d81c9ee6a526d8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_startup_codegen.hpp",
+      "bytes": 894,
+      "sha256": "23fa4bf4ca4b7f43fd610f480c07c9fcceed5490355a89b7dbb56d00a51c1fbc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_typed_codegen.cpp",
+      "bytes": 13637,
+      "sha256": "41ccac9441c6e01a76d65a0828b81d3fda79a9aab220c83a8f6636067585c7d0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_typed_codegen.hpp",
+      "bytes": 642,
+      "sha256": "1b50209fc53a5ad3393e385a746a8704c43f428c72d5487a06f9eac7e5d8316a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_typed_ir.cpp",
+      "bytes": 923,
+      "sha256": "ee1deea8789288b7f7658c1bfc7cfc2ec13b6a1b1f511d1ed7f2f70c15c2cd64"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_typed_ir.hpp",
+      "bytes": 2571,
+      "sha256": "640f9c6d78c3e71fc3ae85487e37344b1103f3add60902d8e0225189d5c7c046"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_typed_main.cpp",
+      "bytes": 2225,
+      "sha256": "a6af729e6cafb673e57099d17be153f89b050bde93b714eec2ed47608620a9f3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\overlay_initializer_contract.json",
+      "bytes": 3796,
+      "sha256": "6f3c1bbf855d341f5b5b06602b919138dc3e8ec87cd51025c602b6f4e871e409"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\overlays\\OVERLAY-MAP-MANIFEST.json",
+      "bytes": 696,
+      "sha256": "259c440333f85f7c6752aa1591499138474d2f7dcd563a42871ba3159021a530"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\r5900.cpp",
+      "bytes": 9571,
+      "sha256": "498297b1f1aefef40f745b5b5602a62068e1a6ff6ad6dc2e7c80b5d3ec830e43"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\r5900.hpp",
+      "bytes": 4902,
+      "sha256": "24eed5f309fc99746a3769db20a4befa236007cefa27e29f5e5a5fb706be14f2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\snr2.cpp",
+      "bytes": 7249,
+      "sha256": "0c1d46f829bed200b402e9e4e2032b4dfb21c2c836d3cf8ea5a2d821f99c53b4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\snr2.hpp",
+      "bytes": 1082,
+      "sha256": "53d6cf6cbd6410aaf3c70e743309a1fcc3e4f9a6684a7193898645b575aa3b75"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\vujit_dump.cpp",
+      "bytes": 1266,
+      "sha256": "bd55577189cd56a38cdd6293c04fd020272f9c220db7d5bc40b9d73dcb82360a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\vurecomp.cpp",
+      "bytes": 5216,
+      "sha256": "661be0444666bb653a62993d07f154289bef9f3556476e9ac1eab6471c2b8869"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\vurecomp_gen.cpp",
+      "bytes": 40531,
+      "sha256": "bccfd83ee49ab05ffa1194e1d468c47ed9ddd88a95be43548260b90b366accd5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\vurecomp_gen.hpp",
+      "bytes": 1785,
+      "sha256": "a08f2909e870c898641751290cd5d8301f78bfb24f93648178f6adda77ef0087"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\xff2.hpp",
+      "bytes": 10466,
+      "sha256": "3b68f5543787ad2f583d47b45ad7d0a86c21c3b95286935465d229b6e59bd6df"
+    }
+  ],
+  "executables": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe",
+      "bytes": 1620480,
+      "sha256": "e899cf0b3f75ddda02db1af384e67cac07a7a61bf3cc528bbc8d36e3f739309f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+      "bytes": 13824
+    },
+    {
+      "path": "C:\\Python315\\python.exe",
+      "bytes": 105696,
+      "sha256": "d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd"
+    }
+  ],
+  "explicit_inputs": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+      "bytes": 5562792,
+      "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10",
+      "bytes": 5562792,
+      "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\overlay_initializer_contract.json",
+      "bytes": 3796,
+      "sha256": "6f3c1bbf855d341f5b5b06602b919138dc3e8ec87cd51025c602b6f4e871e409"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\index_selection_contract.json",
+      "bytes": 3621,
+      "sha256": "1b8dbfafdfed6b9a34c078a453105e5a9e8a396a822044aea336ade4dacef715"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\oracle-telemetry\\stack-frame-analysis-current\\SLICES.json",
+      "bytes": 280154,
+      "sha256": "16c30d68b26b6132861d03868ce7dc109730f67caf7fa8bba2162345e058fd47"
+    }
+  ],
+  "retained_AOT_units": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0000.cpp",
+      "bytes": 521639,
+      "sha256": "09c4cae74dc2c48bca9c81943f26a90baffad242ff91fd7620501517fc4333a6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0001.cpp",
+      "bytes": 519759,
+      "sha256": "f9bc6cdbf40df4e40649e750b981b8b77047c65134f50c2fc6f6b41c8aa8868e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0002.cpp",
+      "bytes": 537161,
+      "sha256": "8e9465332dc2a2ce200859096c83d58af813a8572c9cf56117823b76ea38c0f5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0003.cpp",
+      "bytes": 505528,
+      "sha256": "7fc2690ecfd86c2534c7effad75df0d33edf81057cebe4d21f487be247310575"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0004.cpp",
+      "bytes": 561979,
+      "sha256": "64399ced5096ddcd475cb1351df755943d0a91b46497c128fb5aa77b9b2d2966"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0005.cpp",
+      "bytes": 535934,
+      "sha256": "bca66c640d540f9796e2b722af0c35b00e8f18c8ba23b3f3ceaf1af6eec57a8f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0006.cpp",
+      "bytes": 515272,
+      "sha256": "d34a9570ac416f9086737359e8d9b73f0b40d0603b7bce0085432915ae056970"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0007.cpp",
+      "bytes": 555548,
+      "sha256": "e7984301ed165b7a546bade1ad233f9bfaf51481287531bda5ad47ef79f45275"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0008.cpp",
+      "bytes": 565573,
+      "sha256": "d924849c797071c544f188f0aa3d24d193961659d68621dae129967d4ad7d574"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0009.cpp",
+      "bytes": 560318,
+      "sha256": "8dd0bcfe84eebcf703fdee1c06516117e7d16dc33e333a870ef19e15a6b64877"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_000A.cpp",
+      "bytes": 537580,
+      "sha256": "3c14cfa943ea49fafc8f0009021a40d06c04e1eab3c0bc0a8f659d95be24952e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_000B.cpp",
+      "bytes": 517732,
+      "sha256": "f5300c91f5ef1c11ad6ed400fecad913f9f08ff9a1b355999433225ad2c4c908"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_000C.cpp",
+      "bytes": 536992,
+      "sha256": "2c6c6c2a3d686b08d36bcdaa5e61c4c400c0bc19f34a8b0615c9bfb71fc265bf"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_000D.cpp",
+      "bytes": 541320,
+      "sha256": "2300fb14462f4a0bfee5af5830e4189a094a5f0be848b6825c77772ff7a72939"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_000E.cpp",
+      "bytes": 509749,
+      "sha256": "cc2db547f1c646b23373f7314cef6ba41865b193b2cc26d984c52fcabd8b06e5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_000F.cpp",
+      "bytes": 527280,
+      "sha256": "c2e9585cb32005175bf7229711ecb967a5904bf7668998da8d41b5873cc62215"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0010.cpp",
+      "bytes": 524323,
+      "sha256": "72e8d6aa31091fd669f7092ca78367d410b99f508f442fd45af4d745b89a3c20"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0011.cpp",
+      "bytes": 515999,
+      "sha256": "7feaacdb12c14277824f9351001d72cc3f33a99161fb24627c798f02a0e62c68"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0012.cpp",
+      "bytes": 534590,
+      "sha256": "42f7a9af2d145e7d365aaa093b0b81b5db7195c5d1c397edf7677279275ebf9e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0013.cpp",
+      "bytes": 520852,
+      "sha256": "3f32b251d3a573668b3c09f200443162519f4d051cb2377e9609707e4c1ca46f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0014.cpp",
+      "bytes": 543995,
+      "sha256": "0fb2eb07b148869ae0d8b3e70258ffe738707135866fd4ee0a0526c20526ae8f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0015.cpp",
+      "bytes": 518486,
+      "sha256": "e76f526dde1b500d3c7875b0ee66a7ebe0fa2b8b6b9392a44cc994b2792ad534"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0016.cpp",
+      "bytes": 500429,
+      "sha256": "ed2c570e3b87fd2a05526c8df0660471395779ce457a7ef60b4137fb27261a09"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0017.cpp",
+      "bytes": 503239,
+      "sha256": "10b633c8d5212af5b4e57c335ab3d67297b289c8426e93bed4faee29fde688eb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0018.cpp",
+      "bytes": 533626,
+      "sha256": "afca1d326bdf3b1cfdc2f4889bfba09d88bf0ca9ba7b91e7b2ed9826c9a49bc7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0019.cpp",
+      "bytes": 539646,
+      "sha256": "df2ecfe52a5116ba33ec050ef4a62a1ff5aa0a5a886d354d9594aea3facc6343"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_001A.cpp",
+      "bytes": 555774,
+      "sha256": "1907f77ac12e124525e7a6bcca38b1ebc09fa3f3ae5efd21931d0d3947a0ac3a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_001B.cpp",
+      "bytes": 508174,
+      "sha256": "e246bf3413b7c70e62ee009962f358842f710f8e91682a911ec2067e5284e97d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_001C.cpp",
+      "bytes": 526950,
+      "sha256": "86f530c52a02b4ba2c8215d4180814acb8c2d7999631eb1a59e29da5508e26f7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_001D.cpp",
+      "bytes": 513431,
+      "sha256": "b1913e1ecd6715d0e0e5529a9c582278df3a473cfb5fabc80a57c2aaaeb8ee34"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_001E.cpp",
+      "bytes": 512368,
+      "sha256": "294310d6747598a64c1dff7eb0de663aab360a5029e23f2ff438e24e141e91eb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_001F.cpp",
+      "bytes": 492900,
+      "sha256": "46c3383b4a87c9c5cafa2e8aeff91584de6740fa48f0ee52befef0724b167144"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0020.cpp",
+      "bytes": 517053,
+      "sha256": "70d0afc8588b35d0d057f1e5c1803962d771560dbb8e00bd39769f57e639b787"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0021.cpp",
+      "bytes": 538357,
+      "sha256": "4f945474eadb980b0b359758ee8043b50110d7ed24b5dcddfa96fd8ce89fafdb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0022.cpp",
+      "bytes": 546884,
+      "sha256": "bba2008528341beaadf837e3ec29177e384f11793261764aab37745225355660"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0023.cpp",
+      "bytes": 545622,
+      "sha256": "24a94c142c26e37ffef6e2f7910513215222590d3b0517bf6cce902f807d7ccb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0024.cpp",
+      "bytes": 511080,
+      "sha256": "7661fc9a46f29fd8c5c00347ff8069982c45aa353f8cecf57abf7178c8e2fa60"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0025.cpp",
+      "bytes": 515923,
+      "sha256": "ee48ecad8dc8e59945905f216260e4ed683689f81d12e3d7ca4cc3a313527227"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0026.cpp",
+      "bytes": 534919,
+      "sha256": "0df0f015a5636e0ffdc30f5059c6cd6e3c375e7dfe50da40a36955e54b9777ce"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0027.cpp",
+      "bytes": 515087,
+      "sha256": "87ae0d31581015858f03415c5319db0c87b15cc47feac58ec532d97ce589a16f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0028.cpp",
+      "bytes": 524300,
+      "sha256": "eec5cbd8c1c0e148c968f198bf2a5b8c6e97fe2100583e87060e068442358ee8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0029.cpp",
+      "bytes": 522307,
+      "sha256": "e495b376081ed0335d84ece19aa96672c6460af9e13b385ee608e9106e1a4b33"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_002A.cpp",
+      "bytes": 517509,
+      "sha256": "e8a65a4158ca0926cc8694d66f52f49f6aeccfcd10f7f041203dc905f73d702f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_002B.cpp",
+      "bytes": 515039,
+      "sha256": "f6e7aae7514b7af9be5aeba27b2b851585ba545437cc11feed4350d24828edd6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_002C.cpp",
+      "bytes": 510369,
+      "sha256": "47763c60a44ff3dfa24f555a8d784f0df50f5724cd5af1044da30cf4381d0c1f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_002D.cpp",
+      "bytes": 516586,
+      "sha256": "15c3842bf4179cf38a5f54989b229616d46e79df7dbfe5e0e166b5f6edb2fdfc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_002E.cpp",
+      "bytes": 501033,
+      "sha256": "9224f8bb09a8057eb36963c25e015c14cde86fa0e37bc069c7e27d683957908b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_002F.cpp",
+      "bytes": 499319,
+      "sha256": "1ac8ea9541d8f09baa21707416f9a750f9f0363f205765c348ec66e3f1854cae"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0030.cpp",
+      "bytes": 503387,
+      "sha256": "4b4caa83268a42ecf76e8377f90c0beadb2d967fcb9631d6fb338492826c060d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0031.cpp",
+      "bytes": 527005,
+      "sha256": "4072661df6fccf00e083658b654ab4b45121ff5b3ddb3f195d2bd27c3df6f2f3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0032.cpp",
+      "bytes": 533055,
+      "sha256": "eeb97609b6c1d7a42917d3a8d168aade2ab9b40699df6040ed9bef17286e0ef3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0033.cpp",
+      "bytes": 539462,
+      "sha256": "ff033894d537770e88766169e81444e61bd6fddac3b6f21cb171b009bfe1b077"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0034.cpp",
+      "bytes": 510821,
+      "sha256": "70846191695969ce79cb4d20c6001c4701113072bfe2765f3d5e393a8790f224"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0035.cpp",
+      "bytes": 519004,
+      "sha256": "85b4f1cfe71728a362ff9977d1805ee0b6f7b424638c866ee810944e466dbb09"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0036.cpp",
+      "bytes": 574140,
+      "sha256": "f2ce16f0021998a36a18505f92af6cce5353076952e869b97789a2f0c2127aa0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0037.cpp",
+      "bytes": 547557,
+      "sha256": "657c290b1100a07fc15556ebe8d024b1c51e386f3175e87880f5d853d6aacc28"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0038.cpp",
+      "bytes": 579229,
+      "sha256": "612009c5f3d158fca293995f14eeca67d0129015fec5c302071d44d4de786787"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0039.cpp",
+      "bytes": 537861,
+      "sha256": "6c46c835ede9f06f8cd52b06373ef6e0fe17f87a8850eeb05e717a50af3e5e18"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_003A.cpp",
+      "bytes": 524064,
+      "sha256": "89ad904452a8cc32ddc63d925d136175c36296038301368757292d50c18e267d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_003B.cpp",
+      "bytes": 537662,
+      "sha256": "d31ebc6fdae5fc899343c5e6aac02f28eae9d4e5108616226c3a724dd7183efd"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_003C.cpp",
+      "bytes": 528741,
+      "sha256": "c1d5f4cf37ebb18a11ae7f8ee2f1b4cd831f6ba8e34673e899a75f326eae7147"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_003D.cpp",
+      "bytes": 522682,
+      "sha256": "fd3c25aebf8ebd5c286db8781d94be0f05befd932343b3ad3286f9f7ec2bdf9b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_003E.cpp",
+      "bytes": 544696,
+      "sha256": "a38a4e06401f8f58ac5273d7f93ebc8b78fa5521bca9a6fca5176e4308249b60"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_003F.cpp",
+      "bytes": 582884,
+      "sha256": "871d2361957f96869980ee4f15e4100d7220d6543ae6e13f8f59c316973f26b7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0040.cpp",
+      "bytes": 571921,
+      "sha256": "e3969ca227347b146ba304135b8da86dcb06739144be796e4ca34ec10bceee12"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0041.cpp",
+      "bytes": 557768,
+      "sha256": "c9ee5f0a606a88fa7d9b115ff40205eb2e20359a079f7bbf662abe9db8195bc4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0042.cpp",
+      "bytes": 565536,
+      "sha256": "7553fd63dbeb8b89700f314c27abe1bd13700dd76e06a7eb772a51bccc8f0938"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0043.cpp",
+      "bytes": 578658,
+      "sha256": "25a9afd509b366cde3519cc8416342f3fc60ecc8af80d7cf13f6c3e4ad1de7d0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0044.cpp",
+      "bytes": 530296,
+      "sha256": "1071669d598fcc30fc195961df9e69375a6ec470efe0aaa56842aa4e461266a2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0045.cpp",
+      "bytes": 524608,
+      "sha256": "eeef74f2f495a074dc2f43ae6253d2a6b7a2c2debc2d6bcdccb00ccb30ae6d0d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0046.cpp",
+      "bytes": 535684,
+      "sha256": "f6e8a98cc68f643c8559d69f99a0b1c6f14e25b027d35bc5edb9c1627d580955"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0047.cpp",
+      "bytes": 532041,
+      "sha256": "23ed7d9ca16d7f0d8a748290b9b3e23b762329c10b8d015b512434bb1a80468c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0048.cpp",
+      "bytes": 521540,
+      "sha256": "17e4292b16b889383d01aac68ba50561c000cc9e87a71a5597c1fab5da60d2f2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0049.cpp",
+      "bytes": 517345,
+      "sha256": "af93062f30edb2dd7ff1166a74ab1361b034cb5e596b578ac9d0b81b33747da8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_004A.cpp",
+      "bytes": 541874,
+      "sha256": "41550792e100b46cd3126a7170372806f2b0d5c7c0f87a192ae338895d66ab61"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_004B.cpp",
+      "bytes": 495327,
+      "sha256": "7d525ad6777885679f266e8cab2ca82da88f02757ba29929401c97315dd05c9d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_004C.cpp",
+      "bytes": 486271,
+      "sha256": "fe89f316aaf5da6826bac4bcfb242dc6470c6df1dca06b080b54db7f3b19002b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_004D.cpp",
+      "bytes": 484464,
+      "sha256": "d61859b8b79023bbd0a56f647ef91ff8856cdd9a09d37be82a22185c97dd3959"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_004E.cpp",
+      "bytes": 510875,
+      "sha256": "c4fb936a635e74c641c4dce0dccfd5e0761c5ff88cea7fe6e5b6da130172594a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_004F.cpp",
+      "bytes": 518189,
+      "sha256": "98c85347849fe8556c0198101be34f1d3a38ccff8cfa0d636306dd6d87c09374"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0050.cpp",
+      "bytes": 543016,
+      "sha256": "92a42b2f1085564f418537006b4ba90962cd1cbfc3868d5a858213d189daacb4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0051.cpp",
+      "bytes": 552258,
+      "sha256": "e2ece37f9a6a2f9af9c0f6713173a4ebb60561794e6ee741330554a7008f08a5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0052.cpp",
+      "bytes": 559309,
+      "sha256": "aa71d3b861d2a836e2f35d97394cbf844656cfe8ba7fd91018fb7f0a87e99009"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0053.cpp",
+      "bytes": 582825,
+      "sha256": "aff2b16e49014757033c9305a159e19444de286aa79fdc35184c258b832ea572"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0054.cpp",
+      "bytes": 579600,
+      "sha256": "685a0016d788b14db46534df56a6db6c6eb60e465729c47c8e175f79e83be917"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0055.cpp",
+      "bytes": 564487,
+      "sha256": "59da52f9aee4173405e99eea1f4defaac72cdd1b95ee445569be5932e61b7c31"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0056.cpp",
+      "bytes": 553018,
+      "sha256": "71f59c63441755c652dc68b47456ba71448a13c411ebc349e218d59c72999e55"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0057.cpp",
+      "bytes": 541031,
+      "sha256": "304c553ff11c4db70c6dd1e396589d801506d17e8579a04b55268d998bb2cbca"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0058.cpp",
+      "bytes": 541689,
+      "sha256": "1fd9f44d68f74ea0fe6dab2ac832e89119bc3c0f3645ea116bcf816674685536"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0059.cpp",
+      "bytes": 530126,
+      "sha256": "dcb57be54945bd78b19da33f8c58b844ef160c2c5f72749e1f424976f9445bc8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_005A.cpp",
+      "bytes": 526065,
+      "sha256": "50095923c009a6ca692904c4a242f62fd5bc29bec4d360694fcab59efeadd17a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_005B.cpp",
+      "bytes": 513012,
+      "sha256": "c45c60e1c38f7c7199f7596b480fb8d7d2faa9c92ec1aae56af3ee7724f28648"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_005C.cpp",
+      "bytes": 532763,
+      "sha256": "07d5e38a63c3c6b0e021d160e42d8ef2f5b43e5422f32a799f13c5316eaca0dd"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_005D.cpp",
+      "bytes": 532190,
+      "sha256": "908aabf01f8e825f5d765ee5544b57adf5e3d58cabe43be7f5c1946d737a942c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_005E.cpp",
+      "bytes": 552224,
+      "sha256": "3ff52569732816bc127e9934e1908992144b2ce6e2c425c207956730d366c703"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_005F.cpp",
+      "bytes": 641411,
+      "sha256": "2def532997697d3af0780044f303234e29a6ddc433e65cb6fc855792303cd557"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0060.cpp",
+      "bytes": 514854,
+      "sha256": "167f392a6ee12b93191a8c24336b85462ef1aa77d115cdb1e596246c5ed169ed"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0061.cpp",
+      "bytes": 552142,
+      "sha256": "8d4e5612f432f0635be0c1ec387fa3819e11f8b480784c505e3cb989770687b1"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0062.cpp",
+      "bytes": 531374,
+      "sha256": "d144ea978b0da6c236106834d3b96367988442d3787a13cc694039d5079115d4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0063.cpp",
+      "bytes": 526482,
+      "sha256": "db9c0af43f88543345110e25687b582ae108d8b91e2e450ee209326c24ad62e3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0064.cpp",
+      "bytes": 539236,
+      "sha256": "9eba24894e2f0df6ac5d847cbad3d58540f9f680e223d39c83bf22ee2c042b02"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0065.cpp",
+      "bytes": 539604,
+      "sha256": "4638c9670833d01104a28d08ef2455e5d2a8cfd912c57ef2b8a78b8172f2bd02"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0066.cpp",
+      "bytes": 540042,
+      "sha256": "91774ee38a75cec1d52bb6c61ee6868dc730b47b0f53d4d10944004ed2629651"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0067.cpp",
+      "bytes": 565736,
+      "sha256": "c0e3aec060fa565fb62943314212a1cb78fe9ea14382dc6ba5c009bf531f0eb2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0068.cpp",
+      "bytes": 549354,
+      "sha256": "733d1398f8eeb46a6c357d8c1cf77023b5aab22c47d890a6d9e62272f0da620a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0069.cpp",
+      "bytes": 570742,
+      "sha256": "eaaf46c5c84c7adce79037ac75c0c15fab89b525ae53752c4f31cca764d01941"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_006A.cpp",
+      "bytes": 574697,
+      "sha256": "16ecc6c25143273ba7b027489a03fc070f59b2199246a89f064926dab2ddd8c5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_006B.cpp",
+      "bytes": 579895,
+      "sha256": "ee360f96189abdd79ccf37d47c1885dd06ac1b2fbcd7c21192617f9eee5ac9d7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_006C.cpp",
+      "bytes": 563829,
+      "sha256": "eedb582c9fb90ba342a8e4a8f7159c2491c529ec5ae3b5b41035e962cf38d237"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_006D.cpp",
+      "bytes": 559328,
+      "sha256": "c7f4b3afccbf24aed33ed1d3f7ce251b63184178bfca397632dd1ee45dd6b9d3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_006E.cpp",
+      "bytes": 552381,
+      "sha256": "cc7cc6553a9eb2fd8e58d5270e56ccbfcad037c98652763788859318b69f7bfe"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_006F.cpp",
+      "bytes": 552093,
+      "sha256": "5b0e366624970084fda9dd8329a77ed828222ecabdd8ac7dd2ac9d1341c4f115"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0070.cpp",
+      "bytes": 568199,
+      "sha256": "09b2633e6a1f23bf7557ac1478578a20fe9d64f930393c685e52403f06496400"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0071.cpp",
+      "bytes": 558035,
+      "sha256": "88cccfbe569a8f177502b8727b3b35ee26085e955f710b3f98f9f13edf25b8ee"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0072.cpp",
+      "bytes": 575396,
+      "sha256": "fb9140d2926d4adeb2e2a15315b232ff5c030ab29eff37309ad51f703be532a6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0073.cpp",
+      "bytes": 569736,
+      "sha256": "919422338a2f1b01fd9092062745eb8a42438abb0f90e5a20ae0d149786e8e21"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0074.cpp",
+      "bytes": 570620,
+      "sha256": "cd6df5bd768317e857dd1d0f6b3c27677e8a3efe8dea5c71ecdf765a6adbb2f2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0075.cpp",
+      "bytes": 579036,
+      "sha256": "2eea59f4c07ff1db73d15831cf6fc28581cae5a729ef8ca0a5d7bf6466a2499e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0076.cpp",
+      "bytes": 592778,
+      "sha256": "0641c1badc2811f6e1fe490bbd668a17312e61a7e1fede61a2282dabe8f7b7f6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0077.cpp",
+      "bytes": 563264,
+      "sha256": "2e893550e1ece752edbf669f0abbf050e868aefb6a807781d6da4f7a067c16f9"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0078.cpp",
+      "bytes": 510443,
+      "sha256": "cc350a1b1e057dc599c081afa792061b6bef6fbac2b96047ab49a28c5b0848d5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0079.cpp",
+      "bytes": 513812,
+      "sha256": "ba4585f4da6d7790a3dc4e2d4b3851fd10b393935dface2c9e41aa967f39fd06"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_007A.cpp",
+      "bytes": 515838,
+      "sha256": "25763da2cfec473bd0f1d4e7a5ef7a952438641134d5f86aac5024eb2d6a2b0b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_007B.cpp",
+      "bytes": 527193,
+      "sha256": "d986e2eb54822d54304499fb669e018137b57c021fd8a2580e2207b93b794f5a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_007C.cpp",
+      "bytes": 540624,
+      "sha256": "cc33cfae611e4d6bc857d24d8d0f9ad99b613c01ef87a3fd821a4a79e9d5af52"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_007D.cpp",
+      "bytes": 547530,
+      "sha256": "e5b8fdeb620d930b3014bca45428948f1664b9b5986e5c953cd5597bd8ab7a52"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_007E.cpp",
+      "bytes": 535046,
+      "sha256": "7f640ae152697321ea104e613a8db4921649f4eb72005324bc001a2669c49e61"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_007F.cpp",
+      "bytes": 527236,
+      "sha256": "2aeae146dfcb22a98fd22fa3cceab0d78d4f5ca05e4f43d2e2beb33246aad82f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0080.cpp",
+      "bytes": 527034,
+      "sha256": "bb9b650ec3b119beaf4df208f3cc1149257b4486248fef239dfb536a3e70870d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0081.cpp",
+      "bytes": 505374,
+      "sha256": "089f3b7be8cb3a2b520a8c8224e79e997b90f0cbaa72f9f229cad62cd543fe90"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0082.cpp",
+      "bytes": 490851,
+      "sha256": "bc50986ca0c3e86d0bbad659ce9af1eef23c031f90398c94dde33e653339fdfd"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0083.cpp",
+      "bytes": 513005,
+      "sha256": "637b7fc4ad7b16726beaae58103a79ff85ee01c6099f27907c1d4d262e305316"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0084.cpp",
+      "bytes": 530357,
+      "sha256": "658850707a75b9da6ea0a0611120b318fb6c75232d253bfb64b55aa15db780b4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0085.cpp",
+      "bytes": 536158,
+      "sha256": "ff35fa47a237c3646018e3214a475d2c59556c4cc416a038c09042de42051aee"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0086.cpp",
+      "bytes": 521630,
+      "sha256": "9992a4185d01a57d8fcb5c3f01004174719dd1c3d4154b0f2d99de3eeadf86e9"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0087.cpp",
+      "bytes": 523488,
+      "sha256": "45f477497dd8446233bc627bba1232528c1b39782a31df19a7a0fbf1fb3accd2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0088.cpp",
+      "bytes": 526805,
+      "sha256": "2a4f1cc8c5c09c2036c06c3d397f5ec8f23dcf604d6c261e705aed79dfb13401"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0089.cpp",
+      "bytes": 538841,
+      "sha256": "7de5c1fc5348e65868e59ed4adfb074287636c275603e8a1001360c3a7ed168f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_008A.cpp",
+      "bytes": 551735,
+      "sha256": "b761697502d5fa87e8a112eb88d673bdd43787fbefb495f58e8adb8ad929b108"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_008B.cpp",
+      "bytes": 551557,
+      "sha256": "6e1fc6d97742dc8b047dab4ffab87cbaa6f42e31824594efd7689e62baf8090c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_008C.cpp",
+      "bytes": 508399,
+      "sha256": "3a1b8f657d24c411cfb7ba9eb1f9d2b563c683fbaeff94d87f74d7986f73f165"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_008D.cpp",
+      "bytes": 552784,
+      "sha256": "19e25f434f7c88a9ba90ebee4891c96b7c8fb51ea117b913b933206ecdfecd8a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_008E.cpp",
+      "bytes": 574308,
+      "sha256": "639da753f07c20e59e10a03f44dce5ecd07d27251ef81ab99ca4ec343faf1d11"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_008F.cpp",
+      "bytes": 544130,
+      "sha256": "c239e1b6e21502b638b9fff041a9a2f0f2fb0036453e898c0e79b05467968797"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0090.cpp",
+      "bytes": 534606,
+      "sha256": "40ab2ca95c944709629bfcc9dcf28a8148664a87fdc37939706163c6f6a78367"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0091.cpp",
+      "bytes": 570626,
+      "sha256": "63e0a33e531d1cfcb4ca6b926748552142d27888fdac5fb7ea51c6fc90698d10"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0092.cpp",
+      "bytes": 572541,
+      "sha256": "1e83aa19d23fea28c644ad89a9d4569d808febf67004bb3ea78a33c6c05b6687"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0093.cpp",
+      "bytes": 533532,
+      "sha256": "76225a6729649382196da620a7498080d3d61dfecf9bb33ae45c5eeb14ad9396"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0094.cpp",
+      "bytes": 483237,
+      "sha256": "0f90e4ac0a8d8610363747bca28a4b6d2807785649137d445e546cc08d2cfb68"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0095.cpp",
+      "bytes": 497513,
+      "sha256": "40c47c43cd50bec6ed5c2b36bda14b86a9b89326712b98450998208e2fa59f23"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0096.cpp",
+      "bytes": 501296,
+      "sha256": "b6ed959c13f789c41268131ad58e769c7a26324a565076fe51d4662efc74187c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0097.cpp",
+      "bytes": 503276,
+      "sha256": "7d4f08f975c00e24902b201d328958e23c7b936fb3fbcce0fe0dddd064c67f28"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0098.cpp",
+      "bytes": 499281,
+      "sha256": "449e76a6a2c41dc6fd1cf80a9f07b319723c15ec583edda2fbdf647892c83131"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0099.cpp",
+      "bytes": 498137,
+      "sha256": "f1091dca7a3cc172455a43db9c5632e68942dc586f63f5f21ef9c6e512aadb95"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_009A.cpp",
+      "bytes": 479243,
+      "sha256": "d18b284dbb605a8a2785a53c40ff26b29c30ae04fcf3dcc47a6bd04cb23b3730"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_009B.cpp",
+      "bytes": 500834,
+      "sha256": "437c74f000d407720e83c21739cffff6363fa353d29026c217f4e20db5231c14"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_009C.cpp",
+      "bytes": 512533,
+      "sha256": "34f2dd9cae2285f04b9a06d2c38221d633d4ae23177229f9669a4bbf0f746b3a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_009D.cpp",
+      "bytes": 509585,
+      "sha256": "d925b5e35c2b85ab69d5e98147cf9a664e1113b78c0f986b4cd1d3869e779195"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_009E.cpp",
+      "bytes": 499173,
+      "sha256": "226c242513e1a32c9e45abc5731737ae49b76fc0fdf9fcb331ff33f88c74efec"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_009F.cpp",
+      "bytes": 490090,
+      "sha256": "61a1f275aae79dcf457bea95bbfb893638cd1cf182b7d25011c2b65e1fd460f4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A0.cpp",
+      "bytes": 507045,
+      "sha256": "dbfd3b85816aebcd1c72c0a3613ca6442d56836d9bb658ea3d5090e87f7aec02"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A1.cpp",
+      "bytes": 487418,
+      "sha256": "78c20be87946040e46bc721f3a52a9a3cb3b2737b61fc9799e5272162eb4c122"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A2.cpp",
+      "bytes": 498435,
+      "sha256": "ac8a4cfde8f7d7540a84ae2cbd43e6638225057e7fb6f302a0c4135715716dc3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A3.cpp",
+      "bytes": 506899,
+      "sha256": "4cec2b093ffd2390511136b7d6709afbddd14144a004942a7cdf847576394707"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A4.cpp",
+      "bytes": 494042,
+      "sha256": "b7af8d94b1baccffde49cebd14398f65d3630889b1fbaa81cbbc21aebd32fd58"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A5.cpp",
+      "bytes": 493940,
+      "sha256": "8f005efbab600dd14847a1d24ca0de5ec321484e6ae7ed7f8cf88f040e6a4446"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A6.cpp",
+      "bytes": 493152,
+      "sha256": "6ae259d4573b4a8ed56052ccdcb46001af9f59470a74264c2e82ef6c332a3c08"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A7.cpp",
+      "bytes": 499207,
+      "sha256": "94776e76638cfbd2ecf7a9238c5cac5cc4b18e5a446f73e7fef0b5bafd3c58de"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A8.cpp",
+      "bytes": 488445,
+      "sha256": "18cb44096c86e474fb2259ae42b686bb3e6873f874d139568b1c16ee1b9866b3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00A9.cpp",
+      "bytes": 490887,
+      "sha256": "780eff40b54c1f791a662291761502f53bb6d2161841cc4060c50595b03223b2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00AA.cpp",
+      "bytes": 527291,
+      "sha256": "21da14cb4e25f5a57de59a8ba29da278c6b68e01471be0de8f1a8ee8b64b2480"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00AB.cpp",
+      "bytes": 501075,
+      "sha256": "6d133b8bc82aaaa23e2c69d7e325cde6298e7783f2b11b73507a6bdc93a42fc1"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00AC.cpp",
+      "bytes": 493795,
+      "sha256": "49036f6ee739a27a17fab87e47ea2e8ff70cbdd2cf332fc43a4480e54ee96531"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00AD.cpp",
+      "bytes": 523341,
+      "sha256": "211de6d0ca66d473aab3f3455afc342238f4b9cfaa6da0ecab77f5e6dfbc1a67"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00AE.cpp",
+      "bytes": 582268,
+      "sha256": "70071a3c749b7368fe2af09c0596cecea7d52370bfa251fded1f9f6c33cc8847"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00AF.cpp",
+      "bytes": 546658,
+      "sha256": "a7ea3aecd2f2222823a89fd672a6c255a3b5c934f0e261294d79b968c22c9b9d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B0.cpp",
+      "bytes": 524809,
+      "sha256": "6a872032292fd38885d74b7be9d9465ed5e6242a5441b174e0ccac29bb8a505b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B1.cpp",
+      "bytes": 573791,
+      "sha256": "2c0ffb7311ba9f55f8c18e4aac93e083d2fd5a034fc96885b64757314c10bb7d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B2.cpp",
+      "bytes": 596232,
+      "sha256": "a18ba588c665e42e45e0c8a27ce74dfdacbc2c8dfa09cd0b89026a86eddce0e9"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B3.cpp",
+      "bytes": 571128,
+      "sha256": "d685f149eab0f209d5529f0faf13ec95bddd1abc39e0b99db02b0517a8925d7d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B4.cpp",
+      "bytes": 556019,
+      "sha256": "2f203ecc3a37769b7e04b85909eca62d53f842e360ed211d09186de3978862bb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B5.cpp",
+      "bytes": 556150,
+      "sha256": "34f5b6a534698639f4df9f1364b7ea13725a1bf5c7eb43fcfb2c9a62530f6401"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B6.cpp",
+      "bytes": 539077,
+      "sha256": "778d469d43dae6c30a113245d8b420421ec2cedffd6d22a06283f2abc81cfd80"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B7.cpp",
+      "bytes": 540192,
+      "sha256": "f8285191b982d7c8dc9ea8b99354320d44e1dc011753285ec82c7ac9b1b5dbef"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B8.cpp",
+      "bytes": 549896,
+      "sha256": "37844ad3afaf05d223a50c070d34a05f956dbdf0b9eab08b6832bc9a445402d8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00B9.cpp",
+      "bytes": 529561,
+      "sha256": "97ffad9f0e4a108e7410d9b497b98f062c7ed416d281e0f6d69ea28251852019"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00BA.cpp",
+      "bytes": 525997,
+      "sha256": "26b345a5604af3a9e744945af73f5c04ee5e94a788e63e1d7d3898b7a4916101"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00BB.cpp",
+      "bytes": 516746,
+      "sha256": "c66913472d357c3b01a2251e2ab149184f004ec4eb5c873efb7208ccd342db5c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00BC.cpp",
+      "bytes": 531101,
+      "sha256": "0857b552d4c026290b954629351537567f1f2d345928e5bf7583cf59e201d5f8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00BD.cpp",
+      "bytes": 508140,
+      "sha256": "c36dad682497ba94e48b9c8f00eb56f378a40dbc684cd294f51af3d0567a2b7f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00BE.cpp",
+      "bytes": 511653,
+      "sha256": "74e4637b98e96599746095c37f2b50bd7032c90d5d1967ed717ca68a233122e1"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00BF.cpp",
+      "bytes": 525305,
+      "sha256": "9fe6dbdf9c91632b5381783c78210ef65705d144a0b8cbd6b55efdcf1c8f8ac3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C0.cpp",
+      "bytes": 517541,
+      "sha256": "bacdd1b2f65f8d2e7a851dae47b948bbba868ec67c974a0b964d66647d12b7b6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C1.cpp",
+      "bytes": 529235,
+      "sha256": "97469f4e47dd74aa2c2d2bfdb2616a9223962122cf2505f80be64a7d1689150b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C2.cpp",
+      "bytes": 528034,
+      "sha256": "8d7e47e684b4acc239031ed9087c4bb6a217e195b45351441ce95928d1e5ff98"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C3.cpp",
+      "bytes": 516600,
+      "sha256": "6e2b8ce575cff540b7808b4f43b0e58e2126846bbf949249143ccd8eec57d11d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C4.cpp",
+      "bytes": 517315,
+      "sha256": "83b83a86b38c34f1ac091b395846e3ffc3a2d5876ee08f25d4312699a9d8b8a4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C5.cpp",
+      "bytes": 512676,
+      "sha256": "1317dba2b2b60c19982ea0e1140a6199a2e4c06d240af76079bec32a4c876a61"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C6.cpp",
+      "bytes": 525191,
+      "sha256": "98907d975f16e264b689beea4457e96cacff3dba8e31afa3db4287c16642e447"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C7.cpp",
+      "bytes": 513648,
+      "sha256": "0e102fb4ca47dc67523b332da9546ef2ed01b2d6479f9178d158f6423971db72"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C8.cpp",
+      "bytes": 517719,
+      "sha256": "50ccd44a5f12864ebcf1990f71ff7ac4e04c436b1159ef52eaba6fdab422734b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00C9.cpp",
+      "bytes": 520292,
+      "sha256": "3caeda3892b58d2639e3bfa3721681d0a1cab78e6ec296fc324f2699541331cf"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00CA.cpp",
+      "bytes": 541348,
+      "sha256": "6b2129d7dcd6f3b35643d1b31811752d6889eba5173e03f8febf60e44fd06d3c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00CB.cpp",
+      "bytes": 504674,
+      "sha256": "8b44da6dae2b9055d405b867b6e269ff3d4aad7aeea84b02a27379e410dc5312"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00CC.cpp",
+      "bytes": 534277,
+      "sha256": "739ba85d4481050bb8323534d04aa6a1d076b2cd37dff700f087ab6617fa5cc8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00CD.cpp",
+      "bytes": 541377,
+      "sha256": "745b13abc58eb97c603b5c2c087e8a255985b689a73f59db7ed2e488e1e64f5c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00CE.cpp",
+      "bytes": 544338,
+      "sha256": "363ad8dc82e9ccc950faf911359b1847034cfe703acf334336c403a6d27db24e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00CF.cpp",
+      "bytes": 545433,
+      "sha256": "bbc049ba10bcce9b432ed83800e05b710f90997e2dfefbd7f4de904106cce2bc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D0.cpp",
+      "bytes": 538433,
+      "sha256": "ba53490e8757171381467169b75ca7a0766491551bea0954ec8322aa60e4b945"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D1.cpp",
+      "bytes": 535579,
+      "sha256": "95b08584c860c5e3f9095cf5ef001d7b3aaa967bb35cd0c21456954ff3652522"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D2.cpp",
+      "bytes": 552005,
+      "sha256": "3b39e3f7c0f039bbf92a124c3ac5f9122e442c21f3c66b20bae6ead4e36e5ef9"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D3.cpp",
+      "bytes": 561891,
+      "sha256": "adb1b4ba18009c784ba06210a746939b32299a9fd5ea8f86fd8d9409689a9329"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D4.cpp",
+      "bytes": 557177,
+      "sha256": "a53effe47a368a58674c607fc4445e55b71354d910abe12c59097818db29227e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D5.cpp",
+      "bytes": 542712,
+      "sha256": "f0be6dfe2c87ea2527a0dc97d5bb37113267128444897b0f486634bf1c42c502"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D6.cpp",
+      "bytes": 541353,
+      "sha256": "fe0bc37586e6505b502e1949cce1f3d5b6c25cf7e1bbf2e07b82aeb397076e47"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D7.cpp",
+      "bytes": 533893,
+      "sha256": "50aec3aa4ac1a22dc445fed70d203b8b6478f65b30193216ce0b97972eb3a66d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D8.cpp",
+      "bytes": 520308,
+      "sha256": "0f87f58d052ff837fa807ae76f9d5be6c91c7f3013e1621750a2e322c1769697"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00D9.cpp",
+      "bytes": 517914,
+      "sha256": "349cf2fcaafef8cd051460b3570be45c7a46cc3982ee01b8ffa9100c93ce4921"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00DA.cpp",
+      "bytes": 539294,
+      "sha256": "9a7252b01755a31936247f2455a9d70a96cc887fd4a1220710a7f4aa98154390"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00DB.cpp",
+      "bytes": 521839,
+      "sha256": "84abba63a835796ccb810ab4a98f43dda859040ebd5e0ace510296f0d4169bc5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00DC.cpp",
+      "bytes": 557980,
+      "sha256": "c957e7dba8e52915cc83d908992882dc34152f4f159c6a5462b366b891d38578"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00DD.cpp",
+      "bytes": 551938,
+      "sha256": "8b408b549ace73182485721a42d8049dca8604ced303f56c4c00a2d01354c896"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00DE.cpp",
+      "bytes": 536015,
+      "sha256": "dc8309d4c58954490ed14d17ce0f95a8ab77a3acbb64439d3806c56907354068"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00DF.cpp",
+      "bytes": 526627,
+      "sha256": "0185f43bd91e1cb2f7a2187e4a80fc2dbfd44bde226769bd30caf7bbe3b56b2f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E0.cpp",
+      "bytes": 523924,
+      "sha256": "bfb5f1e0c42f4e5d004acfb2660730dc81e85c428c3c59a88039146fdcbbc481"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E1.cpp",
+      "bytes": 523306,
+      "sha256": "7beef31ae20b403a77b437682b8e812e5335e9658664acc467f5e9144dfc893c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E2.cpp",
+      "bytes": 525615,
+      "sha256": "f786729e0bf35b7233fb472521ea322ed04509ea006d5205c6b4f378d48faf43"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E3.cpp",
+      "bytes": 534121,
+      "sha256": "9adcdb3ca587a2816e35567dce82bf5eb9391af7f563c891d0f85686d1027eb2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E4.cpp",
+      "bytes": 535845,
+      "sha256": "daa93a9e199eb06bdf6a43d139555992fce656049e11c12b58a2674076f3e607"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E5.cpp",
+      "bytes": 535219,
+      "sha256": "1519e00eeb315b979c7ed9e9121ec4be908557bea50a964bc74c355c8560aaa8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E6.cpp",
+      "bytes": 528049,
+      "sha256": "bb43ad44176ab1577fd5fde2717e80f19b4b19b46373a2936602ddef289d3da7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E7.cpp",
+      "bytes": 526715,
+      "sha256": "e78405d152a1f24bf65bd17f94e3ae85cf00aefd0225f5044798ddd5ce4e64e2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E8.cpp",
+      "bytes": 534710,
+      "sha256": "015ec736975fa59da6841bac2270eb9f261034631e14524f2fb7c84725b96671"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00E9.cpp",
+      "bytes": 517820,
+      "sha256": "ff55cbefba6ecc133653508103e9be4939e485a099cf6b43f22ce2c613cbeda7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00EA.cpp",
+      "bytes": 519595,
+      "sha256": "3245df43ff20e0031c1e4a89c9f61a8e2a4ead53ecbfadc36e64b12534486bc2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00EB.cpp",
+      "bytes": 505046,
+      "sha256": "883b0ea046762fe19895fca6f9bc58f4248715580435a7682a09ebdc1de3c575"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00EC.cpp",
+      "bytes": 537907,
+      "sha256": "86977c6204edd976f636facbfa7e0482ebff333156d396834368ab99abd5d398"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00ED.cpp",
+      "bytes": 531660,
+      "sha256": "34db2dbe9a72822316fc76244126fa1905a4b25f6cff3f04b2ae9c7d5d8ce17c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00EE.cpp",
+      "bytes": 548626,
+      "sha256": "0998a56c7eead591698fa6a7e6f29d5da213b11922c956d4595b5cdeabac8473"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00EF.cpp",
+      "bytes": 502544,
+      "sha256": "b4a7e05e4c57a203f3327d8b6a883b84d7369857e8b8e0ab7058c9b8eb18cdd2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F0.cpp",
+      "bytes": 477916,
+      "sha256": "28326cb14e3007b1413dda584f89236636e1ad58c2494822b7c777086629ab69"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F1.cpp",
+      "bytes": 480677,
+      "sha256": "1ade714f5164f8f8ead622f34927461a1af12d9aa24c75447a931fd565765dc9"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F2.cpp",
+      "bytes": 496997,
+      "sha256": "0462da120b8ad830cb4e13b2c9711cde8490c7225eb1419632b595c35a8ce1a6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F3.cpp",
+      "bytes": 490171,
+      "sha256": "326e71009a865200eb01cebe1b9fbe714d2eb3fe7bc44f258d623cf5093ad1d3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F4.cpp",
+      "bytes": 468937,
+      "sha256": "aa45abe9edca38de291b21c20b42c91b0abb35a07df69fe96f466aa891e1aedc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F5.cpp",
+      "bytes": 496053,
+      "sha256": "ade488bb15143aa4cdc092b3832cc4bf5323f8172191204164dbfd07273b3cab"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F6.cpp",
+      "bytes": 500352,
+      "sha256": "46e21b81befbeea372355837d35775d858c6d813d15e0c230c3058c7d5321f18"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F7.cpp",
+      "bytes": 497825,
+      "sha256": "950ad71283b0cae360e890a75c272d0abc9f15fe4248b871f77b1863d7265ac8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F8.cpp",
+      "bytes": 508637,
+      "sha256": "21d90f6fe8d4ce13124766c9ca6a3e19c300c3e6fc3587d933532618b9ce1fce"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00F9.cpp",
+      "bytes": 505042,
+      "sha256": "0b8c74ccd46e714ffa29c2a8e26ec3950f05ede3fc35d5ea603b37eab22c6e24"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00FA.cpp",
+      "bytes": 518090,
+      "sha256": "5fc9f91cca0d09192286fa743d9c4e9d92f2cc56ebcad2983906429697586cb0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00FB.cpp",
+      "bytes": 541073,
+      "sha256": "80b48a2bdf9ca8f3c90f7ab2ee1c5fab0618178823436beadcfc0849df41158d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00FC.cpp",
+      "bytes": 546491,
+      "sha256": "32e27ef7a26bcb1d04ea42089e1b605809d99a773d632a61d6ef564dacbd77da"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00FD.cpp",
+      "bytes": 557423,
+      "sha256": "cceb40e061d37858355924647ae52a6b9daf8d892f48642bd10ff6be6ba58820"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00FE.cpp",
+      "bytes": 561569,
+      "sha256": "135e34b1041acdfe218b81299e989d7e785990689fde252d955d24039ea24d31"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_00FF.cpp",
+      "bytes": 548328,
+      "sha256": "1d5eb622936ca526e8be9329a9c34933f9f6d53cad881085864c824b232c55ba"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0100.cpp",
+      "bytes": 542738,
+      "sha256": "4c7337c8f47478cff31ca6d8f6865c4907fef90cd8fdcbf097697260cf665f23"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0101.cpp",
+      "bytes": 546532,
+      "sha256": "24731659d438dcb05893f38dc4edf4844407c2d5555b162dcd37c6a2ded8c6d5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0102.cpp",
+      "bytes": 519916,
+      "sha256": "0981a95469dad50d2ec5b54268710caeb78dfe990757b5654108df82e6057e7c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0103.cpp",
+      "bytes": 545683,
+      "sha256": "ca90749dc3a3a553233af3689992c7fdf0afc4b1a19b2358661870f6137a71cc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0104.cpp",
+      "bytes": 524317,
+      "sha256": "79bc291b9dd10cb38f5974fd8a5ce517267a2a560ddbefa322cd4c3b03bd17b4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0105.cpp",
+      "bytes": 534352,
+      "sha256": "f1bd0fd1c9e32d958698a5d1bbbee9e7c0ede9ece267f2d4f6867f8c3a163011"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0106.cpp",
+      "bytes": 527526,
+      "sha256": "08dea7abd806fcd4e140e1927cd7f377cdb68274a0f7ddc30905e50828f09ae7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0107.cpp",
+      "bytes": 521472,
+      "sha256": "db300a08042a130e46bd3fc3adb763f4c5142c16e9b9eac2298a0c163d968cb2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0108.cpp",
+      "bytes": 543396,
+      "sha256": "2f06d32a3316c64358dd5d78fdfe940eb5f7614dee44383f8e7fa0757e53b37f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0109.cpp",
+      "bytes": 534131,
+      "sha256": "e761666f64e156e9f2677aca48806863d701927e9e995f125f85b0928306cc42"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_010A.cpp",
+      "bytes": 539527,
+      "sha256": "da45a53c2d845082fb402445048537470d350e9a373348c67a7f5ad9c85db0db"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_010B.cpp",
+      "bytes": 111275,
+      "sha256": "12f7e40aef86f3988636d7c92bda44f76527e7150d29dd52c6af14c91045405c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_011A.cpp",
+      "bytes": 13875,
+      "sha256": "3cd9ca46be6235ecfc16697a0137848af651bef99a218cbce095b05de6bd437d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_011F.cpp",
+      "bytes": 14271,
+      "sha256": "f34c0484cff263bbfcfc39e203cf39c5678c0786cd3ceb7b35376783965b179a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0120.cpp",
+      "bytes": 13808,
+      "sha256": "8d8ef41f7e9db4a4a5e7bcf3071edd4324cec98e320e19a96900355fe30e6a03"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0121.cpp",
+      "bytes": 14105,
+      "sha256": "7d5b586aeafb1e859bb1c0d5f6bc52799c7ea5382e9bbcb8cdcdd8033187bbd4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0124.cpp",
+      "bytes": 13742,
+      "sha256": "b5fa61950d9bd2c6eab6c93bbc5452d30e9fb9006a8ab06dd5a523551c9d254f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0126.cpp",
+      "bytes": 132052,
+      "sha256": "b6c69bd63665d61fed4258370480a59707e50fe421854353efcec6849ab76822"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0127.cpp",
+      "bytes": 29558,
+      "sha256": "431e4329a839234e6d60e23eee87a8c54caf325c9a586b46d8930a85cf2caff6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0128.cpp",
+      "bytes": 42806,
+      "sha256": "db677fcc73300c4c689387ea4b2f7aa99f0f015739fd930c5864a8fbee04437b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0129.cpp",
+      "bytes": 21279,
+      "sha256": "60a2cc861ab5da7f370d0533d1fa8da5830f4b20405ffb7debffe73bb7431c3e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_012A.cpp",
+      "bytes": 13872,
+      "sha256": "ad73bf0ef8465980cfbba0d01e91a6aab5c0d2d72d82c8a479ed85ee05249d67"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_012B.cpp",
+      "bytes": 88332,
+      "sha256": "4cdd4d534ca42d8abab861de650b7dac4840831fe08e0a57dd52d270ba31414d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_012C.cpp",
+      "bytes": 132945,
+      "sha256": "33e311450214d2a543e18884f909a705e325d8c7ffb09e14eaa893b52d3424b5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_012D.cpp",
+      "bytes": 34387,
+      "sha256": "3de8a6ab734a938daf3753e0c306e88b3225c8a1a1fe76e4c4a7d06b0b1ff8fe"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_012E.cpp",
+      "bytes": 22207,
+      "sha256": "223a2c28cff964550de6a2310b262ec64db772a0440d6fdc3e49386ffba98d20"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_012F.cpp",
+      "bytes": 74422,
+      "sha256": "40adb233b54351bd6f3479431fc2f8673eb986562d7e155908b6d2979d259a21"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0130.cpp",
+      "bytes": 26585,
+      "sha256": "a67cd27004ac5cf03475f69b2e1d7ffc48ee5477b42aef868b8f8e33ab758f9f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0132.cpp",
+      "bytes": 35995,
+      "sha256": "65b3b5c725ccbed6b62917275dfa03360e1c92d33cc944293cbe83009e290142"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0136.cpp",
+      "bytes": 13947,
+      "sha256": "9e6925cfe1b898d1b3b6c2ddb63426df506bf7da90f2c43d0471c0cab0c8d0c2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0138.cpp",
+      "bytes": 17951,
+      "sha256": "b062adbc74b9d739794857d61b84760d5afd0722755834c8f752485a323e3320"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0139.cpp",
+      "bytes": 24889,
+      "sha256": "563b17d5ed3b00be376be409521b429db8b3c5b92fc9cd9a6e26dc2053f3620d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_013A.cpp",
+      "bytes": 34166,
+      "sha256": "a670455cc88db9439f1e430f02f6c12916683c149d3dc7476d7fa0c1b34dd12f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_013B.cpp",
+      "bytes": 30866,
+      "sha256": "37e085886439ab7882e91a52a58240f95b5a6009d0f1c61b84b5214acb7d8acb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_013C.cpp",
+      "bytes": 37020,
+      "sha256": "4d77c8f93e1eddf8433d91b16d67b6c87f9f6c5ba661bc4fde3f2b2ce49984ae"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_013D.cpp",
+      "bytes": 20333,
+      "sha256": "714d6522884119572a5d24dbadb781b01ba4fef68acd070010e34179615c7582"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_013E.cpp",
+      "bytes": 22216,
+      "sha256": "bd5114222917921454d5b3176b9b37a280c1e47f7c9a5f9e792b3941e29c4027"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_013F.cpp",
+      "bytes": 48244,
+      "sha256": "1144f8c7382b89037cbddfc4b56ece08a9eff9a77e8dbce77c9c64139c1ffe62"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0140.cpp",
+      "bytes": 48061,
+      "sha256": "2352db7436b43fb01dbc22e7901bc69eccecaa9ae91aec8a46d0f057a830f9d2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0141.cpp",
+      "bytes": 71230,
+      "sha256": "a4397632ee549f6c5348dec4d0070a3ca0dc35a422a695e2fe525d13a07d140f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0142.cpp",
+      "bytes": 78162,
+      "sha256": "e35fe01110e0a7c15f485cf41b5961c7bb9eee3e53b3397118918f389af209d3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0143.cpp",
+      "bytes": 60040,
+      "sha256": "3433a4ce6194a91f95f0700f1766838db129f122528c4430232d0cb8305797c4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0144.cpp",
+      "bytes": 55517,
+      "sha256": "6472eae44eec980154fc547e10aebe076415a808ebc25f82d5596c795cf22546"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0145.cpp",
+      "bytes": 51870,
+      "sha256": "429abf06b9598ffcf05209501d1b8b7df74acbebef790c759bb0076331398005"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0146.cpp",
+      "bytes": 33593,
+      "sha256": "4af04d3937b845965898782a6a203c8699bd3134b22c85a3d342349893c091b6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0147.cpp",
+      "bytes": 16872,
+      "sha256": "84ac7492b8d8cf550552520219ab139e46b3307b767d459da50e5a03875daccc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0148.cpp",
+      "bytes": 17841,
+      "sha256": "9e4d520b254ecd1253e29a72cad39f1d38fbc1babbf05321ba4bfd174cd79a60"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_014A.cpp",
+      "bytes": 24953,
+      "sha256": "85de9dc5fd243ccaf0b3ffb1f15309c70094c35f1a6f788a7dcf0670b394c19c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_014B.cpp",
+      "bytes": 29354,
+      "sha256": "96614d0ea882f8459ed914a4971b1579045fe5762ada24a25f1ec6d6f27e0e78"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_014C.cpp",
+      "bytes": 18859,
+      "sha256": "c3a69c3617bf7828796fd2a0e172173b7e2dd10280c4775ee1a7f249598a6dac"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_014D.cpp",
+      "bytes": 27801,
+      "sha256": "915b0b8fae49473018fd380123708762f0f17bfd2cd74838ae12b9772153bd98"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_014F.cpp",
+      "bytes": 20824,
+      "sha256": "58fd2ec212841771af6e3d55de329a468eba8d36c36b4cdd4e341957a48c43b2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0150.cpp",
+      "bytes": 17265,
+      "sha256": "0f31779e871f22b6c388e48aa40c118c1e832f5883cfadd9fc5b8c17a0d89bb2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0151.cpp",
+      "bytes": 31335,
+      "sha256": "9c9223d7b68b68bf42ba059ae394e614c30fb66e3493fac7af8d863a3f863487"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\unit_0152.cpp",
+      "bytes": 140966,
+      "sha256": "5ad64052623fcb37c40019e3eb82c6be0060ebc87c36c0a60867d20d83296ab8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_GAMER_unit_0000.cpp",
+      "bytes": 13595,
+      "sha256": "a8c8a15a22a6d51839fc02c625de2032bebd665c53c208a0f96f440455b427a6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0000.cpp",
+      "bytes": 455878,
+      "sha256": "325d3bf08a431b52564796fbd19bae4a4e38becb69ebcc92d2f81621906ac236"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0001.cpp",
+      "bytes": 519589,
+      "sha256": "68e786c18bf93d4838d250a8173cbd5cc5a2f0200e4a4d5d9767e09e121385be"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0002.cpp",
+      "bytes": 558230,
+      "sha256": "6306be64a531e2cf5a5471cec22fecbc29009991f65870e30da7aec1e426a821"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0003.cpp",
+      "bytes": 540616,
+      "sha256": "91e4b5dfae07226361a6e4ec4f9d3eb78dae945d6427bc05fa908543072cbe81"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0004.cpp",
+      "bytes": 577569,
+      "sha256": "6fbb0c8d12b956b98e35ff2fbd61d3026fc357125fbc61ae778aeba1b8db67a6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0005.cpp",
+      "bytes": 563978,
+      "sha256": "78dc1f0b35bfe288c909261c2cbeaee44ebf344748d848478949b90bd256f8ff"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0006.cpp",
+      "bytes": 568004,
+      "sha256": "34f1fd83249269ccb4bd3a5d03b356c5921d28b0dd6477ffc059e214a05ee776"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0007.cpp",
+      "bytes": 539901,
+      "sha256": "b7335f2d9b56e3b427870eebaac91f22399c418cf8d5775a783b5cd9f702f2b2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0008.cpp",
+      "bytes": 490874,
+      "sha256": "ab6a33c3e8c65f090e9c9b3bac42c9c34f4c1b5ec69310f2086d59058edb87b3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0009.cpp",
+      "bytes": 502868,
+      "sha256": "730f6abde2dcc001b9590d08da90fb2f1b926f2e6e1c40624604978d46c63ced"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_000A.cpp",
+      "bytes": 507395,
+      "sha256": "73c8d26386c98a5760a5da867ff7f7d0ffe0729ab38ec75be8cae7f72f0af57c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_000B.cpp",
+      "bytes": 508192,
+      "sha256": "43769e75100729c40d7854d8673045c2ff8ce8c591b3addbaffecc16192d8ee7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_000C.cpp",
+      "bytes": 534288,
+      "sha256": "ff5a0d325c68638e11c3ec98a2e9b9600fdcb33a04c47065e0c6c9bf057da0ad"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_000D.cpp",
+      "bytes": 565112,
+      "sha256": "d18a4d983bfe4f625bc7425d2d7042c403d04343a6316dbed44492c77bb9adbb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_000E.cpp",
+      "bytes": 564804,
+      "sha256": "296e4e2e8b29fe1b3a41c3deee7d258e24b17283692a8ebe062785b76a591a74"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_000F.cpp",
+      "bytes": 548629,
+      "sha256": "0ae0dbe3acbe5aed038b94a52d90d7c4a735a568e2f348d079e7e16b8febd421"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0010.cpp",
+      "bytes": 556819,
+      "sha256": "e690f3c297333560b097accd1af928534047d16dc80609a90850f00e5a5fb20f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0011.cpp",
+      "bytes": 541017,
+      "sha256": "6466c622c4bd51ef06eecc277f5d355b48e51ec1f32ccc18dde4ef5bce1b4747"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0012.cpp",
+      "bytes": 546826,
+      "sha256": "a4eab1e27bf83a65bb9a13ad21c675c493f9a5873bd93254091164a3723d7ef7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0013.cpp",
+      "bytes": 544993,
+      "sha256": "5e68b6a9bc99ed1a1fd175a3955004efa15995dc5dbce3aaf0db9d867582ae72"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0014.cpp",
+      "bytes": 537101,
+      "sha256": "fb1c0cbb8ca10e7fb877b71fd3e66e3e45d90d63623adb14c461a5410e14cd00"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0015.cpp",
+      "bytes": 335181,
+      "sha256": "d736ad4777492aaa53f5ab5943dbe07752571cc0cee212239f3fa0a2e7cac07e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0016.cpp",
+      "bytes": 106452,
+      "sha256": "c7b9c7129dbcc48a8eed89f7210945e56e6c986c44328e72d107627b9868d270"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0017.cpp",
+      "bytes": 285372,
+      "sha256": "74d364bc736a80030589ab1c6f104142b579c82ff11ee8de605526a4774bfd9b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0018.cpp",
+      "bytes": 275603,
+      "sha256": "3239223be2059c263dda0805738fe3eb47de0c452576daaa0e115335e667b745"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0019.cpp",
+      "bytes": 32438,
+      "sha256": "3e1f21cffeaa3d19badb317168590df579355fdad88e486c26c9a17b5cc4f253"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_001A.cpp",
+      "bytes": 118665,
+      "sha256": "cea17f731f5cdc9d059c5c2cb3ab2181b73c6f1a0565745218244cd6f2892415"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_001B.cpp",
+      "bytes": 64743,
+      "sha256": "c72d3bfae7a8e52c6d53504ca2ead84ea0b43cadbb62c378471d088365311c93"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_001C.cpp",
+      "bytes": 286201,
+      "sha256": "128c5fb9715fad8d8f00a02958d1914555b7aec140f9dca74f1131cf13dc84ad"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_001D.cpp",
+      "bytes": 200579,
+      "sha256": "452360aaeb3ee7e42d4adf579cdd0a9c124532118e6c61f7a5287271e45e235d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_001E.cpp",
+      "bytes": 31425,
+      "sha256": "f45ac97ca1c3650bbdec84cb4fc7bb435f4b51b210ed02ab172e77612382e5b1"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_001F.cpp",
+      "bytes": 14125,
+      "sha256": "07d0ba828b2e8ea3ad1d9991c71aa4c56a6b9d4c5022c5eadedd6d638aeda5e4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0020.cpp",
+      "bytes": 16006,
+      "sha256": "de73bfaf3b6c6f327a93579f96904275cc67d98706a054c38821316e1b108661"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_MOVIER_unit_0021.cpp",
+      "bytes": 20768,
+      "sha256": "3b75c5030063c9799b788aa6f326c0d0a4e900c18b29c7bca258a58b5afb4c86"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_526A97B1_unit_0000.cpp",
+      "bytes": 244964,
+      "sha256": "27e0b1bb092a34f1ed43ea6bff1590d5ad790f9e7b9a88f65371c419255f7633"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0000.cpp",
+      "bytes": 447672,
+      "sha256": "dfdaf7ef2e3edffd156422d959442f2e21a767a1d07ae86cf856c3bb77fe9465"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0001.cpp",
+      "bytes": 495454,
+      "sha256": "30d1e090de6ad904dd5430ee7e62a1dd8329c160a025532311f4a6cf99185ee0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0002.cpp",
+      "bytes": 482913,
+      "sha256": "16d460d1b084fcd3a333c0f55ad86ee4cd9b9127dc1c87eb6aab40ab8d077a38"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0003.cpp",
+      "bytes": 494280,
+      "sha256": "2352a19c4f6f41d924883b13e4e33ef28b0cb2ff0233ca0cc18e848898fae055"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0004.cpp",
+      "bytes": 508332,
+      "sha256": "c13e38779dcc595ca6203772ed43d153e24fc9805db4930fd6f026fa8d7c0c2e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0005.cpp",
+      "bytes": 538982,
+      "sha256": "7a921608d58cad48941888cf2faf5eac8dd1b2d96ba01ff3df7be1495618b63e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0006.cpp",
+      "bytes": 541490,
+      "sha256": "303e72b47eab8d987c65f5794e36a8ce83217b801ccf44167eb2f02e7dd2a2e7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0007.cpp",
+      "bytes": 488433,
+      "sha256": "28853fd52cd1838bf77a000eadf4ef7aa63a88266dfdf2702e59585cfdd369ef"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0008.cpp",
+      "bytes": 312361,
+      "sha256": "022887a4518425a64e45e13703691bf006b6856117bce543ee196d42cd856b72"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_0009.cpp",
+      "bytes": 473412,
+      "sha256": "9910ddb1b5987ca730c31c20122abb7197f3699ff6bd1e61777a6a258875617d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_000A.cpp",
+      "bytes": 507604,
+      "sha256": "4666c60f2694ccfd89bb95f7db851f0946df51393f5ba59be425fb0e4d6f39a6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_000B.cpp",
+      "bytes": 443194,
+      "sha256": "40dc0533443ff30bf61e2dca85a505fd2208dfcba2795d6252e7e3a4eda11108"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_000C.cpp",
+      "bytes": 498110,
+      "sha256": "4f1b1b4a1e9d1d35a5c0c81afb4835c28a1791cdd24f84b02d68ee5deabf583c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_000D.cpp",
+      "bytes": 466817,
+      "sha256": "dede2dd8715345417b46a7fc23c49c038d330126df8cf6b0efcca63405ecc9d6"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_000E.cpp",
+      "bytes": 415722,
+      "sha256": "466a76a15873c94ffbaa9d84ddb7364eb38271ec87db6d4ca2d246e7c3836d20"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C4000_658F322A_unit_000F.cpp",
+      "bytes": 350516,
+      "sha256": "7ea4c6ef096da93cec3f174a7953414142387a7248887ba06ff7f8d19a3f1f44"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0000.cpp",
+      "bytes": 487047,
+      "sha256": "647ee700c314bde3bd10fa153327c32b0eef0b74402f05dbaa9fd14588194355"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0001.cpp",
+      "bytes": 479339,
+      "sha256": "919596c8d16cc5bb98c1a1e7e99cb9fc875460a043434fc19c7dfe9d5034e3ce"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0002.cpp",
+      "bytes": 503388,
+      "sha256": "bbdaa82e4d90d8b61438c5cd93ad2acfcce4dec71cf2bba8f4ad08223e910830"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0003.cpp",
+      "bytes": 490277,
+      "sha256": "7be7aa735ed6568530500d9b8fd783b92929bfa241ac567355c1c8c7e2fcec00"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0004.cpp",
+      "bytes": 541683,
+      "sha256": "d7f09ec9adad1e3ddf2912e9fa00b129332f94c66198ced6018a8f1adf3f83e4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0005.cpp",
+      "bytes": 519894,
+      "sha256": "499c0de5e7363a6300efaa049991ecf6c34650c8b35416cfc32202ef7259bf9d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0006.cpp",
+      "bytes": 480039,
+      "sha256": "b700653267c620e44418f9244359ed8b0d63f008a1a79dc6d211f213c5f8146a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0007.cpp",
+      "bytes": 312361,
+      "sha256": "bf311b8d939ae471d255a90719a8116c935bdab310df50e221b85931138cd99b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0008.cpp",
+      "bytes": 467311,
+      "sha256": "a7b5deaba1520c8216e6995344c0f183d02ad7943e8d37b73f8665d3432bd479"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_0009.cpp",
+      "bytes": 154964,
+      "sha256": "198472c8ca3ce2ead4f334fdbb18741289a8580443264e4409add06fad8deccd"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_000A.cpp",
+      "bytes": 447802,
+      "sha256": "477a8b70657ae07e556d3569685085a0de30f8e336482c9d5927ec12b3c9b6f7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_000B.cpp",
+      "bytes": 498189,
+      "sha256": "419ddbfa4033c402182c011fae6c89a18808bea39b14893920042a2200fbea8e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_000C.cpp",
+      "bytes": 544980,
+      "sha256": "fb3de689991178bb80d3e407a71678bb924ae81f51c4916ed30b28e69e16bbca"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_000D.cpp",
+      "bytes": 430422,
+      "sha256": "85c8c66e88bb7a559b00dd3ea040ded18f22cebf06b8ff1d05ad86202a035351"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_000E.cpp",
+      "bytes": 465223,
+      "sha256": "443052111a4e830efccc6e8c89429fab101dcc6110d1590bca1717ddd099a280"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007C8000_B476BC35_unit_000F.cpp",
+      "bytes": 529427,
+      "sha256": "f3782488dfe04b3a81ad48ea8eed6d838b525b540524c39c682b7e94dedcba7b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0000.cpp",
+      "bytes": 472216,
+      "sha256": "c62d3b731ae5ff48cbd1e5a1ac58d347ca01408a0550990a0c1189e271050f4b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0001.cpp",
+      "bytes": 498823,
+      "sha256": "cc76153c2bf429d9103f2a0f6b7e32dd5f63905043b45c5bf740a603f247f8e8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0002.cpp",
+      "bytes": 484638,
+      "sha256": "ff22865db16fa78dcdba7ea5785e75d0bed28ee01bcc1fcd612d401c7f35c403"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0003.cpp",
+      "bytes": 541683,
+      "sha256": "5e10ef36c0940b0dd8103780ca9fd0ea820559250857d11299f55223779f4a33"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0004.cpp",
+      "bytes": 519894,
+      "sha256": "873bbf1732b5ef54a530f2157227de8a08a275ff038201e3188f806b4eebd428"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0005.cpp",
+      "bytes": 479659,
+      "sha256": "128ac3db100b1a32fede84e15d98458332ae591248df513956a0fc816a9ab6bb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0006.cpp",
+      "bytes": 312361,
+      "sha256": "ed78fbbbee1b144ffc30f44c2335b1205c22a22440670a01a2375d8844d0420e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0007.cpp",
+      "bytes": 467311,
+      "sha256": "aa34d770e32303e74d71b6b657fcce5630b58771599511eac1ea677cc3d49bb8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0008.cpp",
+      "bytes": 154964,
+      "sha256": "591290b1a7c5a8141b1e350f9775a449dddbe720c4fd7379fea731c5ca562251"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_0009.cpp",
+      "bytes": 447802,
+      "sha256": "f8b4238b5108b3fd9f931cefa13378ded80fac2782c76b1cd649105e6ad5ba6e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_000A.cpp",
+      "bytes": 498267,
+      "sha256": "739fd87f9de4ad6ce4493a7d75a81b7b29ee5ea3cf0af7b2f340f4af44d19d32"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_000B.cpp",
+      "bytes": 545059,
+      "sha256": "01f39de2c51ab85bf08bce3f99bfa52228314295cd9ec9344412c3d808c3a0f2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_000C.cpp",
+      "bytes": 430500,
+      "sha256": "1228d759f322392e435b1d78ae21c202f25e3ae43a1955e04c674b6aa26c7de4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_000D.cpp",
+      "bytes": 465223,
+      "sha256": "75637b1193069c7fd7f47b58ae90f85b25be66650fe28c052148182ba3807ebc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_000E.cpp",
+      "bytes": 535242,
+      "sha256": "99c950aa75d9130c911e2b30a145d66f09e6dc173fc5d67f47aff562616ba102"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_007CC000_3D648FAA_unit_000F.cpp",
+      "bytes": 57475,
+      "sha256": "736d62e0ba5e120dafbb81b4767b8783864f757aac75244a5724ae64b19c8ccf"
+    }
+  ],
+  "retained_AOT_table": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\table.cpp",
+    "bytes": 6960563,
+    "sha256": "5388aaa642c4ac7b5a66e561828b06470a902646d7c496181ccf6a385be58268"
+  },
+  "retained_VU_table": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\vu1\\vu1_table.cpp",
+    "bytes": 56379,
+    "sha256": "11d07042258a2359ffaa7e5d0b656dd53ce156b6276c9dbdf5919ce99fc543c1"
+  },
+  "current_generated_outputs": [
+    {
+      "kind": "native_typed_recomp",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\\native_typed_retail.cpp",
+        "bytes": 675,
+        "sha256": "f7367fecc2abcf017da90b9d4e910ef46e2586d115f3e5d63f274d58ef9a76cb"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\\native_typed_retail.cpp",
+        "bytes": 675,
+        "sha256": "f7367fecc2abcf017da90b9d4e910ef46e2586d115f3e5d63f274d58ef9a76cb"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "native_typed_recomp",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\\native_typed_retail.hpp",
+        "bytes": 483,
+        "sha256": "306d55da06421aac2e25a2cabf1412a542420e8464c5347d0faddbfe735519a6"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\\native_typed_retail.hpp",
+        "bytes": 483,
+        "sha256": "306d55da06421aac2e25a2cabf1412a542420e8464c5347d0faddbfe735519a6"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "overlay_transform",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.cpp",
+        "bytes": 482,
+        "sha256": "f110e08d59d2114cad73c38dcca5bbe8c3cd06162a5f38b8dd9dc79d6858105f"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.cpp",
+        "bytes": 482,
+        "sha256": "f110e08d59d2114cad73c38dcca5bbe8c3cd06162a5f38b8dd9dc79d6858105f"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "overlay_transform",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.hpp",
+        "bytes": 271,
+        "sha256": "1c13cd65775959152e625e6c06b0a70004df1d508ac08c0b239306c5b92ffec0"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.hpp",
+        "bytes": 271,
+        "sha256": "1c13cd65775959152e625e6c06b0a70004df1d508ac08c0b239306c5b92ffec0"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "overlay_transform",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-overlay-initializers\\transform_proof.json",
+        "bytes": 9685,
+        "sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\native-overlay-initializers\\transform_proof.json",
+        "bytes": 9685,
+        "sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "index_transform",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-index-selection\\index_transform_proof.json",
+        "bytes": 5435,
+        "sha256": "2cc74e7f2054b5357a1ae807438c66462f173760bc0f7aebb99e03492c279aa2"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\native-index-selection\\index_transform_proof.json",
+        "bytes": 5435,
+        "sha256": "2cc74e7f2054b5357a1ae807438c66462f173760bc0f7aebb99e03492c279aa2"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "index_transform",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-index-selection\\native_index_selection.cpp",
+        "bytes": 284,
+        "sha256": "60319cffdcefe16c154c28e45937c60ee39253864029a43351864c808d8819d6"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\native-index-selection\\native_index_selection.cpp",
+        "bytes": 284,
+        "sha256": "60319cffdcefe16c154c28e45937c60ee39253864029a43351864c808d8819d6"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "index_transform",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-index-selection\\native_index_selection.hpp",
+        "bytes": 187,
+        "sha256": "19c9d6d70eaf7c90dbfbdb44ac078ad54419aa68c175df026125756b1f65c0f8"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\native-index-selection\\native_index_selection.hpp",
+        "bytes": 187,
+        "sha256": "19c9d6d70eaf7c90dbfbdb44ac078ad54419aa68c175df026125756b1f65c0f8"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0000.cpp",
+        "bytes": 705924,
+        "sha256": "c54a8bf4f2b2456b9574b7152a9be990e58cf26ffe170a34df3d58e2fc6c8292"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0000.cpp",
+        "bytes": 705924,
+        "sha256": "c54a8bf4f2b2456b9574b7152a9be990e58cf26ffe170a34df3d58e2fc6c8292"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0008.cpp",
+        "bytes": 753354,
+        "sha256": "5d69d9c54ccfd0cdd849736b1f8f6d3cc380c564fbb17cf9d211253ec912d705"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0008.cpp",
+        "bytes": 753354,
+        "sha256": "5d69d9c54ccfd0cdd849736b1f8f6d3cc380c564fbb17cf9d211253ec912d705"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_000B.cpp",
+        "bytes": 699487,
+        "sha256": "8bf3fb10310ee98c3450a986b6a7bd6cab3c4759bba1416c0aa725fb11c74c00"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_000B.cpp",
+        "bytes": 699487,
+        "sha256": "8bf3fb10310ee98c3450a986b6a7bd6cab3c4759bba1416c0aa725fb11c74c00"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_000C.cpp",
+        "bytes": 719069,
+        "sha256": "bbcfb1e83ea70087cc28b3987eaf2bade21f3a0f21874e049fd9a514f69e2e67"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_000C.cpp",
+        "bytes": 719069,
+        "sha256": "bbcfb1e83ea70087cc28b3987eaf2bade21f3a0f21874e049fd9a514f69e2e67"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0016.cpp",
+        "bytes": 687658,
+        "sha256": "62478a5cfb6e32c495a4908e43ddb9dce5790b21a6638a72783e319e4457871a"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0016.cpp",
+        "bytes": 687658,
+        "sha256": "62478a5cfb6e32c495a4908e43ddb9dce5790b21a6638a72783e319e4457871a"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_001C.cpp",
+        "bytes": 709487,
+        "sha256": "886127a2159fd030f042236140f20d14e6af83060edf3f08a7695a3d010bd619"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_001C.cpp",
+        "bytes": 709487,
+        "sha256": "886127a2159fd030f042236140f20d14e6af83060edf3f08a7695a3d010bd619"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0023.cpp",
+        "bytes": 731057,
+        "sha256": "b6b16fefc5a05620ae49c14417a50354b638b891fdcee088e6ee4a0df138d31b"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0023.cpp",
+        "bytes": 731057,
+        "sha256": "b6b16fefc5a05620ae49c14417a50354b638b891fdcee088e6ee4a0df138d31b"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0025.cpp",
+        "bytes": 703106,
+        "sha256": "277a46d0e77f60912d4679f465d68d204a4e45597f5f19b1a3c4b522c4d2f15c"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0025.cpp",
+        "bytes": 703106,
+        "sha256": "277a46d0e77f60912d4679f465d68d204a4e45597f5f19b1a3c4b522c4d2f15c"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0027.cpp",
+        "bytes": 699096,
+        "sha256": "885285ef83e1900871354523e862926685a0f4878ad96920e52d5f0aa9d7e25c"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0027.cpp",
+        "bytes": 699096,
+        "sha256": "885285ef83e1900871354523e862926685a0f4878ad96920e52d5f0aa9d7e25c"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0028.cpp",
+        "bytes": 707021,
+        "sha256": "f28515a12e8c6825d8ae471ffeea30b459c090780422b77173ccb61bd8d89b34"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0028.cpp",
+        "bytes": 707021,
+        "sha256": "f28515a12e8c6825d8ae471ffeea30b459c090780422b77173ccb61bd8d89b34"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0029.cpp",
+        "bytes": 706408,
+        "sha256": "97daa9a8b6c3262d66314b42a9998e552c4a7802dbed06142681ac1df8bebc51"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0029.cpp",
+        "bytes": 706408,
+        "sha256": "97daa9a8b6c3262d66314b42a9998e552c4a7802dbed06142681ac1df8bebc51"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_002A.cpp",
+        "bytes": 701058,
+        "sha256": "12340dc04903f2a43805a56209aa36eb05ab597e3497bb61d3253d2144aaff03"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_002A.cpp",
+        "bytes": 701058,
+        "sha256": "12340dc04903f2a43805a56209aa36eb05ab597e3497bb61d3253d2144aaff03"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0031.cpp",
+        "bytes": 712578,
+        "sha256": "f1aa019443ef55fe4364ea779a8ccb0b3c0dbaffc6d6985d1f56355ed6b46eb4"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0031.cpp",
+        "bytes": 712578,
+        "sha256": "f1aa019443ef55fe4364ea779a8ccb0b3c0dbaffc6d6985d1f56355ed6b46eb4"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0033.cpp",
+        "bytes": 723011,
+        "sha256": "c0e906a5a625899519499cf981b0612ed67cc3012128f3c07aa04b24012917c6"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0033.cpp",
+        "bytes": 723011,
+        "sha256": "c0e906a5a625899519499cf981b0612ed67cc3012128f3c07aa04b24012917c6"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0078.cpp",
+        "bytes": 694498,
+        "sha256": "5cb70832728a0c33213d4a5219aeff517ed17e27c269d59c01e6bbb14a4f882d"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_0078.cpp",
+        "bytes": 694498,
+        "sha256": "5cb70832728a0c33213d4a5219aeff517ed17e27c269d59c01e6bbb14a4f882d"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_008D.cpp",
+        "bytes": 736149,
+        "sha256": "4b588482c48f0441b481f426e5ef3777f12502a53861a624255a964f26054220"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\reference_unit_008D.cpp",
+        "bytes": 736149,
+        "sha256": "4b588482c48f0441b481f426e5ef3777f12502a53861a624255a964f26054220"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\stack_reference_proof.json",
+        "bytes": 63820,
+        "sha256": "20b74ff53c09ceeb26d345752750b78d7814ad17c3cb64d7e27bc86ef14ee378"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\stack_reference_proof.json",
+        "bytes": 63820,
+        "sha256": "20b74ff53c09ceeb26d345752750b78d7814ad17c3cb64d7e27bc86ef14ee378"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\stack_reference_slices.cpp",
+        "bytes": 56035,
+        "sha256": "5fb064a8bc7de2a5d23859d4f7e5cb4d3970f523eddb5aa94ef2b3844b2d2937"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\stack_reference_slices.cpp",
+        "bytes": 56035,
+        "sha256": "5fb064a8bc7de2a5d23859d4f7e5cb4d3970f523eddb5aa94ef2b3844b2d2937"
+      },
+      "byte_identical_to_old_Q": true
+    },
+    {
+      "kind": "stack_reference",
+      "current": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\stack_reference_slices.hpp",
+        "bytes": 3050,
+        "sha256": "1474bf8c2bd4affc002ad6998e89380ae127133c7d451b56c7ffd2f0f95705c9"
+      },
+      "old_Q": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\build\\generated-stack-reference\\stack_reference_slices.hpp",
+        "bytes": 3050,
+        "sha256": "1474bf8c2bd4affc002ad6998e89380ae127133c7d451b56c7ffd2f0f95705c9"
+      },
+      "byte_identical_to_old_Q": true
+    }
+  ],
+  "old_Q_build_comparison": "Existing frozen Q/build direct counterpart by identical relative path only; no path guessing, regeneration or replacement.",
+  "counts": {
+    "retained_AOT_units": 395,
+    "generated_outputs": 27,
+    "old_Q_counterparts": 27,
+    "old_Q_byte_identical": 27
+  }
+}

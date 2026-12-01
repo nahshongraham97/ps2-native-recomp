@@ -1,0 +1,49 @@
+{
+  "schema": "mkar.prototype-fresh-readonly-verification.v1",
+  "status": "PASS_CURRENT_UNCHANGED_VERIFIER_TWO_TRANSFORMS",
+  "counts": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "verified_functions": [
+    {
+      "module": "GAMER.ovl",
+      "address": "007c4980",
+      "native_name": "initialize_gamer"
+    },
+    {
+      "module": "MOVIER.ovl",
+      "address": "0084a100",
+      "native_name": "initialize_movier"
+    }
+  ],
+  "inventory": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\aot_coverage_inventory.json",
+    "bytes": 690511,
+    "sha256": "ac8ec2ba9814f06ac1a6c161d53d90bfcae0c94d598c419979934536f0962e7c"
+  },
+  "fork_inventory": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\aot_coverage_inventory.json",
+    "bytes": 690511,
+    "sha256": "ac8ec2ba9814f06ac1a6c161d53d90bfcae0c94d598c419979934536f0962e7c"
+  },
+  "receipt": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\prototype-refresh01\\VERIFICATION02.json",
+    "bytes": 147668,
+    "sha256": "d271731e3a5dcf63a5a3c388ed45e6ed89291b4a36f6c439528e7c21c3702769"
+  },
+  "updater": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\ledger-measurement-before01\\UPDATE_RESULT.json",
+    "bytes": 2236,
+    "sha256": "4f44cb59a00913415d037d8eff450e937cbfde115a10329910c8a8b4473ee3c9"
+  },
+  "prior_manifest_keys": 1085,
+  "fresh_manifest_keys": 1180,
+  "oldkeys_retained": true,
+  "semantic_delta": "measurement ONLY",
+  "canonical_writes_by_recheck": 0,
+  "builds": 0,
+  "generations": 0,
+  "source_scope": "Existingtwo prototypes; no new admission/credit."
+}

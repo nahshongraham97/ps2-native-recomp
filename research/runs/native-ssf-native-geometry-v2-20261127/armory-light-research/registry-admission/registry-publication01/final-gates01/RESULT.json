@@ -1,0 +1,206 @@
+{
+  "schema": "mkar.registry-bug.final-gate.v1",
+  "status": "PASS_REGISTRY_ONLY_PUBLICATION_GATES",
+  "receipts": {
+    "before": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-before-fix01\\RESULT.json",
+      "bytes": 8390,
+      "sha256": "275511e8f2aa3554e20c4021073742c9ef79cd6c8e03e8a513a572f0849abb91"
+    },
+    "after": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-after-fix01\\RESULT.json",
+      "bytes": 10594,
+      "sha256": "6061032dd531b24a8ff40c4274c609f640bbce925d4d456eba264b98e0eb1b90"
+    },
+    "falsifier": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\falsification01\\RESULT.json",
+      "bytes": 1004354,
+      "sha256": "b78baaf3553d1fa93a572809a98604deb76ad642cfa74355c71cd8ed51016ddd"
+    },
+    "source_review": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\source-review01\\REVIEW01.json",
+      "bytes": 7316,
+      "sha256": "b687ef19bd25194cbc372f892794404caf603ed3899038d8e0e4bf4849ca3638"
+    },
+    "independent_review": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\independent-review01\\RESULT01.json",
+      "bytes": 24197,
+      "sha256": "04ab2f26490309fda4405dd691a640ad8f4bf8388c108a3bd5097110172bb6e6"
+    },
+    "build_epochs": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\independent-review01\\BUILD_EPOCH_COMPARISON02.json",
+      "bytes": 10460,
+      "sha256": "962271e2fbca89feedc2fa0664d50f2c4936444d5da847606acca469eba49282"
+    },
+    "configure": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\configure-01\\RESULT.json",
+      "bytes": 3531,
+      "sha256": "f7a83af565bd04528491a54dada4d8144734264a3927a6a0e114990a89faaefd"
+    },
+    "focused": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\RESULT.json",
+      "bytes": 10054,
+      "sha256": "5b3220e8433799ecbb37fb0436e66e750b7582d181f925d7e133a335693cb321"
+    },
+    "baseline": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\RESULT.json",
+      "bytes": 93267,
+      "sha256": "6a37aa317c68f3a64a12d017550b1ba5ce4453710a96f1391779139c623428a0"
+    },
+    "all": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\RESULT.json",
+      "bytes": 68712,
+      "sha256": "9d84a76e366a7748bd468eb999e0bc700f9df953f710479a05b7c022ff074cfa"
+    },
+    "coordinator_delivery": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\BUILD_AND_TEST_DELIVERY02.json",
+      "bytes": 5531,
+      "sha256": "8debe43682ce728b2bf6fb9adfbd9a84f34680e57206d3e34ef59d8e9fa419b1"
+    },
+    "headless": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\headless-02\\RESULT.json",
+      "bytes": 1499,
+      "sha256": "23779bf186b5dfbeda00659fe24385d72f32005f2556a4ba94d3557fd7bd2785"
+    },
+    "negative": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\negative-01\\RESULT.json",
+      "bytes": 1507,
+      "sha256": "153745a187725721bfb4226717de8c69d3dd9ee53ac877eb2a750e754b02d89d"
+    },
+    "validation": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\validation-02\\RESULT.json",
+      "bytes": 16274,
+      "sha256": "a6c8d6cfe2c4d8c5f671ab5d68f988fdb5abcc76b6652e1af6e3b93db6a26cf2"
+    },
+    "followups": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\RESULT.json",
+      "bytes": 7548,
+      "sha256": "73bcedaffab5587bc7a9b343bedb75e13852bd81c628edaa0e6d617a7f719ac3"
+    },
+    "generation_correction": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\GENERATION_CORRECTION_DELIVERY.json",
+      "bytes": 4163,
+      "sha256": "2d88b9196fe17fd02ac04101468e36fb2dd8c9c9f652b213fc778cf91b33407e"
+    },
+    "artifacts_current": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\FINAL_ARTIFACTS_AFTER03.json",
+      "bytes": 208911,
+      "sha256": "4051ac4a5ae8d9ed26358f0125b425118d60098448ccf1a6db6ae288178c91bd"
+    },
+    "protection": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\PROTECTION.json",
+      "bytes": 350,
+      "sha256": "c75cf9c6a4ba6a6d23c06bf3286a2b09ab70d49a51ea5c396bbf5e71648e0daa"
+    },
+    "prototype": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\prototype-refresh01\\VERIFICATION02.json",
+      "bytes": 147668,
+      "sha256": "d271731e3a5dcf63a5a3c388ed45e6ed89291b4a36f6c439528e7c21c3702769"
+    },
+    "prototype_update": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\ledger-measurement-before01\\UPDATE_RESULT.json",
+      "bytes": 2236,
+      "sha256": "4f44cb59a00913415d037d8eff450e937cbfde115a10329910c8a8b4473ee3c9"
+    },
+    "transformed_verifier": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\ledger-review01\\FRESH_VERIFICATION05.json",
+      "bytes": 969,
+      "sha256": "0db636eafef0dc0c2dbe33ff1c58d954a3ef7c1bb662003abb7cbe923b80a021"
+    }
+  },
+  "source_manifests": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\SOURCE_FILES_BEFORE.json",
+      "bytes": 133256,
+      "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\SOURCE_FILES_BEFORE.json",
+      "bytes": 133256,
+      "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\SOURCE_FILES_BEFORE.json",
+      "bytes": 133256,
+      "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\SOURCE_FILES_BEFORE.json",
+      "bytes": 133256,
+      "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\headless-02\\SOURCE_FILES.json",
+      "bytes": 123051,
+      "sha256": "4253fb31ae9e016f8ced725d8f68e86bfdc771e9dadd740bba408d9079373cc3"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\negative-01\\SOURCE_FILES.json",
+      "bytes": 123051,
+      "sha256": "4253fb31ae9e016f8ced725d8f68e86bfdc771e9dadd740bba408d9079373cc3"
+    }
+  ],
+  "historical_all01_failure": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\BUILD_AND_TEST_RESULT01.json",
+    "bytes": 107126,
+    "sha256": "f5ddef790fe1dc424833f37f47a1b38eb70c70f7381c800c525ec7c1049b7d20"
+  },
+  "world_wip_metadata": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\world-wip-preserved01\\RECEIPT01.json",
+    "bytes": 1157,
+    "sha256": "470ce389a201bcec7bacd38ce6e50c288b45eaba0c6bd45d03bcb3ce8e726f5e"
+  },
+  "posthoc_epochs": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\final-gates01\\POSTHOC_BUILD_EPOCHS.json",
+    "bytes": 6699,
+    "sha256": "722aefe8240f1222a4790a9748cdb2647734edc16c53d39b3997780a482ae90a"
+  },
+  "run_logs": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\headless-02\\output.log.gz",
+      "bytes": 709,
+      "sha256": "2ad5d8ee15f67574dbf5e405fd242e5447d7a697e9f06a628bc70e7cd2678a8a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\negative-01\\output.log.gz",
+      "bytes": 20,
+      "sha256": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83"
+    }
+  ],
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "protected_files": 4730,
+  "baseline_targets": 59,
+  "baseline_variants": 65,
+  "component_clients": 31,
+  "focused_build_targets": 6,
+  "focused_clients": 5,
+  "registry_checks": 244,
+  "source_plants": 2,
+  "private_positives": 1,
+  "connected_headless_frontier": "REQUIRED1CDBE0_BEFORE1861B0",
+  "game_frames": 0,
+  "movie_frames": 0,
+  "oracle_runs": 0,
+  "native_credit_delta": 0,
+  "whole_game_acceptance": "OPEN",
+  "user_skipped_entrypoints": [
+    "generate_ledgers.py",
+    "hydrate_retail_inputs.py",
+    "reproduce_aot_pipeline.py"
+  ],
+  "generation_scope": "The three user-skipped entrypoints did not run. Limited existing D native test/reference generation occurred in CMake and is disclosed separately; no blanket zero-generator claim. Audit-only flags describe the later audit itself.",
+  "scope": "Native registration reentry/lifetime bug only. World source/header/implementation drafts remain D-only; no EngineStart/GPU/gameplay claim.",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\publication-controller01\\final_gate01.py",
+    "bytes": 20054,
+    "sha256": "a0af447a36804c4148dcb5667c34aa209b1a0cf14e9be0555a85225bed80f6fd"
+  },
+  "prepublication_heads": {
+    "fork": "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f",
+    "parent": "bec6d97ad01c749bb9c4dc977b16220bdb8ef4cc"
+  }
+}

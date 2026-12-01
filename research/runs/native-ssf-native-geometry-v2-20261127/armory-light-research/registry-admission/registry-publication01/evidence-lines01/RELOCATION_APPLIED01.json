@@ -1,0 +1,177 @@
+{
+  "schema": "mkar.preserved-evidence-line-relocation.v1",
+  "status": "UNCHANGED_PUBLISHED_ANCHORS_RELOCATED_ZERO_CREDIT",
+  "published_fork": "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\relocate_preserved_evidence01.py",
+    "bytes": 7667,
+    "sha256": "e92271575bd8dcbca10830370ec99227c50d832bb815416bdf5c941abb6385e4"
+  },
+  "before": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50561,
+      "sha256": "c7a27550f26b4844e3514b4c9b073b9910167a6f8e2fc17430bd4afb2a286408"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py",
+      "bytes": 76944,
+      "sha256": "292dd0e3053d69de8060de9bac3166a3e06b0e310955794b589799c2b5bc214a"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50561,
+      "sha256": "c7a27550f26b4844e3514b4c9b073b9910167a6f8e2fc17430bd4afb2a286408"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\test_full_existence_validation.py": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\test_full_existence_validation.py",
+      "bytes": 76944,
+      "sha256": "292dd0e3053d69de8060de9bac3166a3e06b0e310955794b589799c2b5bc214a"
+    }
+  },
+  "source_files": [
+    {
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "published_commit": "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f",
+      "published_sha256": "0e69278239c2a92a35a9dac0e18ceba23c6c40ec5ae00c55ab4ef704051eb473",
+      "current_sha256": "064960926f2986a0af1d2e6ac400c1341b157506771d98dbf5ce38725044845b"
+    }
+  ],
+  "all_changed_file_anchor_joins": [
+    {
+      "group": "PS2_ledger",
+      "address": "001a3190",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 90,
+      "new_line": 90,
+      "normalized_line": "if(busy_||diagnostic_factory_active_){fail(f,RetailRendererCoreError::reentrant,\"1A3190 callback registration\");return {};}",
+      "normalized_sha256": "8124c88481d780cd174ef4012bdc14a265ea427e6a03b2d1a97d0ac10ed9917a",
+      "matching_block": {
+        "old_begin": 1,
+        "new_begin": 1,
+        "lines": 93
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001a3480",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 224,
+      "new_line": 235,
+      "normalized_line": "if(busy_||diagnostic_factory_active_||!constructed_.empty())return fail(f,RetailRendererCoreError::reentrant,\"1A3480 native construction active\");",
+      "normalized_sha256": "ca2606c12e8154eaa5e475899e4f07f9128f18fa2a85b766bed5ff3ddd52eb55",
+      "matching_block": {
+        "old_begin": 97,
+        "new_begin": 108,
+        "lines": 184
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001a66a0",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 130,
+      "new_line": 141,
+      "normalized_line": "}",
+      "normalized_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+      "matching_block": {
+        "old_begin": 97,
+        "new_begin": 108,
+        "lines": 184
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001b72b0",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 209,
+      "new_line": 220,
+      "normalized_line": "try{tail=renderer_required::register_object_extensions_1b72b0(*this,f);}",
+      "normalized_sha256": "76cce5963425e7d68237cbeb67d0b62e85c7cd4fef5ee3117e7c9f027d62f3a7",
+      "matching_block": {
+        "old_begin": 97,
+        "new_begin": 108,
+        "lines": 184
+      }
+    }
+  ],
+  "relocations": [
+    {
+      "group": "PS2_ledger",
+      "address": "001a3480",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 224,
+      "new_line": 235,
+      "normalized_line": "if(busy_||diagnostic_factory_active_||!constructed_.empty())return fail(f,RetailRendererCoreError::reentrant,\"1A3480 native construction active\");",
+      "normalized_sha256": "ca2606c12e8154eaa5e475899e4f07f9128f18fa2a85b766bed5ff3ddd52eb55",
+      "matching_block": {
+        "old_begin": 97,
+        "new_begin": 108,
+        "lines": 184
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001a66a0",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 130,
+      "new_line": 141,
+      "normalized_line": "}",
+      "normalized_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+      "matching_block": {
+        "old_begin": 97,
+        "new_begin": 108,
+        "lines": 184
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001b72b0",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 209,
+      "new_line": 220,
+      "normalized_line": "try{tail=renderer_required::register_object_extensions_1b72b0(*this,f);}",
+      "normalized_sha256": "76cce5963425e7d68237cbeb67d0b62e85c7cd4fef5ee3117e7c9f027d62f3a7",
+      "matching_block": {
+        "old_begin": 97,
+        "new_begin": 108,
+        "lines": 184
+      }
+    }
+  ],
+  "refusals": [],
+  "changed_ledger_entries": 3,
+  "reference_only": true,
+  "assertion_or_logic_changes": 0,
+  "ledger_delta": 0,
+  "current_ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "newline_policy": "Minimal existing JSON string-reference token replacements; source/test assertion text/method and validator logic unchanged.",
+  "limits": "Relocation preserves legacy references only; it adds no semantic/equivalence/admission evidence.",
+  "applied": true,
+  "after": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50561,
+      "sha256": "731e2ebf0203a4721878404733c7c52a4a719deb0242dd4e67044f1dd4afd179"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py",
+      "bytes": 76944,
+      "sha256": "292dd0e3053d69de8060de9bac3166a3e06b0e310955794b589799c2b5bc214a"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50561,
+      "sha256": "731e2ebf0203a4721878404733c7c52a4a719deb0242dd4e67044f1dd4afd179"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\test_full_existence_validation.py": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\test_full_existence_validation.py",
+      "bytes": 76944,
+      "sha256": "292dd0e3053d69de8060de9bac3166a3e06b0e310955794b589799c2b5bc214a"
+    }
+  }
+}

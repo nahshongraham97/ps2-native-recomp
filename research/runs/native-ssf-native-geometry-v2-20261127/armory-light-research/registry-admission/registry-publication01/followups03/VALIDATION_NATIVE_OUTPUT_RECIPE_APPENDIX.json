@@ -1,0 +1,31 @@
+{
+  "schema": "mkar.registry-only.validation-recipe-appendix.v1",
+  "status": "PASS_EXACT_AUTHORIZED_NATIVE_TEST_OUTPUT_RECIPES",
+  "actual_events": [
+    {
+      "log": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\validation-02\\movie-pixel-plant12\\build.stdout.log",
+      "line": 5,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "recipe_sha256": "3bf87182a4bc4b6086096a8fb6963a862d8714d4d7aebb1533acd7060aee5411",
+      "kind": "native_typed_recomp"
+    }
+  ],
+  "count": 1,
+  "build_log": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\validation-02\\movie-pixel-plant12\\build.stdout.log",
+    "bytes": 870,
+    "sha256": "790c08747e9c96380fdf05b8f7f176896193744464042b15f2e5e73c95f0a186"
+  },
+  "allowlist": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\GENERATION_SCOPE_CORRECTION01.json",
+    "bytes": 17163,
+    "sha256": "d8b46756a46a8e2f9bd4c109bd9fd6df31d32120130d2121f28380840eeb9122"
+  },
+  "input_output_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\GENERATION_INPUT_OUTPUT_PINS01.json",
+    "bytes": 147530,
+    "sha256": "3b18aa7dd0080fdcb955c6afc8424a0575e3612415ca1713381f6012dc7f5881"
+  },
+  "full_retail_EE_VU_generation": 0,
+  "three_skipped_entrypoints": 0
+}

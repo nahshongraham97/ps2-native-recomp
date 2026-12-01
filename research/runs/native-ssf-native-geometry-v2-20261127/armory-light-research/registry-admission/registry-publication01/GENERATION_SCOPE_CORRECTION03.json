@@ -1,0 +1,213 @@
+{
+  "schema": "mkar.registry-generation.scope-correction.v3",
+  "status": "FACTUAL_SCOPE_CORRECTION_LIMITED_D_OUTPUT_REGENERATION_OBSERVED",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\seal_generation_correction01.py",
+    "bytes": 9027,
+    "sha256": "2c4cb997c33f6618074bc8000675cc7d25bdbfa2053358d95dd5e362254328ec"
+  },
+  "corrected_claim": "Prior blanket no-generation/generator_runs0 description of registry publication build is FALSE. Raw prior records remain unchanged and superseded only in this scope.",
+  "accurate_scope": "Retained full395 retail AOT units/table, originalELF and VUtable remain byte-identical to inventory. Existing CMake regenerated limited native typed output, two transformed prototype outputs/selftests and test-only stack references on D. This is not hydration or full retail AOT/VU regeneration.",
+  "user_skipped_scripts": [
+    "hydrate_retail_inputs.py",
+    "reproduce_aot_pipeline.py",
+    "generate_ledgers.py"
+  ],
+  "user_skipped_script_invocations_found": 0,
+  "full_retail_AOT_or_VU_generator_invocations_found": 0,
+  "observed_generator_occurrences": [
+    {
+      "kind": "native_typed_recomp",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-01\\BUILD.stdout.log",
+        "bytes": 39331,
+        "sha256": "384d77a949168e761e63d3ca5e11414bb302bd255b7c63e59e1105a1ed5b1269"
+      },
+      "line": 3,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "recipe_sha256": "3bf87182a4bc4b6086096a8fb6963a862d8714d4d7aebb1533acd7060aee5411"
+    },
+    {
+      "kind": "native_typed_recomp",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\BUILD.stdout.log",
+        "bytes": 1240,
+        "sha256": "fd203abdbfa2fde975c6ad46a9b082002ed21cb89a96f842ba57767bb8261373"
+      },
+      "line": 3,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "recipe_sha256": "3bf87182a4bc4b6086096a8fb6963a862d8714d4d7aebb1533acd7060aee5411"
+    },
+    {
+      "kind": "native_typed_recomp",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\BUILD.stdout.log",
+        "bytes": 204715,
+        "sha256": "d00c960b93f9430b45b0d4cea3d37d2c3b6c94550709f2121f21aa33f4563cd0"
+      },
+      "line": 3,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "recipe_sha256": "3bf87182a4bc4b6086096a8fb6963a862d8714d4d7aebb1533acd7060aee5411"
+    },
+    {
+      "kind": "overlay_transform",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\BUILD.stdout.log",
+        "bytes": 204715,
+        "sha256": "d00c960b93f9430b45b0d4cea3d37d2c3b6c94550709f2121f21aa33f4563cd0"
+      },
+      "line": 7,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && \"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe\" -E make_directory D:/Codex/work/mkar-native-world-plugins-20261201/build/native-overlay-initializers && C:\\Python315\\python.exe -B \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tools/research/transform_generated_units.py\" --compiler \"C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/bin/clang++.exe\" --generated-dir \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/build/generated-aot/phase4-all\" --contract \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/recomp/overlay_initializer_contract.json\" --out-dir D:/Codex/work/mkar-native-world-plugins-20261201/build/native-overlay-initializers --self-test --replace-generated\"",
+      "recipe_sha256": "2350dff6b673fbea2b483ac5dd478d09304f9e2da10a0791146f38056bc5b65d"
+    },
+    {
+      "kind": "stack_reference",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\BUILD.stdout.log",
+        "bytes": 204715,
+        "sha256": "d00c960b93f9430b45b0d4cea3d37d2c3b6c94550709f2121f21aa33f4563cd0"
+      },
+      "line": 10,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && C:\\Python315\\python.exe -B \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tools/research/generate_stack_reference_slices.py\" --manifest \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/build/oracle-telemetry/stack-frame-analysis-current/SLICES.json\" --generated-dir \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/build/generated-aot/phase4-all\" --original-elf \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon/SLUS_214.10\" --out-dir D:/Codex/work/mkar-native-world-plugins-20261201/build/generated-stack-reference --replace-reference-output\"",
+      "recipe_sha256": "8468a5c060d3fec7672a78e5ef6dd01c9578a41842eb5f06e7662f89387871ed"
+    },
+    {
+      "kind": "index_transform",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\BUILD.stdout.log",
+        "bytes": 204715,
+        "sha256": "d00c960b93f9430b45b0d4cea3d37d2c3b6c94550709f2121f21aa33f4563cd0"
+      },
+      "line": 66,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && \"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe\" -E make_directory D:/Codex/work/mkar-native-world-plugins-20261201/build/native-index-selection && C:\\Python315\\python.exe -B \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tools/research/transform_generated_units.py\" --compiler \"C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/bin/clang++.exe\" --generated-dir \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/build/generated-aot/phase4-all\" --contract \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/recomp/index_selection_contract.json\" --out-dir D:/Codex/work/mkar-native-world-plugins-20261201/build/native-index-selection --self-test --replace-generated\"",
+      "recipe_sha256": "c9726ed568b8a181423fbf4675e34beb281a50d9aba9bc6efaab1d34c57dc181"
+    },
+    {
+      "kind": "native_typed_recomp",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\BUILD.stdout.log",
+        "bytes": 171879,
+        "sha256": "e816203e61db030953060c4a1e00aa4584c0d0fa6862c0789b6a55072dfbcffe"
+      },
+      "line": 108,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "recipe_sha256": "3bf87182a4bc4b6086096a8fb6963a862d8714d4d7aebb1533acd7060aee5411"
+    },
+    {
+      "kind": "native_typed_recomp",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups01\\headless-verbose-build.stdout.log",
+        "bytes": 745,
+        "sha256": "91cb87117aa5afb7e0bd211b7c78f81c6102f2a1e6b131adeba3a2c5ef9057e1"
+      },
+      "line": 3,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "recipe_sha256": "3bf87182a4bc4b6086096a8fb6963a862d8714d4d7aebb1533acd7060aee5411"
+    },
+    {
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\validation-02\\movie-pixel-plant12\\build.stdout.log",
+        "bytes": 870,
+        "sha256": "790c08747e9c96380fdf05b8f7f176896193744464042b15f2e5e73c95f0a186"
+      },
+      "line": 5,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "recipe_sha256": "3bf87182a4bc4b6086096a8fb6963a862d8714d4d7aebb1533acd7060aee5411",
+      "kind": "native_typed_recomp"
+    }
+  ],
+  "exact_recipe_allowlist": [
+    {
+      "kind": "native_typed_recomp",
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+      "recipe_sha256": "3bf87182a4bc4b6086096a8fb6963a862d8714d4d7aebb1533acd7060aee5411"
+    },
+    {
+      "kind": "overlay_transform",
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && \"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe\" -E make_directory D:/Codex/work/mkar-native-world-plugins-20261201/build/native-overlay-initializers && C:\\Python315\\python.exe -B \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tools/research/transform_generated_units.py\" --compiler \"C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/bin/clang++.exe\" --generated-dir \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/build/generated-aot/phase4-all\" --contract \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/recomp/overlay_initializer_contract.json\" --out-dir D:/Codex/work/mkar-native-world-plugins-20261201/build/native-overlay-initializers --self-test --replace-generated\"",
+      "recipe_sha256": "2350dff6b673fbea2b483ac5dd478d09304f9e2da10a0791146f38056bc5b65d"
+    },
+    {
+      "kind": "stack_reference",
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && C:\\Python315\\python.exe -B \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tools/research/generate_stack_reference_slices.py\" --manifest \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/build/oracle-telemetry/stack-frame-analysis-current/SLICES.json\" --generated-dir \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/build/generated-aot/phase4-all\" --original-elf \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon/SLUS_214.10\" --out-dir D:/Codex/work/mkar-native-world-plugins-20261201/build/generated-stack-reference --replace-reference-output\"",
+      "recipe_sha256": "8468a5c060d3fec7672a78e5ef6dd01c9578a41842eb5f06e7662f89387871ed"
+    },
+    {
+      "kind": "index_transform",
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && \"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe\" -E make_directory D:/Codex/work/mkar-native-world-plugins-20261201/build/native-index-selection && C:\\Python315\\python.exe -B \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tools/research/transform_generated_units.py\" --compiler \"C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/bin/clang++.exe\" --generated-dir \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/build/generated-aot/phase4-all\" --contract \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/recomp/index_selection_contract.json\" --out-dir D:/Codex/work/mkar-native-world-plugins-20261201/build/native-index-selection --self-test --replace-generated\"",
+      "recipe_sha256": "c9726ed568b8a181423fbf4675e34beb281a50d9aba9bc6efaab1d34c57dc181"
+    }
+  ],
+  "other_script_actions": [
+    {
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-01\\BUILD.stdout.log",
+        "bytes": 39331,
+        "sha256": "384d77a949168e761e63d3ca5e11414bb302bd255b7c63e59e1105a1ed5b1269"
+      },
+      "line": 28,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && C:\\Python315\\python.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../tools/acceptance/check_acceptance.py\" --audit-cpu-raster --checkout \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp\"\"",
+      "kind": "read_only_cpu_raster_audit"
+    },
+    {
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\BUILD.stdout.log",
+        "bytes": 1240,
+        "sha256": "fd203abdbfa2fde975c6ad46a9b082002ed21cb89a96f842ba57767bb8261373"
+      },
+      "line": 4,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && C:\\Python315\\python.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../tools/acceptance/check_acceptance.py\" --audit-cpu-raster --checkout \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp\"\"",
+      "kind": "read_only_cpu_raster_audit"
+    },
+    {
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\BUILD.stdout.log",
+        "bytes": 204715,
+        "sha256": "d00c960b93f9430b45b0d4cea3d37d2c3b6c94550709f2121f21aa33f4563cd0"
+      },
+      "line": 163,
+      "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && C:\\Python315\\python.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../tools/acceptance/check_acceptance.py\" --audit-cpu-raster --checkout \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp\"\"",
+      "kind": "read_only_cpu_raster_audit"
+    }
+  ],
+  "input_output_pins": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\GENERATION_INPUT_OUTPUT_PINS01.json",
+    "bytes": 147530,
+    "sha256": "3b18aa7dd0080fdcb955c6afc8424a0575e3612415ca1713381f6012dc7f5881"
+  },
+  "failed_audit_guard": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\FAILED_AUDIT_GUARD_RECEIPT01.json",
+    "bytes": 917,
+    "sha256": "cf905a082bd9186091eb30e57e993af643988f54aea1d0b34ae96a7bd0d4f457"
+  },
+  "counts": {
+    "actual_generator_invocations": 9,
+    "unique_generator_recipes": 4,
+    "native_typed_invocations": 6,
+    "overlay_transform_invocations": 1,
+    "index_transform_invocations": 1,
+    "stack_reference_invocations": 1,
+    "retained_AOT_units": 395,
+    "retained_AOT_table": 1,
+    "output_files": 27
+  },
+  "limits": [
+    "Absence of full AOT/VU regeneration established for actual logged build-command surface plus immutable input hashes, not a whole-machine process-history proof.",
+    "Output-byte identity does not imply generator was skipped; actual recipes establish it ran.",
+    "Only existing baseline recipes are described. Correction performs no generator/build/compile/native execution, no source/ledger/input modification.",
+    "Original failed all01 and prior generation-count claims retained; no failures overwritten.",
+    "No ownership/transformed/native credit changes or world implementation admission."
+  ],
+  "prior_correction": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\GENERATION_SCOPE_CORRECTION02.json",
+    "bytes": 18889,
+    "sha256": "f9e1dcf47f4b3ee05788d8660a3ac00817cc9fb046a0b80ec1545b6cbd170148"
+  },
+  "input_output_recheck": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\GENERATION_INPUT_OUTPUT_RECHECK03.json",
+    "bytes": 846,
+    "sha256": "faf4a4f5c6a0f803e07bb56a83a61c56616468ca369cea34482de61d61fe63ae"
+  },
+  "later_followup_scope": "One furtherexactnative_typed recipe ran in headlessfollowup prebuild; actual-logguard stopped beforeclient. No broadergeneration orrecipeallowance. Parent subsequently selected buildless canonicalclients; validation CMakeplant remainsseparate decision.",
+  "latest_validation_scope": "Unchanged validationPlant12 CMakebuild ran one exactalready-allowlisted typedoutput recipe. No newrecipe orfullAOT/VU generation; sourceinputs and27outputs verifiedunchanged. Existingprototypeaudit/measurement remains honestlyscoped to its earlieractualstage and isNOTrepinned."
+}

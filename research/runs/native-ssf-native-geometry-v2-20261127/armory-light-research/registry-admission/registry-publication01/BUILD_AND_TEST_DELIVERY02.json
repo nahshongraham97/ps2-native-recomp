@@ -1,0 +1,115 @@
+{
+  "schema": "mkar.registry-only.completed-delivery.v2",
+  "status": "PASS_REGISTRY_FIX_BUILD_AND_COMPONENTS",
+  "successful_receipts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\configure-01\\RESULT.json",
+      "bytes": 3531,
+      "sha256": "f7a83af565bd04528491a54dada4d8144734264a3927a6a0e114990a89faaefd"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\RESULT.json",
+      "bytes": 10054,
+      "sha256": "5b3220e8433799ecbb37fb0436e66e750b7582d181f925d7e133a335693cb321"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\RESULT.json",
+      "bytes": 93267,
+      "sha256": "6a37aa317c68f3a64a12d017550b1ba5ce4453710a96f1391779139c623428a0"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\RESULT.json",
+      "bytes": 68712,
+      "sha256": "9d84a76e366a7748bd468eb999e0bc700f9df953f710479a05b7c022ff074cfa"
+    }
+  ],
+  "focus_build_targets": 6,
+  "focused_clients": 5,
+  "baseline_targets": 59,
+  "baseline_variants": 65,
+  "baseline_passed": 65,
+  "component_clients": 31,
+  "component_passed": 31,
+  "baseline_expected_exits": {
+    "0": 58,
+    "1": 7
+  },
+  "source_rows": 1176,
+  "source_before": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\SOURCE_FILES_BEFORE.json",
+    "bytes": 133256,
+    "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+  },
+  "source_after": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\SOURCE_FILES_AFTER.json",
+    "bytes": 133256,
+    "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+  },
+  "source_changes": [],
+  "binary_log_recheck": "All focused/baseline/client executable and stdout/stderr pins match after final all02 completion.",
+  "old_build_files": 1072,
+  "old_build_unchanged": true,
+  "canonical_fixture_cleanup_records": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\CLEANUP_RECORD.json",
+    "bytes": 2424,
+    "sha256": "eb46f61a7773ca751508657255fe91b595386bb4d3e300019de91bf15bc638a5"
+  },
+  "retained_fixture_trees": 1,
+  "preserved_first_attempt": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\BUILD_AND_TEST_RESULT01.json",
+    "bytes": 107126,
+    "sha256": "f5ddef790fe1dc424833f37f47a1b38eb70c70f7381c800c525ec7c1049b7d20"
+  },
+  "first_attempt_diagnosis": "Direct31 harness omitted canonical clean_fixtures:9passed/10executed/21unrun; images refused already-existing stream fixture before native logic. Corrected only own fixture cleanup in all02; no native/test/assertion changes.",
+  "postrun_helper_failure": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\POSTRUN_HASH_HELPER_FAILURE01.json",
+    "bytes": 425,
+    "sha256": "f1fa3887846b8851e80b70c65a3f1c6a73dabc261054ca786e47be366f8c7102"
+  },
+  "before_failure": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-before-fix01\\RESULT.json",
+    "bytes": 8390,
+    "sha256": "275511e8f2aa3554e20c4021073742c9ef79cd6c8e03e8a513a572f0849abb91"
+  },
+  "before_binary_preservation": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-before-fix01\\BINARY_PRESERVATION01.json",
+    "bytes": 631,
+    "sha256": "850045be0a9c1cbd38ca49038e826e3ffdedc08e137dc54729299afba15c3d9c"
+  },
+  "authoritative_existing_AOT_review": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\source-review01\\REVIEW01.json",
+    "bytes": 7316,
+    "sha256": "b687ef19bd25194cbc372f892794404caf603ed3899038d8e0e4bf4849ca3638"
+  },
+  "generation_guards": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\GENERATION_GUARD.json",
+      "bytes": 1257,
+      "sha256": "b3e38002ba387f90925c130120a42525addacc2882d8d8e4dc759a1d895d14a7"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\GENERATION_GUARD.json",
+      "bytes": 3594,
+      "sha256": "b26e22caf59946448e1d1c490af7343ce96a5ee9c5e55216e691d863bd1a8289"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-01\\GENERATION_GUARD.json",
+      "bytes": 2380,
+      "sha256": "b5ccb231a221186bdf1c9d590a456dde0882c1affe3cc236f469607b92d72caa"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\GENERATION_GUARD.json",
+      "bytes": 76,
+      "sha256": "261bf754f2c6be23ba16f201f8c85152bb9cec614a9deab8d40b4733e70d7e03"
+    }
+  ],
+  "hydration": 0,
+  "reproduce_aot_pipeline": 0,
+  "generate_ledgers": 0,
+  "AOT_regeneration": 0,
+  "canonical_edits": 0,
+  "live_oracle_runs": 0,
+  "active_processes": 0,
+  "scope_correction": "Raw first controller scope says no World build; precisely no unbuilt World WIP was included. Existing native World library/tests remain in inherited baseline31 and were correctly built/tested. No broader World implementation advanced.",
+  "scope": "ExistingAOT registry guard fix only; focused5 + inherited59/65 +31 component evidence. Required1CDBE0, zero game/movieframes; no source factory/EngineStart/gameplay/native-credit admission."
+}

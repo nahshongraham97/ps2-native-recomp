@@ -1,0 +1,199 @@
+{
+  "schema": "mkar.renderer-registry-admission.build-epoch-comparison.v1",
+  "status": "PASS_IDENTICAL_COMPILE_LINK_ARGS_SELECTED_OBJECT_TIMESTAMP_ONLY_DELTA",
+  "historical_recipe": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-after-fix01\\SELECTED_COMPILE_RECIPES.json",
+    "bytes": 4453,
+    "sha256": "dc5b15a30427987f48d548d28f03f1bb058ce0c5c51626da3d0aeae57a9cf2ab"
+  },
+  "fresh_recipe": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\RECIPES.stdout.log",
+    "bytes": 322247,
+    "sha256": "2aecaed1f214645ebf802c6522b57a2995c3079ada974d336755f5b106f2941f"
+  },
+  "historical_link_recipe": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\falsification01\\PLAN.json",
+    "bytes": 420036,
+    "sha256": "d6f725acb6b5af88c722e4b7fde8770fc8200f617dee44dfdda6e68aba5f42fe"
+  },
+  "objects": [
+    {
+      "source": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_registry_admission.cpp",
+        "bytes": 9304,
+        "sha256": "0608ac3caa22bab5a5dd464a77fcfb5e08f6809c180fdba17762d684fed9ed45"
+      },
+      "historical_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_renderer_registry_admission.dir\\tests\\test_retail_renderer_registry_admission.cpp.obj",
+        "bytes": 37522,
+        "sha256": "642ee5f8820f013d2c752aa8b590140611cf60c0bb676beaa65315a7af9818f9"
+      },
+      "current_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_renderer_registry_admission.dir\\tests\\test_retail_renderer_registry_admission.cpp.obj",
+        "bytes": 37522,
+        "sha256": "1593e394304a462ff955f2a3c04a4e0abaf6b7a534a3e2f7045b99f5dff3a54b"
+      },
+      "compile_argv_equal": true,
+      "actual_compile_argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+        "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+        "-ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+        "-isystem",
+        "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-MD",
+        "-MT",
+        "CMakeFiles/test_native_retail_renderer_registry_admission.dir/tests/test_retail_renderer_registry_admission.cpp.obj",
+        "-MF",
+        "CMakeFiles\\test_native_retail_renderer_registry_admission.dir\\tests\\test_retail_renderer_registry_admission.cpp.obj.d",
+        "-o",
+        "CMakeFiles/test_native_retail_renderer_registry_admission.dir/tests/test_retail_renderer_registry_admission.cpp.obj",
+        "-c",
+        "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tests/test_retail_renderer_registry_admission.cpp"
+      ],
+      "coff_timestamp_field_offset": 4,
+      "historical_coff_timestamp": 1796124761,
+      "current_coff_timestamp": 1796135095,
+      "current_bytes_with_only_original_timestamp_sha256": "642ee5f8820f013d2c752aa8b590140611cf60c0bb676beaa65315a7af9818f9",
+      "exact_original_object_bytes_recovered_by_timestamp_only": true
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+        "bytes": 19732,
+        "sha256": "064960926f2986a0af1d2e6ac400c1341b157506771d98dbf5ce38725044845b"
+      },
+      "historical_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_core.cpp.obj",
+        "bytes": 91309,
+        "sha256": "bb2e05edeb486f061b6088ca4284a7a7da15d93579dc30c56567015300c15ace"
+      },
+      "current_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_core.cpp.obj",
+        "bytes": 91309,
+        "sha256": "247da6466250b7ff442b718ae341f0fa3ae76acdf8e8fc1fd70b74406be7fd2c"
+      },
+      "compile_argv_equal": true,
+      "actual_compile_argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+        "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+        "-ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+        "-isystem",
+        "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-MD",
+        "-MT",
+        "CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_core.cpp.obj",
+        "-MF",
+        "CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_core.cpp.obj.d",
+        "-o",
+        "CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_core.cpp.obj",
+        "-c",
+        "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_core.cpp"
+      ],
+      "coff_timestamp_field_offset": 4,
+      "historical_coff_timestamp": 1796124902,
+      "current_coff_timestamp": 1796135035,
+      "current_bytes_with_only_original_timestamp_sha256": "bb2e05edeb486f061b6088ca4284a7a7da15d93579dc30c56567015300c15ace",
+      "exact_original_object_bytes_recovered_by_timestamp_only": true
+    }
+  ],
+  "link_argv_equal": true,
+  "actual_link_argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-O3",
+    "-DNDEBUG",
+    "-static-libgcc",
+    "-static-libstdc++",
+    "CMakeFiles/test_native_retail_renderer_registry_admission.dir/tests/test_retail_renderer_registry_admission.cpp.obj",
+    "-o",
+    "test_native_retail_renderer_registry_admission.exe",
+    "-Wl,--out-implib,libtest_native_retail_renderer_registry_admission.dll.a",
+    "-Wl,--major-image-version,0,--minor-image-version,0",
+    "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+    "libmka_native_retail_startup.a",
+    "libmka_native_retail_system_art_cpu.a",
+    "libmka_native_retail_startup.a",
+    "libmka_native_retail_system_art_cpu.a",
+    "libmka_native_retail_sound_runtime.a",
+    "libmka_native_retail_text_storage.a",
+    "libmka_native_save_store.a",
+    "libmka_native_retail_middleware_frame.a",
+    "libmka_native_retail_file_paths.a",
+    "libmka_native_retail_crt.a",
+    "libmka_native_retail_platform.a",
+    "libmka_native_retail_loading.a",
+    "libmka_native_retail_keyboard.a",
+    "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+    "libmka_native_retail_profile_owners.a",
+    "libmka_native_retail_memory_owners.a",
+    "libmka_native_wave_allocation.a",
+    "libmka_native_allocation_profile.a",
+    "libmka_native_allocation_class.a",
+    "libmka_native_heap.a",
+    "libmka_native_retail_game_resource_registry.a",
+    "libmka_native_permanent_string_data.a",
+    "libmka_native_sound_resources.a",
+    "libmka_native_retail_ssf.a",
+    "libmka_native_retail_archive.a",
+    "libmka_native_typed_retail.a",
+    "libmka_native_retail_game_session.a",
+    "libmka_native_retail_task_registry.a",
+    "-lpthread",
+    "libmka_native_profile_aggregate.a",
+    "libmka_native_profile_preferences.a",
+    "libmka_native_saved_profile_child.a",
+    "libmka_native_saved_profile_defaults.a",
+    "libmka_native_material.a",
+    "libmka_native_game_actions.a",
+    "libmka_native_media.a",
+    "libmka_native_user_paths.a",
+    "-lopengl32",
+    "-lgdi32",
+    "-luser32",
+    "-lbcrypt",
+    "libmka_native_audio_device.a",
+    "-lshell32",
+    "-lole32",
+    "-luuid",
+    "libmka_native_gpu_completion.a",
+    "libmka_native_art_section_data.a",
+    "libmka_native_content_volume.a",
+    "-lkernel32",
+    "-luser32",
+    "-lgdi32",
+    "-lwinspool",
+    "-lshell32",
+    "-lole32",
+    "-loleaut32",
+    "-luuid",
+    "-lcomdlg32",
+    "-ladvapi32"
+  ],
+  "historical_after_receipt": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-after-fix01\\RESULT.json",
+    "bytes": 10594,
+    "sha256": "6061032dd531b24a8ff40c4274c609f640bbce925d4d456eba264b98e0eb1b90"
+  },
+  "fresh_focused_receipt": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\RESULT.json",
+    "bytes": 10054,
+    "sha256": "5b3220e8433799ecbb37fb0436e66e750b7582d181f925d7e133a335693cb321"
+  },
+  "scope": "Exact selected fixture/Core object reconstruction proves every byte except COFF timestamp identical. Compiler/link argument vectors identical; native code/reloc/data/labels in those canonical objects unchanged. No compiler/linker/run used in this audit; object bytes modified in memory only, never current files.",
+  "limits": [
+    "Historicalafter256a PE bytes were not separately retained here, so no whole-PE byte-delta or behavioral-equivalence claim.",
+    "A fresh coordinator rebuilt artifact epoch is kept separate from immutable historical falsifier; do not rewrite oldlockedhashes.",
+    "No need to rerun already-passing2guard plants merely for timestamp-only selected-object differences; fresh244fixture independently passes."
+  ],
+  "canonical_writes": 0,
+  "artifact_writes": 0,
+  "builds": 0,
+  "tests_run": 0
+}

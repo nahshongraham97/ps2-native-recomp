@@ -1,0 +1,544 @@
+{
+  "schema": "mkar.renderer-registry-admission.independent-falsification-review.v1",
+  "status": "PASS_HISTORICAL_CASES_CURRENT_EPOCH_REQUIRES_REVIEW",
+  "created_utc": "2026-12-01T14:23:33.520079+00:00",
+  "actual_result": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\falsification01\\RESULT.json",
+    "bytes": 1004354,
+    "sha256": "b78baaf3553d1fa93a572809a98604deb76ad642cfa74355c71cd8ed51016ddd"
+  },
+  "actual_plan": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\falsification01\\PLAN.json",
+    "bytes": 420036,
+    "sha256": "d6f725acb6b5af88c722e4b7fde8770fc8200f617dee44dfdda6e68aba5f42fe"
+  },
+  "cases": [
+    {
+      "name": "positive_admission",
+      "exit_code": 0,
+      "assertion": null,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\falsification01\\positive_admission_run.log",
+        "bytes": 250,
+        "sha256": "7642d2648e21d83783980401ef3478ea936d46e9ea3f084b56e54e24855cccb6"
+      },
+      "binary_sha256": "f299a34678a5bf7fe7491812dedcdb4ee93375a46126ef1a9fe65e5e072ec135",
+      "compiled_dependencies": 648
+    },
+    {
+      "name": "registration_busy_guard_omitted",
+      "exit_code": 1,
+      "assertion": "registration allocation callout cannot publish duplicate same-key metadata",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\falsification01\\registration_busy_guard_omitted_run.log",
+        "bytes": 211,
+        "sha256": "7319c87c248fcb11fa60780c3c2be2bc7ec71d3b38bff3c98dd34e35c20667e2"
+      },
+      "binary_sha256": "e595560e8847694fcb9de886ecb84cb38697ca49bfa9fce13b76ea876574a3a8",
+      "compiled_dependencies": 648
+    },
+    {
+      "name": "registration_session_lease_omitted",
+      "exit_code": 1,
+      "assertion": "admitted outer registration completes",
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\falsification01\\registration_session_lease_omitted_run.log",
+        "bytes": 174,
+        "sha256": "a02242a9e3b4520e84df044c801ab1020fe53f148d830a8133d5eacb420343d3"
+      },
+      "binary_sha256": "3d773ef7afa2423a690de5893745e4a25cc4fecec4da54458efb9d949b724c8a",
+      "compiled_dependencies": 648
+    }
+  ],
+  "fixture": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_registry_admission.cpp",
+    "bytes": 9304,
+    "sha256": "0608ac3caa22bab5a5dd464a77fcfb5e08f6809c180fdba17762d684fed9ed45"
+  },
+  "fixture_object_sha256": "642ee5f8820f013d2c752aa8b590140611cf60c0bb676beaa65315a7af9818f9",
+  "locked_paths": 1720,
+  "withinrun_changed_inputs": [],
+  "posthoc_ninja_metadata_epoch": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\.ninja_log",
+      "withinrun_sha256": "68978649308b688d201289ecb253b2af212a57aa6cd03dda518d115747e315b5",
+      "current_sha256": "8727fa5ed2b71196239e032f20ecac4fb45253321b2477d6c26cf104fe755564"
+    }
+  ],
+  "posthoc_other_epoch_changes": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\build.ninja",
+      "withinrun_sha256": "173afcbcc036b6636246b6a2fdbd36543555a0abd6f16eb83c737f7d4dc6653c",
+      "current_sha256": "436d7f973fd488a3a2e97f237db2bad6afe764f65c73f5f54a57d50535bba7fe"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeCache.txt",
+      "withinrun_sha256": "f6803c2541b17ac4f26c8b221bff4304eda64df620dab7e6c92733c91437811e",
+      "current_sha256": "531ee7fc4fd83343f3826f6b5eb691f32072da81a5abc7d48a64e7087e21d7e1"
+    }
+  ],
+  "compiler_selected_linker_and_SDK": {
+    "admission": {
+      "raw_recipe": [
+        "C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/bin/ld.lld",
+        "-m",
+        "i386pep",
+        "-Bdynamic",
+        "-o",
+        "test_native_retail_renderer_registry_admission.exe",
+        "C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/x86_64-w64-mingw32/lib/crt2.o",
+        "C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/x86_64-w64-mingw32/lib/crtbegin.o",
+        "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+        "-LC:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/x86_64-w64-mingw32/lib",
+        "-LC:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/x86_64-w64-mingw32/mingw/lib",
+        "-LC:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/lib",
+        "-LC:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/lib/clang/23/lib/windows",
+        "CMakeFiles/test_native_retail_renderer_registry_admission.dir/tests/test_retail_renderer_registry_admission.cpp.obj",
+        "--out-implib",
+        "libtest_native_retail_renderer_registry_admission.dll.a",
+        "--major-image-version",
+        "0",
+        "--minor-image-version",
+        "0",
+        "libmka_native_retail_startup.a",
+        "libmka_native_retail_system_art_cpu.a",
+        "libmka_native_retail_startup.a",
+        "libmka_native_retail_system_art_cpu.a",
+        "libmka_native_retail_sound_runtime.a",
+        "libmka_native_retail_text_storage.a",
+        "libmka_native_save_store.a",
+        "libmka_native_retail_middleware_frame.a",
+        "libmka_native_retail_file_paths.a",
+        "libmka_native_retail_crt.a",
+        "libmka_native_retail_platform.a",
+        "libmka_native_retail_loading.a",
+        "libmka_native_retail_keyboard.a",
+        "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+        "libmka_native_retail_profile_owners.a",
+        "libmka_native_retail_memory_owners.a",
+        "libmka_native_wave_allocation.a",
+        "libmka_native_allocation_profile.a",
+        "libmka_native_allocation_class.a",
+        "libmka_native_heap.a",
+        "libmka_native_retail_game_resource_registry.a",
+        "libmka_native_permanent_string_data.a",
+        "libmka_native_sound_resources.a",
+        "libmka_native_retail_ssf.a",
+        "libmka_native_retail_archive.a",
+        "libmka_native_typed_retail.a",
+        "libmka_native_retail_game_session.a",
+        "libmka_native_retail_task_registry.a",
+        "-lpthread",
+        "libmka_native_profile_aggregate.a",
+        "libmka_native_profile_preferences.a",
+        "libmka_native_saved_profile_child.a",
+        "libmka_native_saved_profile_defaults.a",
+        "libmka_native_material.a",
+        "libmka_native_game_actions.a",
+        "libmka_native_media.a",
+        "libmka_native_user_paths.a",
+        "-lopengl32",
+        "-lgdi32",
+        "-luser32",
+        "-lbcrypt",
+        "libmka_native_audio_device.a",
+        "-lshell32",
+        "-lole32",
+        "-luuid",
+        "libmka_native_gpu_completion.a",
+        "libmka_native_art_section_data.a",
+        "libmka_native_content_volume.a",
+        "-lkernel32",
+        "-luser32",
+        "-lgdi32",
+        "-lwinspool",
+        "-lshell32",
+        "-lole32",
+        "-loleaut32",
+        "-luuid",
+        "-lcomdlg32",
+        "-ladvapi32",
+        "-Bstatic",
+        "-lc++",
+        "-Bdynamic",
+        "-lmingw32",
+        "C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a",
+        "-l:libunwind.a",
+        "-lmoldname",
+        "-lmingwex",
+        "-lmsvcrt",
+        "-ladvapi32",
+        "-lshell32",
+        "-luser32",
+        "-lkernel32",
+        "-lmingw32",
+        "C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a",
+        "-l:libunwind.a",
+        "-lmoldname",
+        "-lmingwex",
+        "-lmsvcrt",
+        "-lkernel32",
+        "C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/x86_64-w64-mingw32/lib/crtend.o"
+      ],
+      "linker_resolution": {
+        "raw_driver_name": "C:/Users/nahsh/mk port/Armageddon-backup/dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/bin/ld.lld",
+        "mode": "windows_qualified_exe_suffix",
+        "executable": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\ld.lld.exe",
+          "bytes": 5184512,
+          "sha256": "2b75169112a886e55356b18209b66cc1e47f402b7ff36ba3c3bc899ad347cef8"
+        }
+      },
+      "outputs": [
+        {
+          "option": "-o",
+          "raw": "test_native_retail_renderer_registry_admission.exe"
+        },
+        {
+          "option": "--out-implib",
+          "raw": "libtest_native_retail_renderer_registry_admission.dll.a"
+        }
+      ],
+      "libraries": [
+        {
+          "argument": "-lpthread",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libpthread.dll.a",
+            "bytes": 38862,
+            "sha256": "9f7fbbeca75cacd40969d8d90217a139f655fa3ff35bb6e09ba79595f049ed89"
+          }
+        },
+        {
+          "argument": "-lopengl32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libopengl32.a",
+            "bytes": 70266,
+            "sha256": "aaa61b4758bb44d0b0fc821a688829cfd76f915dd1e1865fe2f3b95426330fd6"
+          }
+        },
+        {
+          "argument": "-lgdi32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libgdi32.a",
+            "bytes": 208456,
+            "sha256": "4644a7db189fb5dda4e933803b017a4fe1725d04fe7c2b43540e7f12cbe31e7a"
+          }
+        },
+        {
+          "argument": "-luser32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libuser32.a",
+            "bytes": 207984,
+            "sha256": "6b2bea0a02e6a95bcbb684ff4ede16a4a51c8bd0a55e7e15b81255c4467190bb"
+          }
+        },
+        {
+          "argument": "-lbcrypt",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libbcrypt.a",
+            "bytes": 16244,
+            "sha256": "6f6c23b3f46ee45e56bea34d6574a9e9f709c1330c02be947e3269dcb43ba20b"
+          }
+        },
+        {
+          "argument": "-lshell32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libshell32.a",
+            "bytes": 92214,
+            "sha256": "57f0451009a02ef701bc4d8e6dd9a826d9ef4ca9b988526d8483309f7de73a36"
+          }
+        },
+        {
+          "argument": "-lole32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libole32.a",
+            "bytes": 119320,
+            "sha256": "a708363a6239cdc8c9f1612aa5e80445b15b7777da17226965312b475cf4c639"
+          }
+        },
+        {
+          "argument": "-luuid",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libuuid.a",
+            "bytes": 1532398,
+            "sha256": "254a42f99d0466ae3f1322196de49395951618d0dac9a7aaabe83c105adf003a"
+          }
+        },
+        {
+          "argument": "-lkernel32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libkernel32.a",
+            "bytes": 577358,
+            "sha256": "9e73580ad3a241d22fe817c0a475f756fc3d2fbd584cd13af4c3f0f3276d458d"
+          }
+        },
+        {
+          "argument": "-luser32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libuser32.a",
+            "bytes": 207984,
+            "sha256": "6b2bea0a02e6a95bcbb684ff4ede16a4a51c8bd0a55e7e15b81255c4467190bb"
+          }
+        },
+        {
+          "argument": "-lgdi32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libgdi32.a",
+            "bytes": 208456,
+            "sha256": "4644a7db189fb5dda4e933803b017a4fe1725d04fe7c2b43540e7f12cbe31e7a"
+          }
+        },
+        {
+          "argument": "-lwinspool",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libwinspool.a",
+            "bytes": 43462,
+            "sha256": "0ac7b643f820b246a638229e2da6e3ec37aacecf2fb5fbfd89a294bd6d28e921"
+          }
+        },
+        {
+          "argument": "-lshell32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libshell32.a",
+            "bytes": 92214,
+            "sha256": "57f0451009a02ef701bc4d8e6dd9a826d9ef4ca9b988526d8483309f7de73a36"
+          }
+        },
+        {
+          "argument": "-lole32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libole32.a",
+            "bytes": 119320,
+            "sha256": "a708363a6239cdc8c9f1612aa5e80445b15b7777da17226965312b475cf4c639"
+          }
+        },
+        {
+          "argument": "-loleaut32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\liboleaut32.a",
+            "bytes": 81682,
+            "sha256": "f72b6362e8ca709b045157d0e3d196671ccee1757f2a06a2edd2d57ae7177fec"
+          }
+        },
+        {
+          "argument": "-luuid",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libuuid.a",
+            "bytes": 1532398,
+            "sha256": "254a42f99d0466ae3f1322196de49395951618d0dac9a7aaabe83c105adf003a"
+          }
+        },
+        {
+          "argument": "-lcomdlg32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libcomdlg32.a",
+            "bytes": 6196,
+            "sha256": "e0b2f97a3da9d996d6ecf4b9bcb78ad7063398650b7df044bf5d23dd1b60e104"
+          }
+        },
+        {
+          "argument": "-ladvapi32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libadvapi32.a",
+            "bytes": 200914,
+            "sha256": "25af7787cd9a365f6485900f0f39ce42b40e90561e41843e3e13cb77a5273270"
+          }
+        },
+        {
+          "argument": "-lc++",
+          "static": true,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libc++.a",
+            "bytes": 3715512,
+            "sha256": "63179bb71d2f8f56f422890454b7b2ba0ff07cc6ec6b87bf309166cef92220da"
+          }
+        },
+        {
+          "argument": "-lmingw32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libmingw32.a",
+            "bytes": 139220,
+            "sha256": "359c0fbd46c0c4761623708b95109bb0ac7980f3868b8cf4766e266e44211988"
+          }
+        },
+        {
+          "argument": "-l:libunwind.a",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libunwind.a",
+            "bytes": 91768,
+            "sha256": "a117299985922ea893d6af181d9d8b0ae55cedb2bd32a0d03c30eb64f7becebe"
+          }
+        },
+        {
+          "argument": "-lmoldname",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libmoldname.a",
+            "bytes": 926,
+            "sha256": "c267a8df2c4a6248984f9c715a947fc8f32199bb0e51b0e64039af422a719fd0"
+          }
+        },
+        {
+          "argument": "-lmingwex",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libmingwex.a",
+            "bytes": 1881800,
+            "sha256": "29b923e7e606a3d023c37cbd8b87235d545f12727bb96fa8f5bb0f3a80b15b7d"
+          }
+        },
+        {
+          "argument": "-lmsvcrt",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libmsvcrt.a",
+            "bytes": 848642,
+            "sha256": "4605a0d2f47c88f819dff01d19c5347cac10fdc618e5e1f505c6d094e5db0183"
+          }
+        },
+        {
+          "argument": "-ladvapi32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libadvapi32.a",
+            "bytes": 200914,
+            "sha256": "25af7787cd9a365f6485900f0f39ce42b40e90561e41843e3e13cb77a5273270"
+          }
+        },
+        {
+          "argument": "-lshell32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libshell32.a",
+            "bytes": 92214,
+            "sha256": "57f0451009a02ef701bc4d8e6dd9a826d9ef4ca9b988526d8483309f7de73a36"
+          }
+        },
+        {
+          "argument": "-luser32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libuser32.a",
+            "bytes": 207984,
+            "sha256": "6b2bea0a02e6a95bcbb684ff4ede16a4a51c8bd0a55e7e15b81255c4467190bb"
+          }
+        },
+        {
+          "argument": "-lkernel32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libkernel32.a",
+            "bytes": 577358,
+            "sha256": "9e73580ad3a241d22fe817c0a475f756fc3d2fbd584cd13af4c3f0f3276d458d"
+          }
+        },
+        {
+          "argument": "-lmingw32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libmingw32.a",
+            "bytes": 139220,
+            "sha256": "359c0fbd46c0c4761623708b95109bb0ac7980f3868b8cf4766e266e44211988"
+          }
+        },
+        {
+          "argument": "-l:libunwind.a",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libunwind.a",
+            "bytes": 91768,
+            "sha256": "a117299985922ea893d6af181d9d8b0ae55cedb2bd32a0d03c30eb64f7becebe"
+          }
+        },
+        {
+          "argument": "-lmoldname",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libmoldname.a",
+            "bytes": 926,
+            "sha256": "c267a8df2c4a6248984f9c715a947fc8f32199bb0e51b0e64039af422a719fd0"
+          }
+        },
+        {
+          "argument": "-lmingwex",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libmingwex.a",
+            "bytes": 1881800,
+            "sha256": "29b923e7e606a3d023c37cbd8b87235d545f12727bb96fa8f5bb0f3a80b15b7d"
+          }
+        },
+        {
+          "argument": "-lmsvcrt",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libmsvcrt.a",
+            "bytes": 848642,
+            "sha256": "4605a0d2f47c88f819dff01d19c5347cac10fdc618e5e1f505c6d094e5db0183"
+          }
+        },
+        {
+          "argument": "-lkernel32",
+          "static": false,
+          "input": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\x86_64-w64-mingw32\\lib\\libkernel32.a",
+            "bytes": 577358,
+            "sha256": "9e73580ad3a241d22fe817c0a475f756fc3d2fbd584cd13af4c3f0f3276d458d"
+          }
+        }
+      ]
+    }
+  },
+  "build_receipt": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-after-fix01\\RESULT.json",
+    "bytes": 10594,
+    "sha256": "6061032dd531b24a8ff40c4274c609f640bbce925d4d456eba264b98e0eb1b90"
+  },
+  "before_after_controls": {
+    "before_receipt": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-before-fix01\\RESULT.json",
+      "bytes": 8390,
+      "sha256": "275511e8f2aa3554e20c4021073742c9ef79cd6c8e03e8a513a572f0849abb91"
+    },
+    "before_binary": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-before-fix01\\executable-before.exe",
+      "bytes": 3011072,
+      "sha256": "4e261a8b952a4f3cae12fcd7593d1dfffe042b27cb25d228224860969cd41234"
+    },
+    "after_receipt": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-after-fix01\\RESULT.json",
+      "bytes": 10594,
+      "sha256": "6061032dd531b24a8ff40c4274c609f640bbce925d4d456eba264b98e0eb1b90"
+    }
+  },
+  "limits": [
+    "No binary executed/recompiled in this independent review.",
+    "Historical withinrun changed_inputs stays empty. Later coordinator Ninja metadata changes are a separate posthoc epoch, never repinned into the earlier run.",
+    "Substantive current drift is not automatically admitted; final gate must join current coordinator artifacts/inputs.",
+    "No World/plugin/EngineStart/GPU/gameplay or native-credit claim."
+  ],
+  "canonical_writes": 0,
+  "builds": 0,
+  "tests_run": 0,
+  "oracle_runs": 0
+}

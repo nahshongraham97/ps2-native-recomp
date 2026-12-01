@@ -1,0 +1,75 @@
+{
+  "schema": "mkar.registry-only.configure.v1",
+  "status": "PASS",
+  "argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+    "-S",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+    "-B",
+    "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+    "-G",
+    "Ninja",
+    "-DCMAKE_CXX_COMPILER=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-DCMAKE_MAKE_PROGRAM=C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "exit_code": 0,
+  "seconds": 1.7545673999993596,
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\configure-01\\CONFIGURE.stdout.log",
+    "bytes": 145,
+    "sha256": "a1d13d1af2f51c3e1357de3622272cd48c0a9aeefc01130896aef5fda95c0869"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\configure-01\\CONFIGURE.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_changes": [],
+  "source_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\SOURCE_FILES_BEFORE.json",
+    "bytes": 133256,
+    "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+  },
+  "cache": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeCache.txt",
+    "bytes": 20688,
+    "sha256": "531ee7fc4fd83343f3826f6b5eb691f32072da81a5abc7d48a64e7087e21d7e1"
+  },
+  "build_ninja": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\build.ninja",
+    "bytes": 2729173,
+    "sha256": "436d7f973fd488a3a2e97f237db2bad6afe764f65c73f5f54a57d50535bba7fe"
+  },
+  "tools": {
+    "compiler": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+      "bytes": 13824
+    },
+    "cmake": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+      "sha256": "84935c0b7cb09c140de0d3b042d4e93e5fac4e6371e75bf28eae3d841f79dfb3",
+      "bytes": 13465672
+    },
+    "ninja": {
+      "path": "C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+      "sha256": "e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8",
+      "bytes": 603648
+    },
+    "retained_cache": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeCache.txt",
+      "sha256": "f6803c2541b17ac4f26c8b221bff4304eda64df620dab7e6c92733c91437811e",
+      "bytes": 20500
+    },
+    "run_check": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\run_check.py",
+      "sha256": "9b4918f67f0da3ea05ec12b72869ba369655f394b3861aeb9a367344add5908a",
+      "bytes": 18182
+    }
+  },
+  "old_build_unchanged": true,
+  "scope": "Fresh configure of retained incrementalD build; no AOT/hydration/generation/ledger script invoked by controller."
+}

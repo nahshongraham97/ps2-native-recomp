@@ -1,0 +1,195 @@
+{
+  "schema": "mkar.registry-only.final-current-join.v1",
+  "status": "PASS_CURRENT_SOURCE_ARTIFACTS_JOIN",
+  "source_before": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\SOURCE_FILES_BEFORE.json",
+    "bytes": 133256,
+    "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+  },
+  "source_after": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\FINAL_SOURCE_AFTER03.json",
+    "bytes": 133256,
+    "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+  },
+  "source_rows": 1176,
+  "source_changes": [],
+  "artifact_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\FINAL_ARTIFACTS_AFTER03.json",
+    "bytes": 208911,
+    "sha256": "4051ac4a5ae8d9ed26358f0125b425118d60098448ccf1a6db6ae288178c91bd"
+  },
+  "artifact_count": 1086,
+  "artifact_bytes": 930719662,
+  "baseline_binary_count": 59,
+  "baseline_binary_changes": [],
+  "focused_binary_changes": [],
+  "all31_binary_changes": [],
+  "old_build_files": 1072,
+  "old_build_changes": [],
+  "output_count": 27,
+  "current_generated_output_pins": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\\native_typed_retail.cpp",
+      "bytes": 675,
+      "sha256": "f7367fecc2abcf017da90b9d4e910ef46e2586d115f3e5d63f274d58ef9a76cb"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\\native_typed_retail.hpp",
+      "bytes": 483,
+      "sha256": "306d55da06421aac2e25a2cabf1412a542420e8464c5347d0faddbfe735519a6"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.cpp",
+      "bytes": 482,
+      "sha256": "f110e08d59d2114cad73c38dcca5bbe8c3cd06162a5f38b8dd9dc79d6858105f"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.hpp",
+      "bytes": 271,
+      "sha256": "1c13cd65775959152e625e6c06b0a70004df1d508ac08c0b239306c5b92ffec0"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-overlay-initializers\\transform_proof.json",
+      "bytes": 9685,
+      "sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-index-selection\\index_transform_proof.json",
+      "bytes": 5435,
+      "sha256": "2cc74e7f2054b5357a1ae807438c66462f173760bc0f7aebb99e03492c279aa2"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-index-selection\\native_index_selection.cpp",
+      "bytes": 284,
+      "sha256": "60319cffdcefe16c154c28e45937c60ee39253864029a43351864c808d8819d6"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native-index-selection\\native_index_selection.hpp",
+      "bytes": 187,
+      "sha256": "19c9d6d70eaf7c90dbfbdb44ac078ad54419aa68c175df026125756b1f65c0f8"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0000.cpp",
+      "bytes": 705924,
+      "sha256": "c54a8bf4f2b2456b9574b7152a9be990e58cf26ffe170a34df3d58e2fc6c8292"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0008.cpp",
+      "bytes": 753354,
+      "sha256": "5d69d9c54ccfd0cdd849736b1f8f6d3cc380c564fbb17cf9d211253ec912d705"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_000B.cpp",
+      "bytes": 699487,
+      "sha256": "8bf3fb10310ee98c3450a986b6a7bd6cab3c4759bba1416c0aa725fb11c74c00"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_000C.cpp",
+      "bytes": 719069,
+      "sha256": "bbcfb1e83ea70087cc28b3987eaf2bade21f3a0f21874e049fd9a514f69e2e67"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0016.cpp",
+      "bytes": 687658,
+      "sha256": "62478a5cfb6e32c495a4908e43ddb9dce5790b21a6638a72783e319e4457871a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_001C.cpp",
+      "bytes": 709487,
+      "sha256": "886127a2159fd030f042236140f20d14e6af83060edf3f08a7695a3d010bd619"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0023.cpp",
+      "bytes": 731057,
+      "sha256": "b6b16fefc5a05620ae49c14417a50354b638b891fdcee088e6ee4a0df138d31b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0025.cpp",
+      "bytes": 703106,
+      "sha256": "277a46d0e77f60912d4679f465d68d204a4e45597f5f19b1a3c4b522c4d2f15c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0027.cpp",
+      "bytes": 699096,
+      "sha256": "885285ef83e1900871354523e862926685a0f4878ad96920e52d5f0aa9d7e25c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0028.cpp",
+      "bytes": 707021,
+      "sha256": "f28515a12e8c6825d8ae471ffeea30b459c090780422b77173ccb61bd8d89b34"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0029.cpp",
+      "bytes": 706408,
+      "sha256": "97daa9a8b6c3262d66314b42a9998e552c4a7802dbed06142681ac1df8bebc51"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_002A.cpp",
+      "bytes": 701058,
+      "sha256": "12340dc04903f2a43805a56209aa36eb05ab597e3497bb61d3253d2144aaff03"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0031.cpp",
+      "bytes": 712578,
+      "sha256": "f1aa019443ef55fe4364ea779a8ccb0b3c0dbaffc6d6985d1f56355ed6b46eb4"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0033.cpp",
+      "bytes": 723011,
+      "sha256": "c0e906a5a625899519499cf981b0612ed67cc3012128f3c07aa04b24012917c6"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_0078.cpp",
+      "bytes": 694498,
+      "sha256": "5cb70832728a0c33213d4a5219aeff517ed17e27c269d59c01e6bbb14a4f882d"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\reference_unit_008D.cpp",
+      "bytes": 736149,
+      "sha256": "4b588482c48f0441b481f426e5ef3777f12502a53861a624255a964f26054220"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\stack_reference_proof.json",
+      "bytes": 63820,
+      "sha256": "20b74ff53c09ceeb26d345752750b78d7814ad17c3cb64d7e27bc86ef14ee378"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\stack_reference_slices.cpp",
+      "bytes": 56035,
+      "sha256": "5fb064a8bc7de2a5d23859d4f7e5cb4d3970f523eddb5aa94ef2b3844b2d2937"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\generated-stack-reference\\stack_reference_slices.hpp",
+      "bytes": 3050,
+      "sha256": "1474bf8c2bd4affc002ad6998e89380ae127133c7d451b56c7ffd2f0f95705c9"
+    }
+  ],
+  "generated_outputs_identical_to_material_seal": true,
+  "all_temporary_c_writes_restored": 10,
+  "followups": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\RESULT.json",
+    "bytes": 7548,
+    "sha256": "73bcedaffab5587bc7a9b343bedb75e13852bd81c628edaa0e6d617a7f719ac3"
+  },
+  "validation": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\validation-02\\RESULT.json",
+    "bytes": 16274,
+    "sha256": "a6c8d6cfe2c4d8c5f671ab5d68f988fdb5abcc76b6652e1af6e3b93db6a26cf2"
+  },
+  "protection": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\PROTECTION.json",
+    "bytes": 350,
+    "sha256": "c75cf9c6a4ba6a6d23c06bf3286a2b09ab70d49a51ea5c396bbf5e71648e0daa"
+  },
+  "validation_native_recipe_appendix": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\VALIDATION_NATIVE_OUTPUT_RECIPE_APPENDIX.json",
+    "bytes": 1816,
+    "sha256": "6150b8cf2d72ea72191ef16d69b572e02570d8d353c6947f0e75825eb6a01c11"
+  },
+  "material_generation_correction": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\GENERATION_SCOPE_CORRECTION02.json",
+    "bytes": 18889,
+    "sha256": "f9e1dcf47f4b3ee05788d8660a3ac00817cc9fb046a0b80ec1545b6cbd170148"
+  },
+  "scope": "Finalreadonlyjoin only. Earlier8+validation1 native/test-output invocations retained in appendices;3skipped entrypoints/fullEEVUgen notrun. No newbuilds/clients or WorldWIP. Actualcurrent artifact hashesdo not overwrite oldmeasurements."
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PRESERVED_GUARD_REFUSAL_BEFORE_AUDITS_OR_METADATA",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\refresh_prototypes_audit_only01.py",
+    "bytes": 9802,
+    "sha256": "bb7690016bfc6fb61eca733fe34d15d220dc64b5b00281e2cd7713be33b25822"
+  },
+  "log": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\ledger-review01\\AUDIT_EXECUTION01.log",
+    "bytes": 832,
+    "sha256": "1364bf444ab3a931c4e6da8f824f9101f0031c09628d899cbbf64ae42003eb7d"
+  },
+  "reason": "Initial refresh incorrectly asserted blanket absence of native/reference output generation in baseline. Actual historical recipes discovered. No audit/compiler/metadata action was executed before this guard refusal.",
+  "original_result_rewritten": false,
+  "audit_runs": 0,
+  "compiler_runs_by_failed_attempt": 0,
+  "canonical_writes": 0
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "client": "test_native_retail_renderer_streams",
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\fixtures",
+    "existed": false,
+    "removed": false,
+    "retained_by_rename": null
+  },
+  {
+    "client": "test_native_retail_renderer_images",
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\fixtures",
+    "existed": true,
+    "removed": false,
+    "retained_by_rename": {
+      "source": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\fixtures",
+      "destination": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\retained_fixtures_before_test_native_retail_renderer_images",
+      "files": 2,
+      "bytes": 4294967343,
+      "file_sha256": {
+        "data.bin": {
+          "bytes": 10,
+          "sha256": "261305762671a58cae5b74990bcfc236c2336fb04a0fbac626166d9491d2884c"
+        },
+        "sparse.bin": {
+          "bytes": 4294967333,
+          "sha256": "d79c2997d54e7296644f8be1c1673f8443adce54c2f7b32777f67d30eff15631"
+        }
+      }
+    }
+  },
+  {
+    "client": "test_native_retail_archive",
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\fixtures_archive",
+    "existed": false,
+    "removed": false,
+    "retained_by_rename": null
+  },
+  {
+    "client": "test_native_retail_scene_archive",
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\fixtures_scene_archive",
+    "existed": false,
+    "removed": false,
+    "retained_by_rename": null
+  },
+  {
+    "client": "test_native_retail_archive_mode",
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\fixtures_archive_mode",
+    "existed": false,
+    "removed": false,
+    "retained_by_rename": null
+  },
+  {
+    "client": "test_native_retail_ssf_scene",
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\fixtures_ssf_scene",
+    "existed": false,
+    "removed": false,
+    "retained_by_rename": null
+  },
+  {
+    "client": "test_native_retail_ssf_native_geometry",
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\fixtures_ssf_native_geometry",
+    "existed": false,
+    "removed": false,
+    "retained_by_rename": null
+  }
+]

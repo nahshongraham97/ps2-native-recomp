@@ -1,0 +1,26 @@
+{
+  "status": "PASS_AFTER_EIGHTH_EXACT_TYPED_GENERATOR_INVOCATION",
+  "prior_input_output_pins": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\GENERATION_INPUT_OUTPUT_PINS01.json",
+    "bytes": 147530,
+    "sha256": "3b18aa7dd0080fdcb955c6afc8424a0575e3612415ca1713381f6012dc7f5881"
+  },
+  "later_generator_event": {
+    "kind": "native_typed_recomp",
+    "log": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups01\\headless-verbose-build.stdout.log",
+      "bytes": 745,
+      "sha256": "91cb87117aa5afb7e0bd211b7c78f81c6102f2a1e6b131adeba3a2c5ef9057e1"
+    },
+    "line": 3,
+    "recipe": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build && D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\"",
+    "recipe_sha256": "3bf87182a4bc4b6086096a8fb6963a862d8714d4d7aebb1533acd7060aee5411"
+  },
+  "scripts_exes_inputs_and_outputs_unchanged": true,
+  "retained_AOT_units_rehashed": 395,
+  "retained_AOT_table_rehashed": 1,
+  "current_outputs_rehashed": 27,
+  "old_Q_bytes_identical": 27,
+  "observed_generator_reexecution_does_not_imply_output_change": true,
+  "compiler_or_generator_runs_by_recheck": 0
+}

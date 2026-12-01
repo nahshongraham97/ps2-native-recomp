@@ -1,0 +1,523 @@
+{
+  "status": "PASS",
+  "existing_c_files_before": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\cross_platform\\signatures\\signature_0012a720_0023d4d0.json": "e9b2c239d4e8f73531955eb3520a8f9f5e2e9cb5970eeceed76c74a59b3f535b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\analysis\\GP_ACCESSES_73.json": "f919d47526e3013cf504bb18f1f9582a17a66bbefedf1b32757911f19d271570",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json": "731e2ebf0203a4721878404733c7c52a4a719deb0242dd4e67044f1dd4afd179",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\README.md": "e6ca1a5b4f67e3f14e0c0baa15e85961f7f54747cfafe10563b05f63ec4d7f3c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\AGENTS.md": "a4b44ad74d18e773b4e94944aa3c1a144860061b6d69b88a7920aafdd191bc4e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\aot_coverage_inventory.json": "ac8ec2ba9814f06ac1a6c161d53d90bfcae0c94d598c419979934536f0962e7c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\HANDOFF.md": "451f1a82536e23713f250ae9fb221d8c29f8d81f4cf64a6deaeae03f0c963fc0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\function_classification_inventory.json": "93fccbc5f273b3dfd789f49fda0eec23821e33d13c422bf6d0ccb2c74ca35b5b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_GAMER_unit_0000.cpp": "a8c8a15a22a6d51839fc02c625de2032bebd665c53c208a0f96f440455b427a6",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\table.cpp": "5388aaa642c4ac7b5a66e561828b06470a902646d7c496181ccf6a385be58268"
+  },
+  "existing_c_files_after": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\cross_platform\\signatures\\signature_0012a720_0023d4d0.json": "e9b2c239d4e8f73531955eb3520a8f9f5e2e9cb5970eeceed76c74a59b3f535b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\analysis\\GP_ACCESSES_73.json": "f919d47526e3013cf504bb18f1f9582a17a66bbefedf1b32757911f19d271570",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json": "731e2ebf0203a4721878404733c7c52a4a719deb0242dd4e67044f1dd4afd179",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\README.md": "e6ca1a5b4f67e3f14e0c0baa15e85961f7f54747cfafe10563b05f63ec4d7f3c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\AGENTS.md": "a4b44ad74d18e773b4e94944aa3c1a144860061b6d69b88a7920aafdd191bc4e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\aot_coverage_inventory.json": "ac8ec2ba9814f06ac1a6c161d53d90bfcae0c94d598c419979934536f0962e7c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\HANDOFF.md": "451f1a82536e23713f250ae9fb221d8c29f8d81f4cf64a6deaeae03f0c963fc0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\function_classification_inventory.json": "93fccbc5f273b3dfd789f49fda0eec23821e33d13c422bf6d0ccb2c74ca35b5b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\m_GAMER_unit_0000.cpp": "a8c8a15a22a6d51839fc02c625de2032bebd665c53c208a0f96f440455b427a6",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\phase4-all\\table.cpp": "5388aaa642c4ac7b5a66e561828b06470a902646d7c496181ccf6a385be58268"
+  },
+  "all_temporary_c_writes_restored": true,
+  "generator_entrypoints_executed": false,
+  "generation_calls": [],
+  "generation_processes": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "diff-tree",
+        "--root",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "--format=",
+        "--unified=0",
+        "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f^"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "diff-tree",
+        "--root",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "bec6d97ad01c749bb9c4dc977b16220bdb8ef4cc"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "rev-parse",
+        "HEAD"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+        "--build",
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+        "--target",
+        "test_native_retail_display_movie_presentation",
+        "-j3"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_display_movie_presentation.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\modules\\MOVIER.ovl",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-movie-decode-20261119\\decoded-02"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_display_movie_presentation.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\modules\\MOVIER.ovl",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-movie-decode-20261119\\decoded-02",
+        "--planted-failure-corrupt-pixels"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7^{commit}"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7^{commit}"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "0000000000000000000000000000000000000000^{commit}"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7^{commit}"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7^{commit}"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7^{commit}"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7^{commit}"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7^{commit}"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7^{commit}"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7^"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "bc63703c87b558fdf921e4bd1ca5f7e89a3f3e18"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "976797a033fbb029c863a87aeb689d0e3268dcf7"
+      ],
+      "blocked": false,
+      "transform_audit_only": false
+    },
+    {
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\transform_generated_units.py",
+        "--compiler",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "--audit-native",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\native-overlay-initializers"
+      ],
+      "blocked": false,
+      "transform_audit_only": true
+    },
+    {
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\transform_generated_units.py",
+        "--compiler",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "--audit-native",
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\validation-02\\temp\\tmp38n4xe26"
+      ],
+      "blocked": false,
+      "transform_audit_only": true
+    }
+  ],
+  "original_checker_sha256": "292dd0e3053d69de8060de9bac3166a3e06b0e310955794b589799c2b5bc214a",
+  "adapted_sha256": "51138de531b3ace785e447d74480be90b0360e61f7c00a3706d42b17e0ebb4da"
+}

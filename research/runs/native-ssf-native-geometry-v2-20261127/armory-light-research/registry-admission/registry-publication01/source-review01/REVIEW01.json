@@ -1,0 +1,100 @@
+{
+  "schema": "MKA_REGISTRY_PUBLICATION_INDEPENDENT_SOURCE_REVIEW_V1",
+  "status": "PASS_BOUNDED_SOURCE_LIFETIME_TEST_AND_EXISTING_AOT_FRESHNESS_REVIEW",
+  "head": "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f",
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+      "bytes": 19732,
+      "sha256": "064960926f2986a0af1d2e6ac400c1341b157506771d98dbf5ce38725044845b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_core.hpp",
+      "bytes": 24136,
+      "sha256": "1e6e665484506bfb66b0b33082ea09ec4cd6d5ea638e8f204590c0fc02f1c907"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_registry_admission.cpp",
+      "bytes": 9304,
+      "sha256": "0608ac3caa22bab5a5dd464a77fcfb5e08f6809c180fdba17762d684fed9ed45"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_core.cpp",
+      "bytes": 37129,
+      "sha256": "72953c9e4945faa52de2de544d04ca34f69f52b3a4d09d227fa54b5d00ebadd5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\cmake\\native_game.cmake",
+      "bytes": 66918,
+      "sha256": "65b773a34eaa6b803ba59863954433d642c010c84bd226015f81aef2bc966264"
+    }
+  ],
+  "patch": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\source-review01\\REGISTRATION_FIX.diff",
+    "bytes": 1900,
+    "sha256": "d635e86cb953b6e9f031c1a8ce7382af59bb138306e4c630d190b5e30207baea"
+  },
+  "input_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\source-review01\\READ_ONLY_INPUT_MANIFEST01.json",
+    "bytes": 135028,
+    "sha256": "452917aec88be596728a5355dac3ebe692061e2f38ca72b4ff89528eb8328375"
+  },
+  "review_findings": [],
+  "reasoning": [
+    "register_factory first admits owner thread/current Session, then refuses busy/diagnostic-active and sealed before any allocation. Duplicate ID returns existing immutable entry before callback validation/lease/allocation; no size/factory replacement. Existing Core unit explicitly duplicates40F with size99 and empty callbacks, preserving old8B entry.",
+    "New retained canonical Session lease owns this actual Core across all allocation observers; Busy is installed before heap_object and vector growth. Guard unwinds before Session lease releases, avoiding a retained Core cycle and a dangling Busy reference.",
+    "After entry preparation access is rechecked. After ordered vector append access is rechecked and failed admission pops the just-appended entry. Mutation APIs reject busy, so nested callback cannot append/reorder the same registry while outer publication is pending.",
+    "Before-fix identical immutable fixture reached a named runtime assertion with normalexit1 afterpositivecontrol; no compilerfailure/crash counted as reproduction. After-fix samefixture reached244checks/4measuredallocationpositions/16observers/4actualallocationrefusals with normalexit0, plus originalCore clientPASS. Source-before/after receipts and original binary retained.",
+    "Fixture uses actual Session, real memory owners/Permanent allocator, retained read-only ContentVolume and Session-owned Core. One-shot globalnew probes exercise nested same-key registration, nested construction, lastSessionrelease and lastSession+Corerelease at EVERY measuredallocation. Failurecut controls verify host/Permanentownershiprollback and actualregistryretry; foreignthreadcasejoinsbeforeassert.",
+    "Metadata constructor/destructor callbacks are explicit fixtures required to remain uncalled, not source EngineStart success. Abort is test-only sentinel; expected reproduction uses namedcaughtassertion/exit1, and post-fix normalpassproves sentinel neverran.",
+    "Existing395generated CPP units plusexacttable match actual inventory hashes; actual pinnedELF, seed/catalogueinputs, both overlay manifests/rawoverlays/CSVmaps and VUtable/strictcorpusreceipt hashes match.493VUdeclarations counted. No regeneration needed to establish these identities.",
+    "All tracked recomp inputs are byte-identical to HEAD; current two startupgenerator hashes derive the existing R/build cache directory. Its three generatedoutputs are byte-identical to the preserved before-build cache epoch. No generator/helper module imported or executed."
+  ],
+  "counts": {
+    "static_aot_units": 395,
+    "table_files": 1,
+    "vu_table_keys": 493,
+    "recomp_tracked_files": 32,
+    "cached_startup_files": 3,
+    "focused_checks": 244,
+    "allocation_positions": 4,
+    "observers": 16,
+    "allocation_refusals": 4,
+    "review_builds": 0,
+    "review_test_runs": 0,
+    "regenerations": 0,
+    "canonical_edits": 0,
+    "ledger_edits": 0,
+    "oracle_runs": 0
+  },
+  "limits": [
+    "Independent source/receipt/hash inspection only. Parent receipts supply measured execution; reviewer did not rebuild/rerun.",
+    "Only registration allocation/reentry/lifetime repair reviewed. No world-plugin implementation, factory execution, EngineStart/GPU/gameplay/ownership credit admitted.",
+    "Post-access rollback branches inspected; fixture does not inject an arbitrary private retired flag. Reviewed public APIs cannot replace canonical Core while retained Session+busy hold. No claim of arbitrary concurrent raw-borrow lifetime safety.",
+    "Native Core missing callbacks still fail byname rather than original default callback substitution; existing native policy unchanged. Busy reentry/lifetime protection is native safety behavior, not an original PS2 register-ABI equivalence claim.",
+    "VUtable/strictcorpusreceipt inventory hashes checked; no new VU instruction execution or per-VU-source comparison beyond hashes actually supplied by inventory.",
+    "No hydrate_retail_inputs.py, reproduce_aot_pipeline.py or generate_ledgers.py import/execution; no compilation, generator, protected-input/settings/project mutation."
+  ],
+  "parent_receipts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-before-fix01\\RESULT.json",
+      "bytes": 8390,
+      "sha256": "275511e8f2aa3554e20c4021073742c9ef79cd6c8e03e8a513a572f0849abb91"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-after-fix01\\RESULT.json",
+      "bytes": 10594,
+      "sha256": "6061032dd531b24a8ff40c4274c609f640bbce925d4d456eba264b98e0eb1b90"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-before-fix01\\BINARY_PRESERVATION01.json",
+      "bytes": 631,
+      "sha256": "850045be0a9c1cbd38ca49038e826e3ffdedc08e137dc54729299afba15c3d9c"
+    }
+  ],
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\source-review01\\review_registry_publication01.py",
+    "bytes": 11212,
+    "sha256": "f6b78fa3f1402379b5aaa0c752cafbd2d77f4d56d59a20512947fe39e574a591"
+  }
+}

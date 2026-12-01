@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\Codex\work\mkar-native-world-plugins-20261201\registry-publication01\refresh_prototypes_audit_only01.py", line 101, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "D:\Codex\work\mkar-native-world-plugins-20261201\registry-publication01\refresh_prototypes_audit_only01.py", line 39, in main
+    assert not any(x in buildlog for x in ('hydrate_retail_inputs.py','reproduce_aot_pipeline.py','generate_ledgers.py','--native-startup','--replace-generated','--out-dir')),'Baseline executed forbidden generation'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Baseline executed forbidden generation

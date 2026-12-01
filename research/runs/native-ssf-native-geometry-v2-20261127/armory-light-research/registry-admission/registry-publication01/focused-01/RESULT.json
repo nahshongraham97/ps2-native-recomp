@@ -1,0 +1,198 @@
+{
+  "schema": "mkar.registry-only.focused.v1",
+  "build_targets": 6,
+  "targets_executed": 5,
+  "targets_passed": 5,
+  "status": "PASS",
+  "build": {
+    "argv": [
+      "C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+      "-C",
+      "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+      "-j3",
+      "-k1",
+      "-v",
+      "mka_native_retail_startup",
+      "test_native_retail_renderer_registry_admission",
+      "test_native_retail_renderer_profiles",
+      "test_native_retail_render_definitions",
+      "test_native_retail_renderer_core",
+      "test_native_headless_entry_run"
+    ],
+    "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+    "exit_code": 0,
+    "seconds": 80.18364920001477,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\BUILD.stdout.log",
+      "bytes": 171879,
+      "sha256": "e816203e61db030953060c4a1e00aa4584c0d0fa6862c0789b6a55072dfbcffe"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\BUILD.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "results": [
+    {
+      "name": "test_native_retail_renderer_registry_admission",
+      "argv": [
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_renderer_registry_admission.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.13433469997835346,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_retail_renderer_registry_admission.stdout.log",
+        "bytes": 242,
+        "sha256": "1097d19f25c420eac1997d58eb892f0816b6087c2bc60f4333ebdaf1847e2582"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_retail_renderer_registry_admission.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected_exit": 0,
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_renderer_registry_admission.exe",
+        "bytes": 3011072,
+        "sha256": "d4f1454defafae15d97c44f9198558eaca534b692050a490e40416265030f525"
+      },
+      "measured_summary": [
+        "NATIVE_RENDERER_REGISTRY_ADMISSION_READY",
+        "PASS_NATIVE_RENDERER_REGISTRY_ADMISSION 244 checks; 4 allocation positions; 16 observers; 4 allocation refusals; no factory/EngineStart/GPU/gameplay claim"
+      ]
+    },
+    {
+      "name": "test_native_retail_renderer_profiles",
+      "argv": [
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_renderer_profiles.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.11489699999219738,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_retail_renderer_profiles.stdout.log",
+        "bytes": 177,
+        "sha256": "49ac30a05959e1a410c6226a1fe623e8a4fe05f8677cadfba062958b303bb6bc"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_retail_renderer_profiles.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected_exit": 0,
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_renderer_profiles.exe",
+        "bytes": 3023360,
+        "sha256": "9b2ed62d29efbf7b421e200c83afbc3da0ea80491e6cf45ecf8605ff4bbe2070"
+      },
+      "measured_summary": [
+        "NATIVE_RENDERER_PROFILES_READY",
+        "PASS_NATIVE_RENDERER_PROFILES 357 checks; actual default0409 refusal and effective diagnostic lifetimes; no factory fixtures/GPU/gameplay claim"
+      ]
+    },
+    {
+      "name": "test_native_retail_render_definitions",
+      "argv": [
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_render_definitions.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.04861180001171306,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_retail_render_definitions.stdout.log",
+        "bytes": 236,
+        "sha256": "69e59a1aa98164949b08a6aed6929f9ae0c7d0465bace1c4f1b529776dc37862"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_retail_render_definitions.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected_exit": 0,
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_render_definitions.exe",
+        "bytes": 2054144,
+        "sha256": "1f083dc9c471e20709f0d08773c2aa75edaa9e47311be9ca19fe8aa8cc13c11f"
+      },
+      "measured_summary": [
+        "NATIVE_RENDER_DEFINITIONS_READY",
+        "PASS_NATIVE_RENDER_DEFINITIONS 292 checks; five pending source definitions; three unbound rights profiles; 4 append/observation allocation failures; 5 birth allocation failures; no activation/GPU claim"
+      ]
+    },
+    {
+      "name": "test_native_retail_renderer_core",
+      "argv": [
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_renderer_core.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.12106210002093576,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_retail_renderer_core.stdout.log",
+        "bytes": 121,
+        "sha256": "edc97911260b9ec5a65c07bee14f3f9055bb26c71cd47d7c84beb54b602bc96e"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_retail_renderer_core.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected_exit": 0,
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_renderer_core.exe",
+        "bytes": 3436032,
+        "sha256": "76c0ef7d53318940fc9857f20b8c63855cececc01be71b44f5ab1db1330e06bd"
+      },
+      "measured_summary": [
+        "PASS_NATIVE_RENDERER_REGISTRY_ERROR_DOMAIN_SOURCE; otherfactories/1B72B0/126420 are explicit fixtures;no platform start"
+      ]
+    },
+    {
+      "name": "test_native_headless_entry_run",
+      "argv": [
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_headless_entry_run.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 3.178348499990534,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_headless_entry_run.stdout.log",
+        "bytes": 1173,
+        "sha256": "3509323a1d383437fa035b23706cd5ea0c8bac40a9bbad493352374ffb62bc98"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\focused-01\\test_native_headless_entry_run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected_exit": 0,
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_headless_entry_run.exe",
+        "bytes": 7545856,
+        "sha256": "9d043722b8cf48607e7fbd334302415477cea2b3a9d6f726b35e9a44960c306d"
+      },
+      "measured_summary": [
+        "[headless-gate] PASS_REQUIRED_1CDBE0_STOP: exact source boundary; registration/flag/count plus five pending definitions; later reset not reached; zero game/movie frames; 1 distinct placeholders/1 calls (observed, not whole-game acceptance)."
+      ]
+    }
+  ],
+  "source_changes": [],
+  "source_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\SOURCE_FILES_BEFORE.json",
+    "bytes": 133256,
+    "sha256": "7e78302d45137762f8088593da9318ebc0cd66d4e722571638954b2c9ce45d3a"
+  },
+  "old_build_unchanged": true,
+  "scope": "Incremental registry-only native component evidence, not EngineStart/gameplay/native credit."
+}

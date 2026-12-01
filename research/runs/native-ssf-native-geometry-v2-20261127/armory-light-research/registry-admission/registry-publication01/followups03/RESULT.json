@@ -1,0 +1,161 @@
+{
+  "schema": "mkar.registry-only.followups.v1",
+  "status": "PASS",
+  "steps": [
+    {
+      "name": "headless",
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\run_check.py",
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\headless-02",
+        "client",
+        "test_native_headless_entry_run"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation",
+      "exit_code": 0,
+      "seconds": 3.5841363000217825,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups02\\headless.stdout.log",
+        "bytes": 1308,
+        "sha256": "62dcc8b5bf3a30ce2959b981186d54944b746f135a695889f2d4efac46f8dba2"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups02\\headless.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "negative",
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\run_check.py",
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\negative-01",
+        "client",
+        "test_native_startup_missing_bindings"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation",
+      "exit_code": 0,
+      "seconds": 0.6276361999916844,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups02\\negative.stdout.log",
+        "bytes": 169,
+        "sha256": "28bd46175e5e00a14452c20aa96f4e062a53bcb28dc22ed24d8f5dc632aec849"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups02\\negative.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "validation",
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\run_validation03.py"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation",
+      "exit_code": 0,
+      "seconds": 245.70194480000646,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\validation.stdout.log",
+        "bytes": 10006,
+        "sha256": "30e78158cb51a6c5f2a6c29914edf41e161baf79dc7655ec5f439393e6e028d8"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\validation.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "sync",
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\sync_verify.py"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation",
+      "exit_code": 0,
+      "seconds": 0.31179920001886785,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\sync.stdout.log",
+        "bytes": 80,
+        "sha256": "0cf2a0eabb215ab426d8f85738777abb799c70c9f31b9e3f640e2725c06f7f37"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\sync.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "headless": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\headless-02\\RESULT.json",
+    "bytes": 1499,
+    "sha256": "23779bf186b5dfbeda00659fe24385d72f32005f2556a4ba94d3557fd7bd2785"
+  },
+  "negative": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\negative-01\\RESULT.json",
+    "bytes": 1507,
+    "sha256": "153745a187725721bfb4226717de8c69d3dd9ee53ac877eb2a750e754b02d89d"
+  },
+  "canonical_native_check_phase": "client; existing measured binaries; no headless/negative build phase claimed",
+  "validation": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\validation-02\\RESULT.json",
+    "bytes": 16274,
+    "sha256": "a6c8d6cfe2c4d8c5f671ab5d68f988fdb5abcc76b6652e1af6e3b93db6a26cf2"
+  },
+  "validation_adapter": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\run_validation03.py",
+    "bytes": 6131,
+    "sha256": "e6bccb602345609f3abc91c6e82817e3c59f5a76d2a28167cc7538bbc0f4b0a7"
+  },
+  "validation_preflight": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\VALIDATION_NO_GENERATION_PREFLIGHT03.json",
+    "bytes": 945,
+    "sha256": "a9a268a60460254c9df36f0529ad1625d4a8266462e4f0430f2778a21a5053f7"
+  },
+  "protected": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\PROTECTION.json",
+    "bytes": 350,
+    "sha256": "c75cf9c6a4ba6a6d23c06bf3286a2b09ab70d49a51ea5c396bbf5e71648e0daa"
+  },
+  "protected_files": 4730,
+  "sync_exit_code": 0,
+  "generation_correction_delivery": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\GENERATION_CORRECTION_DELIVERY.json",
+    "bytes": 2933,
+    "sha256": "75f20bb215050c3aa5bfecd8d013446110678141eb3aac7b1f3a980986400a57"
+  },
+  "validation_native_output_appendix": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups03\\VALIDATION_NATIVE_OUTPUT_RECIPE_APPENDIX.json",
+    "bytes": 1816,
+    "sha256": "6150b8cf2d72ea72191ef16d69b572e02570d8d353c6947f0e75825eb6a01c11"
+  },
+  "validation_native_output_invocations": 1,
+  "preserved_first_followup_failure": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\followups01\\native.FAILURE.json",
+    "bytes": 3240,
+    "sha256": "6356a3435ec59f82b9ad62f58201714ca7380244462641791e494010d05b2e0a"
+  },
+  "preserved_validation_guard_failure": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\validation-01\\RESULT.json",
+    "bytes": 425,
+    "sha256": "e11c55a653864dfadf8de5c0a6ae338adbc0f0f9f535ed0dde664c2c30bc8296"
+  },
+  "windows_parser_preflight": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\WINDOWS_GENERATION_GUARD_PREFLIGHT03.json",
+    "bytes": 417,
+    "sha256": "7fcf4e9a5b7f187ad9ba4946f09520d39a18141e14b48d587fbdff78d9e3d9d2"
+  },
+  "three_skipped_entrypoints": 0,
+  "full_retail_EE_VU_generation": 0,
+  "oracle_runs": 0,
+  "game_frames": 0,
+  "movie_frames": 0,
+  "scope": "Registry guard fix followups only; exactrequired1CDBE0 headless stop, actualmissing-binding component, strictsemanticvalidation, readonlysync andestablished4730protection. Native test-output recipes counted explicitly inappendices; no WorldWIP or whole-game credit."
+}
