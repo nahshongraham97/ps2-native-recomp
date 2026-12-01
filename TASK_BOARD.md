@@ -27,7 +27,7 @@ R192 supplies gameplay and telemetry evidence. The November 10 playable mileston
 
 ![Porting Progress](progress.svg)
 
-**Verified Fork Commit**: [`6cc96946`](https://github.com/nahshongraham97/ps2-native-recomp/commit/6cc969468ac84342ee42368531f46c099f7d07af) (source and evidence checkpoint)
+**Verified Fork Commit**: [`60027a62`](https://github.com/nahshongraham97/ps2-native-recomp/commit/60027a62dee13053baff2cca38ccfdf3580feaf5) (source and evidence checkpoint)
 
 ### Tier 1 · Catalogued & Classified (`research/ledger/functions.csv`)
 - Bounded ownership of 15,669 callable entries · verified-renderware 8, verified-game 12, verified-other-library 0, inferred-renderware 140, inferred-game 130, inferred-other 0, unresolved 15,379.
