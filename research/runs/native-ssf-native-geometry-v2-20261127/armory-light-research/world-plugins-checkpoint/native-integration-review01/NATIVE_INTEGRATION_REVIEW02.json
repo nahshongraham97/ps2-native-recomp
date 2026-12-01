@@ -1,0 +1,279 @@
+{
+  "schema": "MKA_WORLD_PLUGIN_TYPED_NATIVE_INTEGRATION_REVIEW_V1",
+  "status": "SOURCE_IDENTITIES_AND_CAMERA509_LIFECYCLE_CLOSED_NATIVE_INTEGRATION_REQUIRED",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\native-integration-review01\\WORD_JOIN01.json",
+    "bytes": 39432,
+    "sha256": "b0541c118251d312fcda51308961134a427a1ebb61a45b5b806fba3668221e78"
+  },
+  "heads": {
+    "fork": "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f",
+    "parent": "bec6d97ad01c749bb9c4dc977b16220bdb8ef4cc"
+  },
+  "instructions": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\AGENTS.md",
+      "bytes": 31579,
+      "sha256": "09dc59b585fc7eaf62c3dbe12841c0c11908afca5a8935e14fc946da684bd599"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\PORT_STATUS.md",
+      "bytes": 219212,
+      "sha256": "4198cc2b05c9e95f38a325ba5744097093364d1b9e1f1bcb60f6542923ae083b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\NATIVE_PORT_EXECUTION_CONTRACT.md",
+      "bytes": 41383,
+      "sha256": "915a97a11c5fede76b7dee66409b86bfbb5b757a52c82af0987cc424f93983a0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\ROADMAP.md",
+      "bytes": 17329,
+      "sha256": "1fa9e10772f69f10507c89e4ba1fef37fa4939f8ad590f361a4caf7cf504a034"
+    }
+  ],
+  "A1_A8": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+    "bytes": 73977,
+    "sha256": "7e388236d773b9f5d1e359ff560e3cf5a775f53a512ee82ea9cbab3ad5b8ce7d"
+  },
+  "corrections": [
+    "1A6510/5A3630 is CAMERA, not Frame. Actual1A65A0 producer writes base type4, view/projection/clip fields then invokes registry constructors. No Frame509 row is present in1CF020.",
+    "1CFA00 is complete8-byte JR/LI1, not stream setup.",
+    "1CCEF0 and1CDBD0 are complete8-byte JR/MOVEv0,zero and install no stream callbacks in this binary. Their separate zero-size plugin registrations are real.",
+    "ID1F rows are Atomic,World,WorldLeafSector,Material. No Clump1F row is present. Stream handlers and PDS rights callbacks are separate registration roles."
+  ],
+  "registry_identities": [
+    {
+      "registry": "005a3630",
+      "kind": "camera",
+      "registration": "001a6510",
+      "producer": "001a65a0",
+      "evidence": "Producer type4, view-window/inverse-window/near/far/fog fields, base callbacks, final1A3480(5A3630,camera)."
+    },
+    {
+      "registry": "005a4280",
+      "kind": "atomic",
+      "registration": "001ca1f0",
+      "evidence": "Prior published exact actual Atomic producer/reader proof in game-plugins/native-review01/REGISTRY_CLASS_PROOF01.json; not renamed from a reference library."
+    },
+    {
+      "registry": "005a42a0",
+      "kind": "clump",
+      "registration": "001ca220",
+      "producer": "001c9f00",
+      "consumer": "0022b460",
+      "evidence": "Producer type2 and three child-member lists; stream consumer constructs that object, binds frame hierarchy, reads geometry-list/atomic records, invokes this registry extension reader, and destroys through1C9FC0 on error."
+    },
+    {
+      "registry": "005a42c0",
+      "kind": "geometry",
+      "registration": "001cacd0",
+      "producer": "001ca7a0",
+      "evidence": "Producer validates vertex/triangle counts, allocates vertex colors/UV arrays/triangle records/material list, sets type8, invokes1A3480(5A42C0,geometry)."
+    },
+    {
+      "registry": "005a42e0",
+      "kind": "light",
+      "registration": "001cb5a0",
+      "producer": "001cb630",
+      "evidence": "Producer type3 with passed light subtype, RGBA float defaults, frame synchronization hook and world-member list, flags3; invokes1A3480(5A42E0,light). Prior admitted light consumers distinguish directional/ambient subtype and read this color/frame representation; no inference from a callback name."
+    },
+    {
+      "registry": "005a4300",
+      "kind": "material",
+      "registration": "001cbda0",
+      "evidence": "Prior exact Material producer/reader proof."
+    },
+    {
+      "registry": "005a4330",
+      "kind": "world_leaf_sector",
+      "registration": "001ccec0",
+      "evidence": "Prior exact leaf-sector producer/destructor proof; different from World."
+    },
+    {
+      "registry": "005a4350",
+      "kind": "world",
+      "registration": "001cdba0",
+      "evidence": "This wrapper forwards to5A4350; prior complete1CD6E0 World producer proof. Not the WorldLeaf registry."
+    }
+  ],
+  "actual_registration": {
+    "entry": "001cf020",
+    "range": [
+      "001cf020",
+      "001cf2f8"
+    ],
+    "calls": 21,
+    "order": [
+      "Core509(12,1CDD50,1CDE40)",
+      "Camera509(28,1CDFD0,1CE080,copy1CE030)",
+      "Atomic509(8,1CE4C0,1CE510,copy1CE500)",
+      "Clump509(8,1CE5F0,1CE660,copy1CE620)",
+      "Light509(8,1CE950,1CE9C0,copy1CE980)",
+      "Geometry50E(0,null lifecycle)",
+      "WorldLeaf50E(0,null lifecycle)",
+      "Geometry50E stream(1CEF50,null,1CEFA0)",
+      "WorldLeaf50E stream setter: no effect/return0",
+      "Geometry510(0,null lifecycle)",
+      "WorldLeaf510(0,null lifecycle)",
+      "Geometry510 stream(1CEFB0,null,1CEFF0)",
+      "WorldLeaf510 stream setter: no effect/return0",
+      "Atomic1F(0,null lifecycle)",
+      "Atomic1F stream(1C9110,null,1C9190)",
+      "World1F(0,null lifecycle)",
+      "World1F stream setter: no effect/return0",
+      "WorldLeaf1F(0,null lifecycle)",
+      "WorldLeaf1F stream setter: no effect/return0",
+      "Material1F(0,null lifecycle)",
+      "Material1F stream(1CB820,null,1CB8A0)"
+    ],
+    "width_and_failure": "OR combines all21 returned values into source64-bit GPR; BGEZ at1CF2CC tests signed64 result after every registration has run. No early per-call rollback in this body. If nonnegative calls1CFA00 then SLTU normalizes nonzero; its actual literal1 makes final true. This does not establish individual append/callback semantics.",
+    "production": "Current actual126420 must call the real typed setup at1CDBE0/1CF020 before EngineOpen/Start; no alternate diagnostic225D40 ingress or empty success.",
+    "total_direct_calls_including_terminal_literal_helper": 22
+  },
+  "camera509": {
+    "constructor": {
+      "range": [
+        "001cdfd0",
+        "001ce02c"
+      ],
+      "words": 23,
+      "typed_state": [
+        "scratch sector-list owner initially absent",
+        "scratch count0",
+        "update word0",
+        "attached World absent",
+        "saved base begin/end/synchronize behavior"
+      ],
+      "order": "Zero scratch,count,update; save camera original begin(+18),end(+1C),sync(+10); install closed world wrappers; JR delay clears attachedWorld. No allocation or callbacks in constructor."
+    },
+    "destroy": {
+      "range": [
+        "001ce080",
+        "001ce0f4"
+      ],
+      "order": "If scratch pointer nonzero call actual registered free service; clear scratch only after callback returns. Then count/update0, restore base begin,end,sync behavior in that order; return original Camera. Attached World is not explicitly cleared here."
+    },
+    "copy": {
+      "range": [
+        "001ce030",
+        "001ce080"
+      ],
+      "order": "Zero destination scratch/count/update. If source attachedWorld nonnull, invoke1CF300(world,destinationCamera); otherwise no attach call. Does not copy source cache or manufacture a World. Destination initialized-constructor/clone caller obligation remains required."
+    },
+    "begin": {
+      "range": [
+        "001cdee0",
+        "001cdf14"
+      ],
+      "order": "Publish this Camera attachedWorld into shared Core-world context; load16-bit unsigned serial, add1 then store low16; tailcall saved base begin behavior with original Camera. Stores occur before call; failure does not imply rollback."
+    },
+    "end": {
+      "range": [
+        "001cdf20",
+        "001cdf3c"
+      ],
+      "order": "Clear shared currentWorld before tailcalling saved base end behavior."
+    },
+    "synchronize": {
+      "range": [
+        "001cdf40",
+        "001cdfc8"
+      ],
+      "order": "Call saved base synchronize first. Null return yields null. Nonnull and no attachedWorld returns Camera. AttachedWorld calls1CEA70(World,Camera), then actual69F330 callback(0,0,World-field0C==1); callback result ignored, return Camera. Meaning of that platform callback is not inferred here."
+    },
+    "attach": {
+      "range": [
+        "001cf300",
+        "001cf348"
+      ],
+      "order": "If Camera has nonnull Frame, invoke1A7510(Frame) before publishing attachedWorld. Return original World argument."
+    },
+    "currently_missing": [
+      "Actual native per-Camera509 scratch/cache and lifecycle chain",
+      "Core-associated shared currentWorld and16-bit serial from actual509 Core constructor",
+      "Complete1CEA70 World/Camera consumer behavior and native cache owners",
+      "Actual69F330 callback producer/ABI/platform effect beyond observed arguments",
+      "Source Camera clone caller that constructs destination state and invokescopy in correct order"
+    ]
+  },
+  "native_coverage": [
+    {
+      "owner": "NativeRetailRendererCore",
+      "reusable": "Actual persistent Session-associated Core; typed register_factory, phase sealing, effective callback retention, construction unwind, native allocator/admission patterns.",
+      "missing": "Core509 and object-definition catalogue/state are not currently registered. Pending PDS131 catalogue is separate and cannot stand in for509."
+    },
+    {
+      "owner": "RetailRendererImageExtension/RetailRendererRasterExtension",
+      "reusable": "Actual immutable definitions + shared typed per-resource state, construct/destroy chains and rollback are structural patterns.",
+      "missing": "No copy hook; not a generic substitute for Camera/Atomic/Clump/Light semantics. Do not bind a different object class by pluginID."
+    },
+    {
+      "owner": "NativeRetailRendererCameraModule",
+      "reusable": "Real base camera/frame/raster identity, Session guards, native target lifecycle, create/destroy and explicit synchronize boundary.",
+      "missing": "Header explicitly initial-empty-registry; BaseCameraRecord has no509 state. Existing GL begin/end/synchronize are component presentation operations, not proved509 world wrappers."
+    },
+    {
+      "owner": "NativeRetailCameraWorldLink",
+      "reusable": "Existing real weak World identity and update-word projection; actual1CF300-final-store and detach semantics.",
+      "missing": "Only substate, not constructor hook/cache/shared context. create_camera_producer currently allocates it separately; integrate as the same actual Camera-owned509 subowner to avoid duplicate World fields."
+    },
+    {
+      "owner": "NativeRetailRendererFrames",
+      "reusable": "Real Frame lifetime/dirty hierarchy and associated Camera identity.",
+      "missing": "No509 row here. Existing empty Frame extension registry restriction is independent and must not be renamed Camera509."
+    },
+    {
+      "owner": "NativeRetailRendererMaterials/Geometry/World",
+      "reusable": "Existing typed native services/resources and live Material/Raster identity; preserve diagnostic use.",
+      "missing": "Those diagnostic host containers are not the source0409/040A/040B/0412 constructors. Geometry/World data and draw objects do not implement actual generic Atomic/Clump/Light509 lifecycle or stream extension effects."
+    },
+    {
+      "owner": "RetailWorldLight",
+      "reusable": "Typed bounded scene-light lifetime and ambient/directional data.",
+      "missing": "Not the complete source type3 Light object with509 world membership/copy/cleanup. Source and native subtype enums differ by intentional mapping; never reinterpret raw values."
+    },
+    {
+      "owner": "RetailSsfGeometryData",
+      "reusable": "Authenticated decoded source attributes and rights metadata.",
+      "missing": "Header expressly says no RW wrapper manufacture; decoded clump/atomic indices are not actual native Clump/Atomic object handles."
+    }
+  ],
+  "recommendation": {
+    "first_connected_change": "Core-owned typed native world-plugin definitions installed by actual1CDBE0/1CF020, paired with actual509 Core context callbacks once sourceagent closes them. Reuse Core metadata lifetime and registered callback protocol; no source offset registry or byte-layout replica.",
+    "camera_binding": "Actual Camera birth consumes a closed Camera-world definition and owns its typed509 state. Use the existing WorldLink as the attachedWorld/update subowner; add native scratch sector-owner collection and closed base-operation composition, not raw saved source addresses. Destroy/copy/begin/end/synchronize must consume the SAME actual state and actualCore context.",
+    "no_success_shortcut": "Registering source-backed definitions may advance startup registration without constructing GPU services. It must not mark EngineOpen/Start, source pipeline factories/rights, world visibility or fullCamera creation complete. Nonempty unproved operations fail by exact dependency before publication; actual literal no-effect helpers1CCEF0/1CDBD0/1CFA00 need no invented callback.",
+    "safety": "Use weak Core/Session links to prevent cycles; retain actual Session/Core/resource handles through operations and callbacks, revalidate after allocation/callouts. Exact owner identity, phase/busy guards, transactional allocation/publication and retryable cleanup must preserve existing native journal semantics. Any atomicity stronger than original partial-registration failure is an explicitly recorded native safety divergence.",
+    "next_source_inputs": [
+      "Sourceagent Core5091CDD50/1CDE40 full context initialization/lifetime",
+      "Atomic/Clump/Light509 callbacks and actual owner/copy consumers before implementing their states",
+      "1CEA70 and actual69F330 writer/target before Camera world synchronization implementation",
+      "Geometry50E/510 and Atomic/Material1F typed stream-consumer contracts before decoded-resource adoption"
+    ]
+  },
+  "limits": [
+    "Original words/listings/object drafts remain private; no canonical changes/build/model/oracle/game runs.",
+    "Original bytes and native API inventory do not establish native behavior comparison, GPU parity or whole-game admission.",
+    "Core509 callback state is sourceagent-owned; not re-exported or guessed here.",
+    "Camera clone calling protocol, world cache visibility and platform callback remain named unbound dependencies."
+  ],
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "correction": {
+    "previous_review": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\native-integration-review01\\NATIVE_INTEGRATION_REVIEW01.json",
+      "bytes": 14647,
+      "sha256": "28c9253299da5d7badfe251f5cd14aeed32840c2414a4e444458038b28e43f6b"
+    },
+    "original_word_receipt": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\native-integration-review01\\WORD_JOIN01.json",
+      "bytes": 39432,
+      "sha256": "b0541c118251d312fcda51308961134a427a1ebb61a45b5b806fba3668221e78"
+    },
+    "scope": "Original receipt instruction/range/hash/count joins remain valid. A semantic prose note incorrectly counted terminal1CFA00 among registration calls:21 registration calls, then one conditional literal-return helper,22 total JAL. Original review01/sealer retained; this review supersedes only that count/prose."
+  }
+}

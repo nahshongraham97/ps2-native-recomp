@@ -1,0 +1,179 @@
+{
+  "schema": "mkar.world-plugins.falsification-independent-result-join.v1",
+  "status": "PASS_CURRENT_CASE_FILES_AND_IMMUTABLE_FIXTURES",
+  "result": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\RESULT.json",
+    "bytes": 2656054,
+    "sha256": "6127751ee9af3eedaef0432bee78b3b4326de2ce1f7202f37208db018a988e3c"
+  },
+  "cases": [
+    {
+      "name": "positive_world_metadata",
+      "kind": "private_positive",
+      "exit_code": 0,
+      "expected_assertion": null,
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj",
+        "bytes": 45283,
+        "sha256": "ca17bdff3150dbbea71d07f617c4613f7edda1af0a1dcb3271fbb3d06d5fcabf"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\positive_world_metadata\\test_native_retail_world_plugins.exe",
+        "bytes": 3053568,
+        "sha256": "2fbb5155214cf2f74dff2bc7b7cf7c033fa04cd51aa0acc2c3870a1f6d68fc09"
+      }
+    },
+    {
+      "name": "positive_world_stores",
+      "kind": "private_positive",
+      "exit_code": 0,
+      "expected_assertion": null,
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_renderer_world_stores.dir\\tests\\test_retail_renderer_world_stores.cpp.obj",
+        "bytes": 70264,
+        "sha256": "ebdae9f14b1244257cf6a5ba78febd230ec31d805f2a2a174a369b60f5c443f6"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\positive_world_stores\\test_native_retail_renderer_world_stores.exe",
+        "bytes": 3070464,
+        "sha256": "d0a7b7f3218b4ee8af365173cdd684645ddf3d1ecc3b7f3a1f964e4beb845a39"
+      }
+    },
+    {
+      "name": "world_core_payload_0502_corrupt",
+      "kind": "source_plant",
+      "exit_code": 1,
+      "expected_assertion": "source Core registration order and payload metadata",
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj",
+        "bytes": 45283,
+        "sha256": "ca17bdff3150dbbea71d07f617c4613f7edda1af0a1dcb3271fbb3d06d5fcabf"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\world_core_payload_0502_corrupt\\test_native_retail_world_plugins.exe",
+        "bytes": 3053568,
+        "sha256": "9a93fc82cdb484154afe7c54ff20cd154aceb23a741e1f07f3e8d9f5170d355d"
+      }
+    },
+    {
+      "name": "world_camera_509_payload_corrupt",
+      "kind": "source_plant",
+      "exit_code": 1,
+      "expected_assertion": "all seventeen source object rows preserve class/order/ID/size/lifecycle/stream/always",
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj",
+        "bytes": 45283,
+        "sha256": "ca17bdff3150dbbea71d07f617c4613f7edda1af0a1dcb3271fbb3d06d5fcabf"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\world_camera_509_payload_corrupt\\test_native_retail_world_plugins.exe",
+        "bytes": 3053568,
+        "sha256": "20a787bea8ffc99f0db0543aeef2cb7047fae9a6ee8f072107f5eda2d4f07c5e"
+      }
+    },
+    {
+      "name": "world_geometry_mesh_reader_lost",
+      "kind": "source_plant",
+      "exit_code": 1,
+      "expected_assertion": "all seventeen source object rows preserve class/order/ID/size/lifecycle/stream/always",
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj",
+        "bytes": 45283,
+        "sha256": "ca17bdff3150dbbea71d07f617c4613f7edda1af0a1dcb3271fbb3d06d5fcabf"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\world_geometry_mesh_reader_lost\\test_native_retail_world_plugins.exe",
+        "bytes": 3053568,
+        "sha256": "0a228562f13caf64d152e5366e0833fd727124066b9163bf9ada8eb1758d31e8"
+      }
+    },
+    {
+      "name": "world_atomic_always_post_stream_lost",
+      "kind": "source_plant",
+      "exit_code": 1,
+      "expected_assertion": "all seventeen source object rows preserve class/order/ID/size/lifecycle/stream/always",
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj",
+        "bytes": 45283,
+        "sha256": "ca17bdff3150dbbea71d07f617c4613f7edda1af0a1dcb3271fbb3d06d5fcabf"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\world_atomic_always_post_stream_lost\\test_native_retail_world_plugins.exe",
+        "bytes": 3053568,
+        "sha256": "a2412127e2bd6054a3afec538c935eba12805f34aa0f8bcd8db5f727cb1a061d"
+      }
+    },
+    {
+      "name": "world_no_effect_stream_setter_accepts_payload",
+      "kind": "source_plant",
+      "exit_code": 1,
+      "expected_assertion": "no-effect setter is not a payload consumer",
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj",
+        "bytes": 45283,
+        "sha256": "ca17bdff3150dbbea71d07f617c4613f7edda1af0a1dcb3271fbb3d06d5fcabf"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\world_no_effect_stream_setter_accepts_payload\\test_native_retail_world_plugins.exe",
+        "bytes": 3053568,
+        "sha256": "59a75ca0e4cbb172bdbb13248b2c74f425a05f18af1b4a73f89410cc4b3d33a0"
+      }
+    },
+    {
+      "name": "world_unknown_object_birth_admitted",
+      "kind": "source_plant",
+      "exit_code": 1,
+      "expected_assertion": "unknown object fails by name",
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj",
+        "bytes": 45283,
+        "sha256": "ca17bdff3150dbbea71d07f617c4613f7edda1af0a1dcb3271fbb3d06d5fcabf"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\world_unknown_object_birth_admitted\\test_native_retail_world_plugins.exe",
+        "bytes": 3053056,
+        "sha256": "a33103cc0319491696c34f3accce083be056334f42d961bebfeee606469a1caf"
+      }
+    },
+    {
+      "name": "material_child_publication_reentry_guard_omitted",
+      "kind": "source_plant",
+      "exit_code": 1,
+      "expected_assertion": "child allocation cannot reenter publication or duplicate native records",
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_renderer_world_stores.dir\\tests\\test_retail_renderer_world_stores.cpp.obj",
+        "bytes": 70264,
+        "sha256": "ebdae9f14b1244257cf6a5ba78febd230ec31d805f2a2a174a369b60f5c443f6"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\material_child_publication_reentry_guard_omitted\\test_native_retail_renderer_world_stores.exe",
+        "bytes": 3069952,
+        "sha256": "85fe69b915f986e5be7885c1aef8e76636a38a96e738aafbcf818e9385d2132e"
+      }
+    },
+    {
+      "name": "geometry_child_publication_reentry_guard_omitted",
+      "kind": "source_plant",
+      "exit_code": 1,
+      "expected_assertion": "child allocation cannot reenter publication or duplicate native records",
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_renderer_world_stores.dir\\tests\\test_retail_renderer_world_stores.cpp.obj",
+        "bytes": 70264,
+        "sha256": "ebdae9f14b1244257cf6a5ba78febd230ec31d805f2a2a174a369b60f5c443f6"
+      },
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\falsification01\\geometry_child_publication_reentry_guard_omitted\\test_native_retail_renderer_world_stores.exe",
+        "bytes": 3069952,
+        "sha256": "5cb2600b9f570a50772ba76bfcd480d590585601755280aa715451a5c4ebaef7"
+      }
+    }
+  ],
+  "locked_inputs": 1929,
+  "changed_inputs": [],
+  "source_plants": 8,
+  "private_positives": 2,
+  "positive_status_label_note": "Inherited controller labels all successful cases PASS_EXPECTED_ASSERTION; actual positives are independently identified by null expected_assertion plus exact exit0/PASS marker. No mutation of historical result.",
+  "processes_live": 0,
+  "native_credit_delta": 0,
+  "full_Geometry_producer_EngineStart_gameplay": "OPEN"
+}

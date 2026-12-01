@@ -10,16 +10,15 @@ namespace mka::retail {
 namespace {
 
 struct NativeRetailGeometryObject {
-    alignas(16) std::uint8_t container[40]{};
     RetailRendererGeometryDescription desc{};
     std::int32_t ref_count{1};
 };
 
-template<class T, class Create>
+template<class T, class Create, class Readmit>
 std::shared_ptr<T> heap_object(
     const std::shared_ptr<NativeRetailRendererAllocatorService>& heap,
     RetailRendererGeometryFailure& f,
-    Create create) noexcept {
+    Create create, Readmit readmit) noexcept {
     static_assert(alignof(T) <= 16);
     auto allocation = heap->allocate(sizeof(T), f.allocator);
     if (!allocation) {
@@ -27,12 +26,15 @@ std::shared_ptr<T> heap_object(
         f.operation = "040b actual typed Permanent allocation";
         return {};
     }
+    if (!readmit()) return {};
     try {
         auto* object = create(allocation->data());
-        return std::shared_ptr<T>(object, [heap, alloc = std::move(*allocation)](T* p) mutable {
+        auto result = std::shared_ptr<T>(object, [heap, alloc = std::move(*allocation)](T* p) mutable {
             p->~T();
             alloc = memory::NativeAllocation{};
         });
+        if (!readmit()) return {};
+        return result;
     } catch (const std::bad_alloc&) {
         f.kind = RetailRendererGeometryError::allocation;
         f.operation = "040b actual native ownership";
@@ -42,6 +44,26 @@ std::shared_ptr<T> heap_object(
     }
     return {};
 }
+
+// Existing module creation retains its caller's Core admission contract.
+template<class T, class Create>
+std::shared_ptr<T> heap_object(
+    const std::shared_ptr<NativeRetailRendererAllocatorService>& heap,
+    RetailRendererGeometryFailure& failure, Create create) noexcept {
+    return heap_object<T>(heap, failure, std::move(create), [] { return true; });
+}
+
+// Same-thread resource birth owns the store until publication/rollback. A
+// retirement callout tombstones immediately and drains only after vector work.
+struct StoreCreationGuard {
+    bool& active;
+    bool& retired;
+    std::shared_ptr<NativeRetailRendererGeometry> owner;
+    StoreCreationGuard(bool& flag, bool& tombstone,
+        std::shared_ptr<NativeRetailRendererGeometry> retained) noexcept
+        : active(flag), retired(tombstone), owner(std::move(retained)) { active = true; }
+    ~StoreCreationGuard() { active = false; if (retired) owner->retire(); }
+};
 
 } // namespace
 
@@ -63,7 +85,7 @@ NativeRetailRendererGeometry::~NativeRetailRendererGeometry() {
     retire();
 }
 
-bool NativeRetailRendererGeometry::access(RetailRendererGeometryFailure& f) const noexcept {
+bool NativeRetailRendererGeometry::access_owner(RetailRendererGeometryFailure& f) const noexcept {
     f = {};
     if (std::this_thread::get_id() != thread_) {
         f.kind = RetailRendererGeometryError::wrong_thread;
@@ -80,6 +102,17 @@ bool NativeRetailRendererGeometry::access(RetailRendererGeometryFailure& f) cons
     if (retired_) {
         f.kind = RetailRendererGeometryError::retired;
         f.operation = "040b geometry module retired";
+        return false;
+    }
+    return true;
+}
+
+
+bool NativeRetailRendererGeometry::access(RetailRendererGeometryFailure& f) const noexcept {
+    if (!access_owner(f)) return false;
+    if (private_store_creation_) {
+        f.kind = RetailRendererGeometryError::reentrant;
+        f.operation = "native Geometry store birth active";
         return false;
     }
     return true;
@@ -143,41 +176,64 @@ std::optional<NativeRetailGeometryHandle> NativeRetailRendererGeometry::create_g
     RetailRendererGeometryDescription desc,
     RetailRendererGeometryFailure& f) noexcept {
     if (!access(f)) return {};
-
-    auto geom_obj = heap_object<NativeRetailGeometryObject>(
-        allocator_, f,
-        [&](void* p) {
-            auto* obj = new (p) NativeRetailGeometryObject();
-            obj->desc = desc;
-            obj->ref_count = 1;
-            return obj;
-        });
-    if (!geom_obj) {
-        f.operation = "040b native geometry object allocation";
+    const auto session = session_.lock();
+    std::shared_ptr<NativeRetailRendererGeometry> self;
+    try { self = shared_from_this(); }
+    catch (...) {
+        f.kind = RetailRendererGeometryError::owner;
+        f.operation = "native Geometry store lacks shared lifetime owner";
         return {};
     }
+    if (!session) {
+        f.kind = RetailRendererGeometryError::owner;
+        f.operation = "native Geometry store Session expired";
+        return {};
+    }
+    StoreCreationGuard birth(private_store_creation_, retired_, self);
+    const auto readmit = [&]() noexcept { return access_owner(f); };
 
+    auto object = heap_object<NativeRetailGeometryObject>(
+        allocator_, f, [&](void* address) {
+            auto* result = new (address) NativeRetailGeometryObject();
+            result->desc = desc;
+            result->ref_count = 1;
+            return result;
+        }, readmit);
+    if (!object) return {};
     auto rec = heap_object<NativeRetailGeometryRecord>(
-        allocator_, f,
-        [&](void* p) {
-            auto* r = new (p) NativeRetailGeometryRecord();
-            r->geometry = std::move(geom_obj);
-            return r;
-        });
-    if (!rec) {
-        f.operation = "040b geometry record allocation";
-        return {};
-    }
+        allocator_, f, [&](void* address) {
+            auto* result = new (address) NativeRetailGeometryRecord();
+            result->geometry = std::move(object);
+            return result;
+        }, readmit);
+    if (!rec) return {};
 
     try {
+        const auto maximum = records_.max_size();
+        if (records_.size() == maximum) {
+            f.kind = RetailRendererGeometryError::allocation;
+            f.operation = "native Geometry record host capacity";
+            return {};
+        }
+        if (records_.size() == records_.capacity()) {
+            const auto next = records_.empty() ? 1 :
+                records_.size() <= maximum / 2 ? records_.size() * 2 : maximum;
+            records_.reserve(next);
+            if (!readmit()) return {};
+        }
+        if (!readmit()) return {};
+        // Reserved storage and shared_ptr copy do not allocate or call game code.
         records_.push_back(rec);
-    } catch (...) {
+    } catch (const std::bad_alloc&) {
         f.kind = RetailRendererGeometryError::allocation;
-        f.operation = "040b geometry record registration";
+        f.operation = "native Geometry record retention allocation";
+        return {};
+    } catch (...) {
+        f.kind = RetailRendererGeometryError::native_exception;
+        f.operation = "native Geometry record retention exception";
         return {};
     }
-
-    return NativeRetailGeometryHandle(shared_from_this(), rec);
+    return NativeRetailGeometryHandle(self, rec);
 }
 
 bool NativeRetailRendererGeometry::destroy_geometry(
@@ -242,6 +298,7 @@ std::optional<RetailRendererGeometryObservation> NativeRetailRendererGeometry::o
 }
 
 std::size_t NativeRetailRendererGeometry::active_count() const noexcept {
+    if (retired_) return 0;
     return std::count_if(records_.begin(), records_.end(),
         [](const std::shared_ptr<NativeRetailGeometryRecord>& r) {
             return r && !r->retired && r->geometry;
@@ -250,6 +307,7 @@ std::size_t NativeRetailRendererGeometry::active_count() const noexcept {
 
 void NativeRetailRendererGeometry::retire() noexcept {
     retired_ = true;
+    if (private_store_creation_) return;
     for (auto& r : records_) {
         if (r) {
             r->retired = true;

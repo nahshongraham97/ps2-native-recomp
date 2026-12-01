@@ -9,11 +9,11 @@ namespace mka::retail {
 
 namespace {
 
-template<class T, class Create>
+template<class T, class Create, class Readmit>
 std::shared_ptr<T> heap_object(
     const std::shared_ptr<NativeRetailRendererAllocatorService>& heap,
     RetailRendererMaterialFailure& f,
-    Create create) noexcept {
+    Create create, Readmit readmit) noexcept {
     static_assert(alignof(T) <= 16);
     auto allocation = heap->allocate(sizeof(T), f.allocator);
     if (!allocation) {
@@ -21,12 +21,15 @@ std::shared_ptr<T> heap_object(
         f.operation = "040a actual typed Permanent allocation";
         return {};
     }
+    if (!readmit()) return {};
     try {
         auto* object = create(allocation->data());
-        return std::shared_ptr<T>(object, [heap, alloc = std::move(*allocation)](T* p) mutable {
+        auto result = std::shared_ptr<T>(object, [heap, alloc = std::move(*allocation)](T* p) mutable {
             p->~T();
             alloc = memory::NativeAllocation{};
         });
+        if (!readmit()) return {};
+        return result;
     } catch (const std::bad_alloc&) {
         f.kind = RetailRendererMaterialError::allocation;
         f.operation = "040a actual native ownership";
@@ -36,6 +39,26 @@ std::shared_ptr<T> heap_object(
     }
     return {};
 }
+
+// Existing module creation retains its caller's Core admission contract.
+template<class T, class Create>
+std::shared_ptr<T> heap_object(
+    const std::shared_ptr<NativeRetailRendererAllocatorService>& heap,
+    RetailRendererMaterialFailure& failure, Create create) noexcept {
+    return heap_object<T>(heap, failure, std::move(create), [] { return true; });
+}
+
+// Same-thread resource birth owns the store until publication/rollback. A
+// retirement callout tombstones immediately and drains only after vector work.
+struct StoreCreationGuard {
+    bool& active;
+    bool& retired;
+    std::shared_ptr<NativeRetailRendererMaterials> owner;
+    StoreCreationGuard(bool& flag, bool& tombstone,
+        std::shared_ptr<NativeRetailRendererMaterials> retained) noexcept
+        : active(flag), retired(tombstone), owner(std::move(retained)) { active = true; }
+    ~StoreCreationGuard() { active = false; if (retired) owner->retire(); }
+};
 
 } // namespace
 
@@ -62,7 +85,7 @@ NativeRetailRendererMaterials::~NativeRetailRendererMaterials() {
     retire();
 }
 
-bool NativeRetailRendererMaterials::access(RetailRendererMaterialFailure& f) const noexcept {
+bool NativeRetailRendererMaterials::access_owner(RetailRendererMaterialFailure& f) const noexcept {
     f = {};
     if (std::this_thread::get_id() != thread_) {
         f.kind = RetailRendererMaterialError::wrong_thread;
@@ -79,6 +102,17 @@ bool NativeRetailRendererMaterials::access(RetailRendererMaterialFailure& f) con
     if (!session || !session->validate_current_thread(sf)) {
         f.kind = RetailRendererMaterialError::owner;
         f.operation = "040a session lease invalid";
+        return false;
+    }
+    return true;
+}
+
+
+bool NativeRetailRendererMaterials::access(RetailRendererMaterialFailure& f) const noexcept {
+    if (!access_owner(f)) return false;
+    if (private_store_creation_) {
+        f.kind = RetailRendererMaterialError::reentrant;
+        f.operation = "native Material store birth active";
         return false;
     }
     return true;
@@ -112,24 +146,39 @@ std::shared_ptr<NativeRetailRendererMaterials> NativeRetailRendererMaterials::cr
     NativeRetailRendererCore& core,
     RetailRendererMaterialFailure& f) noexcept {
     f = {};
-    if (std::this_thread::get_id() != core.thread_) {
-        f.kind = RetailRendererMaterialError::wrong_thread;
-        f.operation = "040a thread affinity check";
+    RetailRendererCoreFailure core_failure;
+    if (!core.access(core_failure)) {
+        f.kind = core_failure.kind == RetailRendererCoreError::wrong_thread
+            ? RetailRendererMaterialError::wrong_thread : RetailRendererMaterialError::owner;
+        f.operation = "native Material manager requires actual Core access";
         return {};
     }
-    auto session = core.session_.lock();
+    const auto session = core.session_.lock();
     if (!session) {
         f.kind = RetailRendererMaterialError::owner;
-        f.operation = "040a core session expired";
+        f.operation = "native Material manager Session expired";
         return {};
     }
     if (!core.allocator_) {
         f.kind = RetailRendererMaterialError::allocator;
-        f.operation = "040a core allocator missing";
+        f.operation = "native Material manager allocator missing";
         return {};
     }
-    return std::shared_ptr<NativeRetailRendererMaterials>(
-        new (std::nothrow) NativeRetailRendererMaterials(core.session_, core.allocator_, core.textures_));
+    // The real Permanent allocation and shared ownership control block both
+    // participate in the existing failure-safe typed allocation helper.
+    auto module = heap_object<NativeRetailRendererMaterials>(
+        core.allocator_, f, [&](void* address) {
+            return new (address) NativeRetailRendererMaterials(
+                core.session_, core.allocator_, core.textures_);
+        });
+    if (!module) return {};
+    if (!core.access(core_failure)) {
+        module->retire();
+        f.kind = RetailRendererMaterialError::owner;
+        f.operation = "native Material manager Core changed during allocation";
+        return {};
+    }
+    return module;
 }
 
 std::optional<NativeRetailMaterialHandle> NativeRetailRendererMaterials::create_material(
@@ -141,27 +190,58 @@ std::optional<NativeRetailMaterialHandle> NativeRetailRendererMaterials::create_
     RetailRendererMaterialDescription desc,
     RetailRendererMaterialFailure& f) noexcept {
     if (!access(f)) return {};
+    const auto session = session_.lock();
+    std::shared_ptr<NativeRetailRendererMaterials> self;
+    try { self = shared_from_this(); }
+    catch (...) {
+        f.kind = RetailRendererMaterialError::owner;
+        f.operation = "native Material store lacks shared lifetime owner";
+        return {};
+    }
+    if (!session) {
+        f.kind = RetailRendererMaterialError::owner;
+        f.operation = "native Material store Session expired";
+        return {};
+    }
+    StoreCreationGuard birth(private_store_creation_, retired_, self);
+    const auto readmit = [&]() noexcept { return access_owner(f); };
 
     auto rec = heap_object<NativeRetailMaterialRecord>(
-        allocator_, f, [](void* ptr) {
-            return ::new (ptr) NativeRetailMaterialRecord();
-        });
+        allocator_, f, [](void* address) {
+            return new (address) NativeRetailMaterialRecord();
+        }, readmit);
     if (!rec) return {};
-
     rec->color = desc.color;
     rec->surface = desc.surface;
     rec->texture = desc.texture;
     rec->ref_count = 1;
 
     try {
+        const auto maximum = records_.max_size();
+        if (records_.size() == maximum) {
+            f.kind = RetailRendererMaterialError::allocation;
+            f.operation = "native Material record host capacity";
+            return {};
+        }
+        if (records_.size() == records_.capacity()) {
+            const auto next = records_.empty() ? 1 :
+                records_.size() <= maximum / 2 ? records_.size() * 2 : maximum;
+            records_.reserve(next);
+            if (!readmit()) return {};
+        }
+        if (!readmit()) return {};
+        // Reserved storage and shared_ptr copy do not allocate or call game code.
         records_.push_back(rec);
     } catch (const std::bad_alloc&) {
         f.kind = RetailRendererMaterialError::allocation;
-        f.operation = "040a record registry retention";
+        f.operation = "native Material record retention allocation";
+        return {};
+    } catch (...) {
+        f.kind = RetailRendererMaterialError::native_exception;
+        f.operation = "native Material record retention exception";
         return {};
     }
-
-    return NativeRetailMaterialHandle(weak_from_this(), rec);
+    return NativeRetailMaterialHandle(self, rec);
 }
 
 bool NativeRetailRendererMaterials::destroy_material(
@@ -288,12 +368,13 @@ std::optional<RetailRendererMaterialObservation> NativeRetailRendererMaterials::
 }
 
 std::size_t NativeRetailRendererMaterials::active_count() const noexcept {
+    if (retired_) return 0;
     return records_.size();
 }
 
 void NativeRetailRendererMaterials::retire() noexcept {
-    if (retired_) return;
     retired_ = true;
+    if (private_store_creation_) return;
     for (auto& r : records_) {
         if (r) {
             r->retired = true;

@@ -171,6 +171,7 @@ private:
         std::shared_ptr<NativeRetailRendererAllocatorService> allocator,
         std::shared_ptr<NativeRetailRendererTextures> textures);
 
+    bool access_owner(RetailRendererMaterialFailure& f) const noexcept;
     bool access(RetailRendererMaterialFailure& f) const noexcept;
     std::shared_ptr<NativeRetailMaterialRecord> validate(
         NativeRetailMaterialHandle handle,
@@ -182,6 +183,7 @@ private:
     std::vector<std::shared_ptr<NativeRetailMaterialRecord>> records_;
     const std::thread::id thread_{std::this_thread::get_id()};
     bool retired_{false};
+    bool private_store_creation_{false};
 };
 
 } // namespace mka::retail

@@ -4164,7 +4164,7 @@
     }
   },
   "native_world_plugins_20261201": {
-    "status": "SOURCE_RECOVERY_IN_PROGRESS_NO_NEW_IMPLEMENTATION",
+    "status": "OWNER_REQUESTED_COMPONENT_CHECKPOINT_FULL_GATES_PENDING",
     "previous_goal_turn": "PROGRESS: published pending131 registration, corrected unsupported Core service bindings,1173 source/blob joins, baseline59/65 and31clients.",
     "starting_fork": "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f",
     "starting_parent": "bec6d97ad01c749bb9c4dc977b16220bdb8ef4cc",
@@ -4406,6 +4406,65 @@
         "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/registry-admission/SOURCE_PUBLICATION.json",
         "sha256": "72d16b195c75c3970bb4f3e7d1053e432d2d9eac8e2a6c12ac077ba21732987f",
         "fresh_clean_checkout_rebuild": false
+      }
+    },
+    "next_batch": {
+      "status": "OWNER_REQUESTED_COMPONENT_CHECKPOINT_FULL_GATES_PENDING",
+      "baseline": {
+        "fork": "d3721a8d2ec77175453cd7d51263d52a4977bff7",
+        "parent": "9162aee18f7a34e310767add1dd24929490bb76d"
+      },
+      "operations": 35,
+      "source_contracts": [
+        {
+          "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\REGISTRATION_SOURCE_CONTRACT02.json",
+          "sha256": "2b44adeeb9917ea468cca32d7d0d18b2d30822ccf22c557d606556622e6beda1"
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\native-integration-review01\\NATIVE_INTEGRATION_REVIEW02.json",
+          "sha256": "d28090bffd76fc2f01ab684a50f6dab1b242deef8ebaced5ec129aad75386940"
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\supplement02\\SUFFIX_SOURCE_CONTRACT01.json",
+          "sha256": "4c6646b85b0b4e3198ada6063ee97de62eb5d2854494662d766d72d0a2f4733c"
+        }
+      ],
+      "scope": "Native World registration/API owners batch; not EngineOpen/Start or whole gameplay admission.",
+      "ledger": {
+        "verified_owners": 20,
+        "transformed": 2,
+        "native": 236,
+        "delta": 0
+      },
+      "focused": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\RESULT.json",
+        "sha256": "fbf13b623ea7641932d166e67fc1ac08ba2fa02fc68bd50f86af1d815573533a",
+        "build_targets": 10,
+        "passed_clients": 9,
+        "world_registration_checks": 1362,
+        "world_allocation_positions": 32,
+        "world_rollback_paths": 32,
+        "store_checks": 812,
+        "constructor_allocation_cuts": 7,
+        "material_allocation_cuts": 4,
+        "geometry_allocation_cuts": 7,
+        "allocation_observers": 33,
+        "main_boundary": "REQUIRED21A630_BEFORE1861B0",
+        "game_frames": 0,
+        "movie_frames": 0
+      },
+      "open_limits": [
+        "Full59/65 baseline, all31 clients, full validation and fresh two-transform source measurement NOT RUN.",
+        "EngineOpen/Start, native gameplay/audio and whole-function admission remain OPEN.",
+        "Owner requested publication now to clear main for separately isolated v2 pivot."
+      ],
+      "checkpoint": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/world-plugins-checkpoint/CHECKPOINT.json",
+        "sha256": "59f1682feca7e69112f1d52b344d2e3dbcd5e33679e8dec08e9e9af9283e479e"
+      },
+      "published_evidence": {
+        "path": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/world-plugins-checkpoint/INDEX.json",
+        "sha256": "a1d14bc8bcccc8f2f8947feca78c9deff552fb739133c44092f646f364459772"
       }
     }
   }

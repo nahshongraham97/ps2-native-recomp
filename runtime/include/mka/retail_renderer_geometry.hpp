@@ -54,11 +54,8 @@ private:
     bool assigned_{false};
 };
 
-// Unrecovered RenderWare library convention descriptor:
-// In authentic retail binaries (Xbox default.xbe 0x002c021a, PS2 SLUS_214.10 0x001a6858),
-// Plugin 0x040b registers only a numeric ID (0x040b) with a 40-byte container size and zero string names.
-// Flags, triangle counts, and vertex counts are conventional RenderWare fields (e.g. RpGeometry),
-// NOT recovered binary functions. Retained purely as optional native design checks.
+// Native host description only. This is not a source object layout or the
+// complete1CA7A0 producer: vertex/triangle/UV/material allocation remains required.
 struct RetailRendererGeometryDescription {
     std::uint32_t flags{0};
     std::int32_t num_triangles{0};
@@ -73,12 +70,10 @@ struct RetailRendererGeometryObservation {
     bool destroying{false};
 };
 
-// Plugin 040b scope strictly recovered from Xbox default.xbe (0x002c2d40 / 0x002c30a0)
-// and PS2 SLUS_214.10 (0x001a1b30 / 0x001a1b90):
-// - 40-byte container registration via engine plugin registry helper
-// - Module count tracking: Xbox 0x0083531c, PS2 -23648($gp)
-// - Base pointer registration: Xbox 0x00835318, PS2 -23648($gp)
-// - Generational typed container ownership, refcounting, and thread affinity
+// Typed native Geometry description/refcount store used by component resources.
+// Actual source0503 module callbacks establish its Core-owned lifetime. Original
+//040B is a separate resource-entry service; no alias or full Geometry producer
+// equivalence is implied by this store or its description-only creation API.
 class NativeRetailRendererGeometry final
     : public std::enable_shared_from_this<NativeRetailRendererGeometry> {
 public:
@@ -125,6 +120,7 @@ private:
         std::weak_ptr<NativeRetailGameSession> session,
         std::shared_ptr<NativeRetailRendererAllocatorService> allocator);
 
+    bool access_owner(RetailRendererGeometryFailure& f) const noexcept;
     bool access(RetailRendererGeometryFailure& f) const noexcept;
     std::shared_ptr<NativeRetailGeometryRecord> validate(
         NativeRetailGeometryHandle handle,
@@ -135,6 +131,7 @@ private:
     std::vector<std::shared_ptr<NativeRetailGeometryRecord>> records_;
     const std::thread::id thread_{std::this_thread::get_id()};
     bool retired_{false};
+    bool private_store_creation_{false};
 };
 
 } // namespace mka::retail

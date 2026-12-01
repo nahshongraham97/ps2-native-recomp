@@ -1,0 +1,381 @@
+{
+  "schema": "MKA_WORLD_PLUGIN_REGISTRATION_SOURCE_CONTRACT_V2",
+  "status": "SEALED_BOUNDED_SOURCE_CONTRACT_AND_NATIVE_OWNER_BOUNDARY",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\WORD_JOIN01.json",
+    "bytes": 38726,
+    "sha256": "9824c53af1cb75fdcfe347b7af34440757408ecb20736d208490d01897c44f78"
+  },
+  "ordered_registrations": [
+    {
+      "id": "0501",
+      "extension_bytes": 4,
+      "constructor": "001cb920",
+      "destructor": "001cb9a0"
+    },
+    {
+      "id": "0502",
+      "extension_bytes": 48,
+      "constructor": "001cca20",
+      "destructor": "001cc9d0"
+    },
+    {
+      "id": "0503",
+      "extension_bytes": 4,
+      "constructor": "001ca3d0",
+      "destructor": "001ca3f0"
+    },
+    {
+      "id": "0504",
+      "extension_bytes": 8,
+      "constructor": "001c9730",
+      "destructor": "001c9670"
+    },
+    {
+      "id": "0505",
+      "extension_bytes": 4,
+      "constructor": "001cb7a0",
+      "destructor": "001cb720"
+    },
+    {
+      "id": "050a",
+      "extension_bytes": 0,
+      "constructor": "001cce80",
+      "destructor": "001ccea0"
+    },
+    {
+      "id": "0507",
+      "extension_bytes": 12,
+      "constructor": "001cd2c0",
+      "destructor": "001cd250"
+    },
+    {
+      "id": "050b",
+      "extension_bytes": 0,
+      "constructor": "001c90d0",
+      "destructor": "001c90b0"
+    }
+  ],
+  "register_abi": {
+    "source": "001a6a20",
+    "inputs": [
+      "A0 extension bytes",
+      "A1 id",
+      "A2 ctor",
+      "A3 dtor"
+    ],
+    "tail": "001a3190",
+    "mapping": [
+      "A0 registry005A3680",
+      "A1 bytes",
+      "A2 id",
+      "A3 ctor",
+      "T0 dtor",
+      "T1 copy callback=null"
+    ],
+    "return_contract": "Tail result preserved; 1CDBE0 consumes signed combined registration result, not void pseudotype."
+  },
+  "order_and_error": [
+    "All8 registration calls happen before a signed OR-of-all-results nonnegative test; no per-row short-circuit and no rollback in1CDBE0.",
+    "Only after nonnegative aggregate:1CF020 then1C9810 then1D6560, each nonzero required; returns normalized0/1.",
+    "Registration is metadata only. Deferred engine construction enters callback via1A3480 with A0 actual owner/object,A1 registered extension offset,A2 size. Destructor is callback return-preserving owner ABI."
+  ],
+  "callbacks": {
+    "0501": {
+      "offset_global": "0064e720",
+      "count_global": "0064e724",
+      "effects": "Save offset; create source5A4300-sized freelist with configured block hints,align4,tag40007; store result engine+offset; NULL returns0; otherwise incrementcount and returnA0.",
+      "teardown": "If pool nonnull destroy1A10A0 then clear; decrement count; returnA0.",
+      "identity": "Material from prior independently joined1CBE20/stream1CC12C registry5A4300; source counter/pool not host ABI layout."
+    },
+    "0502": {
+      "offset_global": "0064e730",
+      "count_global": "0064e734",
+      "effects": "Save offset. First live owner allocates12B item freelist(50,align4,tag40502) into64E728, NULL returns0. Write u16serial1; increment livecount; then byte defaults atrelative8/9/A/C/10/18/28/29/2A/2B/2C/2D=[3,4,5,1,2,6,4,8,0,1,2,16]; returnA0.",
+      "teardown": "Decrement count first; only if now0 destroy nonnull64E728 pool and clear it; returnA0.",
+      "identity": "Consumed mesh-header/index stream1CCB70: alloc header/groups/indexstorage; u16serial read/increment; materials obtained via1CC2D0. Full mesh policy/table consumer roles remain open."
+    },
+    "0503": {
+      "offset_global": "0064e708",
+      "count_global": "0064e70c",
+      "effects": "Save offsetA1; increment u32count; return incomingA0.",
+      "teardown": "Decrementu32count; return incomingA0.",
+      "identity": "Geometry registry5A42C0 actual1CA7A0 type8 vertex/triangle/prelit/UV buffers and1A3480 extension constructor; native source profile not console quota."
+    },
+    "0504": {
+      "offset_global": "0064e700",
+      "count_global": "0064e704",
+      "effects": "Save offset; create5A4280-sized poolalign16 tag40010 intoextension0; then5A42A0-sized poolalign16 tag40014 intoextension4. If secondNULL destroy/clearfirst; on bothsuccess incrementcount+returnA0.",
+      "teardown": "Enumerate secondpool with1C90F0, thenfirstpool with1C9100 via1A1650; destroyfirstthen second; clearboth; decrementcount; returnA0.",
+      "identity": "First Atomic5A4280 prior consumer proof. Second5A42A0 Clump consumer join supplied separately by peer, not inferred from ID."
+    },
+    "0505": {
+      "offset_global": "0064e710",
+      "count_global": "0064e714",
+      "effects": "Save offset; create5A42E0-sized poolalign16 tag40012 intoextension0; ifNULL return0; else incrementcount+returnA0.",
+      "teardown": "Enumerate pool1CB470 via1A1650, destroy pool, decrementcount, clearpool,returnA0.",
+      "identity": "5A42E0 actual Light constructor1CB630 consumer proof is peer-owned and not yet sealed here."
+    },
+    "050A": {
+      "count_global": "0064e73c",
+      "effects": "Incrementu32count and returnincomingA0. No other write/call in full20Bbody.",
+      "teardown": "Decrementu32count and returnincomingA0; full20Bbody.",
+      "identity": "No stronger object-class semantic asserted from ID; object registry association requires separate consumer."
+    },
+    "0507": {
+      "offset_global": "0064e740",
+      "count_global": "0064e744",
+      "effects": "Save offset; required1CF960 first; on success create16Bitempool(8,align4,tag4000B); onNULL return0; else initialize intrusive root(two links same root),incrementcount,returnA0.",
+      "teardown": "Destroy/clear nonnullpool first; then1CF920 required cleanup; decrementcount;returnA0.",
+      "identity": "Actual World type7 producer1CD6E0 uses this offset for world bookkeeping; full producer joined in prior class receipt, not pool0412.",
+      "required": [
+        "1CF960:zero9 source context words;1D6650->1D66F0->1CFB30 successchain; failure cleanup1CFC00,1D66D0,1D66E0,1D6640. Native service meanings/bindings unproved.",
+        "1CF920 calls same four cleanup services; not empty success."
+      ]
+    },
+    "050B": {
+      "count_global": "0064e6ec",
+      "effects": "Incrementu32count and returnincomingA0; full20Bbody.",
+      "teardown": "Decrementu32count and returnincomingA0; full20Bbody.",
+      "identity": "No stronger class/feature semantic inferred from ID."
+    }
+  },
+  "native_proposal": [
+    "Actual Session/Core may own ordered metadata and typed per-module state; no guest offsets or fixed engine69F290 blob needed. Preserve real deferred ctor/dtor call order and callback returns.",
+    "Register all8 rows in actual source order; retain original aggregated-error behavior or record native fail-closed allocation divergence explicitly. Do not activate or guess source constructors from registration success.",
+    "Existing native Material/Geometry/World services are diagnostic host components, not automatic replacements for these source callbacks. Required producer/live object lifetimes and enum/stream behavior need per-module binding.",
+    "1CF020/1C9810/1D6560 and507 nested service initialization remain required; no empty/fakesuccess constructor."
+  ],
+  "limits": [
+    "Original words/proof and bounded compiler comparisons only. No original captures/execution, hardware equivalence, native64 admission, GPU/EngineStart/whole-game closure or new credit.",
+    "No new runtime build, canonical edit, source/project/settings/model/branch change. Parent/peer independent work may continue; this evidence does not claim entire repository stayed byte-identical.",
+    "Source intrinsic block hints/capacities/byte offsets are evidence, not PS2 limits or native layout requirements.",
+    "50A/50B semantic class labels remain unknown; exact full callback effects are known.",
+    "Required1CF020 owned by peer/root; later1C9810/1D6560 and source constructors/cleanup retain named boundaries."
+  ],
+  "prior_contract": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\REGISTRATION_EARLY_CONTRACT01.json",
+    "bytes": 7471,
+    "sha256": "dd98898a6a4b144fb1d05ea2843665695f7e4ae7c11bb697602e20ed146f3f50"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\finalize_source02.py",
+    "bytes": 12239,
+    "sha256": "0fa8eed625a9e2c7cae1ed44bcc600f924c66550c0176b1ff3979ac2a2fc7eba"
+  },
+  "A1_A8": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+    "bytes": 73977,
+    "sha256": "7e388236d773b9f5d1e359ff560e3cf5a775f53a512ee82ea9cbab3ad5b8ce7d"
+  },
+  "reginfo": {
+    "gp": "006540f0",
+    "section_file_offset": 5562328,
+    "section_bytes": 24,
+    "sha256": "cb1fa08a97d8322b63e497475e672e986c1792c7df794f1b1e09eb3b3350a2d1"
+  },
+  "reused_complete_original_bodies": [
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\source-aux01\\ins_001a3190.private.json",
+        "bytes": 24389,
+        "sha256": "3d657d609d756141f27ad163986f905c67e7ec7f274c51c1cd3dc46932554aab"
+      },
+      "words": 187,
+      "start": "001a3190",
+      "end_exclusive": "001a347c",
+      "sha256": "faa8669c54a5a3ad5505d4d0be1026e168f4442229d75b41abba92fb91d04c36"
+    },
+    {
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00126420.private.json",
+        "bytes": 16346,
+        "sha256": "911ef9a21c29c3d2429e30f60c17b1ed8c7e11ccee1463918ea1213d7fd575e4"
+      },
+      "words": 187,
+      "start": "00126420",
+      "end_exclusive": "0012670c",
+      "sha256": "e687ee9dae91f7c8b506b09cefbed92c882d4fb70009942cada4ed504834f4ed"
+    }
+  ],
+  "actual_caller": {
+    "entry": "00126420",
+    "call": "00126528",
+    "delay": "0012652c",
+    "delay_effect": "NOP",
+    "success_test": "00126530 BNE V0,zero ->0012654C; NOP delay",
+    "source_order": "After five30E690 pending definitions, before later126420 calls.",
+    "failure_scope": "Original failure logging/suffix not implemented merely by returning false."
+  },
+  "consumer_identity_proofs": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\REGISTRY_CLASS_PROOF01.json",
+      "bytes": 13698,
+      "sha256": "1e97a96df38ac996aae79603533c2ac487dbf0d0fca736d54395af482688f380"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\native-integration-review01\\NATIVE_INTEGRATION_REVIEW02.json",
+      "bytes": 15586,
+      "sha256": "d28090bffd76fc2f01ab684a50f6dab1b242deef8ebaced5ec129aad75386940"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\native-integration-review01\\WORD_JOIN01.json",
+      "bytes": 39432,
+      "sha256": "b0541c118251d312fcda51308961134a427a1ebb61a45b5b806fba3668221e78"
+    }
+  ],
+  "registries": [
+    {
+      "address": "005A4300",
+      "kind": "Material",
+      "producer": "001CBE20",
+      "source_module": "0501",
+      "evidence": "Actual RGBA/Texture/surface/refcount/pipeline and5A4300 constructor/stream consumers in prior wordjoined class proof."
+    },
+    {
+      "address": "005A42C0",
+      "kind": "Geometry",
+      "producer": "001CA7A0",
+      "source_module": "0503",
+      "evidence": "Actual type8 geometry, vertex/triangle counts, optional prelit/UV arrays, materiallist init and5A42C0 extension dispatch. New complete original body joined here."
+    },
+    {
+      "address": "005A4280",
+      "kind": "Atomic",
+      "producer": "001C9AC0",
+      "source_module": "0504",
+      "evidence": "Actual type1 Atomic frame/geometry/pipeline + indexed source reader in prior class proof."
+    },
+    {
+      "address": "005A42A0",
+      "kind": "Clump",
+      "producer": "001C9F00",
+      "source_module": "0504",
+      "evidence": "Actual type2 aggregate with3 childlists;22B460 real hierarchy/geometry/Atomic stream consumer in peer wordjoin, not inferred from ID."
+    },
+    {
+      "address": "005A42E0",
+      "kind": "Light",
+      "producer": "001CB630",
+      "source_module": "0505",
+      "evidence": "Actual type3/subtype, RGB1, frame hook/list, flags3 in peer full wordjoin."
+    },
+    {
+      "address": "005A4350",
+      "kind": "World",
+      "producer": "001CD6E0",
+      "source_module": "0507",
+      "evidence": "Actual type7 World and separate root/leaf allocation;507 globals participate list/root tracking. Leaf5A4330 is a different registry."
+    },
+    {
+      "address": "005A4330",
+      "kind": "World leaf sector",
+      "producer": "001CD6E0",
+      "source_module": "No separate ownership claim from50A label",
+      "evidence": "Separate leaf typewordFFFFFFFF/bounds/pipeline and constructor; prior classproof.50A Corecallback onlycounterdata, so no stronger feature label inferred."
+    },
+    {
+      "address": "005A3630",
+      "kind": "Camera",
+      "producer": "001A65A0",
+      "source_module": "0509 registered by1CF020, peer scope",
+      "evidence": "Correction retained: registry1A6510 is Camera, not Frame. Full509 hook lifecycle is separately required."
+    }
+  ],
+  "registration_error_contract": {
+    "source": "Reused whole1A3190 original187words",
+    "negative": "Uninitialized registration allocator, closed1A6A10 phase, failedallocation or declaredregistryextent refusal return-1.",
+    "duplicate": "Logs80000017 and returns existing offset, NOT negative merely forduplicate.",
+    "native_divergence": "A one-shot/repeat native refusal must be recorded as native-safety divergence preserving prior owners/rows; do not reset existing131/world owner or claim exact duplicate error semantics.",
+    "source_offsets": "Source metadata evidence only. Native identities/typedstate replace engine-offset storage and do not recreate69F290 layout."
+  },
+  "native_owner_boundary": [
+    {
+      "source": "0501",
+      "existing": "NativeRetailRendererMaterials owns typed Material handles/Texture refs/color/surface.",
+      "required": "Actual source0501 lifecycle/extension registration must be separately bound; diagnostic constructor040A alias is NOT source. Original501 dtor only frees pool; native resource retirement cannot silently claim source object cleanup."
+    },
+    {
+      "source": "0502",
+      "existing": "Typed native decoded mesh/topology/material-group data exist in SSFGeometry.",
+      "required": "No complete live source mesh-header/serial/primitive-table owner binding established. Keep these actual fields/byte widths/order; not generic bytecode or arbitrary field dispatcher."
+    },
+    {
+      "source": "0503",
+      "existing": "NativeRetailRendererGeometry typed geometry handles/buffers and refs.",
+      "required": "Complete type8 source geometry/extension lifetime not granted by counter-only503 ctor. Existing diagnostic geometry construction stays explicit."
+    },
+    {
+      "source": "0504",
+      "existing": "Native WorldSceneObject/Frame/Geometry/Material submission owners cover bounded component data.",
+      "required": "No complete typed Atomic/Clump lifecycle/extension registry.504 teardown enumerates actual live secondpool1C90F0 then firstpool1C9100 through1A1650; consumers/cleanup still required, not silently replaced by vectorclear."
+    },
+    {
+      "source": "0505",
+      "existing": "NativeRetailSceneLightOwners + actual World light handles/Frame providers cover bounded source light component.",
+      "required": "Not full Core Light freelist/module/extension lifecycle.505 enumeration1CB470/1A1650 and general source light destruction still need explicit binding."
+    },
+    {
+      "source": "0507",
+      "existing": "NativeRetailRendererWorldModule/NativeRetailWorld/BSP/light/object handles support native scene resources.",
+      "required": "1CF960/1CF920 service init/cleanup and actual typedworld list membership must precede successful507 activation; no empty World factory or fake zero services."
+    },
+    {
+      "source": "050A/050B",
+      "existing": "Native counters may represent proved callback bookkeeping without carrying console addresses.",
+      "required": "Preserve actual increments/decrements and valid owningCore lifecycle; no unsupported feature/class name or empty-success stub replacing required state."
+    }
+  ],
+  "immediate_production_opportunity": "Actual1CDBE0 prefix can register eight source-ordered typed Core metadata callbacks with explicit required deferred effects, then invoke actual peer-joined1CF020 object registrations. No constructor is activated here.1C9810/1D6560 remain required until source-proved/bound; no success fallback.",
+  "matching": {
+    "initial_receipt": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\matching01\\RESULT01.json",
+      "bytes": 20954,
+      "sha256": "97177f23d3c2cc759e5d02bebff79460377db82cf282b59bdb40496ae4a0192d"
+    },
+    "same_object_recheck": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\matching-recheck02\\RESULT02.json",
+      "bytes": 50383,
+      "sha256": "08a568630076829ae3114a7199e0af1c2985aafd1a0a8189777aec1215cd0221"
+    },
+    "six_cells": [
+      "MW198 O3",
+      "MW198 O4",
+      "MW205 O3",
+      "MW205 O4",
+      "MW210 O3",
+      "MW210 O4"
+    ],
+    "per_function": [
+      {
+        "entry": "001A6A20",
+        "original_bytes": 40,
+        "exact": 6,
+        "mismatch": 0
+      },
+      {
+        "entry": "001CDBE0",
+        "original_bytes": 364,
+        "candidate_bytes": 360,
+        "exact": 0,
+        "mismatch": 6,
+        "limit": "Final source short-circuit/return-block shape differs. Whole bytes retained; no trimming/patching/refinement."
+      }
+    ],
+    "compiler_invocations": 12,
+    "reader_environment_refusals": 12,
+    "new_compiles_for_recheck": 0,
+    "explanation": "SystemPython lacked existingpyelftools; twelve compiler exits0/objects and reader refusals preserved. Existing pinned toolchain/venv Python rechecked same objects successfully. No installation or refusal counted as byte match."
+  },
+  "failures": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\SEAL_FAILURE01.json",
+      "bytes": 523,
+      "sha256": "c4bfaee12a179dbc9900cd4953248da8f352163f8e241615053d605a06a9d54d"
+    }
+  ],
+  "heads_observed": {
+    "parent": "bec6d97ad01c749bb9c4dc977b16220bdb8ef4cc",
+    "fork": "e4ee705223ccbea6a5cf277b1ecd60b42ad3432f"
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_world_plugins.cpp",
+      "bytes": 11955,
+      "sha256": "f583c41b8fdc07fb02ea7a2f82c26e2183e249174a0c3975cc3a9608613015a2"
+    },
+    "recipe": {
+      "directory": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+      "command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -I\"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/test_native_retail_world_plugins.dir/tests/test_retail_world_plugins.cpp.obj -MF CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj.d -o CMakeFiles/test_native_retail_world_plugins.dir/tests/test_retail_world_plugins.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tests/test_retail_world_plugins.cpp\"",
+      "file": "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tests/test_retail_world_plugins.cpp",
+      "output": "CMakeFiles/test_native_retail_world_plugins.dir/tests/test_retail_world_plugins.cpp.obj"
+    },
+    "object": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj",
+      "bytes": 45283,
+      "sha256": "ca17bdff3150dbbea71d07f617c4613f7edda1af0a1dcb3271fbb3d06d5fcabf"
+    }
+  },
+  {
+    "source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_world_stores.cpp",
+      "bytes": 17375,
+      "sha256": "ab89e73964d99d72d6732f88fe313d10589470c4ee0713dbbee9f0b8c3d728cf"
+    },
+    "recipe": {
+      "directory": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+      "command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -I\"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/test_native_retail_renderer_world_stores.dir/tests/test_retail_renderer_world_stores.cpp.obj -MF CMakeFiles\\test_native_retail_renderer_world_stores.dir\\tests\\test_retail_renderer_world_stores.cpp.obj.d -o CMakeFiles/test_native_retail_renderer_world_stores.dir/tests/test_retail_renderer_world_stores.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tests/test_retail_renderer_world_stores.cpp\"",
+      "file": "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tests/test_retail_renderer_world_stores.cpp",
+      "output": "CMakeFiles/test_native_retail_renderer_world_stores.dir/tests/test_retail_renderer_world_stores.cpp.obj"
+    },
+    "object": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_renderer_world_stores.dir\\tests\\test_retail_renderer_world_stores.cpp.obj",
+      "bytes": 70264,
+      "sha256": "ebdae9f14b1244257cf6a5ba78febd230ec31d805f2a2a174a369b60f5c443f6"
+    }
+  },
+  {
+    "source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_world_plugins.cpp",
+      "bytes": 13742,
+      "sha256": "27da096e380053156885c3fa853d5ca03ed6472b10de268ab30e471305b82915"
+    },
+    "recipe": {
+      "directory": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+      "command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -I\"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_world_plugins.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_world_plugins.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_world_plugins.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_world_plugins.cpp\"",
+      "file": "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_world_plugins.cpp",
+      "output": "CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_world_plugins.cpp.obj"
+    },
+    "object": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_world_plugins.cpp.obj",
+      "bytes": 51473,
+      "sha256": "0c4764fe3960dde141f7c06a85c0cea5e4c5dad74aec2eedcf9247c97a0c0cc8"
+    }
+  },
+  {
+    "source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_materials.cpp",
+      "bytes": 14778,
+      "sha256": "df7e5a83c5c182779f51ef716a2c387f3d15ef07af0481df89503775f822f453"
+    },
+    "recipe": {
+      "directory": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+      "command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -I\"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_materials.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_materials.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_materials.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_materials.cpp\"",
+      "file": "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_materials.cpp",
+      "output": "CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_materials.cpp.obj"
+    },
+    "object": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_materials.cpp.obj",
+      "bytes": 42028,
+      "sha256": "5731e1ccf743451ba2c844be959be2794b8a824ed80475f277ce6f84fa526dc2"
+    }
+  },
+  {
+    "source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_geometry.cpp",
+      "bytes": 12832,
+      "sha256": "411960295efe3b2a6d36695c6fd1533ba043beed6e91622ab8d3d38cdbeb1669"
+    },
+    "recipe": {
+      "directory": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+      "command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -I\"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_geometry.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_geometry.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_geometry.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_geometry.cpp\"",
+      "file": "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_geometry.cpp",
+      "output": "CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_geometry.cpp.obj"
+    },
+    "object": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_geometry.cpp.obj",
+      "bytes": 47578,
+      "sha256": "7569e40720c8221d38814a1a39c2cc2cd65e14611cdd89be090334eb09e08028"
+    }
+  }
+]

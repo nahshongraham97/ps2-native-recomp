@@ -14,7 +14,7 @@ NativeRetailRendererCore::begin_diagnostic_service(std::uint32_t identity,Retail
     if(!session || session->renderer_core_.get()!=this) {
         failure={RetailRendererCoreError::owner,"diagnostic service requires actual Session Core"};return {};
     }
-    if(game_render_definitions_ || construction_profile_==ConstructionProfile::retail) {
+    if(game_render_definitions_ || world_plugins_ || construction_profile_==ConstructionProfile::retail) {
         failure={RetailRendererCoreError::registration_closed,
             "diagnostic services cannot replace a retail Core profile"};
         return {};
@@ -30,7 +30,7 @@ NativeRetailRendererCore::begin_diagnostic_service(std::uint32_t identity,Retail
 }
 bool NativeRetailRendererCore::construct_diagnostic_services(RetailRendererCoreFailure& failure) {
     if (!access(failure)) return false;
-    if (!initialized_ || game_render_definitions_) {
+    if (!initialized_ || game_render_definitions_ || world_plugins_) {
         failure = {RetailRendererCoreError::registration_closed,
             "diagnostic services cannot replace retail game-plugin setup"};
         return false;

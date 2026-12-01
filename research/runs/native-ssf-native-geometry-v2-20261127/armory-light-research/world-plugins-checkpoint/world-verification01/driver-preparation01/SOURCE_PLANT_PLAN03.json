@@ -1,0 +1,227 @@
+{
+  "schema": "mkar.world-plugins.source-plans.v1",
+  "status": "READY_FOCUSED_PASS_PINNED_UNEXECUTED",
+  "families": {
+    "world_metadata": {
+      "target": "test_native_retail_world_plugins.exe",
+      "fixture": "tests/test_retail_world_plugins.cpp",
+      "argv": [
+        "{volume}"
+      ],
+      "ready": "NATIVE_WORLD_PLUGIN_REGISTRATION_READY",
+      "passed": "PASS_NATIVE_WORLD_PLUGIN_REGISTRATION",
+      "fail_prefix": "FAIL native World plugins: ",
+      "positive_source": "runtime/src/native/retail_world_plugins.cpp"
+    },
+    "world_stores": {
+      "target": "test_native_retail_renderer_world_stores.exe",
+      "fixture": "tests/test_retail_renderer_world_stores.cpp",
+      "argv": [
+        "{volume}"
+      ],
+      "ready": "NATIVE_RENDERER_WORLD_STORES_READY",
+      "passed": "PASS_NATIVE_RENDERER_WORLD_STORES",
+      "fail_prefix": "FAIL native renderer world stores: ",
+      "positive_source": "runtime/src/native/retail_renderer_materials.cpp"
+    }
+  },
+  "plants": [
+    {
+      "name": "world_core_payload_0502_corrupt",
+      "family": "world_metadata",
+      "source": "runtime/src/native/retail_world_plugins.cpp",
+      "expected_exit": 1,
+      "expected_assertion": "source Core registration order and payload metadata",
+      "scope": "Metadata payload remains bounded typeddata; no allocation layout is mutated.",
+      "status": "FROZEN_SOURCE_ASSERTION_PAIR_READY_UNEXECUTED",
+      "source_line": 37,
+      "edits": [
+        {
+          "old": "{{0x502,48},{renderer_required::construct_world_plugin_0502",
+          "new": "{{0x502,44},{renderer_required::construct_world_plugin_0502"
+        }
+      ]
+    },
+    {
+      "name": "world_camera_509_payload_corrupt",
+      "family": "world_metadata",
+      "source": "runtime/src/native/retail_world_plugins.cpp",
+      "expected_exit": 1,
+      "expected_assertion": "all seventeen source object rows preserve class/order/ID/size/lifecycle/stream/always",
+      "scope": "Camera object profile has independent28-byte source metadata expectation.",
+      "status": "FROZEN_SOURCE_ASSERTION_PAIR_READY_UNEXECUTED",
+      "source_line": 18,
+      "prior_expected_assertion": "509 belongs to Camera and carries world hooks",
+      "edits": [
+        {
+          "old": "{Kind::camera,0x509,28,Life::camera_world,Stream::none,false}",
+          "new": "{Kind::camera,0x509,24,Life::camera_world,Stream::none,false}"
+        }
+      ]
+    },
+    {
+      "name": "world_geometry_mesh_reader_lost",
+      "family": "world_metadata",
+      "source": "runtime/src/native/retail_world_plugins.cpp",
+      "expected_exit": 1,
+      "expected_assertion": "all seventeen source object rows preserve class/order/ID/size/lifecycle/stream/always",
+      "scope": "Removing source reader lowers actual observed reader denominator4 to3; fixture unchanged.",
+      "status": "FROZEN_SOURCE_ASSERTION_PAIR_READY_UNEXECUTED",
+      "source_line": 22,
+      "prior_expected_assertion": "independent source object-role totals",
+      "edits": [
+        {
+          "old": "{Kind::geometry,0x50e,0,Life::none,Stream::geometry_mesh,false}",
+          "new": "{Kind::geometry,0x50e,0,Life::none,Stream::none,false}"
+        }
+      ]
+    },
+    {
+      "name": "world_atomic_always_post_stream_lost",
+      "family": "world_metadata",
+      "source": "runtime/src/native/retail_world_plugins.cpp",
+      "expected_exit": 1,
+      "expected_assertion": "all seventeen source object rows preserve class/order/ID/size/lifecycle/stream/always",
+      "scope": "Actual uniqueAtomic50F always-post metadata mustremainpresent; no invented reader.",
+      "status": "FROZEN_SOURCE_ASSERTION_PAIR_READY_UNEXECUTED",
+      "source_line": 33,
+      "prior_expected_assertion": "independent source object-role totals",
+      "edits": [
+        {
+          "old": "{Kind::atomic,0x50f,4,Life::atomic_cache,Stream::none,true}",
+          "new": "{Kind::atomic,0x50f,4,Life::atomic_cache,Stream::none,false}"
+        }
+      ]
+    },
+    {
+      "name": "world_no_effect_stream_setter_accepts_payload",
+      "family": "world_metadata",
+      "source": "runtime/src/native/retail_world_plugins.cpp",
+      "expected_exit": 1,
+      "expected_assertion": "no-effect setter is not a payload consumer",
+      "scope": "RealGeometry streamstillrefuses; next Worldleaf50E no-effectsetter branch nowwronglyaccepts andhits exactassert.",
+      "status": "FROZEN_SOURCE_ASSERTION_PAIR_READY_UNEXECUTED",
+      "source_line": 148,
+      "edits": [
+        {
+          "old": "return reject(f,RetailWorldPluginError::unbound_effect,\"World plugin has no source-installed stream handler\");",
+          "new": "return true; // planted unsupported payload acceptance"
+        }
+      ]
+    },
+    {
+      "name": "world_unknown_object_birth_admitted",
+      "family": "world_metadata",
+      "source": "runtime/src/native/retail_world_plugins.cpp",
+      "expected_exit": 1,
+      "expected_assertion": "unknown object fails by name",
+      "scope": "Unsupportedenum999 reaches no matchinglifecycle row andwronglyreturns true; no arrayindexing/pointerUB required.",
+      "status": "FROZEN_SOURCE_ASSERTION_PAIR_READY_UNEXECUTED",
+      "source_line": 45,
+      "edits": [
+        {
+          "old": "bool known(Kind kind)noexcept{\n switch(kind){case Kind::camera:case Kind::atomic:case Kind::clump:case Kind::light:case Kind::geometry:case Kind::world_leaf_sector:case Kind::world:case Kind::material:return true;}\n return false;\n}",
+          "new": "bool known(Kind kind)noexcept{\n switch(kind){case Kind::camera:case Kind::atomic:case Kind::clump:case Kind::light:case Kind::geometry:case Kind::world_leaf_sector:case Kind::world:case Kind::material:return true;}\n return true;\n}"
+        }
+      ]
+    },
+    {
+      "name": "material_child_publication_reentry_guard_omitted",
+      "family": "world_stores",
+      "source": "runtime/src/native/retail_renderer_materials.cpp",
+      "expected_exit": 1,
+      "expected_assertion": "child allocation cannot reenter publication or duplicate native records",
+      "source_line": 113,
+      "status": "FROZEN_SOURCE_ASSERTION_PAIR_READY_UNEXECUTED",
+      "scope": "One-shot nested-create observer disables itself before recursion. Mutated nested child completes, so activecount/nestedrefusal assertion fails normally; laterretire/dropSession cohorts notneeded. No reserve-only mutation thatisstillblocked by finalreadmit.",
+      "edits": [
+        {
+          "old": "    if (private_store_creation_) {\n        f.kind = RetailRendererMaterialError::reentrant;\n        f.operation = \"native Material store birth active\";\n        return false;\n    }",
+          "new": "    // planted omitted child-publication reentry guard"
+        }
+      ]
+    },
+    {
+      "name": "geometry_child_publication_reentry_guard_omitted",
+      "family": "world_stores",
+      "source": "runtime/src/native/retail_renderer_geometry.cpp",
+      "expected_exit": 1,
+      "expected_assertion": "child allocation cannot reenter publication or duplicate native records",
+      "source_line": 113,
+      "status": "FROZEN_SOURCE_ASSERTION_PAIR_READY_UNEXECUTED",
+      "scope": "One-shot nested-create observer disables itself before recursion. Mutated nested child completes, so activecount/nestedrefusal assertion fails normally; laterretire/dropSession cohorts notneeded. No reserve-only mutation thatisstillblocked by finalreadmit.",
+      "edits": [
+        {
+          "old": "    if (private_store_creation_) {\n        f.kind = RetailRendererGeometryError::reentrant;\n        f.operation = \"native Geometry store birth active\";\n        return false;\n    }",
+          "new": "    // planted omitted child-publication reentry guard"
+        }
+      ]
+    }
+  ],
+  "frozen_source_pins": {
+    "runtime/src/native/retail_world_plugins.cpp": "27da096e380053156885c3fa853d5ca03ed6472b10de268ab30e471305b82915",
+    "runtime/src/native/retail_renderer_materials.cpp": "df7e5a83c5c182779f51ef716a2c387f3d15ef07af0481df89503775f822f453",
+    "runtime/src/native/retail_renderer_geometry.cpp": "411960295efe3b2a6d36695c6fd1533ba043beed6e91622ab8d3d38cdbeb1669",
+    "tests/test_retail_world_plugins.cpp": "f583c41b8fdc07fb02ea7a2f82c26e2183e249174a0c3975cc3a9608613015a2",
+    "tests/test_retail_renderer_world_stores.cpp": "ab89e73964d99d72d6732f88fe313d10589470c4ee0713dbbee9f0b8c3d728cf"
+  },
+  "pin_scope": "Actualcurrentcanonical sources/fixtures atpreparationepoch; freeze/buildrecipe/objectreceipt requiredbeforeexecution, refreshonlywithdocumentedsourcechange.",
+  "fixture_mutations": 0,
+  "planned_source_plant_count": 8,
+  "planned_private_positive_count": 2,
+  "build_receipt": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\RESULT.json",
+    "bytes": 35496,
+    "sha256": "fbf13b623ea7641932d166e67fc1ac08ba2fa02fc68bd50f86af1d815573533a"
+  },
+  "artifact_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\ARTIFACTS_AFTER.json",
+    "bytes": 210476,
+    "sha256": "6dc9ce900f8112dfeffb593fdcc88ee794bcf15ec04381f6b7b51c50086b7a34"
+  },
+  "SDK_recipe_closure": null,
+  "execution_contract": {
+    "base_driver": "tools/research/verify_native_ssf_animation.py",
+    "current_driver_accepts_new_families": false,
+    "required_minimal_extension": "Explicit2newtarget/fixture/argv/marker tuples only afteradoption; preserveexistingfocused-build receipt and immutableobject-pin mechanism. No newframework.",
+    "runtime_copy_only": true,
+    "fixture_mutations": 0,
+    "build_receipt_schema": "mkar.native-ssf-animation.focused-build.v1",
+    "fixture_object_pinned_before_each_private_relink": true,
+    "canonical_sources_objects_archives_sdk_pinned": true,
+    "positive_before_plants": true,
+    "expected_failure_requires_readiness_and_named_assertion": true,
+    "compile_link_failure_is_not_success": true
+  },
+  "source_adoption": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-component01\\adoption01\\ADOPTION01.json",
+    "sha256": "5e02295cca8f04afb50e7bd77cda30ae1dc8138a58fd3ae985bfb131c59d3771"
+  },
+  "coverage": {
+    "metadata": "Actual9Core/17object profiles,4readers,uniqueAtomicpost; no-effectpayload+unknownbirthrefusal faults.",
+    "API_boundary": "Both realtypedstore create APIs reject same-thread nested publication; actualimmutablefixturecommonassertion.",
+    "positive_only": "35operation denominator+4noeffect count andsymmetricprofileguards have currentpositiveassertions; these8plants do notindependentlyfalsifyevery suchcondition."
+  },
+  "limits": [
+    "No privatecompile/link/run or passingpositivefixture yet.",
+    "Generic driver stillneeds explicitexact2newfamilytarget/argv/marker allowlist extension; keep existingrecipe/immutableobjectpin mechanism. No newframework.",
+    "Compile/linkerrors or zero-readiness/crash/timeouts are notpassedmutationtests.",
+    "Observe expectednamed assertion only afteractualREADY; pin originalfixtureobject unchangedforeachplant andoneprivatepositiveperfamily.",
+    "No shader/GPU/fullWorld/EngineStart/actualretailcallbackadmission/nativecredit."
+  ],
+  "canonical_edits": 0,
+  "builds": 0,
+  "private_compiles": 0,
+  "inference_requests": 0,
+  "source_root": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "prior_plan": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\plant-preparation01\\SOURCE_PLANT_PLAN02.json",
+    "sha256": "2c4081944cbbf2821406a8ea3090a570ff056623f4ff13d6bc635e2466606554"
+  },
+  "assertion_order_correction": "Three row mutations hit immutable full17-row golden before later role-specific assertions; no fixture or mutation changed.",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\driver-preparation01\\verify_native_world_plugins.py",
+    "bytes": 18618,
+    "sha256": "4984b5df9e759c00da9bd2f354f80d890c322af5956f8c63dcca049ec865c72a"
+  }
+}

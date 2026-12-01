@@ -1,0 +1,183 @@
+{
+  "schema": "mkar.material-geometry.exact-adoption.v1",
+  "status": "ADOPTED_EXACT_PROPOSALS_UNBUILT_UNRUN",
+  "branch": "main",
+  "base_head": "d3721a8d2ec77175453cd7d51263d52a4977bff7",
+  "files": [
+    {
+      "relative_path": "runtime/src/native/retail_renderer_materials.cpp",
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_materials.cpp",
+        "bytes": 11188,
+        "sha256": "840cc71a93599af68a1c0e11eded0ec0cc43a0c0a3b19ec9abc17acb7c2763fb"
+      },
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-proposal02\\proposal03\\runtime\\src\\native\\retail_renderer_materials.cpp",
+        "bytes": 14778,
+        "sha256": "df7e5a83c5c182779f51ef716a2c387f3d15ef07af0481df89503775f822f453"
+      },
+      "canonical": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_materials.cpp",
+        "bytes": 14778,
+        "sha256": "df7e5a83c5c182779f51ef716a2c387f3d15ef07af0481df89503775f822f453"
+      }
+    },
+    {
+      "relative_path": "runtime/src/native/retail_renderer_geometry.cpp",
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_geometry.cpp",
+        "bytes": 10076,
+        "sha256": "743596c6dfe636e2d39d316809a9817fb9753d4f8aa97ffff95a6bafd974a0cd"
+      },
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-proposal02\\proposal\\runtime\\src\\native\\retail_renderer_geometry.cpp",
+        "bytes": 12832,
+        "sha256": "411960295efe3b2a6d36695c6fd1533ba043beed6e91622ab8d3d38cdbeb1669"
+      },
+      "canonical": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_geometry.cpp",
+        "bytes": 12832,
+        "sha256": "411960295efe3b2a6d36695c6fd1533ba043beed6e91622ab8d3d38cdbeb1669"
+      }
+    },
+    {
+      "relative_path": "runtime/include/mka/retail_renderer_materials.hpp",
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_materials.hpp",
+        "bytes": 6465,
+        "sha256": "036a5d7d7cfa5fccb2d8e63f3e57b385139d03f8fc28f609cc1fa7a83f46fb67"
+      },
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-proposal02\\proposal\\runtime\\include\\mka\\retail_renderer_materials.hpp",
+        "bytes": 6578,
+        "sha256": "5195954a40c80650f5e33c6c35b84aa04f71d4e255655c619bd50ebe609defed"
+      },
+      "canonical": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_materials.hpp",
+        "bytes": 6578,
+        "sha256": "5195954a40c80650f5e33c6c35b84aa04f71d4e255655c619bd50ebe609defed"
+      }
+    },
+    {
+      "relative_path": "runtime/include/mka/retail_renderer_geometry.hpp",
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_geometry.hpp",
+        "bytes": 5158,
+        "sha256": "613055e2ec5714a54b9ee854647f9cf5ae4d2e989f846ecc7eb5a6e0746e86f3"
+      },
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-proposal02\\proposal\\runtime\\include\\mka\\retail_renderer_geometry.hpp",
+        "bytes": 4901,
+        "sha256": "5aed18782c3fae5f84a0d6182bddc652de56b259b38e894f1ac5585d3db9ab28"
+      },
+      "canonical": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_geometry.hpp",
+        "bytes": 4901,
+        "sha256": "5aed18782c3fae5f84a0d6182bddc652de56b259b38e894f1ac5585d3db9ab28"
+      }
+    },
+    {
+      "relative_path": "runtime/src/native/retail_renderer_world_materials.cpp",
+      "before": null,
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-proposal01\\proposal\\runtime\\src\\native\\retail_renderer_world_materials.cpp",
+        "bytes": 2234,
+        "sha256": "eb78c14236dc883e82157eb9ca01db7d6085b7e1867a43657dd868552bfa374e"
+      },
+      "canonical": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world_materials.cpp",
+        "bytes": 2234,
+        "sha256": "eb78c14236dc883e82157eb9ca01db7d6085b7e1867a43657dd868552bfa374e"
+      }
+    },
+    {
+      "relative_path": "runtime/src/native/retail_renderer_world_geometry.cpp",
+      "before": null,
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-proposal01\\proposal\\runtime\\src\\native\\retail_renderer_world_geometry.cpp",
+        "bytes": 1909,
+        "sha256": "a7e89a789176f9f1413e992bbd1869aa7ae49aa6c1a06bdf68849c06ad55891f"
+      },
+      "canonical": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world_geometry.cpp",
+        "bytes": 1909,
+        "sha256": "a7e89a789176f9f1413e992bbd1869aa7ae49aa6c1a06bdf68849c06ad55891f"
+      }
+    }
+  ],
+  "proposal_receipts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-proposal02\\PROPOSAL03.json",
+      "bytes": 7334,
+      "sha256": "0c2f91f33d5afbeaa5bad9ebfc02963a452590b3469a775e5bede488f0382d12"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-proposal01\\PROPOSAL01.json",
+      "bytes": 3690,
+      "sha256": "08f8a6af8f0c52b35028589cae91d7638b7a29a655fb9a2ffaf27edfb05a9823"
+    }
+  ],
+  "diff": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-component01\\adoption01\\SCOPED.diff",
+    "bytes": 23654,
+    "sha256": "432ee7cc344ef41d44ff9d12bd6a2fb6c39dfd8a66b44680fe3eb0462919bd03"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-component01\\adopt_exact03.py",
+    "bytes": 5025,
+    "sha256": "0ad5f4cc41b62c9a3bf908c0b52d04903f4ded7508e0661529d811284121c401"
+  },
+  "source_authority": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\REGISTRATION_SOURCE_CONTRACT02.json",
+      "bytes": 18493,
+      "sha256": "2b44adeeb9917ea468cca32d7d0d18b2d30822ccf22c557d606556622e6beda1"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\WORD_JOIN01.json",
+      "bytes": 38726,
+      "sha256": "9824c53af1cb75fdcfe347b7af34440757408ecb20736d208490d01897c44f78"
+    }
+  ],
+  "proof_mapping": [
+    {
+      "source": "1CB920/1CB9A0 (Core0501)",
+      "native": "retail_renderer_world_materials.cpp",
+      "effect": "Actual Core-owned Material service and separate0501 count; retain Session/Core lease across allocation; fail closed on native allocation/admission; retire native aliases on teardown."
+    },
+    {
+      "source": "1CA3D0/1CA3F0 (Core0503)",
+      "native": "retail_renderer_world_geometry.cpp",
+      "effect": "Actual Core-owned Geometry service and separate0503 count; original module count effect; full type8 Geometry producer1CA7A0 remains unproved."
+    },
+    {
+      "source": "Native lifetime safety supporting admitted source services",
+      "native": "retail_renderer_materials.hpp/.cpp and retail_renderer_geometry.hpp/.cpp",
+      "effect": "Typed description/handle stores, actual Session/self retention, guarded allocation/publication, postallocation admission, deferred retirement during birth; remove unused40-byte Geometry blob."
+    }
+  ],
+  "required_root_integration": [
+    "Core SourceWorldServiceLease implementation and canonical Session/profile/active-constructor guards",
+    "Core0501/0503 callback friends/counters/getters and normal construction/unwind wiring",
+    "CMake inclusion and dedicated independent component tests"
+  ],
+  "limits": [
+    "No build/compiler/test executed by this adoption controller",
+    "Not whole1CA7A0 Geometry construction, arbitrary object/stream lifecycle, EngineOpen/Start, GPU or gameplay admission",
+    "Existing noexcept allocation API does not admit arbitrary NativeMainReentry transfer",
+    "Counter underflow protection/native retained-alias retirement and allocation fail-closed are explicit native-safety divergences"
+  ],
+  "unmodified_scopes": [
+    "Core.hpp/.cpp",
+    "CMake",
+    "tests",
+    "recomp",
+    "original/protected inputs"
+  ],
+  "builds": 0,
+  "tests_run": 0,
+  "oracle_runs": 0,
+  "model_calls": 0,
+  "commits": 0,
+  "ledger_credit_change": 0
+}

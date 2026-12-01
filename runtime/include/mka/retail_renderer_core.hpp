@@ -29,6 +29,7 @@ class NativeRetailRendererWorldModule;
 class NativeRetailRendererMaterials;
 class NativeRetailRendererGeometry;
 class NativeRetailRenderDefinitions;
+class NativeRetailWorldPlugins;
 enum class RetailRendererCoreError {none,owner,wrong_thread,allocation,native_exception,allocator,content,unbound_factory,registration_closed,reentrant,construction,after_effect_unknown};
 struct RetailRendererCoreFailure {
  RetailRendererCoreError kind{RetailRendererCoreError::none};const char* operation{""};
@@ -62,6 +63,25 @@ struct RetailRendererPluginCallbacks {
  void(*destroy)(NativeRetailRendererCore&) noexcept;
 };
 namespace renderer_required {
+bool construct_world_plugin_0501(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world_plugin_0501(NativeRetailRendererCore&)noexcept;
+bool construct_world_plugin_0502(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world_plugin_0502(NativeRetailRendererCore&)noexcept;
+bool construct_world_plugin_0503(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world_plugin_0503(NativeRetailRendererCore&)noexcept;
+bool construct_world_plugin_0504(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world_plugin_0504(NativeRetailRendererCore&)noexcept;
+bool construct_world_plugin_0505(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world_plugin_0505(NativeRetailRendererCore&)noexcept;
+bool construct_world_plugin_050a(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world_plugin_050a(NativeRetailRendererCore&)noexcept;
+bool construct_world_plugin_0507(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world_plugin_0507(NativeRetailRendererCore&)noexcept;
+bool construct_world_plugin_050b(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world_plugin_050b(NativeRetailRendererCore&)noexcept;
+bool construct_world_plugin_0509(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world_plugin_0509(NativeRetailRendererCore&)noexcept;
+
 bool construct_core_plugin_0401(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 void destroy_core_plugin_0401(NativeRetailRendererCore&)noexcept;
 bool construct_core_plugin_0402(NativeRetailRendererCore&,RetailRendererCoreFailure&);
@@ -143,6 +163,19 @@ class NativeRetailRendererCore final {
   NativeRetailRendererCore* core_;
   std::shared_ptr<NativeRetailGameSession> session_;
  };
+ class SourceWorldServiceLease {
+ public:
+  SourceWorldServiceLease(SourceWorldServiceLease&&)noexcept;
+  SourceWorldServiceLease(const SourceWorldServiceLease&)=delete;
+  SourceWorldServiceLease& operator=(const SourceWorldServiceLease&)=delete;
+  ~SourceWorldServiceLease();
+ private:
+  friend class NativeRetailRendererCore;
+  SourceWorldServiceLease(NativeRetailRendererCore* core,std::shared_ptr<NativeRetailGameSession> session)noexcept
+   :core_(core),session_(std::move(session)){}
+  NativeRetailRendererCore* core_;
+  std::shared_ptr<NativeRetailGameSession> session_;
+ };
 public:
  bool same_session(const std::shared_ptr<NativeRetailGameSession>& session) const noexcept {
   return session && session_.lock()==session;
@@ -168,6 +201,12 @@ public:
  // Complete source1A6DD0 core-init phase only; no platformopen/start/GPU success.
  std::optional<bool> initialize_core(RetailRendererCoreFailure&);
  std::optional<std::vector<RetailRendererPluginSpec>> registered(RetailRendererCoreFailure&)const noexcept;
+ bool initialize_world_plugins(RetailRendererCoreFailure&)noexcept;
+ std::shared_ptr<NativeRetailWorldPlugins> world_plugins(RetailRendererCoreFailure&)const noexcept;
+ std::optional<std::size_t> module_0501_count(RetailRendererCoreFailure&)const noexcept;
+ std::optional<std::size_t> module_0503_count(RetailRendererCoreFailure&)const noexcept;
+ std::optional<std::size_t> module_050a_count(RetailRendererCoreFailure&)const noexcept;
+ std::optional<std::size_t> module_050b_count(RetailRendererCoreFailure&)const noexcept;
  std::shared_ptr<NativeRetailRendererErrorDomain> construct_error_domain(RetailRendererCoreFailure&) noexcept;
  std::optional<std::uint32_t> error_domain_count(RetailRendererCoreFailure&)const noexcept;
  std::shared_ptr<NativeRetailRendererMatrixDomain> matrix_domain(RetailRendererCoreFailure&)const noexcept;
@@ -285,6 +324,29 @@ private:
  friend void renderer_required::destroy_core_plugin_0405(NativeRetailRendererCore&)noexcept;
 
  friend class NativeRetailRenderDefinitions;
+ friend class NativeRetailWorldPlugins;
+ std::optional<SourceWorldServiceLease> begin_world_service(std::uint32_t,RetailRendererCoreFailure&)noexcept;
+ std::shared_ptr<NativeRetailWorldPlugins> world_plugins_;
+ bool world_factory_active_{};
+ std::atomic<std::size_t> module_0501_count_{},module_0503_count_{},module_050a_count_{},module_050b_count_{};
+ friend bool renderer_required::construct_world_plugin_0501(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_world_plugin_0501(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::construct_world_plugin_0502(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_world_plugin_0502(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::construct_world_plugin_0503(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_world_plugin_0503(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::construct_world_plugin_0504(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_world_plugin_0504(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::construct_world_plugin_0505(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_world_plugin_0505(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::construct_world_plugin_050a(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_world_plugin_050a(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::construct_world_plugin_0507(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_world_plugin_0507(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::construct_world_plugin_050b(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_world_plugin_050b(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::construct_world_plugin_0509(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_world_plugin_0509(NativeRetailRendererCore&)noexcept;
  friend bool renderer_diagnostic::construct_texture_dictionaries(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend void renderer_diagnostic::destroy_texture_dictionaries(NativeRetailRendererCore&)noexcept;
  friend bool renderer_diagnostic::construct_materials(NativeRetailRendererCore&,RetailRendererCoreFailure&);

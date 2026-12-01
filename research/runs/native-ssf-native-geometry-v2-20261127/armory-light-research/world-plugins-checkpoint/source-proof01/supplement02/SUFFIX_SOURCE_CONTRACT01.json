@@ -1,0 +1,132 @@
+{
+  "schema": "MKA_WORLD_PLUGIN_SUFFIX_TYPED_SOURCE_CONTRACT_V1",
+  "status": "SOURCE_REGISTRATION_DEFAULT_LIFECYCLE_AND_CALLBACK_CONSUMERS_SEALED",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\supplement02\\WORD_JOIN01.json",
+    "bytes": 48154,
+    "sha256": "f8ed68f1a3b7a96c98916944cba119a1868f4e089f01e93469c9c4c9b601bb2c"
+  },
+  "correction": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\supplement02\\FAILED_CLAIM_CORRECTION01.json",
+    "bytes": 896,
+    "sha256": "f243671ee423435ce5347256e606c8c04ca353397bc77ea6358d9fcfdd81927f"
+  },
+  "prior_core8": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\REGISTRATION_SOURCE_CONTRACT02.json",
+    "bytes": 18493,
+    "sha256": "2b44adeeb9917ea468cca32d7d0d18b2d30822ccf22c557d606556622e6beda1"
+  },
+  "peer_registry_proof": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\native-integration-review01\\NATIVE_INTEGRATION_REVIEW02.json",
+    "bytes": 15586,
+    "sha256": "d28090bffd76fc2f01ab684a50f6dab1b242deef8ebaced5ec129aad75386940"
+  },
+  "callback_abi": {
+    "constructor": "A0 actual typed object; A1 registered offset; A2 byte size. Returns original A0 or0.",
+    "destructor": "Same object/offset/size; returns original A0. Generic1A3520 walks reverse registration order.",
+    "copy": "Generic1A3590 walks forward registration order, calls callback(dst,src,offset,size); IGNORES returnedV0. 50F copy hooks inspect destination data and ignore other inputs.",
+    "post_stream_always": "1A2B40 selects classregistry row byid, stores hook atnode+18, returns existingoffset or-1 whenidmissing.1A2BC0 invokes in registration order AFTER all stream chunks, even no50Fchunk; ABI(object,offset,size),0means streamfailure."
+  },
+  "registration_1c9810": {
+    "rows": [
+      {
+        "class_": "Camera",
+        "registry": "005A3630",
+        "id": "0010",
+        "bytes": 12,
+        "constructor": "001C9300",
+        "destructor": "001C9320",
+        "copy": null,
+        "offset_result": "0064E6F0"
+      },
+      {
+        "class_": "Light",
+        "registry": "005A42E0",
+        "id": "0010",
+        "bytes": 12,
+        "constructor": "001C9330",
+        "destructor": "001C9350",
+        "copy": null,
+        "offset_result": "0064E6F4"
+      }
+    ],
+    "failure_order": "Call Camera registration and store SW result first. Signednegative returnsfalse without Light call. Otherwise Light registration/store SW result, return whether nonnegative. No rollback of successfulCamera row.",
+    "constructor_writes": "Both load their ACTUAL registered global offset, formobject+offset; SWzero to+8,then+4,then+0 in JRdelay; returnincomingobject. A1offset argument is not used by these actual leaves.",
+    "destructors": "Each2instructions JRRA/MOVEV0,A0; no cleanup write or hidden call. SourceClumpowner performs unlink/destruction separately.",
+    "typed_fields": "Clump membership: owner identity word+0 and intrusive two-link fields+4/+8; NOT World attachment.",
+    "consumers": [
+      "1C99A0 walks Clump+18 Camera list, cachesnextbeforecallback and subtractsoffset+4 to recoverCamera.1C9A30 similarly Clump+10 Lightlist.",
+      "1C9FC0 invokes Clump extensiondtors first, then destroys Atomics; walks Lightlist, removes via1CA170 and destroys1CB5D0; then Camera list removes1CA1B0 and destroys1A6540. Parentfield+0 is forwarded as owner toremove.",
+      "1CA170/1CA1B0 splice+4/+8 links then zero+8,+4,+0, returnincomingowner. No null-link guard: caller must provide actuallinkedmember."
+    ]
+  },
+  "registration_1d6560": {
+    "rows": [
+      {
+        "class_": "Geometry",
+        "registry": "005A42C0",
+        "bytes": 4,
+        "id": "050F",
+        "constructor": "001D6250",
+        "destructor": "001D6260",
+        "copy": "001D62A0",
+        "offset_result": "0064E770"
+      },
+      {
+        "class_": "Atomic",
+        "registry": "005A4280",
+        "bytes": 4,
+        "id": "050F",
+        "constructor": "001D6250",
+        "destructor": "001D6260",
+        "copy": "001D6330",
+        "offset_result": "0064E76C"
+      },
+      {
+        "class_": "World leaf sector",
+        "registry": "005A4330",
+        "bytes": 4,
+        "id": "050F",
+        "constructor": "001D6250",
+        "destructor": "001D6260",
+        "copy": "001D63E0",
+        "offset_result": "0064E768"
+      }
+    ],
+    "always": {
+      "class_": "Atomic",
+      "id": "050F",
+      "callback": "001D6470",
+      "wrapper": "001CA280",
+      "setter": "001A2B40"
+    },
+    "failure_order": "Three registrationcalls andSW results occur unconditionally, then always-hook setter. ORallfour32-bit results; signednegative false, otherwise true. No per-call shortcircuit/rollback.",
+    "constructor": "1D6250 SWzero atobject+providedoffset; JR/MOVEV0,A0. This defaultcacheNULL is ORIGINAL birth effect, not inferred native absence.",
+    "destructor": "1D6260 tests actualslot; NULL=>no call. Nonnull=>1D1630. Returns originalobject and DOES NOT clear objectslot itself."
+  },
+  "cache_policy": {
+    "value": "Header{U32 count; count resource-entry owner references}; native typed handles must replace original pointers.",
+    "count_authority": "Actual meshheader numMeshes is LHU(meshheader+4), validated by prior1CCB70 source reader. NOT serial+6 or vertex count.",
+    "copy_geometry": "If destinationGeometry.meshheader+54 NULL: SWzero GeometryCache only, no explicit oldcache cleanup. Otherwise preserve existingnonnull cache iff cached U32count equals LHUmesh.numMeshes; else1D16F0. Return object iff resultingcache nonnull, else0 (generic COPY ignores return).",
+    "copy_atomic": "Fetch destinationAtomic.geometry+18 then geometry.meshheader+54. If nomesh OR signed geometry.target_count+18<2: SWzero AtomicCache only. Else samecount reuse/1D16F0; returnobject or0.",
+    "copy_leaf": "Leaf meshheader+78: NULL=>SWzero LeafCache. Otherwise samecount reuse/1D16F0 andreturnobjector0.",
+    "post_stream_atomic": "Nomesh=>return1 WITHOUT clearing either cache. If geometry.target_count==1 choose GeometryCache; else choose AtomicCache. Samecount preserve else1D16F0; resultingnonnull=>1, NULL=>0.",
+    "target_count_proof": "Complete1CA410 grows Geometry+18 and Geometry+5C target array; 28B records hold Geometrypointer/bounds and vertex/normal buffers.1CA7A0 creates one target and separately initializes actual U16refcount+0E=1.",
+    "allocation_replace": "1D16F0 destroys oldcache contents in descending index order, frees oldcache header, stores slotNULL BEFORE newallocation. Allocates(count-1)*4+8=4*(count+1),tag3050D; stores allocatorresult intoactualslot evenNULL; on success storescount then memsets exactlycount*4 entrybytes tozero. count0 allocates4Bheader, not synthetic no-cache. Returnsslotaddress, notcache/object.",
+    "entry_cleanup": "For each nonnullentry descending: if entrywords+0 AND+4 arezero, call1CFE70 then1A1C10; otherwise SWzero entry+10(owner-reference field); afterloop freecacheheader.1D1630doesnotclearsourceobjectslot; replacement1D16F0clearsactualslot afteroldheaderfree.",
+    "queue_dependency": "1CFE70: if entry+18 wordnonzero, SW64E500=1; call1AD520 twice; SW64E500=0. No guessedflagname orglFenceequivalence. Originalqueue-completionstillrequired for this path."
+  },
+  "native_eligible_now": [
+    "Complete1CDBE0 registration can include Core8 +peer1CF020+actualCamera/LightID10+three050Fprofiles+Atomicpoststreamhook, preservingclasses/order/errors andrequiredcallbackidentities. Metadata registration executes none of the deferred constructors/copy/stream hooks.",
+    "ActualtypedCamera/Light birth can initialize emptyClumpmembership; ID10dtors are genuinely no-effect returns. Must not alias existing Camera/World attachment; liveClump link/unlink ownership remains a separate typedbinding.",
+    "Actualtyped Geometry/Atomic/Leaf birth can initialize explicitnullnativecache. Nullcache destruction is completely known. Source count/all-null freshcache allocation from realmeshheadercount is a concrete typed service candidate, includingcount0; it must not imply unknown resourceentries areabsent.",
+    "Sourcepoststream/cachecopy selection is now exact and per-class compilable withoutVM/guestfielddispatcher. Live/non-null entries require real native resource-entry ownership+cleanup andqueue service; refuseunknownsbyname."
+  ],
+  "native_required_limits": [
+    "1D16F0 consumes oldcache before allocation; do not silently impose transactional allocate-first behavior or retry sideeffects as if none happened. Nativefailure/reentryjournals must preserve actualprogress.",
+    "Copy hooknull-return is ignored by originalgenericdispatcher, while post-streamfalse propagates failure. Any nativefail-closedcopy divergence mustbe explicit.",
+    "Missing requiredstream/Clump/cache effects must not be installed as generic truecallbacks. BirthNULL is only justified by actual ctor witness.",
+    "No fixedPS2 bytearray/consolepoolquota; host-managedtypedcachevectors/opaqueentryidentities may represent recoveredcount/ownership semantics.",
+    "No productioncode/nativebuild/oracle/Ghidramastermutation/model/credit. Peer/parent API design and actual connected verification remain required."
+  ]
+}

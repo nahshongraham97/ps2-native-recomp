@@ -260,6 +260,10 @@ if(WIN32)
         runtime/src/native/retail_auxiliary_texture.cpp
         runtime/src/native/retail_renderer_allocator.cpp
         runtime/src/native/retail_renderer_core.cpp
+        runtime/src/native/retail_world_plugins.cpp
+        runtime/src/native/retail_world_plugins_required.cpp
+        runtime/src/native/retail_renderer_world_materials.cpp
+        runtime/src/native/retail_renderer_world_geometry.cpp
         runtime/src/native/retail_render_definitions.cpp
         runtime/src/native/retail_renderer_game_definitions.cpp
         runtime/src/native/retail_renderer_diagnostic_services.cpp
@@ -603,6 +607,10 @@ add_executable(test_native_retail_renderer_profiles EXCLUDE_FROM_ALL tests/test_
 target_link_libraries(test_native_retail_renderer_profiles PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_renderer_registry_admission EXCLUDE_FROM_ALL tests/test_retail_renderer_registry_admission.cpp)
 target_link_libraries(test_native_retail_renderer_registry_admission PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_world_plugins EXCLUDE_FROM_ALL tests/test_retail_world_plugins.cpp)
+target_link_libraries(test_native_retail_world_plugins PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_renderer_world_stores EXCLUDE_FROM_ALL tests/test_retail_renderer_world_stores.cpp)
+target_link_libraries(test_native_retail_renderer_world_stores PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_renderer_raster_registration EXCLUDE_FROM_ALL tests/test_retail_renderer_raster_registration.cpp)
 target_link_libraries(test_native_retail_renderer_raster_registration PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_renderer_frames EXCLUDE_FROM_ALL tests/test_retail_renderer_frames.cpp)

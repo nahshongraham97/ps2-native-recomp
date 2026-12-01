@@ -1,0 +1,67 @@
+{
+  "schema": "mkar.world-material-geometry.component-test-proposal.v1",
+  "status": "SOURCE_ADOPTED_UNBUILT_UNRUN",
+  "source_contract": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\source-proof01\\REGISTRATION_SOURCE_CONTRACT02.json",
+    "bytes": 18493,
+    "sha256": "2b44adeeb9917ea468cca32d7d0d18b2d30822ccf22c557d606556622e6beda1"
+  },
+  "fixture": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_world_stores.cpp",
+    "bytes": 17375,
+    "sha256": "ab89e73964d99d72d6732f88fe313d10589470c4ee0713dbbee9f0b8c3d728cf"
+  },
+  "private_proposal": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\material-geometry-component01\\proposal\\tests\\test_retail_renderer_world_stores.cpp",
+    "bytes": 17375,
+    "sha256": "ab89e73964d99d72d6732f88fe313d10589470c4ee0713dbbee9f0b8c3d728cf"
+  },
+  "argc": 2,
+  "argv": [
+    "test_native_retail_renderer_world_stores.exe",
+    "EXISTING_NATIVE_ASSET_VOLUME"
+  ],
+  "ready": "NATIVE_RENDERER_WORLD_STORES_READY",
+  "pass_prefix": "PASS_NATIVE_RENDERER_WORLD_STORES",
+  "reviewed_api_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_core.hpp",
+      "bytes": 28903,
+      "sha256": "cae0b35005bbabb01da9088639f967057150935b92e9ba7c6d5cf499f3efc7bc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_materials.hpp",
+      "bytes": 6465,
+      "sha256": "036a5d7d7cfa5fccb2d8e63f3e57b385139d03f8fc28f609cc1fa7a83f46fb67"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_geometry.hpp",
+      "bytes": 5158,
+      "sha256": "613055e2ec5714a54b9ee854647f9cf5ae4d2e989f846ecc7eb5a6e0746e86f3"
+    }
+  ],
+  "scope": [
+    "Actual canonical Session/Core, actual native Permanent allocator, immutable read-only content volume.",
+    "Bare Core registers actual source 0501/0503 callback references; no successful fake source prefix or private phase mutation.",
+    "Typed Material field/default/refcount component and Geometry native description/refcount component.",
+    "Actual Core unwind and held-alias retirement, repeated source teardown and same-profile retry.",
+    "Measured-at-runtime bounded allocation denominators, construction and child allocation rollback, nested publication refusal, allocation-time retire and Session lease observers."
+  ],
+  "limits": [
+    "No compiler, syntax-only compiler, linker, runtime or oracle has run for this new client. Source-level API/field/brace review only.",
+    "Geometry 1CA7A0 allocation of vertex/triangle/UV/material arrays and stream/copy behavior remain unproved. Native description values do not implement these.",
+    "No original AOT/EE comparison or source object ABI claim.",
+    "Bare registry is component callback-protocol testing, not actual 1CDBE0/EngineStart/whole-game admission.",
+    "Global allocation instrumentation covers ordinary operator new/new[] only, not every possible host allocation API.",
+    "Direct child allocation observers do not establish arbitrary NativeMainReentry transfer propagation."
+  ],
+  "mutations": {
+    "canonical_files_added": [
+      "tests/test_retail_renderer_world_stores.cpp"
+    ],
+    "other_canonical_edits": 0,
+    "builds": 0,
+    "runs": 0,
+    "ledger_credit_delta": 0
+  }
+}

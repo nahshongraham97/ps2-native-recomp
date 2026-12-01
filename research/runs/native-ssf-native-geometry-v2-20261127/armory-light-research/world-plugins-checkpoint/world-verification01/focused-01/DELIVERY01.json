@@ -1,0 +1,116 @@
+{
+  "schema": "mkar.world-plugins.focused-delivery.v1",
+  "status": "PASS_NINE_CLIENTS_AND_IMMUTABLE_FIXTURE_OBJECTS",
+  "focused_receipt": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\RESULT.json",
+    "bytes": 35496,
+    "sha256": "fbf13b623ea7641932d166e67fc1ac08ba2fa02fc68bd50f86af1d815573533a"
+  },
+  "source_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\SOURCE_FILES.json",
+    "bytes": 133896,
+    "sha256": "fc561bea5733c08d95021148c233371ea41af055ac1747976d175ac15a1c2e05"
+  },
+  "artifact_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\ARTIFACTS_AFTER.json",
+    "bytes": 210476,
+    "sha256": "6dc9ce900f8112dfeffb593fdcc88ee794bcf15ec04381f6b7b51c50086b7a34"
+  },
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "bytes": 13824,
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+  },
+  "ninja": {
+    "path": "C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+    "bytes": 603648,
+    "sha256": "e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8"
+  },
+  "fixtures": [
+    {
+      "target": "test_native_retail_world_plugins",
+      "fixture_source": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_world_plugins.cpp",
+        "bytes": 11955,
+        "sha256": "f583c41b8fdc07fb02ea7a2f82c26e2183e249174a0c3975cc3a9608613015a2"
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj",
+        "bytes": 45283,
+        "sha256": "ca17bdff3150dbbea71d07f617c4613f7edda1af0a1dcb3271fbb3d06d5fcabf"
+      },
+      "executable": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_world_plugins.exe",
+        "bytes": 3053568,
+        "sha256": "f05ea7e5481731da7f6b98549831ad2eee86a9b8eda57f793d21bdf893a5acff"
+      },
+      "actual_compile_recipe": {
+        "directory": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+        "command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -I\"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/test_native_retail_world_plugins.dir/tests/test_retail_world_plugins.cpp.obj -MF CMakeFiles\\test_native_retail_world_plugins.dir\\tests\\test_retail_world_plugins.cpp.obj.d -o CMakeFiles/test_native_retail_world_plugins.dir/tests/test_retail_world_plugins.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tests/test_retail_world_plugins.cpp\"",
+        "file": "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tests/test_retail_world_plugins.cpp",
+        "output": "CMakeFiles/test_native_retail_world_plugins.dir/tests/test_retail_world_plugins.cpp.obj"
+      },
+      "actual_target_recipes": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\test_native_retail_world_plugins.actual-recipes.txt",
+        "bytes": 312663,
+        "sha256": "962003e6b5d1f12182c75aa624b041c85dab1550d5a53db775118cc0c566f8ff"
+      },
+      "argv": [
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_world_plugins.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "positive_summary": [
+        "PASS_NATIVE_WORLD_PLUGIN_REGISTRATION checks=1362 allocation_positions=32 rollback_paths=32"
+      ]
+    },
+    {
+      "target": "test_native_retail_renderer_world_stores",
+      "fixture_source": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_world_stores.cpp",
+        "bytes": 17375,
+        "sha256": "ab89e73964d99d72d6732f88fe313d10589470c4ee0713dbbee9f0b8c3d728cf"
+      },
+      "fixture_object": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\CMakeFiles\\test_native_retail_renderer_world_stores.dir\\tests\\test_retail_renderer_world_stores.cpp.obj",
+        "bytes": 70264,
+        "sha256": "ebdae9f14b1244257cf6a5ba78febd230ec31d805f2a2a174a369b60f5c443f6"
+      },
+      "executable": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_renderer_world_stores.exe",
+        "bytes": 3070464,
+        "sha256": "30281ff7819f66fd1f90b09ef813a83d8ab1c9ade0c85402f355ea7ea0ff390b"
+      },
+      "actual_compile_recipe": {
+        "directory": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build",
+        "command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -I\"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -ID:/Codex/work/mkar-native-world-plugins-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/test_native_retail_renderer_world_stores.dir/tests/test_retail_renderer_world_stores.cpp.obj -MF CMakeFiles\\test_native_retail_renderer_world_stores.dir\\tests\\test_retail_renderer_world_stores.cpp.obj.d -o CMakeFiles/test_native_retail_renderer_world_stores.dir/tests/test_retail_renderer_world_stores.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tests/test_retail_renderer_world_stores.cpp\"",
+        "file": "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/tests/test_retail_renderer_world_stores.cpp",
+        "output": "CMakeFiles/test_native_retail_renderer_world_stores.dir/tests/test_retail_renderer_world_stores.cpp.obj"
+      },
+      "actual_target_recipes": {
+        "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\test_native_retail_renderer_world_stores.actual-recipes.txt",
+        "bytes": 312751,
+        "sha256": "48009544c6ece72e226717176f71efd8a74da74d328b48ca66b6415f5790f7ff"
+      },
+      "argv": [
+        "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\build\\test_native_retail_renderer_world_stores.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "positive_summary": [
+        "PASS_NATIVE_RENDERER_WORLD_STORES 812 checks; constructor cuts 7; Material cuts 4; Geometry cuts 7; allocation observers 33; native stores only; full Geometry producer/EngineStart/gameplay OPEN"
+      ]
+    }
+  ],
+  "selected_source_objects": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\SELECTED_COMPILE_RECIPES_AND_OBJECTS.json",
+    "bytes": 10869,
+    "sha256": "b3c08bd52b30ad5e68c888771707a2df301b7810989294f921efd217a7696e13"
+  },
+  "COMPDB": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\focused-01\\COMPDB.json",
+    "bytes": 2229483,
+    "sha256": "0df540c2f38b763552856caca96e32b8ef94503554d1ab72579cc022f625183d"
+  },
+  "private_replay_ready": true,
+  "source_changes": [],
+  "scope": "Passingfrozenfocusedgroup; privatepositive/plantsmayreuseactualNinja compile/link recipes andimmutablefixtureobjects. No canonicalbuild orsourceedit during replay; full59/65 helduntil8plants complete."
+}

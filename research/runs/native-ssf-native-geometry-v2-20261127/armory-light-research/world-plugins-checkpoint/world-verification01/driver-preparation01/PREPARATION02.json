@@ -1,0 +1,50 @@
+{
+  "schema": "mkar.world-plugins.falsifier-preparation.v1",
+  "status": "D_ONLY_READY_TO_SEAL_AFTER_ACTUAL_FOCUSED_PASS",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\driver-preparation01\\verify_native_world_plugins.py",
+    "bytes": 18618,
+    "sha256": "4984b5df9e759c00da9bd2f354f80d890c322af5956f8c63dcca049ec865c72a"
+  },
+  "reused_controller": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\verify_native_render_definitions.py",
+    "bytes": 17766,
+    "sha256": "eb22fcb417d3ef93eb518551f6de85ff1e05f8607e5f1cad84637dc296fabd1b"
+  },
+  "prepared_plan": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\driver-preparation01\\SOURCE_PLANT_PLAN03.prepared.json",
+    "bytes": 11658,
+    "sha256": "b58657ea79f25b18eb632e4b87aa6f647cddb65de48717f15787485276aa61a0"
+  },
+  "actual_focused_controller": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\run_focused01.py",
+    "bytes": 7756,
+    "sha256": "d44aa9366340a9c7c63f15daf53f15bcb5d67b9ae11697fda1cf13c7d4f2cf27"
+  },
+  "required_actual_receipt_schema": "mkar.world-plugins.focused.v1",
+  "required_actual_batch": {
+    "build_targets": 10,
+    "targets_executed": 9,
+    "targets_passed": 9,
+    "status": "PASS",
+    "source_changes": []
+  },
+  "source_plant_count": 8,
+  "private_positive_count": 2,
+  "preserved_prior_plan": {
+    "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\world-verification01\\plant-preparation01\\SOURCE_PLANT_PLAN02.json",
+    "bytes": 10035,
+    "sha256": "2c4081944cbbf2821406a8ea3090a570ff056623f4ff13d6bc635e2466606554"
+  },
+  "changes": [
+    "Closed two actual fixture/argv/READY/PASS/FAIL families, closed8source plant names and3actualruntimeCPP paths.",
+    "Focused receipt schema is copied from actual run_focused01.py; no recipe or SDK closure loosening.",
+    "Three earlier expected assertions corrected to actual immutable17row golden first; no fixture/source edit.",
+    "Original-directory -iquote, actualNinja fixture object, dependencies/SDK/libraries remain pinned; private fullCPP objects before original archives.",
+    "Only expected exit1 plus READY plus exact assertion can reject a plant; crash/timeout/compile failures fail."
+  ],
+  "private_compiles": 0,
+  "runs": 0,
+  "canonical_writes": 0,
+  "remaining": "Seal actual PASS receipt+artifact pins into a new PLAN03 and only then execute; prepared plan null pins deliberately cannot run."
+}
