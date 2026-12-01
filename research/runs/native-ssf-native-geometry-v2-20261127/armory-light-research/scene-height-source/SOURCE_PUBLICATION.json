@@ -1,0 +1,49 @@
+{
+  "schema": "mkar.scene-height-source-publication.v1",
+  "status": "PASS_RETAINED_NATIVE_SOURCE_IDENTITY_AND_INDEPENDENT_PRIVATE_VERIFIER",
+  "retained_native_source_commit": "0ecc078cd8ca7bc3a45eda954857e720ad3d2f40",
+  "retained_native_implementation_commit": "b919cb752c332226ee1fd4f9ded38874090a8506",
+  "retained_native_evidence_seal": "b411160f6b5e59ed1f9b44f833b882df055ce849",
+  "native_build_source_join": {
+    "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\RETAINED_NATIVE_SOURCE_BLOB_JOIN01.json",
+    "bytes": 272501,
+    "sha256": "fbb8dc129a396c2fa9e42a04944a91e6434ffeeaeb04835d11945ecd8d0a597e"
+  },
+  "retained_published_source_count": 1150,
+  "private_build_input_count": 1,
+  "measured_native_sources_equal_existing_published_blobs": true,
+  "production_source_changes": 0,
+  "new_authored_verifier": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\verify_private_armory_floor.py",
+    "bytes": 6190,
+    "sha256": "2ba97f650ec20613f0f3d670c827565fc682f94d6bf5022906a2d7a42769686e"
+  },
+  "private_verifier_run": {
+    "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\kernel-falsification-public01\\RESULT.json",
+    "bytes": 68638,
+    "sha256": "39083dbf4c66ce43e3d452b4f07f6766de4d840e96524dc1615a0c2b92348365"
+  },
+  "public_source_summary": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\scene-height-source\\SOURCE_SUMMARY.json",
+    "bytes": 47416,
+    "sha256": "f707eae0962609722548a76bc2e19944905f4b5bf6db84218464372bd4668148"
+  },
+  "public_gate_summary": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\native-ssf-native-geometry-v2-20261127\\armory-light-research\\scene-height-source\\GATES_SUMMARY.json",
+    "bytes": 8347,
+    "sha256": "94950b92c06ac8001e436af04053b43fbc75efa6afaa31b7d4a3dfb900f55199"
+  },
+  "fresh_clean_checkout_rebuild": false,
+  "source_scope": "New D build and actual baseline tests; identical retained published native sources. The new Python verifier was separately compiled/executed against the frozen private numeric proposal; it is not production code.",
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236,
+    "delta": 0
+  },
+  "oracle_runs": 0,
+  "gameplay_frames": 0,
+  "audio_captures": 0,
+  "whole_game_acceptance": "OPEN",
+  "root_plan_correction": "No physical-owner registration was installed on the diagnostic225D40 path. Actual186408 remains downstream of missing original reset owners."
+}

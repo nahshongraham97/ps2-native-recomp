@@ -1,0 +1,199 @@
+{
+  "schema": "mkar.scene-height-source-gates.v1",
+  "status": "PASS_SOURCE_HEIGHT_CHECKPOINT_GATES",
+  "scope": "Fresh native component regressions and private proposal experiment only; no gameplay, new production binding, source ownership or native credit.",
+  "baseline": {
+    "targets": 59,
+    "variants": 65,
+    "passed": 65,
+    "result": {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\baseline-before01\\RESULT.json",
+      "bytes": 91081,
+      "sha256": "797758aa07b4bdc7c74d8d4c7180a60961f4988a901e6774e6c82dc66b865f68"
+    },
+    "build": {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\baseline-before01\\BUILD.json",
+      "bytes": 3422,
+      "sha256": "9965e8642bb48d07d0326e6b64fa9178b3e884614ce62c34a66e4f1ca22b0cca"
+    },
+    "source_before": {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\baseline-before01\\SOURCES_BEFORE.json",
+      "bytes": 130140,
+      "sha256": "9bf7d3b5c9e4b5c8503b5b744a6b0c678e80f6d4e0645ae581e3a29e02c9d21d"
+    },
+    "source_after": {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\baseline-before01\\SOURCES_AFTER.json",
+      "bytes": 130140,
+      "sha256": "9bf7d3b5c9e4b5c8503b5b744a6b0c678e80f6d4e0645ae581e3a29e02c9d21d"
+    },
+    "new_generated_files": 5,
+    "initial_generation_join": {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\BASELINE_INITIAL_GENERATION_JOIN01.json",
+      "bytes": 1764,
+      "sha256": "7cc11b58a6692853c64e03450faca0f3c28065470f2fa6674407e7dfe0a3ba5b"
+    }
+  },
+  "components": {
+    "total": 28,
+    "passed": 28,
+    "result": {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\all-01\\RESULT.json",
+      "bytes": 12165,
+      "sha256": "b0e109c7351a7a79e09a2814e845788f2d1a73ed689e1a5eea5f66201c135654"
+    }
+  },
+  "headless": {
+    "status": "PASS",
+    "argv": [
+      "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\build\\test_native_headless_entry_run.exe"
+    ],
+    "exit": 0,
+    "deadline_seconds": 90,
+    "seconds": 2.9362731000001077,
+    "executable_sha256": "1e7d1e9eda6888c2f820c9f83d9e14b3224c33450ce1add71589a110b185c519",
+    "uncompressed_log_sha256": "67cd39f9c1eea9f72172d6748b962a6ed312b9aa4e60dc302f7e8d326e9c6024",
+    "log_sha256": "67cd39f9c1eea9f72172d6748b962a6ed312b9aa4e60dc302f7e8d326e9c6024",
+    "log_stream_order": "stdout_stderr_interleaved",
+    "source_commit": "0ecc078cd8ca7bc3a45eda954857e720ad3d2f40",
+    "tracked_status": "M AGENTS.md\n M HANDOFF.md\n M NATIVE_PORT_EXECUTION_CONTRACT.md\n M PORT_STATUS.md\n M README.md\n M ROADMAP.md\n M TASK_BOARD.md\n M research/runs/native-ssf-native-geometry-v2-20261127.json",
+    "source_manifest_sha256": "59897507c9561bd4f5c7a630a636a5105a029b530d037b9d822dcdf64c37d369",
+    "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "cache_sha256": "cfe4d1d1229d0136711d22cf646bf7d70386cf32549a3c7405ede01511048bf6",
+    "runner_sha256": "77da025669bdb24f123fb2cd2f9c65e61d9c11a058aa1b37db8d6bf168e7cdf5",
+    "process_temp": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\check-temp",
+    "phase": "headless",
+    "game_run": false,
+    "visible_window": false,
+    "audio_endpoint": false,
+    "acceptance": "OPEN"
+  },
+  "negative": {
+    "status": "PASS",
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+      "--build",
+      "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\build",
+      "--target",
+      "test_native_startup_missing_bindings",
+      "-j2"
+    ],
+    "exit": 0,
+    "deadline_seconds": 90,
+    "seconds": 0.19960960000753403,
+    "executable_sha256": "84935c0b7cb09c140de0d3b042d4e93e5fac4e6371e75bf28eae3d841f79dfb3",
+    "uncompressed_log_sha256": "dd3eeba9f4b04bd26ad3febd6ea9df22320c95e72780cf8ce44e7b60c200072d",
+    "log_sha256": "dd3eeba9f4b04bd26ad3febd6ea9df22320c95e72780cf8ce44e7b60c200072d",
+    "log_stream_order": "stdout_stderr_interleaved",
+    "source_commit": "0ecc078cd8ca7bc3a45eda954857e720ad3d2f40",
+    "tracked_status": "M AGENTS.md\n M HANDOFF.md\n M NATIVE_PORT_EXECUTION_CONTRACT.md\n M PORT_STATUS.md\n M README.md\n M ROADMAP.md\n M TASK_BOARD.md\n M research/runs/native-ssf-native-geometry-v2-20261127.json",
+    "source_manifest_sha256": "59897507c9561bd4f5c7a630a636a5105a029b530d037b9d822dcdf64c37d369",
+    "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "cache_sha256": "cfe4d1d1229d0136711d22cf646bf7d70386cf32549a3c7405ede01511048bf6",
+    "runner_sha256": "77da025669bdb24f123fb2cd2f9c65e61d9c11a058aa1b37db8d6bf168e7cdf5",
+    "process_temp": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\check-temp",
+    "phase": "negative",
+    "game_run": false,
+    "visible_window": false,
+    "audio_endpoint": false,
+    "acceptance": "OPEN"
+  },
+  "full_earlier_plants": {
+    "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\validation-01\\RESULT.json",
+    "bytes": 4250,
+    "sha256": "bf88e5aefbd745fc9a2f783c4d7053ac7d568a5d8776468981f1388178962fe1"
+  },
+  "validation_log": {
+    "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\validation-driver.log",
+    "bytes": 9920,
+    "sha256": "40053b94b42477559b02341fd11bd93bebcfb2b966496066deb66e407ab21080"
+  },
+  "source_plants": {
+    "count": 10,
+    "positive_controls": 2,
+    "result": {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\kernel-falsification-public01\\RESULT.json",
+      "bytes": 68638,
+      "sha256": "39083dbf4c66ce43e3d452b4f07f6766de4d840e96524dc1615a0c2b92348365"
+    }
+  },
+  "private_verifier_cli_negative": {
+    "count": 3,
+    "result": {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\verifier-cli-negative01\\RESULT.json",
+      "bytes": 684,
+      "sha256": "0f30ce1fec329d5b42f8fc5f86747776041d28c425473d34be05dd27e2654bb5"
+    }
+  },
+  "final_checks": [
+    {
+      "name": "cpu-raster",
+      "argv": [
+        "tools/acceptance/check_acceptance.py",
+        "--audit-cpu-raster",
+        "--checkout",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\final-gates01\\cpu-raster.log",
+        "bytes": 82,
+        "sha256": "7a8a315ca892cc523484b861b76c3325d37261fe63e7c08cc6e4062f0eda5d44"
+      }
+    },
+    {
+      "name": "acceptance-open",
+      "argv": [
+        "tools/acceptance/check_acceptance.py"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\final-gates01\\acceptance-open.log",
+        "bytes": 76,
+        "sha256": "e5c7ecbb7df9f75cf4d6cf629f36512daafc42a77bd1fab84bd6f66fec7bf457"
+      }
+    },
+    {
+      "name": "sync",
+      "argv": [
+        "tools/research/sync_verify.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": {
+        "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\final-gates01\\sync.log",
+        "bytes": 80,
+        "sha256": "0cf2a0eabb215ab426d8f85738777abb799c70c9f31b9e3f640e2725c06f7f37"
+      }
+    }
+  ],
+  "protection": {
+    "status": "PASS",
+    "protected_files": 4730,
+    "changes": [],
+    "inventory_sha256": "d9bc544615a65ffe3701c9f22690f9e51a818264ba3fa9acab5461eab2325542",
+    "untracked_ownership_sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343",
+    "frozen_branch": "31d087fa59274d15e35dba1e6c62fe1c53001563",
+    "free_bytes": 819902468096
+  },
+  "current_ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "ledger_delta": 0,
+  "registered_placeholders": 25,
+  "production_source_changes": 0,
+  "original_entry_captures": 0,
+  "gameplay_frames": 0,
+  "audio_captures": 0,
+  "accepted_native_gameplay": false,
+  "whole_game_acceptance": "OPEN",
+  "headless_log_pin": {
+    "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\headless-01\\output.log.gz",
+    "bytes": 1406,
+    "sha256": "c1c6902635b788e693b86a12bfa1dcaaaccc523466f1011755fcad4c31ae2983"
+  },
+  "headless_is_diagnostic_no_assets_not_gameplay": true
+}

@@ -1,0 +1,1003 @@
+{
+  "schema": "mkar.scene-height-source-checkpoint.v1",
+  "status": "SOURCE_RECOVERY_AND_PRIVATE_NUMERIC_EXPERIMENT_COMPLETE_PRODUCTION_INTEGRATION_OPEN",
+  "scope": "Authored source/verification metadata only. Private original inputs, disassembly, C drafts, AOT reference and proposals stay on D. No production native code changed.",
+  "starting_heads": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation",
+      "branch": "main",
+      "head": "4f8f821673a9d6c9f4d2d703fbdaf8e77fb5cc3b",
+      "remote_main": "4f8f821673a9d6c9f4d2d703fbdaf8e77fb5cc3b",
+      "tracked_dirty": "",
+      "local_branches": "main 4f8f821673a9d6c9f4d2d703fbdaf8e77fb5cc3b"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "branch": "main",
+      "head": "0ecc078cd8ca7bc3a45eda954857e720ad3d2f40",
+      "remote_main": "0ecc078cd8ca7bc3a45eda954857e720ad3d2f40",
+      "tracked_dirty": "",
+      "local_branches": "main 0ecc078cd8ca7bc3a45eda954857e720ad3d2f40\nr192-aot-closure-proof 31d087fa59274d15e35dba1e6c62fe1c53001563"
+    }
+  ],
+  "retained_native_implementation_commit": "b919cb752c332226ee1fd4f9ded38874090a8506",
+  "retained_source_evidence_seal": "b411160f6b5e59ed1f9b44f833b882df055ce849",
+  "retail_elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "source_functions": [
+    {
+      "entry": "00138190",
+      "listed_words": 2,
+      "listed_words_sha256": "4b15efcea7d686ceb710f3317e43170432c3f18b10fe8b9fd65c5474daa07297",
+      "metadata_bytes": 8,
+      "span_exclusive_end": "00138198",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "00139bd0",
+      "listed_words": 444,
+      "listed_words_sha256": "e721dd6e7f21bbab8a1b4fc9a3ba645e7d5ab2c94e9c4aa41b0edd72b3bc0c93",
+      "metadata_bytes": 1776,
+      "span_exclusive_end": "0013a2c0",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "0013cea0",
+      "listed_words": 54,
+      "listed_words_sha256": "ae7d0b9ae16c5a701e62b823a30eecc602d43aad11af0de2ae787776d6422443",
+      "metadata_bytes": 216,
+      "span_exclusive_end": "0013cf78",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "0013cf80",
+      "listed_words": 46,
+      "listed_words_sha256": "def1d6cd04cb5b28444eec15d4befaf6be3aa5b7e7a63c6f73de674be2582835",
+      "metadata_bytes": 184,
+      "span_exclusive_end": "0013d038",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "0013d040",
+      "listed_words": 58,
+      "listed_words_sha256": "cbf3a72da39ca3570d4675d2098d54327ff1417aa4cddd3b465c6274610cffab",
+      "metadata_bytes": 232,
+      "span_exclusive_end": "0013d12c",
+      "contiguous": false,
+      "omitted_span_word_count": 1,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "0013f490",
+      "listed_words": 117,
+      "listed_words_sha256": "651b96c2746a87ecd90ec9007b70e8c5e79aeb49f8c0445632153c75ea27d762",
+      "metadata_bytes": 468,
+      "span_exclusive_end": "0013f664",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "00149450",
+      "listed_words": 231,
+      "listed_words_sha256": "0866ebd1203a6e953d68859029aa05e6b1ee1d4f61a7aa92c79c5566255ef23a",
+      "metadata_bytes": 924,
+      "span_exclusive_end": "001497ec",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "001499b0",
+      "listed_words": 34,
+      "listed_words_sha256": "a17dd07751730f59e610e281b35e1ff38d93f23fd5b88fb84745bc529cc3f87e",
+      "metadata_bytes": 136,
+      "span_exclusive_end": "00149a38",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "00149c20",
+      "listed_words": 61,
+      "listed_words_sha256": "b3adfe3518408aee1b4464227947eac0082b46786b567dbd4c88786af5c668ca",
+      "metadata_bytes": 244,
+      "span_exclusive_end": "00149d14",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "0014f8c0",
+      "listed_words": 73,
+      "listed_words_sha256": "d0370e44056d23138592e8706095ad04556d064109b8940ff139949eb0c17313",
+      "metadata_bytes": 292,
+      "span_exclusive_end": "0014f9e4",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "0016bfd0",
+      "listed_words": 2,
+      "listed_words_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+      "metadata_bytes": 8,
+      "span_exclusive_end": "0016bfd8",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "0016c1b0",
+      "listed_words": 16,
+      "listed_words_sha256": "a0c6a12afec61b0451c0ed9cba6a1642499248422c56ee75aaca60600ad24a0c",
+      "metadata_bytes": 64,
+      "span_exclusive_end": "0016c1f0",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "0016dcf0",
+      "listed_words": 261,
+      "listed_words_sha256": "7a90c023038c77abddf39aea633f29ee2b67c3629b57fa961c654e24c5cdbcfa",
+      "metadata_bytes": 1044,
+      "span_exclusive_end": "0016e104",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "00180890",
+      "listed_words": 14,
+      "listed_words_sha256": "e30414c72cd9e50ba18d1565bd4acaff20f91e19775351a29813546b82a0a855",
+      "metadata_bytes": 56,
+      "span_exclusive_end": "001808c8",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "00185cb0",
+      "listed_words": 2,
+      "listed_words_sha256": "f61229508405d4d71605d6be00e87bef9b4cfb237c5316fea57ff41463b6a34d",
+      "metadata_bytes": 8,
+      "span_exclusive_end": "00185cb8",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "00185cc0",
+      "listed_words": 2,
+      "listed_words_sha256": "d3e94ecc91620a57e8645f9b3552c38872d6936769035973eb69fa575b50fb8b",
+      "metadata_bytes": 8,
+      "span_exclusive_end": "00185cc8",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    },
+    {
+      "entry": "0021d910",
+      "listed_words": 22,
+      "listed_words_sha256": "0ebe267871b0e68f2068bf07e8104e20c8173da0c4c19da441fa0acc68b60e1a",
+      "metadata_bytes": 88,
+      "span_exclusive_end": "0021d968",
+      "contiguous": true,
+      "omitted_span_word_count": 0,
+      "claim": "Listed-word identity only unless complete contiguous coverage agrees with metadata; split/omitted cases require the pinned audit. No ownership or native admission."
+    }
+  ],
+  "codewarrior": {
+    "function_cells": 24,
+    "exact": 6,
+    "mismatches": 12,
+    "refusals": 6,
+    "cells": [
+      {
+        "address": "0016bfd0",
+        "original_bytes": 8,
+        "build": "3.0.1b198-051011",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "BYTE_EXACT",
+        "compiler_sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184",
+        "object_sha256": "f3450336df7cef5547076771381c3bf2040c3ec5a257e2db6924ccdbe89b0498",
+        "source_original_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "emitted_function_bytes": 8,
+        "emitted_relocated_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "word_difference_count": null,
+        "reason": null
+      },
+      {
+        "address": "0016bfd0",
+        "original_bytes": 8,
+        "build": "3.0.1b198-051011",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "BYTE_EXACT",
+        "compiler_sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184",
+        "object_sha256": "f3450336df7cef5547076771381c3bf2040c3ec5a257e2db6924ccdbe89b0498",
+        "source_original_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "emitted_function_bytes": 8,
+        "emitted_relocated_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "word_difference_count": null,
+        "reason": null
+      },
+      {
+        "address": "0016bfd0",
+        "original_bytes": 8,
+        "build": "3.0.1b205-051227",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "BYTE_EXACT",
+        "compiler_sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d",
+        "object_sha256": "f3450336df7cef5547076771381c3bf2040c3ec5a257e2db6924ccdbe89b0498",
+        "source_original_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "emitted_function_bytes": 8,
+        "emitted_relocated_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "word_difference_count": null,
+        "reason": null
+      },
+      {
+        "address": "0016bfd0",
+        "original_bytes": 8,
+        "build": "3.0.1b205-051227",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "BYTE_EXACT",
+        "compiler_sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d",
+        "object_sha256": "f3450336df7cef5547076771381c3bf2040c3ec5a257e2db6924ccdbe89b0498",
+        "source_original_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "emitted_function_bytes": 8,
+        "emitted_relocated_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "word_difference_count": null,
+        "reason": null
+      },
+      {
+        "address": "0016bfd0",
+        "original_bytes": 8,
+        "build": "3.0.1b210-060308",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "BYTE_EXACT",
+        "compiler_sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7",
+        "object_sha256": "f3450336df7cef5547076771381c3bf2040c3ec5a257e2db6924ccdbe89b0498",
+        "source_original_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "emitted_function_bytes": 8,
+        "emitted_relocated_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "word_difference_count": null,
+        "reason": null
+      },
+      {
+        "address": "0016bfd0",
+        "original_bytes": 8,
+        "build": "3.0.1b210-060308",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "BYTE_EXACT",
+        "compiler_sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7",
+        "object_sha256": "f3450336df7cef5547076771381c3bf2040c3ec5a257e2db6924ccdbe89b0498",
+        "source_original_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "emitted_function_bytes": 8,
+        "emitted_relocated_sha256": "a4be61ddb022ebe8884cadb9979eb16ed81cad3ae742db145caec907629f7295",
+        "word_difference_count": null,
+        "reason": null
+      },
+      {
+        "address": "00180890",
+        "original_bytes": 56,
+        "build": "3.0.1b198-051011",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184",
+        "object_sha256": "8517c406120fb0c494584dec23404fc4df04ed0a3eecef3900f76c726614d05d",
+        "source_original_sha256": "e30414c72cd9e50ba18d1565bd4acaff20f91e19775351a29813546b82a0a855",
+        "emitted_function_bytes": 68,
+        "emitted_relocated_sha256": "1f3156518f235acefd3fdd7f88241fcd76500e6b06cef719f77fb1c177e803db",
+        "word_difference_count": 13,
+        "reason": null
+      },
+      {
+        "address": "00180890",
+        "original_bytes": 56,
+        "build": "3.0.1b198-051011",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184",
+        "object_sha256": "8517c406120fb0c494584dec23404fc4df04ed0a3eecef3900f76c726614d05d",
+        "source_original_sha256": "e30414c72cd9e50ba18d1565bd4acaff20f91e19775351a29813546b82a0a855",
+        "emitted_function_bytes": 68,
+        "emitted_relocated_sha256": "1f3156518f235acefd3fdd7f88241fcd76500e6b06cef719f77fb1c177e803db",
+        "word_difference_count": 13,
+        "reason": null
+      },
+      {
+        "address": "00180890",
+        "original_bytes": 56,
+        "build": "3.0.1b205-051227",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d",
+        "object_sha256": "8517c406120fb0c494584dec23404fc4df04ed0a3eecef3900f76c726614d05d",
+        "source_original_sha256": "e30414c72cd9e50ba18d1565bd4acaff20f91e19775351a29813546b82a0a855",
+        "emitted_function_bytes": 68,
+        "emitted_relocated_sha256": "1f3156518f235acefd3fdd7f88241fcd76500e6b06cef719f77fb1c177e803db",
+        "word_difference_count": 13,
+        "reason": null
+      },
+      {
+        "address": "00180890",
+        "original_bytes": 56,
+        "build": "3.0.1b205-051227",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d",
+        "object_sha256": "8517c406120fb0c494584dec23404fc4df04ed0a3eecef3900f76c726614d05d",
+        "source_original_sha256": "e30414c72cd9e50ba18d1565bd4acaff20f91e19775351a29813546b82a0a855",
+        "emitted_function_bytes": 68,
+        "emitted_relocated_sha256": "1f3156518f235acefd3fdd7f88241fcd76500e6b06cef719f77fb1c177e803db",
+        "word_difference_count": 13,
+        "reason": null
+      },
+      {
+        "address": "00180890",
+        "original_bytes": 56,
+        "build": "3.0.1b210-060308",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7",
+        "object_sha256": "a83aa099fa1fda2ae4ebd882696e767972c10db18d3113ea702f15ce2583fa53",
+        "source_original_sha256": "e30414c72cd9e50ba18d1565bd4acaff20f91e19775351a29813546b82a0a855",
+        "emitted_function_bytes": 64,
+        "emitted_relocated_sha256": "5554f73d79c3dc5d0b28e132112132e79735310c8dc8cf1c89a14cf7097ebcd8",
+        "word_difference_count": 14,
+        "reason": null
+      },
+      {
+        "address": "00180890",
+        "original_bytes": 56,
+        "build": "3.0.1b210-060308",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7",
+        "object_sha256": "a83aa099fa1fda2ae4ebd882696e767972c10db18d3113ea702f15ce2583fa53",
+        "source_original_sha256": "e30414c72cd9e50ba18d1565bd4acaff20f91e19775351a29813546b82a0a855",
+        "emitted_function_bytes": 64,
+        "emitted_relocated_sha256": "5554f73d79c3dc5d0b28e132112132e79735310c8dc8cf1c89a14cf7097ebcd8",
+        "word_difference_count": 14,
+        "reason": null
+      },
+      {
+        "address": "0021d910",
+        "original_bytes": 88,
+        "build": "3.0.1b198-051011",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "REFUSED",
+        "compiler_sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184",
+        "object_sha256": "582decf05ba8ba5154ce71607d7a969626ed80bf76dafe2c64f00ce23020e802",
+        "source_original_sha256": "0ebe267871b0e68f2068bf07e8104e20c8173da0c4c19da441fa0acc68b60e1a",
+        "emitted_function_bytes": null,
+        "emitted_relocated_sha256": null,
+        "word_difference_count": null,
+        "reason": "defined relocation symbol placement unproved"
+      },
+      {
+        "address": "0021d910",
+        "original_bytes": 88,
+        "build": "3.0.1b198-051011",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "REFUSED",
+        "compiler_sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184",
+        "object_sha256": "582decf05ba8ba5154ce71607d7a969626ed80bf76dafe2c64f00ce23020e802",
+        "source_original_sha256": "0ebe267871b0e68f2068bf07e8104e20c8173da0c4c19da441fa0acc68b60e1a",
+        "emitted_function_bytes": null,
+        "emitted_relocated_sha256": null,
+        "word_difference_count": null,
+        "reason": "defined relocation symbol placement unproved"
+      },
+      {
+        "address": "0021d910",
+        "original_bytes": 88,
+        "build": "3.0.1b205-051227",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "REFUSED",
+        "compiler_sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d",
+        "object_sha256": "582decf05ba8ba5154ce71607d7a969626ed80bf76dafe2c64f00ce23020e802",
+        "source_original_sha256": "0ebe267871b0e68f2068bf07e8104e20c8173da0c4c19da441fa0acc68b60e1a",
+        "emitted_function_bytes": null,
+        "emitted_relocated_sha256": null,
+        "word_difference_count": null,
+        "reason": "defined relocation symbol placement unproved"
+      },
+      {
+        "address": "0021d910",
+        "original_bytes": 88,
+        "build": "3.0.1b205-051227",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "REFUSED",
+        "compiler_sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d",
+        "object_sha256": "582decf05ba8ba5154ce71607d7a969626ed80bf76dafe2c64f00ce23020e802",
+        "source_original_sha256": "0ebe267871b0e68f2068bf07e8104e20c8173da0c4c19da441fa0acc68b60e1a",
+        "emitted_function_bytes": null,
+        "emitted_relocated_sha256": null,
+        "word_difference_count": null,
+        "reason": "defined relocation symbol placement unproved"
+      },
+      {
+        "address": "0021d910",
+        "original_bytes": 88,
+        "build": "3.0.1b210-060308",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "REFUSED",
+        "compiler_sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7",
+        "object_sha256": "582decf05ba8ba5154ce71607d7a969626ed80bf76dafe2c64f00ce23020e802",
+        "source_original_sha256": "0ebe267871b0e68f2068bf07e8104e20c8173da0c4c19da441fa0acc68b60e1a",
+        "emitted_function_bytes": null,
+        "emitted_relocated_sha256": null,
+        "word_difference_count": null,
+        "reason": "defined relocation symbol placement unproved"
+      },
+      {
+        "address": "0021d910",
+        "original_bytes": 88,
+        "build": "3.0.1b210-060308",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "REFUSED",
+        "compiler_sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7",
+        "object_sha256": "582decf05ba8ba5154ce71607d7a969626ed80bf76dafe2c64f00ce23020e802",
+        "source_original_sha256": "0ebe267871b0e68f2068bf07e8104e20c8173da0c4c19da441fa0acc68b60e1a",
+        "emitted_function_bytes": null,
+        "emitted_relocated_sha256": null,
+        "word_difference_count": null,
+        "reason": "defined relocation symbol placement unproved"
+      },
+      {
+        "address": "00149c20",
+        "original_bytes": 244,
+        "build": "3.0.1b198-051011",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184",
+        "object_sha256": "40a8906fb789e5023355bb388092a4930de503f9a795fdd2c33a84d845b63a3d",
+        "source_original_sha256": "b3adfe3518408aee1b4464227947eac0082b46786b567dbd4c88786af5c668ca",
+        "emitted_function_bytes": 268,
+        "emitted_relocated_sha256": "5d61f0c21b8b717307e1e6f6d08eae4d74cd39f3beb555a2913288ecfd08ad7d",
+        "word_difference_count": 51,
+        "reason": null
+      },
+      {
+        "address": "00149c20",
+        "original_bytes": 244,
+        "build": "3.0.1b198-051011",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "41983e892a7b4a34b3ba96c2dd9d45f6a52d96a5ac4120dc479246786b124184",
+        "object_sha256": "40a8906fb789e5023355bb388092a4930de503f9a795fdd2c33a84d845b63a3d",
+        "source_original_sha256": "b3adfe3518408aee1b4464227947eac0082b46786b567dbd4c88786af5c668ca",
+        "emitted_function_bytes": 268,
+        "emitted_relocated_sha256": "5d61f0c21b8b717307e1e6f6d08eae4d74cd39f3beb555a2913288ecfd08ad7d",
+        "word_difference_count": 51,
+        "reason": null
+      },
+      {
+        "address": "00149c20",
+        "original_bytes": 244,
+        "build": "3.0.1b205-051227",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d",
+        "object_sha256": "40a8906fb789e5023355bb388092a4930de503f9a795fdd2c33a84d845b63a3d",
+        "source_original_sha256": "b3adfe3518408aee1b4464227947eac0082b46786b567dbd4c88786af5c668ca",
+        "emitted_function_bytes": 268,
+        "emitted_relocated_sha256": "5d61f0c21b8b717307e1e6f6d08eae4d74cd39f3beb555a2913288ecfd08ad7d",
+        "word_difference_count": 51,
+        "reason": null
+      },
+      {
+        "address": "00149c20",
+        "original_bytes": 244,
+        "build": "3.0.1b205-051227",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "e1c5d935bdbfe080e40244c078a98028a58357e9b85d93b4730dec4bc76f989d",
+        "object_sha256": "40a8906fb789e5023355bb388092a4930de503f9a795fdd2c33a84d845b63a3d",
+        "source_original_sha256": "b3adfe3518408aee1b4464227947eac0082b46786b567dbd4c88786af5c668ca",
+        "emitted_function_bytes": 268,
+        "emitted_relocated_sha256": "5d61f0c21b8b717307e1e6f6d08eae4d74cd39f3beb555a2913288ecfd08ad7d",
+        "word_difference_count": 51,
+        "reason": null
+      },
+      {
+        "address": "00149c20",
+        "original_bytes": 244,
+        "build": "3.0.1b210-060308",
+        "flags": [
+          "-O3",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7",
+        "object_sha256": "40a8906fb789e5023355bb388092a4930de503f9a795fdd2c33a84d845b63a3d",
+        "source_original_sha256": "b3adfe3518408aee1b4464227947eac0082b46786b567dbd4c88786af5c668ca",
+        "emitted_function_bytes": 268,
+        "emitted_relocated_sha256": "5d61f0c21b8b717307e1e6f6d08eae4d74cd39f3beb555a2913288ecfd08ad7d",
+        "word_difference_count": 51,
+        "reason": null
+      },
+      {
+        "address": "00149c20",
+        "original_bytes": 244,
+        "build": "3.0.1b210-060308",
+        "flags": [
+          "-O4",
+          "-sdatathreshold",
+          "8"
+        ],
+        "status": "MISMATCH",
+        "compiler_sha256": "286548490e2e902cfef21dcf39cd5af23766731585d90dea747f8781eadcafd7",
+        "object_sha256": "40a8906fb789e5023355bb388092a4930de503f9a795fdd2c33a84d845b63a3d",
+        "source_original_sha256": "b3adfe3518408aee1b4464227947eac0082b46786b567dbd4c88786af5c668ca",
+        "emitted_function_bytes": 268,
+        "emitted_relocated_sha256": "5d61f0c21b8b717307e1e6f6d08eae4d74cd39f3beb555a2913288ecfd08ad7d",
+        "word_difference_count": 51,
+        "reason": null
+      }
+    ],
+    "claim": "One draft per helper; only 16BFD0 matched all six build/flag cells. No general matching, native ABI, callee or ownership admission."
+  },
+  "provenance": {
+    "owner_decision": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+      "bytes": 73977,
+      "sha256": "7e388236d773b9f5d1e359ff560e3cf5a775f53a512ee82ea9cbab3ad5b8ce7d"
+    },
+    "amendments_A1_A8": {
+      "A1": {
+        "replaces": "0.4",
+        "rule": "A blocked item halts only dependent steps. 5S depends on 6.1, 6.3 and 6.4. Per-function 7.1 depends on that function ownership and transformation. 7.2 through 7.4 are independent and may proceed immediately. Publish a stop record only after independent work is exhausted."
+      },
+      "A2": {
+        "replaces": "R13 verified-game rule",
+        "rule": "Record the vtable address, installing constructor, original factory call chain keyed by game resource tags and proof every method pointer is a text/code address. Class names are optional. Use a proved resource tag or vt_<address>, with name_source. Never invent a class name."
+      },
+      "A3": {
+        "replaces": "6.2",
+        "rule": "Classify every one of the pinned 226 installed-table candidates as confirmed vtable, not a vtable or unresolved. Confirmed records include constructor, factory callers, allocation size and methods. Methods reachable only through game-constructor vtables become verified-game. Other callback tables remain inferred. Completion requires disposition of all candidates; class-name gaps are limits."
+      },
+      "A4": {
+        "adds": "6.13",
+        "rule": "Pin the private Ghidra listing or saved project by SHA-256 in the private-inputs manifest. A clean checkout with those inputs must regenerate ownership rows with an identical hash."
+      },
+      "A5": {
+        "adds": "6.14",
+        "rule": "Stratify at least 30 rows of each inferred category, or all rows when fewer. Check sampled ownership at E1 level and report confirmed versus refuted results. Keep unsampled rows at their existing evidence level."
+      },
+      "A6": {
+        "replaces": "6.12",
+        "rule": "Close Step 6 after 6.1, 6.3 through 6.11, 6.13 and 6.14 are complete, with 6.2 complete or its limits recorded. Proceed to 5S and 7 under the per-function gates."
+      },
+      "A7": {
+        "adds": "6.15",
+        "rule": "Keep primary oracle designation, renderer core/materials/geometry/world routes and Xbox-only content as open owner decisions in TASK_BOARD.md."
+      },
+      "A8": {
+        "adds": "S7",
+        "rule": "Name and independently hash the two files beyond the original 3256 oracle entries, and confirm both are additive launchers."
+      }
+    },
+    "matching_source_pilot_paragraph_sha256": "9c6cc4f99c14ecbc8b170ae5059109cae18ea170b1cacbe30bcfa112e0249d62",
+    "instruction_file": "AGENTS.md",
+    "claim": "These provenance pins do not imply completion of A1-A8 or admission."
+  },
+  "source_findings": [
+    "149C20 copies a support/position-Y value, subject to mode 7 and the existing signed 660094 selection gate. The value is not an animation clock or the material game-step delta.",
+    "16BFD0 writes the existing game-record field 64E180; 16DCF0 consumes it as a camera/controller minimum-Y channel. No duplicate native owner is needed.",
+    "The camera wrapper at 13F490 caches actual frame-model translation and zero-initializes support height. Its constructor registers in the distinct global DF70 list, not the e024 background list or current-task E8.",
+    "Particle field 500 reaches 2E7440 through normalized kind F fallback in seven authenticated crusher/column programs. Kind 10/2E7250 is a different optional callback path. Do not inject this bounce into existing smoke/rock programs.",
+    "2FB400 normalizes raw 1A to vector kind 5 before compilation/fallback choice; it is not a no-op. 2FA940 argument 1 is emitter-instance count, not mode. Fresh and inherited FX contexts are distinct.",
+    "Original 1861B0 has 65 ordered direct-call sites with conditional control flow. The first missing effects are the 1861D4/1861DC clears, then the actual 21F9C0 auxiliary-texture owner and 126F90 queue completion. The later 186408 camera call cannot bypass them.",
+    "Current 225D40 camera initialization is an explicit diagnostic component. Main.scene presence or an existing pool does not establish the original 1861B0 -> 180ED0 ingress.",
+    "First Torch construction consumes four reset draws; the selected startup reacquisition path consumes three additional reset draws. This is not seven total scene draws. Zero-duration rate 0.2 is per incoming source-step unit, not seconds. The raw effect+18 value is not consumed on the selected constructor path and has no admitted duration meaning."
+  ],
+  "numeric_comparison": {
+    "reference_rows": 8064,
+    "unique_input_cases": 2016,
+    "rounding_modes": 4,
+    "compared_particles": 10176,
+    "compared_output_words": 71232,
+    "differences": 0,
+    "invalid_domain_refusals": 56,
+    "other_coefficient_rows_excluded": 560,
+    "nonpositive_count_rows": 8,
+    "numeric_overflow_refusal_branch_measured": false,
+    "original_entry_captures": 0,
+    "physical_EE_equivalence": false,
+    "whole_function_admission": false,
+    "production_integration": false
+  },
+  "falsification": {
+    "public_verifier": "tools/research/verify_private_armory_floor.py",
+    "verifier_sha256": "2ba97f650ec20613f0f3d670c827565fc682f94d6bf5022906a2d7a42769686e",
+    "source_plants": 10,
+    "positive_controls": 2,
+    "fixture_object": {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\kernel-falsification-public01\\fixture.obj",
+      "bytes": 55569,
+      "sha256": "a141eb754b92e8293a7b99760d2fb1eb1e1d86d2819b768ed43637b96b0006a6"
+    },
+    "cases": [
+      {
+        "name": "canonical",
+        "positive": true,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 0,
+        "source_sha256": "b3c19597543f0726b909db630f3282a039520e40522de3a2520f64e0ed7cc136",
+        "object_sha256": "b90b49c1cce1f36d8b10fcc16df7927f169553a21dfc2acf4a5c50c80cfc4fe0",
+        "binary_sha256": "2ae072d9c5fe646ca79e8c28eaf36d4db3d315b523f4d2299845709784a2695e"
+      },
+      {
+        "name": "equivalent-comment",
+        "positive": true,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 0,
+        "source_sha256": "5648da8be4c60d86b2675424b86c982cfffc09530b45b067248b7a70573435e2",
+        "object_sha256": "b90b49c1cce1f36d8b10fcc16df7927f169553a21dfc2acf4a5c50c80cfc4fe0",
+        "binary_sha256": "2ae072d9c5fe646ca79e8c28eaf36d4db3d315b523f4d2299845709784a2695e"
+      },
+      {
+        "name": "inverted-floor-comparison",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 54188,
+        "source_sha256": "18533ab1256a2bbace193741a37ade5b1e5cb178b0d143d0c517602dfc542186",
+        "object_sha256": "c2e3e265fca416f8e78c3d18bb80b6a83673ad334b47225a789b81b92d163929",
+        "binary_sha256": "0d0a52f45fde97fef4ad85d7e8dcbaf2e1ba441b019a009706dcbdb2b3e6c06a"
+      },
+      {
+        "name": "terminal-x-velocity",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 1696,
+        "source_sha256": "80ed7287d2567e748ccbf2a4572568c38b9fb785d06582d46465c2661a034ff7",
+        "object_sha256": "f3e4177fe385f10c3553e3918421f6e7cabe86b40e12d7e9e34d72268e2a3c77",
+        "binary_sha256": "dc6dd323a1fa22aa3bdb13c719b4167e0f8184d6fa9e5b25c024f3a1a8764465"
+      },
+      {
+        "name": "terminal-floor-write",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 1648,
+        "source_sha256": "254f434c5ae16f3c9cbfdc03b1d2732097598e8f30b32f4a3f079aad25e1acf6",
+        "object_sha256": "1ab5a9b33b854914fe84a708c7d8f999ba83f77d23d8d014687f1349438f8534",
+        "binary_sha256": "50b6c1fffa12f1f70d7619814a14cacc773d6dd9bc4cf44d375d806ca16a09c9"
+      },
+      {
+        "name": "counter-direction",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 3000,
+        "source_sha256": "4eefe12555c9f36e08751ce45d94a4d2f0e47efc4004e342bdef57b9c2e1cee4",
+        "object_sha256": "2e7b4397a8f967347d9d91a348f84db5c3797a1c035122fa7fa83980a835d6f6",
+        "binary_sha256": "84493c6cc271d9a7c2958b39a46e98cf6a3be045fb25c2474250d483accc914c"
+      },
+      {
+        "name": "lost-negative-y-coefficient",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 3308,
+        "source_sha256": "c358a6cff66c532156dd56957ba0dc464d2f953ab94dab870f9e9bf76d39d422",
+        "object_sha256": "272bf32bee42b2441afef8e2bfacc7ffb04acf00e4fd6b5af35abf6509f87a1d",
+        "binary_sha256": "8b5a173ee7d384aab8c9e94bf569045863e899e93d172d218c162e01b80f54fd"
+      },
+      {
+        "name": "lost-x-damping",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 3000,
+        "source_sha256": "9948fe02944eb212692176afb0b41d809a1394440450422f9081b8d16fdccc59",
+        "object_sha256": "d663c2de9b3808cfccfdc2ee38fd5cdea82020dcf1b5fb26a85e4480c2dcce9d",
+        "binary_sha256": "7c181e88d872058d767053ecc6072bbd181a7edea7e3cdc84247d7d6be132309"
+      },
+      {
+        "name": "lost-z-displacement",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 3000,
+        "source_sha256": "7933d0e5bee98552691a6b9c707d86598d193d5ded15bd00d4146d53198bda26",
+        "object_sha256": "778c226e3edd29a3d83d87cc58b47ee5e9e85d5a85e3d86ea6f2edbe0c995ac1",
+        "binary_sha256": "46e0ec3c0cbb3278841ea69a9322dace537ee94fef0c67ffb16ff2f435cb4096"
+      },
+      {
+        "name": "lost-floor-maximum",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 2796,
+        "source_sha256": "1b31d311688e41aaa857b04f056d9300db306766070b2912efd026b3faaa1ba3",
+        "object_sha256": "3210b1774e1dae6bf6c5774db8cb9ce6c2e447d06387c724d13b1e250fd469c6",
+        "binary_sha256": "1949b15752b4f2b6fed8f55e17c5d4e8c9d44834055687251038d7b9c4566bad"
+      },
+      {
+        "name": "signed-counter-zero-branch",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 3856,
+        "source_sha256": "3fa1e95e2e68d413c88ab2b229803565d753864d591e63dae48888712e92d902",
+        "object_sha256": "bf491dce05982982ee25656446a4fc3ad61f7b23960ab903aa443a0c22fcebc8",
+        "binary_sha256": "e7b449eb065c1647c650fc48438d8b61bc335eb5456d43b8b035a3986ca1082f"
+      },
+      {
+        "name": "stale-floor-zero",
+        "positive": false,
+        "status": "PASS_EXPECTED_RESULT",
+        "mismatched_words": 18484,
+        "source_sha256": "67fd257a2873b87d21dc49906fedb4b8213a760b3c2970251c70d463470327c0",
+        "object_sha256": "7979c8afb8d48bd11729487aa12beb4d53f1cce9096582eeb450f283d580ec5e",
+        "binary_sha256": "25002576dd75ffc200f39f17e79593cb2723ea44b26882ebf7f0a58548871dfd"
+      }
+    ],
+    "scope": "Private unintegrated fixed-coefficient finite-domain numeric proposal only. No particle-owner/cadence/store-journal/physicalEE/wholefunction/nativecredit claim.",
+    "replay_command": "python -B tools/research/verify_private_armory_floor.py --private-root D:\\Codex\\work\\mkar-scene-scalar-producers-20261201 --output D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\new-private-replay"
+  },
+  "private_receipts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\START_RECHECK01.json",
+      "bytes": 1325,
+      "sha256": "e51f4474be3796a66fd008c8253c249a00c9fd1ad472e005f8ca4b10ea9beb45"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\source01\\SOURCE_PRODUCER_CONTRACT01.json",
+      "bytes": 14187,
+      "sha256": "d664144bf4a21e178cf8dfed9d008131e1175a5a1e372b2638f3bd4a395b256e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\source01\\WORD_JOIN03.json",
+      "bytes": 25179,
+      "sha256": "2a65e8156a6172545aaa4d3376450e800cb0f30e5589e7b29de2ff303be8f234"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\source01\\CW_MATRIX_SUMMARY01.json",
+      "bytes": 34613,
+      "sha256": "501ab0120246ea74f9321a8490f8242336377a28a6103fa0e2ad92bcdd3ce6e8"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\source01\\PROVENANCE01.json",
+      "bytes": 3001,
+      "sha256": "83359f6f6c150e636b1d9c12787dfe0e610cad0bc4432d5ad4d76afbc1892290"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\particle-consumer-review\\PARTICLE_FIELD500_CONSUMER_CONTRACT01.json",
+      "bytes": 17391,
+      "sha256": "c68ac6b94dcafdb567db7bddde4cbdca7674909d754b31680ca888d3ebcd6554"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\particle-consumer-review\\MANIFEST_CONSUMER01.json",
+      "bytes": 2235,
+      "sha256": "d58cad4634ffe50978119b4bfef4aec5821de0559c9fccaca5d7cd7b3ff67737"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\particle-consumer-review\\COLUMN_SHARD2_MODE_RANGE_ADDENDUM01.json",
+      "bytes": 3845,
+      "sha256": "5024afdf106f701043ff15c715e8c8c124a412d0685b8bf8cba649de1268b159"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\particle-consumer-review\\DELIVERY_CONSUMER_REFERENCE01.json",
+      "bytes": 2795,
+      "sha256": "8d6d63177dd9cc37fc82dede5e3c10fc7b03dd981f7c4edf8e60a8824a2a6469"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\particle-consumer-review\\bounce-reference01\\REFERENCE_RESULT01.json",
+      "bytes": 7406,
+      "sha256": "083e02fbf95565ce72c37d84da6052d437edea67546a63f6061f9dfa00678ac1"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\particle-consumer-review\\BOUNCE_REFERENCE_PUBLIC_SUMMARY01.json",
+      "bytes": 3915,
+      "sha256": "7f721ac707b120858a5c68af19f90acba649383030def802edd4e92d2a0e5bc8"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\kernel-proposal01\\PROPOSAL_RECEIPT01.json",
+      "bytes": 9588,
+      "sha256": "21881725e28959dc19b19db39014b45022259661dd79cfbbd6613b130551f4f4"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\kernel-proposal01\\compare01\\RESULT02.json",
+      "bytes": 7644,
+      "sha256": "70ca3b42ada06ff4df7ac9cee07deff61f1f57dd384eff025596114407cf9153"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\kernel-proposal01\\compare01\\FINAL_RECEIPT01.json",
+      "bytes": 6107,
+      "sha256": "6b058abee06778110c2cc82b5b8cb24ae5f72c7bac10c690c03015ac03ca67fe"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\kernel-falsification01\\RESULT.json",
+      "bytes": 66452,
+      "sha256": "36cc8cd5f581ae390b55c1f203ff663a947eddafd39bca08ba7a6614472354cd"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\kernel-falsification-public01\\RESULT.json",
+      "bytes": 68638,
+      "sha256": "39083dbf4c66ce43e3d452b4f07f6766de4d840e96524dc1615a0c2b92348365"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\model-review\\shard-definition01\\DELIVERY01.json",
+      "bytes": 1905,
+      "sha256": "9564c952b4df8f1a456baa3c55c5773cae0b6b87f071cfb5fa094bbabe526019"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\wrapper-owner-review01\\DELIVERY01.json",
+      "bytes": 4957,
+      "sha256": "8c86c680c0ae43124e97fa54ce99755648a01f358b5ae13135fafa074e2a887a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\wrapper-owner-review01\\SOURCE_OWNER_CONTRACT01.json",
+      "bytes": 11758,
+      "sha256": "2bd9bd7ea8d31d81f5e75a6563a633c01bf5d276d79073301ec52c64a904392c"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\wrapper-owner-review01\\WORD_JOIN02.json",
+      "bytes": 16466,
+      "sha256": "69fc21055a6de404b9e0a26a3c2e8141bb6c5fae6cb983bf2549d8020960ccd8"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\torch-first-review01\\DELIVERY02.json",
+      "bytes": 2052,
+      "sha256": "bd3406b0c9ba17b699793a51c69e15a9db92ec62a93ab9f699ef1eec82b366dc"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\torch-first-review01\\TORCH_FIRST_SOURCE_CONTRACT01.json",
+      "bytes": 13987,
+      "sha256": "0a6c1b6a727191bf87252e6cc124602fc4a2021f429512fb40fe36543ae16c8a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\torch-first-review01\\SEMANTIC_LIMIT_CORRECTION01.json",
+      "bytes": 2018,
+      "sha256": "baed36758f071d7622e0526c1446075354f52d149cd32d9877db1eb18f0a9a6e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\model-review\\camera-wrapper02\\DELIVERY01.json",
+      "bytes": 1312,
+      "sha256": "0d3340a929898f0f2dc14039401b04ca79d98955cbcba38fe630ccfa51c9503a"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\model-review\\camera-wrapper02\\1861B0_CALL_CAPABILITY_MAP01.json",
+      "bytes": 56035,
+      "sha256": "776065f7cb1f942d2315c8ad8e80fb7362642026f415fc09494d6b8c5c3c0d32"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\model-review\\camera-wrapper02\\MODEL_STATUS01.json",
+      "bytes": 3448,
+      "sha256": "3571bb3c3dfbbe0158e5bfb7d0ad89a200fc2d90b2d65276e0bb75db50d46804"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-scene-scalar-producers-20261201\\BASELINE_INITIAL_GENERATION_JOIN01.json",
+      "bytes": 1764,
+      "sha256": "7cc11b58a6692853c64e03450faca0f3c28065470f2fa6674407e7dfe0a3ba5b"
+    }
+  ],
+  "private_unintegrated_proposals": [
+    "Fixed floor kernel: compiled, compared and falsified privately; actual resource owner/order/Session publication ingress still required.",
+    "Column definition decoder: schema inspected, unbuilt. No new factory/birth/range admission.",
+    "Borrowed physical-frame/root proposal: source reviewed, unbuilt. Generic meshes/owned frames/controllers and actual camera ingress remain unbound."
+  ],
+  "contradictions": [
+    "Initial timeline/animation interpretation was disproved by actual height consumers before native adoption.",
+    "F versus 10 dispatch, raw 1A normalization, and emitter-count versus mode were corrected from original words before native adoption.",
+    "A proposed DF70 file-backed interpretation used a mistaken hexadecimal conversion of p_filesz. The mapping guard rejected the unmapped read; final birth is zero-fill after 64DE80. Failed join/controller retained.",
+    "The root considered installing the physical wrapper on diagnostic 225D40; the actual ingress review rejected it before production code changes.",
+    "The first private numeric run could not start because its DLL search path was incomplete. The same binary passed after process-local PATH correction; failure receipt retained.",
+    "The first post-baseline guard rejected five newly generated files in the fresh D build. The source/binary baseline itself passed. A separate join confirms all five were new D outputs and no existing generated input changed."
+  ],
+  "protection": {
+    "protected_files": 4730,
+    "manifest_sha256": "deafbeeb7aa09f1fdcb4bb9e508f0bfb5071e6610d4092db7cd0b10b7c0e0805",
+    "untracked_ownership_tool": {
+      "status": "UNTRACKED_PRESERVED",
+      "sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343"
+    },
+    "inventory_sha256": "d9bc544615a65ffe3701c9f22690f9e51a818264ba3fa9acab5461eab2325542"
+  },
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236,
+    "delta": 0
+  },
+  "registered_placeholders": 25,
+  "oracle_runs": 0,
+  "gameplay_frames": 0,
+  "audio_captures": 0,
+  "whole_game_acceptance": "OPEN",
+  "next_real_implementation": "Recover/bind ordered 1861B0 native owners before 186408: scalar clears, actual auxiliary texture/refcount/raster residency cleanup, and real completion. Do not promote diagnostic225D40 or skip global FX construction/random/activation order."
+}
