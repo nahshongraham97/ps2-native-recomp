@@ -1,0 +1,396 @@
+{
+  "schema": "MKA_126420_EXISTING_NATIVE_COVERAGE_REVIEW_V1",
+  "status": "READ_ONLY_NATIVE_INTERFACE_REVIEW_COMPLETE",
+  "heads": {
+    "parent": "b84edeb826ac870069357a58f3927f55e90b1e14",
+    "fork": "d6416852e108d78f0257a15604771e79b74f5ddf"
+  },
+  "instructions": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\AGENTS.md",
+      "bytes": 31013,
+      "sha256": "a8ad8d495d208c50d32e9bd3e3ee265911c0dba46738d2206f55ddb6ed5b6bab"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\PORT_STATUS.md",
+      "bytes": 218646,
+      "sha256": "5aa19fb6e3fa5ab201d3a6486b1a464a11a1818104b3ef028dbfc2791d3e3961"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\NATIVE_PORT_EXECUTION_CONTRACT.md",
+      "bytes": 41383,
+      "sha256": "915a97a11c5fede76b7dee66409b86bfbb5b757a52c82af0987cc424f93983a0"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\ROADMAP.md",
+      "bytes": 16763,
+      "sha256": "8337efffec35d513ef687dad849eaa7291e834159628965f22cd832193a3d7cc"
+    }
+  ],
+  "source_126420": {
+    "entry": "00126420",
+    "range": "[00126420,0012670C)",
+    "bytes": 748,
+    "words": 187,
+    "sha256": "e687ee9dae91f7c8b506b09cefbed92c882d4fb70009942cada4ed504834f4ed",
+    "prior_join": {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\WORD_JOIN01.json",
+      "bytes": 5806,
+      "sha256": "d2167fbba4ab80cdb0cb731104fa6f3ad4c017d594db5c6b3f0f79347fd15aaf"
+    },
+    "listing": {
+      "path": "D:\\Codex\\work\\mkar-native-queue-completion-20261201\\source-intake\\ins_00126420.private.json",
+      "bytes": 16346,
+      "sha256": "911ef9a21c29c3d2429e30f60c17b1ed8c7e11ccee1463918ea1213d7fd575e4"
+    }
+  },
+  "class_proof": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\REGISTRY_CLASS_PROOF01.json",
+    "bytes": 13698,
+    "sha256": "1e97a96df38ac996aae79603533c2ac487dbf0d0fca736d54395af482688f380"
+  },
+  "reviewed_native_files": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_core.hpp",
+      "bytes": 20333,
+      "sha256": "8de8376d7e13d58ab047f25307524af5b893c67e098be3089d05871e4170470f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+      "bytes": 17741,
+      "sha256": "2e304728d54b92e081316b061f9296b8c43e1f86dc0e069f8d4242526037df6f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_raster_registration.cpp",
+      "bytes": 556,
+      "sha256": "a44263ce2060b4e41748696be0375eede8c6c80985804c0b6825ccc52b277aee"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_frames.hpp",
+      "bytes": 8645,
+      "sha256": "52009d6d83750a627f4d9bebd3744c9f2d158f1bec75e299d71c1537bb270192"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_streams.hpp",
+      "bytes": 5591,
+      "sha256": "94e562215cc57242b8c69dbb67b74015283d5652504b73fd7e8450864ec0f235"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_materials.hpp",
+      "bytes": 6465,
+      "sha256": "036a5d7d7cfa5fccb2d8e63f3e57b385139d03f8fc28f609cc1fa7a83f46fb67"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_materials.cpp",
+      "bytes": 11118,
+      "sha256": "a4480ee523cd16ef60b0e92ad4b27218f696ce7e55aa940d90e07d7c2e27af71"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_geometry.hpp",
+      "bytes": 5158,
+      "sha256": "613055e2ec5714a54b9ee854647f9cf5ae4d2e989f846ecc7eb5a6e0746e86f3"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_geometry.cpp",
+      "bytes": 10008,
+      "sha256": "dbc5ddef1d420f242b485f4e8051682ceaa00863b2b578d2b234ce357d756d0a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp",
+      "bytes": 22865,
+      "sha256": "b6cf798450ba9b3e39b2d7339715663844c476f642a5a0d03ed127ebbcd748a4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "bytes": 57964,
+      "sha256": "8f946226c212660aba3410dfdaf16cf54ab53138b6646cc2342afe1de77f51eb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp",
+      "bytes": 8565,
+      "sha256": "914ee73b38a2eb28671ab4a263a5e0bc0af2464d279c4ba262c8b9a6fe487958"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_resource_registry.hpp",
+      "bytes": 5104,
+      "sha256": "db157f7ea8ee51866fa15755528dbe675db64f56baf425e3e631b8cfc910a41e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_resource_registry.cpp",
+      "bytes": 11458,
+      "sha256": "c677d7a45ad1fd2d26b301107944f0d30f5a721a958e3150f5d79aeb35d2ea4d"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\content_volume.hpp",
+      "bytes": 3462,
+      "sha256": "912b5a71dd7d00b6bce4ba7c48d73d09e72573f170ed1f5c25ff6e6a62aa3589"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\art_section_data.hpp",
+      "bytes": 3373,
+      "sha256": "69d9fc7214af178ac10c82247ae933bb1dfdcc8e8366d26d92bf76de69b223f2"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_bundle.hpp",
+      "bytes": 5894,
+      "sha256": "7ce9f93f955f32a4e6a687c649fa271bc51ed9e8bb36c38a1b33fd10062c60bc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_geometry.hpp",
+      "bytes": 5647,
+      "sha256": "7498613b9c1ed3278e70314941389c874e5f95455f00f75888c82181e071d80c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_ssf_geometry.cpp",
+      "bytes": 60749,
+      "sha256": "f2729b25c45786e6a7bfbe725f4d07d2f76ccf1591c5a32f20db1ef4a59bf742"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_skin_binding.hpp",
+      "bytes": 2045,
+      "sha256": "abbc09e7fcbc805aed73b994a12ec1043b17d4766c606a7a83f1487fcf544d7e"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_animation.hpp",
+      "bytes": 6892,
+      "sha256": "3ad7fe6b82f9542f679b0921c65a6089379315f74747c727c4325e50357cc68c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_system_art_cpu.hpp",
+      "bytes": 3618,
+      "sha256": "3274362efd88eb79d533950019bbdf4f3a1f636d0b608fa72a2796b522cac715"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_loaded_system_art.hpp",
+      "bytes": 5779,
+      "sha256": "cdd052158b133d301770264402320c1e27efa4a4b353e9a5e26692fc51778399"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_game_plugins_required.cpp",
+      "bytes": 680,
+      "sha256": "72555a686d0523f0e55f8da1f036425b18fad87efe1e62fbdb99a4b6471f358f"
+    }
+  ],
+  "actual_reusable_interfaces": [
+    {
+      "owner": "Session/Core",
+      "api": "NativeRetailRendererCore::for_session, same_session, register_factory",
+      "scope": "Actual strong Session-owned Core with weak Session backlink; register_factory copies typed native callbacks/spec, retains allocation and ordered definitions. No current game131 owner."
+    },
+    {
+      "owner": "Core registration phase",
+      "api": "initialize_core versus construct_registered",
+      "scope": "initialize_core registers base factories and does NOT seal. construct_registered reserves prefix storage then seals_ true; current pre-EngineOpen126420 has a real registration window. No reopening or success stub needed."
+    },
+    {
+      "owner": "RendererAllocator",
+      "api": "NativeRetailRendererAllocatorService",
+      "scope": "Actual Permanent heap allocation, identity and RAII ownership. Source initial capacity4 is initial storage, never native quota; need native allocation rollback/Session revalidation, not source address table."
+    },
+    {
+      "owner": "Materials",
+      "api": "create_material,set_color,set_surface_properties,set_texture,observe/add_ref/destroy",
+      "scope": "Real native material/color/surface/Texture lifetime; no pipeline-rights semantics yet."
+    },
+    {
+      "owner": "Frames",
+      "api": "create_base_frame, NativeRetailRendererFrameObjectLink",
+      "scope": "Source-proved EMPTY extension profile and typed attachment mechanics. Nonempty game-extension callbacks are explicitly not supplied."
+    },
+    {
+      "owner": "World",
+      "api": "WorldSceneObject / RetailWorldBspSector",
+      "scope": "Actual native submission values, identity, source queue ordering, explicit selected shading. Not a full source Atomic/WorldSector/Clump plugin registry."
+    },
+    {
+      "owner": "NativeRendererStreams",
+      "api": "open_memory/open_file/read/close",
+      "scope": "Actual byte/file lifecycle. No general game stream-plugin/rights parser registry."
+    },
+    {
+      "owner": "SSF inputs",
+      "api": "NativeRetailSsfBundle,NativeArtSectionData,decode_retail_ssf_geometry",
+      "scope": "Actual bounded asset ownership and serialized material/Atomic inputs; not runtime registration, conversion, pipeline activation or renderer state."
+    }
+  ],
+  "wrong_owner_substitutions": [
+    "NativeRetailGameResourceRegistry is actual2173D0 name/loaded-record owner, not this render capability registration.",
+    "ContentVolume is native file/security/lifetime ownership, not a game class factory catalogue.",
+    "Core base040C metadata registration is not source0x131 Material/Atomic/WorldSector rights registration.",
+    "SSf raw right_to_render/plugin_words, or explicit Armory shader policy presence, cannot establish source30EBC0/30EDE0 factory construction."
+  ],
+  "first_required_effect": {
+    "call": "126428 ->30E5B0 witha0=4 in delay12642C",
+    "actual_source_scope_from_peer": "Descriptor owner birth(initial capacity4/count0/inactive), engine0x131 lifetime hooks and three Material/Atomic/WorldSector rights registrations; not class/resourceName registry or GPU startup. Material agent owns full exact ABI/descriptor proof.",
+    "five_registration_order": [
+      {
+        "key": "00000002",
+        "type": 2,
+        "template": "005CBB60"
+      },
+      {
+        "key": "00010026",
+        "type": 1,
+        "template": "005CBC40"
+      },
+      {
+        "key": "00010006",
+        "type": 1,
+        "template": "005CBB90"
+      },
+      {
+        "key": "00001001",
+        "type": 1,
+        "template": "005CBAD0"
+      },
+      {
+        "key": "00000001",
+        "type": 1,
+        "template": "005CBAD0"
+      }
+    ],
+    "native_binding_candidate": "A Core-associated render-capability/pipeline catalogue owns typed definitions by value, closed native implementation identity and selected semantic rights. Existing Core factory/lifetime and allocator mechanisms are reusable. It is not a runtime guest pipeline graph, opcode dispatcher or transplanted fixed-capacity registry.",
+    "connected_ingress": "Use actual Main/Session/Core at existing continue_first_scene_at126420 after actual notification prefix. Perform source-ordered registrations in the still-open Core, without constructing a diagnostic Scene or invoking EngineOpen early.",
+    "required_behavior": "Registration must have real native state/identity consumed by later material/Atomic/sector selection and actual source activation. Cannot insert empty callbacks or record booleans that consumers ignore. Known but unimplemented shader construction must refuse by name at actual activation; no generic guest VU/pipeline interpreter.",
+    "next_required_source": "Close source0x131 constructor/destructor,30EA70 activation/rollback,30EBC0/30EDE0 concrete recipe semantics and typed rights selection. Do not assert native pipeline activation from inactive descriptor insertion.",
+    "ownership": "Core owns strong typed catalogue; weak Session/Core backlinks avoid cycles. Definitions own required copied data. Runtime objects retain native selected capability identity; stale Core or replacement object identity refuses before mutation. Constructor partial failure and callback reentry retain/resume actual completed prefix.",
+    "native_api_gaps": [
+      "No native Atomic class/rights selection boundary.",
+      "No per-material capability or stream-rights API.",
+      "No World leaf-sector capability/lifetime boundary; host BSP values alone are insufficient.",
+      "No current0x131 descriptor activation/cleanup state. Existing Core destructor callbacks are noexcept; any new source callout/reentry requirement must be proved before adopting that interface unchanged."
+    ]
+  },
+  "remaining_calls": [
+    {
+      "source_entry": "001cdbe0",
+      "caller_pc": "00126528",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "0021a630",
+      "caller_pc": "0012654c",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "003102f0",
+      "caller_pc": "00126570",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "0021b640",
+      "caller_pc": "00126578",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "002dfd70",
+      "caller_pc": "0012659c",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "00218fa0",
+      "caller_pc": "001265c0",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "001d6ff0",
+      "caller_pc": "001265e4",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "002762d0",
+      "caller_pc": "00126608",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "002956a0",
+      "caller_pc": "0012662c",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "002df460",
+      "caller_pc": "00126650",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "00213fc0",
+      "caller_pc": "00126674",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "00213d50",
+      "caller_pc": "00126698",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    },
+    {
+      "source_entry": "00213620",
+      "caller_pc": "001266bc",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse. Related existing SSF material895303 v5 input decoder follows2136D0 field order; input decoding does not implement213620 registration or live callbacks."
+    },
+    {
+      "source_entry": "002132e0",
+      "caller_pc": "001266e0",
+      "whole_native_binding": "NOT_ESTABLISHED",
+      "evidence": "No exact native binding or independently closed callee-effect proof identified in this read-only native review. Source recovery must name actual effect before owner reuse."
+    }
+  ],
+  "anchors": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+      "needle": "if(sealed_)",
+      "lines": [
+        86
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+      "needle": "initialized_=true;return true;",
+      "lines": [
+        209
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+      "needle": "sealed_=true;Busy guard",
+      "lines": [
+        218
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_frames.hpp",
+      "needle": "Nonempty game plugins/attached objects/clone",
+      "lines": [
+        100
+      ]
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_geometry.hpp",
+      "needle": "Serialized895303 v5 fields",
+      "lines": [
+        70
+      ]
+    }
+  ],
+  "limits": [
+    "No canonical edits/builds/oracle/model/device runs. Original functions queried only read-only; no Ghidra mutations.",
+    "No whole126420/native startup/game admission or credit.14 later effect mappings remain unestablished until source bodies close; address-name absence is not proof that no reusable low-level operation exists.",
+    "librw was not used to assign these classes. Structural upstream names cannot override the original words and concrete consumers."
+  ],
+  "review_corrections": [
+    "Mistyped wildcard/guessed source-file reads failed before data access; final pins use existing named files.",
+    "Earlier Clump/Geometry orientation for three0x131 source object registries superseded by original Material/Atomic/World leaf-sector proof."
+  ]
+}

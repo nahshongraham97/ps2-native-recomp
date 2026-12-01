@@ -1,0 +1,35 @@
+{
+  "schema": "MKA_MATCHING_CLOSEOUT_EXPLICIT_CORRECTION_V1",
+  "status": "PROSE_CORRECTION_ONLY_ACTUAL_RESULTS_UNCHANGED",
+  "prior": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\MATCHING_CLOSEOUT01.json",
+    "bytes": 4192,
+    "sha256": "a31d77864a7a80561c85d1b1384adf8910701e8e1f7d97f5b087784d16d59934"
+  },
+  "corrected": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\MATCHING_CLOSEOUT02.json",
+    "bytes": 4953,
+    "sha256": "e53a24e997c9043aeae9ec272ba69206b5dc505e2dd904795d1e3dd29838c4f7"
+  },
+  "actual_results": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\matching01\\RESULT01.json",
+      "bytes": 67228,
+      "sha256": "a783958635a278246e37d854520210550e105cc7e73955edd72c8d10dd30121b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\matching02\\RESULT02.json",
+      "bytes": 32309,
+      "sha256": "1387fccbd1833fb40ec68ac2c6b919e32dfd1536a25601f37963cfbea49dac01"
+    }
+  ],
+  "old_claim": "Bothdraftscompiled80B; original88B. Differentregister/load/blocklayout, no trimmingorpatching. No furthersearchauthorized/neededforthisboundedattempt.",
+  "proved_sizes": {
+    "original": 88,
+    "draft1_all6": 80,
+    "draft2_all6": 92
+  },
+  "unchanged": "All24compileattempts/counts/statuses/object/source/contracthashes. No compilerfailureortrimmedcomparison. Nativeprefix/lifecycleprooffactsunchanged.",
+  "canonical_changes": 0,
+  "builds": 0
+}

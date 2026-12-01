@@ -1,0 +1,28 @@
+{
+  "name": "test_native_retail_sound_metadata",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_sound_metadata.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-sound-metadata-resolver-20261122\\expected-metadata.tsv"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\cwd",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "status": "PASS",
+  "seconds": 0.11630190000869334,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_sound_metadata.exe",
+    "bytes": 3075072,
+    "sha256": "c3b7e55d5a7f543714f3057bfc3e85b904d94b8975f961fa31662093c8f9201f"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_native_retail_sound_metadata.stdout.log",
+    "bytes": 150,
+    "sha256": "02d31cfaf5d0678946a14dc4547c6fce9b58ed3b7fae001dfd348525194ea0f2"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_native_retail_sound_metadata.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

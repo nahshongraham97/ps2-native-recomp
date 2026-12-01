@@ -1,0 +1,10 @@
+{
+  "scope": "Source proof preparation failure before receipt creation; no canonical effects",
+  "failed_controller": "seal_native_review01.FAILED_BODY_EXTENT01.py",
+  "reason": "Ghidra1CD6E0 metadata body_size996 is smaller than start/end span1000; treating it as contiguous was refused by assertion.",
+  "correction": "Enumerate actual two body ranges and separately join original1CD9E4 NOP, omitted after unconditional1CD9DC branch and its1CD9E0 delay. No listed word is missing or presumed padding.",
+  "listed_words": 881,
+  "additional_intervening_NOP_words": 1,
+  "native_edits": 0,
+  "runtime_runs": 0
+}

@@ -20,6 +20,11 @@ template<class T,class Create>std::shared_ptr<T> heap_object(
  return {};
 }
 struct Busy {bool& flag;explicit Busy(bool& b):flag(b){flag=true;}~Busy(){flag=false;}};
+struct ConstructorSlot {
+ std::uint32_t& value;
+ ConstructorSlot(std::uint32_t& slot,std::uint32_t id)noexcept:value(slot){value=id;}
+ ~ConstructorSlot(){value=0;}
+};
 }
 struct NativeRetailRendererErrorDomain::State {
  std::weak_ptr<NativeRetailGameSession> session;
@@ -82,7 +87,7 @@ void NativeRetailRendererCore::store_error(RetailRendererErrorRecord r)noexcept{
 std::optional<std::shared_ptr<const NativeRetailRendererPluginRegistration>> NativeRetailRendererCore::register_factory(
  RetailRendererPluginSpec spec,RetailRendererPluginCallbacks callbacks,RetailRendererCoreFailure& f)noexcept{
  if(!access(f))return {};
- if(busy_){fail(f,RetailRendererCoreError::reentrant,"1A3190 callback registration");return {};}
+ if(busy_||diagnostic_factory_active_){fail(f,RetailRendererCoreError::reentrant,"1A3190 callback registration");return {};}
  if(sealed_){store_error({1,0x80000017u});fail(f,RetailRendererCoreError::registration_closed,"1A3190 native registration closed");return {};}
  for(const auto& entry:entries_)if(entry->spec_.id==spec.id){store_error({1,0x80000017u});return entry;}
  if(!callbacks.construct||!callbacks.destroy){fail(f,RetailRendererCoreError::unbound_factory,"1A3190 required typed native factory");return {};}
@@ -193,7 +198,7 @@ std::optional<bool> NativeRetailRendererCore::initialize_core(RetailRendererCore
  if(!access(f))return {};
  // Keep the actual Session-owned Core alive through every callback and guard unwind.
  const auto session_lease=session_.lock();
- if(busy_||initializing_){fail(f,RetailRendererCoreError::reentrant,"1A6DD0 native initialization active");return {};}
+ if(busy_||initializing_||diagnostic_factory_active_){fail(f,RetailRendererCoreError::reentrant,"1A6DD0 native initialization active");return {};}
  if(initialized_)return false; //1A6E64..6C returns source s1=0.
  Busy initialization(initializing_);
  if(!register_core_plugins(f)){entries_.clear();return {};}
@@ -209,20 +214,34 @@ std::optional<bool> NativeRetailRendererCore::initialize_core(RetailRendererCore
  initialized_=true;return true;
 }
 bool NativeRetailRendererCore::construct_registered(RetailRendererCoreFailure& f){
+ return construct_with_profile(ConstructionProfile::retail,{},f);
+}
+bool NativeRetailRendererCore::construct_with_profile(ConstructionProfile profile,
+ std::span<const ConstructionOverride> overrides,RetailRendererCoreFailure& f){
  if(!access(f))return false;
  // Keep the actual Session-owned Core alive through every callback and guard unwind.
  const auto session_lease=session_.lock();
- if(busy_||!constructed_.empty())return fail(f,RetailRendererCoreError::reentrant,"1A3480 native construction active");
+ if(busy_||diagnostic_factory_active_||!constructed_.empty())return fail(f,RetailRendererCoreError::reentrant,"1A3480 native construction active");
+ if(construction_profile_!=ConstructionProfile::unselected && construction_profile_!=profile)
+  return fail(f,RetailRendererCoreError::registration_closed,"retail and diagnostic Core construction profiles cannot mix");
+ // Close the preparation phase before its first allocation. A native allocator
+ // observation cannot nest construction/registration or change the profile.
+ sealed_=true;construction_profile_=profile;Busy guard(busy_);
+ const auto entry_count=entries_.size();
  // Reserve before the first source callback,so publication has no later allocation.
- try{constructed_.reserve(entries_.size());}catch(const std::bad_alloc&){return fail(f,RetailRendererCoreError::allocation,"1A3480 native construction retention");}
- sealed_=true;Busy guard(busy_);
+ try{constructed_.reserve(entry_count);}catch(const std::bad_alloc&){return fail(f,RetailRendererCoreError::allocation,"1A3480 native construction retention");}
+ if(!access(f))return false;
+ if(construction_profile_!=profile || entries_.size()!=entry_count || !constructed_.empty())
+  return fail(f,RetailRendererCoreError::reentrant,"native construction preparation changed under allocation");
  for(const auto& entry:entries_){
+  auto effective=entry->callbacks_;
+  for(const auto& replacement:overrides)if(replacement.id==entry->spec_.id){effective=replacement.callbacks;break;}
   bool ok=false;
-  try{ok=entry->callbacks_.construct(*this,f);}
+  try{ConstructorSlot slot(active_constructor_id_,entry->spec_.id);ok=effective.construct(*this,f);}
   catch(const detail::NativeMainReentry&){throw;} // Legitimate transfer retains prefix,not an error latch.
   catch(...){after_effect_unknown_=true;return fail(f,RetailRendererCoreError::after_effect_unknown,"1A3480 native constructor exception");}
    if(!ok){
-    while(!constructed_.empty()){auto previous=constructed_.back();constructed_.pop_back();previous->callbacks_.destroy(*this);}
+    while(!constructed_.empty()){auto previous=constructed_.back();constructed_.pop_back();previous.effective_callbacks.destroy(*this);}
     if(cleanup_content_failure_.kind!=content::ContentVolumeError::none){
      f.kind=RetailRendererCoreError::after_effect_unknown;f.cleanup_content=cleanup_content_failure_;
      if(!f.operation||!*f.operation)f.operation="0404 checked stream cleanup failed during constructor unwind";
@@ -231,15 +250,15 @@ bool NativeRetailRendererCore::construct_registered(RetailRendererCoreFailure& f
    if(f.kind==RetailRendererCoreError::none)f.operation="1A3480 source constructor refusal";
    return false;
   }
-  constructed_.push_back(entry);
+  constructed_.push_back({entry,effective});
  }
  return true;
 }
 bool NativeRetailRendererCore::destroy_constructed(RetailRendererCoreFailure& f)noexcept{
  if(!access(f))return false;
  // Keep the actual Session-owned Core alive through every callback and guard unwind.
- const auto session_lease=session_.lock();if(busy_)return fail(f,RetailRendererCoreError::reentrant,"native renderer destruction active");
- Busy guard(busy_);while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();entry->callbacks_.destroy(*this);}
+ const auto session_lease=session_.lock();if(busy_||diagnostic_factory_active_)return fail(f,RetailRendererCoreError::reentrant,"native renderer destruction active");
+ Busy guard(busy_);while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();entry.effective_callbacks.destroy(*this);}
  if(cleanup_content_failure_.kind!=content::ContentVolumeError::none){
   f.cleanup_content=cleanup_content_failure_;
   return fail(f,RetailRendererCoreError::after_effect_unknown,"0404 checked stream cleanup failed; successful prefix already retired");
@@ -250,7 +269,8 @@ void NativeRetailRendererCore::discard_object_extensions()noexcept{
  if(object_extensions_prepared_){renderer_required::discard_object_extensions_after_core_init(*this);object_extensions_prepared_=false;}
 }
 NativeRetailRendererCore::~NativeRetailRendererCore(){
- while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();entry->callbacks_.destroy(*this);}
+ while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();entry.effective_callbacks.destroy(*this);}
+ retire_game_render_definitions();
  discard_object_extensions();
 }
 std::optional<content::NativeContentFile> NativeRetailRendererCore::open_resource(std::string_view key,RetailRendererCoreFailure& f)const{

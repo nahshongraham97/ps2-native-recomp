@@ -1,0 +1,215 @@
+{
+  "reference": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\model-review\\CURRENT_MEASURED_SOURCE_JOIN01.json",
+    "bytes": 259841,
+    "sha256": "5f7a3781a8b1fcb2c7921a5feda9f3e202b9a34d4fc4433680470057fc4debca"
+  },
+  "changes": [
+    {
+      "path": "cmake/native_game.cmake",
+      "prechange_sha256": "3e1448ed9e8ce4c8962c470e1cbc0d5b66008f7a27121cecae2cfeee36855ac9",
+      "frozen_sha256": "8f292d54357cc0c220c19229454b8ce75070e25aff69c3e56825bda09faff121"
+    },
+    {
+      "path": "recomp/mkarmageddon_all_entries.txt",
+      "prechange_sha256": "7aad95df6b17fcde32425575e67593c9383bb7d9db126948d8d1473f2c9265e5",
+      "frozen_sha256": null
+    },
+    {
+      "path": "recomp/mkarmageddon_entries.txt",
+      "prechange_sha256": "51b96ed520382dd3e637e2740217ab6de348144f78e8a1dce22c0ba75086745b",
+      "frozen_sha256": null
+    },
+    {
+      "path": "runtime/include/mka/retail_render_definitions.hpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "2dba4b06336ecaf01653d2bf5de2987cce038378e4fed0f3c585a81830174fc1"
+    },
+    {
+      "path": "runtime/include/mka/retail_renderer_core.hpp",
+      "prechange_sha256": "8de8376d7e13d58ab047f25307524af5b893c67e098be3089d05871e4170470f",
+      "frozen_sha256": "1e6e665484506bfb66b0b33082ea09ec4cd6d5ea638e8f204590c0fc02f1c907"
+    },
+    {
+      "path": "runtime/include/mka/retail_scene_bootstrap_required.hpp",
+      "prechange_sha256": "93c80d3b9578b1ccbc31581c9fe4f2a03659210a9a5c8365498762a8272b00f7",
+      "frozen_sha256": "ae55c7995537f20a7cd428e40dcba0d6116826e0c7e82513180444ac2b4547ee"
+    },
+    {
+      "path": "runtime/src/native/retail_first_scene_continuations.cpp",
+      "prechange_sha256": "137113838193d2e88240947463cae764d56b7729409f04eafe41addca0cd5118",
+      "frozen_sha256": "9e06754e16bd0c6fd832a2aaf32ac5b2e8207efbf0b892547417f0b7817f1e1c"
+    },
+    {
+      "path": "runtime/src/native/retail_first_scene_game_plugins_required.cpp",
+      "prechange_sha256": "72555a686d0523f0e55f8da1f036425b18fad87efe1e62fbdb99a4b6471f358f",
+      "frozen_sha256": "ee0c2b38a3333e5117c414394b8e7114cfde52b83fdba1abeb8cf4cae3197b6f"
+    },
+    {
+      "path": "runtime/src/native/retail_first_scene_world_plugins_required.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "4f32f9234b9f2444628f5c7d7448177e96b5593f7168236f71516b94c4b20cff"
+    },
+    {
+      "path": "runtime/src/native/retail_render_definitions.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "6f66160f956acb87d8a754c2ef8a5b625115df2394b154a47f62dd93c235cea8"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "prechange_sha256": "2e304728d54b92e081316b061f9296b8c43e1f86dc0e069f8d4242526037df6f",
+      "frozen_sha256": "0e69278239c2a92a35a9dac0e18ceba23c6c40ec5ae00c55ab4ef704051eb473"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_diagnostic_services.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "bf61e18ac259b9c48c6fca475c4ec3f42688a52a8fd8495607a1c24388089ac4"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_game_definitions.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "8c90b05d05fa0c425b1347f9572a7b2a0e90695cf21f707b2eff1f9f00fd7e43"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_geometry.cpp",
+      "prechange_sha256": "dbc5ddef1d420f242b485f4e8051682ceaa00863b2b578d2b234ce357d756d0a",
+      "frozen_sha256": "743596c6dfe636e2d39d316809a9817fb9753d4f8aa97ffff95a6bafd974a0cd"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_materials.cpp",
+      "prechange_sha256": "a4480ee523cd16ef60b0e92ad4b27218f696ce7e55aa940d90e07d7c2e27af71",
+      "frozen_sha256": "840cc71a93599af68a1c0e11eded0ec0cc43a0c0a3b19ec9abc17acb7c2763fb"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_required_0409.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "6b966307ac0590ac3e26e35c3a00ecd107796ce6c9bd01a208cf09d1c559e3d1"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_required_040a.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "d044f286d9315f3a8410210efd7e68ba33d524f4445d9d12c531965c458f3811"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_required_040b.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "c971f3cbbac2077dcc3879c401e0d761c17be10a7d963d55c5608ebc604d51a5"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_required_0412.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "2bd716383bf92fe4407a4b025ea30a642f5d1c055584bc5b8b01a052dee20aad"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_texture_dictionaries.cpp",
+      "prechange_sha256": "d3269f27fa0fa5a2c85c0dddf9214ff6e9afa94acf7d218282c37d47683c0e77",
+      "frozen_sha256": "a1430d9d9267bb8fdf5b851ae860aa44fafef277664b74d14c6486c04d977538"
+    },
+    {
+      "path": "runtime/src/native/retail_renderer_world.cpp",
+      "prechange_sha256": "8f946226c212660aba3410dfdaf16cf54ab53138b6646cc2342afe1de77f51eb",
+      "frozen_sha256": "b580afb54d1c33417d8d76298e2ae6c8f8e604391e3e4c6a76653bacc5ff09ab"
+    },
+    {
+      "path": "tests/test_native_headless_entry_run.cpp",
+      "prechange_sha256": "9a01c6dce7e33eb6c0d9ae2155a021579559b48ee4ce094214d6d215ada1cfff",
+      "frozen_sha256": "fde5000ae9d0ea56c57a88b5113a641e2e5b1f6bd63dc422c5f5965cd0ca3222"
+    },
+    {
+      "path": "tests/test_retail_archive_mode.cpp",
+      "prechange_sha256": "49290e6d82c51b0835ba734fbd2006bbed38ec6569bd3f95ec346a3146d975cc",
+      "frozen_sha256": "3095ff4b3a727db05cee1baccc5c0aa23ada2a4a02593227da45b1fefbcae976"
+    },
+    {
+      "path": "tests/test_retail_armory_rocks_emitter.cpp",
+      "prechange_sha256": "bc80ed8b6f447159f5ae7919eba85204724308752062f1f0e97fa3bd56cf5b0f",
+      "frozen_sha256": "adf4324114fc32bce05ae93cb01730e3ba6ce39a1da9045cab30b1335ffa8456"
+    },
+    {
+      "path": "tests/test_retail_armory_rocks_gpu.cpp",
+      "prechange_sha256": "77273ab06bc892a9052e6e0626e7b0524f1e770373e6d46796950248ea950b59",
+      "frozen_sha256": "5faf34d99210c3ab0d2320da283ebb06becd20b958372c7fe29563bc27592145"
+    },
+    {
+      "path": "tests/test_retail_armory_rocks_render.cpp",
+      "prechange_sha256": "32694ffbf34743c02fdf862155c5cc2314e869135742d19b6fe914be1cd6eef7",
+      "frozen_sha256": "631964f6122a32cce603b6623f2bc18740b08dcdab4e20ffab54ce3a9e49a815"
+    },
+    {
+      "path": "tests/test_retail_armory_rocks_smoke.cpp",
+      "prechange_sha256": "41983b4592b6b038aa56f75380f7699e37dfe71fafe37b8e5b3c5e324134c5ba",
+      "frozen_sha256": "63e560ff8db1e199339091a557292afbc199d89144e0009fddc1d76031c0951c"
+    },
+    {
+      "path": "tests/test_retail_auxiliary_texture.cpp",
+      "prechange_sha256": "2c0b555447338d1db9ed195245efd74897fd337681c9084bd0f48b57c9adea7e",
+      "frozen_sha256": "a30a0303418f3d805ce4e9fdbd8c2f4a4044c86dab66341f96db6d638314e259"
+    },
+    {
+      "path": "tests/test_retail_hud_submission.cpp",
+      "prechange_sha256": "114311567e26e336b2c9b616c078b675468347233ba5f54553d4994c03defe27",
+      "frozen_sha256": "60d123f337c689d75812543cd44db1a562ffd1b04533a96704953efa23ca2960"
+    },
+    {
+      "path": "tests/test_retail_light_producers_gpu.cpp",
+      "prechange_sha256": "07446dca4defec713384adeb94e2bf0b33dc953a195bc15980e37a565b83062f",
+      "frozen_sha256": "0f651876965402b85d8a981609dcb6ed2b27acea61e3f9c11422f889ed3b0863"
+    },
+    {
+      "path": "tests/test_retail_render_definitions.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "6450c2f34c91834c45b7cf97b6680fd1c7211f5c9af5463cbb441e786150be32"
+    },
+    {
+      "path": "tests/test_retail_renderer_cameras.cpp",
+      "prechange_sha256": "d5a5903bd5d7f2aff9edcce68a4719c2d4a7c1726615f98836ebdaac1b88f52a",
+      "frozen_sha256": "2efa4a834cd2ca66eef3461c7f6f03e3580b9c9363e3cb1d3fce1ece9b77a59d"
+    },
+    {
+      "path": "tests/test_retail_renderer_geometry.cpp",
+      "prechange_sha256": "140066359f129002a7c70a70702b57344dd6c3f515ef51e331b443b24d961654",
+      "frozen_sha256": "987440fff5a0b2ee8132514203456bb61bbeb0110bf3f705b7720efa5c059bcf"
+    },
+    {
+      "path": "tests/test_retail_renderer_materials.cpp",
+      "prechange_sha256": "b23283fb5fe61fdfc9e11547f748e68bb0343027934f141934f3872927f98a17",
+      "frozen_sha256": "e8003c7f5b288446c38350b7730a1d56ca8be61bb25bc8fe2411fbc5e08e8d39"
+    },
+    {
+      "path": "tests/test_retail_renderer_profiles.cpp",
+      "prechange_sha256": null,
+      "frozen_sha256": "b2a827594f40d1aed79df22d2bcf6f89a22ac2c970f83b46a42ffe7c0039b60a"
+    },
+    {
+      "path": "tests/test_retail_renderer_texture_dictionaries.cpp",
+      "prechange_sha256": "b1a0d6d5ab40b5894ed618183cb6b3ff3bae49d29fd212bcac526b40cb5ca03a",
+      "frozen_sha256": "faafb20142e03d58bf60c943db7cb9b2b942fc3d8e6979ae9333849c87d166ff"
+    },
+    {
+      "path": "tests/test_retail_renderer_world.cpp",
+      "prechange_sha256": "efbe8d3a3c4c92af2876bf00d3f5c134eeff7265c50f74b8b8b9b28828dd9cb5",
+      "frozen_sha256": "55ba77069f5f114cbc4f0df57119deaf22de4bbe172d540db178638e80ced56e"
+    },
+    {
+      "path": "tests/test_retail_scene_archive.cpp",
+      "prechange_sha256": "2df0ff5558f2c21b4316404e82c9beecc1c988bb6631efd2163e3519bf62602a",
+      "frozen_sha256": "b76adba7dde154fdd89069d4259a6683c513b030afb670b351d715001ae68526"
+    },
+    {
+      "path": "tests/test_retail_scene_light_owners.cpp",
+      "prechange_sha256": "2f7f6bf74cff6d75239b1d4f50a69f3073b0b59edf67a22ba9be95c51c9bb577",
+      "frozen_sha256": "0d50f5ef35b504f47c2072d76a90419bd001c8681777458888bc54739045acb5"
+    },
+    {
+      "path": "tests/test_retail_ssf_native_geometry.cpp",
+      "prechange_sha256": "6255a8310cf7969a846de8ebfa1daab059edff58f5b07aad916a141573fa3297",
+      "frozen_sha256": "36462776ed423f3dce91382c32277eefd5e77496b0a4666b168e4910f3211b69"
+    },
+    {
+      "path": "tests/test_retail_ssf_scene.cpp",
+      "prechange_sha256": "3bfab8ab7690058f0483ba27ee40879838f8207295e5f38bde6ffda72e03709f",
+      "frozen_sha256": "1af33ae29551551987b22bd1c994872ebb69e68085a44308fd6e0175c3341aa5"
+    }
+  ],
+  "scope": "Delta from retained pre-change measurement at Fd641, not an invented oldconfigure-time CPP snapshot. Earlier configure recorded configuration inputs only and did not claim a CPP freeze."
+}

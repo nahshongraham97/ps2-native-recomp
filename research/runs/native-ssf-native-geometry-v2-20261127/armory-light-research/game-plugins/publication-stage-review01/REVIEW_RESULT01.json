@@ -1,0 +1,142 @@
+{
+  "schema": "mkar.game-plugins.independent-staged-publication-review.v1",
+  "status": "PASS_BOUNDED_STAGED_METADATA_REVIEW",
+  "created_utc": "2026-12-01T11:06:56.469629+00:00",
+  "index": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\publication-stage01\\evidence\\INDEX.json",
+    "bytes": 405008,
+    "sha256": "fd86f0d35ca57db80a9f9b093c2c8e5b597dc53d1831ed7b419730d9489e2ac9"
+  },
+  "preparation": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\publication-stage01\\PREPARATION_RESULT.json",
+    "bytes": 2074,
+    "sha256": "5566868cfd5c168df1e6d23a6fb20d11d3258c164dc6a24d52d0a15c6da896eb"
+  },
+  "fork_allowlist": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\publication-stage01\\APPROVED_FORK_PATHS.json",
+    "bytes": 106309,
+    "sha256": "36b06def23ad685ddc7e70322561c2672b2948606dd4745b88f958ed503e3427"
+  },
+  "parent_allowlist": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\publication-stage01\\APPROVED_PARENT_PATHS.json",
+    "bytes": 755,
+    "sha256": "37d3d51c86a102708798e4c148f471b0f8f84c08fabc23c54181fcf1de33ca66"
+  },
+  "indexed_files": 699,
+  "actual_files_including_index": 700,
+  "encoding_counts": {
+    "identity": 562,
+    "gzip": 134,
+    "derived_hash_summary": 2,
+    "authored_gate_admission": 1
+  },
+  "preexisting_gzip_byte_copies": 4,
+  "valid_json_files": 231,
+  "parsed_authored_python_scripts": 46,
+  "lossless_copy_checks": true,
+  "changed_measured_inputs": [],
+  "unindexed_files": [],
+  "raw_payload_candidates": [],
+  "original_word_projections": [
+    {
+      "path": "derived-source/source-proof01/WORD_JOIN01.HASH_SUMMARY.json",
+      "bodies": 28,
+      "private_receipt_sha256": "80b6d5262bc4eff490a4bb28882dd1f20ff12c39c4280d33f2d3965c4c68f394"
+    },
+    {
+      "path": "derived-source/core-binding-review01/ORIGINAL_WORD_JOIN01.HASH_SUMMARY.json",
+      "bodies": 19,
+      "private_receipt_sha256": "d12bde29952410421876f32ed348727192af054aae95f27fb06d8cc901352ba3"
+    }
+  ],
+  "fork_allowed_paths": 766,
+  "parent_allowed_paths": 21,
+  "new_native_source_paths": 12,
+  "current_tracked_review": [
+    {
+      "repository": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "tracked_modified_count": 45,
+      "unreviewed": []
+    },
+    {
+      "repository": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation",
+      "tracked_modified_count": 12,
+      "unreviewed": []
+    }
+  ],
+  "authorized_aot_sha256": "fca2bb98e1d0389a977ae9e56faff9579bef1cf63d6e5cac6f902d541ab829f0",
+  "verified_gate_pins": 6,
+  "ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "review_preparation_refusal": "Initial audit assumed every gzip row was newly compressed. all-01/output.log.gz is already-compressed and copied byte-for-byte; revised lossless check verifies raw bytes first, otherwise decompressed hash. No staged mutation.",
+  "scope": "Metadata/controller/log package and exact allowlists only. References to private originals are pins/paths, not copied payload. Authored native mutant snippets/semantic source constants remain derived metadata; no original function bodies/listings/matching C drafts/compiler objects/assets/raw vectors/model content copied. No runtime/GPU/gameplay validation by this review.",
+  "side_effects": {
+    "canonical_writes": 0,
+    "stage_edits": 0,
+    "builds": 0,
+    "git_mutations": 0,
+    "oracle_runs": 0
+  },
+  "current_new_authored_pins_unchanged": 12,
+  "synchronized_regenerated14": [
+    {
+      "path": "research/ledger/functions.csv",
+      "sha256": "da70eb9534977b7f1d63fcb9618442bbae8e83fa4c2ba9dd3259f34800c3b0d8"
+    },
+    {
+      "path": "research/ledger/xbox_functions.csv",
+      "sha256": "8da45ccd2e7e4631f131099958ae6df217eaf6306773f45e89183044253cea14"
+    },
+    {
+      "path": "research/ledger/ps2_xbox_map.csv",
+      "sha256": "953f9dc0aad64e66aaeb64681557cabd1193c42d51e0f1f24bd5d38df49ca5d7"
+    },
+    {
+      "path": "research/ledger/ported_function_evidence.json",
+      "sha256": "c7a27550f26b4844e3514b4c9b073b9910167a6f8e2fc17430bd4afb2a286408"
+    },
+    {
+      "path": "research/ledger/aot_coverage_inventory.json",
+      "sha256": "fca2bb98e1d0389a977ae9e56faff9579bef1cf63d6e5cac6f902d541ab829f0"
+    },
+    {
+      "path": "research/ledger/function_classification_inventory.json",
+      "sha256": "93fccbc5f273b3dfd789f49fda0eec23821e33d13c422bf6d0ccb2c74ca35b5b"
+    },
+    {
+      "path": "research/ledger/native_module_classification.json",
+      "sha256": "df5cd9d6c5afa19c7ebc0d9a0632fe957c8bf7ce104109f2b45edc07aba13c97"
+    },
+    {
+      "path": "progress.svg",
+      "sha256": "d363f45653939401813203dcb0a1524c99137d22319544937af5300a97a83558"
+    },
+    {
+      "path": "tools/research/generate_ledgers.py",
+      "sha256": "35036530d7a46ad8f97c1393ae991203a6384c248da038635733a8d73d9ab143"
+    },
+    {
+      "path": "tools/research/aot_inventory.py",
+      "sha256": "c89d2481cbcd81eb8bf90057a9f3f8b761a8e8efe64f86cc6b65bca381c21e20"
+    },
+    {
+      "path": "tools/research/compute_cross_isa_evidence.py",
+      "sha256": "2af43da3589547566f066d282c842087f2701efbf92b6cd8442ac0f1e07e6f8b"
+    },
+    {
+      "path": "tools/research/measure_xbox_capabilities.py",
+      "sha256": "37b497e52e6bceaed5ab689d7abe5d0d9df1e8f4a84fb90ca107e8e338be937e"
+    },
+    {
+      "path": "research/runs/xbox-donor-20261121/PUBLICATION.json",
+      "sha256": "6246f92f94da9908047946e43b2456faaed644346e05a457b722d102fb7f22d3"
+    },
+    {
+      "path": "research/runs/test_full_existence_validation.py",
+      "sha256": "292dd0e3053d69de8060de9bac3166a3e06b0e310955794b589799c2b5bc214a"
+    }
+  ]
+}

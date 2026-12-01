@@ -1,0 +1,75 @@
+         U _Unwind_Resume
+         U mka::video::NativeMovieGpuRetirementOwner::poll()
+         U mka::video::NativeMovieGpuRetirementOwner::create(mka::video::MovieGpuError&)
+         U mka::retail::NativeRetailWorld::bind_scene_lights(std::__1::shared_ptr<mka::retail::NativeRetailSceneLightOwners> const&, mka::retail::RetailRendererWorldFailure&)
+         U mka::retail::NativeRetailWorld::bind_gpu_resources(std::__1::shared_ptr<mka::retail::NativeProductionDisplayService>, std::__1::shared_ptr<mka::video::NativeMovieGpuRetirementOwner>, mka::retail::RetailRendererWorldFailure&)
+         U mka::retail::NativeRetailWorld::set_hud_submission(mka::retail::RetailHudSubmission const&, mka::retail::RetailRendererWorldFailure&)
+         U mka::retail::NativeRetailWorld::release_gpu_resources(mka::retail::RetailRendererWorldFailure&)
+         U mka::retail::NativeRetailWorld::release_gpu_resources()
+         U mka::retail::RetailSceneResources::cleanup(mka::retail::RetailRendererWorldFailure&)
+         U mka::retail::RetailSceneResources::~RetailSceneResources()
+         U mka::retail::record_placeholder_hit(unsigned int, char const*, unsigned long long)
+         U mka::retail::NativeRetailGameSession::render_cameras(mka::retail::RetailGameSessionFailure&)
+         U mka::retail::NativeRetailRendererCore::construct_diagnostic_services(mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::NativeRetailRenderCameras::detach_cameras_from_181a30(mka::retail::RetailCameraWorldFailure&)
+         U mka::retail::NativeRetailRenderCameras::publish_world_after_186404(std::__1::shared_ptr<mka::retail::NativeRetailRenderWorld>, mka::retail::RetailCameraWorldFailure&)
+         U mka::retail::ingest_rw_geometry_stream(std::__1::span<std::byte const, 18446744073709551615ull>, unsigned long long, mka::retail::NativeRetailRendererFrames&, mka::retail::NativeRetailRendererMaterials&, mka::retail::NativeRetailRendererTextures&, mka::retail::NativeRetailWorld&, mka::retail::NativeRetailRendererFrameHandle const&, mka::retail::RetailRendererWorldFailure&, mka::retail::RetailSceneResources*)
+         U mka::retail::initialize_cameras_180ed0(std::__1::shared_ptr<mka::retail::NativeRetailGameSession> const&, mka::retail::NativeRetailRendererCameraModule&, mka::retail::NativeRetailRendererFrames&, mka::retail::NativeRetailRendererRasters&, mka::retail::NativeRetailRenderCameras&, mka::retail::RetailCameraInit180ED0Config const&, mka::retail::RetailCameraProducerFailure&)
+         U mka::retail::NativeRetailRendererRasters::seal_diagnostic_no_game_callouts(mka::retail::RetailRendererRasterFailure&)
+         U mka::retail::NativeRetailSceneLightOwners::close(mka::retail::RetailSceneLightOwnerFailure&)
+         U mka::retail::NativeRetailSceneLightOwners::create(std::__1::shared_ptr<mka::retail::NativeRetailWorld>, mka::retail::RetailSceneLightingAsset const&, unsigned long long, std::__1::span<mka::retail::RetailSceneCommonLightGroupBinding const, 18446744073709551615ull>, mka::retail::RetailSceneLightOwnerBindings, mka::retail::RetailSceneLightOwnerFailure&)
+         U mka::retail::attach_camera_to_world_1cf300(mka::retail::NativeRetailRendererCameraModule&, mka::retail::NativeRetailRendererFrames&, mka::retail::NativeRetailRendererCameraHandle const&, std::__1::shared_ptr<mka::retail::NativeRetailCameraWorldLink> const&, std::__1::shared_ptr<mka::retail::NativeRetailRenderWorld>, mka::retail::RetailCameraProducerFailure&)
+         U mka::retail::NativeRetailArmoryRocksEmitter::retire_task(mka::retail::RetailArmoryRocksEmitterFailure&)
+         U mka::retail::destroy_camera_producer_17ebb0(mka::retail::NativeRetailRendererCameraModule&, mka::retail::NativeRetailRendererFrames&, mka::retail::NativeRetailRendererRasters&, mka::retail::RetailCameraProducer17EBB0Result&)
+         U mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)
+         U mka::retail::NativeRetailRendererWorldModule::destroy_world(mka::retail::NativeRetailWorldHandle, mka::retail::RetailRendererWorldFailure&)
+         U mka::retail::detach_camera_from_world_1cf350(std::__1::shared_ptr<mka::retail::NativeRetailCameraWorldLink> const&, std::__1::shared_ptr<mka::retail::NativeRetailRenderWorld> const&, mka::retail::RetailCameraWorldFailure&)
+         U mka::retail::NativeRetailArmoryRockSmokeOwner::retire(mka::retail::RetailArmoryRockSmokeFailure&)
+         U mka::retail::load_retail_scene_lighting_asset(mka::content::NativeContentVolume const&, std::__1::basic_string_view<char, std::__1::char_traits<char>>, mka::retail::RetailSceneLightingFailure&)
+         U mka::retail::NativeRetailArmoryRockRenderOwner::retire(mka::retail::RetailArmoryRockRenderFailure&)
+         U mka::retail::load_retail_ssf_scene_from_archive(mka::content::NativeContentVolume const&, mka::retail::RetailSsfSceneSelection const&, unsigned long long, mka::retail::NativeRetailRendererRasters&, mka::retail::NativeRetailRendererTextures&, mka::retail::NativeRetailRendererMaterials&, mka::retail::NativeRetailRendererFrames&, mka::retail::NativeRetailWorld&, mka::retail::NativeRetailRendererFrameHandle const&, mka::retail::RetailSceneArchiveFailure&, mka::retail::RetailSceneResources&)
+         U mka::retail::load_retail_scene_streams_from_volume(mka::content::NativeContentVolume const&, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>, unsigned long long, mka::retail::NativeRetailRendererRasters&, mka::retail::NativeRetailRendererTextures&, mka::retail::NativeRetailRendererMaterials&, mka::retail::NativeRetailWorld&, mka::retail::RetailRendererWorldFailure&, mka::retail::RetailSceneResources*)
+         U mka::retail::load_retail_scene_streams_from_archive(mka::content::NativeContentVolume const&, mka::retail::RetailArchiveSceneStreams const&, unsigned long long, unsigned long long, mka::retail::NativeRetailRendererRasters&, mka::retail::NativeRetailRendererTextures&, mka::retail::NativeRetailRendererMaterials&, mka::retail::NativeRetailRendererFrames&, mka::retail::NativeRetailWorld&, mka::retail::NativeRetailRendererFrameHandle const&, mka::retail::RetailSceneArchiveFailure&, mka::retail::RetailSceneResources&)
+         U mka::retail::NativeRetailArmoryRocksSceneRegistration::retire(mka::retail::RetailArmoryRocksEmitterFailure&)
+         U mka::content::NativeFile::~NativeFile()
+         U mka::content::NativeContentFile::read(void*, unsigned long long, mka::content::ContentVolumeFailure&)
+         U mka::content::NativeContentFile::length(mka::content::ContentVolumeFailure&)
+         U mka::video::NativeMovieGpuRetirementOwner::empty() const
+         U mka::retail::NativeRetailRendererCore::world_module(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererCore::camera_module(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererCore::frames(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererCore::rasters(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererCore::textures(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererCore::materials(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererWorldModule::resolve_world(mka::retail::NativeRetailWorldHandle, mka::retail::RetailRendererWorldFailure&) const
+         U mka::content::NativeContentVolume::open_resource(std::__1::basic_string_view<char, std::__1::char_traits<char>>, mka::content::ContentVolumeFailure&) const
+         U std::__1::__shared_weak_count::__get_deleter(std::type_info const&) const
+         U std::logic_error::logic_error(char const*)
+         U std::length_error::~length_error()
+         U std::__1::system_category()
+         U std::__1::__shared_weak_count::__release_weak()
+         U std::__1::__shared_weak_count::lock()
+         U std::__1::__shared_weak_count::~__shared_weak_count()
+         U std::__1::__libcpp_thread_id_equal(long, long)
+         U std::__1::__libcpp_thread_get_current_id()
+         U std::terminate()
+         U vtable for __cxxabiv1::__class_type_info
+         U vtable for __cxxabiv1::__si_class_type_info
+         U vtable for __cxxabiv1::__vmi_class_type_info
+         U vtable for std::length_error
+         U operator delete(void*)
+         U operator new(unsigned long long)
+         U __cxa_allocate_exception
+         U __cxa_begin_catch
+         U __cxa_end_catch
+         U __cxa_free_exception
+         U __cxa_rethrow
+         U __cxa_throw
+         U __gxx_personality_seh0
+         U __imp___acrt_iob_func
+         U fprintf
+         U fwrite
+         U memcpy
+         U memmove
+         U memset
+         U strcmp

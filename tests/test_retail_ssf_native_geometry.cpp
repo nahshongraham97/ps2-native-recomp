@@ -710,7 +710,7 @@ void run_mkda_pak_census(const std::filesystem::path& root) {
 #ifdef _WIN32
 void run_armory_lit_gpu(const std::filesystem::path& original,const std::shared_ptr<NativeOffscreenDisplayService>& display) {
     Fixture x(original);
-    check(x.renderer->construct_registered(x.f),"Armory lit persistent native Core owners constructed");
+    check(x.renderer->construct_diagnostic_services(x.f),"Armory lit persistent native Core owners constructed");
     auto owner_frames=x.renderer->frames(x.f);auto owner_cameras=x.renderer->camera_module(x.f);
     auto owner_rasters=x.renderer->rasters(x.f);auto owner_textures=x.renderer->textures(x.f);
     auto owner_materials=x.renderer->materials(x.f);auto owner_worlds=x.renderer->world_module(x.f);
@@ -930,7 +930,7 @@ int main(int argc, char** argv) try {
     {
         Fixture x(original);
         auto& core = *x.renderer;
-        check(core.construct_registered(x.f),
+        check(core.construct_diagnostic_services(x.f),
               "construct core plugins for rollback check");
         auto frames = core.frames(x.f);
         auto materials = core.materials(x.f);
@@ -1165,7 +1165,7 @@ int main(int argc, char** argv) try {
     {
         Fixture x(original);
         auto& core = *x.renderer;
-        check(core.construct_registered(x.f), "construct core plugins for Ashrah rollback check");
+        check(core.construct_diagnostic_services(x.f), "construct core plugins for Ashrah rollback check");
         auto frames = core.frames(x.f);
         auto materials = core.materials(x.f);
         auto textures = core.textures(x.f);
@@ -1231,7 +1231,7 @@ int main(int argc, char** argv) try {
     } // Separate legacy/ownership cases remain in the complete fixture.
     if(!armory_only){
         Fixture x(original);
-        check(x.renderer->construct_registered(x.f),"combined pre225D40 actual Core modules constructed");
+        check(x.renderer->construct_diagnostic_services(x.f),"combined pre225D40 actual Core modules constructed");
         auto owner_frames=x.renderer->frames(x.f);auto owner_cameras=x.renderer->camera_module(x.f);
         auto owner_rasters=x.renderer->rasters(x.f);auto owner_textures=x.renderer->textures(x.f);
         auto owner_materials=x.renderer->materials(x.f);auto owner_worlds=x.renderer->world_module(x.f);
@@ -1522,7 +1522,7 @@ int main(int argc, char** argv) try {
         std::printf("SSF_COMBINED_CORE_MODULES before=%zu,%zu,%zu,%zu,%zu,%zu after=%zu,%zu,%zu,%zu,%zu,%zu\n",
             baseline_core[0],baseline_core[1],baseline_core[2],baseline_core[3],baseline_core[4],baseline_core[5],
             after_core[0],after_core[1],after_core[2],after_core[3],after_core[4],after_core[5]);
-        check(after_owners==baseline_owners&&after_core==baseline_core&&x.renderer->native_plugins_constructed(),
+        check(after_owners==baseline_owners&&after_core==baseline_core&&x.renderer->diagnostic_services_constructed(),
             "combined125D60 restores actual CPU resource baselines while persistent Core modules remain alive");
         for(const auto& handle:retained_frames){RetailRendererFrameFailure f;
             check(!owner_frames->observe(handle,f)&&f.kind==RetailRendererFrameError::retired_frame,

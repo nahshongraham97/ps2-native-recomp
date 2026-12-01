@@ -1,0 +1,29 @@
+{
+  "name": "test_phase4_aot_equivalence-states",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_phase4_aot_equivalence.exe",
+    "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\vu1\\vu1_table.cpp"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "status": "PASS",
+  "seconds": 10.895571699991706,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_phase4_aot_equivalence.exe",
+    "bytes": 97872384,
+    "sha256": "daf7697dfaaf0ffca60cf983061a7af88d9c69212ab1146becee725f73f606fc"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_phase4_aot_equivalence-states.stdout.log",
+    "bytes": 30987,
+    "sha256": "abcd16116f70389b9ef857b4d517cc5ade39211aeb65f358da2772c3aa3ada67"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_phase4_aot_equivalence-states.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

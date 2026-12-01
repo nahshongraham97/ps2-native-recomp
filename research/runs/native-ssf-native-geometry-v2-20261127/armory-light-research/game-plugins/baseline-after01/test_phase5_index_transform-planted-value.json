@@ -1,0 +1,29 @@
+{
+  "name": "test_phase5_index_transform-planted-value",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_phase5_index_transform.exe",
+    "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10",
+    "--planted-value"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 1,
+  "exit_code": 1,
+  "status": "PASS",
+  "seconds": 0.119609200002742,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_phase5_index_transform.exe",
+    "bytes": 97886208,
+    "sha256": "8eced4e6f6f9f693f75d125dfa773497694be9cfe5641272b82c9acbb05ca83d"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_phase5_index_transform-planted-value.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_phase5_index_transform-planted-value.stderr.log",
+    "bytes": 89,
+    "sha256": "e45ae9a1991e865270b9ee44c9b99400642f92c67118187d05a24a8609aad628"
+  }
+}

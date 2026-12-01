@@ -86,7 +86,7 @@ RetailStartupGate continue_first_scene_at_126420(
     std::shared_ptr<NativeRetailRendererCore> c,
     StartupFailure& f) {
     RetailRendererCoreFailure cf;
-    if (!c->construct_registered(cf)) {
+    if (!c->construct_diagnostic_services(cf)) {
         f = {StartupError::memory_owners, "040b test scene refusal"};
         return RetailStartupGate::native_failure;
     }
@@ -96,12 +96,12 @@ bool continue_scene_reset_at_125d60(NativeRetailMainState&, StartupFailure&) { s
 } // namespace mka::retail::scene_bootstrap_required
 
 // Verification Classifications:
-// - [source-derived]: Directly verified against instructions in Xbox default.xbe or PS2 SLUS_214.10.
+// - [component expectation; source admission OPEN]: Historical reference assertions only; the Core0409/040A/040B/0412 callback correspondence is disproved or unproved and is not admitted.
 // - [native-design-check]: Fail-closed RAII, thread affinity, rollback, or generational handle safety.
 // - [oracle-differential]: NONE. None of these stages is oracle-differential because no usable retail
 //   oracle execution trace exists for offline isolated component runs.
 //
-// Source Provenance for Geometry:
+// Historical/unadmitted references for Geometry:
 // - Registration: Plugin ID 0x040b, size 40 bytes (Xbox default.xbe 0x002c021a, PS2 SLUS_214.10 0x001a6858).
 // - Constructor: Xbox 0x002c2d40, PS2 0x001a1b30. Module count tracking at Xbox 0x0083531c, PS2 -23648($gp).
 // - Destructor: Xbox 0x002c30a0, PS2 0x001a1b90. Clears base and decrements module count.
@@ -111,7 +111,7 @@ int main() {
         const std::filesystem::path root = ".";
         Fixture fix(root);
 
-        // Stage 1 [source-derived]: Initial State: No geometry module, module count is 0
+        // Stage 1 [component expectation; source admission OPEN]: Initial State: No geometry module, module count is 0
         {
             RetailRendererCoreFailure cf;
             auto core = NativeRetailRendererCore::for_session(
@@ -121,9 +121,9 @@ int main() {
             check(!core->geometry(cf), "no geometry module initially");
             check(core->module_040b_count(cf).value_or(1) == 0, "040b initial count is 0");
 
-            // Stage 2 [source-derived]: Core Plugin 040b Construction (Module Count 0 -> 1)
-            // Provenance: Xbox default.xbe 0x002c2d40 / 0x002c021a; PS2 SLUS_214.10 0x001a1b30 / 0x001a6858
-            check(renderer_required::construct_core_plugin_040b(*core, cf), "construct 040b");
+            // Stage 2 [component expectation; source admission OPEN]: Diagnostic geometry-service construction (Module Count 0 -> 1)
+            // Historical/unadmitted reference: Xbox default.xbe 0x002c2d40 / 0x002c021a; PS2 SLUS_214.10 0x001a1b30 / 0x001a6858
+            check(renderer_diagnostic::construct_geometry(*core, cf), "construct 040b");
             check(core->module_040b_count(cf).value_or(0) == 1, "040b count is 1 after construction");
             auto geom_mgr = core->geometry(cf);
             check(bool(geom_mgr), "geometry module available");
@@ -131,8 +131,8 @@ int main() {
             RetailRendererGeometryFailure gf;
             check(geom_mgr->active_count() == 0, "active geometry count initially 0");
 
-            // Stage 3 [source-derived]: Geometry 40-byte Container Creation & Handle Identity
-            // Provenance: Xbox 0x002c2d40 (40-byte container allocation)
+            // Stage 3 [component expectation; source admission OPEN]: Geometry 40-byte Container Creation & Handle Identity
+            // Historical/unadmitted reference: Xbox 0x002c2d40 (40-byte container allocation)
             auto geom1 = geom_mgr->create_geometry(gf);
             check(bool(geom1) && !geom1->empty(), "create geometry 1");
             check(geom_mgr->active_count() == 1, "active geometry count is 1");
@@ -155,8 +155,8 @@ int main() {
             // Stage 5 [native-design-check]: Multiple Geometry Creation & Distinct Handle Identity
             check(!geom1->same_identity(*geom2), "geometries have distinct identity");
 
-            // Stage 6 [source-derived]: Reference Counting (add_ref, release, auto-destruction)
-            // Provenance: Xbox 0x002c30a0
+            // Stage 6 [component expectation; source admission OPEN]: Reference Counting (add_ref, release, auto-destruction)
+            // Historical/unadmitted reference: Xbox 0x002c30a0
             auto new_ref = geom_mgr->add_ref(*geom2, gf);
             check(bool(new_ref) && *new_ref == 2, "add_ref incremented count to 2");
             check(geom_mgr->release(*geom2, gf), "release decrements count to 1");
@@ -170,8 +170,8 @@ int main() {
             check(!geom_mgr->observe(*geom2, ret_f), "reject observe on retired geometry");
             check(ret_f.kind == RetailRendererGeometryError::retired_geometry, "reported retired_geometry error");
 
-            // Stage 8 [source-derived]: Explicit Geometry Destruction
-            // Provenance: Xbox 0x002c30a0, PS2 0x001a1b90
+            // Stage 8 [component expectation; source admission OPEN]: Explicit Geometry Destruction
+            // Historical/unadmitted reference: Xbox 0x002c30a0, PS2 0x001a1b90
             check(geom_mgr->destroy_geometry(*geom1, gf), "destroy geometry 1");
             check(geom_mgr->active_count() == 0, "active geometry count drops to 0");
             check(!geom_mgr->observe(*geom1, ret_f), "reject observe on destroyed geometry");
@@ -183,9 +183,9 @@ int main() {
                 check(thread_f.kind == RetailRendererGeometryError::wrong_thread, "wrong_thread error reported");
             }).join();
 
-            // Stage 10 [source-derived]: Core Plugin Teardown & Module Count Decrement (1 -> 0)
-            // Provenance: Xbox 0x002c30a0, PS2 0x001a1b90
-            renderer_required::destroy_core_plugin_040b(*core);
+            // Stage 10 [component expectation; source admission OPEN]: Core Plugin Teardown & Module Count Decrement (1 -> 0)
+            // Historical/unadmitted reference: Xbox 0x002c30a0, PS2 0x001a1b90
+            renderer_diagnostic::destroy_geometry(*core);
             check(core->module_040b_count(cf).value_or(1) == 0, "040b count is 0 after destroy");
             check(!core->geometry(cf), "no geometry module after destroy");
         }

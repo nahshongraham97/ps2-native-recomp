@@ -1,0 +1,142 @@
+{
+  "schema": "MKA_FINAL_GATE_CURRENT_SCHEMA_INSPECTION_V3",
+  "status": "READY_DRAFT_CONTROLLER_NOT_EXECUTED",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\final_gates01.py",
+    "bytes": 16760,
+    "sha256": "312623e5daef42b5cb863214addc6ebc925e5f93d53be5a7170769753c8d6b8c"
+  },
+  "current_notification_schema": "mkar.renderer-notifications.falsifier.v1",
+  "locked_rechecks": [
+    {
+      "result": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\falsification02\\RESULT.json",
+        "bytes": 3618659,
+        "sha256": "8d7d9f6f01562805f3262dd689c30b0d6707208b3d782ffe00f5fd5963441905"
+      },
+      "original_changed_inputs": [],
+      "lock_count": 1732,
+      "current_strict_matches": 1730,
+      "exact_two_path_bookkeeping_differences": [
+        {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\.ninja_deps",
+          "original_measured_lock": "1d58b0a952c5c0e1c86233c6008bce18dd2f91501b16fff4804020380e6c9c4d",
+          "current": {
+            "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\.ninja_deps",
+            "bytes": 4845236,
+            "sha256": "594ca47c9c4967d9e5ecd741d48e8ff8d9386002b40948352a48865d757a3fa1"
+          },
+          "baseline_before": {
+            "bytes": 4690196,
+            "sha256": "1d58b0a952c5c0e1c86233c6008bce18dd2f91501b16fff4804020380e6c9c4d"
+          },
+          "baseline_after": {
+            "bytes": 4840252,
+            "sha256": "9dd5567e9408b598f5176ac8ff0b680be89e6d3610b452eb52fdc7acd08a8f98"
+          },
+          "intermediate_chain_reconstructed": false
+        },
+        {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\.ninja_log",
+          "original_measured_lock": "ca37a9f5b6f59d7209d8a73a5db345731b2627a73e8fa7354250e4dd9ed6886e",
+          "current": {
+            "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\.ninja_log",
+            "bytes": 198162,
+            "sha256": "bc162544931c769b131bf70aae97426517f5f7aca268a884cb901cfbb82baa93"
+          },
+          "baseline_before": {
+            "bytes": 177457,
+            "sha256": "ca37a9f5b6f59d7209d8a73a5db345731b2627a73e8fa7354250e4dd9ed6886e"
+          },
+          "baseline_after": {
+            "bytes": 196882,
+            "sha256": "c5a199d91c37385659d4ab487dfb9bc6981315b531ecfabee6a20174dd3d13b4"
+          },
+          "intermediate_chain_reconstructed": false
+        }
+      ]
+    },
+    {
+      "result": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\notifications-falsification01\\RESULT.json",
+        "bytes": 2408817,
+        "sha256": "49cf83115bfa6ac498d1e4826e97b6bf295fc570d2901d7addcb90cdeb83e1c9"
+      },
+      "original_changed_inputs": [],
+      "lock_count": 1704,
+      "current_strict_matches": 1703,
+      "exact_two_path_bookkeeping_differences": [
+        {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\.ninja_deps",
+          "original_measured_lock": "9dd5567e9408b598f5176ac8ff0b680be89e6d3610b452eb52fdc7acd08a8f98",
+          "current": {
+            "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\.ninja_deps",
+            "bytes": 4845236,
+            "sha256": "594ca47c9c4967d9e5ecd741d48e8ff8d9386002b40948352a48865d757a3fa1"
+          },
+          "baseline_before": {
+            "bytes": 4690196,
+            "sha256": "1d58b0a952c5c0e1c86233c6008bce18dd2f91501b16fff4804020380e6c9c4d"
+          },
+          "baseline_after": {
+            "bytes": 4840252,
+            "sha256": "9dd5567e9408b598f5176ac8ff0b680be89e6d3610b452eb52fdc7acd08a8f98"
+          },
+          "intermediate_chain_reconstructed": false
+        }
+      ]
+    }
+  ],
+  "auxiliary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\RESULT.json",
+    "bytes": 1791,
+    "sha256": "9dbdef80ebeb4af17452e82ad0bc89749028ede707f271b8c38ec77335c6396c"
+  },
+  "auxiliary_recheck": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\INDEPENDENT_RECHECK.json",
+    "bytes": 433,
+    "sha256": "3e0756f9c58b8dd928ca4d7c77fd49d31f2f02ebaa87b94e131c01dc38de2456"
+  },
+  "prototype": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\prototype-refresh-02\\VERIFICATION.json",
+    "bytes": 133357,
+    "sha256": "ef3dbca918d2480caa0d73233283ddc482c5b3db3295d4d18c74419d385ded79"
+  },
+  "prototype_proof": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\native-overlay-initializers\\transform_proof.json",
+    "bytes": 9685,
+    "sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283"
+  },
+  "prototype_source_paths_checked": 1085,
+  "prototype_build_aliases": [
+    {
+      "alias": "b/native-overlay-initializers/native_overlay_initializers.hpp",
+      "actual": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.hpp",
+        "bytes": 271,
+        "sha256": "1c13cd65775959152e625e6c06b0a70004df1d508ac08c0b239306c5b92ffec0"
+      }
+    },
+    {
+      "alias": "b/native-overlay-initializers/native_overlay_initializers.cpp",
+      "actual": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.cpp",
+        "bytes": 482,
+        "sha256": "f110e08d59d2114cad73c38dcca5bbe8c3cd06162a5f38b8dd9dc79d6858105f"
+      }
+    }
+  ],
+  "alias_authoring_controller": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\refresh_prototypes02.py",
+    "bytes": 5733,
+    "sha256": "c4f1406e16ebd29bba7d5d9a2abfad03f5a24cb22f3f508856bc2bd72503d812"
+  },
+  "limits": [
+    "Original within-run changed_inputs=[] preserved; post-hoc mutable bookkeeping classification only for exact two R/build paths under explicit parent authorization. Every other source/fixture/object/library/executable/recipe/SDK/input lock strictly matched at this inspection.",
+    "No full intermediate Ninja bookkeeping chain reconstructed; bookkeeping content not behavioral evidence. No receipt rewrites or rerun admission.",
+    "Controller/gates not executed. AST syntax check only in prior preparation. Remaining final validation/headless/negative receipts remain hard-required at controller execution."
+  ],
+  "canonical_edits": 0,
+  "builds": 0,
+  "gate_executions": 0
+}

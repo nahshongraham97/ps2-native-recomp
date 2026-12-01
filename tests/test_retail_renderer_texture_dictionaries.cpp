@@ -108,7 +108,7 @@ RetailStartupGate continue_first_scene_at_126420(
     std::shared_ptr<NativeRetailRendererCore> c,
     StartupFailure& f) {
     RetailRendererCoreFailure cf;
-    if (!c->construct_registered(cf)) {
+    if (!c->construct_diagnostic_services(cf)) {
         f = {StartupError::memory_owners, "0409 test scene refusal"};
         return RetailStartupGate::native_failure;
     }
@@ -118,7 +118,7 @@ bool continue_scene_reset_at_125d60(NativeRetailMainState&, StartupFailure&) { s
 } // namespace mka::retail::scene_bootstrap_required
 
 // Verification Classifications:
-// - [source-derived]: Directly verified against instructions in Xbox default.xbe or PS2 SLUS_214.10.
+// - [component expectation; source admission OPEN]: Historical reference assertions only; the Core0409/040A/040B/0412 callback correspondence is disproved or unproved and is not admitted.
 // - [native-design-check]: Fail-closed RAII, thread affinity, rollback, or generational handle safety.
 // - [oracle-differential]: NONE. None of these stages is oracle-differential because no usable retail
 //   oracle execution trace exists for offline isolated component runs.
@@ -127,8 +127,8 @@ int main() {
     try {
         const std::filesystem::path root = ".";
 
-        // Stage 1 [source-derived]: Core Registration & Lifecycle of 0409
-        // Provenance: Xbox default.xbe 0x002c9840 / 0x002c0173, PS2 SLUS_214.10 0x001a4a80 / 0x001a67e8
+        // Stage 1 [component expectation; source admission OPEN]: Diagnostic texture-dictionary service lifecycle
+        // Historical/unadmitted reference: Xbox default.xbe 0x002c9840 / 0x002c0173, PS2 SLUS_214.10 0x001a4a80 / 0x001a67e8
         {
             Fixture fix(root);
             RetailRendererCoreFailure cf;
@@ -139,7 +139,7 @@ int main() {
             check(!core->texture_dictionaries(cf), "no dictionaries manager before construct");
 
             later = Later::allow;
-            check(core->construct_registered(cf), "construct registered up through 0409");
+            check(core->construct_diagnostic_services(cf), "construct registered up through 0409");
             check(core->module_0409_count(cf).value_or(0) == 1, "0409 constructed count is 1");
 
             auto dict_mgr = core->texture_dictionaries(cf);
@@ -149,11 +149,11 @@ int main() {
 
             // Stage 2 [native-design-check]: Reentrant Construction Rejection
             RetailRendererCoreFailure reentrant_f;
-            check(!renderer_required::construct_core_plugin_0409(*core, reentrant_f), "reentrant construction rejected");
+            check(!renderer_diagnostic::construct_texture_dictionaries(*core, reentrant_f), "reentrant construction rejected");
             check(reentrant_f.kind == RetailRendererCoreError::reentrant, "reentrant error reported");
 
-            // Stage 3 [source-derived]: Dictionary Creation & Observation (FreeList-backed container, 96 bytes)
-            // Provenance: Xbox default.xbe 0x002c9910, PS2 SLUS_214.10 0x001a7690
+            // Stage 3 [component expectation; source admission OPEN]: Dictionary Creation & Observation (FreeList-backed container, 96 bytes)
+            // Historical/unadmitted reference: Xbox default.xbe 0x002c9910, PS2 SLUS_214.10 0x001a7690
             RetailRendererTextureDictionaryFailure df;
             auto dict1 = dict_mgr->create_dictionary({"arena_textures"}, df);
             check(bool(dict1) && !dict1->empty(), "create dictionary 1");
@@ -164,8 +164,8 @@ int main() {
             check(obs1->name == "arena_textures", "dictionary 1 name matches");
             check(!obs1->is_current, "dictionary 1 initially not current");
 
-            // Stage 4 [source-derived]: Current Dictionary Tracking (matching 0x005c75e8 in default.xbe)
-            // Provenance: Xbox default.xbe 0x002c9bf0 (RwTexDictionaryGetCurrent reading global 0x005c75e8)
+            // Stage 4 [component expectation; source admission OPEN]: Current Dictionary Tracking (matching 0x005c75e8 in default.xbe)
+            // Historical/unadmitted reference: Xbox default.xbe 0x002c9bf0 (RwTexDictionaryGetCurrent reading global 0x005c75e8)
             check(dict_mgr->set_current_dictionary(*dict1, df), "set dict1 as current");
             check(dict_mgr->current_dictionary().same_identity(*dict1), "current dictionary is dict1");
 
@@ -177,8 +177,8 @@ int main() {
 
             check(dict_mgr->set_current_dictionary(*dict1, df), "restore dict1 as current");
 
-            // Stage 5 [source-derived]: Multiple Dictionary Creation & Circular List Tracking
-            // Provenance: Xbox default.xbe 0x002c9910 (circular linked list head insertion)
+            // Stage 5 [component expectation; source admission OPEN]: Multiple Dictionary Creation & Circular List Tracking
+            // Historical/unadmitted reference: Xbox default.xbe 0x002c9910 (circular linked list head insertion)
             auto dict2 = dict_mgr->create_dictionary({"stage_textures"}, df);
             check(bool(dict2) && !dict2->empty(), "create dictionary 2");
             check(dict_mgr->active_count() == 2, "active count is 2");
@@ -187,8 +187,8 @@ int main() {
             check(bool(obs2) && obs2->name == "stage_textures", "dict2 name matches");
             check(!obs2->is_current, "dict2 is not current");
 
-            // Stage 6 [source-derived]: Dictionary Destruction & Auto-Clear of Current Dictionary
-            // Provenance: Xbox default.xbe 0x002c9890 (clearing active pointer if current destroyed)
+            // Stage 6 [component expectation; source admission OPEN]: Dictionary Destruction & Auto-Clear of Current Dictionary
+            // Historical/unadmitted reference: Xbox default.xbe 0x002c9890 (clearing active pointer if current destroyed)
             check(dict_mgr->set_current_dictionary(*dict2, df), "set dict2 as current");
             check(dict_mgr->current_dictionary().same_identity(*dict2), "dict2 is current");
 
@@ -208,9 +208,9 @@ int main() {
                 check(thread_f.kind == RetailRendererTextureDictionaryError::wrong_thread, "wrong_thread error");
             }).join();
 
-            // Stage 9 [source-derived]: Core Plugin Teardown & Module Decrement
-            // Provenance: Xbox default.xbe 0x002c9860, PS2 SLUS_214.10 0x001a4ac0
-            renderer_required::destroy_core_plugin_0409(*core);
+            // Stage 9 [component expectation; source admission OPEN]: Core Plugin Teardown & Module Decrement
+            // Historical/unadmitted reference: Xbox default.xbe 0x002c9860, PS2 SLUS_214.10 0x001a4ac0
+            renderer_diagnostic::destroy_texture_dictionaries(*core);
             check(core->module_0409_count(cf).value_or(1) == 0, "0409 count is 0 after destroy");
             check(!core->texture_dictionaries(cf), "no dictionaries manager after destroy");
         }

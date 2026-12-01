@@ -1,0 +1,10 @@
+from pathlib import Path
+import json,hashlib
+R=Path(__file__).resolve().parent;P=Path(r'C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation');F=P/'external/forks/ps2-native-recomp'
+def receipt(p):return {'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+a=json.loads((R/'all-01/RESULT.json').read_bytes());b=json.loads((R/'all-02/RESULT.json').read_bytes());assert a['clients_passed']==27 and b['clients_passed']==b['clients_total']==31
+for root in (P,F):
+ for name in ('README.md','TASK_BOARD.md','PORT_STATUS.md','AGENTS.md','ROADMAP.md'):
+  p=root/name;t=p.read_text(encoding='utf-8');old='The expanded31-client run is in progress; full59/65 baseline and new source plants are pending for this source.'
+  assert t.count(old)==1;t=t.replace(old,'Expanded31/31 clients now pass. The preserved first run passed27/31; four generic Core prefix lifetime fixtures needed explicit test-only0412/040A suffix callbacks after the disproved source bindings were removed. Real prefix/assertions remain; no production callback success was added. Full59/65 baseline and new source plants remain pending for this source.');p.write_text(t,encoding='utf-8',newline='\n')
+p=F/'research/runs/native-ssf-native-geometry-v2-20261127.json';d=json.loads(p.read_bytes());q=d['native_game_plugins_20261201'];q['status']='EXPANDED_31_CLIENTS_PASS_BASELINE_FALSIFICATION_PENDING';q['expanded_verification']={'failed_first':receipt(R/'all-01/RESULT.json'),'failed_first_counts':{'pass':27,'total':31},'fixture_correction':receipt(R/'suffix-fixture-repair01/RECEIPT01.json'),'passing_second':receipt(R/'all-02/RESULT.json'),'passing_counts':{'pass':31,'total':31},'production_changes_for_regression_fix':0,'assertions_removed':0,'scope':'Explicit test-only suffix fixtures preserve actual0403..0408 generic protocol/lifetime/transfer checks. Four real source effects remain required; diagnostic-host tests are separate. No gameplay/admission claim.'};p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8',newline='\n');print('EXPANDED31_PASS_AND_FAILED_ATTEMPT_RECORDED')

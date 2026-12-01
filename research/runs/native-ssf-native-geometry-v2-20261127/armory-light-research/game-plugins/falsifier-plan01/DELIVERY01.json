@@ -1,0 +1,39 @@
+{
+  "schema": "mkar.render-definitions.falsifier-delivery.v1",
+  "status": "PREPARED_ONLY_NO_PREFLIGHT_COMPILE_OR_RUN",
+  "driver": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\falsifier-plan01\\proposal\\tools\\research\\verify_native_render_definitions.py",
+    "bytes": 17329,
+    "sha256": "6d116e61e36668ec34104eb4983d832c230299f72ceae09f2f2da876aacd751e"
+  },
+  "plan": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\falsifier-plan01\\PLAN01.json",
+    "sha256": "ba7950826fc2c69f0ed644408c9ce779eab2b07ddeb8020d1b0b0b10dfc691df"
+  },
+  "plants": 14,
+  "private_positive_families": 2,
+  "cli_required": [
+    "--source-root",
+    "--build-dir",
+    "--work-dir",
+    "--compiler",
+    "--plan",
+    "--build-receipt",
+    "--artifact-manifest",
+    "--original-volume"
+  ],
+  "cli_optional": [
+    "--preflight-only",
+    "--affinity-mask(default15,max4CPUs)"
+  ],
+  "schemas": {
+    "plan": "mkar.render-definitions.source-plans.v1",
+    "focused_receipt": "mkar.game-plugins.focused-four.v1",
+    "artifact_manifest": "actual focused-01/ARTIFACTS_AFTER.json relative-path object map"
+  },
+  "limits": [
+    "No canonical tool written or copied by this task.",
+    "Actual C++/test bytes and recipe closure must join frozen receipt before run.",
+    "Exact immutable assertion/READY/exit1 required for each mutant; crash and timeout are failure."
+  ]
+}

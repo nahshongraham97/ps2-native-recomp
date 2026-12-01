@@ -110,7 +110,7 @@ RetailStartupGate continue_first_scene_at_126420(
     std::shared_ptr<NativeRetailRendererCore> c,
     StartupFailure& f) {
     RetailRendererCoreFailure cf;
-    if (!c->construct_registered(cf)) {
+    if (!c->construct_diagnostic_services(cf)) {
         f = {StartupError::memory_owners, "0412 test scene refusal"};
         return RetailStartupGate::native_failure;
     }
@@ -120,7 +120,7 @@ bool continue_scene_reset_at_125d60(NativeRetailMainState&, StartupFailure&) { s
 } // namespace mka::retail::scene_bootstrap_required
 
 // Verification Classifications:
-// - [source-derived]: Directly verified against instructions in Xbox default.xbe or PS2 SLUS_214.10.
+// - [component expectation; source admission OPEN]: Historical reference assertions only; the Core0409/040A/040B/0412 callback correspondence is disproved or unproved and is not admitted.
 // - [native-design-check]: Fail-closed RAII, thread affinity, rollback, or generational handle safety.
 // - [oracle-differential]: NONE. None of these stages is oracle-differential because no usable retail
 //   oracle execution trace exists for offline isolated component runs.
@@ -130,7 +130,7 @@ int main() { std::puts("SOURCE_SCENE_SUBMISSION_INPUT_READY"); std::fflush(stdou
         const std::filesystem::path root = ".";
         Fixture fix(root);
 
-        // Stage 1 [source-derived]: Initial State: No world module, module count is 0
+        // Stage 1 [component expectation; source admission OPEN]: Initial State: No world module, module count is 0
         {
             RetailRendererCoreFailure cf;
             auto core = NativeRetailRendererCore::for_session(
@@ -140,9 +140,9 @@ int main() { std::puts("SOURCE_SCENE_SUBMISSION_INPUT_READY"); std::fflush(stdou
             check(!core->world_module(cf), "no world module initially");
             check(core->module_0412_count(cf).value_or(1) == 0, "0412 initial count is 0");
 
-            // Stage 2 [source-derived]: Core Plugin 0412 Construction (Module Count 0 -> 1)
-            // Provenance: Xbox default.xbe 0x002cd7d0 / 0x002c0194, PS2 SLUS_214.10 0x001a3df0 / 0x001a6808
-            check(renderer_required::construct_core_plugin_0412(*core, cf), "construct 0412");
+            // Stage 2 [component expectation; source admission OPEN]: Diagnostic World-service construction (Module Count 0 -> 1)
+            // Historical/unadmitted reference: Xbox default.xbe 0x002cd7d0 / 0x002c0194, PS2 SLUS_214.10 0x001a3df0 / 0x001a6808
+            check(renderer_diagnostic::construct_world(*core, cf), "construct 0412");
             check(core->module_0412_count(cf).value_or(0) == 1, "0412 count is 1 after construction");
             auto world_mgr = core->world_module(cf);
             check(bool(world_mgr), "world module available");
@@ -150,8 +150,8 @@ int main() { std::puts("SOURCE_SCENE_SUBMISSION_INPUT_READY"); std::fflush(stdou
             RetailRendererWorldFailure wf;
             check(world_mgr->active_count() == 0, "active world count initially 0");
 
-            // Stage 3 [source-derived]: World 4-byte Container Creation
-            // Provenance: Xbox 0x002cd7d0, PS2 0x001a3df0 (4-byte RwWorld object)
+            // Stage 3 [component expectation; source admission OPEN]: World 4-byte Container Creation
+            // Historical/unadmitted reference: Xbox 0x002cd7d0, PS2 0x001a3df0 (4-byte RwWorld object)
             auto world1 = world_mgr->create_world(wf);
             check(bool(world1) && !world1->empty(), "create world 1");
             check(world_mgr->active_count() == 1, "active world count is 1");
@@ -168,8 +168,8 @@ int main() { std::puts("SOURCE_SCENE_SUBMISSION_INPUT_READY"); std::fflush(stdou
             check(world_mgr->active_count() == 2, "active world count is 2");
             check(!world1->same_identity(*world2), "worlds have distinct identity");
 
-            // Stage 6 [source-derived]: World Destruction & Active Count Decrement
-            // Provenance: Xbox 0x002cd820, PS2 0x001a3e70
+            // Stage 6 [component expectation; source admission OPEN]: World Destruction & Active Count Decrement
+            // Historical/unadmitted reference: Xbox 0x002cd820, PS2 0x001a3e70
             check(world_mgr->destroy_world(*world2, wf), "destroy world 2");
             check(world_mgr->active_count() == 1, "active world count drops to 1");
 
@@ -185,9 +185,9 @@ int main() { std::puts("SOURCE_SCENE_SUBMISSION_INPUT_READY"); std::fflush(stdou
                 check(thread_f.kind == RetailRendererWorldError::wrong_thread, "wrong_thread error reported");
             }).join();
 
-            // Stage 9 [source-derived]: Core Plugin Teardown & Module Count Decrement (1 -> 0)
-            // Provenance: Xbox 0x002cd820, PS2 0x001a3e70
-            renderer_required::destroy_core_plugin_0412(*core);
+            // Stage 9 [component expectation; source admission OPEN]: Core Plugin Teardown & Module Count Decrement (1 -> 0)
+            // Historical/unadmitted reference: Xbox 0x002cd820, PS2 0x001a3e70
+            renderer_diagnostic::destroy_world(*core);
             check(core->module_0412_count(cf).value_or(1) == 0, "0412 count is 0 after destroy");
             check(!core->world_module(cf), "no world module after destroy");
         }
@@ -271,7 +271,7 @@ struct SceneObjectFixture {
         core=NativeRetailRendererCore::for_session(fixture.startup.game_session,
             fixture.allocator,fixture.startup.content,cf);
         check(bool(core)&&renderer_required::construct_core_plugin_0403(*core,cf)&&
-            renderer_required::construct_core_plugin_0412(*core,cf),"scene submission actual modules");
+            renderer_diagnostic::construct_world(*core,cf),"scene submission actual modules");
         frames=core->frames(cf);module=core->world_module(cf);
         RetailRendererFrameFailure ff;
         auto created=frames->create_base_frame(ff);
@@ -647,7 +647,7 @@ void verify_scene_submission_scope(const std::filesystem::path& root) {
         std::weak_ptr<NativeRetailWorld> weak_world=retained.world;
         std::weak_ptr<NativeRetailRendererWorldModule> weak_module=retained.module;
         auto held=retained.world->begin_scene_submission(retained.world,f);check(bool(held),"strong scope acquire");
-        renderer_required::destroy_core_plugin_0412(*retained.core);
+        renderer_diagnostic::destroy_world(*retained.core);
         retained.world.reset();retained.module.reset();retained.core.reset();
         check(!weak_world.expired()&&!weak_module.expired(),"scope strongly retains actual World and module across all external owner resets");
         {

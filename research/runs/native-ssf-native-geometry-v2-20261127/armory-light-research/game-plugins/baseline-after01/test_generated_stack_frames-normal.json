@@ -1,0 +1,27 @@
+{
+  "name": "test_generated_stack_frames-normal",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_generated_stack_frames.exe",
+    "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "status": "PASS",
+  "seconds": 63.17889159999322,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_generated_stack_frames.exe",
+    "bytes": 100920320,
+    "sha256": "2eb2b92a8d180e23823403dc7e68d91a129735624561bee71fdb6b8a6b455609"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_generated_stack_frames-normal.stdout.log",
+    "bytes": 1742630,
+    "sha256": "dd35d7e627e6b7a3622b1e37ca28e70b4a28654cb432905d564d3f101a987175"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_generated_stack_frames-normal.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

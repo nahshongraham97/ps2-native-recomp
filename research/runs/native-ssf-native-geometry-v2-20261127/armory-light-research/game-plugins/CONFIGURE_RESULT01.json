@@ -1,0 +1,69 @@
+{
+  "schema": "mkar.game-plugins.private-configure.v1",
+  "status": "PASS",
+  "argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+    "-S",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+    "-B",
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build",
+    "-G",
+    "Ninja",
+    "-DCMAKE_CXX_COMPILER=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-DCMAKE_MAKE_PROGRAM=C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG"
+  ],
+  "exit_code": 0,
+  "seconds": 5.8866186999948695,
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\configure-01\\stdout.log",
+    "bytes": 904,
+    "sha256": "695325e9624e621a2b5c824f494f3bbe5d16a818f3018dd6becfb55a73efd2c6"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\configure-01\\stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "bytes": 13824,
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+  },
+  "ninja": {
+    "path": "C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+    "bytes": 603648,
+    "sha256": "e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8"
+  },
+  "cmake": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+    "bytes": 13465672,
+    "sha256": "84935c0b7cb09c140de0d3b042d4e93e5fac4e6371e75bf28eae3d841f79dfb3"
+  },
+  "cache": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeCache.txt",
+    "bytes": 20496,
+    "sha256": "74983f02a87a4817e89d38f5f111d117d16aed80f4d6ca1ccb7b074cb093ff00"
+  },
+  "build_ninja": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\build.ninja",
+    "bytes": 2910686,
+    "sha256": "db4d6825ab2b9e2cfdd88c5848dd91c6316b0278a62cb8000b69e582de008f51"
+  },
+  "configuration_inputs_unchanged": true,
+  "configuration_inputs": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\configure-01\\CONFIG_INPUTS_AFTER.json",
+    "bytes": 894,
+    "sha256": "e000f713f8e7b1a46d35246583a4a3e570d5f5f242ea87de0b71c42613c17b01"
+  },
+  "original_Q_unchanged": true,
+  "original_Q_files": 1048,
+  "targets_built": 0,
+  "clients_run": 0,
+  "live_oracle_runs": 0,
+  "affinity_mask": 15,
+  "max_jobs": 3,
+  "source_freeze_not_claimed": true,
+  "scope": "Copy and configure only. Compiler configure probes are recorded CMake operations in private D build; no native target build/client/oracle. Final runtime/tests snapshot waits explicit root freeze."
+}

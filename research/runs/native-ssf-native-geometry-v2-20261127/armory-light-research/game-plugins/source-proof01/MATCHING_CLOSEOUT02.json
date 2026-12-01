@@ -1,0 +1,116 @@
+{
+  "schema": "MKA_GAME_PLUGIN131_BOUNDED_MATCHING_CLOSEOUT_V1",
+  "status": "STOP_AFTER_TWO_DRAFTS_SOURCE_PROOF_SEPARATE_CORRECTED_SIZE_NOTE",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\recheck_and_close_matching01.py",
+    "bytes": 4917,
+    "sha256": "8533dceb8abe2d00494dfa4dbcc8b48ab78e1d843d4f5139ff0eae9d3d6cf3e6"
+  },
+  "source_contract": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\PIPELINE_REGISTRATION_SOURCE_CONTRACT01.json",
+    "bytes": 14799,
+    "sha256": "c07ba914449da1d9bf63841dbd96fa02e26eb7a43ec68976419f3bc55276948b"
+  },
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\WORD_JOIN01.json",
+    "bytes": 61358,
+    "sha256": "80b6d5262bc4eff490a4bb28882dd1f20ff12c39c4280d33f2d3965c4c68f394"
+  },
+  "definitions": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\STARTUP_DEFINITIONS01.json",
+    "bytes": 1838,
+    "sha256": "5fb3316cee35a074a7b40a215b618f37e9fed6d2ae93e2e91f1eef4cfd626d54"
+  },
+  "matching_receipts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\matching01\\RESULT01.json",
+      "bytes": 67228,
+      "sha256": "a783958635a278246e37d854520210550e105cc7e73955edd72c8d10dd30121b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\matching02\\RESULT02.json",
+      "bytes": 32309,
+      "sha256": "1387fccbd1833fb40ec68ac2c6b919e32dfd1536a25601f37963cfbea49dac01"
+    }
+  ],
+  "source_sealer_refusal": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\SEAL_FAILURE01.json",
+    "bytes": 550,
+    "sha256": "373de44de09fd8d4a24c963aa48207e7f08f995757b70e883c3c2a6b71320387"
+  },
+  "per_function": [
+    {
+      "entry": "0030e5b0",
+      "whole_bytes": 216,
+      "drafts": 1,
+      "exact_cells": 6,
+      "mismatch_cells": 0,
+      "compiler_failures": 0,
+      "refusals": 0
+    },
+    {
+      "entry": "0030e690",
+      "whole_bytes": 88,
+      "drafts": 2,
+      "exact_cells": 0,
+      "mismatch_cells": 12,
+      "compiler_failures": 0,
+      "refusals": 0,
+      "limit": "Draft1compiled80B;draft2compiled92B;originalwholebody88B. Differentload/register/control-blocklayout; bothwholebodymismatches. No trimming/patching/furthersearch.",
+      "draft_emitted_bytes": [
+        80,
+        92
+      ]
+    },
+    {
+      "entry": "0030e6f0",
+      "whole_bytes": 48,
+      "drafts": 1,
+      "exact_cells": 6,
+      "mismatch_cells": 0,
+      "compiler_failures": 0,
+      "refusals": 0
+    }
+  ],
+  "counts": {
+    "compiler_invocations": 24,
+    "exact_comparisons": 12,
+    "mismatch_comparisons": 12,
+    "compiler_failures": 0,
+    "relocation_refusals": 0,
+    "root_native_builds": 0,
+    "original_oracle_runs": 0,
+    "canonical_changes": 0,
+    "processes_remaining": 0
+  },
+  "recheck": {
+    "status": "PASS_ALL_SELECTED_SOURCE_OBJECT_RECEIPT_PINS",
+    "file_pins": 92,
+    "original_listed_words": 992,
+    "additional_decoded_NOP": 1
+  },
+  "A1_A8": {
+    "path": "/mnt/c/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/research/decisions/DECISION_OWNER_CORRECTIONS_20261124.json",
+    "bytes": 73977,
+    "sha256": "7e388236d773b9f5d1e359ff560e3cf5a775f53a512ee82ea9cbab3ad5b8ce7d"
+  },
+  "native_scope": "Native64Session/Corependingdefinitionsandactualrights/lifecyclebindingsareproposed,notimplementedbythisresearch. Originalcapacity4isgrowablereservehint,notquota. Genuineactivationrequirescompiledkind1key10026first,thenremainingbuilders andactualpipelinecleanup; nofakefactorysuccess. Rightslookup/callbackstoresprovenbutactualnativeclassmoduleconsumptionstillrequired.",
+  "limits": [
+    "No compilerfailure/refusalcountedasmatching.12exact/12mismatchesare24actualcompileattempts,notan18cellunique-denominatorclaim.",
+    "Matchingisnotnative64layout/ownership/wholefunctionbehaviororcredit.",
+    "Actual126420next1CDBE0/wholegameplugins,EngineOpen/Start,queue126F90andreset1861B0remainrequired.",
+    "OldDELIVERY01issource-onlypre-matchinghistoryandnotrewritten.",
+    "Raworiginaldecompile/listings/descriptorbytes andprivateC/objectsremainprivate; publicmetadataonlyafterparentallowlist.",
+    "Priorcloseout01proseincorrectlysaidbothdrafts80B. Actualsigned/pinnedcompilerresultsalwaysrecorded80Band92B;countsandstatusesunchanged. Originalsummaryandobjectsretained."
+  ],
+  "corrects_prior_closeout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\MATCHING_CLOSEOUT01.json",
+    "bytes": 4192,
+    "sha256": "a31d77864a7a80561c85d1b1384adf8910701e8e1f7d97f5b087784d16d59934"
+  },
+  "correction_controller": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\correct_closeout_size02.py",
+    "bytes": 2497,
+    "sha256": "678001d250c547bbc0bb44df44b5cb5adc0808bf4bd2a2c85a86a52f92987245"
+  }
+}

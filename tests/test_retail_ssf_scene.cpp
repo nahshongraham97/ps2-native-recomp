@@ -162,7 +162,7 @@ int main(int argc,char** argv) try {
 #ifdef _WIN32
     CameraGpuFixture native(original);auto display=native_display();auto& core=*native.core;auto& cf=native.native.f;
     ssf_check(renderer_required::construct_core_plugin_0403(core,cf)&&renderer_required::construct_core_plugin_0408(core,cf)&&
-        renderer_required::construct_core_plugin_040a(core,cf)&&renderer_required::construct_core_plugin_0412(core,cf),
+        renderer_diagnostic::construct_materials(core,cf)&&renderer_diagnostic::construct_world(core,cf),
         "actual native frame texture material and world modules");
     auto frames=core.frames(cf);auto materials=core.materials(cf);auto textures=core.textures(cf);auto worlds=core.world_module(cf);
     RetailRendererWorldFailure wf;auto wh=worlds->create_world(wf);auto world=wh?worlds->resolve_world(*wh,wf):nullptr;
@@ -320,7 +320,7 @@ int main(int argc,char** argv) try {
     // The same authentic selection also traverses the production Main scene
     // continuation and existing reset owner. No fixture factory is substituted.
     Fixture connected(original);StartupFailure sf;
-    ssf_check(connected.renderer->construct_registered(connected.f),"connected actual complete native module registry");
+    ssf_check(connected.renderer->construct_diagnostic_services(connected.f),"connected actual complete native module registry");
     auto connected_textures=connected.renderer->textures(connected.f);
     auto connected_materials=connected.renderer->materials(connected.f);
     const auto connected_texture_baseline=connected_textures->active_count(),connected_material_baseline=connected_materials->active_count();

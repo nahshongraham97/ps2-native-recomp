@@ -1,0 +1,140 @@
+{
+  "schema": "MKA_INDEPENDENT_CORE_CALLBACK_BINDING_REVIEW_V1",
+  "status": "WRONG_PRODUCTION_BINDINGS_PROVED_OR_UNSUPPORTED_KEEP_DIAGNOSTIC_SERVICES",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\core-binding-review01\\ORIGINAL_WORD_JOIN01.json",
+    "bytes": 25568,
+    "sha256": "d12bde29952410421876f32ed348727192af054aae95f27fb06d8cc901352ba3"
+  },
+  "native_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+      "bytes": 17741,
+      "sha256": "2e304728d54b92e081316b061f9296b8c43e1f86dc0e069f8d4242526037df6f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_texture_dictionaries.cpp",
+      "bytes": 9796,
+      "sha256": "d3269f27fa0fa5a2c85c0dddf9214ff6e9afa94acf7d218282c37d47683c0e77"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_materials.cpp",
+      "bytes": 11118,
+      "sha256": "a4480ee523cd16ef60b0e92ad4b27218f696ce7e55aa940d90e07d7c2e27af71"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_geometry.cpp",
+      "bytes": 10008,
+      "sha256": "dbc5ddef1d420f242b485f4e8051682ceaa00863b2b578d2b234ce357d756d0a"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "bytes": 57964,
+      "sha256": "8f946226c212660aba3410dfdaf16cf54ab53138b6646cc2342afe1de77f51eb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_core.hpp",
+      "bytes": 20333,
+      "sha256": "8de8376d7e13d58ab047f25307524af5b893c67e098be3089d05871e4170470f"
+    }
+  ],
+  "registry_class_proof": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\REGISTRY_CLASS_PROOF01.json",
+    "bytes": 13698,
+    "sha256": "1e97a96df38ac996aae79603533c2ac487dbf0d0fca736d54395af482688f380"
+  },
+  "pipeline_definition_proof": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\PIPELINE_REGISTRATION_SOURCE_CONTRACT01.json",
+    "bytes": 14799,
+    "sha256": "c07ba914449da1d9bf63841dbd96fa02e26eb7a43ec68976419f3bc55276948b"
+  },
+  "findings": [
+    {
+      "id": "0409",
+      "source_constructor": "001c4a80",
+      "source_destructor": "001c4ac0",
+      "native_constructor": "construct_core_plugin_0409",
+      "native_service": "NativeRetailRendererTextureDictionaries",
+      "status": "DEFINITE_NONCORRESPONDING_SOURCE_EFFECT",
+      "original": "1C4A80storesactualmoduleoffset64E6D0andcalls1C4C10. Ifnotalreadyopen,1C4C10createsheap1C8740 and0x34B-entryfreelist(tag40409), storesactualpoolinenginecontext, storesmaxnodeconstant, initializescontextdefaults andzerosselectedpipelinefields. Openflag64E6D4=1onlyonsuccess. Failure0propagatescallbackNULL. Destructor1C4AC0calls1C4BB0 (wholelowercleanupstillunbound).",
+      "consumer": "Actual1C5110allocatesfrom0409pool withtag30409, clears0x34bytes andreturnsobject. Thatreturnedobjectisusedbyoriginal30EBC0/30EDE0pipelinebuilders (alreadyjoined). Thisisactualpipelineobjectallocationcontext,notTextureDictionaryconstruction.",
+      "native_difference": "Currentcallbackonlycreates/publisheshostTextureDictionarymodule/incrementsdiagnosticcount. Itdoesnotprovideactualnativepipelinecreation/contextorprovedequivalentcompletion. ExistingDictionaryservicecanremainvaliddiagnosticnativecomponentbutcannotstandinfor0409retailcallback.",
+      "required": "Production0409callbackmustremainrequirednamedfailureuntilnativepipelineallocation/context/cleanuproleisactuallybound. Do notpreservePS2heaplayout/freelist/nodecapacity; terminateplatformeffectintypednativepipelineowners."
+    },
+    {
+      "id": "040A",
+      "source_constructor": "001c49b0",
+      "source_destructor": "001c4950",
+      "native_constructor": "construct_core_plugin_040a",
+      "native_service": "NativeRetailRendererMaterials",
+      "status": "DEFINITE_NONCORRESPONDING_SOURCE_CONTEXT",
+      "original": "1C49B0recordscontextbase64E6C4/moduleoffset64E6C8, increments64E6CC, zeros0x7Ccontextbytes, calls1C9020(context+1C) then1C9040(context+20). BothoriginalhelpersareJR/LI1. Dtor1C4950calls1C9030(context+20),1C9010(context+1C),then--count;bothhelpersareJR/NOP. Originalfailurearmisretainedbutunreachableforliteral1helpersunderordinaryvalidcontext.",
+      "consumer": "Complete1C42C0readsTHISmoduleoffset64E6C8, writescount16 atcontext+40, callerpointer+44, stride0x24+48, flags|0x18+4C andanotherargument+50; calls1C5050(context+0,context+40,1). Thesearepipeline/stream-stagingeffects,notper-MaterialRGBA/texture/surfacepoolrecords.",
+      "actual_material": "Separatelyjoined1CB920allocatesfreelistfromMaterialregistry5A4300dynamicobjectsize andstoresatinenginecontextoffsetGPA630. Existingclassproof1CBE20allocatesactualMaterialfromTHATpool, initializesRGBA/texture/surface/pipeline. Rootssource0501registrationmappingisnotassumedfromthis124Bctoralone.",
+      "native_difference": "Current040AconstructsMaterialmoduleonly, withnoactualsource124Bstagingcontext/nativepipeline-dispatchbinding. Itmustnotbeclaimedas1C49B0equivalence; preserveMaterialserviceexplicitlydiagnosticuntilactualMaterialenginebindingisadmitted.",
+      "required": "Requirednamed040Acontext/platform-ingressbinding; nostoringguestoffsetarraysandnorelabellingMaterialconstructionastheoriginaleffect."
+    },
+    {
+      "id": "040B",
+      "source_constructor": "001a1b30",
+      "source_destructor": "001a1b90",
+      "native_constructor": "construct_core_plugin_040b",
+      "native_service": "NativeRetailRendererGeometry",
+      "status": "DEFINITE_RESOURCE_OWNER_ROLE_NOT_GEOMETRY_REGISTRY",
+      "original": "1A1B30recordsengineoffset, calls1A1A30(actualmodulecontext,configured69F3E4budget); successincrementsinstancecount.1A1A30optionallyallocatesresourcebackingthrough69F3C4/tag4040B andinitializes1A3BE0heap; theninitializesTWOintrusivelists/cursors,configuredsize,used/count0. Dtor1A1B90calls1A2130cleanup,1A3C40heapdestroy,freebacking,--count,clearbacking.",
+      "consumer": "Actual1A1C10handlesresourceentry:invokeentry+14callback ifnonnull,clearpointedback-reference at+10,unlinkentryorfreeit,subtractentrysizefromTHIS040Busedbytes,then1A3C50heaprelease. ExistingactualWorldleafcleanupuses1A1C10fromclassproof;resourceentryroleisnotinferredfrom40Bmodulesize.",
+      "native_difference": "Current040BcreatesonlynativeGeometrymodule anditsobjectstore/count. Thisdoesnotprovideactualresourceentrycallback/ownerback-reference/retirementaccountingrole. NativeGeometrycomponentremainsuseful; itisnotprovedsource040Bequivalent.",
+      "required": "Namednative040Bresourceowner/retirementboundary untilactualresourceuse/producersarebound; noPS2budgetcap/heapemulation. Whole1A2130cleanupandallocationproducerclosureremainopen."
+    },
+    {
+      "id": "0412",
+      "source_constructor": "001a3df0",
+      "source_destructor": "001a3e70",
+      "native_constructor": "construct_core_plugin_0412",
+      "native_service": "NativeRetailRendererWorldModule",
+      "status": "WORLD_ASSOCIATION_UNPROVED_REQUIRED_SOURCE_EFFECT_UNBOUND",
+      "original": "1A3DF0recordsengineoffsetGPA3C8, creates33-byte-elementfreelist via1A0E00(size0x21,sourceblock/preallocdefaults,alignment4,tag40412),storespoolinenginecontext, returnsNULLonallocationfailureor incrementsinstancecountonsuccess.1A3E70destroysnonnullpoolthrough1A10A0anddecrementsinstancecount.",
+      "consumer_limit": "Noactualsemanticconsumerofthis0412poolwasclosedinthisboundedreview. DirectGPcandidatesfoundonlyctor/dtor,notanabsenceproof. Adjacentcasefold/stringinstructionorientationdoesNOTproveStringclass; donotnameString/Stream/Worldfromthat.",
+      "native_difference": "CurrentcallbackcreatesWorldmodule; no evidencedcorrespondencetothisactual33Bpool/producer/lifetime. ItcannotberetainedasverifiedsourceWorldcallbackmerelyfrom4Bmodulesize/oldSDK-rolemap. HostWorldservicecanstaydiagnostic; actualWorldhasseparate5A4350registryandclassproof.",
+      "required": "Namedrequired0412sourceallocation/lifetimeeffect untilitsproducer/consumerisprovedandbound. No speculativeclassmapping orpool-sizecopiedasnativequota."
+    }
+  ],
+  "callback_registration": "Actual1A66A0fourmetadataIDs/sizesandctor/dtoraddressesarewordjoined:409size96->1C4A80/1C4AC0;412size4->1A3DF0/1A3E70;40Asize124->1C49B0/1C4950;40Bsize40->1A1B30/1A1B90. Metadataidentitycanberetainedwhileactualrequiredcallbacksrefusebyname. EngineStartcannotreportsuccessfromdiagnosticservices.",
+  "ledger": {
+    "evidence": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50559,
+      "sha256": "0a579ab36087272d26880d20e59b8dc81c5dc47f4aeced8c53d832df2a5b12b2"
+    },
+    "direct_callback_rows": {
+      "001c4a80": "ABSENT_NO_DIRECT_NATIVE_CREDIT_ROW",
+      "001c4ac0": "ABSENT_NO_DIRECT_NATIVE_CREDIT_ROW",
+      "001c49b0": "ABSENT_NO_DIRECT_NATIVE_CREDIT_ROW",
+      "001c4950": "ABSENT_NO_DIRECT_NATIVE_CREDIT_ROW",
+      "001a1b30": "ABSENT_NO_DIRECT_NATIVE_CREDIT_ROW",
+      "001a1b90": "ABSENT_NO_DIRECT_NATIVE_CREDIT_ROW",
+      "001a3df0": "ABSENT_NO_DIRECT_NATIVE_CREDIT_ROW",
+      "001a3e70": "ABSENT_NO_DIRECT_NATIVE_CREDIT_ROW"
+    },
+    "existing_1a66a0_row": "runtime/src/native/retail_renderer_core.cpp:125 [register_factory] (tests/test_retail_renderer_core.cpp:131 \"all14 actual core metadata registrations precede entire suffix fixture\")",
+    "scope": "Existing1A66A0rowdescribesregistrationmetadata/countfixture,notthese8callbackbodyadmission. Noautomaticnewcredit/withdrawalcomputedhere. Preserveactualhostservicecomponentresultsandtheiractual-functionrows; sourcebindingcorrectionmustnotclaimtheoldinferredSDK/Xboxcapabilitynamesprovedthese4constructors."
+  },
+  "concrete_recommendation": "KeepnativeTextureDictionary/Material/Geometry/Worldclassesandtestsasexplicitdiagnosticservices. Separatetheirconstructionlanefromretaildefaultcallbackregistration. Actualproductioncallbacks409/A/B/412mustcalltheirprovednativeownerorrequirednamederror; do notinstallfakeempty/defaultsuccessorclaim0x131activation. Newpending131catalogueprefixremainsvalidregistration-onlymetadata; earliestactualCoreconstructdependencyis0409before131.",
+  "limits": [
+    "No canonicaledits/builds/tests/oracle/modelruns.",
+    "Oneboundeddependencyfinding,notbroadlegacyrewrite.",
+    "Whole0409heapcleanup/040Bresourceproducer/0412consumerandactualnativeequivalenceareOPEN; typedhostservicesneednotcopyoriginalallocationstructures.",
+    "Orientation-onlyFUNCTION_NOT_FOUNDqueries1A3EF0/1A3F00/1A3F80/1A4020/1C46D4didnotproduceprooforjustifyclassnames.",
+    "No matchingmatrixrequested/executedinthisreview.",
+    "Actual0501enginecallbackregistrationcaller1CDBE0ownedbyroot; thisreviewjoins1CB920andactualMaterialconsumerproofseparatelywithoutpretendingfull1CDBE0closed."
+  ],
+  "counts": {
+    "canonical_changes": 0,
+    "builds": 0,
+    "test_runs": 0,
+    "oracle_runs": 0,
+    "source_bodies": 19,
+    "source_words": 596,
+    "direct_credited_callbacks": 0
+  }
+}

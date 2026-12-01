@@ -260,6 +260,13 @@ if(WIN32)
         runtime/src/native/retail_auxiliary_texture.cpp
         runtime/src/native/retail_renderer_allocator.cpp
         runtime/src/native/retail_renderer_core.cpp
+        runtime/src/native/retail_render_definitions.cpp
+        runtime/src/native/retail_renderer_game_definitions.cpp
+        runtime/src/native/retail_renderer_diagnostic_services.cpp
+        runtime/src/native/retail_renderer_required_0409.cpp
+        runtime/src/native/retail_renderer_required_040a.cpp
+        runtime/src/native/retail_renderer_required_040b.cpp
+        runtime/src/native/retail_renderer_required_0412.cpp
         runtime/src/native/retail_renderer_raster_registration.cpp
         runtime/src/native/retail_renderer_frames.cpp
         runtime/src/native/retail_renderer_streams.cpp
@@ -277,7 +284,7 @@ if(WIN32)
         runtime/src/native/retail_renderer_matrix.cpp
         runtime/src/native/retail_renderer_matrix_kernels.cpp
         runtime/src/native/retail_display_service.cpp
-        runtime/src/native/retail_first_scene_core.cpp runtime/src/native/retail_first_scene_notifications.cpp runtime/src/native/retail_first_scene_game_plugins_required.cpp runtime/src/native/retail_renderer_notifications.cpp runtime/src/native/retail_first_scene_continuations.cpp runtime/src/native/retail_first_scene_allocator.cpp runtime/src/native/retail_camera_world.cpp
+        runtime/src/native/retail_first_scene_core.cpp runtime/src/native/retail_first_scene_notifications.cpp runtime/src/native/retail_first_scene_game_plugins_required.cpp runtime/src/native/retail_first_scene_world_plugins_required.cpp runtime/src/native/retail_renderer_notifications.cpp runtime/src/native/retail_first_scene_continuations.cpp runtime/src/native/retail_first_scene_allocator.cpp runtime/src/native/retail_camera_world.cpp
         runtime/src/native/retail_sound_metadata.cpp
         runtime/src/native/retail_game_session_startup.cpp runtime/src/native/retail_main_settings_binding.cpp
         runtime/src/native/retail_profile_main_state.cpp runtime/src/native/retail_profile_main.cpp
@@ -590,6 +597,10 @@ add_executable(test_native_retail_renderer_core EXCLUDE_FROM_ALL tests/test_reta
 target_link_libraries(test_native_retail_renderer_core PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_renderer_notifications EXCLUDE_FROM_ALL tests/test_retail_renderer_notifications.cpp)
 target_link_libraries(test_native_retail_renderer_notifications PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_render_definitions EXCLUDE_FROM_ALL tests/test_retail_render_definitions.cpp)
+target_link_libraries(test_native_retail_render_definitions PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_renderer_profiles EXCLUDE_FROM_ALL tests/test_retail_renderer_profiles.cpp)
+target_link_libraries(test_native_retail_renderer_profiles PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_renderer_raster_registration EXCLUDE_FROM_ALL tests/test_retail_renderer_raster_registration.cpp)
 target_link_libraries(test_native_retail_renderer_raster_registration PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_renderer_frames EXCLUDE_FROM_ALL tests/test_retail_renderer_frames.cpp)

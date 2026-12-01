@@ -1082,20 +1082,21 @@ std::optional<std::uint32_t> NativeRetailRendererCore::module_0412_count(
     return module_0412_count_.load(std::memory_order_relaxed);
 }
 
-namespace renderer_required {
+namespace renderer_diagnostic {
 
-bool construct_core_plugin_0412(NativeRetailRendererCore& core, RetailRendererCoreFailure& f) {
-    if (!core.access(f)) return false;
+bool construct_world(NativeRetailRendererCore& core, RetailRendererCoreFailure& f) {
+    auto operation=core.begin_diagnostic_service(0x412,f);
+    if (!operation) return false;
     if (core.world_module_) {
         f.kind = RetailRendererCoreError::reentrant;
-        f.operation = "0412 duplicate plugin registration";
+        f.operation = "diagnostic world owner already constructed";
         return false;
     }
     RetailRendererWorldFailure wf;
     auto owner = NativeRetailRendererWorldModule::create(core, wf);
     if (!owner) {
         f.kind = RetailRendererCoreError::construction;
-        f.operation = wf.operation ? wf.operation : "0412 construction failure";
+        f.operation = wf.operation ? wf.operation : "diagnostic world construction failure";
         return false;
     }
     core.world_module_ = std::move(owner);
@@ -1103,7 +1104,7 @@ bool construct_core_plugin_0412(NativeRetailRendererCore& core, RetailRendererCo
     return true;
 }
 
-void destroy_core_plugin_0412(NativeRetailRendererCore& core) noexcept {
+void destroy_world(NativeRetailRendererCore& core) noexcept {
     if (core.world_module_) {
         core.world_module_->retire();
         core.world_module_.reset();
@@ -1111,6 +1112,6 @@ void destroy_core_plugin_0412(NativeRetailRendererCore& core) noexcept {
     }
 }
 
-} // namespace renderer_required
+} // namespace renderer_diagnostic
 
 } // namespace mka::retail

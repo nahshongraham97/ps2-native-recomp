@@ -1,0 +1,31 @@
+{
+  "failed_run": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\all-01\\RESULT.json",
+  "status": "FIXTURE_CORRECTION_RERUN_PENDING",
+  "failures": 4,
+  "rows": [
+    {
+      "path": "tests\\test_retail_renderer_cameras.cpp",
+      "before_sha256": "2efa4a834cd2ca66eef3461c7f6f03e3580b9c9363e3cb1d3fce1ece9b77a59d",
+      "after_sha256": "e356cf1ec2dc1e44ee649831a79d65343219425706f5d00bb1ebf7cccb740267",
+      "change": "Add explicit test-only0412/040A suffix callbacks; preserve actual prefix and all assertions; no production callback replacement."
+    },
+    {
+      "path": "tests\\test_retail_renderer_images.cpp",
+      "before_sha256": "aebe9714fcb751ebbd2df7668dcdd81779e8d511f4a36340e044714a8646ba10",
+      "after_sha256": "37582bbc1c0128c7dba4756799ed87dc86ecc8f0a3a17a796157b2695c3decac",
+      "change": "Add explicit test-only0412/040A suffix callbacks; preserve actual prefix and all assertions; no production callback replacement."
+    },
+    {
+      "path": "tests\\test_retail_renderer_rasters.cpp",
+      "before_sha256": "4a93a91c5def7bdb3358d1cf9987f47d6f34c8ab31239289c1b031b50de4091b",
+      "after_sha256": "e9762a3bb7b0893883abf2f3dbc8d04d92552aa5ede2109929ed6e48834efeae",
+      "change": "Add explicit test-only0412/040A suffix callbacks; preserve actual prefix and all assertions; no production callback replacement."
+    },
+    {
+      "path": "tests\\test_retail_renderer_textures.cpp",
+      "before_sha256": "395a4586c2d86a856079e55d053d4d99787bd85f07925656edec7a84245cefa7",
+      "after_sha256": "ed113726a1da3c0f494c1ad81c420dd535541d072b710bef7bfdda82ead605c9",
+      "change": "Add explicit test-only0412/040A suffix callbacks; preserve actual prefix and all assertions; no production callback replacement."
+    }
+  ]
+}

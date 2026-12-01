@@ -91,7 +91,7 @@ struct Fixture {
   core=NativeRetailRendererCore::for_session(startup.game_session,allocator,startup.content,cf);
   check(core&&core->initialize_core(cf).value_or(false),"actual Core initialization");
   if(extension)check(core->register_raster_extension(std::move(extension),cf),"actual test Raster extension registration before module birth");
-  check(core->construct_registered(cf),"actual texture/raster modules");
+  check(core->construct_diagnostic_services(cf),"actual texture/raster modules");
   textures=core->textures(cf);rasters=core->rasters(cf);aux=startup.game_session->auxiliary_texture(sf);
   check(textures&&rasters&&aux&&core->same_session(startup.game_session),"one actual Session resource graph");
   RetailRendererRasterBackendCallbacks callbacks;

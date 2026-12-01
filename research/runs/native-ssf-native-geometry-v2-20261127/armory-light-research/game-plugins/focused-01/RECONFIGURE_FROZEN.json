@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+    "-S",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+    "-B",
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build",
+    "-G",
+    "Ninja",
+    "-DCMAKE_CXX_COMPILER=C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-DCMAKE_MAKE_PROGRAM=C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG"
+  ],
+  "exit_code": 0,
+  "seconds": 1.346013899994432,
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\focused-01\\RECONFIGURE_FROZEN.stdout.log",
+    "bytes": 144,
+    "sha256": "2a2394776f50e1b97742f0ea01122fbc55348b441e3dc52eb4743a47fbe52bf4"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\focused-01\\RECONFIGURE_FROZEN.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

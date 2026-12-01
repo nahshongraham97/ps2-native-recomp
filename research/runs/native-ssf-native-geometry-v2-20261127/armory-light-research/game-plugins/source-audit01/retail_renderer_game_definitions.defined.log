@@ -1,0 +1,46 @@
+00000000 R .refptr._ZTVSt12length_error
+00000000 a @feat.00
+00000018 r GCC_except_table0
+00000010 r GCC_except_table16
+00000e30 T mka::retail::NativeRetailRendererCore::retire_game_render_definitions()
+00000960 T mka::retail::NativeRetailRendererCore::activate_game_render_definitions(mka::retail::RetailRendererCoreFailure&)
+00000000 T mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)
+000008f0 T mka::retail::NativeRetailRendererCore::game_render_definitions(mka::retail::RetailRendererCoreFailure&) const
+00000f90 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererPluginRegistration*, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0, std::__1::allocator<mka::retail::NativeRetailRendererPluginRegistration>>::__get_deleter(std::type_info const&) const
+00000000 T std::length_error::length_error[abi:nqe230103](char const*)
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailRenderDefinitions>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailRenderDefinitions>::operator=[abi:nqe230103](std::__1::shared_ptr<mka::retail::NativeRetailRenderDefinitions>&&)
+000007d0 t std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>::shared_ptr[abi:nqe230103]<mka::retail::NativeRetailRendererPluginRegistration, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0, 0>(mka::retail::NativeRetailRendererPluginRegistration*, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0)
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>::~shared_ptr[abi:nqe230103]()
+00000f40 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererPluginRegistration*, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0, std::__1::allocator<mka::retail::NativeRetailRendererPluginRegistration>>::__on_zero_shared()
+00000fe0 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererPluginRegistration*, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0, std::__1::allocator<mka::retail::NativeRetailRendererPluginRegistration>>::__on_zero_shared_weak()
+00000ef0 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererPluginRegistration*, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0, std::__1::allocator<mka::retail::NativeRetailRendererPluginRegistration>>::~__shared_ptr_pointer()
+00000e90 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererPluginRegistration*, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0, std::__1::allocator<mka::retail::NativeRetailRendererPluginRegistration>>::~__shared_ptr_pointer()
+00000000 T std::__1::__throw_length_error[abi:nqe230103](char const*)
+00000000 T std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>>>::__throw_length_error[abi:nqe230103]()
+00000000 T std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>>>::pop_back[abi:nqe230103]()
+00000000 T std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>>>::push_back[abi:nqe230103](std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>&&)
+00000000 T std::__throw_bad_array_new_length[abi:nqe230103]()
+00000000 R typeinfo for std::__1::__shared_count
+00000000 R typeinfo for std::__1::__shared_weak_count
+00000250 r typeinfo for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererPluginRegistration*, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0, std::__1::allocator<mka::retail::NativeRetailRendererPluginRegistration>>
+00000000 R typeinfo for std::logic_error
+00000000 R typeinfo for std::length_error
+00000000 R typeinfo for std::bad_array_new_length
+00000000 R typeinfo for std::bad_alloc
+00000000 R typeinfo for std::exception
+00000000 R typeinfo name for std::__1::__shared_count
+00000000 R typeinfo name for std::__1::__shared_weak_count
+00000268 r typeinfo name for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererPluginRegistration*, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0, std::__1::allocator<mka::retail::NativeRetailRendererPluginRegistration>>
+00000000 R typeinfo name for std::logic_error
+00000000 R typeinfo name for std::length_error
+00000000 R typeinfo name for std::bad_array_new_length
+00000000 R typeinfo name for std::bad_alloc
+00000000 R typeinfo name for std::exception
+00000347 r typeinfo name for mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0
+00000218 r vtable for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererPluginRegistration*, mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0, std::__1::allocator<mka::retail::NativeRetailRendererPluginRegistration>>
+000008a0 t mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_0::~$_0()
+00000760 t mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_1::__invoke(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+00000770 t mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)::$_2::__invoke(mka::retail::NativeRetailRendererCore&)
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>& std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>>>::emplace_back[abi:nqe230103]<std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>>(std::__1::shared_ptr<mka::retail::NativeRetailRendererPluginRegistration>&&)::'lambda0'()::operator()[abi:nqe230103]() const
+00000000 T __clang_call_terminate

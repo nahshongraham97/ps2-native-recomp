@@ -1,0 +1,13 @@
+         U _Unwind_Resume
+         U mka::retail::NativeRetailRendererCore::initialize_game_render_definitions(mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::scene_bootstrap_required::continue_first_scene_at_1cdbe0(mka::retail::NativeRetailMainState&, std::__1::shared_ptr<mka::retail::NativeRetailRendererCore>, mka::retail::StartupFailure&)
+         U mka::retail::NativeRetailRenderDefinitions::append(mka::retail::RetailPendingRenderDefinition const&, mka::retail::RetailRenderDefinitionsFailure&)
+         U std::__1::system_category()
+         U std::__1::__shared_weak_count::__release_weak()
+         U std::__1::__shared_weak_count::lock()
+         U std::__1::__libcpp_thread_id_equal(long, long)
+         U std::__1::__libcpp_thread_get_current_id()
+         U std::terminate()
+         U operator delete(void*)
+         U __cxa_begin_catch
+         U __gxx_personality_seh0

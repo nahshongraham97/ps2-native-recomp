@@ -1,0 +1,12 @@
+from pathlib import Path
+import json
+R=Path(__file__).resolve().parent;P=Path(r'C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation');F=P/'external/forks/ps2-native-recomp'
+note=' A connected source check also disproves the current0409 texture-dictionary callback binding: actual0409 creates pipeline context/allocation used by30EBC0/30EDE0. Related040A/040B/0412 mappings are under bounded original-word review. Preserve these host services for explicit diagnostics, but actual retail construction must refuse unimplemented source effects rather than claim those services are equivalent. This correction and pending catalogue are authored/unbuilt; no later startup/rendering success is claimed.'
+for root in (P,F):
+ for name in ('README.md','TASK_BOARD.md','PORT_STATUS.md','AGENTS.md','ROADMAP.md'):
+  p=root/name;t=p.read_text(encoding='utf-8');lines=t.splitlines();count=0
+  for i,l in enumerate(lines):
+   if l.startswith('**') and 'The actual127260 startup now performs typed Session-owned225D40' in l:lines[i]+=note;count+=1
+  assert count==1;p.write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
+p=F/'research/runs/native-ssf-native-geometry-v2-20261127.json';d=json.loads(p.read_bytes());q=d['native_game_plugins_20261201'];q['dependency_correction']={'status':'SOURCE_PROOF_IN_PROGRESS_NATIVE_CORRECTION_REQUIRED','0409':'Original1C4A80→1C4C10 creates pipeline context/freelist consumed byactual1C5110 pipelineconstructor usedby30EBC0/30EDE0. NativeTextureDictionaries alone is not this effect.','related':'040A context feedsvertex/pipelineexecution;040B resourcebudget/list destructorcallback;0412 unknown33bytefreelist role. Exact proof before changing callback bodies.','plan':'Keep proved typed host services for explicit diagnostic scene components. Separate their construction profile from real retail callbacks, whose unproved native effects fail by name. No flags/fallback on actual boot; preserve generic callback ordering/lifetime tests.','admission':'Original callback entries have no direct native credit; do not withdraw/reassign unrelated service-function credit or add new credit from this correction.'};q['implementation']='Pending definition header/CPP and independent unit are authored, not built; actual Core friend/publication and real startup callsite not wired yet.'
+p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8',newline='\n');print('DEPENDENCY_CORRECTION_RECORDED_BEFORE_CORE_EDITS')

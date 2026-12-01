@@ -53,7 +53,7 @@ struct Fixture {
   RetailRendererAllocatorFailure af;auto allocator=NativeRetailRendererAllocatorService::create(*startup.memory_owners,af);
   RetailRendererCoreFailure cf;core=NativeRetailRendererCore::for_session(startup.game_session,allocator,startup.content,cf);
   check(bool(core),"smoke actual Core");auto initialized=core->initialize_core(cf);
-  check(initialized&&*initialized&&core->construct_registered(cf),"smoke actual native resource modules");
+  check(initialized&&*initialized&&core->construct_diagnostic_services(cf),"smoke actual native resource modules");
   rasters=core->rasters(cf);textures=core->textures(cf);materials=core->materials(cf);frames=core->frames(cf);cameras=core->camera_module(cf);worlds=core->world_module(cf);
   RetailRendererWorldFailure wf;auto made=worlds->create_world(wf);check(bool(made),"smoke actual World");world_handle=*made;
   world=worlds->resolve_world(world_handle,wf);check(bool(world),"smoke resolved World");

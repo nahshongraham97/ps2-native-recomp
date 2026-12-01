@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <span>
 #include <thread>
 #include <utility>
 #include <vector>
@@ -27,6 +28,7 @@ class NativeRetailRendererTextureDictionaries;
 class NativeRetailRendererWorldModule;
 class NativeRetailRendererMaterials;
 class NativeRetailRendererGeometry;
+class NativeRetailRenderDefinitions;
 enum class RetailRendererCoreError {none,owner,wrong_thread,allocation,native_exception,allocator,content,unbound_factory,registration_closed,reentrant,construction,after_effect_unknown};
 struct RetailRendererCoreFailure {
  RetailRendererCoreError kind{RetailRendererCoreError::none};const char* operation{""};
@@ -111,13 +113,46 @@ private:
  std::shared_ptr<State> state_;
  bool counted_{};
 };
+namespace renderer_diagnostic {
+bool construct_texture_dictionaries(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_texture_dictionaries(NativeRetailRendererCore&)noexcept;
+bool construct_materials(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_materials(NativeRetailRendererCore&)noexcept;
+bool construct_geometry(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_geometry(NativeRetailRendererCore&)noexcept;
+bool construct_world(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_world(NativeRetailRendererCore&)noexcept;
+}
 class NativeRetailRendererCore final {
+ enum class ConstructionProfile { unselected,retail,diagnostic };
+ struct ConstructionOverride {std::uint32_t id;RetailRendererPluginCallbacks callbacks;};
+ struct ConstructedPlugin {
+  std::shared_ptr<NativeRetailRendererPluginRegistration> definition;
+  RetailRendererPluginCallbacks effective_callbacks;
+ };
+ class DiagnosticServiceLease {
+ public:
+  DiagnosticServiceLease(DiagnosticServiceLease&&)noexcept;
+  DiagnosticServiceLease(const DiagnosticServiceLease&)=delete;
+  DiagnosticServiceLease& operator=(const DiagnosticServiceLease&)=delete;
+  ~DiagnosticServiceLease();
+ private:
+  friend class NativeRetailRendererCore;
+  DiagnosticServiceLease(NativeRetailRendererCore* core,std::shared_ptr<NativeRetailGameSession> session)noexcept
+   :core_(core),session_(std::move(session)){}
+  NativeRetailRendererCore* core_;
+  std::shared_ptr<NativeRetailGameSession> session_;
+ };
 public:
  bool same_session(const std::shared_ptr<NativeRetailGameSession>& session) const noexcept {
   return session && session_.lock()==session;
  }
  bool native_plugins_constructed() const noexcept {
-  return initialized_ && !entries_.empty() && constructed_.size()==entries_.size() && !after_effect_unknown_;
+  return construction_profile_==ConstructionProfile::retail && initialized_ && !entries_.empty() && constructed_.size()==entries_.size() && !after_effect_unknown_;
+ }
+ // Explicit authored component services; never a retail EngineStart result.
+ bool diagnostic_services_constructed()const noexcept {
+  return construction_profile_==ConstructionProfile::diagnostic && initialized_ && !entries_.empty() && constructed_.size()==entries_.size() && !after_effect_unknown_;
  }
  ~NativeRetailRendererCore();
  NativeRetailRendererCore(const NativeRetailRendererCore&)=delete;
@@ -168,12 +203,22 @@ public:
  //1A3480 forward construction/reverse prior-success unwind. Explicitly later
  // than CoreInit; production EngineOpen/Start producers remain required.
  bool construct_registered(RetailRendererCoreFailure&);
+ // Diagnostic scene/data tests only. This cannot follow a retail construction
+ // attempt or a real game-definition registration on the same Core.
+ bool construct_diagnostic_services(RetailRendererCoreFailure&);
+ // Actual30E5B0 pending definitions belong to this Session's actual Core.
+ std::shared_ptr<NativeRetailRenderDefinitions> initialize_game_render_definitions(RetailRendererCoreFailure&)noexcept;
+ std::shared_ptr<NativeRetailRenderDefinitions> game_render_definitions(RetailRendererCoreFailure&)const noexcept;
  bool destroy_constructed(RetailRendererCoreFailure&) noexcept;
  std::optional<content::NativeContentFile> open_resource(std::string_view,RetailRendererCoreFailure&)const;
  memory::NativeHeapIdentity allocator_identity()const noexcept{return allocator_->owner_identity();}
 private:
  NativeRetailRendererCore(std::weak_ptr<NativeRetailGameSession>,std::shared_ptr<NativeRetailRendererAllocatorService>,content::NativeContentVolume&&);
  bool access(RetailRendererCoreFailure&)const noexcept;
+ bool construct_with_profile(ConstructionProfile,std::span<const ConstructionOverride>,RetailRendererCoreFailure&);
+ std::optional<DiagnosticServiceLease> begin_diagnostic_service(std::uint32_t,RetailRendererCoreFailure&)noexcept;
+ bool activate_game_render_definitions(RetailRendererCoreFailure&);
+ void retire_game_render_definitions()noexcept;
  void store_error(RetailRendererErrorRecord)noexcept;
  bool register_core_plugins(RetailRendererCoreFailure&)noexcept;
  void discard_object_extensions()noexcept;
@@ -188,7 +233,11 @@ private:
  std::shared_ptr<NativeRetailRendererErrorDomain> error_domain_;
  std::shared_ptr<NativeRetailRendererTransforms> transforms_;
  std::vector<std::shared_ptr<NativeRetailRendererPluginRegistration>> entries_;
- std::vector<std::shared_ptr<NativeRetailRendererPluginRegistration>> constructed_;
+ std::vector<ConstructedPlugin> constructed_;
+ ConstructionProfile construction_profile_{ConstructionProfile::unselected};
+ std::uint32_t active_constructor_id_{};
+ bool diagnostic_factory_active_{};
+ std::shared_ptr<NativeRetailRenderDefinitions> game_render_definitions_;
   std::shared_ptr<NativeRetailRendererMatrixDomain> matrix_domain_;
   std::shared_ptr<NativeRetailRendererRasterExtensionRegistration> raster_extension_;
  std::shared_ptr<NativeRetailRendererFrames> frames_;
@@ -234,6 +283,16 @@ private:
  friend void renderer_required::destroy_core_plugin_0404(NativeRetailRendererCore&)noexcept;
  friend bool renderer_required::construct_core_plugin_0405(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend void renderer_required::destroy_core_plugin_0405(NativeRetailRendererCore&)noexcept;
+
+ friend class NativeRetailRenderDefinitions;
+ friend bool renderer_diagnostic::construct_texture_dictionaries(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_diagnostic::destroy_texture_dictionaries(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_diagnostic::construct_materials(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_diagnostic::destroy_materials(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_diagnostic::construct_geometry(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_diagnostic::destroy_geometry(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_diagnostic::construct_world(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_diagnostic::destroy_world(NativeRetailRendererCore&)noexcept;
  friend class NativeRetailRendererImages;
  friend bool renderer_required::construct_core_plugin_0406(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend void renderer_required::destroy_core_plugin_0406(NativeRetailRendererCore&)noexcept;

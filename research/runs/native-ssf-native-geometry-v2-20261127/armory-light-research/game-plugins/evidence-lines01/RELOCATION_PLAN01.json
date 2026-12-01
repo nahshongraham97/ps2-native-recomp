@@ -1,0 +1,130 @@
+{
+  "schema": "mkar.preserved-evidence-line-relocation.v1",
+  "status": "REFUSED_CHANGED_ANCHORS",
+  "published_fork": "d6416852e108d78f0257a15604771e79b74f5ddf",
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\relocate_preserved_evidence01.py",
+    "bytes": 7643,
+    "sha256": "57ac6f4fe2b754166e484f3baf09dd970fecdbd9ba3b40234e57563b343b61e4"
+  },
+  "before": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50561,
+      "sha256": "4fac319f87265f354a231f524eff2455269662b3b2179386a119a9ceaaf56007"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\test_full_existence_validation.py",
+      "bytes": 76944,
+      "sha256": "292dd0e3053d69de8060de9bac3166a3e06b0e310955794b589799c2b5bc214a"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50561,
+      "sha256": "4fac319f87265f354a231f524eff2455269662b3b2179386a119a9ceaaf56007"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\test_full_existence_validation.py": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\test_full_existence_validation.py",
+      "bytes": 76944,
+      "sha256": "292dd0e3053d69de8060de9bac3166a3e06b0e310955794b589799c2b5bc214a"
+    }
+  },
+  "source_files": [
+    {
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "published_commit": "d6416852e108d78f0257a15604771e79b74f5ddf",
+      "published_sha256": "2e304728d54b92e081316b061f9296b8c43e1f86dc0e069f8d4242526037df6f",
+      "current_sha256": "0e69278239c2a92a35a9dac0e18ceba23c6c40ec5ae00c55ab4ef704051eb473"
+    }
+  ],
+  "all_changed_file_anchor_joins": [
+    {
+      "group": "PS2_ledger",
+      "address": "001a66a0",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 125,
+      "new_line": 130,
+      "normalized_line": "}",
+      "normalized_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+      "matching_block": {
+        "old_begin": 86,
+        "new_begin": 91,
+        "lines": 110
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001b72b0",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 204,
+      "new_line": 209,
+      "normalized_line": "try{tail=renderer_required::register_object_extensions_1b72b0(*this,f);}",
+      "normalized_sha256": "76cce5963425e7d68237cbeb67d0b62e85c7cd4fef5ee3117e7c9f027d62f3a7",
+      "matching_block": {
+        "old_begin": 197,
+        "new_begin": 202,
+        "lines": 15
+      }
+    }
+  ],
+  "relocations": [
+    {
+      "group": "PS2_ledger",
+      "address": "001a66a0",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 125,
+      "new_line": 130,
+      "normalized_line": "}",
+      "normalized_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+      "matching_block": {
+        "old_begin": 86,
+        "new_begin": 91,
+        "lines": 110
+      }
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001b72b0",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 204,
+      "new_line": 209,
+      "normalized_line": "try{tail=renderer_required::register_object_extensions_1b72b0(*this,f);}",
+      "normalized_sha256": "76cce5963425e7d68237cbeb67d0b62e85c7cd4fef5ee3117e7c9f027d62f3a7",
+      "matching_block": {
+        "old_begin": 197,
+        "new_begin": 202,
+        "lines": 15
+      }
+    }
+  ],
+  "refusals": [
+    {
+      "group": "PS2_ledger",
+      "address": "001a3190",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 85,
+      "reason": "CHANGED_OR_DELETED_PUBLISHED_ANCHOR",
+      "old_line_text": " if(busy_){fail(f,RetailRendererCoreError::reentrant,\"1A3190 callback registration\");return {};}"
+    },
+    {
+      "group": "PS2_ledger",
+      "address": "001a3480",
+      "path": "runtime/src/native/retail_renderer_core.cpp",
+      "old_line": 215,
+      "reason": "CHANGED_OR_DELETED_PUBLISHED_ANCHOR",
+      "old_line_text": " if(busy_||!constructed_.empty())return fail(f,RetailRendererCoreError::reentrant,\"1A3480 native construction active\");"
+    }
+  ],
+  "changed_ledger_entries": 2,
+  "reference_only": true,
+  "assertion_or_logic_changes": 0,
+  "ledger_delta": 0,
+  "current_ledger": {
+    "verified_owners": 20,
+    "transformed": 2,
+    "native": 236
+  },
+  "newline_policy": "Minimal existing JSON string-reference token replacements; source/test assertion text/method and validator logic unchanged.",
+  "limits": "Relocation preserves legacy references only; it adds no semantic/equivalence/admission evidence.",
+  "applied": false
+}

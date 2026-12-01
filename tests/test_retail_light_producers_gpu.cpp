@@ -88,7 +88,7 @@ struct Fixture {
         check(bool(allocator),"native renderer allocator");
         core=NativeRetailRendererCore::for_session(startup.game_session,allocator,startup.content,failure);
         auto initialized=core?core->initialize_core(failure):std::optional<bool>{};
-        check(initialized&&*initialized&&core->construct_registered(failure),"persistent native renderer modules");
+        check(initialized&&*initialized&&core->construct_diagnostic_services(failure),"persistent native renderer modules");
         auto* cameras=startup.game_session->render_cameras(sf.game);RetailCameraWorldFailure cf;
         check(cameras&&cameras->store_initial_count_from_127260(cf),"source camera count admitted");
     }

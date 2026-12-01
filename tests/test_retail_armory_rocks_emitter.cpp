@@ -84,7 +84,7 @@ struct Fixture {
   RetailRendererAllocatorFailure af;auto allocator=NativeRetailRendererAllocatorService::create(*startup.memory_owners,af);
   RetailRendererCoreFailure cf;core=NativeRetailRendererCore::for_session(startup.game_session,allocator,startup.content,cf);
   check(bool(core),"emitter actual Core");auto initialized=core->initialize_core(cf);
-  check(initialized&&*initialized&&core->construct_registered(cf),"emitter actual renderer modules");
+  check(initialized&&*initialized&&core->construct_diagnostic_services(cf),"emitter actual renderer modules");
   rasters=core->rasters(cf);textures=core->textures(cf);materials=core->materials(cf);frames=core->frames(cf);worlds=core->world_module(cf);
   RetailRendererWorldFailure wf;auto made=worlds->create_world(wf);check(bool(made),"emitter actual World");world_handle=*made;
   world=worlds->resolve_world(world_handle,wf);check(bool(world),"emitter resolved actual World");

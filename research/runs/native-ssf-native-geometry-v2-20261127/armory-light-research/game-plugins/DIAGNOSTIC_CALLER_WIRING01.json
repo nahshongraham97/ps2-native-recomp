@@ -1,0 +1,90 @@
+{
+  "status": "AUTHORED_UNBUILT",
+  "changes": [
+    {
+      "path": "tests\\test_retail_archive_mode.cpp",
+      "construction_calls": 1
+    },
+    {
+      "path": "tests\\test_retail_armory_rocks_gpu.cpp",
+      "construction_calls": 1
+    },
+    {
+      "path": "tests\\test_retail_armory_rocks_emitter.cpp",
+      "construction_calls": 1
+    },
+    {
+      "path": "tests\\test_retail_armory_rocks_render.cpp",
+      "construction_calls": 1
+    },
+    {
+      "path": "tests\\test_retail_armory_rocks_smoke.cpp",
+      "construction_calls": 1
+    },
+    {
+      "path": "tests\\test_retail_auxiliary_texture.cpp",
+      "construction_calls": 1
+    },
+    {
+      "path": "tests\\test_retail_light_producers_gpu.cpp",
+      "construction_calls": 1
+    },
+    {
+      "path": "tests\\test_retail_ssf_native_geometry.cpp",
+      "construction_calls": 4
+    },
+    {
+      "path": "tests\\test_retail_ssf_scene.cpp",
+      "construction_calls": 1
+    },
+    {
+      "path": "tests\\test_retail_hud_submission.cpp",
+      "direct_service_calls": true
+    },
+    {
+      "path": "tests\\test_retail_renderer_cameras.cpp",
+      "direct_service_calls": true
+    },
+    {
+      "path": "tests\\test_retail_renderer_geometry.cpp",
+      "direct_service_calls": true
+    },
+    {
+      "path": "tests\\test_retail_renderer_materials.cpp",
+      "direct_service_calls": true
+    },
+    {
+      "path": "tests\\test_retail_renderer_texture_dictionaries.cpp",
+      "direct_service_calls": true
+    },
+    {
+      "path": "tests\\test_retail_renderer_world.cpp",
+      "direct_service_calls": true
+    },
+    {
+      "path": "tests\\test_retail_scene_archive.cpp",
+      "direct_service_calls": true
+    },
+    {
+      "path": "tests\\test_retail_scene_light_owners.cpp",
+      "direct_service_calls": true
+    },
+    {
+      "path": "tests\\test_retail_ssf_scene.cpp",
+      "direct_service_calls": true
+    },
+    {
+      "path": "tests\\test_retail_renderer_texture_dictionaries.cpp",
+      "construction_calls": 2
+    },
+    {
+      "path": "tests\\test_retail_renderer_world.cpp",
+      "construction_calls": 1
+    },
+    {
+      "path": "tests\\test_retail_scene_light_owners.cpp",
+      "construction_calls": 1
+    }
+  ],
+  "narrow_core_protocol_fixtures": "retail construct_registered retained"
+}

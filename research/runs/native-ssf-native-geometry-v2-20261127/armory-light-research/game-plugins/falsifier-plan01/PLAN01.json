@@ -1,0 +1,233 @@
+{
+  "schema": "mkar.render-definitions.source-plans.v1",
+  "source_root": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "families": {
+    "definitions": {
+      "target": "test_native_retail_render_definitions.exe",
+      "fixture": "tests/test_retail_render_definitions.cpp",
+      "ready": "NATIVE_RENDER_DEFINITIONS_READY",
+      "passed": "PASS_NATIVE_RENDER_DEFINITIONS",
+      "fail_prefix": "FAIL native render definitions: ",
+      "argv": [
+        "{volume}"
+      ],
+      "positive_source": "runtime/src/native/retail_render_definitions.cpp"
+    },
+    "profiles": {
+      "target": "test_native_retail_renderer_profiles.exe",
+      "fixture": "tests/test_retail_renderer_profiles.cpp",
+      "ready": "NATIVE_RENDERER_PROFILES_READY",
+      "passed": "PASS_NATIVE_RENDERER_PROFILES",
+      "fail_prefix": "FAIL native renderer profiles: ",
+      "argv": [
+        "{volume}"
+      ],
+      "positive_source": "runtime/src/native/retail_renderer_core.cpp"
+    }
+  },
+  "plants": [
+    {
+      "name": "published_key_wrong",
+      "family": "definitions",
+      "source": "runtime/src/native/retail_render_definitions.cpp",
+      "edits": [
+        {
+          "old": "staged.push_back(input);",
+          "new": "auto published=input; if(published.key==0x10026u)published.key=0x10027u; staged.push_back(published);"
+        }
+      ],
+      "expected_assertion": "source registration order and full pending fields preserved",
+      "reason": "Source pending key copied incorrectly at publication."
+    },
+    {
+      "name": "shared_recipe_merged",
+      "family": "definitions",
+      "source": "runtime/src/native/retail_render_definitions.cpp",
+      "edits": [
+        {
+          "old": "for(const auto& row:definitions_)if(row.key==input.key)",
+          "new": "for(const auto& row:definitions_)if(row.recipe_template==input.recipe_template)"
+        }
+      ],
+      "expected_assertion": "source-ordered independent startup definition append",
+      "reason": "Source distinguishes keys1001 and1 sharing one recipe."
+    },
+    {
+      "name": "duplicate_reports_success",
+      "family": "definitions",
+      "source": "runtime/src/native/retail_render_definitions.cpp",
+      "edits": [
+        {
+          "old": "return reject(failure,RetailRenderDefinitionsError::duplicate_key,\"pending render definition key is already registered\");",
+          "new": "return true;"
+        }
+      ],
+      "expected_assertion": "duplicate key refuses without definition reset",
+      "reason": "Typed inner insertion must reject duplicate key."
+    },
+    {
+      "name": "append_commit_omitted",
+      "family": "definitions",
+      "source": "runtime/src/native/retail_render_definitions.cpp",
+      "edits": [
+        {
+          "old": "definitions_.swap(staged);",
+          "new": "(void)staged;"
+        }
+      ],
+      "expected_assertion": "every append publishes one pending definition",
+      "reason": "Successful inactive insertion must publish the copied data."
+    },
+    {
+      "name": "postallocation_phase_check_omitted",
+      "family": "definitions",
+      "source": "runtime/src/native/retail_render_definitions.cpp",
+      "edits": [
+        {
+          "old": "staged.push_back(input);\n        if(!validate(*keep,failure))return false;\n        if(!phase_open())return false;",
+          "new": "staged.push_back(input);\n        if(!validate(*keep,failure))return false;"
+        }
+      ],
+      "expected_assertion": "allocation callout closing Core phase cannot publish stale pending insertion",
+      "reason": "Core phase must be rechecked after allocator callout."
+    },
+    {
+      "name": "unbound_rights_accepted",
+      "family": "definitions",
+      "source": "runtime/src/native/retail_render_definitions.cpp",
+      "edits": [
+        {
+          "old": "return reject(failure,RetailRenderDefinitionsError::unbound_rights,\"required native Material render-rights assignment is unbound\");",
+          "new": "return true;"
+        }
+      ],
+      "expected_assertion": "each actual registered rights profile remains named unbound",
+      "reason": "Pending registration does not implement rights assignments."
+    },
+    {
+      "name": "core131_metadata_omitted",
+      "family": "definitions",
+      "source": "runtime/src/native/retail_renderer_game_definitions.cpp",
+      "edits": [
+        {
+          "old": "entries_.push_back(std::move(entry));",
+          "new": "(void)entry;"
+        }
+      ],
+      "expected_assertion": "actual131 Core metadata follows fourteen base registrations",
+      "reason": "Core-owned owner publication requires its actual source131 lifecycle entry."
+    },
+    {
+      "name": "required0409_success",
+      "family": "profiles",
+      "source": "runtime/src/native/retail_renderer_required_0409.cpp",
+      "edits": [
+        {
+          "old": "failure={RetailRendererCoreError::unbound_factory,\"0409: native pipeline allocation/context 1C4A80 is unbound\"};\n    return false;",
+          "new": "failure={};\n    return true;"
+        }
+      ],
+      "expected_assertion": "direct source-required factory refuses its actual missing effect",
+      "reason": "The first direct required row must fail before an unbound dtor could be scheduled."
+    },
+    {
+      "name": "diagnostic409_wrong_binding",
+      "family": "profiles",
+      "source": "runtime/src/native/retail_renderer_diagnostic_services.cpp",
+      "edits": [
+        {
+          "old": "{0x409,{renderer_diagnostic::construct_texture_dictionaries,renderer_diagnostic::destroy_texture_dictionaries}}",
+          "new": "{0x409,{renderer_required::construct_core_plugin_0409,renderer_required::destroy_core_plugin_0409}}"
+        }
+      ],
+      "expected_assertion": "fresh Core may explicitly choose diagnostic profile after side-effect-free required refusals",
+      "reason": "Diagnostic service profile must select the actual host factory, not the required refusal."
+    },
+    {
+      "name": "profile_mix_allowed",
+      "family": "profiles",
+      "source": "runtime/src/native/retail_renderer_core.cpp",
+      "edits": [
+        {
+          "old": "if(construction_profile_!=ConstructionProfile::unselected && construction_profile_!=profile)",
+          "new": "if(false)"
+        }
+      ],
+      "expected_assertion": "failed retail profile cannot switch to diagnostic construction",
+      "reason": "Construction profile remains sticky after a real failed retail prefix."
+    },
+    {
+      "name": "preparation_guard_late",
+      "family": "profiles",
+      "source": "runtime/src/native/retail_renderer_core.cpp",
+      "edits": [
+        {
+          "old": "sealed_=true;construction_profile_=profile;Busy guard(busy_);",
+          "new": "sealed_=true;construction_profile_=profile;"
+        },
+        {
+          "old": "try{constructed_.reserve(entry_count);}catch(const std::bad_alloc&){return fail(f,RetailRendererCoreError::allocation,\"1A3480 native construction retention\");}",
+          "new": "try{constructed_.reserve(entry_count);}catch(const std::bad_alloc&){return fail(f,RetailRendererCoreError::allocation,\"1A3480 native construction retention\");}\n Busy guard(busy_);"
+        }
+      ],
+      "expected_assertion": "construction preparation rejects nested retail registration and direct service before any callback",
+      "reason": "Preparation must close reentrant entry before reserve, not after it."
+    },
+    {
+      "name": "effective_material_dtor_omitted",
+      "family": "profiles",
+      "source": "runtime/src/native/retail_renderer_core.cpp",
+      "edits": [
+        {
+          "old": "Busy guard(busy_);while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();entry.effective_callbacks.destroy(*this);}",
+          "new": "Busy guard(busy_);while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();if(entry.definition->spec_.id!=0x40a)entry.effective_callbacks.destroy(*this);}"
+        }
+      ],
+      "expected_assertion": "all actual module counters return to zero",
+      "reason": "Dropping a completed effective destructor leaves a live diagnostic module; never invoke a panic source destructor as a plant."
+    },
+    {
+      "name": "diagnostic_slot_guard_omitted",
+      "family": "profiles",
+      "source": "runtime/src/native/retail_renderer_diagnostic_services.cpp",
+      "edits": [
+        {
+          "old": "if(diagnostic_factory_active_ || (busy_ && active_constructor_id_!=identity)) {",
+          "new": "if(diagnostic_factory_active_) {"
+        }
+      ],
+      "expected_assertion": "construction preparation rejects nested retail registration and direct service before any callback",
+      "reason": "A retained direct-service lease still must enforce its actual constructor slot."
+    },
+    {
+      "name": "game_definition_precheck_late",
+      "family": "profiles",
+      "source": "runtime/src/native/retail_renderer_diagnostic_services.cpp",
+      "edits": [
+        {
+          "old": "if (!initialized_ || game_render_definitions_) {",
+          "new": "if (!initialized_) {"
+        }
+      ],
+      "expected_assertion": "actual game definitions block diagnostic override before construction effects",
+      "reason": "Refusal must precede any diagnostic construction when real game definitions exist."
+    }
+  ],
+  "frozen_source_pins": {
+    "runtime/include/mka/retail_render_definitions.hpp": "2dba4b06336ecaf01653d2bf5de2987cce038378e4fed0f3c585a81830174fc1",
+    "runtime/include/mka/retail_renderer_core.hpp": "1e6e665484506bfb66b0b33082ea09ec4cd6d5ea638e8f204590c0fc02f1c907",
+    "runtime/src/native/retail_render_definitions.cpp": "6f66160f956acb87d8a754c2ef8a5b625115df2394b154a47f62dd93c235cea8",
+    "runtime/src/native/retail_renderer_core.cpp": "0e69278239c2a92a35a9dac0e18ceba23c6c40ec5ae00c55ab4ef704051eb473",
+    "runtime/src/native/retail_renderer_diagnostic_services.cpp": "bf61e18ac259b9c48c6fca475c4ec3f42688a52a8fd8495607a1c24388089ac4",
+    "runtime/src/native/retail_renderer_game_definitions.cpp": "8c90b05d05fa0c425b1347f9572a7b2a0e90695cf21f707b2eff1f9f00fd7e43",
+    "runtime/src/native/retail_renderer_required_0409.cpp": "6b966307ac0590ac3e26e35c3a00ecd107796ce6c9bd01a208cf09d1c559e3d1",
+    "tests/test_retail_render_definitions.cpp": "6450c2f34c91834c45b7cf97b6680fd1c7211f5c9af5463cbb441e786150be32",
+    "tests/test_retail_renderer_profiles.cpp": "b2a827594f40d1aed79df22d2bcf6f89a22ac2c970f83b46a42ffe7c0039b60a"
+  },
+  "limits": [
+    "Prepared only: no compile/link/run.",
+    "Exact assertion+READY+exit1 required; crash/timeout is failure.",
+    "Two private positives must pass before any mutation.",
+    "No header or fixture mutation; no original/oracle/game/GPU or admission claim."
+  ]
+}

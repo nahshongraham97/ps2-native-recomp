@@ -561,7 +561,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   gpu_check(lit_pixels>100,"3D triangle rendered through 180ED0 synchronized view/projection produced measurable color & depth output");
 
   // World-to-camera scene render pipeline with frustum culling and GL state restoration.
-  gpu_check(renderer_required::construct_core_plugin_0412(*x.core,x.native.f),"GPU actual0412 constructor");
+  gpu_check(renderer_diagnostic::construct_world(*x.core,x.native.f),"GPU actual0412 constructor");
   auto world_mod=x.core->world_module(x.native.f);
   RetailRendererWorldFailure rwf;
   auto world_h=world_mod?world_mod->create_world(rwf):std::optional<NativeRetailWorldHandle>{};
@@ -638,7 +638,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
 
   // Retail RenderWare geometry stream ingestion + 0408/040a material & texture binding + GL cleanup.
   gpu_check(renderer_required::construct_core_plugin_0408(*x.core,x.native.f)&&
-            renderer_required::construct_core_plugin_040a(*x.core,x.native.f),"GPU actual 0408/040a constructors");
+            renderer_diagnostic::construct_materials(*x.core,x.native.f),"GPU actual 0408/040a constructors");
   auto tex_mod=x.core->textures(x.native.f);
   auto mat_mod=x.core->materials(x.native.f);
   gpu_check(tex_mod&&mat_mod,"0408 texture and 040a material modules available");
@@ -1248,10 +1248,10 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   gpu_check(frames->destroy_leaf(*out_frame,ff)&&frames->destroy_leaf(*in_frame,ff),"destroy world scene object frames");
   gpu_check(geometry_owner.cleanup(rwf)&&geometry_owner.empty(),"persistent geometry journal releases exact lifetimes and typed dependencies");
   gpu_check(world_mod->destroy_world(*world_h,rwf),"destroy NativeRetailWorld");
-  renderer_required::destroy_core_plugin_040a(*x.core);
+  renderer_diagnostic::destroy_materials(*x.core);
   gpu_check(txd_resources.cleanup(rwf)&&txd_resources.empty(),"persistent TXD journal retires actual textures before module retirement");
   renderer_required::destroy_core_plugin_0408(*x.core);
-  renderer_required::destroy_core_plugin_0412(*x.core);
+  renderer_diagnostic::destroy_world(*x.core);
 
   destroy_camera_producer_17ebb0(*x.cameras,*frames,*x.rasters,init->primary);
   renderer_required::destroy_core_plugin_0403(*x.core);
@@ -1379,6 +1379,9 @@ namespace mka::retail::renderer_required {
  void destroy_core_plugin_##ID(NativeRetailRendererCore&)noexcept{fixture_destroy(VALUE);}
 OTHER(0409,0x409)
 OTHER(040b,0x40b)
+// Source0409/0412/040A/040B are explicit test-only suffix fixtures.
+OTHER(0412,0x412)
+OTHER(040a,0x40a)
 #undef OTHER
 // Actual0403/0404/0405/registration are linked. Unimplemented renderer math
 // must never execute in a base-camera ownership/default-value check.

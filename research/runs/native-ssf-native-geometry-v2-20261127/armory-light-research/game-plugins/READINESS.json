@@ -1,0 +1,390 @@
+{
+  "schema": "mkar.game-plugins.publication-readiness.v1",
+  "status": "ALL_MEASURED_CLOSEOUT_GATES_VERIFIED_READY_FOR_REVIEW",
+  "gates": {
+    "final_baseline": {
+      "state": "VERIFIED",
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\RESULT.json",
+      "sha256": "1076e303a2b431cda017f599a4de2a40ea6b0cc41344d48523e35b453ef8b971",
+      "schema": "mkar.native-game-plugins.after-baseline.v1",
+      "status": "PASS"
+    },
+    "component_clients": {
+      "state": "VERIFIED",
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\all-02\\RESULT.json",
+      "sha256": "46dc577ee6ade24deee578114ee09d12ad4393a1f77da622eb0eb0e92ef58691",
+      "schema": null,
+      "status": "PASS"
+    },
+    "focused_components": {
+      "state": "VERIFIED",
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\focused-01\\RESULT.json",
+      "sha256": "fbb292e6fa184f0eb4615302215ebcf3090dfc1d3dd46cf94247c72fee11da10",
+      "schema": "mkar.game-plugins.focused-four.v1",
+      "status": "PASS"
+    },
+    "source_falsification": {
+      "state": "VERIFIED",
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\falsification02\\RESULT.json",
+      "sha256": "8d7d9f6f01562805f3262dd689c30b0d6707208b3d782ffe00f5fd5963441905",
+      "schema": "mkar.render-definitions.falsification.v1",
+      "status": "PASS_RENDER_DEFINITIONS_AND_PROFILES_FALSIFICATION"
+    },
+    "source_audit": {
+      "state": "VERIFIED",
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\RESULT.json",
+      "sha256": "a19f17e4389c5b126003f36c18778aa8f768288f63247223a81bc3b69440bf97",
+      "schema": "MKA_NATIVE_CORE_SCOPED_SOURCE_OBJECT_AUDIT_V1",
+      "status": "PASS_BOUNDED_NATIVE_CORE_SOURCE_OBJECT_AUDIT"
+    },
+    "final_closeout": {
+      "state": "VERIFIED",
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\final-gates01\\RESULT.json",
+      "sha256": "ff88eba9b343bb07a5e7d921a04ba3da28d4d7084c9694121dc1e9d6f048db69",
+      "schema": null,
+      "status": "PASS_NATIVE_GAME_PLUGIN_METADATA_PREFIX_CLOSEOUT"
+    }
+  },
+  "additional_authored_files": [
+    {
+      "path": "final-gates01/acceptance-open.log",
+      "sha256": "e5c7ecbb7df9f75cf4d6cf629f36512daafc42a77bd1fab84bd6f66fec7bf457",
+      "classification": "execution_log"
+    },
+    {
+      "path": "final-gates01/cpu-raster.log",
+      "sha256": "8b3bafdd3c8bdc379ecfdd6bcf39020d80db4e53d206f99de5706b06b82affa7",
+      "classification": "execution_log"
+    },
+    {
+      "path": "final-gates01/POSTHOC_NINJA_BOOKKEEPING.json",
+      "sha256": "751c2a4edd964df4761c48f4c24690ba8307ff0809e9521d9feee066bde69238",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "final-gates01/PROTECTION.json",
+      "sha256": "3c137b725e88f75d52d3cbefea809f2bc6c57a7e07e8bdcec31f3a46cf2bd3c2",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "final-gates01/PROTOTYPE_BUILD_ALIASES.json",
+      "sha256": "d7e2a727e61c97a897113014774114ed024b42b982e52ca9bc1e06c33e187e6b",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "final-gates01/RESULT.json",
+      "sha256": "ff88eba9b343bb07a5e7d921a04ba3da28d4d7084c9694121dc1e9d6f048db69",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "final-gates01/sync.log",
+      "sha256": "0cf2a0eabb215ab426d8f85738777abb799c70c9f31b9e3f640e2725c06f7f37",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/absent_registration_accepted/RESULT.json",
+      "sha256": "0f7f2f84b899b6aa8f77479c3854b04acc35801b33852def7b4fb8a75a8714f2",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/absent_registration_accepted_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/absent_registration_accepted_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/absent_registration_accepted_run.log",
+      "sha256": "3347782aee75b17a6f8df3919fccf673472f7aef0809a623e27ac3596d74c332",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/actual_link_commands.log",
+      "sha256": "f302593752dc8c21602a41231d3666ea6bdba584efa0cef0de828848607ceb0c",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/canonical_positive.log",
+      "sha256": "07cc1806aaa2d7406598addcbb6e09755348eff9c207b9d91ece02ccdd2354e6",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/compdb.log",
+      "sha256": "a06a356857b637007972473ee2c63a3efcae447d55b93bd14c05af01a1e605b6",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/deps_1.log",
+      "sha256": "f9bda4b158aac142e7a73b635f8f6a2f62b1b903759f7b6974c1c6e0b4eecccc",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/deps_2.log",
+      "sha256": "14d3c7951fdd54672aed2eb2e9bed73fd50386a450114c9535ec0dab7c89819c",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/flag_two/RESULT.json",
+      "sha256": "cef56dd55503c199679f140645096fd1abe9a19e164b60d6ce9da506de7ea69e",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/flag_two_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/flag_two_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/flag_two_run.log",
+      "sha256": "3467a73d911bb3018238d03420cdc9c9d9da27f8703dafac59c8f61b351b01ff",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/flag_zero/RESULT.json",
+      "sha256": "4f2bd853b8ebdf8724a342f9f7242924f5648ba3c2eb48626dca708d94e6d18e",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/flag_zero_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/flag_zero_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/flag_zero_run.log",
+      "sha256": "3467a73d911bb3018238d03420cdc9c9d9da27f8703dafac59c8f61b351b01ff",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/foreign_thread_accepted/RESULT.json",
+      "sha256": "0b6320a319d9061948fdf28f2969b8ec42cf7a6aa4353fae6b3fc3b2aac7dbe4",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/foreign_thread_accepted_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/foreign_thread_accepted_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/foreign_thread_accepted_run.log",
+      "sha256": "009ed07ea588dc3078c82db9f25998a6c38750a7fb879271bbe4dd9f49cb0d24",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/linker_sdk_dry_recipe.log",
+      "sha256": "d06bfe435ec8e3d8f041c279551d82ac619fa9c48a2dc7f068d06601fd6eaf3d",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/notice_bit_test/RESULT.json",
+      "sha256": "e596925d8e4226a0ea5925cf0995d0662054314415fa10944b232763d951e97c",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/notice_bit_test_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/notice_bit_test_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/notice_bit_test_run.log",
+      "sha256": "58d49a639cefb74b011fd525e462a7f4303b223b95af9873b4fbf1fbb34109b4",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/notice_store_omitted/RESULT.json",
+      "sha256": "76069cf274f313e151ea58befb4b265519c5a7e606dfb473429751612da333c2",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/notice_store_omitted_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/notice_store_omitted_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/notice_store_omitted_run.log",
+      "sha256": "58d49a639cefb74b011fd525e462a7f4303b223b95af9873b4fbf1fbb34109b4",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/notice_wrong_or/RESULT.json",
+      "sha256": "a05ebd7c512712df012c98f0be339ef1a3ea41d2efd7824537461fdc9cca3045",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/notice_wrong_or_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/notice_wrong_or_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/notice_wrong_or_run.log",
+      "sha256": "58d49a639cefb74b011fd525e462a7f4303b223b95af9873b4fbf1fbb34109b4",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/PLAN.json",
+      "sha256": "6ddd577bce47ea64f7b7a243ddc8401fa15062401c5afce9bbd7cb9092204275",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/positive/RESULT.json",
+      "sha256": "aa1dc19fb8f4decd0a6289585b2e97f1c401063ce76fbda4f1a70da001d763c8",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/positive_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/positive_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/positive_run.log",
+      "sha256": "07cc1806aaa2d7406598addcbb6e09755348eff9c207b9d91ece02ccdd2354e6",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/registration_omitted/RESULT.json",
+      "sha256": "49a8b1dc00a16d2e5713b0e3b4be4204ebfd39d29e7483b9db733b61988f5e57",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/registration_omitted_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/registration_omitted_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/registration_omitted_run.log",
+      "sha256": "b6a558ebb9178f7bb8590c74a4981b33b8bc78181bd6b323b621009fd6238d33",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/registration_wrong_identity/RESULT.json",
+      "sha256": "3af85ab2e73ff7163a9c338f20fa60d428c2f343f4d20f24f53109437db38596",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "notifications-falsification01/registration_wrong_identity_compile.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/registration_wrong_identity_link.log",
+      "sha256": "a3680b6601c39b586ea892ad2bbaa58a7f72b62a64f73917b09aa8c5f188110e",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/registration_wrong_identity_run.log",
+      "sha256": "b6a558ebb9178f7bb8590c74a4981b33b8bc78181bd6b323b621009fd6238d33",
+      "classification": "execution_log"
+    },
+    {
+      "path": "notifications-falsification01/RESULT.json",
+      "sha256": "49cf83115bfa6ac498d1e4826e97b6bf295fc570d2901d7addcb90cdeb83e1c9",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "final_gates01.py",
+      "sha256": "312623e5daef42b5cb863214addc6ebc925e5f93d53be5a7170769753c8d6b8c",
+      "classification": "authored_controller"
+    },
+    {
+      "path": "prepare_closeout01.py",
+      "sha256": "5617fea470ded2559dda44a773e22aeb19b5a10aa1ea381386060eadd24e44d2",
+      "classification": "authored_controller"
+    },
+    {
+      "path": "publish_checkpoint01.py",
+      "sha256": "089e96415e4210550aa0a278f51e995f6e8d30805e00caacc1e98efb37dc8e71",
+      "classification": "authored_controller"
+    },
+    {
+      "path": "refresh_progress_pins01.py",
+      "sha256": "2f80494f6dd320a26f7f09e6c354f826ee2f7efb79450630c50f0be616d73ac2",
+      "classification": "authored_controller"
+    },
+    {
+      "path": "seal_source01.py",
+      "sha256": "1e8107708861a5a646a6fbc85dab24fd0ada0b2dba96e232d5ff41c7b2967b6c",
+      "classification": "authored_controller"
+    },
+    {
+      "path": "CURRENT_VERIFIED_SOURCE_MAP01.json",
+      "sha256": "f2631432d8131805a21862c7a7689a27ee983605f2d8e8572dc17da6e8684766",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "FINAL_CHECK_PROGRESS01.json",
+      "sha256": "3d5a344f0e350a779eacc0840f59cf34445c24e661a14d3db520a4db5ce7626d",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "FINAL_GATES_SCHEMA_INSPECTION03.json",
+      "sha256": "ef3430fa711c66166d4fd23941c99a567cc1196a0c17209e0e3818054fd9004d",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "FINAL_GATES_PREPARATION02.json",
+      "sha256": "1e15f985a20621d3f2dd1e732bc983b3155af92e2c103f46a9bd16e6365e4c36",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "POST_BASELINE_DELIVERY01.json",
+      "sha256": "fe90d91424f426506ffce23ec051320b57e7d9463036ba86b11ac8d5da8f1305",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "publication-stage-review01/REVIEW_RESULT01.json",
+      "sha256": "70a532db6499488f60fba4b4c2e76cf458c5c3303e9693c9d4d1ea5f46b8b914",
+      "classification": "derived_metadata"
+    },
+    {
+      "path": "verify_published01.py",
+      "sha256": "c350632ba859822a091953bdfcef6977602ef3666230a0ef2dadee83debcecef",
+      "classification": "authored_controller"
+    }
+  ],
+  "limits": [
+    "All six actual gate pins are complete; source activation and whole-game acceptance remain OPEN.",
+    "Stage01 independently reviewed; final packaging additionally includes that review and the authored post-publication verifier. Compiled native inputs are unchanged.",
+    "No original payloads/model/configuration/compiler/build bulk is published."
+  ]
+}

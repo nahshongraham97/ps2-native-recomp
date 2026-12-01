@@ -1,0 +1,69 @@
+         U _Unwind_Resume
+         U mka::video::NativeMovieGpuRetirementOwner::register_task(std::__1::shared_ptr<mka::video::NativeMovieGpuRetirementTask>, mka::video::MovieGpuError&)
+         U mka::video::MovieGpuRetirementRegistration::retire()
+         U mka::video::MovieGpuRetirementRegistration::MovieGpuRetirementRegistration(std::__1::shared_ptr<mka::video::MovieGpuRetirementReceipt>)
+         U mka::video::MovieGpuRetirementRegistration::~MovieGpuRetirementRegistration()
+         U mka::video::MovieGpuRetirementRegistration::operator=(mka::video::MovieGpuRetirementRegistration&&)
+         U mka::memory::NativeAllocation::NativeAllocation(mka::memory::NativeAllocation&&)
+         U mka::memory::NativeAllocation::~NativeAllocation()
+         U mka::memory::NativeAllocation::operator=(mka::memory::NativeAllocation&&)
+         U mka::retail::NativeRetailRendererCore::for_session(std::__1::shared_ptr<mka::retail::NativeRetailGameSession>, std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService>, mka::content::NativeContentVolume const&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::NativeRetailRendererCore::DiagnosticServiceLease::~DiagnosticServiceLease()
+         U mka::retail::NativeRetailRendererCore::begin_diagnostic_service(unsigned int, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::NativeRetailRendererFrames::set_root_modelling_batch(std::__1::span<mka::retail::RetailRendererFrameUpdate const, 18446744073709551615ull>, mka::retail::RetailRendererFrameFailure&)
+         U mka::retail::NativeRetailRendererRasters::lock_pixels(mka::retail::NativeRetailRasterHandle const&, mka::retail::RetailRendererRasterFailure&)
+         U mka::retail::NativeRetailRendererRasters::unlock_pixels(mka::retail::NativeRetailRasterHandle const&, mka::retail::RetailRendererRasterFailure&)
+         U mka::retail::NativeRetailRendererAllocatorService::allocate(unsigned long long, mka::retail::RetailRendererAllocatorFailure&)
+         U mka::memory::NativeAllocation::data() const
+         U mka::retail::NativeRetailGameSession::validate_current_thread(mka::retail::RetailGameSessionFailure&) const
+         U mka::retail::NativeRetailRendererCore::access(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererCore::frames(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererCore::rasters(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererCore::textures(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererCore::materials(mka::retail::RetailRendererCoreFailure&) const
+         U mka::retail::NativeRetailRendererRasters::observe(mka::retail::NativeRetailRasterHandle const&, mka::retail::RetailRendererRasterFailure&) const
+         U mka::retail::NativeRetailRendererTextures::raster(mka::retail::NativeRetailTextureHandle, mka::retail::RetailRendererTextureFailure&) const
+         U mka::retail::NativeRetailRendererTextures::observe(mka::retail::NativeRetailTextureHandle, mka::retail::RetailRendererTextureFailure&) const
+         U mka::retail::NativeRetailSceneLightOwners::same_world(mka::retail::NativeRetailWorld const*) const
+         U mka::retail::NativeRetailSceneLightOwners::closed() const
+         U std::__1::__shared_weak_count::__get_deleter(std::type_info const&) const
+         U std::logic_error::logic_error(char const*)
+         U std::length_error::~length_error()
+         U std::bad_array_new_length::bad_array_new_length()
+         U std::bad_array_new_length::~bad_array_new_length()
+         U std::__1::bad_weak_ptr::~bad_weak_ptr()
+         U std::__1::system_category()
+         U std::__1::__shared_weak_count::__release_weak()
+         U std::__1::__shared_weak_count::lock()
+         U std::__1::__shared_weak_count::~__shared_weak_count()
+         U std::__1::__libcpp_thread_id_equal(long, long)
+         U std::__1::__libcpp_thread_get_current_id()
+         U std::terminate()
+         U vtable for __cxxabiv1::__class_type_info
+         U vtable for __cxxabiv1::__si_class_type_info
+         U vtable for __cxxabiv1::__vmi_class_type_info
+         U vtable for std::__1::bad_weak_ptr
+         U vtable for std::length_error
+         U operator delete(void*)
+         U operator new(unsigned long long)
+         U __cxa_allocate_exception
+         U __cxa_begin_catch
+         U __cxa_end_catch
+         U __cxa_free_exception
+         U __cxa_pure_virtual
+         U __cxa_rethrow
+         U __cxa_throw
+         U __gxx_personality_seh0
+         U __imp_glBindTexture
+         U __imp_glDeleteTextures
+         U __imp_glFinish
+         U __imp_glGenTextures
+         U __imp_glGetError
+         U __imp_glGetIntegerv
+         U __imp_glIsTexture
+         U __imp_glTexImage2D
+         U __imp_glTexParameteri
+         U memcmp
+         U memcpy
+         U memmove
+         U strcmp

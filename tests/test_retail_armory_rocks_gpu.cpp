@@ -50,7 +50,7 @@ struct Fixture {
   RetailRendererAllocatorFailure af;auto allocator=NativeRetailRendererAllocatorService::create(*startup.memory_owners,af);
   core=NativeRetailRendererCore::for_session(startup.game_session,allocator,startup.content,cf);
   check(bool(core),"effects actual native renderer Core");auto initialized=core->initialize_core(cf);
-  check(initialized&&*initialized&&core->construct_registered(cf),"effects actual renderer modules");
+  check(initialized&&*initialized&&core->construct_diagnostic_services(cf),"effects actual renderer modules");
   RetailGameSessionFailure gf;RetailCameraWorldFailure wf;auto camera=startup.game_session->render_cameras(gf);
   check(camera&&camera->store_initial_count_from_127260(wf),"effects actual persistent camera count");
  }

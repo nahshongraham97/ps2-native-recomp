@@ -1,0 +1,37 @@
+{
+  "status": "PASS_EXPLICIT_EXTERNAL_BUILD_ALIASES",
+  "verification": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\prototype-refresh-02\\VERIFICATION.json",
+    "bytes": 133357,
+    "sha256": "ef3dbca918d2480caa0d73233283ddc482c5b3db3295d4d18c74419d385ded79"
+  },
+  "authoring_controller": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\refresh_prototypes02.py",
+    "bytes": 5733,
+    "sha256": "c4f1406e16ebd29bba7d5d9a2abfad03f5a24cb22f3f508856bc2bd72503d812"
+  },
+  "proof": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\native-overlay-initializers\\transform_proof.json",
+    "bytes": 9685,
+    "sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283"
+  },
+  "aliases": [
+    {
+      "alias": "b/native-overlay-initializers/native_overlay_initializers.hpp",
+      "actual": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.hpp",
+        "bytes": 271,
+        "sha256": "1c13cd65775959152e625e6c06b0a70004df1d508ac08c0b239306c5b92ffec0"
+      }
+    },
+    {
+      "alias": "b/native-overlay-initializers/native_overlay_initializers.cpp",
+      "actual": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\native-overlay-initializers\\native_overlay_initializers.cpp",
+        "bytes": 482,
+        "sha256": "f110e08d59d2114cad73c38dcca5bbe8c3cd06162a5f38b8dd9dc79d6858105f"
+      }
+    }
+  ],
+  "source_checkout_b_not_used": true
+}

@@ -1,0 +1,28 @@
+{
+  "name": "test_native_retail_renderer_cameras",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_renderer_cameras.exe",
+    ".",
+    "research/runs/native-xbox-renderer-0405-20261122/depth-expected.tsv"
+  ],
+  "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "status": "PASS",
+  "seconds": 0.2629451999964658,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_renderer_cameras.exe",
+    "bytes": 4519424,
+    "sha256": "700f39fb99beaff7cf1f751c0e68ec68931d472ce185251969b93e2eb5e8f081"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_native_retail_renderer_cameras.stdout.log",
+    "bytes": 1068,
+    "sha256": "8576fe39fd76cb406020bb2db81cdb8bd1f75e5a0e484ef7c9f15b1cd6e7646b"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_native_retail_renderer_cameras.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

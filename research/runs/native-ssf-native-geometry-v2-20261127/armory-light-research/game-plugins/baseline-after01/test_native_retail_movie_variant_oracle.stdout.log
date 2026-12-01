@@ -1,0 +1,8 @@
+=== Test Native Retail Movie Variant Oracle (Differential Injected Oracle) ===
+Producer: xemu 0.8.139 GDB RSP guest execution on Xbox default.xbe (0x0025d5b0 __cdecl)
+Vector artifact: xemu_injected_movie_vectors.json
+Vector SHA-256: d8906818f90a6f3eba3fbf15c97f65f8b7ffa9d2ea0d6a44df0da91406e57d3f
+Total test vectors: 72
+
+Results: 72/72 vectors matched bit-exact with xemu guest execution.
+PASS: test_native_retail_movie_variant_oracle completed successfully.

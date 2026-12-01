@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_renderer_core.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+  ],
+  "exit_code": 0,
+  "seconds": 0.11645449999195989,
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\focused-01\\test_native_retail_renderer_core.stdout.log",
+    "bytes": 121,
+    "sha256": "edc97911260b9ec5a65c07bee14f3f9055bb26c71cd47d7c84beb54b602bc96e"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\focused-01\\test_native_retail_renderer_core.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "target": "test_native_retail_renderer_core",
+  "status": "PASS",
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_renderer_core.exe",
+    "bytes": 3435008,
+    "sha256": "c642a302629cc785d053cfdaa0bd16bf40d2cd96d41f94d576e5fcd9682daafa"
+  },
+  "ready_marker": null,
+  "pass_marker": "PASS_NATIVE_RENDERER_REGISTRY_ERROR_DOMAIN_SOURCE",
+  "actual_summary": [
+    "PASS_NATIVE_RENDERER_REGISTRY_ERROR_DOMAIN_SOURCE; otherfactories/1B72B0/126420 are explicit fixtures;no platform start"
+  ]
+}

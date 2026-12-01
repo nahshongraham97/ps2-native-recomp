@@ -1,0 +1,79 @@
+{
+  "schema": "mkar.game-plugins.post-baseline-delivery.v1",
+  "status": "PASS",
+  "auxiliary_result": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\RESULT.json",
+    "sha256": "9dbdef80ebeb4af17452e82ad0bc89749028ede707f271b8c38ec77335c6396c",
+    "bytes": 1791
+  },
+  "focused_build": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\FOCUSED_BUILD_RECEIPT.json",
+    "sha256": "0f23db5de4ad4cc7e6906735d9fc649af817e17970f9ddf4f58127cf4629f620",
+    "bytes": 937830
+  },
+  "private_driver_result": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\plants\\RESULT.json",
+    "sha256": "6b70a085d0e36eb51596a8d4e713f93f1f1d7a8b8d73d7353ddc2134efc64ced",
+    "bytes": 12995571
+  },
+  "independent_recheck": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\INDEPENDENT_RECHECK.json",
+    "sha256": "3e0756f9c58b8dd928ca4d7c77fd49d31f2f02ebaa87b94e131c01dc38de2456",
+    "bytes": 433
+  },
+  "focused_positive_count": 1,
+  "private_positive_count": 1,
+  "source_plant_count": 20,
+  "locked_paths": 5065,
+  "locked_changes": [],
+  "source_changes": [],
+  "prototype_receipt": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\prototype-refresh-02\\VERIFICATION.json",
+    "sha256": "ef3dbca918d2480caa0d73233283ddc482c5b3db3295d4d18c74419d385ded79",
+    "bytes": 133357
+  },
+  "prototype_count": 2,
+  "inventory_before": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\ledger-measurement-before-02\\aot_coverage_inventory.json",
+    "sha256": "76db41a60f29241a4cbcb9916676ffb26cf6a56d04b4a01036aa823fcfe3007c",
+    "bytes": 690495
+  },
+  "parent_inventory": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\aot_coverage_inventory.json",
+    "sha256": "fca2bb98e1d0389a977ae9e56faff9579bef1cf63d6e5cac6f902d541ab829f0",
+    "bytes": 690483
+  },
+  "fork_inventory": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\aot_coverage_inventory.json",
+    "sha256": "fca2bb98e1d0389a977ae9e56faff9579bef1cf63d6e5cac6f902d541ab829f0",
+    "bytes": 690483
+  },
+  "ledger_change": "Only memory_abi_transform.measurement changed; every other parsed field and function/count unchanged.",
+  "controllers": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\run_auxiliary_falsification01.py",
+      "sha256": "61f94ff2c7450e96ff75c8db76f31e2d820086b6bc184864ba525d70313c4320",
+      "bytes": 13448
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\independent_falsification_recheck01.py",
+      "sha256": "02340ead7acd7613234fb94a0e0d533b761486657574571d7ec18e77ecfe9777",
+      "bytes": 1581
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\refresh_prototypes02.py",
+      "sha256": "c4f1406e16ebd29bba7d5d9a2abfad03f5a24cb22f3f508856bc2bd72503d812",
+      "bytes": 5733
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\update_prototype_measurement02.py",
+      "sha256": "a1abc04670f92ad9de687af5cd60e036c3d34c26911e7f6648fbf1922a10b761",
+      "bytes": 1223
+    }
+  ],
+  "active_processes": 0,
+  "game_runs": 0,
+  "live_oracle_runs": 0,
+  "native_credit_added": 0,
+  "scope": "Focused20 auxiliary ownership plants plus existing2 prototype regression. No new game/GPU/physical EE equivalence or whole-game acceptance."
+}

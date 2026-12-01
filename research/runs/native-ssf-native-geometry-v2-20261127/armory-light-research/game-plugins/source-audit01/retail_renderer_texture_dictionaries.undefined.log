@@ -1,0 +1,37 @@
+         U _Unwind_Resume
+         U mka::memory::NativeAllocation::NativeAllocation(mka::memory::NativeAllocation&&)
+         U mka::memory::NativeAllocation::~NativeAllocation()
+         U mka::memory::NativeAllocation::operator=(mka::memory::NativeAllocation&&)
+         U mka::retail::NativeRetailRendererCore::DiagnosticServiceLease::~DiagnosticServiceLease()
+         U mka::retail::NativeRetailRendererCore::begin_diagnostic_service(unsigned int, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::NativeRetailRendererAllocatorService::allocate(unsigned long long, mka::retail::RetailRendererAllocatorFailure&)
+         U mka::memory::NativeAllocation::data() const
+         U mka::retail::NativeRetailRendererCore::access(mka::retail::RetailRendererCoreFailure&) const
+         U std::logic_error::logic_error(char const*)
+         U std::length_error::~length_error()
+         U std::bad_array_new_length::bad_array_new_length()
+         U std::bad_array_new_length::~bad_array_new_length()
+         U std::__1::bad_weak_ptr::~bad_weak_ptr()
+         U std::__1::system_category()
+         U std::__1::__shared_weak_count::__release_weak()
+         U std::__1::__shared_weak_count::lock()
+         U std::__1::__shared_weak_count::~__shared_weak_count()
+         U std::__1::__libcpp_thread_id_equal(long, long)
+         U std::__1::__libcpp_thread_get_current_id()
+         U std::terminate()
+         U vtable for __cxxabiv1::__class_type_info
+         U vtable for __cxxabiv1::__si_class_type_info
+         U vtable for __cxxabiv1::__vmi_class_type_info
+         U vtable for std::__1::bad_weak_ptr
+         U vtable for std::length_error
+         U operator delete(void*)
+         U operator new(unsigned long long)
+         U __cxa_allocate_exception
+         U __cxa_begin_catch
+         U __cxa_end_catch
+         U __cxa_free_exception
+         U __cxa_throw
+         U __gxx_personality_seh0
+         U memcpy
+         U memmove
+         U strcmp

@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_renderer_profiles.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+  ],
+  "exit_code": 0,
+  "seconds": 0.11350310000125319,
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\focused-01\\test_native_retail_renderer_profiles.stdout.log",
+    "bytes": 177,
+    "sha256": "49ac30a05959e1a410c6226a1fe623e8a4fe05f8677cadfba062958b303bb6bc"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\focused-01\\test_native_retail_renderer_profiles.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "target": "test_native_retail_renderer_profiles",
+  "status": "PASS",
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_renderer_profiles.exe",
+    "bytes": 3022848,
+    "sha256": "cfd4ea6b2251f2c80ae91068b0b0371fb627338daa565dcf79fbfc2e12867584"
+  },
+  "ready_marker": "NATIVE_RENDERER_PROFILES_READY",
+  "pass_marker": "PASS_NATIVE_RENDERER_PROFILES",
+  "actual_summary": [
+    "PASS_NATIVE_RENDERER_PROFILES 357 checks; actual default0409 refusal and effective diagnostic lifetimes; no factory fixtures/GPU/gameplay claim"
+  ]
+}

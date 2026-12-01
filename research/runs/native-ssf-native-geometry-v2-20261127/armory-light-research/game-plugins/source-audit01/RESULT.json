@@ -1,0 +1,583 @@
+{
+  "schema": "MKA_NATIVE_CORE_SCOPED_SOURCE_OBJECT_AUDIT_V1",
+  "status": "PASS_BOUNDED_NATIVE_CORE_SOURCE_OBJECT_AUDIT",
+  "source_files": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_render_definitions.hpp",
+      "bytes": 5351,
+      "sha256": "2dba4b06336ecaf01653d2bf5de2987cce038378e4fed0f3c585a81830174fc1"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_core.hpp",
+      "bytes": 24136,
+      "sha256": "1e6e665484506bfb66b0b33082ea09ec4cd6d5ea638e8f204590c0fc02f1c907"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_bootstrap_required.hpp",
+      "bytes": 2603,
+      "sha256": "ae55c7995537f20a7cd428e40dcba0d6116826e0c7e82513180444ac2b4547ee"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_render_definitions.cpp",
+      "bytes": 9286,
+      "sha256": "6f66160f956acb87d8a754c2ef8a5b625115df2394b154a47f62dd93c235cea8"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_game_definitions.cpp",
+      "bytes": 5486,
+      "sha256": "8c90b05d05fa0c425b1347f9572a7b2a0e90695cf21f707b2eff1f9f00fd7e43"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_diagnostic_services.cpp",
+      "bytes": 2688,
+      "sha256": "bf61e18ac259b9c48c6fca475c4ec3f42688a52a8fd8495607a1c24388089ac4"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_required_0409.cpp",
+      "bytes": 774,
+      "sha256": "6b966307ac0590ac3e26e35c3a00ecd107796ce6c9bd01a208cf09d1c559e3d1"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_required_040a.cpp",
+      "bytes": 770,
+      "sha256": "d044f286d9315f3a8410210efd7e68ba33d524f4445d9d12c531965c458f3811"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_required_040b.cpp",
+      "bytes": 770,
+      "sha256": "c971f3cbbac2077dcc3879c401e0d761c17be10a7d963d55c5608ebc604d51a5"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_required_0412.cpp",
+      "bytes": 757,
+      "sha256": "2bd716383bf92fe4407a4b025ea30a642f5d1c055584bc5b8b01a052dee20aad"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_game_plugins_required.cpp",
+      "bytes": 2863,
+      "sha256": "ee0c2b38a3333e5117c414394b8e7114cfde52b83fdba1abeb8cf4cae3197b6f"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_world_plugins_required.cpp",
+      "bytes": 676,
+      "sha256": "4f32f9234b9f2444628f5c7d7448177e96b5593f7168236f71516b94c4b20cff"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_first_scene_continuations.cpp",
+      "bytes": 21568,
+      "sha256": "9e06754e16bd0c6fd832a2aaf32ac5b2e8207efbf0b892547417f0b7817f1e1c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+      "bytes": 19204,
+      "sha256": "0e69278239c2a92a35a9dac0e18ceba23c6c40ec5ae00c55ab4ef704051eb473"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_geometry.cpp",
+      "bytes": 10076,
+      "sha256": "743596c6dfe636e2d39d316809a9817fb9753d4f8aa97ffff95a6bafd974a0cd"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_materials.cpp",
+      "bytes": 11188,
+      "sha256": "840cc71a93599af68a1c0e11eded0ec0cc43a0c0a3b19ec9abc17acb7c2763fb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_texture_dictionaries.cpp",
+      "bytes": 9908,
+      "sha256": "a1430d9d9267bb8fdf5b851ae860aa44fafef277664b74d14c6486c04d977538"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "bytes": 58020,
+      "sha256": "b580afb54d1c33417d8d76298e2ae6c8f8e604391e3e4c6a76653bacc5ff09ab"
+    }
+  ],
+  "source_forbidden_patterns": {
+    "guest_register_array": "\\bc\\s*\\.\\s*r\\s*\\[",
+    "guest_ram": "\\bg_ram\\b",
+    "guest_gp": "\\$gp",
+    "reinterpret_cast": "\\breinterpret_cast\\b",
+    "guest_interpreter": "\\b(?:EeInterpreter|VuInterpreter|IopInterpreter)\\b",
+    "guest_namespace_or_header": "\\bps2\\s*::|[<\\\"]ps2/",
+    "guest_device_or_memory_model": "\\b(?:GSState|DMAC|EEContext|GuestMemory|EEInterpreter|VUInterpreter)\\b"
+  },
+  "source_matches": [],
+  "object_symbol_matches": [],
+  "objects": [
+    {
+      "source": "runtime/src/native/retail_render_definitions.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_render_definitions.cpp.obj",
+        "bytes": 24329,
+        "sha256": "2fd7c4393a00f384da3a0c2c25d3c80f8678050dd09cdac8eb858adb1fef12db"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_render_definitions.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_render_definitions.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_render_definitions.undefined.log",
+          "bytes": 1308,
+          "sha256": "70961701e377d77319e2b544d20b437dbfabe835bac4eb59ca7ae7feeec9bc5b"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_render_definitions.defined.log",
+          "bytes": 6213,
+          "sha256": "099bbc459da9d99f597d966adf2c705665a18b790e4204127c70ac1146342394"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_render_definitions.format.log",
+          "bytes": 469,
+          "sha256": "1583ff6aeab46733dfce351552ae8cbbb995b31c896beae39fc234aeffee8673"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_game_definitions.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_game_definitions.cpp.obj",
+        "bytes": 23505,
+        "sha256": "39b5993459261a14dd87c7043a83e9809002638d8f339de7e90eab86aac5258d"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_game_definitions.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_game_definitions.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_game_definitions.undefined.log",
+          "bytes": 1859,
+          "sha256": "eff5ce39c2120e03fc081c57e46d4951b800c9d824b463aad7ed511c87e03480"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_game_definitions.defined.log",
+          "bytes": 6917,
+          "sha256": "1e4a320c65b454654713b0ab940414c3345e4d501f2ad7c31f51b8fef7c629c7"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_game_definitions.format.log",
+          "bytes": 476,
+          "sha256": "a1bc724ad3c36e3fae52342a74a399f617962912a0fc42285a093dbc4d2d4915"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_diagnostic_services.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_diagnostic_services.cpp.obj",
+        "bytes": 5355,
+        "sha256": "1bc8caa01ecbffa3cc0225954f5508e2f5315bd0492fb87b345e348fc248b08e"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_diagnostic_services.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_diagnostic_services.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_diagnostic_services.undefined.log",
+          "bytes": 1541,
+          "sha256": "485350664c92fc76366700c626be3db0cd88750cfcea930ab39b912b06f792f2"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_diagnostic_services.defined.log",
+          "bytes": 895,
+          "sha256": "9522d6591c0066ccbf35baf67de8d2b97a88dbd36fd5bb220a36196b323e674c"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_diagnostic_services.format.log",
+          "bytes": 477,
+          "sha256": "1218da53b8a1fe736108169eebed7193df121156908aae076236b74bf04dc771"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_required_0409.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_required_0409.cpp.obj",
+        "bytes": 2526,
+        "sha256": "9557f8938cb1179d05464d9f5d62060e0128a6ac92f1fb2c72ca3611b7857905"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_required_0409.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_required_0409.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_0409.undefined.log",
+          "bytes": 285,
+          "sha256": "06a3253cdd82621189000ea7bb72adb9a8daff5f50e99b634bd8a25bf2847341"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_0409.defined.log",
+          "bytes": 342,
+          "sha256": "fc6fc10a9671d1e6b4119b6f54157999f48e16f8bb80cd28c00556f75ff43416"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_0409.format.log",
+          "bytes": 470,
+          "sha256": "7b68c03031c13938141b2ab39552a76edb5ef366a1b1edbdec214e58cdb8571a"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_required_040a.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_required_040a.cpp.obj",
+        "bytes": 2522,
+        "sha256": "aa23baa797134a45975e3713aa37c382fc897d463e0f4a6c4a4415df64b133e0"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_required_040a.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_required_040a.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_040a.undefined.log",
+          "bytes": 285,
+          "sha256": "06a3253cdd82621189000ea7bb72adb9a8daff5f50e99b634bd8a25bf2847341"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_040a.defined.log",
+          "bytes": 342,
+          "sha256": "4d6bdb85d9c5f2c8a58e3ab8a1e6056e2367aa08261155141258a40a861eefdf"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_040a.format.log",
+          "bytes": 470,
+          "sha256": "a294628b4ecb282ad0760677d763bde2e74716fbf88e518a8074ce5a10e29eb2"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_required_040b.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_required_040b.cpp.obj",
+        "bytes": 2522,
+        "sha256": "7390f072b8ff5f1e003671c1c5e7f1205cf24319c0ca1deff81ab8a37d95f7b8"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_required_040b.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_required_040b.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_040b.undefined.log",
+          "bytes": 285,
+          "sha256": "06a3253cdd82621189000ea7bb72adb9a8daff5f50e99b634bd8a25bf2847341"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_040b.defined.log",
+          "bytes": 342,
+          "sha256": "c33dc45cc49e78279c5158fc6e81aa4df384cf8a872a2450f3dbdbc6e8db326a"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_040b.format.log",
+          "bytes": 470,
+          "sha256": "5c98c64f757e069455d206d7ff78290944895ac20da45d39680643fb5498bacd"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_required_0412.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_required_0412.cpp.obj",
+        "bytes": 2509,
+        "sha256": "3a8a986175a17c804d484d02f6201442541be2eb27a9152f933b35668e773d86"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_required_0412.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_required_0412.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_0412.undefined.log",
+          "bytes": 285,
+          "sha256": "06a3253cdd82621189000ea7bb72adb9a8daff5f50e99b634bd8a25bf2847341"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_0412.defined.log",
+          "bytes": 342,
+          "sha256": "62c5ebde4a152ebae3efa69df197459d3c2639a689ba6a39a3a179ddf04f4821"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_required_0412.format.log",
+          "bytes": 470,
+          "sha256": "558fbf264a408393ba393333f2da7ec0edc90b67eb561a4e525efa677e77a3f8"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_first_scene_game_plugins_required.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_first_scene_game_plugins_required.cpp.obj",
+        "bytes": 63995,
+        "sha256": "8865776cf134a87b5bf6958c2ccb571a3b45330ede8acd09a5b301be60e0e579"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_first_scene_game_plugins_required.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_first_scene_game_plugins_required.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_first_scene_game_plugins_required.undefined.log",
+          "bytes": 904,
+          "sha256": "56ef45e4213565d8855be5814bfe22b9384f507dbf575d4e1208a19295ff4443"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_first_scene_game_plugins_required.defined.log",
+          "bytes": 709,
+          "sha256": "f507e88b06d8112389a4d1433b7a1e0bb7bba1dd54880f1260cc8130f141b8e8"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_first_scene_game_plugins_required.format.log",
+          "bytes": 483,
+          "sha256": "bbcee0e38524b847d797c85cd57cf72e5823655c7800682080fc8c613907170b"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_first_scene_world_plugins_required.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_first_scene_world_plugins_required.cpp.obj",
+        "bytes": 13098,
+        "sha256": "64f88704cf73b57158bdf6cc887059b2ff120a7d0ebcbafff13314df44d835fb"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_first_scene_world_plugins_required.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_first_scene_world_plugins_required.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_first_scene_world_plugins_required.undefined.log",
+          "bytes": 167,
+          "sha256": "50f63664ca439119e791fd290e500dd99f9ff222412faa0824fe15fa4e43c648"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_first_scene_world_plugins_required.defined.log",
+          "bytes": 229,
+          "sha256": "fd8d7fdc12394c7a01a619cf8dc60a872e96f9ff39dd199e4fa4fd95bbc9bac7"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_first_scene_world_plugins_required.format.log",
+          "bytes": 482,
+          "sha256": "8674500a4b4f99c50cf05d97caf910bbafa05a3cec2cef699e369410e4138dca"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_first_scene_continuations.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_first_scene_continuations.cpp.obj",
+        "bytes": 333553,
+        "sha256": "d5171565d3c2e73bbb00f4021af1a20c0e36ec0b38af94b5ae3c3085ef758125"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_first_scene_continuations.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_first_scene_continuations.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_first_scene_continuations.undefined.log",
+          "bytes": 8838,
+          "sha256": "7f1a523abfdb955fa3dae14ebfa2e9f91f7a5fe3230ac0df57fb030560b6bd24"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_first_scene_continuations.defined.log",
+          "bytes": 21499,
+          "sha256": "46448dad16193b10a2ea51523b80e010e3826e4cd05e84cef6f4eb10ef71c7c8"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_first_scene_continuations.format.log",
+          "bytes": 479,
+          "sha256": "b7e022ad356c7adfe7ff60f44a371a08773115664371f6f66bea568d59b66f49"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_core.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_core.cpp.obj",
+        "bytes": 90111,
+        "sha256": "154f5c4824ddf1216e66da0bfdeb4a4a4ee21be70fbaf04c7648e377340cd301"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_core.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_core.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_core.undefined.log",
+          "bytes": 5212,
+          "sha256": "dd3cc03ac2262fc94d51598504deed5c46d4ead3f1f9e09a666c535a6e34cae9"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_core.defined.log",
+          "bytes": 65920,
+          "sha256": "2d1d1c6308b42dbac42a8c1971543ea50715fd0ed6e61da20a373b244eaf60ea"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_core.format.log",
+          "bytes": 465,
+          "sha256": "cbcb8ec4dc7c122fa5026ea0b6cad7a0d84e0d833e7b125c174885151035df86"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_geometry.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_geometry.cpp.obj",
+        "bytes": 42213,
+        "sha256": "ebe4afe1928015c8fab5d701bb3bec743c720cd2db3fc230bcd0c5c5b6438e34"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_geometry.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_geometry.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_geometry.undefined.log",
+          "bytes": 2079,
+          "sha256": "8f13e7312cc751ca0b5bff71a5c891d0edaf5e5c3787dde7d762a1deee2eb950"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_geometry.defined.log",
+          "bytes": 32545,
+          "sha256": "194ef7c0ebb5017b85801717e374826701277492ff50ad2dafa0a4875e721b94"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_geometry.format.log",
+          "bytes": 469,
+          "sha256": "a8ef93174789a094d642805f4e761c51b7439c424010db3c6761cf1e4f47684f"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_materials.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_materials.cpp.obj",
+        "bytes": 38143,
+        "sha256": "51b5823b7758442a417bb547b361e6cef584c609cfb0c865708f95a689d3871b"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_materials.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_materials.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_materials.undefined.log",
+          "bytes": 2035,
+          "sha256": "0a44b977e516644db08fa70db166bec1617b4738639bdb65aeb49a5edf2f7f1b"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_materials.defined.log",
+          "bytes": 17832,
+          "sha256": "79a60ca4eb14fdb4513f9f41d4897b5263ee8a557cbc59017a345c76f7b2e456"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_materials.format.log",
+          "bytes": 470,
+          "sha256": "4fd8538407213b720833b9b4aede6f2fc315e5302546b9470e5bdc36e3bc5a13"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_texture_dictionaries.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_texture_dictionaries.cpp.obj",
+        "bytes": 38792,
+        "sha256": "52fe4ce50eccd7a457c237aab7b38431a9475734a681eb4580513d50d66588d1"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_texture_dictionaries.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_texture_dictionaries.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_texture_dictionaries.undefined.log",
+          "bytes": 1979,
+          "sha256": "c69c9b4c6c606d050d7236b8eaa434e067bee73aa57e238b9e323b10494a6f1d"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_texture_dictionaries.defined.log",
+          "bytes": 19281,
+          "sha256": "b7e0baa5f2db4bd01148f7578853f38ad3ff9faf5f0d7604497a8bd2c107c3dc"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_texture_dictionaries.format.log",
+          "bytes": 481,
+          "sha256": "27aa0e704b49f820136d81cda39ce060fad1b75f6b5400a4964162b5ed06932c"
+        }
+      }
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_world.cpp",
+      "object": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_world.cpp.obj",
+        "bytes": 156707,
+        "sha256": "ef504db2639eb7ef937be8b3bdb737677b27246198fc756f9b8678723ee74bc6"
+      },
+      "ninja_edge": "build CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_world.cpp.obj: CXX_COMPILER__mka_native_retail_startup_unscanned_Release C$:/Users/nahsh/mk$ port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_world.cpp || cmake_object_order_depends_target_mka_native_retail_startup",
+      "logs": {
+        "undefined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_world.undefined.log",
+          "bytes": 4954,
+          "sha256": "93e541528e330d26355e870f810cd14dd26defa2de7fdd25cf945ea3a8688b65"
+        },
+        "defined": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_world.defined.log",
+          "bytes": 43811,
+          "sha256": "c8dbbe4e5f218aa16610cd9b8d28441f6b4088ffbc430d9431c08de4623c189a"
+        },
+        "format": {
+          "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\retail_renderer_world.format.log",
+          "bytes": 468,
+          "sha256": "79a84c1a8a150d0fb469fc5535c5af98d48da9a9523465ac7301bbc33d680e0a"
+        }
+      }
+    }
+  ],
+  "tool_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "bytes": 13824,
+      "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-nm.exe",
+      "bytes": 128000,
+      "sha256": "782b029b55d009059826b9b762926b640daade08bad4c1085bd815c927736b10"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-readobj.exe",
+      "bytes": 1651712,
+      "sha256": "949f3173f7ead228442c64d34962a2ad9738089d244458b3be809417ad6dedfb"
+    }
+  ],
+  "ninja_pin": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\build.ninja",
+    "bytes": 2718881,
+    "sha256": "0c00eaa39b28ca94a0d0d057b10069774711de6db5ffbbe02591eb54f0f6ed98"
+  },
+  "cache_pin": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeCache.txt",
+    "bytes": 20684,
+    "sha256": "ccfcd5e679a5de711c319321c2c5bb0443c2429318356b2627f50b02b10bd36d"
+  },
+  "metadata_authority": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\PIPELINE_REGISTRATION_SOURCE_CONTRACT01.json",
+      "bytes": 14799,
+      "sha256": "c07ba914449da1d9bf63841dbd96fa02e26eb7a43ec68976419f3bc55276948b"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\WORD_JOIN01.json",
+      "bytes": 61358,
+      "sha256": "80b6d5262bc4eff490a4bb28882dd1f20ff12c39c4280d33f2d3965c4c68f394"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\core-binding-review01\\CORE_CALLBACK_BINDING_REVIEW01.json",
+      "bytes": 11645,
+      "sha256": "bce8ff4daa3622bf0f7f77406915d66f4d7c98818e9c65cf05242d0c182ca01d"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\core-integration-review01\\CORE_INTEGRATION_POSTFIX_ADDENDUM03.json",
+      "bytes": 9406,
+      "sha256": "155af415faaaebc4544ea5f62f603f148d25c3c8fb2cba8dcb7fea12af1941ab"
+    }
+  ],
+  "typed_flow": [
+    "126420 validates actual Main lifetime, Session and Core; registers an actual pending definition owner and five typed rows in original insertion order, then reaches named required1CDBE0. No guest address/callback/pipeline graph is carried as runtime state.",
+    "Pending rows retain key/parent plus closed native kind/template enums. Rights retain explicit Material/Atomic/World-leaf-sector required-unbound profiles; require_rights never claims assignment.",
+    "Source131 metadata carries actual native Core callbacks. Deferred activation inspects typed rows in source kind1-before-kind2 order and refuses the first factory; no empty-profile success.",
+    "Production Core defaults retain named required0409/0412/040A/040B callbacks. Separate explicit diagnostic profile selects native host services and preserves effective callbacks for teardown.",
+    "Core construction and direct diagnostic factories use profile/reentry barriers and retained actual Session leases. Source identities/numeric keys are metadata, not guest layout."
+  ],
+  "counts": {
+    "source_files": 18,
+    "objects": 15,
+    "source_matches": 0,
+    "object_symbol_matches": 0,
+    "builds": 0,
+    "test_runs": 0,
+    "oracle_runs": 0,
+    "canonical_edits": 0,
+    "credit_delta": 0
+  },
+  "limits": [
+    "Bounded lexical source plus native object/symbol audit, not a transitive include, whole-program or dynamic correctness proof.",
+    "Existing objects are independently pinned with Ninja source edges and AMD64 headers. This audit does not reconstruct compilation or certify source-object content equivalence beyond the existing build receipts.",
+    "Source contracts/word joins remain semantics authority; zero forbidden matches alone does not prove retail behavior.",
+    "No original GPU/context/rights/factory/EngineStart/queue completion success admitted; actual later world-plugin setup remains required by name.",
+    "No builds, executable tests, oracle runs, repository writes or matching work were performed."
+  ],
+  "commands": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\COMMANDS.json",
+    "bytes": 28808,
+    "sha256": "046c69fc581b085813caa4dbc137924c74b16838e209a327142ff2fcf13ecd75"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-audit01\\source_audit01.py",
+    "bytes": 6566,
+    "sha256": "f1d744f476ca86e78c8e2567458e35d6b11bdb4739a6947e19982a2c1d47b711"
+  }
+}

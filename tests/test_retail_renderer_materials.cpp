@@ -106,7 +106,7 @@ RetailStartupGate continue_first_scene_at_126420(
     std::shared_ptr<NativeRetailRendererCore> c,
     StartupFailure& f) {
     RetailRendererCoreFailure cf;
-    if (!c->construct_registered(cf)) {
+    if (!c->construct_diagnostic_services(cf)) {
         f = {StartupError::memory_owners, "040a test scene refusal"};
         return RetailStartupGate::native_failure;
     }
@@ -116,18 +116,18 @@ bool continue_scene_reset_at_125d60(NativeRetailMainState&, StartupFailure&) { s
 } // namespace mka::retail::scene_bootstrap_required
 
 // Verification Classifications:
-// - [source-derived]: Directly verified against instructions in Xbox default.xbe or PS2 SLUS_214.10.
+// - [component expectation; source admission OPEN]: Historical reference assertions only; the Core0409/040A/040B/0412 callback correspondence is disproved or unproved and is not admitted.
 // - [native-design-check]: Fail-closed RAII, thread affinity, rollback, or generational handle safety.
 // - [oracle-differential]: NONE. None of these stages is oracle-differential because no usable retail
 //   oracle execution trace exists for offline isolated component runs.
 //
-// Source Provenance for Material Properties:
-// - Color (get_color/set_color): [source-derived] from Xbox default.xbe 0x002c09d0 (RwMaterialSetColor),
+// Historical/unadmitted references for Material Properties:
+// - Color (get_color/set_color): [component expectation; source admission OPEN] from Xbox default.xbe 0x002c09d0 (RwMaterialSetColor),
 //   0x002c0ae0 (RwMaterialGetColor), and PS2 SLUS_214.10 0x001a4f00. Default color is 255,255,255,255.
-// - Surface properties (ambient, specular, diffuse): [source-derived] from Xbox default.xbe 0x002c09b0
+// - Surface properties (ambient, specular, diffuse): [component expectation; source admission OPEN] from Xbox default.xbe 0x002c09b0
 //   (RwMaterialSetSurfaceProperties), 0x002c0ad0 (RwMaterialGetSurfaceProperties), and PS2 SLUS_214.10 0x001a4ee0.
 //   Defaults are 1.0f, 1.0f, 1.0f.
-// - Reference counting & lifecycle (create/destroy/add_ref/release): [source-derived] from Xbox default.xbe
+// - Reference counting & lifecycle (create/destroy/add_ref/release): [component expectation; source admission OPEN] from Xbox default.xbe
 //   0x002c0cf0 (RwMaterialCreate), 0x002c0c70 (RwMaterialDestroy), 0x002c0cd0 (RwMaterialAddRef).
 // - Unrecovered properties: texture filtering modes, custom pipeline dispatch pointers (unrecovered, not exercised).
 // - Handle isolation, thread affinity, fail-closed generational safety: [native-design-check].
@@ -137,7 +137,7 @@ int main() {
         const std::filesystem::path root = ".";
         Fixture fix(root);
 
-        // Stage 1 [source-derived]: Initial State: No materials module, module count is 0
+        // Stage 1 [component expectation; source admission OPEN]: Initial State: No materials module, module count is 0
         {
             RetailRendererCoreFailure cf;
             auto core = NativeRetailRendererCore::for_session(
@@ -147,9 +147,9 @@ int main() {
             check(!core->materials(cf), "no materials module initially");
             check(core->module_040a_count(cf).value_or(1) == 0, "040a initial count is 0");
 
-            // Stage 2 [source-derived]: Core Plugin 040a Construction (Module Count 0 -> 1)
-            // Provenance: Xbox 0x002c0200..0x002c0210, 0x002c0cf0; PS2 0x001a6838, 0x001a4e10
-            check(renderer_required::construct_core_plugin_040a(*core, cf), "construct 040a");
+            // Stage 2 [component expectation; source admission OPEN]: Diagnostic material-service construction (Module Count 0 -> 1)
+            // Historical/unadmitted reference: Xbox 0x002c0200..0x002c0210, 0x002c0cf0; PS2 0x001a6838, 0x001a4e10
+            check(renderer_diagnostic::construct_materials(*core, cf), "construct 040a");
             check(core->module_040a_count(cf).value_or(0) == 1, "040a count is 1 after construction");
             auto mat_mgr = core->materials(cf);
             check(bool(mat_mgr), "materials module available");
@@ -157,8 +157,8 @@ int main() {
             RetailRendererMaterialFailure mf;
             check(mat_mgr->active_count() == 0, "active material count initially 0");
 
-            // Stage 3 [source-derived]: Material Creation: Default Properties & Handle Identity
-            // Provenance: Xbox 0x002c0cf0 (initializes color to 0xFFFFFFFF, surface to 1.0f, ref_count to 1)
+            // Stage 3 [component expectation; source admission OPEN]: Material Creation: Default Properties & Handle Identity
+            // Historical/unadmitted reference: Xbox 0x002c0cf0 (initializes color to 0xFFFFFFFF, surface to 1.0f, ref_count to 1)
             auto mat1 = mat_mgr->create_material(mf);
             check(bool(mat1) && !mat1->empty(), "create material 1");
             check(mat_mgr->active_count() == 1, "active material count is 1");
@@ -176,8 +176,8 @@ int main() {
             check(obs1->ref_count == 1, "initial ref count is 1");
             check(!obs1->has_texture, "initially no texture");
 
-            // Stage 4 [source-derived]: Material Properties Mutation (Color & Surface)
-            // Provenance: Xbox 0x002c09d0 (RwMaterialSetColor), 0x002c09b0 (RwMaterialSetSurfaceProperties)
+            // Stage 4 [component expectation; source admission OPEN]: Material Properties Mutation (Color & Surface)
+            // Historical/unadmitted reference: Xbox 0x002c09d0 (RwMaterialSetColor), 0x002c09b0 (RwMaterialSetSurfaceProperties)
             RetailRendererRgbaColor custom_color{128, 64, 32, 200};
             check(mat_mgr->set_color(*mat1, custom_color, mf), "set custom color");
             auto color_read = mat_mgr->get_color(*mat1, mf);
@@ -194,8 +194,8 @@ int main() {
             check(mat_mgr->active_count() == 2, "active material count is 2");
             check(!mat1->same_identity(*mat2), "materials have distinct identity");
 
-            // Stage 6 [source-derived]: Reference Counting (add_ref, release, auto-destruction)
-            // Provenance: Xbox 0x002c0cd0 (add_ref), 0x002c0c70 (destroy on zero ref)
+            // Stage 6 [component expectation; source admission OPEN]: Reference Counting (add_ref, release, auto-destruction)
+            // Historical/unadmitted reference: Xbox 0x002c0cd0 (add_ref), 0x002c0c70 (destroy on zero ref)
             auto new_ref = mat_mgr->add_ref(*mat2, mf);
             check(bool(new_ref) && *new_ref == 2, "add_ref incremented count to 2");
             check(mat_mgr->release(*mat2, mf), "release decrements count to 1");
@@ -209,8 +209,8 @@ int main() {
             check(!mat_mgr->get_color(*mat2, ret_f), "reject get_color on retired material");
             check(ret_f.kind == RetailRendererMaterialError::retired_material, "reported retired_material error");
 
-            // Stage 8 [source-derived]: Explicit Material Destruction
-            // Provenance: Xbox 0x002c0c70 (RwMaterialDestroy)
+            // Stage 8 [component expectation; source admission OPEN]: Explicit Material Destruction
+            // Historical/unadmitted reference: Xbox 0x002c0c70 (RwMaterialDestroy)
             check(mat_mgr->destroy_material(*mat1, mf), "destroy material 1");
             check(mat_mgr->active_count() == 0, "active material count drops to 0");
             check(!mat_mgr->observe(*mat1, ret_f), "reject observe on destroyed material");
@@ -222,9 +222,9 @@ int main() {
                 check(thread_f.kind == RetailRendererMaterialError::wrong_thread, "wrong_thread error reported");
             }).join();
 
-            // Stage 10 [source-derived]: Core Plugin Teardown & Module Count Decrement (1 -> 0)
-            // Provenance: Xbox 0x002c0c70 module close decrement; PS2 0x001a4d90
-            renderer_required::destroy_core_plugin_040a(*core);
+            // Stage 10 [component expectation; source admission OPEN]: Core Plugin Teardown & Module Count Decrement (1 -> 0)
+            // Historical/unadmitted reference: Xbox 0x002c0c70 module close decrement; PS2 0x001a4d90
+            renderer_diagnostic::destroy_materials(*core);
             check(core->module_040a_count(cf).value_or(1) == 0, "040a count is 0 after destroy");
             check(!core->materials(cf), "no materials module after destroy");
         }

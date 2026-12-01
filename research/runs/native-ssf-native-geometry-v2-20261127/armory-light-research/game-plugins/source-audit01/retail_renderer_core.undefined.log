@@ -1,0 +1,60 @@
+         U _Unwind_Resume
+         U mka::memory::NativeAllocation::NativeAllocation(mka::memory::NativeAllocation&&)
+         U mka::memory::NativeAllocation::~NativeAllocation()
+         U mka::retail::renderer_required::destroy_core_plugin_0402(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_0403(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_0404(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_0405(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_0406(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_0407(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_0408(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_0409(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_040a(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_040b(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::destroy_core_plugin_0412(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_required::construct_core_plugin_0402(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_0403(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_0404(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_0405(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_0406(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_0407(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_0408(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_0409(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_040a(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_040b(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::construct_core_plugin_0412(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::register_object_extensions_1b72b0(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_required::discard_object_extensions_after_core_init(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::NativeRetailRendererCore::retire_game_render_definitions()
+         U mka::retail::NativeRetailRendererTransforms::NativeRetailRendererTransforms(std::__1::weak_ptr<mka::retail::NativeRetailGameSession>)
+         U mka::retail::NativeRetailRendererAllocatorService::allocate(unsigned long long, mka::retail::RetailRendererAllocatorFailure&)
+         U mka::memory::NativeAllocation::data() const
+         U mka::retail::NativeRetailGameSession::validate_current_thread(mka::retail::RetailGameSessionFailure&) const
+         U mka::content::NativeContentVolume::open_resource(std::__1::basic_string_view<char, std::__1::char_traits<char>>, mka::content::ContentVolumeFailure&) const
+         U mka::content::NativeContentVolume::retain(mka::content::ContentVolumeFailure&) const
+         U std::logic_error::logic_error(char const*)
+         U std::length_error::~length_error()
+         U std::bad_array_new_length::bad_array_new_length()
+         U std::bad_array_new_length::~bad_array_new_length()
+         U std::__1::system_category()
+         U std::__1::__shared_weak_count::__release_weak()
+         U std::__1::__shared_weak_count::lock()
+         U std::__1::__shared_weak_count::~__shared_weak_count()
+         U std::__1::__libcpp_thread_id_equal(long, long)
+         U std::__1::__libcpp_thread_get_current_id()
+         U std::terminate()
+         U vtable for __cxxabiv1::__class_type_info
+         U vtable for __cxxabiv1::__si_class_type_info
+         U vtable for __cxxabiv1::__vmi_class_type_info
+         U vtable for std::length_error
+         U operator delete(void*)
+         U operator new(unsigned long long)
+         U __cxa_allocate_exception
+         U __cxa_begin_catch
+         U __cxa_end_catch
+         U __cxa_free_exception
+         U __cxa_rethrow
+         U __cxa_throw
+         U __gxx_personality_seh0
+         U memcpy
+         U strcmp

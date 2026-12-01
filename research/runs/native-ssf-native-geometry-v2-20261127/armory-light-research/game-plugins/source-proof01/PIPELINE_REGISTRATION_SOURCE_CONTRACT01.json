@@ -1,0 +1,170 @@
+{
+  "schema": "MKA_PIPELINE_DEFINITION131_STARTUP_SOURCE_CONTRACT_V1",
+  "status": "REGISTRATION_PREFIX_PROVED_DEFERRED_PIPELINE_BUILD_REQUIRED",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\WORD_JOIN01.json",
+    "bytes": 61358,
+    "sha256": "80b6d5262bc4eff490a4bb28882dd1f20ff12c39c4280d33f2d3965c4c68f394"
+  },
+  "startup_definitions": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\STARTUP_DEFINITIONS01.json",
+    "bytes": 1838,
+    "sha256": "5fb3316cee35a074a7b40a215b618f37e9fed6d2ae93e2e91f1eef4cfd626d54"
+  },
+  "class_consumer_proof": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\REGISTRY_CLASS_PROOF01.json",
+    "bytes": 13698,
+    "sha256": "1e97a96df38ac996aae79603533c2ac487dbf0d0fca736d54395af482688f380"
+  },
+  "A1_A8": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+    "bytes": 73977,
+    "sha256": "7e388236d773b9f5d1e359ff560e3cf5a775f53a512ee82ea9cbab3ad5b8ce7d"
+  },
+  "authoritative_scope": "PinnedoriginalELFwords+fullselectedcallbackbodies/data/callerjoins. librwstructuralreferenceisnotusedassubstitutefororiginaltypes. No code/build/oracle/model action.",
+  "first_source_call": {
+    "caller": "126428JAL30E5B0,delay12642CLIa0=4. CallerBNEV0,0@126430skipslogging/return0failurepath becausehelperreturnsliteral1.",
+    "entry": "30E5B0 complete216B",
+    "order": [
+      "30E7C0(799CBC,4) initializesregistrybacking/count/capacity/active.",
+      "Storelow32requestedcapacity4->799CCC.",
+      "1A6A20(size0,id131,ctor30E460,dtor30E4C0) wraps1A3190(5A3680,0,131,ctor,dtor,NULLcopy); storeresultoffset->799CB0.",
+      "1CBDA0(0,131,NULL,NULL,NULL) registerszero-sizeplugin inMaterialregistry5A4300.",
+      "1CA1F0(0,131,NULL,NULL,NULL) registerszero-sizeplugin inAtomicregistry5A4280.",
+      "1CCEC0(0,131,NULL,NULL,NULL) registerszero-sizeplugin inWorldLEAFSectorregistry5A4330. NOTWorldregistry5A4350,ClumporGeometry.",
+      "1CBE00(131,30E520),1CA2A0(131,30E550),1CCF00(131,30E580) installtheirrights callbacks through1A2B80.",
+      "Returnliteral1, independentofallignoredcalleeallocation/registrationresults."
+    ],
+    "native_eligible": "ArealSession/Core-owneddefinitionregistrywithclosedengine131lifecycleandthreeclass-specificrightsbindings. NotEngineStart,notGpuPipelinecreation,notactualdrawimplementation.",
+    "error_boundary": "Originaldoesnotcheckmalloc/realloc/pluginregistrationresults; malformed/lowmemorypaths canretainpartialmetadata/dangling/nullsourceallocation. Nativefailclosedallocation/identity/partialjournalerrorsareexplicitsafetydivergences, notoriginalreturn0proof."
+  },
+  "registry_layout": {
+    "original_offsets": {
+      "00": "backingpointer",
+      "04": "u32registeredrowcount",
+      "08": "u32backingcapacity",
+      "0c": "u32activeflag"
+    },
+    "native": "Ordinaryownedvector/mapandstabletypedidentities; nooriginal32-bitlayout/addresses/hostcapacityquota.",
+    "birth": "799CB0/799CB8/799CBC..CCC areoriginalPT_LOADBSSzero. Freshregistrybacking/count/capacity/active/livecallbackcount0; notproofarbitrarylivecontextempty.",
+    "initialization": "30E7C0 usesrequestedcapacity unless0then9; computesbyteallocation20*capacity via32-bitSLL/ADDUandcalls69F3C4(tag01040131); storesbacking,capacity,count0,active0; returnsregistryargument. Itdoesnotresetlivecallbackcount799CB8. No allocationcheck.",
+    "capacity": "Startupreservehint4isnotmaximum: fifthauthoreddescriptortriggersdoublingto8. Nativeusescheckedhostallocation/growthwithoutretainingPS2quota,overfloworallocationbug."
+  },
+  "registration": {
+    "entry": "30E690 complete88B",
+    "lazy": "Ifregistrybacking799CBC==0, calls30E7C0(registry,remembered799CCC); otherwiseusestheactualexistingregistry. Then30E8D0(registry,inputDescriptor); returnsinputDescriptor regardlesshelperresult.",
+    "input_and_row": {
+      "00": "immutableprofile/template reference",
+      "04": "parentkey32",
+      "08": "registeredkey32",
+      "0c": "constructorkind32",
+      "10": "producedpipelineidentity, alwaysforced0 byappend"
+    },
+    "copy": "30E8D0copieswords8,C,0,4 intoown20Browthenstores0at+10. ItdoesNOTretainpointertothecallerstemporarydescriptor,whichisstacklocalin126420. Templatepayloadreferencesareseparatelystablefile-backedprofiles; nativecompilesclosedauthoredprofiles.",
+    "uniqueness": "Linearlookupbyrowkey+8. Duplicatelogsmod131/error2 through19F510/19F460 andreturns0 from30E8D0; count/order/rowsunchanged.30E690stillreturnsinputpointer. Do notreadthewrapperreturnasappend-success.",
+    "growth": "Whenstoredcount==capacity,doublecapacity(SLL32/SW),realloc69F3CC(existing,20*newcapacity,tag01040131),overwritebackingwithoutcheck. Thenincrementcount andcopyrow. Nativecheckedallocationmustpreserveactualpriorrows/ownershiponfailure.",
+    "inactive": "30E5B0 setsactive0. Allfive126420calls thereforeONLYappendpendingrows withproducednull; nobuilders/destructors/rightsdispatch occur.",
+    "active_append": "Ifactive nonzero, newlyappendedkind2calls30E720;kind1calls30EBC0 andsetsbuilt+30=rowkey;otherkindlogsmod131error. Thislatermutationmodeisoutsideinitialprefixandmustremainrequired/nameduntilnativefactoriesclosed.",
+    "widths": "Keys/counters/recordsarestoredLW/SW32, countincrementADDiu32wrap,capacitySLL32;searchloopusesSLTUafterloadedvalues. Nativelegitimateborn5-rowdomainpreservesorder/uniquenesswithoutC++signedoverflow. Corruptnegative/overflow/reentrantstateisnativeinvalidstate,notgeneralPS2integerstorage."
+  },
+  "startup_profiles": {
+    "order": [
+      "2(kind2,5CBB60)",
+      "10026(kind1,5CBC40)",
+      "10006(kind1,5CBB90)",
+      "1001(kind1,5CBAD0)",
+      "1(kind1,5CBAD0)"
+    ],
+    "all_parent_keys": 0,
+    "all_initial_outputs": null,
+    "same_template_distinct_identity": "Keys1001and1sharetemplate5CBAD0butmustremainseparaterowsandlaterdistinctbuiltpipelines. Neverdeduplicatebytemplateaddress.",
+    "record_consumption": "30EDE0consumes20Btype2profile.30EBC0consumes0x84Btype1profile,plustwo32-bitwordsindirectthrough+6C. Allfourranges+three8BpairsareELFjoined. Numericargumentmeaningsbeyondprovedcalleeusesremainunbound."
+  },
+  "engine_lifecycle": {
+    "engine_registry": "1A6A20 selectsengine5A3680. Existinggeneric1A3190allocatesmetadatawithid131,size0,ctor+20=30E460,dtor+24=30E4C0,copydefaultidentity. Storedsourceoffset799CB0isnotanativepointer/guestoffsetAPI.",
+    "constructor_abi": "1A3480 invokesctor(object,sourceOffset,sourceSize):A0object rewritteninJALRdelay1A34B4,A1metadata+0,A2metadata+4.30E460onlyusesobjectA0andreturnsit;otherargsignored.",
+    "constructor_order": "30E460readsLWlivecount799CB8;if0 invokes30EA70(registry),thenreloadsandincrementsADDiu32/SW; returnstheexactinputobject. Itdoesnotincrementbeforeactivation. Nonzerocountonlyincrements.",
+    "activation": "30EA70firstwalksroworderbuildingALLkind1via30EBC0,storingoutputandoutput+30=rowkey. Secondwalkcalls30E720foreveryrow;onlykind2doeswork. Thenstoresactive1. Startupactualcreationorder10026,10006,1001,1,2. Unknownbuilderfailurecannotbeconvertedtonativeactivation-success.",
+    "kind2_link": "30E720onlykind2: ifparentkey0writes0toprofile+10;elsefindmatchingparentkeyandwriteparentproducedidentitytoprofile+10;missingparentleavespriorprofile+10unchanged. Calls30EDE0(profile),storesoutputandoutput+30=rowkey. Startupallparent0soexplicitnull,beyondthatmissingparentsemanticsnotguessed.",
+    "destructor_abi": "1A3520 invokesdestructors inreverseregistrationorder, passingactualobject,A1offset,A2size;30E4C0returnsinputobject.",
+    "destructor_order": "30E4C0loadsLWlivecount,ADDiu-1,SWintheBEQdelayslotBEFOREcalling30E830whennewcount0. Otherwisejustreturnsobject. Underflowwrapnotlegitimatenativeownership.",
+    "cleanup": "30E830walksregistryroworderfrom0,count;fornonnullrow+10 calls1C51A0(actualpipeline). Thenfreebacking69F3C8,storecapacity0,count0,backing0,active0. ItdoesNOTzeroeveryproducedrowbeforefree. Actualpipeline1C51A0destructorcalleesareunboundhere; novalidnativecleanupcanpretenditnoeffect.",
+    "failure": "1A3480constructorsforward; firstreturn0 unwindsONLYprevioussuccessfulnodes viareverse-destructorchain; failingconstructoritselfnotdestroyedbygenericwalker.1A3520callsalldestructorsreversewithoutcheckingtheirreturn. Nativepartialactivationmustretainitsownfailedjournalandmustnotadvertisewholereturn/refusalequivalence."
+  },
+  "rights": {
+    "classes": [
+      {
+        "registry": "005a4300",
+        "type": "Material",
+        "registration": "001cbda0",
+        "setter": "001cbe00",
+        "callback": "0030e520",
+        "pipeline_field": "08"
+      },
+      {
+        "registry": "005a4280",
+        "type": "Atomic",
+        "registration": "001ca1f0",
+        "setter": "001ca2a0",
+        "callback": "0030e550",
+        "pipeline_field": "6c"
+      },
+      {
+        "registry": "005a4330",
+        "type": "WorldLEAFSector",
+        "registration": "001ccec0",
+        "setter": "001ccf00",
+        "callback": "0030e580",
+        "pipeline_field": "7c"
+      }
+    ],
+    "metadata": "1A2B80findspluginbyid131,storescallbackatmetadata+1C,returnsregisteredoffset;notfoundreturns-1. Noactualobjectiswrittenatregistration.",
+    "critical_abi": "Actual1A2D90(registry,pluginId,object,rightsExtra) passesA0object,A1metadataoffset,A2metadatasize and preservesincomingA3rightsExtra throughJALR1A2DDC/delayLW A1@1A2DE0. Decompiledthree-argsignatureomitsA3butinstructionforwardingprovesthefourthargument. No callee field-layoutguess.",
+    "callback": "30E520/550/580 moveincomingA3toA0intheJAL30E6F0delay,resolvebyregisteredkey,storeactualproducedidentity(or0)toobjectfield08/6C/7C,returnliteral1. Objectownership/layoutcomesfromtheirclass-specificactualstream/constructorproof,notClump/Geometryguess.",
+    "lookup": "30E6F0\u219230EB60linearregisteredkeylookup. Missingkeyorunproducedpendingrowreturns0. Noimplicitdefaultpipeline/factorycreation/activation.",
+    "native": "UsetypedMaterial/Atomic/WorldLeafSectorrightsselectionwithactualownerhandlesandcompiledpipelineidentities. Neverwriteoffsetfieldsintoopaqueguestmemory. Thisprefixregistersfuturebindingsonly; actualstreamdispatchandbuiltpipelineconsumptionneednativeclass/moduleownersandproductioncallbacks. No metadata-onlyclaimthatthosefutureeffectsareimplemented."
+  },
+  "smallest_native_proposal": {
+    "owner": "NativeRetailPipelineDefinitionRegistry131,sharedbyactualSession/Core,lifetimeboundbeforeengine131callbackregistration. Itownsclosedauthoredprofiles,keyedorderedpendingdefinitions,typedregistrationidentities andfuturebuiltpipelinejournals;noPS2array/VM/functionaddresses.",
+    "prefix": "Implementactual30E5B0normalregistrationwithrealCoreenginefactory{id131,size0},threeclass-specificrightsbindingsandfiveknownappends. ExistingCoreopenregister_factorycanretainmetadataafterCoreInituntilconstruct_registered. No factoriesinvokedatthisprefix.",
+    "api": [
+      "attach_from_30e5b0(actualSession,actualCore,Failure&)->native success/error; no fakefirst-scene readiness.",
+      "register_startup_definition_from_30e690(KnownStartupDefinition,Failure&) preservesfiveIDs/order/sharedtemplate-distinctinstances; copiesauthoredtypeddefinition,notstackpointer.",
+      "engine_construct_from_30e460(actualnativeEngineOwner,Failure&) andengine_destroy_from_30e4c0(...) areactualregisteredcallbacks; unimplementedactivation/destructionmustreturnnamednativefailurebeforeunproveneffect,nevertrue/no-op.",
+      "TypedrightsresolutionforMaterial/Atomic/WorldLeafSector mustretainactualresourceowner andsourcekey; futureunprovedactiveprofile/ownerrefusesbyname,notdefaultpipeline."
+    ],
+    "registration_failure": "Allrequirednativeallocation/Session/thread/Coreidentitychecksandactualpartialregistrationjournalmustbeowned. Sourceignoresmanyfailures; nativeallocation/refusaldivergenceisexplicit. Do notlosealreadyregisteredcallbacks/rows orpretendtransactionrollbackremovesoriginaleffects.",
+    "deferred_activation_barrier": "30EA70requiresreal30EBC0/30EDE0pipelinecomposition andtheirnodes/callbacks/resources. ThoseareNOTexistingfixedArmory137/diagnostic83GPUimplementations; no forcedreuse/fakeGPUfactory. Registerclosedrequiredconstructcallbacknow,keepactualEngineStartunbounduntilcomplete.",
+    "next_source": "Afterfive30E690calls,actual126528calls1CDBE0 (parentownsitsproof); honestprefixmustadvanceonlytothenextrequirednamedoperation. Full126420and127260 remainopen.",
+    "native_test_needs": [
+      "FreshrealSession/Corezero/pendingstateandfiveactualsourceIDs/order; no constructorinvokedbyattach/append.",
+      "Fifthrowacceptedwithreservehint4; noPS2quota.",
+      "Duplicatekeyleavesrows/orderunchanged;sharedCBAD0profilemakesdistinctkeys1001/1.",
+      "Registeredconstructcallbackmustrefuseunboundfactorybeforeactive/livecountpublication; nofalseEngineStartsuccess.",
+      "Sourcephaseallocatedcallback/resourcejournalsretainownersacrossfailure/Maintransfer;wrongSession/thread/retiredCore/reentryrefusebeforewrites.",
+      "Oncefuturebuildersadmitted:testkind1-beforekind2order,livecountfirst/lasttransition,rightsA3notpluginId,nullablelookupvsunboundbinding,andactualdestructorfailureprogress."
+    ]
+  },
+  "remaining_open": [
+    "Whole126420lateroperationsincluding1CDBE0andfurtherplugins.",
+    "ActualnativeMaterial/Atomic/WorldLeafSectorstreamrightsregistration/consumptionAPIsnotpresentyetperindependentinventory;prefixmustsupplyrealfuturebindingsornamedrequiredbarrier.",
+    "30EBC0/30EDE0immediatepipelinehelpers1C5110/1C6740/1D5810/1C6A20/1C6900/1D4F70/1D53D0/1D5260/1D5540/1C60B0/1D5680/1D56B0/1D5760/1D2660/1D2540/1D2630andcallbacktargetsactualeffectsnotclosedhere.",
+    "Pipeline1C51A0release/lifetime notimplemented/admitted.",
+    "Generalactiveappend,parentlinkmissingcase,fullsourceerrorbookkeepingnumerical/capacitycorruptionunsupported; selectedfreshstartupdomainonly.",
+    "ActualEngineOpen/Start/nativequeuecompletion/deferred4F/rastercounter/presentation/full1861B0/gameplayremainOPEN."
+  ],
+  "numerical_scope": "No FP/numericpolicyintroduced. Sourceintegers arewordloads/stores/defined32bitwraps andnativeinputdomainislegitimatefreshstartup IDs/counts; originalpointerwidth isnotshippinglayout.",
+  "counts": {
+    "canonical_changes": 0,
+    "builds": 0,
+    "oracle_runs": 0,
+    "model_calls": 0,
+    "original_execution": 0,
+    "ownership_credit_change": 0
+  },
+  "limits": [
+    "Wholefunctionwordidentityisnotnative64layout/ownership/fullbehavior/nativecredit.",
+    "Raworiginalcaptures/descriptorbytes/privatecompilerinputsnotforGit; metadatareceiptsneedexplicitpublicationselection.",
+    "InitialcontiguoussealerfailureandcorrectedNOP/splitbodyproofretainedverbatim; nohiddenomissionortrimming."
+  ]
+}

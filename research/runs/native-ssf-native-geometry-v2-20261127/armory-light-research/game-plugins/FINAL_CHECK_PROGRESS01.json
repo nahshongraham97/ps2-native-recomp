@@ -1,0 +1,68 @@
+[
+  {
+    "name": "ledger-generation",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\generate_ledgers.py",
+      "--bounded"
+    ],
+    "exit_code": 0,
+    "seconds": 14.004735000009532,
+    "log": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\ledger-generation-driver01.log",
+    "sha256": "7fce185cf17c4128c5f1a3126109ce4efc2c472d9bc4fd51eaa310f4c7e3f627"
+  },
+  {
+    "name": "sync-before-gates",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\sync_verify.py",
+      "--sync-to-fork"
+    ],
+    "exit_code": 0,
+    "seconds": 0.41423239999858197,
+    "log": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\sync-before-gates-driver01.log",
+    "sha256": "f782dadbcd967971816dc99102b5c286bd4c72f3914a2db85380a724177ba806"
+  },
+  {
+    "name": "headless",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\run_check.py",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\headless-01",
+      "headless"
+    ],
+    "exit_code": 0,
+    "seconds": 3.5107731000025524,
+    "log": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\headless-driver01.log",
+    "sha256": "0958337a843ff2f602bf2364f518650135d41f7385d8db57a77ba39493c11a4b"
+  },
+  {
+    "name": "negative",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\run_check.py",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\negative-01",
+      "negative"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7840862000011839,
+    "log": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\negative-driver01.log",
+    "sha256": "8bc33ea0b8df3891082511cdda82adca5d9afacd3b96705afb5c4c944017e851"
+  },
+  {
+    "name": "validation",
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\run_validation01.py"
+    ],
+    "exit_code": 0,
+    "seconds": 51.114291899997625,
+    "log": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\validation-driver01.log",
+    "sha256": "5be584542a9207bc9b72799bd138b3f9e5a3409c4abf0f26ac48e31b30b6008b"
+  }
+]

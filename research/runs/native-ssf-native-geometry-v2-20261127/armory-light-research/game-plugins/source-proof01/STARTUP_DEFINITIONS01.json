@@ -1,0 +1,73 @@
+{
+  "schema": "MKA_GAME_PLUGIN131_STARTUP_DEFINITIONS_V1",
+  "status": "SOURCE_JOINED_PENDING_DESCRIPTORS_ONLY",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\source-proof01\\WORD_JOIN01.json",
+    "bytes": 61358,
+    "sha256": "80b6d5262bc4eff490a4bb28882dd1f20ff12c39c4280d33f2d3965c4c68f394"
+  },
+  "rows": [
+    {
+      "order": 0,
+      "key": "00000002",
+      "parent_key": "00000000",
+      "kind": 2,
+      "template": "005cbb60",
+      "published": null
+    },
+    {
+      "order": 1,
+      "key": "00010026",
+      "parent_key": "00000000",
+      "kind": 1,
+      "template": "005cbc40",
+      "published": null
+    },
+    {
+      "order": 2,
+      "key": "00010006",
+      "parent_key": "00000000",
+      "kind": 1,
+      "template": "005cbb90",
+      "published": null
+    },
+    {
+      "order": 3,
+      "key": "00001001",
+      "parent_key": "00000000",
+      "kind": 1,
+      "template": "005cbad0",
+      "published": null
+    },
+    {
+      "order": 4,
+      "key": "00000001",
+      "parent_key": "00000000",
+      "kind": 1,
+      "template": "005cbad0",
+      "published": null
+    }
+  ],
+  "registered_count": 5,
+  "registration_order": [
+    "00000002",
+    "00010026",
+    "00010006",
+    "00001001",
+    "00000001"
+  ],
+  "activation_creation_order": [
+    "00010026",
+    "00010006",
+    "00001001",
+    "00000001",
+    "00000002"
+  ],
+  "invariants": [
+    "30E8D0copiesinputwords0/4/8/C thenoverridesrow+10withzero, regardlessinput+10.",
+    "Two5CBAD0referencesaredistinctkeyedrows, NOT deduplicatedbytemplateaddress.",
+    "Kind1recordmodule/idinitializecreatedobject+2C/+30;registryactivationthenoverrides+30withrowkey.",
+    "Registryinactiveafter30E5B0;five30E690callsdonotexecute30EBC0/30EDE0.",
+    "Capacity4 growswhenfifthrowappended; notanassetcountquota."
+  ]
+}

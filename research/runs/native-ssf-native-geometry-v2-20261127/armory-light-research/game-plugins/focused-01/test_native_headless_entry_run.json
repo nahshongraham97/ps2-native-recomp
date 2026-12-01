@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_headless_entry_run.exe"
+  ],
+  "exit_code": 0,
+  "seconds": 3.6031904999981634,
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\focused-01\\test_native_headless_entry_run.stdout.log",
+    "bytes": 1149,
+    "sha256": "934c69b4c59d3cc3d27186c8fda64b5d2a21332fcbd5096365ff246687f7cd94"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\focused-01\\test_native_headless_entry_run.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "target": "test_native_headless_entry_run",
+  "status": "PASS",
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_headless_entry_run.exe",
+    "bytes": 7544832,
+    "sha256": "a9f96bb33e09661e16cf467fbd7fda4568c817f4359aa3760a5f98cb32877f5c"
+  },
+  "ready_marker": null,
+  "pass_marker": "PASS_REQUIRED_1CDBE0_STOP",
+  "actual_summary": [
+    "[headless-gate] PASS_REQUIRED_1CDBE0_STOP: exact source boundary; registration/flag/count plus five pending definitions; later reset not reached; zero game/movie frames; 1 distinct placeholders/1 calls (observed, not whole-game acceptance)."
+  ]
+}

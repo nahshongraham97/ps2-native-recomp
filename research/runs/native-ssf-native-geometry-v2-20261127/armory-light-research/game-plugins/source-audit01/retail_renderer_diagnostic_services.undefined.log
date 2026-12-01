@@ -1,0 +1,13 @@
+         U mka::retail::renderer_diagnostic::destroy_world(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_diagnostic::construct_world(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_diagnostic::destroy_geometry(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_diagnostic::destroy_materials(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_diagnostic::construct_geometry(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_diagnostic::construct_materials(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::renderer_diagnostic::destroy_texture_dictionaries(mka::retail::NativeRetailRendererCore&)
+         U mka::retail::renderer_diagnostic::construct_texture_dictionaries(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::NativeRetailRendererCore::construct_with_profile(mka::retail::NativeRetailRendererCore::ConstructionProfile, std::__1::span<mka::retail::NativeRetailRendererCore::ConstructionOverride const, 18446744073709551615ull>, mka::retail::RetailRendererCoreFailure&)
+         U mka::retail::NativeRetailRendererCore::access(mka::retail::RetailRendererCoreFailure&) const
+         U std::__1::system_category()
+         U std::__1::__shared_weak_count::__release_weak()
+         U std::__1::__shared_weak_count::lock()

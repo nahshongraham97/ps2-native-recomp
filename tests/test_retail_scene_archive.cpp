@@ -59,8 +59,8 @@ struct Fixture {
   core=NativeRetailRendererCore::for_session(startup.game_session,allocator,startup.content,f);check(bool(core),"actual persistent Core");
   auto initialized=core->initialize_core(f);check(initialized&&*initialized,"actual Core registry initialization");
   check(renderer_required::construct_core_plugin_0403(*core,f)&&renderer_required::construct_core_plugin_0407(*core,f)&&
-   renderer_required::construct_core_plugin_0408(*core,f)&&renderer_required::construct_core_plugin_040a(*core,f)&&
-   renderer_required::construct_core_plugin_0412(*core,f),"actual frame raster texture material world constructors");
+   renderer_required::construct_core_plugin_0408(*core,f)&&renderer_diagnostic::construct_materials(*core,f)&&
+   renderer_diagnostic::construct_world(*core,f),"actual frame raster texture material world constructors");
   rasters=core->rasters(f);textures=core->textures(f);materials=core->materials(f);frames=core->frames(f);worlds=core->world_module(f);
   check(rasters&&textures&&materials&&frames&&worlds,"actual typed module owners");
   auto h=worlds->create_world(wf);world=h?worlds->resolve_world(*h,wf):nullptr;check(bool(world),"actual scene world");

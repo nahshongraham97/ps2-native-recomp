@@ -1,0 +1,183 @@
+{
+  "status": "PASS_EXACT_FOUR_DIAGNOSTIC_FACTORY_RENAMES",
+  "files": [
+    {
+      "source": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_texture_dictionaries.cpp",
+        "bytes": 9854,
+        "sha256": "54294f93024500c65a59cbe9a13310d6f9af523e439fd5b8429bf589370cb51b"
+      },
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\diagnostic-factory-rename01\\retail_renderer_texture_dictionaries.cpp.before",
+        "bytes": 9796,
+        "sha256": "d3269f27fa0fa5a2c85c0dddf9214ff6e9afa94acf7d218282c37d47683c0e77"
+      },
+      "diff": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\diagnostic-factory-rename01\\retail_renderer_texture_dictionaries.cpp.patch",
+        "bytes": 1671,
+        "sha256": "4048cf98fe84fde34b54e62350a0d6804968e2677ac7031d2acebc20d96d04f6"
+      },
+      "exact_allowed_replacements": [
+        [
+          "namespace renderer_required {",
+          "namespace renderer_diagnostic {"
+        ],
+        [
+          "} // namespace renderer_required",
+          "} // namespace renderer_diagnostic"
+        ],
+        [
+          "construct_core_plugin_0409(",
+          "construct_texture_dictionaries("
+        ],
+        [
+          "destroy_core_plugin_0409(",
+          "destroy_texture_dictionaries("
+        ],
+        [
+          "0409 duplicate plugin registration",
+          "diagnostic texture-dictionary owner already constructed"
+        ],
+        [
+          "0409 construction failure",
+          "diagnostic texture-dictionary construction failure"
+        ]
+      ]
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_materials.cpp",
+        "bytes": 11134,
+        "sha256": "8c29a60e6b9741146f916a4ca605110db5f910de69fa06eb18f4d02b433e8034"
+      },
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\diagnostic-factory-rename01\\retail_renderer_materials.cpp.before",
+        "bytes": 11118,
+        "sha256": "a4480ee523cd16ef60b0e92ad4b27218f696ce7e55aa940d90e07d7c2e27af71"
+      },
+      "diff": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\diagnostic-factory-rename01\\retail_renderer_materials.cpp.patch",
+        "bytes": 1552,
+        "sha256": "0adb13ae3178af8154fc94e1c68700e5af844d43cffda6c2e1d6604c7c18e3b8"
+      },
+      "exact_allowed_replacements": [
+        [
+          "namespace renderer_required {",
+          "namespace renderer_diagnostic {"
+        ],
+        [
+          "} // namespace renderer_required",
+          "} // namespace renderer_diagnostic"
+        ],
+        [
+          "construct_core_plugin_040a(",
+          "construct_materials("
+        ],
+        [
+          "destroy_core_plugin_040a(",
+          "destroy_materials("
+        ],
+        [
+          "040a duplicate plugin registration",
+          "diagnostic material owner already constructed"
+        ],
+        [
+          "040a construction failure",
+          "diagnostic material construction failure"
+        ]
+      ]
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_geometry.cpp",
+        "bytes": 10022,
+        "sha256": "66c7785ec6987eb54458ed71d5f99ad194c71eaabc43d9ffd1b05cb3c26f3b15"
+      },
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\diagnostic-factory-rename01\\retail_renderer_geometry.cpp.before",
+        "bytes": 10008,
+        "sha256": "dbc5ddef1d420f242b485f4e8051682ceaa00863b2b578d2b234ce357d756d0a"
+      },
+      "diff": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\diagnostic-factory-rename01\\retail_renderer_geometry.cpp.patch",
+        "bytes": 1543,
+        "sha256": "f6b681d2988c48732e21caeb91332978f405c14c63442d128b113747bf138354"
+      },
+      "exact_allowed_replacements": [
+        [
+          "namespace renderer_required {",
+          "namespace renderer_diagnostic {"
+        ],
+        [
+          "} // namespace renderer_required",
+          "} // namespace renderer_diagnostic"
+        ],
+        [
+          "construct_core_plugin_040b(",
+          "construct_geometry("
+        ],
+        [
+          "destroy_core_plugin_040b(",
+          "destroy_geometry("
+        ],
+        [
+          "040b duplicate plugin registration",
+          "diagnostic geometry owner already constructed"
+        ],
+        [
+          "040b construction failure",
+          "diagnostic geometry construction failure"
+        ]
+      ]
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+        "bytes": 57966,
+        "sha256": "51a093ebe8a5a097042a2c9916ea2e7ae5fd9ab8c8dfeef102787c369c7f49b4"
+      },
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\diagnostic-factory-rename01\\retail_renderer_world.cpp.before",
+        "bytes": 57964,
+        "sha256": "8f946226c212660aba3410dfdaf16cf54ab53138b6646cc2342afe1de77f51eb"
+      },
+      "diff": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\diagnostic-factory-rename01\\retail_renderer_world.cpp.patch",
+        "bytes": 1550,
+        "sha256": "922b9481045b1743eb6f7d4d02802ce2682bff082dddb3bd74b7f439b203e6ea"
+      },
+      "exact_allowed_replacements": [
+        [
+          "namespace renderer_required {",
+          "namespace renderer_diagnostic {"
+        ],
+        [
+          "} // namespace renderer_required",
+          "} // namespace renderer_diagnostic"
+        ],
+        [
+          "construct_core_plugin_0412(",
+          "construct_world("
+        ],
+        [
+          "destroy_core_plugin_0412(",
+          "destroy_world("
+        ],
+        [
+          "0412 duplicate plugin registration",
+          "diagnostic world owner already constructed"
+        ],
+        [
+          "0412 construction failure",
+          "diagnostic world construction failure"
+        ]
+      ]
+    }
+  ],
+  "scope": "Host factory namespace/symbols and diagnostic error strings only. Full normalized source equals prescribed replacement; all service bodies, math, stream and platform logic preserved.",
+  "header_edits": 0,
+  "builds": 0,
+  "runs": 0,
+  "oracle_runs": 0,
+  "model_calls": 0
+}

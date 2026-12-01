@@ -140,7 +140,7 @@ RetailStartupGate initialize_native_scene(NativeRetailMainState& main,
     }
 
     RetailRendererCoreFailure cf;
-    if (!core->native_plugins_constructed() && !core->construct_registered(cf)) {
+    if (!core->diagnostic_services_constructed() && !core->construct_diagnostic_services(cf)) {
         f.kind = StartupError::memory_owners;
         f.operation = cf.operation;
         return RetailStartupGate::native_failure;

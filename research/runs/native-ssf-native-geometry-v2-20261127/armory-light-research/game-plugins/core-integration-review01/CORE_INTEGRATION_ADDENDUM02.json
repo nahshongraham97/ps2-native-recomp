@@ -1,0 +1,198 @@
+{
+  "schema": "MKA_CORE131_INTEGRATION_REVIEW_ADDENDUM_V2",
+  "status": "R1_T1_FIXED_NEW_RELATED_DIAGNOSTIC_ADMISSION_BLOCKER_R2",
+  "prior_blocked_review": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\core-integration-review01\\CORE_INTEGRATION_REVIEW01.json",
+    "bytes": 15041,
+    "sha256": "cf7745abe0e2a4b5469acf4330505bd3c14df1ac19cfa15d4aaf1edb173304eb"
+  },
+  "prior_snapshot_manifest": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\core-integration-review01\\SOURCE_PINS01.json",
+    "bytes": 6927,
+    "sha256": "231dfcc5d50c4dab5a04efcab038c3759eaffebfefe6fd750b66a6ba7cd9428d"
+  },
+  "changed_file_pins_only": [
+    {
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_core.hpp",
+        "bytes": 23371,
+        "sha256": "e862a161970a730d4bb01c65e6a99fb5ec3bae5cd975b12fe9ebf3b19c3699c6"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_core.hpp",
+        "bytes": 23439,
+        "sha256": "a42786c4daa81590a81855bb5b6a64a10aa7b88d2d8d63f91e1528cd8f2f293e"
+      }
+    },
+    {
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+        "bytes": 18436,
+        "sha256": "38c9aae84db2ffd86f34bd873332b5a66be5ca52fa4d3724df72fd5c5ab2b2a3"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+        "bytes": 18864,
+        "sha256": "3caf2f394ebc726e80e5efe033ecdd0460a5ad6322ab600986dfbcb5ef06da5b"
+      }
+    },
+    {
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_diagnostic_services.cpp",
+        "bytes": 1230,
+        "sha256": "05489c1e0824a7c473438ffb0e72a5f401c66a4aa391a15b597d95677a0934b7"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_diagnostic_services.cpp",
+        "bytes": 1777,
+        "sha256": "2cd4048b61f26159403ece9507ad7236be7de298c155f104272946fedf4305c0"
+      }
+    },
+    {
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_game_definitions.cpp",
+        "bytes": 5424,
+        "sha256": "92cb23f3e83acee53b6fe7e7c0067fe2de7cc1758668232e785fae35784e2dbe"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_game_definitions.cpp",
+        "bytes": 5486,
+        "sha256": "8c90b05d05fa0c425b1347f9572a7b2a0e90695cf21f707b2eff1f9f00fd7e43"
+      }
+    },
+    {
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_render_definitions.cpp",
+        "bytes": 9266,
+        "sha256": "fa27f4a6962f75f87986e352cbb8f5240900404820f9b5b4c4fbbd1786653a27"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_render_definitions.cpp",
+        "bytes": 9286,
+        "sha256": "6f66160f956acb87d8a754c2ef8a5b625115df2394b154a47f62dd93c235cea8"
+      }
+    },
+    {
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_render_definitions.cpp",
+        "bytes": 20375,
+        "sha256": "de4815a35fdb45b68232ed940329d8bae2c0830c7bfad1bcde0828c5f675acc3"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_render_definitions.cpp",
+        "bytes": 20394,
+        "sha256": "6450c2f34c91834c45b7cf97b6680fd1c7211f5c9af5463cbb441e786150be32"
+      }
+    },
+    {
+      "before": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\cmake\\native_game.cmake",
+        "bytes": 66480,
+        "sha256": "55e4535eecd2f1b356778e1a230d29a25db1685835a9efde678943b1fe52280f"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\cmake\\native_game.cmake",
+        "bytes": 66684,
+        "sha256": "8f292d54357cc0c220c19229454b8ce75070e25aff69c3e56825bda09faff121"
+      }
+    }
+  ],
+  "newly_scoped_changed_service_files": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_world.cpp",
+      "bytes": 57984,
+      "sha256": "01500982883b726508789ae0c6f2d81cde755b519097f8e3100f5b30a3d10ce7"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_geometry.cpp",
+      "bytes": 10040,
+      "sha256": "54b3d8566fd286aa39eee9a3584060203805fdc9c73683cc25073da8392c3ecc"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_materials.cpp",
+      "bytes": 11152,
+      "sha256": "dc65c0332c25f7d536eab136f1f607bac584cfbcba199cac774eeeb43d25b027"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_texture_dictionaries.cpp",
+      "bytes": 9872,
+      "sha256": "702888093f10675dd14a365fd58054c22af9d11d309254880410ea7b6ee428a7"
+    }
+  ],
+  "resolved": [
+    {
+      "id": "R1",
+      "result": "CLOSED_BY_SOURCE_INSPECTION_PENDING_TEST",
+      "evidence": "Coreselectsprofile/sealedandBusyBEFOREreserve; retainsSession; postallocationchecksaccess/profile/entrycount/emptyconstructed. appendrequiresboth!sealedand!Corebusy beforeandafterstaging. Originalgenericnestedprofile/registration/staleappendgapclosed."
+    },
+    {
+      "id": "T1",
+      "result": "CLOSED",
+      "evidence": "Actualrepeatoperationnowcontainsalreadyregistered,matchingexistingfixturealready assertion. Noowner/row/statuscriterionrelaxed."
+    }
+  ],
+  "new_blocking_findings": [
+    {
+      "id": "R2",
+      "priority": 1,
+      "file": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_diagnostic_services.cpp",
+      "function": "NativeRetailRendererCore::admit_diagnostic_service",
+      "title": "Diagnostic profile alone authorizes creation during preparation and nested allocation",
+      "observed": "AdmissionrejectsbusyONLYwhenprofileisnotdiagnostic. Duringdiagnosticreserveandcallbacks,busytrue/profilediagnosticisthereforeallowed. FourdirectconstructorscallthisbooladmissionthencheckmoduleabsenceBEFOREfalliblecreate;thereisnoper-servicein-progresslease orpost-createexistingownercheck.",
+      "concrete_static_scenarios": [
+        {
+          "name": "DirectWorldduringCorepreparation",
+          "steps": [
+            "ActualinitializedfreshCore callsconstruct_diagnostic_services; Coreselectsdiag/sealed/busyandentersreserveallocation.",
+            "One-shotnewhookcallsrenderer_diagnostic::construct_world. admitseesbusytrue/diagandallows; WorldModule::createhasnoprerequisitemodules andcanpublishworld_module_/count1 beforeanygenericcallback.",
+            "OuterpreparationpostcheckslookonlyatCoreaccess/profile/entries/constructed; allstillpass. Later0412overridefailsduplicate; prepublishedWorldwasneverjournalledinconstructed_,sogenericunwinddoesnotretireit."
+          ],
+          "expected": "DirectWorldmustrefusebeforeallocation/publicationduringCorepreparation; normalmatchingdiagnosticcallbacklatercancreateexactlyonce."
+        },
+        {
+          "name": "Same-servicereentryduringdirectWorldallocation",
+          "steps": [
+            "Callrenderer_diagnostic::construct_worlddirectlyonfreshactualCore;admissionmarksdiag,world_module_isstillnull.",
+            "WorldModule::createoperatornewhook(one-shot,disabledbeforereentry) callsconstruct_worldagain. busyfalse/profilediagandnullmoduleallowinnerconstruction.",
+            "Innerpublishes/count1. Outerlateroverwritesworld_module_withanotherownerandcount2. Thisisactualordinarysequentialallocationreentry,nogueststateorconcurrentvectorassumptionneeded."
+          ],
+          "expected": "Scopedservicecreationguardmustrejectnestedown/othercreationbeforeeffects; onlyouterowneriscreated/journalled andcount1."
+        },
+        {
+          "name": "DirectconstructorSessionlifetime",
+          "steps": [
+            "DirectservicebooladmissionchecksactualSessionbutretainsnoneacrossallocation. WorldModule::createkeepsactualCorelocallybutitsSessionbacklinkisweak.",
+            "Allocationhookdropsactualstartupgame_record_reset/game_sessionowners; genericCoreconstructionwouldretainSession,butdirectconstructorcurrentlydoesnot.",
+            "Withoutanoperationleaseandpostvalidation, directhelpercanpublishaWorldmoduleafterSessionexpiration."
+          ],
+          "expected": "RetainactualSession/Corethroughthedirectserviceoperation, orpostvalidateandrefusewithoutpublishinganexpiredowner. Do notintroducehiddenownership/globalregistry."
+        }
+      ],
+      "minimal_direction": "DistinguishCorePREPARATIONfromactualmatchingdiagnosticeffectivecallback, anduseascopedper-servicecreationadmission/lifetimeleaseacrossallocation. Profile==diagnosticaloneisnotenough. PreservecomponentdirectcallsoutofCoretraversalbutguardtheirnestedpublication. Rootownsimplementation; no genericframework/VMproposed.",
+      "verification": "STATIC_READ_ONLY_NOT_EXECUTED; parentmustaddactualallocationhookchecks beforefreeze."
+    }
+  ],
+  "independent_test_recommendations": [
+    "FreshactualCore, one-shotallocatorhookduringdiagnosticCore reserve attempts nestedretail+diagnosticconstruction,register_factory anddirectconstruct_world. Eachnestedoperationmustnamedrefusebeforechanges; outerprofile/rows/countsremaincorrect.",
+    "DirectWorldnewhooktriesnestedWorld andoneotherdiagnosticservice; eachnestedcallrefuses,outeractualWorldmoduleidentity/count1isunchanged. Keepactualretainedinnernoneassertion.",
+    "DirectWorldallocationhookdropsallactualSessionexternalowners/companion; operationleasekeepsSession/Corealiveuntilreturn,thenweakexpiry/lifetimeobservationisexplicit andcleanupcorrect.",
+    "Actualmatchingdiagnosticcallbacks stillconstructallfourservices; ordinaryconstructorfailure,MainReentry,destroy_constructed,andCoredtoruseSTOREDEFFECTIVEcallbacks,neverrequiredretailterminatingdestructors.",
+    "Badallocduringpreparationleaveschosenprofilestickyasdocumented, no callbackexecuted/constructedprefix, no laterretailmix; sameprofilemayretry ifpolicypermits.",
+    "Nativepending131ownerprecludesdiagnosticprofile; directdiagnosticselectionprecludesinitializeGameDefs. appendinsideCoreprep/callback refusesbeforeANDafterstaging."
+  ],
+  "unchanged_positive_scope": "Pending131five-rowdata/order/neutralrecipes,requiredrightsfalsewithoutassignments,firstkind1key10026factoryrefusalincludingemptyprofile,no0412/source0409/context/GPUactivationclaim,required1CDBE0continuationandeffectiveteardownremaincorrectbyinspection.",
+  "limits": [
+    "Oneaddendumonly; oldblockedreview/snapshotsunchanged. Changedpinsarereviewobservations,notglobalfreeze.",
+    "No canonicaledits/builds/tests/oracle/modelruns. Recommendationsareunexecutedindependentcontrols.",
+    "R1/T1fixeddoesnotmeanwholecomponentpasswhileR2remains.",
+    "Noextraoriginalsourcecensus orpipeline/queueimplementation/admissionclaimed."
+  ],
+  "counts": {
+    "changed_original_pins": 7,
+    "new_service_pins": 4,
+    "canonical_edits": 0,
+    "builds": 0,
+    "test_runs": 0,
+    "oracle_runs": 0
+  }
+}

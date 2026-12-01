@@ -1,0 +1,7 @@
+=== Native Retail Production Display Service & Movie Presentation ===
+  [external-frame-capture] Captured Frame 0 (LOGOW.SFD) 1280x720 (driver regression pin): FNV1a64=0x2cb5ec60e4e72325, SHA256=ba848e89025edbb7a00d11be30040c23e036d1e57606c86074e65dd2c70191d7
+  [native-design-check] Verified Frame 0 GPU output vs independent CPU reference conversion (max delta <= 2)
+  [external-frame-capture] Captured Frame 1 (OPENINGW.SFD) 1280x720 (driver regression pin): FNV1a64=0x53145fe3f4ded499, SHA256=256021b4912883b1df555b3f88e9f59f32110bb082c175100229ba163cffdca3
+  [native-design-check] Verified Frame 1 GPU output vs independent CPU reference conversion (max delta <= 2)
+  [diagnostic-telemetry] GL draw calls = 2, CPU composited pixels = 0, frame readbacks = 0, diagnostic readbacks = 2, fallback pixels = 0
+PASS: test_retail_display_movie_presentation completed successfully.

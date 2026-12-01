@@ -280,20 +280,21 @@ std::optional<std::uint32_t> NativeRetailRendererCore::module_040b_count(
     return module_040b_count_.load(std::memory_order_relaxed);
 }
 
-namespace renderer_required {
+namespace renderer_diagnostic {
 
-bool construct_core_plugin_040b(NativeRetailRendererCore& core, RetailRendererCoreFailure& f) {
-    if (!core.access(f)) return false;
+bool construct_geometry(NativeRetailRendererCore& core, RetailRendererCoreFailure& f) {
+    auto operation=core.begin_diagnostic_service(0x40b,f);
+    if (!operation) return false;
     if (core.geometry_) {
         f.kind = RetailRendererCoreError::reentrant;
-        f.operation = "040b duplicate plugin registration";
+        f.operation = "diagnostic geometry owner already constructed";
         return false;
     }
     RetailRendererGeometryFailure gf;
     auto module = NativeRetailRendererGeometry::create(core, gf);
     if (!module) {
         f.kind = RetailRendererCoreError::allocation;
-        f.operation = gf.operation ? gf.operation : "040b construction failure";
+        f.operation = gf.operation ? gf.operation : "diagnostic geometry construction failure";
         return false;
     }
     core.geometry_ = std::move(module);
@@ -301,7 +302,7 @@ bool construct_core_plugin_040b(NativeRetailRendererCore& core, RetailRendererCo
     return true;
 }
 
-void destroy_core_plugin_040b(NativeRetailRendererCore& core) noexcept {
+void destroy_geometry(NativeRetailRendererCore& core) noexcept {
     if (core.geometry_) {
         core.geometry_->retire();
         core.geometry_.reset();
@@ -309,6 +310,6 @@ void destroy_core_plugin_040b(NativeRetailRendererCore& core) noexcept {
     }
 }
 
-} // namespace renderer_required
+} // namespace renderer_diagnostic
 
 } // namespace mka::retail

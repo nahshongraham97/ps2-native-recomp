@@ -111,7 +111,7 @@ RetailStartupGate continue_first_scene_at_126420(
     std::shared_ptr<NativeRetailRendererCore> c,
     StartupFailure& f) {
     RetailRendererCoreFailure cf;
-    if (!c->construct_registered(cf)) {
+    if (!c->construct_diagnostic_services(cf)) {
         f = {StartupError::memory_owners, "0412 test scene refusal"};
         return RetailStartupGate::native_failure;
     }
@@ -252,7 +252,7 @@ int main(int argc,char** argv) {
         Fixture fixture{std::filesystem::path(argv[1])};
         RetailRendererCoreFailure cf;
         auto core=NativeRetailRendererCore::for_session(fixture.startup.game_session,fixture.allocator,fixture.startup.content,cf);
-        check(bool(core)&&renderer_required::construct_core_plugin_0412(*core,cf),"actual world module");
+        check(bool(core)&&renderer_diagnostic::construct_world(*core,cf),"actual world module");
         auto module=core->world_module(cf);check(bool(module),"actual world owner module");
         RetailRendererWorldFailure wf;
         auto handle=module->create_world(wf);check(bool(handle),"actual native world creation");
@@ -409,7 +409,7 @@ int main(int argc,char** argv) {
             Fixture revoked_fixture{std::filesystem::path(argv[1])};
             auto revoked_core=NativeRetailRendererCore::for_session(revoked_fixture.startup.game_session,
                 revoked_fixture.allocator,revoked_fixture.startup.content,cf);
-            check(revoked_core&&renderer_required::construct_core_plugin_0412(*revoked_core,cf),"revocation world module");
+            check(revoked_core&&renderer_diagnostic::construct_world(*revoked_core,cf),"revocation world module");
             auto revoked_module=revoked_core->world_module(cf);check(bool(revoked_module),"revocation module owner");
             auto revoked_handle=revoked_module->create_world(wf);check(bool(revoked_handle),"revocation native world");
             auto revoked_world=revoked_module->resolve_world(*revoked_handle,wf);check(bool(revoked_world),"revocation world resolution");
@@ -439,7 +439,7 @@ int main(int argc,char** argv) {
             check(!revoked_owner->close(failure)&&failure.kind==RetailSceneLightOwnerError::owner&&
                   revoking_ticks->state->closed==1&&revoking_ticks->state->owner.expired(),
                   "subscription cleanup completes while revoked world access remains a named refusal");
-            renderer_required::destroy_core_plugin_0412(*revoked_core);
+            renderer_diagnostic::destroy_world(*revoked_core);
         }
 
         {
@@ -530,7 +530,7 @@ int main(int argc,char** argv) {
         check(retired_owner&&module->destroy_world(*handle,wf),"retire world while source owner exists");
         check(!retired_owner->close(failure)&&failure.kind==RetailSceneLightOwnerError::retired&&retired_owner->closed(),
               "already retired world cleanup is named and releases source-owner binding");
-        renderer_required::destroy_core_plugin_0412(*core);
+        renderer_diagnostic::destroy_world(*core);
         std::printf("PASS_NATIVE_SCENE_LIGHT_OWNERS constructed_frames=1 source_numeric_equivalence=0 native_scheduler_equivalence=0 allocation_cuts=%u\n",cuts);
         return 0;
     } catch(const std::exception& e){fail_after=-1;std::fprintf(stderr,"SCENE_LIGHT_OWNER_ASSERTION: %s\n",e.what());return 1;}

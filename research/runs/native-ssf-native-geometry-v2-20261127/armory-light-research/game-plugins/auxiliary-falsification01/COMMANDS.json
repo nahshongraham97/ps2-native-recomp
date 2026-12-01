@@ -1,0 +1,187 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+      "--build",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build",
+      "--target",
+      "test_native_retail_auxiliary_texture",
+      "--parallel",
+      "3"
+    ],
+    "cwd": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01",
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 3.1540186000056565,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\focused_build.stdout.log",
+      "sha256": "52a95768b6d9c6702e2dccca255c3abab8a91f30b05fa0bd8a5db47e22bc03da",
+      "bytes": 315
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\focused_build.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_auxiliary_texture.exe",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01",
+      "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\aux-reference01\\REFERENCE_AUX_ROWS.private.tsv"
+    ],
+    "cwd": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\cwd",
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.16801249999844003,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\positive_auxiliary_texture.stdout.log",
+      "sha256": "ffaf04cb0d1897ee38adc24a10417b8fc47c09c1c268d689f0b476a5475a8ab3",
+      "bytes": 219
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\positive_auxiliary_texture.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+      "-C",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build",
+      "-t",
+      "deps"
+    ],
+    "cwd": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01",
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.41337330000533257,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\ninja_deps_all.stdout.log",
+      "sha256": "a956068013354c2ef9396ef771bf5f81126c304a9220ef21eb30a1875282a9df",
+      "bytes": 50581326
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\ninja_deps_all.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+      "-C",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build",
+      "-t",
+      "compdb"
+    ],
+    "cwd": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01",
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.08307310000236612,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\ninja_compdb.stdout.log",
+      "sha256": "a8b4036bfff706cc3449adca36243d2fe107e71d1f36af4fdb2b1a0608af4736",
+      "bytes": 2206449
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\ninja_compdb.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+      "-C",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build",
+      "-t",
+      "commands",
+      "test_native_retail_auxiliary_texture.exe"
+    ],
+    "cwd": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01",
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 0.05241770000429824,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\link_recipe_auxiliary_texture.stdout.log",
+      "sha256": "94235ca109083113df6ff1d3c13fca818fd8a23b4490285055b1a7d45cf14dbe",
+      "bytes": 307802
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\link_recipe_auxiliary_texture.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\STRICT_DRIVER.py",
+      "--source-root",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "--build-dir",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build",
+      "--build-receipt",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\FOCUSED_BUILD_RECEIPT.json",
+      "--original-volume",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01",
+      "--reference-vectors",
+      "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\aux-reference01\\REFERENCE_AUX_ROWS.private.tsv",
+      "--plant-plan",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\AUXILIARY_SOURCE_PLANT_PLAN01.json",
+      "--output",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\preflight",
+      "--preflight-only"
+    ],
+    "cwd": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01",
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 10.520895399997244,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\driver_preflight.stdout.log",
+      "sha256": "2f0a44504a3f27830f57e87e127f9ff28431a88a822dfc06078af0c76517c032",
+      "bytes": 35
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\driver_preflight.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  {
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\STRICT_DRIVER.py",
+      "--source-root",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "--build-dir",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build",
+      "--build-receipt",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\FOCUSED_BUILD_RECEIPT.json",
+      "--original-volume",
+      "D:\\Codex\\work\\mkar-retail-light-producers-20261130\\gpu-content01",
+      "--reference-vectors",
+      "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\aux-reference01\\REFERENCE_AUX_ROWS.private.tsv",
+      "--plant-plan",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\AUXILIARY_SOURCE_PLANT_PLAN01.json",
+      "--output",
+      "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\plants"
+    ],
+    "cwd": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01",
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 60.332881199996336,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\driver_falsification.stdout.log",
+      "sha256": "e3817548087ea42a8b2c1e8042d2b56d3b93859ca1b4de216eb043e031937fe0",
+      "bytes": 1348
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\auxiliary-falsification01\\driver_falsification.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+]

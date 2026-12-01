@@ -261,20 +261,21 @@ std::optional<std::uint32_t> NativeRetailRendererCore::module_0409_count(
     return texture_dictionaries_ ? 1u : 0u;
 }
 
-namespace renderer_required {
+namespace renderer_diagnostic {
 
-bool construct_core_plugin_0409(NativeRetailRendererCore& core, RetailRendererCoreFailure& f) {
-    if (!core.access(f)) return false;
+bool construct_texture_dictionaries(NativeRetailRendererCore& core, RetailRendererCoreFailure& f) {
+    auto operation=core.begin_diagnostic_service(0x409,f);
+    if (!operation) return false;
     if (core.texture_dictionaries_) {
         f.kind = RetailRendererCoreError::reentrant;
-        f.operation = "0409 duplicate plugin registration";
+        f.operation = "diagnostic texture-dictionary owner already constructed";
         return false;
     }
     RetailRendererTextureDictionaryFailure df;
     auto owner = NativeRetailRendererTextureDictionaries::create(core, df);
     if (!owner) {
         f.kind = RetailRendererCoreError::construction;
-        f.operation = df.operation ? df.operation : "0409 construction failure";
+        f.operation = df.operation ? df.operation : "diagnostic texture-dictionary construction failure";
         return false;
     }
     core.texture_dictionaries_ = std::move(owner);
@@ -282,7 +283,7 @@ bool construct_core_plugin_0409(NativeRetailRendererCore& core, RetailRendererCo
     return true;
 }
 
-void destroy_core_plugin_0409(NativeRetailRendererCore& core) noexcept {
+void destroy_texture_dictionaries(NativeRetailRendererCore& core) noexcept {
     if (core.texture_dictionaries_) {
         core.texture_dictionaries_->retire();
         core.texture_dictionaries_.reset();
@@ -290,6 +291,6 @@ void destroy_core_plugin_0409(NativeRetailRendererCore& core) noexcept {
     }
 }
 
-} // namespace renderer_required
+} // namespace renderer_diagnostic
 
 } // namespace mka::retail

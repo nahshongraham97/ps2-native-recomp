@@ -122,7 +122,7 @@ int main(int argc,char**argv) try {
     check(retirement!=nullptr,"explicit mode GPU retirement host");
     PipelineHarness h(base/"volume");
     RetailRendererCoreFailure core_failure;
-    check(h.core->construct_registered(core_failure),"construct actual native engine modules before baseline measurement");
+    check(h.core->construct_diagnostic_services(core_failure),"construct actual native engine modules before baseline measurement");
     const auto textures=h.core->textures(core_failure);
     const auto materials=h.core->materials(core_failure);
     const auto rasters=h.core->rasters(core_failure);

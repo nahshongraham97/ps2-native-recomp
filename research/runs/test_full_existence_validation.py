@@ -469,7 +469,7 @@ def test_planted_failures():
         bad_ev_dep = json.loads(orig_ev_text)
         bad_ev_dep["00127120"] = {
             "evidence": orig_ev_text,
-            "dependencies": ["00127260", "mka::retail::scene_bootstrap_required::continue_first_scene_at_126420"]
+            "dependencies": ["00127260", "mka::retail::scene_bootstrap_required::continue_first_scene_at_1cdbe0"]
         }
         ev_path.write_text(json.dumps(bad_ev_dep), encoding="utf-8", newline="\n")
         try:

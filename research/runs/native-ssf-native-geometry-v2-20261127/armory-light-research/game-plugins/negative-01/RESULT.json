@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "argv": [
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\cmake\\cmake-4.4.5-windows-x86_64\\bin\\cmake.exe",
+    "--build",
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build",
+    "--target",
+    "test_native_startup_missing_bindings",
+    "-j2"
+  ],
+  "exit": 0,
+  "deadline_seconds": 90,
+  "seconds": 0.2291665000084322,
+  "executable_sha256": "84935c0b7cb09c140de0d3b042d4e93e5fac4e6371e75bf28eae3d841f79dfb3",
+  "uncompressed_log_sha256": "dd3eeba9f4b04bd26ad3febd6ea9df22320c95e72780cf8ce44e7b60c200072d",
+  "log_sha256": "dd3eeba9f4b04bd26ad3febd6ea9df22320c95e72780cf8ce44e7b60c200072d",
+  "log_stream_order": "stdout_stderr_interleaved",
+  "source_commit": "d6416852e108d78f0257a15604771e79b74f5ddf",
+  "tracked_status": "M AGENTS.md\n M HANDOFF.md\n M PORT_STATUS.md\n M README.md\n M REPO_LAYOUT.md\n M ROADMAP.md\n M TASK_BOARD.md\n M cmake/native_game.cmake\n M research/ledger/aot_coverage_inventory.json\n M research/ledger/functions.csv\n M research/ledger/ported_function_evidence.json\n M research/runs/native-ssf-native-geometry-v2-20261127.json\n M research/runs/test_full_existence_validation.py\n M runtime/include/mka/retail_renderer_core.hpp\n M runtime/include/mka/retail_scene_bootstrap_required.hpp\n M runtime/src/native/retail_first_scene_continuations.cpp\n M runtime/src/native/retail_first_scene_game_plugins_required.cpp\n M runtime/src/native/retail_renderer_core.cpp\n M runtime/src/native/retail_renderer_geometry.cpp\n M runtime/src/native/retail_renderer_materials.cpp\n M runtime/src/native/retail_renderer_texture_dictionaries.cpp\n M runtime/src/native/retail_renderer_world.cpp\n M tests/test_native_headless_entry_run.cpp\n M tests/test_retail_archive_mode.cpp\n M tests/test_retail_armory_rocks_emitter.cpp\n M tests/test_retail_armory_rocks_gpu.cpp\n M tests/test_retail_armory_rocks_render.cpp\n M tests/test_retail_armory_rocks_smoke.cpp\n M tests/test_retail_auxiliary_texture.cpp\n M tests/test_retail_hud_submission.cpp\n M tests/test_retail_light_producers_gpu.cpp\n M tests/test_retail_renderer_cameras.cpp\n M tests/test_retail_renderer_geometry.cpp\n M tests/test_retail_renderer_images.cpp\n M tests/test_retail_renderer_materials.cpp\n M tests/test_retail_renderer_rasters.cpp\n M tests/test_retail_renderer_texture_dictionaries.cpp\n M tests/test_retail_renderer_textures.cpp\n M tests/test_retail_renderer_world.cpp\n M tests/test_retail_scene_archive.cpp\n M tests/test_retail_scene_light_owners.cpp\n M tests/test_retail_ssf_native_geometry.cpp\n M tests/test_retail_ssf_scene.cpp\n M tools/research/generate_ledgers.py\n M tools/research/run_check.py",
+  "source_manifest_sha256": "cfd3d1456b600fc157d604fe088844f7812486196ffec7c11d9ca58f76bb94c9",
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "cache_sha256": "ccfcd5e679a5de711c319321c2c5bb0443c2429318356b2627f50b02b10bd36d",
+  "runner_sha256": "9b4918f67f0da3ea05ec12b72869ba369655f394b3861aeb9a367344add5908a",
+  "process_temp": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\check-temp",
+  "phase": "negative",
+  "game_run": false,
+  "visible_window": false,
+  "audio_endpoint": false,
+  "acceptance": "OPEN"
+}

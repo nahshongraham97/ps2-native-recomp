@@ -1,0 +1,250 @@
+00000000 R .refptr._ZTVNSt3__112bad_weak_ptrE
+00000000 R .refptr._ZTVSt12length_error
+00000000 a @feat.00
+00000010 r GCC_except_table0
+00000034 r GCC_except_table1
+000000dc r GCC_except_table11
+0000001c r GCC_except_table113
+00000014 r GCC_except_table118
+00000124 r GCC_except_table13
+00000014 r GCC_except_table14
+00000170 r GCC_except_table21
+00000018 r GCC_except_table22
+000001c4 r GCC_except_table24
+00000068 r GCC_except_table3
+0000022c r GCC_except_table30
+00000014 r GCC_except_table31
+00000278 r GCC_except_table35
+000002b0 r GCC_except_table36
+00000354 r GCC_except_table46
+000003cc r GCC_except_table52
+00000400 r GCC_except_table55
+00000440 r GCC_except_table57
+00000014 r GCC_except_table58
+00000494 r GCC_except_table61
+000004d0 r GCC_except_table63
+0000001c r GCC_except_table65
+0000058c r GCC_except_table72
+0000060c r GCC_except_table81
+0000066c r GCC_except_table86
+00000010 r GCC_except_table87
+000006c8 r GCC_except_table88
+00000010 r GCC_except_table96
+00000014 r GCC_except_table99
+00005af0 T mka::retail::NativeRetailWorld::clear_lights()
+00005090 T mka::retail::NativeRetailWorld::insert_light(mka::retail::RetailWorldLight, bool, mka::retail::RetailRendererWorldFailure&)
+00005670 T mka::retail::NativeRetailWorld::remove_light(unsigned long long, mka::retail::RetailRendererWorldFailure&)
+000005f0 T mka::retail::NativeRetailWorld::retire_world()
+00005450 T mka::retail::NativeRetailWorld::update_light(mka::retail::RetailWorldLight, mka::retail::RetailRendererWorldFailure&)
+000053e0 T mka::retail::NativeRetailWorld::prepend_light(mka::retail::RetailWorldLight, mka::retail::RetailRendererWorldFailure&)
+00004a30 T mka::retail::NativeRetailWorld::add_bsp_sector(mka::retail::RetailWorldBspSector, mka::retail::RetailRendererWorldFailure&)
+000024d0 T mka::retail::NativeRetailWorld::add_scene_object(mka::retail::RetailWorldSceneObject, mka::retail::RetailRendererWorldFailure&)
+00005910 T mka::retail::NativeRetailWorld::bind_scene_lights(std::__1::shared_ptr<mka::retail::NativeRetailSceneLightOwners> const&, mka::retail::RetailRendererWorldFailure&)
+00004f60 T mka::retail::NativeRetailWorld::clear_bsp_sectors()
+00000d00 T mka::retail::NativeRetailWorld::bind_gpu_resources(std::__1::shared_ptr<mka::retail::NativeProductionDisplayService>, std::__1::shared_ptr<mka::video::NativeMovieGpuRetirementOwner>, mka::retail::RetailRendererWorldFailure&)
+00001e90 T mka::retail::NativeRetailWorld::set_hud_submission(mka::retail::RetailHudSubmission const&, mka::retail::RetailRendererWorldFailure&)
+00004970 T mka::retail::NativeRetailWorld::clear_scene_objects()
+000047c0 T mka::retail::NativeRetailWorld::remove_scene_object(mka::retail::NativeRetailWorldSceneObjectHandle const&, mka::retail::RetailRendererWorldFailure&)
+00004650 T mka::retail::NativeRetailWorld::remove_scene_object(unsigned long long, mka::retail::RetailRendererWorldFailure&)
+000013d0 T mka::retail::NativeRetailWorld::resolve_gpu_texture(mka::retail::NativeRetailTextureHandle const&, mka::retail::NativeRetailRendererTextures&, mka::retail::NativeRetailRendererRasters&, mka::retail::RetailRendererWorldFailure&)
+000023f0 T mka::retail::NativeRetailWorld::clear_hud_submission()
+00000f50 T mka::retail::NativeRetailWorld::release_gpu_resources(mka::retail::RetailRendererWorldFailure&)
+00000a20 T mka::retail::NativeRetailWorld::release_gpu_resources()
+00005f90 T mka::retail::NativeRetailWorld::begin_scene_submission(std::__1::shared_ptr<mka::retail::NativeRetailWorld> const&, mka::retail::RetailRendererWorldFailure&)
+00000c10 T mka::retail::NativeRetailWorld::retain_gpu_lit_program(std::__1::shared_ptr<mka::retail::NativeRetailWorldGpuProgramResource>, mka::retail::RetailRendererWorldFailure&)
+000031f0 T mka::retail::NativeRetailWorld::set_scene_object_submission(std::__1::span<mka::retail::NativeRetailWorldSceneObjectHandle const, 18446744073709551615ull>, mka::retail::RetailWorldSceneObjectSubmission, mka::retail::RetailRendererWorldFailure&)
+00003c40 T mka::retail::NativeRetailWorld::set_diagnostic_billboard_vertices(std::__1::span<mka::retail::RetailWorldDiagnosticBillboardUpdate const, 18446744073709551615ull>, mka::retail::RetailRendererWorldFailure&)
+00003490 T mka::retail::NativeRetailWorld::set_scene_object_frames_and_submission(mka::retail::NativeRetailRendererFrames&, std::__1::span<mka::retail::RetailRendererFrameUpdate const, 18446744073709551615ull>, std::__1::span<mka::retail::RetailWorldSceneObjectUpdate const, 18446744073709551615ull>, mka::retail::RetailRendererWorldFailure&)
+00005020 T mka::retail::NativeRetailWorld::add_light(mka::retail::RetailWorldLight, mka::retail::RetailRendererWorldFailure&)
+00000000 T mka::retail::NativeRetailWorld::NativeRetailWorld(std::__1::shared_ptr<mka::retail::NativeRetailGameSession> const&, std::__1::weak_ptr<mka::retail::NativeRetailRendererCore>)
+00000000 T mka::retail::NativeRetailWorld::NativeRetailWorld(std::__1::shared_ptr<mka::retail::NativeRetailGameSession> const&, std::__1::weak_ptr<mka::retail::NativeRetailRendererCore>)
+00000a40 T mka::retail::NativeRetailWorld::~NativeRetailWorld()
+00000710 T mka::retail::NativeRetailWorld::~NativeRetailWorld()
+00000710 T mka::retail::NativeRetailWorld::~NativeRetailWorld()
+00000000 T mka::retail::RetailHudSubmission::RetailHudSubmission(mka::retail::RetailHudSubmission const&)
+00000000 T mka::retail::RetailHudSubmission::~RetailHudSubmission()
+00007470 T mka::retail::renderer_diagnostic::destroy_world(mka::retail::NativeRetailRendererCore&)
+00007330 T mka::retail::renderer_diagnostic::construct_world(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererCoreFailure&)
+00000000 T mka::retail::RetailWorldSceneObject::RetailWorldSceneObject(mka::retail::RetailWorldSceneObject&&)
+00000000 T mka::retail::RetailWorldSceneObject::~RetailWorldSceneObject()
+00000000 T mka::retail::RetailWorldSceneObject::operator=(mka::retail::RetailWorldSceneObject&&)
+00000000 T mka::retail::NativeRetailRasterHandle::operator=(mka::retail::NativeRetailRasterHandle const&)
+00000000 T mka::retail::NativeRetailTextureHandle::operator=(mka::retail::NativeRetailTextureHandle const&)
+00000000 T mka::retail::RetailWorldGpuTextureEntry::~RetailWorldGpuTextureEntry()
+00000000 T mka::retail::NativeRetailWorldGpuResources::poll_retirement()
+00000000 T mka::retail::NativeRetailWorldGpuResources::retry_retirement()
+00000000 T mka::retail::NativeRetailWorldGpuResources::clean()
+00000000 T mka::retail::NativeRetailWorldGpuResources::~NativeRetailWorldGpuResources()
+00000000 T mka::retail::NativeRetailWorldGpuResources::~NativeRetailWorldGpuResources()
+00006900 T mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)
+00006f10 T mka::retail::NativeRetailRendererWorldModule::destroy_world(mka::retail::NativeRetailWorldHandle, mka::retail::RetailRendererWorldFailure&)
+000065c0 T mka::retail::NativeRetailRendererWorldModule::create(mka::retail::NativeRetailRendererCore&, mka::retail::RetailRendererWorldFailure&)
+00006360 T mka::retail::NativeRetailRendererWorldModule::retire()
+00006220 T mka::retail::NativeRetailRendererWorldModule::NativeRetailRendererWorldModule(std::__1::weak_ptr<mka::retail::NativeRetailGameSession>, std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService>, std::__1::weak_ptr<mka::retail::NativeRetailRendererCore>)
+00006220 T mka::retail::NativeRetailRendererWorldModule::NativeRetailRendererWorldModule(std::__1::weak_ptr<mka::retail::NativeRetailGameSession>, std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService>, std::__1::weak_ptr<mka::retail::NativeRetailRendererCore>)
+00006280 T mka::retail::NativeRetailRendererWorldModule::~NativeRetailRendererWorldModule()
+00006280 T mka::retail::NativeRetailRendererWorldModule::~NativeRetailRendererWorldModule()
+00005d00 T mka::retail::NativeRetailWorldSceneSubmissionScope::release()
+00005be0 T mka::retail::NativeRetailWorldSceneSubmissionScope::NativeRetailWorldSceneSubmissionScope(std::__1::shared_ptr<mka::retail::NativeRetailWorld>, std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>)
+00005db0 T mka::retail::NativeRetailWorldSceneSubmissionScope::NativeRetailWorldSceneSubmissionScope(mka::retail::NativeRetailWorldSceneSubmissionScope&&)
+00005be0 T mka::retail::NativeRetailWorldSceneSubmissionScope::NativeRetailWorldSceneSubmissionScope(std::__1::shared_ptr<mka::retail::NativeRetailWorld>, std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>)
+00005db0 T mka::retail::NativeRetailWorldSceneSubmissionScope::NativeRetailWorldSceneSubmissionScope(mka::retail::NativeRetailWorldSceneSubmissionScope&&)
+00005c00 T mka::retail::NativeRetailWorldSceneSubmissionScope::~NativeRetailWorldSceneSubmissionScope()
+00005c00 T mka::retail::NativeRetailWorldSceneSubmissionScope::~NativeRetailWorldSceneSubmissionScope()
+00005dd0 T mka::retail::NativeRetailWorldSceneSubmissionScope::operator=(mka::retail::NativeRetailWorldSceneSubmissionScope&&)
+00000b10 T mka::retail::NativeRetailWorld::gpu_display(mka::retail::RetailRendererWorldFailure&) const
+000001a0 T mka::retail::NativeRetailWorld::access_world(mka::retail::RetailRendererWorldFailure&) const
+00005a20 T mka::retail::NativeRetailWorld::scene_lights(mka::retail::RetailRendererWorldFailure&) const
+00000a80 T mka::retail::NativeRetailWorld::gpu_lit_program(mka::retail::RetailRendererWorldFailure&) const
+00000a60 T mka::retail::NativeRetailWorld::gpu_texture_cache() const
+00001140 T mka::retail::NativeRetailWorld::admit_render_modules(mka::retail::NativeRetailRendererMaterials*, mka::retail::NativeRetailRendererTextures*, mka::retail::NativeRetailRendererRasters*, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererFrames*) const
+00000100 T mka::retail::NativeRetailWorld::same_core(mka::retail::NativeRetailRendererCore const*) const
+00003a00 T mka::retail::NativeRetailRendererCore::world_module(mka::retail::RetailRendererCoreFailure&) const
+000072f0 T mka::retail::NativeRetailRendererCore::module_0412_count(mka::retail::RetailRendererCoreFailure&) const
+000072e0 T mka::retail::NativeRetailRendererWorldModule::active_count() const
+000071b0 T mka::retail::NativeRetailRendererWorldModule::resolve_world(mka::retail::NativeRetailWorldHandle, mka::retail::RetailRendererWorldFailure&) const
+00003b30 T mka::retail::NativeRetailRendererWorldModule::admits_live_world(mka::retail::NativeRetailWorld const*, mka::retail::RetailRendererWorldFailure&) const
+00003a50 T mka::retail::NativeRetailRendererWorldModule::access(mka::retail::RetailRendererWorldFailure&) const
+00006450 T mka::retail::NativeRetailRendererWorldModule::validate(mka::retail::NativeRetailWorldHandle, mka::retail::RetailRendererWorldFailure&) const
+00005ee0 T mka::retail::NativeRetailWorldSceneSubmissionScope::validate(mka::retail::RetailRendererWorldFailure&) const
+00000000 T std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorld*, std::__1::shared_ptr<mka::retail::NativeRetailWorld>::__shared_ptr_default_delete<mka::retail::NativeRetailWorld, mka::retail::NativeRetailWorld>, std::__1::allocator<mka::retail::NativeRetailWorld>>::__get_deleter(std::type_info const&) const
+00007710 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorldRecord*, std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*), std::__1::allocator<mka::retail::NativeRetailWorldRecord>>::__get_deleter(std::type_info const&) const
+00000000 T std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererWorldModule*, std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::__shared_ptr_default_delete<mka::retail::NativeRetailRendererWorldModule, mka::retail::NativeRetailRendererWorldModule>, std::__1::allocator<mka::retail::NativeRetailRendererWorldModule>>::__get_deleter(std::type_info const&) const
+00000000 T std::length_error::length_error[abi:nqe230103](char const*)
+00000000 T std::__1::shared_ptr<mka::video::MovieGpuRetirementReceipt>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::video::NativeMovieGpuRetirementTask>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailWorld>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailRendererCore>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailWorldGpuResources>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailWorldGpuResources>::operator=[abi:nqe230103](std::__1::shared_ptr<mka::retail::NativeRetailWorldGpuResources>&&)
+00000000 T std::__1::shared_ptr<mka::retail::NativeProductionDisplayService>::operator=[abi:nqe230103](std::__1::shared_ptr<mka::retail::NativeProductionDisplayService>&&)
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::shared_ptr[abi:nqe230103]<mka::retail::NativeRetailRendererWorldModule, 0>(mka::retail::NativeRetailRendererWorldModule*)
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService>::~shared_ptr[abi:nqe230103]()
+00000000 T std::__1::unique_ptr<mka::retail::NativeRetailWorld, std::__1::default_delete<mka::retail::NativeRetailWorld>>::~unique_ptr[abi:nqe230103]()
+00000000 T std::__1::unique_ptr<mka::retail::NativeRetailRendererWorldModule, std::__1::default_delete<mka::retail::NativeRetailRendererWorldModule>>::~unique_ptr[abi:nqe230103]()
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailWorldGpuResources> std::__1::make_shared[abi:nqe230103]<mka::retail::NativeRetailWorldGpuResources, 0>()
+00000000 T void std::__1::__destroy_at[abi:nqe230103]<mka::retail::NativeRetailWorldGpuResources>(mka::retail::NativeRetailWorldGpuResources*)
+00000000 T void std::__1::__split_buffer<mka::retail::RetailWorldLight, std::__1::allocator<mka::retail::RetailWorldLight>, std::__1::__split_buffer_pointer_layout>::emplace_back[abi:nqe230103]<mka::retail::RetailWorldLight const&>(mka::retail::RetailWorldLight const&)
+00000000 T std::__1::__split_buffer<mka::retail::RetailWorldLight, std::__1::allocator<mka::retail::RetailWorldLight>, std::__1::__split_buffer_pointer_layout>::~__split_buffer[abi:nqe230103]()
+00000000 T std::__1::__split_buffer<mka::retail::RetailWorldBspSector, std::__1::allocator<mka::retail::RetailWorldBspSector>, std::__1::__split_buffer_pointer_layout>::~__split_buffer[abi:nqe230103]()
+00000000 T std::__1::__split_buffer<mka::retail::RetailWorldGpuTextureEntry, std::__1::allocator<mka::retail::RetailWorldGpuTextureEntry>, std::__1::__split_buffer_pointer_layout>::clear[abi:nqe230103]()
+00000000 T std::__1::__split_buffer<mka::retail::RetailWorldGpuTextureEntry, std::__1::allocator<mka::retail::RetailWorldGpuTextureEntry>, std::__1::__split_buffer_pointer_layout>::~__split_buffer[abi:nqe230103]()
+00000000 T std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldLightRecord, std::__1::allocator<mka::retail::NativeRetailWorldLightRecord>>::__on_zero_shared()
+00000000 T std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldLightRecord, std::__1::allocator<mka::retail::NativeRetailWorldLightRecord>>::__on_zero_shared_weak()
+00000000 T std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldLightRecord, std::__1::allocator<mka::retail::NativeRetailWorldLightRecord>>::~__shared_ptr_emplace()
+00000000 T std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldGpuResources, std::__1::allocator<mka::retail::NativeRetailWorldGpuResources>>::__on_zero_shared()
+00000000 T std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldGpuResources, std::__1::allocator<mka::retail::NativeRetailWorldGpuResources>>::__on_zero_shared_weak()
+00000000 T std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldGpuResources, std::__1::allocator<mka::retail::NativeRetailWorldGpuResources>>::~__shared_ptr_emplace()
+00000000 T std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldSceneObjectRecord, std::__1::allocator<mka::retail::NativeRetailWorldSceneObjectRecord>>::__on_zero_shared()
+00000000 T std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldSceneObjectRecord, std::__1::allocator<mka::retail::NativeRetailWorldSceneObjectRecord>>::__on_zero_shared_weak()
+00000000 T std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldSceneObjectRecord, std::__1::allocator<mka::retail::NativeRetailWorldSceneObjectRecord>>::~__shared_ptr_emplace()
+00000000 T std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorld*, std::__1::shared_ptr<mka::retail::NativeRetailWorld>::__shared_ptr_default_delete<mka::retail::NativeRetailWorld, mka::retail::NativeRetailWorld>, std::__1::allocator<mka::retail::NativeRetailWorld>>::__on_zero_shared()
+00000000 T std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorld*, std::__1::shared_ptr<mka::retail::NativeRetailWorld>::__shared_ptr_default_delete<mka::retail::NativeRetailWorld, mka::retail::NativeRetailWorld>, std::__1::allocator<mka::retail::NativeRetailWorld>>::__on_zero_shared_weak()
+00000000 T std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorld*, std::__1::shared_ptr<mka::retail::NativeRetailWorld>::__shared_ptr_default_delete<mka::retail::NativeRetailWorld, mka::retail::NativeRetailWorld>, std::__1::allocator<mka::retail::NativeRetailWorld>>::~__shared_ptr_pointer()
+00007660 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorldRecord*, std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*), std::__1::allocator<mka::retail::NativeRetailWorldRecord>>::__on_zero_shared()
+00007760 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorldRecord*, std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*), std::__1::allocator<mka::retail::NativeRetailWorldRecord>>::__on_zero_shared_weak()
+00007610 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorldRecord*, std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*), std::__1::allocator<mka::retail::NativeRetailWorldRecord>>::~__shared_ptr_pointer()
+000075b0 t std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorldRecord*, std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*), std::__1::allocator<mka::retail::NativeRetailWorldRecord>>::~__shared_ptr_pointer()
+00000000 T std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererWorldModule*, std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::__shared_ptr_default_delete<mka::retail::NativeRetailRendererWorldModule, mka::retail::NativeRetailRendererWorldModule>, std::__1::allocator<mka::retail::NativeRetailRendererWorldModule>>::__on_zero_shared()
+00000000 T std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererWorldModule*, std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::__shared_ptr_default_delete<mka::retail::NativeRetailRendererWorldModule, mka::retail::NativeRetailRendererWorldModule>, std::__1::allocator<mka::retail::NativeRetailRendererWorldModule>>::__on_zero_shared_weak()
+00000000 T std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererWorldModule*, std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::__shared_ptr_default_delete<mka::retail::NativeRetailRendererWorldModule, mka::retail::NativeRetailRendererWorldModule>, std::__1::allocator<mka::retail::NativeRetailRendererWorldModule>>::~__shared_ptr_pointer()
+00000000 T std::__1::__throw_bad_weak_ptr[abi:nqe230103]()
+00000000 T std::__1::__throw_length_error[abi:nqe230103](char const*)
+00000000 T void std::__1::__optional_storage_base<mka::retail::RetailArmoryLitDraw, false>::__assign_from[abi:nqe230103]<std::__1::__optional_move_assign_base<mka::retail::RetailArmoryLitDraw, false>>(std::__1::__optional_move_assign_base<mka::retail::RetailArmoryLitDraw, false>&&)
+00000000 T std::__1::__exception_guard_exceptions<std::__1::vector<mka::retail::RetailHudQuad, std::__1::allocator<mka::retail::RetailHudQuad>>::__destroy_vector>::~__exception_guard_exceptions[abi:nqe230103]()
+00007520 t std::__1::__exception_guard_exceptions<std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord>::shared_ptr[abi:nqe230103]<mka::retail::NativeRetailWorldRecord, std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*), 0>(mka::retail::NativeRetailWorldRecord*, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'()>::~__exception_guard_exceptions[abi:nqe230103]()
+00000000 T std::__1::__split_buffer_pointer_layout<std::__1::__split_buffer<mka::retail::RetailWorldLight, std::__1::allocator<mka::retail::RetailWorldLight>, std::__1::__split_buffer_pointer_layout>, mka::retail::RetailWorldLight, std::__1::allocator<mka::retail::RetailWorldLight>>::__relocate_with_pivot[abi:nqe230103](mka::retail::RetailWorldLight*, mka::retail::RetailWorldLight*&, mka::retail::RetailWorldLight*&, mka::retail::RetailWorldLight*&)
+00000000 T std::__1::__split_buffer_pointer_layout<std::__1::__split_buffer<mka::retail::RetailWorldBspSector, std::__1::allocator<mka::retail::RetailWorldBspSector>, std::__1::__split_buffer_pointer_layout>, mka::retail::RetailWorldBspSector, std::__1::allocator<mka::retail::RetailWorldBspSector>>::__relocate[abi:nqe230103](mka::retail::RetailWorldBspSector*&, mka::retail::RetailWorldBspSector*&, mka::retail::RetailWorldBspSector*&)
+00000000 T void std::__1::__uninitialized_allocator_relocate[abi:nqe230103]<std::__1::allocator<mka::retail::RetailWorldGpuTextureEntry>, mka::retail::RetailWorldGpuTextureEntry*>(std::__1::allocator<mka::retail::RetailWorldGpuTextureEntry>&, mka::retail::RetailWorldGpuTextureEntry*, mka::retail::RetailWorldGpuTextureEntry*, mka::retail::RetailWorldGpuTextureEntry*)
+00000000 T std::__1::vector<mka::retail::RetailHudQuad, std::__1::allocator<mka::retail::RetailHudQuad>>::__throw_length_error[abi:nqe230103]()
+00000000 T std::__1::vector<mka::retail::RetailWorldLight, std::__1::allocator<mka::retail::RetailWorldLight>>::__throw_length_error[abi:nqe230103]()
+00000000 T mka::retail::RetailWorldLight* std::__1::vector<mka::retail::RetailWorldLight, std::__1::allocator<mka::retail::RetailWorldLight>>::__emplace_back_slow_path[abi:nqe230103]<mka::retail::RetailWorldLight const&>(mka::retail::RetailWorldLight const&)
+00000000 T std::__1::vector<mka::retail::RetailWorldLight, std::__1::allocator<mka::retail::RetailWorldLight>>::insert[abi:nqe230103](std::__1::__wrap_iter<mka::retail::RetailWorldLight const*>, mka::retail::RetailWorldLight const&)
+00000000 T std::__1::vector<mka::retail::RetailWorldBspSector, std::__1::allocator<mka::retail::RetailWorldBspSector>>::__throw_length_error[abi:nqe230103]()
+00000000 T mka::retail::RetailWorldBspSector* std::__1::vector<mka::retail::RetailWorldBspSector, std::__1::allocator<mka::retail::RetailWorldBspSector>>::__emplace_back_slow_path[abi:nqe230103]<mka::retail::RetailWorldBspSector>(mka::retail::RetailWorldBspSector&&)
+00000000 T std::__1::vector<mka::retail::RetailWorldBspSector, std::__1::allocator<mka::retail::RetailWorldBspSector>>::reserve[abi:nqe230103](unsigned long long)
+00000000 T std::__1::vector<mka::retail::RetailWorldBspSector, std::__1::allocator<mka::retail::RetailWorldBspSector>>::push_back[abi:nqe230103](mka::retail::RetailWorldBspSector&&)
+00000000 T std::__1::vector<mka::retail::RetailWorldSceneObject, std::__1::allocator<mka::retail::RetailWorldSceneObject>>::__throw_length_error[abi:nqe230103]()
+00000000 T mka::retail::RetailWorldSceneObject* std::__1::vector<mka::retail::RetailWorldSceneObject, std::__1::allocator<mka::retail::RetailWorldSceneObject>>::__emplace_back_slow_path[abi:nqe230103]<mka::retail::RetailWorldSceneObject>(mka::retail::RetailWorldSceneObject&&)
+00000000 T std::__1::vector<mka::retail::RetailWorldSceneObject, std::__1::allocator<mka::retail::RetailWorldSceneObject>>::erase[abi:nqe230103](std::__1::__wrap_iter<mka::retail::RetailWorldSceneObject const*>)
+00000000 T std::__1::vector<mka::retail::RetailWorldSceneObject, std::__1::allocator<mka::retail::RetailWorldSceneObject>>::reserve[abi:nqe230103](unsigned long long)
+00000000 T std::__1::vector<mka::retail::RetailWorldSceneObject, std::__1::allocator<mka::retail::RetailWorldSceneObject>>::push_back[abi:nqe230103](mka::retail::RetailWorldSceneObject&&)
+00000000 T std::__1::vector<mka::retail::RetailWorldGpuTextureEntry, std::__1::allocator<mka::retail::RetailWorldGpuTextureEntry>>::__throw_length_error[abi:nqe230103]()
+00000000 T mka::retail::RetailWorldGpuTextureEntry* std::__1::vector<mka::retail::RetailWorldGpuTextureEntry, std::__1::allocator<mka::retail::RetailWorldGpuTextureEntry>>::__emplace_back_slow_path[abi:nqe230103]<mka::retail::RetailWorldGpuTextureEntry>(mka::retail::RetailWorldGpuTextureEntry&&)
+00000000 T std::__1::vector<mka::retail::RetailWorldGpuTextureEntry, std::__1::allocator<mka::retail::RetailWorldGpuTextureEntry>>::clear[abi:nqe230103]()
+00000000 T std::__1::vector<mka::retail::RetailWorldGpuTextureEntry, std::__1::allocator<mka::retail::RetailWorldGpuTextureEntry>>::push_back[abi:nqe230103](mka::retail::RetailWorldGpuTextureEntry&&)
+00000000 T std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord>>>::__throw_length_error[abi:nqe230103]()
+00000000 T std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>>>::__throw_length_error[abi:nqe230103]()
+00000000 T std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>>>::pop_back[abi:nqe230103]()
+00000000 T std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>>>::__throw_length_error[abi:nqe230103]()
+00000000 T std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>>>::erase[abi:nqe230103](std::__1::__wrap_iter<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord> const*>)
+00000000 T std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>>>::push_back[abi:nqe230103](std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>&&)
+00000000 T std::__1::vector<std::byte, std::__1::allocator<std::byte>>::__throw_length_error[abi:nqe230103]()
+00000000 T void std::__1::vector<std::byte, std::__1::allocator<std::byte>>::assign[abi:nqe230103]<std::__1::__wrap_iter<std::byte*>, 0>(std::__1::__wrap_iter<std::byte*>, std::__1::__wrap_iter<std::byte*>)
+000045c0 t std::__1::__wrap_iter<mka::retail::RetailWorldSceneObject*> std::__1::find_if[abi:nqe230103]<std::__1::__wrap_iter<mka::retail::RetailWorldSceneObject*>, mka::retail::NativeRetailWorld::set_diagnostic_billboard_vertices(std::__1::span<mka::retail::RetailWorldDiagnosticBillboardUpdate const, 18446744073709551615ull>, mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::__wrap_iter<mka::retail::RetailWorldSceneObject*>, std::__1::__wrap_iter<mka::retail::RetailWorldSceneObject*>, mka::retail::NativeRetailWorld::set_diagnostic_billboard_vertices(std::__1::span<mka::retail::RetailWorldDiagnosticBillboardUpdate const, 18446744073709551615ull>, mka::retail::RetailRendererWorldFailure&)::$_0)
+00003bb0 t std::__1::__wrap_iter<mka::retail::RetailWorldSceneObject*> std::__1::find_if[abi:nqe230103]<std::__1::__wrap_iter<mka::retail::RetailWorldSceneObject*>, mka::retail::NativeRetailWorld::set_scene_object_frames_and_submission(mka::retail::NativeRetailRendererFrames&, std::__1::span<mka::retail::RetailRendererFrameUpdate const, 18446744073709551615ull>, std::__1::span<mka::retail::RetailWorldSceneObjectUpdate const, 18446744073709551615ull>, mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::__wrap_iter<mka::retail::RetailWorldSceneObject*>, std::__1::__wrap_iter<mka::retail::RetailWorldSceneObject*>, mka::retail::NativeRetailWorld::set_scene_object_frames_and_submission(mka::retail::NativeRetailRendererFrames&, std::__1::span<mka::retail::RetailRendererFrameUpdate const, 18446744073709551615ull>, std::__1::span<mka::retail::RetailWorldSceneObjectUpdate const, 18446744073709551615ull>, mka::retail::RetailRendererWorldFailure&)::$_0)
+00000000 T _ZNSt3__18optionalIN3mka6retail19RetailHudSubmissionEEaSB9nqe230103IS3_TnNS_9enable_ifIXsr4_AndINS_17integral_constantIbXntu9__is_sameu14__remove_cvrefIT_ES4_EEEENS_7_OrImplIXaantcvbsr10_IsNotSameIS9_S3_EE5valuenesZT1_Li0EEE7_ResultINS7_IbXntu9__is_sameS9_S3_EEEENS_4_NotINS_9is_scalarIS3_EEEEEENS_16is_constructibleIS3_JS8_EEENS_13is_assignableIRS3_S8_EEEE5valueEiE4typeELi0EEERS4_OS8_
+00000000 T std::__1::weak_ptr<mka::video::NativeMovieGpuRetirementOwner>& std::__1::weak_ptr<mka::video::NativeMovieGpuRetirementOwner>::operator=[abi:nqe230103]<mka::video::NativeMovieGpuRetirementOwner, 0>(std::__1::shared_ptr<mka::video::NativeMovieGpuRetirementOwner> const&)
+00000000 T std::__throw_bad_array_new_length[abi:nqe230103]()
+00000000 R typeinfo for mka::video::NativeMovieGpuRetirementTask
+00000000 R typeinfo for mka::retail::NativeRetailWorld
+00000000 R typeinfo for mka::retail::NativeRetailRenderWorld
+00000000 R typeinfo for mka::retail::NativeRetailWorldGpuResources
+00000000 R typeinfo for std::__1::bad_weak_ptr
+00000000 R typeinfo for std::__1::__shared_count
+00000000 R typeinfo for std::__1::__shared_weak_count
+00000000 R typeinfo for std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldLightRecord, std::__1::allocator<mka::retail::NativeRetailWorldLightRecord>>
+00000000 R typeinfo for std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldGpuResources, std::__1::allocator<mka::retail::NativeRetailWorldGpuResources>>
+00000000 R typeinfo for std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldSceneObjectRecord, std::__1::allocator<mka::retail::NativeRetailWorldSceneObjectRecord>>
+00000000 R typeinfo for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorld*, std::__1::shared_ptr<mka::retail::NativeRetailWorld>::__shared_ptr_default_delete<mka::retail::NativeRetailWorld, mka::retail::NativeRetailWorld>, std::__1::allocator<mka::retail::NativeRetailWorld>>
+000014f0 r typeinfo for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorldRecord*, std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*), std::__1::allocator<mka::retail::NativeRetailWorldRecord>>
+00000000 R typeinfo for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererWorldModule*, std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::__shared_ptr_default_delete<mka::retail::NativeRetailRendererWorldModule, mka::retail::NativeRetailRendererWorldModule>, std::__1::allocator<mka::retail::NativeRetailRendererWorldModule>>
+00000000 R typeinfo for std::logic_error
+00000000 R typeinfo for std::length_error
+00000000 R typeinfo for std::bad_array_new_length
+00000000 R typeinfo for std::bad_alloc
+00000000 R typeinfo for std::exception
+00000000 R typeinfo name for mka::video::NativeMovieGpuRetirementTask
+00000000 R typeinfo name for mka::retail::NativeRetailWorld
+00000000 R typeinfo name for mka::retail::NativeRetailRenderWorld
+00000000 R typeinfo name for mka::retail::NativeRetailWorldGpuResources
+00000000 R typeinfo name for std::__1::shared_ptr<mka::retail::NativeRetailWorld>::__shared_ptr_default_delete<mka::retail::NativeRetailWorld, mka::retail::NativeRetailWorld>
+00000000 R typeinfo name for std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::__shared_ptr_default_delete<mka::retail::NativeRetailRendererWorldModule, mka::retail::NativeRetailRendererWorldModule>
+00000000 R typeinfo name for std::__1::bad_weak_ptr
+00000000 R typeinfo name for std::__1::__shared_count
+00000000 R typeinfo name for std::__1::__shared_weak_count
+00000000 R typeinfo name for std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldLightRecord, std::__1::allocator<mka::retail::NativeRetailWorldLightRecord>>
+00000000 R typeinfo name for std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldGpuResources, std::__1::allocator<mka::retail::NativeRetailWorldGpuResources>>
+00000000 R typeinfo name for std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldSceneObjectRecord, std::__1::allocator<mka::retail::NativeRetailWorldSceneObjectRecord>>
+00000000 R typeinfo name for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorld*, std::__1::shared_ptr<mka::retail::NativeRetailWorld>::__shared_ptr_default_delete<mka::retail::NativeRetailWorld, mka::retail::NativeRetailWorld>, std::__1::allocator<mka::retail::NativeRetailWorld>>
+00001508 r typeinfo name for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorldRecord*, std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*), std::__1::allocator<mka::retail::NativeRetailWorldRecord>>
+00000000 R typeinfo name for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererWorldModule*, std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::__shared_ptr_default_delete<mka::retail::NativeRetailRendererWorldModule, mka::retail::NativeRetailRendererWorldModule>, std::__1::allocator<mka::retail::NativeRetailRendererWorldModule>>
+00000000 R typeinfo name for std::logic_error
+00000000 R typeinfo name for std::length_error
+00000000 R typeinfo name for std::bad_array_new_length
+00000000 R typeinfo name for std::bad_alloc
+00000000 R typeinfo name for std::exception
+00001646 r typeinfo name for std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*)
+000000d0 R vtable for mka::retail::NativeRetailWorld
+00000000 R vtable for mka::retail::NativeRetailRenderWorld
+00000000 R vtable for mka::retail::NativeRetailWorldGpuResources
+00000000 R vtable for std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldLightRecord, std::__1::allocator<mka::retail::NativeRetailWorldLightRecord>>
+00000000 R vtable for std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldGpuResources, std::__1::allocator<mka::retail::NativeRetailWorldGpuResources>>
+00000000 R vtable for std::__1::__shared_ptr_emplace[abi:nqe230103]<mka::retail::NativeRetailWorldSceneObjectRecord, std::__1::allocator<mka::retail::NativeRetailWorldSceneObjectRecord>>
+00000000 R vtable for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorld*, std::__1::shared_ptr<mka::retail::NativeRetailWorld>::__shared_ptr_default_delete<mka::retail::NativeRetailWorld, mka::retail::NativeRetailWorld>, std::__1::allocator<mka::retail::NativeRetailWorld>>
+000014b8 r vtable for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailWorldRecord*, std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*), std::__1::allocator<mka::retail::NativeRetailWorldRecord>>
+00000000 R vtable for std::__1::__shared_ptr_pointer[abi:nqe230103]<mka::retail::NativeRetailRendererWorldModule*, std::__1::shared_ptr<mka::retail::NativeRetailRendererWorldModule>::__shared_ptr_default_delete<mka::retail::NativeRetailRendererWorldModule, mka::retail::NativeRetailRendererWorldModule>, std::__1::allocator<mka::retail::NativeRetailRendererWorldModule>>
+000074d0 t std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> mka::retail::(anonymous namespace)::heap_object<mka::retail::NativeRetailWorldRecord, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0>(std::__1::shared_ptr<mka::retail::NativeRetailRendererAllocatorService> const&, mka::retail::RetailRendererWorldFailure&, mka::retail::NativeRetailRendererWorldModule::create_world(mka::retail::RetailRendererWorldFailure&)::$_0)::'lambda'(mka::retail::NativeRetailWorldRecord*)::~()
+00004ee0 t mka::retail::NativeRetailWorld::add_bsp_sector(mka::retail::RetailWorldBspSector, mka::retail::RetailRendererWorldFailure&)::BspMutationGuard::~BspMutationGuard()
+00003170 t mka::retail::NativeRetailWorld::add_scene_object(mka::retail::RetailWorldSceneObject, mka::retail::RetailRendererWorldFailure&)::MutationGuard::~MutationGuard()
+00003040 t _ZZN3mka6retail17NativeRetailWorld16add_scene_objectENS0_22RetailWorldSceneObjectERNS0_26RetailRendererWorldFailureEENK3$_0clINSt3__16vectorINS7_10shared_ptrINS0_34NativeRetailWorldSceneObjectRecordEEENS7_9allocatorISB_EEEEEEDaRT_
+00003110 t _ZZN3mka6retail17NativeRetailWorld16add_scene_objectENS0_22RetailWorldSceneObjectERNS0_26RetailRendererWorldFailureEENK3$_0clINSt3__16vectorIS2_NS7_9allocatorIS2_EEEEEEDaRT_
+00002370 t mka::retail::NativeRetailWorld::set_hud_submission(mka::retail::RetailHudSubmission const&, mka::retail::RetailRendererWorldFailure&)::HudMutationGuard::~HudMutationGuard()
+00000148 r mka::retail::NativeRetailWorld::gpu_texture_cache() const::empty
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord>& std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord>>>::emplace_back[abi:nqe230103]<std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> const&>(std::__1::shared_ptr<mka::retail::NativeRetailWorldRecord> const&)::'lambda0'()::operator()[abi:nqe230103]() const
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>& std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>>>::emplace_back[abi:nqe230103]<std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>>(std::__1::shared_ptr<mka::retail::NativeRetailWorldLightRecord>&&)::'lambda0'()::operator()[abi:nqe230103]() const
+00000000 T std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>& std::__1::vector<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>, std::__1::allocator<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>>>::emplace_back[abi:nqe230103]<std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>>(std::__1::shared_ptr<mka::retail::NativeRetailWorldSceneObjectRecord>&&)::'lambda0'()::operator()[abi:nqe230103]() const
+00000000 T __clang_call_terminate

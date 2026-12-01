@@ -76,8 +76,10 @@ namespace mka::retail::renderer_required{
 #define OTHER(ID,V) bool construct_core_plugin_##ID(NativeRetailRendererCore& c,RetailRendererCoreFailure& f){return fixture_construct(V,c,f);} \
  void destroy_core_plugin_##ID(NativeRetailRendererCore&)noexcept{if(later!=Later::allow)std::abort();}
 OTHER(0409,0x409) OTHER(040b,0x40b)
-// Actual0408/0412/040A services are now linked dependencies. The
-// refusal/transfer fixture remains at0409; all original assertions remain.
+// Actual0408 remains linked. Source0409/0412/040A/040B are explicit
+// test-only suffix fixtures; host diagnostic services are not source callbacks.
+OTHER(0412,0x412)
+OTHER(040a,0x40a)
 #undef OTHER
 void transform_point_exact(RetailRendererPoint3&,const RetailRendererPoint3&,const RetailRendererAffine&){std::abort();}
 void transform_points_exact(std::span<RetailRendererPoint3>,std::span<const RetailRendererPoint3>,const RetailRendererAffine&){std::abort();}

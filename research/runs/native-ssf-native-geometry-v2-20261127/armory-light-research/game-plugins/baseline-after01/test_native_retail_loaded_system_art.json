@@ -1,0 +1,28 @@
+{
+  "name": "test_native_retail_loaded_system_art",
+  "argv": [
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_loaded_system_art.exe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+    "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\f7b9300\\fixture"
+  ],
+  "cwd": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\cwd",
+  "expected_exit": 0,
+  "exit_code": 0,
+  "status": "PASS",
+  "seconds": 2.013812200006214,
+  "binary": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\test_native_retail_loaded_system_art.exe",
+    "bytes": 3155968,
+    "sha256": "9f4346cd7c9393833ed0045d481353ac71135a6d187e90d15cc3c9d07c5c59b6"
+  },
+  "stdout": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_native_retail_loaded_system_art.stdout.log",
+    "bytes": 196,
+    "sha256": "058180c79b02f51d57efedaa7bd2c0b3292eefbab882fa2a995935c6b953c66a"
+  },
+  "stderr": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\test_native_retail_loaded_system_art.stderr.log",
+    "bytes": 139,
+    "sha256": "bb613e90fdf91d43e66d0b261abb6be1deaee144aba3f92962206df7ec9b6b65"
+  }
+}

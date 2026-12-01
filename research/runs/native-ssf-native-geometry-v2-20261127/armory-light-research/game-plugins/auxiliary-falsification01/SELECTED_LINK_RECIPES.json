@@ -1,0 +1,287 @@
+[
+  {
+    "family": "auxiliary_texture",
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-O3",
+      "-DNDEBUG",
+      "-static-libgcc",
+      "-static-libstdc++",
+      "CMakeFiles/test_native_retail_auxiliary_texture.dir/tests/test_retail_auxiliary_texture.cpp.obj",
+      "-o",
+      "test_native_retail_auxiliary_texture.exe",
+      "-Wl,--out-implib,libtest_native_retail_auxiliary_texture.dll.a",
+      "-Wl,--major-image-version,0,--minor-image-version,0",
+      "-LC:/Users/nahsh/MKPORT~1/ARMAGE~1/ARMAGE~1/external/forks/PS9D3A~1/THIRD_~1/sdl2/lib",
+      "libmka_native_retail_system_art_cpu.a",
+      "-lopengl32",
+      "-lgdi32",
+      "-luser32",
+      "-lbcrypt",
+      "libmka_native_retail_startup.a",
+      "libmka_native_retail_system_art_cpu.a",
+      "libmka_native_retail_startup.a",
+      "libmka_native_retail_sound_runtime.a",
+      "libmka_native_retail_text_storage.a",
+      "libmka_native_save_store.a",
+      "libmka_native_retail_middleware_frame.a",
+      "libmka_native_retail_file_paths.a",
+      "libmka_native_retail_crt.a",
+      "libmka_native_retail_platform.a",
+      "libmka_native_media.a",
+      "-lopengl32",
+      "-lgdi32",
+      "-luser32",
+      "libmka_native_user_paths.a",
+      "-lshell32",
+      "libmka_native_gpu_completion.a",
+      "libmka_native_audio_device.a",
+      "-lole32",
+      "-luuid",
+      "libmka_native_retail_loading.a",
+      "libmka_native_retail_keyboard.a",
+      "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/lib/libSDL2.dll.a",
+      "libmka_native_retail_profile_owners.a",
+      "libmka_native_retail_memory_owners.a",
+      "libmka_native_wave_allocation.a",
+      "libmka_native_allocation_profile.a",
+      "libmka_native_allocation_class.a",
+      "libmka_native_heap.a",
+      "libmka_native_retail_game_resource_registry.a",
+      "libmka_native_permanent_string_data.a",
+      "libmka_native_sound_resources.a",
+      "libmka_native_retail_ssf.a",
+      "-lbcrypt",
+      "libmka_native_art_section_data.a",
+      "libmka_native_retail_archive.a",
+      "libmka_native_content_volume.a",
+      "libmka_native_typed_retail.a",
+      "libmka_native_retail_game_session.a",
+      "libmka_native_retail_task_registry.a",
+      "-lpthread",
+      "libmka_native_profile_aggregate.a",
+      "libmka_native_profile_preferences.a",
+      "libmka_native_saved_profile_child.a",
+      "libmka_native_saved_profile_defaults.a",
+      "libmka_native_material.a",
+      "libmka_native_game_actions.a",
+      "-lkernel32",
+      "-luser32",
+      "-lgdi32",
+      "-lwinspool",
+      "-lshell32",
+      "-lole32",
+      "-loleaut32",
+      "-luuid",
+      "-lcomdlg32",
+      "-ladvapi32"
+    ],
+    "inputs": [
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\CMakeFiles\\test_native_retail_auxiliary_texture.dir\\tests\\test_retail_auxiliary_texture.cpp.obj",
+        "sha256": "d3a8d048755adfd687228bead07fffff109678237c9d3a1107fe5f9c0e8d08d7",
+        "bytes": 211033
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_system_art_cpu.a",
+        "sha256": "c163d96646ecda65830141e42304b8f1c758db5c81731dd65d4ad843abfcc2de",
+        "bytes": 43988
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_startup.a",
+        "sha256": "f93f7281640e816e0987d75d0ccc8e690653489a3534fd9e61107dd3070a053f",
+        "bytes": 6376110
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_system_art_cpu.a",
+        "sha256": "c163d96646ecda65830141e42304b8f1c758db5c81731dd65d4ad843abfcc2de",
+        "bytes": 43988
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_startup.a",
+        "sha256": "f93f7281640e816e0987d75d0ccc8e690653489a3534fd9e61107dd3070a053f",
+        "bytes": 6376110
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_sound_runtime.a",
+        "sha256": "2b00084d4c4b22ba57822eeacc04b8b8d2f3110abd708fff22e14dbb1fa903d6",
+        "bytes": 102636
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_text_storage.a",
+        "sha256": "0a740ba2df8257a2423d630384a7d3e3f7b7fdb9c6e26b5816a5694cd47ba01a",
+        "bytes": 23504
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_save_store.a",
+        "sha256": "5c1e139e006a879e993464da2b76c34354d1788c206894297672b586c2154a9c",
+        "bytes": 98448
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_middleware_frame.a",
+        "sha256": "cf2cda15d2b3dfaca6afa2b1ed9ddf8f60cfb09d51c6f836cca1d0a45f23df23",
+        "bytes": 23278
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_file_paths.a",
+        "sha256": "653ca8603eb88943d332a014ce3097089b5f7c92bd06dad617a7a74bbc466996",
+        "bytes": 28682
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_crt.a",
+        "sha256": "c5d2f3405119bc7ec9501b6869967bf05ed13e5cfa3a94aa8490573d9eff4184",
+        "bytes": 57476
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_platform.a",
+        "sha256": "2a5437706d2b9f1175cca620a321daf49b62fe9cce7643b28f450ee174653e39",
+        "bytes": 213762
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_media.a",
+        "sha256": "d1b58fe986126357ed6e7a3e188315199eeea061721085ab368b849a03c4707b",
+        "bytes": 2338322
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_user_paths.a",
+        "sha256": "ecb3b69e9be568c2b9948f08ce975daf1c44ff6e44403d7ec29bc21c5dd9dc9d",
+        "bytes": 26882
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_gpu_completion.a",
+        "sha256": "9fe68cead8ac140daa264acc4de83ccee2ca3c8a5f1dff6ec58ae7fb71321cd0",
+        "bytes": 89898
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_audio_device.a",
+        "sha256": "6c3270a2a8bd2fb42a57db6c27f2577cba89e723437754ada4e68d313e641407",
+        "bytes": 37934
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_loading.a",
+        "sha256": "400db35b282842c19c696b5575ee7a4139ab5b9c1e3fdd79a8d09b29dfbd22e0",
+        "bytes": 6302
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_keyboard.a",
+        "sha256": "6ec647731fae7eefa14b910834da1dc58cf9f8679dd968421e0978d6f03ba5be",
+        "bytes": 33080
+      },
+      {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\third_party\\sdl2\\lib\\libSDL2.dll.a",
+        "sha256": "e482193c3db358936fa40b830745a93cbe0b11d868b450879b0f5d823a5aff21",
+        "bytes": 553152
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_profile_owners.a",
+        "sha256": "6afe376e57e6488a7cd958e0d5ccc3609bbaa5c30bfb6e6d73d6d350869f5f3e",
+        "bytes": 38866
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_memory_owners.a",
+        "sha256": "5839bfe3019be9fb03fb77f59847dd3ea3e436168798774c2eaee64096eabfed",
+        "bytes": 46716
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_wave_allocation.a",
+        "sha256": "d8a46c2cd147a1ed51dfbd1789b98d10463917ec113976bb5ea0d5331ef0d9bb",
+        "bytes": 15056
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_allocation_profile.a",
+        "sha256": "1cc4d04a551ced99d4f1e77ba2567d3bf80b61b63ab8e7864773ed8bc25539aa",
+        "bytes": 3808
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_allocation_class.a",
+        "sha256": "e9c94a39c8d54f64facd028eddf867a31a2175a280828a95e0923b20f55cad22",
+        "bytes": 19708
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_heap.a",
+        "sha256": "ed73a762d62c6b0aa01f8235a36197c5260057bf270f39bd508053267e54648d",
+        "bytes": 45972
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_game_resource_registry.a",
+        "sha256": "5b23dad0dd868c87a441185485abe62cf819ddb627ea879b290296abb4a99b20",
+        "bytes": 90830
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_permanent_string_data.a",
+        "sha256": "efe97dba71318e39e42a52403b70c59f9c534de48e40a9e264431eea83f651cb",
+        "bytes": 46986
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_sound_resources.a",
+        "sha256": "b9961e4145e5ff530056f9c2377a2bbb178e74f086a18b9c1ff556920a8a4754",
+        "bytes": 1161048
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_ssf.a",
+        "sha256": "c8e2f75ba369193cfa66cdb9fe3959623feb5fedcc5e24d13d42ccb8b481dfb4",
+        "bytes": 368410
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_art_section_data.a",
+        "sha256": "4b2cab566e22a27314c308bab3ac11f0606e18b2eef28e39a69dd3c62bb41dee",
+        "bytes": 26190
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_archive.a",
+        "sha256": "7d5f01c2184d7343616c63a9f6ee5f1c7b66fd843d18eb6efff2955b4c59c413",
+        "bytes": 76442
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_content_volume.a",
+        "sha256": "4d05d7a32e6b728afb275a190190344b7b31550d355df460818af1a95d21798d",
+        "bytes": 124340
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_typed_retail.a",
+        "sha256": "39c8d86c7403c45068a6241314d7f7fbe42581a0e3ae5a6da79d80896917795a",
+        "bytes": 2214
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_game_session.a",
+        "sha256": "29eb7dbb11e9549fcf7fca13661e68351c837df697d7617c524c6c3f99d4daf5",
+        "bytes": 326030
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_retail_task_registry.a",
+        "sha256": "b247871164dd657a61e1bbbf4a3172a8a093dd17b4e27700ea963e0ed089636d",
+        "bytes": 239916
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_profile_aggregate.a",
+        "sha256": "45059463dc29ddaefdc0ea5120ce3e75280bb2c6a16da73d6cebf0f8d37d45de",
+        "bytes": 5828
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_profile_preferences.a",
+        "sha256": "972d406664d3a018c4af9d0f0948d9492844fa9ffeeb126fcd8d150edb16815a",
+        "bytes": 2800
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_saved_profile_child.a",
+        "sha256": "7bfe088202f7b58420ae0a99f9a0828b02c5d5d7d455ee9993d4965fd091cae1",
+        "bytes": 22910
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_saved_profile_defaults.a",
+        "sha256": "cf5459ca62f4e82aadef83e22be82330171955a516aa124d6e22c893d83a5c97",
+        "bytes": 20704
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_material.a",
+        "sha256": "864c96da4ca157e14e570e6652bd57128ddbd4770f7b19c24af51eb2fbd41fd0",
+        "bytes": 183138
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\build\\libmka_native_game_actions.a",
+        "sha256": "7d28cecb54143a2dbd17de480e421fd6fe3e1442796d6fdcc9fae1b1adbb9882",
+        "bytes": 145498
+      }
+    ]
+  }
+]

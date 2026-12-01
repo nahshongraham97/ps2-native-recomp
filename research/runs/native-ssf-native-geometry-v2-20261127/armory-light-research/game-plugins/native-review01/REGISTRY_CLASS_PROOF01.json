@@ -1,0 +1,330 @@
+{
+  "schema": "MKA_126420_THREE_OBJECT_REGISTRY_IDENTITY_V1",
+  "status": "PASS_ALL_SIX_SELECTED_ORIGINAL_FUNCTION_WORDS_AND_DELAYS",
+  "elf": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+    "bytes": 5562792,
+    "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+  },
+  "pt_loads": [
+    [
+      1,
+      256,
+      1048576,
+      1048576,
+      5561984,
+      7096448,
+      7,
+      128
+    ],
+    [
+      1,
+      5562240,
+      8145024,
+      8145024,
+      0,
+      1131008,
+      7,
+      128
+    ],
+    [
+      1,
+      5562240,
+      8145024,
+      8145024,
+      0,
+      2097536,
+      7,
+      128
+    ],
+    [
+      1,
+      5562240,
+      8145024,
+      8145024,
+      0,
+      1867392,
+      7,
+      128
+    ],
+    [
+      1,
+      5562240,
+      10242560,
+      10242560,
+      0,
+      0,
+      6,
+      16
+    ]
+  ],
+  "program_info": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\PROGRAM_INFO.json",
+    "bytes": 767,
+    "sha256": "d0fbe33a9b8370bb323a6a5a1570e632801f4a0ea4be74039373055fceb7d1c8"
+  },
+  "bodies": [
+    {
+      "entry": "001cbe20",
+      "start": "001cbe20",
+      "end_exclusive": "001cc210",
+      "span_bytes": 1008,
+      "body_bytes": 1008,
+      "words": 252,
+      "elf_offset": 835360,
+      "original_sha256": "bedc433af92e772b977d99153f779aeb1d449688d4070040b801526066f32cc6",
+      "body_ranges": [
+        {
+          "start": "001cbe20",
+          "end_exclusive": "001cc210",
+          "bytes": 1008,
+          "sha256": "bedc433af92e772b977d99153f779aeb1d449688d4070040b801526066f32cc6"
+        }
+      ],
+      "intervening_gap": [],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\ins_001cbe20.private.json",
+        "bytes": 32804,
+        "sha256": "50308de44849706c957ee65b3036822813e80194161ca54b247cda03f5fad40b"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\meta_001cbe20.private.json",
+        "bytes": 281,
+        "sha256": "0178a92df62d4e98b87bd87675fe9e1bf992c328eaeef736ecc1a31c138cf712"
+      },
+      "decompiler_orientation_only": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\dec_001cbe20.private.json",
+        "bytes": 4396,
+        "sha256": "917fa41585d01220a1fef565cf9209952648ff4209b30e69c94dd9e1b05f63b6"
+      }
+    },
+    {
+      "entry": "0022b7b0",
+      "start": "0022b7b0",
+      "end_exclusive": "0022bacc",
+      "span_bytes": 796,
+      "body_bytes": 796,
+      "words": 199,
+      "elf_offset": 1226928,
+      "original_sha256": "51c2cf42c204ac968141ec1a8174c414eac9c7fa9c8ce58748c87be87e1e3bc8",
+      "body_ranges": [
+        {
+          "start": "0022b7b0",
+          "end_exclusive": "0022bacc",
+          "bytes": 796,
+          "sha256": "51c2cf42c204ac968141ec1a8174c414eac9c7fa9c8ce58748c87be87e1e3bc8"
+        }
+      ],
+      "intervening_gap": [],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\ins_0022b7b0.private.json",
+        "bytes": 25884,
+        "sha256": "048966de9a1540ad699e0ee4a9c8b50842620076de2de531f4cc77128b70c65d"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\meta_0022b7b0.private.json",
+        "bytes": 280,
+        "sha256": "436f8495580d2addf84326cbf91659cf26f61ec925d9826e1a72573dd5d00d53"
+      },
+      "decompiler_orientation_only": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\dec_0022b7b0.private.json",
+        "bytes": 3415,
+        "sha256": "5113e540501d09ae1242c6e48e1719b34123763f24ff4af209fd2c790a22c23e"
+      }
+    },
+    {
+      "entry": "001cd6e0",
+      "start": "001cd6e0",
+      "end_exclusive": "001cdac8",
+      "span_bytes": 1000,
+      "body_bytes": 996,
+      "words": 249,
+      "elf_offset": 841696,
+      "original_sha256": "566bce3b12565bb9533aedacfb90536c9c05c65548dd5e92bade38f5db678503",
+      "body_ranges": [
+        {
+          "start": "001cd6e0",
+          "end_exclusive": "001cd9e4",
+          "bytes": 772,
+          "sha256": "947c72ef15f19581545b5c9c18892bb0b2218ac312184cc1cb6a7e528cc8d79f"
+        },
+        {
+          "start": "001cd9e8",
+          "end_exclusive": "001cdac8",
+          "bytes": 224,
+          "sha256": "8bdefe4a864ef55592b8f0d5c0fd3274c7aae6f0b5e6ee6eacf5482aef009f6c"
+        }
+      ],
+      "intervening_gap": [
+        {
+          "start": "001cd9e4",
+          "end_exclusive": "001cd9e8",
+          "bytes": 4,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "role": "NOP after unconditional1CD9DC branch with1CD9E0 delay, before alternative target1CD9E8; not executed by the preceding branch"
+        }
+      ],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\ins_001cd6e0.private.json",
+        "bytes": 32432,
+        "sha256": "ccca9cde84d8d0bb56d0ff719512f1b54220f1d611cca2d3af8d4261b7bf2a8f"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\meta_001cd6e0.private.json",
+        "bytes": 280,
+        "sha256": "53e443a1c74d247e09b988b062e4f8d1dc0af54ea887662836ebccb1fd03f208"
+      },
+      "decompiler_orientation_only": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\dec_001cd6e0.private.json",
+        "bytes": 5620,
+        "sha256": "bc67dad6646b5209776950e4bf96c4b92d48f8a6e8f44455e12bbba56b7e89d6"
+      }
+    },
+    {
+      "entry": "001c9ac0",
+      "start": "001c9ac0",
+      "end_exclusive": "001c9bdc",
+      "span_bytes": 284,
+      "body_bytes": 284,
+      "words": 71,
+      "elf_offset": 826304,
+      "original_sha256": "940ea26fd7e4ddcdb541b3d99841bdce4ad1bef93db02fe21b5e7d68dafb1a85",
+      "body_ranges": [
+        {
+          "start": "001c9ac0",
+          "end_exclusive": "001c9bdc",
+          "bytes": 284,
+          "sha256": "940ea26fd7e4ddcdb541b3d99841bdce4ad1bef93db02fe21b5e7d68dafb1a85"
+        }
+      ],
+      "intervening_gap": [],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\ins_001c9ac0.private.json",
+        "bytes": 9330,
+        "sha256": "b03d0347b4b486ac3b1457d81d5b61e2a8b8a7321f3c4c43dfd513ba6cbd6625"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\meta_001c9ac0.private.json",
+        "bytes": 280,
+        "sha256": "3415404bad080caabeaf81c317a9e6f0fa7df1a67a12f443ee11afef74a757bb"
+      },
+      "decompiler_orientation_only": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\dec_001c9ac0.private.json",
+        "bytes": 1802,
+        "sha256": "2851b29ca1d8dd61b242473113262eb257257ac9f4804741f046559b215276de"
+      }
+    },
+    {
+      "entry": "001c9be0",
+      "start": "001c9be0",
+      "end_exclusive": "001c9ca4",
+      "span_bytes": 196,
+      "body_bytes": 196,
+      "words": 49,
+      "elf_offset": 826592,
+      "original_sha256": "ffe20fcfbfcca922c31537cde1361eba3234e1ee58b721f15dc563806cf09560",
+      "body_ranges": [
+        {
+          "start": "001c9be0",
+          "end_exclusive": "001c9ca4",
+          "bytes": 196,
+          "sha256": "ffe20fcfbfcca922c31537cde1361eba3234e1ee58b721f15dc563806cf09560"
+        }
+      ],
+      "intervening_gap": [],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\ins_001c9be0.private.json",
+        "bytes": 6479,
+        "sha256": "bd52c8d0ea1baa55b34086a737c2d8e6d8a95317406871606eb15ec864de4409"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\meta_001c9be0.private.json",
+        "bytes": 280,
+        "sha256": "f2e18430afb8dcc31ec3297effb96f1adb5c7da2eda21b5e69bea5dded808115"
+      },
+      "decompiler_orientation_only": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\dec_001c9be0.private.json",
+        "bytes": 1427,
+        "sha256": "2c87b6b8def4af6587aac4a03bdc10f59599c68b058e2e8d2e25274c2e74371e"
+      }
+    },
+    {
+      "entry": "0022b6b0",
+      "start": "0022b6b0",
+      "end_exclusive": "0022b7a4",
+      "span_bytes": 244,
+      "body_bytes": 244,
+      "words": 61,
+      "elf_offset": 1226672,
+      "original_sha256": "5df90b327df6ec0bbab2a2e432d9ac33cb5e51e07c75515245b2d393bdd5fb4e",
+      "body_ranges": [
+        {
+          "start": "0022b6b0",
+          "end_exclusive": "0022b7a4",
+          "bytes": 244,
+          "sha256": "5df90b327df6ec0bbab2a2e432d9ac33cb5e51e07c75515245b2d393bdd5fb4e"
+        }
+      ],
+      "intervening_gap": [],
+      "listing": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\ins_0022b6b0.private.json",
+        "bytes": 7963,
+        "sha256": "de50ae4ca37f8a1094a5f2c35cd575fa52ca11f0217804ed7230c16e51ffa4f9"
+      },
+      "metadata": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\meta_0022b6b0.private.json",
+        "bytes": 280,
+        "sha256": "7d3cf37472a3e7d5f4e9a904e1f468b8723721fc417e573fe288eb8329867167"
+      },
+      "decompiler_orientation_only": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\native-review01\\registry-identities01\\dec_0022b6b0.private.json",
+        "bytes": 967,
+        "sha256": "3ef6ed6e87f8ff1a4345d88ba1a24dd5b6692d73a425cc7d774ab17d0b0aa114"
+      }
+    }
+  ],
+  "body_count": 6,
+  "word_count": 881,
+  "intervening_nop_words": 1,
+  "classes": [
+    {
+      "registry": "005A4300",
+      "kind": "material",
+      "evidence": [
+        "1CBE20 reads a serialized material struct; initializes complete RGBA bytes+4..7, texture+0, surface floats+0C/+10/+14, short refcount+18=1 and pipeline+8=0.",
+        "1CBF64 JAL1A3480 receives registry5A4300 and this material object; delay1CBF68 stores final surface float+14.",
+        "1CBFCC JAL19F1E0 uses a1=6 for its optional texture; actual1A4C70 read result is stored at material+0.",
+        "1CC12C JAL1A2BC0 parses this object with5A4300, then1CC1C4 JAL1A2D90 dispatches same registry/object and serialized rights extra. Width/forwarding semantics of1A2D90 are material-agent scope."
+      ],
+      "native_coverage": "NativeRetailRendererMaterials owns typed color/surface/Texture/refcount data, but no per-material pipeline selection or stream-rights extension registration exists. The 040A module is not source131 registration."
+    },
+    {
+      "registry": "005A4280",
+      "kind": "atomic",
+      "evidence": [
+        "1C9AC0 sets object type byte1, frame pointer+4, geometry+18, null pipeline+6C and constructor dispatch5A4280 at1C9BC0.",
+        "22B6B0 searches actual serialized chunk0x14 at22B700 before calling22B7B0; forwards two index tables, then attaches returned object to supplied aggregate through1CA110.",
+        "22B7B0 resolves frame and geometry indices and calls1C9BE0; 1C9BE0 addrefs new geometry, releases prior geometry, installs+18, updates sphere and dirty frame.",
+        "22BA28 JAL1A2BC0 and22BA78 JAL1A2D90 use5A4280 with this object."
+      ],
+      "native_coverage": "No native Atomic class or rights API. WorldSceneObject contains host geometry/frame/material data for explicit component rendering; it is not proved complete source Atomic lifetime or rights dispatch."
+    },
+    {
+      "registry": "005A4330",
+      "kind": "world_leaf_sector",
+      "evidence": [
+        "1CD6E0 first allocates World object s2, sets type byte7 at1CD760 and uses separate registry5A4350.",
+        "It separately allocates s1 from5A4330 at1CD78C..798, writes leaf typewordFFFFFFFF at1CD7E8, bounds at+48..+74, null pipeline+7C at1CD8B4, then stores s1 into world+1C.",
+        "1CD998 JAL1A3480 dispatches5A4350 for world s2;1CD9A8 dispatches5A4330 for leaf s1 with registry argument in1CD9AC delay.",
+        "The same body traverses world+1C using signed node type: negative is leaf, nonnegative follows child pointers. This registry is the World leaf-sector class, not World itself, Geometry or Clump."
+      ],
+      "native_coverage": "Native World has host BSP sector values and root traversal, but no source-sector handle lifecycle, per-sector rights selection or5A4330 registration. Existing0412 World owner is a different module."
+    }
+  ],
+  "explicit_correction": "Earlier Clump/Geometry orientation for the three source131 object registrations is withdrawn. Concrete original classes are Material, Atomic, World leaf sector. No librw class-name override was used.",
+  "scope_limits": [
+    "Class identity only; no implementation, capture replay, physical EE, whole renderer or game admission.",
+    "Original listings/words remain private. Source helpers allocate/parse/cleanup far beyond the identity projections; those whole native bodies are not claimed implemented.",
+    "1A2D90 forwarding and source30E520/550/580 rights semantics are owned by the independently sealed descriptor proof, not inferred from these decompilers."
+  ]
+}

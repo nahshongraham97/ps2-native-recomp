@@ -315,20 +315,21 @@ std::optional<std::uint32_t> NativeRetailRendererCore::module_040a_count(
     return module_040a_count_.load(std::memory_order_relaxed);
 }
 
-namespace renderer_required {
+namespace renderer_diagnostic {
 
-bool construct_core_plugin_040a(NativeRetailRendererCore& core, RetailRendererCoreFailure& f) {
-    if (!core.access(f)) return false;
+bool construct_materials(NativeRetailRendererCore& core, RetailRendererCoreFailure& f) {
+    auto operation=core.begin_diagnostic_service(0x40a,f);
+    if (!operation) return false;
     if (core.materials_) {
         f.kind = RetailRendererCoreError::reentrant;
-        f.operation = "040a duplicate plugin registration";
+        f.operation = "diagnostic material owner already constructed";
         return false;
     }
     RetailRendererMaterialFailure mf;
     auto owner = NativeRetailRendererMaterials::create(core, mf);
     if (!owner) {
         f.kind = RetailRendererCoreError::construction;
-        f.operation = mf.operation ? mf.operation : "040a construction failure";
+        f.operation = mf.operation ? mf.operation : "diagnostic material construction failure";
         return false;
     }
     core.materials_ = std::move(owner);
@@ -336,7 +337,7 @@ bool construct_core_plugin_040a(NativeRetailRendererCore& core, RetailRendererCo
     return true;
 }
 
-void destroy_core_plugin_040a(NativeRetailRendererCore& core) noexcept {
+void destroy_materials(NativeRetailRendererCore& core) noexcept {
     if (core.materials_) {
         core.materials_->retire();
         core.materials_.reset();
@@ -344,6 +345,6 @@ void destroy_core_plugin_040a(NativeRetailRendererCore& core) noexcept {
     }
 }
 
-} // namespace renderer_required
+} // namespace renderer_diagnostic
 
 } // namespace mka::retail

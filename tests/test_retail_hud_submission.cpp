@@ -25,8 +25,8 @@ struct HudHarness {
  explicit HudHarness(const std::filesystem::path& root):native(root),display(native_display()){
   auto& core=*native.core;auto& cf=native.native.f;
   hud_check(renderer_required::construct_core_plugin_0403(core,cf)&&
-   renderer_required::construct_core_plugin_0408(core,cf)&&renderer_required::construct_core_plugin_040a(core,cf)&&
-   renderer_required::construct_core_plugin_0412(core,cf),"HUD actual frame/texture/material/world owners");
+   renderer_required::construct_core_plugin_0408(core,cf)&&renderer_diagnostic::construct_materials(core,cf)&&
+   renderer_diagnostic::construct_world(core,cf),"HUD actual frame/texture/material/world owners");
   frames=core.frames(cf);materials=core.materials(cf);textures=core.textures(cf);worlds=core.world_module(cf);
   RetailRendererWorldFailure wf;auto handle=worlds->create_world(wf);hud_check(bool(handle),"HUD actual world allocation");
   world_handle=*handle;world=worlds->resolve_world(*handle,wf);

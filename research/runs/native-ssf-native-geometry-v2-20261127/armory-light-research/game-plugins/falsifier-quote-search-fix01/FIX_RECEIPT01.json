@@ -1,0 +1,36 @@
+{
+  "status": "TOOL_ONLY_QUOTE_SEARCH_FIX_UNEXECUTED",
+  "before": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\falsifier-quote-search-fix01\\DRIVER_BEFORE.py",
+    "bytes": 17329,
+    "sha256": "6d116e61e36668ec34104eb4983d832c230299f72ceae09f2f2da876aacd751e"
+  },
+  "after": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\verify_native_render_definitions.py",
+    "bytes": 17766,
+    "sha256": "eb22fcb417d3ef93eb518551f6de85ff1e05f8607e5f1cad84637dc296fabd1b"
+  },
+  "diff": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\falsifier-quote-search-fix01\\DRIVER_QUOTE_SEARCH.patch",
+    "bytes": 2316,
+    "sha256": "bec431596b460d740fe5b6b297e131715de2b9c5f5608f001d65cdcc8a643a93"
+  },
+  "preserved_failure": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\falsification01\\RESULT.json",
+    "bytes": 607279,
+    "sha256": "4649669c077f29591f905defdbd55ec40f16c3772bc15d883ed9536b00e4b474"
+  },
+  "changes": [
+    "Add -iquote exact original CPP parent for each private source compile.",
+    "Require new private CPP directory to contain only candidate.cpp before compilation.",
+    "Record original_quote_directory per case."
+  ],
+  "unchanged_guards": [
+    "Actual compiler/Ninja/SDK/dependency closure pinning.",
+    "Immutable original fixture object and source bytes.",
+    "Exact expected FAIL assertion plus READY and normal exit1; crash/timeout is not a rejection pass."
+  ],
+  "canonical_CPP_or_test_changes": 0,
+  "new_builds": 0,
+  "new_runs": 0
+}

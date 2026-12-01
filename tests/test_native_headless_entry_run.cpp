@@ -2,6 +2,7 @@
 #include "mka/retail_movie_controller.hpp"
 #include "mka/content_volume.hpp"
 #include "mka/retail_game_records_values.hpp"
+#include "mka/retail_render_definitions.hpp"
 #include "mka/retail_auxiliary_texture.hpp"
 #include <optional>
 #include <bit>
@@ -211,7 +212,7 @@ int main(int argc, char** argv) {
 
     // This is a required-source-boundary test, not a completed game/frame run.
     constexpr std::string_view expected_operation =
-        "127260: native game-plugin setup 126420 and later engine effects are unbound";
+        "126420: native world-plugin setup 1CDBE0 and later engine effects are unbound";
     const bool expected_stop = !result &&
         f.kind == mka::retail::StartupError::memory_owners && f.operation &&
         std::string_view(f.operation) == expected_operation;
@@ -223,7 +224,7 @@ int main(int argc, char** argv) {
     mka::retail::RetailGameSessionFailure sf;
     const auto session = state.game_session;
     auto* words = session ? session->game_records_values(sf) : nullptr;
-    // Original Main calls127260 before1861B0. The required126420 stop must
+    // Original Main calls127260 before1861B0. The required1CDBE0 stop must
     // retain225D40/225DA0 effects and leave later1861C0/125D60 effects absent.
     // Independent birth goldens:64E2A0/64E290/64E500 are BSS zero;
     // file-backed59B560..56C are four0x3f800000 words (including auxiliary).
@@ -240,8 +241,29 @@ int main(int argc, char** argv) {
     const auto camera_state = cameras ? cameras->observe(camera_failure) :
         std::optional<mka::retail::RetailRenderCameraObservation>{};
     const bool actual_first_scene_count = camera_state && camera_state->count_producer_admitted && camera_state->count == 1;
+    // Actual126420 has now installed131 and copied all five pending source
+    // definitions. No native pipeline factory or stream-rights assignment ran.
+    mka::retail::RetailRendererCoreFailure core_failure;
+    const auto core = session ? session->renderer_core(sf) : nullptr;
+    const auto definitions = core ? core->game_render_definitions(core_failure) : nullptr;
+    mka::retail::RetailRenderDefinitionsFailure definition_failure;
+    const auto pending = definitions ? definitions->observe(definition_failure) :
+        std::optional<mka::retail::RetailRenderDefinitionsObservation>{};
+    using Kind=mka::retail::RetailRenderDefinitionKind;
+    using Recipe=mka::retail::RetailRenderDefinitionTemplate;
+    const std::vector<mka::retail::RetailPendingRenderDefinition> source_rows{
+        {2,0,Kind::source_kind_two,Recipe::startup_a},
+        {0x10026,0,Kind::source_kind_one,Recipe::startup_b},
+        {0x10006,0,Kind::source_kind_one,Recipe::startup_c},
+        {0x1001,0,Kind::source_kind_one,Recipe::startup_d},
+        {1,0,Kind::source_kind_one,Recipe::startup_d}};
+    const auto registrations = core ? core->registered(core_failure) :
+        std::optional<std::vector<mka::retail::RetailRendererPluginSpec>>{};
+    const bool actual_game_definitions = pending && pending->definitions==source_rows &&
+        registrations && registrations->size()==15 && registrations->back()==mka::retail::RetailRendererPluginSpec{0x131,0} &&
+        !core->native_plugins_constructed() && !core->diagnostic_services_constructed();
     const bool actual_required_call = log.size() == 1 && log.front().placeholder_id == 0 &&
-        log.front().frame_hit == 0 && std::string_view(log.front().name) == "continue_first_scene_at_126420";
+        log.front().frame_hit == 0 && std::string_view(log.front().name) == "continue_first_scene_at_1cdbe0";
     // Read the one actual Session-owned auxiliary owner. Missing owner or
     // failed observation is a failure, not inferred source absence.
     auto* auxiliary = session ? session->auxiliary_texture(sf) : nullptr;
@@ -255,15 +277,15 @@ int main(int argc, char** argv) {
     // Untouched BSS-null owner assertions do not prove live-alias cleanup;
     // that remains the connected real Texture/Raster resource-owner fixture.
     if (!fixture_root.empty()) std::filesystem::remove_all(fixture_root, ec);
-    if (!expected_stop || !no_game_frames || !no_movie_work || !source_prefix_effects || !auxiliary_prefix_effects || !actual_first_scene_count || !actual_required_call) {
-        std::fprintf(stderr, "FAIL: Headless required126420 source frontier mismatch!\n");
-        std::fprintf(stderr, "  Expected: no result, memory_owners, exact126420 operation, registration/flag/count prefix, untouched later reset state and actual auxiliary null state, no game/movie frames\n");
+    if (!expected_stop || !no_game_frames || !no_movie_work || !source_prefix_effects || !auxiliary_prefix_effects || !actual_first_scene_count || !actual_required_call || !actual_game_definitions) {
+        std::fprintf(stderr, "FAIL: Headless required1CDBE0 source frontier mismatch!\n");
+        std::fprintf(stderr, "  Expected: no result, memory_owners, exact1CDBE0 operation, registration/flag/count prefix, untouched later reset state and actual auxiliary null state, no game/movie frames\n");
         std::fprintf(stderr, "  Observed: kind=%d operation=%s prefix=%d auxiliary=%d no_game_frames=%d no_movie_work=%d placeholders=%zu distinct/%zu calls\n",
             static_cast<int>(f.kind), f.operation ? f.operation : "(none)",
             source_prefix_effects, auxiliary_prefix_effects, no_game_frames, no_movie_work, seen_ids.size(), log.size());
         return 1;
     }
-    std::printf("[headless-gate] PASS_REQUIRED_126420_STOP: exact source boundary; registration/flag/count prefix; later reset not reached; zero game/movie frames; %zu distinct placeholders/%zu calls (observed, not whole-game acceptance).\n",
+    std::printf("[headless-gate] PASS_REQUIRED_1CDBE0_STOP: exact source boundary; registration/flag/count plus five pending definitions; later reset not reached; zero game/movie frames; %zu distinct placeholders/%zu calls (observed, not whole-game acceptance).\n",
         seen_ids.size(), log.size());
     return 0;
 }

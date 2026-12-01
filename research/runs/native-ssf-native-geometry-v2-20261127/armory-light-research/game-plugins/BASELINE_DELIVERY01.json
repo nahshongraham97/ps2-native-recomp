@@ -1,0 +1,17 @@
+{
+  "status": "PASS_INDEPENDENT_BASELINE_RECEIPT_RECHECK",
+  "result_path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\RESULT.json",
+  "result_sha256": "1076e303a2b431cda017f599a4de2a40ea6b0cc41344d48523e35b453ef8b971",
+  "targets": 59,
+  "variants": 65,
+  "passed": 65,
+  "expected_exits": {
+    "0": 58,
+    "1": 7
+  },
+  "build_exit": 0,
+  "unchanged_source": true,
+  "original_Q_1048_files_unchanged": true,
+  "headless_stdout": "=== Headless Offscreen Full-Entry Run (Zero Visible Windows, Zero Audio Endpoints) ===\nTASK_BOARD.md row 10 compliance: offscreen SDL_WINDOW_HIDDEN context only.\n\n[headless-setup] Frame limit bounded by MKA_HEADLESS_MAX_FRAMES = 60\n[headless-setup] Content volume root: D:\\Codex\\work\\mkar-native-game-plugins-20261201\\baseline-after01\\temp\\mka_headless_retail_fixture\n[headless-run] Calling run_native_retail...\n\n=== Headless Run Execution Telemetry ===\n  run_native_retail returned: no value (inspect exact StartupFailure below)\n  StartupFailure kind: 8, operation: 126420: native world-plugin setup 1CDBE0 and later engine effects are unbound\n  Total placeholder invocations recorded: 1\n\n--- Ordered Sequence of Placeholders Hit ---\n  [1] First hit at frame 0: #0 continue_first_scene_at_1cdbe0\n\n--- Distinct Placeholders Encountered (1 of 25 registered) ---\n  Placeholder #0: called 1 time(s)\n[headless-gate] PASS_REQUIRED_1CDBE0_STOP: exact source boundary; registration/flag/count plus five pending definitions; later reset not reached; zero game/movie frames; 1 distinct placeholders/1 calls (observed, not whole-game acceptance).\n",
+  "scope": "Inherited incremental 59/65 only; zero live oracle/game runs or ledger credit. Aux/prototype controllers prepared only; no active process."
+}

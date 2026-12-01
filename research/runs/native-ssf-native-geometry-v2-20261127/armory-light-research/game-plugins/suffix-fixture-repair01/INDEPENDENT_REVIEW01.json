@@ -1,0 +1,164 @@
+{
+  "schema": "MKA_SUFFIX_FIXTURE_REPAIR_INDEPENDENT_REVIEW_V1",
+  "status": "PASS_BOUNDED_FIXTURE_SCOPE_REVIEW_RERUN_NOT_OBSERVED",
+  "parent_repair": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\suffix-fixture-repair01\\RECEIPT01.json",
+    "bytes": 1798,
+    "sha256": "4864c0834371bd9d8e701660c3ad06686ef1bc36b5955088877396a8675c588d"
+  },
+  "preserved_failed_run": {
+    "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\all-01\\RESULT.json",
+    "bytes": 14653,
+    "sha256": "87bee0ab7b5bcd0303a073ac43b874f52c1f702d98495e0c92d541768e5ec1fe"
+  },
+  "failed_observation": {
+    "status": "FAIL",
+    "passed": 27,
+    "total": 31,
+    "targets": [
+      "test_native_retail_renderer_cameras",
+      "test_native_retail_renderer_images",
+      "test_native_retail_renderer_rasters",
+      "test_native_retail_renderer_textures"
+    ]
+  },
+  "files": [
+    {
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\suffix-fixture-repair01\\test_retail_renderer_cameras.cpp",
+        "bytes": 114120,
+        "sha256": "2efa4a834cd2ca66eef3461c7f6f03e3580b9c9363e3cb1d3fce1ece9b77a59d"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_cameras.cpp",
+        "bytes": 114225,
+        "sha256": "e356cf1ec2dc1e44ee649831a79d65343219425706f5d00bb1ebf7cccb740267"
+      },
+      "exact_code_delta": "ONLYtwoOTHERmacrocallsfor0412and040A;allothercode/assertionsbyte-lineunchanged;othereditscomments-only",
+      "new_source_callback_fixtures": [
+        [
+          "0412",
+          "0x412"
+        ],
+        [
+          "040a",
+          "0x40a"
+        ]
+      ]
+    },
+    {
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\suffix-fixture-repair01\\test_retail_renderer_images.cpp",
+        "bytes": 24006,
+        "sha256": "aebe9714fcb751ebbd2df7668dcdd81779e8d511f4a36340e044714a8646ba10"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_images.cpp",
+        "bytes": 24050,
+        "sha256": "37582bbc1c0128c7dba4756799ed87dc86ecc8f0a3a17a796157b2695c3decac"
+      },
+      "exact_code_delta": "ONLYtwoOTHERmacrocallsfor0412and040A;allothercode/assertionsbyte-lineunchanged;othereditscomments-only",
+      "new_source_callback_fixtures": [
+        [
+          "0412",
+          "0x412"
+        ],
+        [
+          "040a",
+          "0x40a"
+        ]
+      ]
+    },
+    {
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\suffix-fixture-repair01\\test_retail_renderer_rasters.cpp",
+        "bytes": 49169,
+        "sha256": "4a93a91c5def7bdb3358d1cf9987f47d6f34c8ab31239289c1b031b50de4091b"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_rasters.cpp",
+        "bytes": 49215,
+        "sha256": "e9762a3bb7b0893883abf2f3dbc8d04d92552aa5ede2109929ed6e48834efeae"
+      },
+      "exact_code_delta": "ONLYtwoOTHERmacrocallsfor0412and040A;allothercode/assertionsbyte-lineunchanged;othereditscomments-only",
+      "new_source_callback_fixtures": [
+        [
+          "0412",
+          "0x412"
+        ],
+        [
+          "040a",
+          "0x40a"
+        ]
+      ]
+    },
+    {
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-native-game-plugins-20261201\\suffix-fixture-repair01\\test_retail_renderer_textures.cpp",
+        "bytes": 11407,
+        "sha256": "395a4586c2d86a856079e55d053d4d99787bd85f07925656edec7a84245cefa7"
+      },
+      "after": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_textures.cpp",
+        "bytes": 11444,
+        "sha256": "ed113726a1da3c0f494c1ad81c420dd535541d072b710bef7bfdda82ead605c9"
+      },
+      "exact_code_delta": "ONLYtwoOTHERmacrocallsfor0412and040A;allothercode/assertionsbyte-lineunchanged;othereditscomments-only",
+      "new_source_callback_fixtures": [
+        [
+          "0412",
+          "0x412"
+        ],
+        [
+          "040a",
+          "0x40a"
+        ]
+      ]
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_core.cpp",
+      "bytes": 19204,
+      "sha256": "0e69278239c2a92a35a9dac0e18ceba23c6c40ec5ae00c55ab4ef704051eb473"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_required_0412.cpp",
+      "bytes": 757,
+      "sha256": "2bd716383bf92fe4407a4b025ea30a642f5d1c055584bc5b8b01a052dee20aad"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_required_040a.cpp",
+      "bytes": 770,
+      "sha256": "d044f286d9315f3a8410210efd7e68ba33d524f4445d9d12c531965c458f3811"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_diagnostic_services.cpp",
+      "bytes": 2688,
+      "sha256": "bf61e18ac259b9c48c6fca475c4ec3f42688a52a8fd8495607a1c24388089ac4"
+    }
+  ],
+  "findings": [],
+  "assessment": [
+    "Actualprefixcallbacks0403/0404/0405/0406/0407/0408andtheirimplementationsarenotreplacedbythisrepair. NewmacrosfillONLYlater0412/040Ainthealreadyexplicit0409/040Bsuffixfixturearea.",
+    "Camera/Image/Rasterrefusal/transfercontrolsremainat0409. Theycapturerealtestedcamera/image/rasterbeforethatboundary. Sincefailure/transferoccursat0409,newlaterfixturesarenotreachedinthosecases;originalunwind/lifetimeassertionsunchanged.",
+    "PositiveLater::allowpathcancompleteexplicitgenericprotocolsuffixwithoutinvokingunimplementedproduction0412/040A. Thesearetest-onlytrue/no-effectcallbacks,notclaimedsourceeffectsorhostserviceconstruction.",
+    "Images/rasters/texturesdonotconsumeCoreWorld/Materialservicesintheirtestedpaths. Actual0408 remainslinked. Noassertionorpixel/depth/allocation/failuregoldenwaschanged.",
+    "CameraGPUusesaseparatefreshCameraGpuFixturewithactualCoreInitanddirectactual0405/0407;itsWorld/Materialdependenciesareexplicitrenderer_diagnosticconstruct_world/construct_materialswithcorrespondingrealteardown. Thosecallsremainunchangedfrompreservedbefore, sonewOTHERsuffixdoesnotreplaceactualGPUWorld/Materialresources.",
+    "ProductionCoretable/requiredTUsarenotmodifiedbyrepair;real0412/040Aremainnamedunbound. Separateactual-defaultCoreprofileunitistheauthorityforthesource-requiredrefusals,notthesefixturecallbacks."
+  ],
+  "scope": "No relevant testeddependencyorassertionwaslostinthesefourtests. Thisdoesnotimplement0412/040A/sourceEngineStartorconvertfixtureprotocolsuccessintogameplayreadiness.",
+  "limits": [
+    "Read-onlycomparisononly:0edits/builds/test/oracleruns. Parentfreshallrerunpending/independent.",
+    "Failedall01recordretainedandpinned; nooverwrite/exclusionofitsfourfailures.",
+    "Earlierdiagnosticnamespacechangesarepreexistinginbothpreservedbeforeandcurrentfiles; thisreceiptcomparesonlythenarrowsuffixrepair."
+  ],
+  "counts": {
+    "files": 4,
+    "added_callback_fixture_macros": 8,
+    "changed_assertions": 0,
+    "canonical_edits": 0,
+    "builds": 0,
+    "test_runs": 0
+  }
+}
