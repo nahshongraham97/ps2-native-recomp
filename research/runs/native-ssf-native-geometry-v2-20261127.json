@@ -3476,5 +3476,274 @@
       }
     ],
     "publication_guard_correction": "The initial artifact size guard incorrectly included existing large work-item/status documents. A reviewed guard now bounds size deltas for existing files and total size only for new authored artifacts. No commit, private input copy or runtime change occurred in those refusals."
+  },
+  "native_reset_resources_20261201": {
+    "status": "VERIFIED_BOUNDED_NATIVE_RESET_RESOURCE_CHECKPOINT",
+    "previous_goal_turn": "progress",
+    "starting_heads": {
+      "fork": "d77e5e741dec01f65fea2132b090d9b652a8a3f4",
+      "parent": "7c437d09635003c2a234605474fd6c707e2b7dd5"
+    },
+    "start": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\START_RECHECK01.json",
+      "bytes": 1325,
+      "sha256": "4416424fb2fba26e325e7596eb35cfd2602ad6d30d53be384e6940abcd396165"
+    },
+    "before_baseline": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\baseline-before02\\RESULT.json",
+      "bytes": 86308,
+      "sha256": "fa4855d7d3976f02b98fa5c8c444a21db85f81b80a9dc37393c88bdabc3dfbcb"
+    },
+    "aux_source": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\source-aux01\\DELIVERY01.json",
+      "bytes": 5651,
+      "sha256": "1538fb0115fbfee2152a770e36a02aebf2098563d2ba72ba810fe41f211a1187"
+    },
+    "queue_source": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\queue-source01\\DELIVERY02.json",
+      "bytes": 3410,
+      "sha256": "176d44a26d5142f8dadcfed0a1bbcfc7a9fd820da1f2ddfb5232622ea2bb71d1"
+    },
+    "lifetime_edits": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\LIFETIME_IMPLEMENTATION_EDITS01.json",
+      "bytes": 6317,
+      "sha256": "d5df03a5fbdb786cdd2c90797cf588e68e4398a9d7dfe86053b3d413776a153e"
+    },
+    "actual_production_goal": "Connect source1861B0 after125D60 through rawclears and real auxiliaryTexture cleanup, then require native126F90 completion. No diagnostic fallback.",
+    "native_counter_policy": "Native texture reference count uses host size_t; no signed C++ overflow or PS2 reference/resource ceiling.",
+    "native_safety_divergences": [
+      "Exclusive current-raster claim refuses a second texture owner and premature external raster destruction.",
+      "Native residency leases retain actual raster resources; no GS cache bitmap, video-memory slots or device API is introduced.",
+      "Last-reference cleanup is resumable through NativeMainReentry; unresolved GPU after-effects remain named failures.",
+      "Diagnostic resource journals seal actual no-game-callout profiles before resource effects; incompatible customcallbacks/GPU owners refuse.",
+      "Native GPU device replacement with live images or activecallouts refuses before effects; no guessed migration.",
+      "Known pre-effect GPUrelease refusals retainactualrecord/capability forretry; unknown outcomes remain sticky named hostrecovery errors."
+    ],
+    "not_verified": [
+      "Full21FEA0 image/render producer, actual126F90 queue/deferred callback registration andremaining1861B0effects/camera producers remain unbound.",
+      "NonzeroTXD parser-rollback cleanup refusal was source-reviewed; standalone actualjournal refusal/retry is tested, but the parser rollback failure interleaving is not dynamically exercised.",
+      "Native publication intentionally refuses retargeted/empty-raster or unproved producer profiles; broader dictionary/material/custom Texture plugin ownership is unbound.",
+      "PhysicalEE/VU, originalGS/cache behavior, live lighting/point/skinned/ID138/activeUV, audio, whole-function admission and fullnative gameplay remain OPEN."
+    ],
+    "ledger": {
+      "verified_owners": 20,
+      "transformed": 2,
+      "native": 236,
+      "delta": 0
+    },
+    "whole_game_acceptance": "OPEN",
+    "actual_prefix": [
+      "actual181A30 camera detach",
+      "actual125D60 five scalar clears",
+      "1861D4 raw64E290 clear",
+      "1861D8 actualSession auxiliary21F9C0 withdelay-slot64E860 clear",
+      "required named126F90 failure; no diagnosticScene-success substitute"
+    ],
+    "auxiliary": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\AUXILIARY_NATIVE_IMPLEMENTATION01.json",
+      "bytes": 547,
+      "sha256": "548bce6dd18a4fa3ba5b2ecb34f573e6eb675fcd35ffac680de646622d5fddfb"
+    },
+    "independent_reference": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\aux-reference01\\REFERENCE_RESULT01.json",
+      "bytes": 12760,
+      "sha256": "68b1c8be7c647778ef17a6975f21788e1bcdc23bc2dc6a4b6145c7df3a2809a2"
+    },
+    "reference_scope": {
+      "original_AOT_rows": 576,
+      "native_common_live_rows": 24,
+      "native_initial_null_cache0_rows": 72,
+      "excluded_null_stale_cache_rows": 216,
+      "excluded_other_live_rows": 264,
+      "delegates": "Residency/plugin/Raster/free are logger-only in retained AOT reference. Native tests use actual native resources; no fullcallee/physicalEE/GPU equivalence."
+    },
+    "reviews": [
+      {
+        "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\native-lifetime-review01\\REVIEW01.json",
+        "bytes": 26957,
+        "sha256": "4f1a3b5ef5f30c96447b2385cbaae2b01cff0ca6367a4756af3f3a391133158b"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\native-lifetime-review01\\REVIEW02.json",
+        "bytes": 23498,
+        "sha256": "84feb26ff8ba2461d3a9a864ec495d14c51310f172a67810c9a07df0f2954ac4"
+      },
+      {
+        "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\evidence-reference-review01\\EVIDENCE_REFERENCE_REVIEW01.json",
+        "bytes": 8606,
+        "sha256": "1e5262ce3ece6dbb4cb12dafbf81e04be88b99cf8c5289db80043c70aa28b325"
+      }
+    ],
+    "focused": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\focused03\\RESULT.json",
+      "bytes": 3178,
+      "sha256": "575f0e9b43e6430c3061f2a0c15ca8442d3f08dd7875aab7a47793c6b97ed6ee"
+    },
+    "source_plant_plan": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\new-aux-falsification01\\AUXILIARY_SOURCE_PLANT_PLAN_FINAL05.json",
+      "bytes": 16781,
+      "sha256": "f0d5e680aba2547e3af2b180dc2ba4d283b630bf8b7ebf3b1497b9c5c0240f98"
+    },
+    "citation_update": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\evidence-lines02\\RELOCATION_APPLIED01.json",
+      "bytes": 12335,
+      "sha256": "28a4677e6a06e227a4ea6f44bb9dcbd45832094d4ec4407ed76e5939aa50f250"
+    },
+    "headless": {
+      "operation": "1861B0: native renderer queue completion 126F90 is unbound",
+      "startup_error": "memory_owners",
+      "distinct_placeholder_hits": 1,
+      "placeholder_calls": 1,
+      "registered": 25,
+      "game_frames": 0,
+      "movie_frames": 0,
+      "not_full_game_acceptance": true
+    },
+    "movie_corruption": {
+      "exit_code": 2,
+      "draws": 1,
+      "diagnostic_readbacks": 1,
+      "expected_frame0_sha256": "ba848e89025edbb7a00d11be30040c23e036d1e57606c86074e65dd2c70191d7",
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\initial-tests01\\movie-plant-explicit.stdout.log",
+        "bytes": 228,
+        "sha256": "4571a0361d06eb421740951d846d1c1e47c77bf2ac1b14f12ca7ec395b71ffb4"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\initial-tests01\\movie-plant-explicit.stderr.log",
+        "bytes": 42,
+        "sha256": "0968779cc1d2b3eedd399fc972c7c8bb95b3c89ecbfaa8272a3626523ba51a50"
+      }
+    },
+    "untracked_tool": {
+      "status": "UNTRACKED_PRESERVED",
+      "path": "tools/research/prove_executed_library_ownership.py",
+      "sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343"
+    },
+    "contradictions": [
+      "Earlier normal reset called a diagnosticScene125D60 release seam and returned success. Current source routes the real prefix to named126F90 stop; prior60frame/12distinct/309call measurements stay historical.",
+      "Sampler21FEA0 source default1101 becomes3301, not assumedlinear3302. No completeproducer or GPUimage equivalence is claimed.",
+      "Two camera prefix citations changed assertion context; they are explicitly reviewed updates, not unchanged-line relocation.",
+      "The first sole-owner unit assertion was false because actualstartup.game_record_reset retainsSession. V4 relinquishes only that proved companion in its isolated fixture; productionownership was not weakened."
+    ],
+    "final_baseline": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\baseline-after03\\RESULT.json",
+      "bytes": 89977,
+      "sha256": "cb95251b6d331091523394dde029a865c9b25eeee041659551489e72f4462943"
+    },
+    "component_clients": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\all-02\\RESULT.json",
+      "bytes": 13582,
+      "sha256": "82268d02af22bef1f0d03ec0ec6c9721f17d003daea6c4c44a7a42c07d4d20d8"
+    },
+    "falsification": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\auxiliary-falsification02\\RESULT.json",
+      "bytes": 1806,
+      "sha256": "cc2bfc310cc6086946be381e84e3ce82b93acd7bbf8e617fd468ea6aae4b3f53"
+    },
+    "independent_falsification": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\auxiliary-falsification02\\INDEPENDENT_RECHECK.json",
+      "bytes": 433,
+      "sha256": "a3cc221539a9f78aad6b35c80365e304b45eb4c8cfacc58d102b6cc6051e3c38"
+    },
+    "prototype_regression": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\prototype-refresh-02\\VERIFICATION.json",
+      "bytes": 131373,
+      "sha256": "a4a8d08cb45ed9ed6a613c7e716529a74b6a3fb0a84cef8fe2b5509ba27c5f78"
+    },
+    "fresh_gates": {
+      "headless": {
+        "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\headless-01\\RESULT.json",
+        "bytes": 2801,
+        "sha256": "7905346ce18793370c0a6eba28f11ec0d67d80b40050b2ab03089f13db58f1a5"
+      },
+      "negative": {
+        "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\negative-01\\RESULT.json",
+        "bytes": 2969,
+        "sha256": "67c732833400cf72bf994c8ef8c58e592a55550a761a2a7e4f2809ad8564d161"
+      },
+      "validation": {
+        "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\validation-01\\RESULT.json",
+        "bytes": 4250,
+        "sha256": "a58f1bb81589e49090f02fd95c714ea4015e7bc7d31429a98f611c4dee56bd78"
+      }
+    },
+    "armory_regression": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\affected-armory-clients01\\RESULT.json",
+      "bytes": 2954,
+      "sha256": "9259ee0ba452a2daf64f4e65c97b798904acdddadab08bd1fbc12c535959df31"
+    },
+    "native_source_audit": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\source-audit01\\AUDIT01.json",
+      "bytes": 3795,
+      "sha256": "2339e5a220d824e047afcec722dc9173bdb58c75c7e529f283cd14451cfeef9b"
+    },
+    "link_partition": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\link-partition-review01\\LINK_PARTITION_REVIEW01.json",
+      "bytes": 7714,
+      "sha256": "297d437e75ff14423a7381bdc78ca8115fef30eeac5b927b896901a96a87e5da"
+    },
+    "journal_test_review": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\journal-test-review01\\JOURNAL_TEST_REVIEW01.json",
+      "bytes": 43494,
+      "sha256": "fc6ccd133b8010f99e2dfc3e3294e36b0a741e439c6505d25b0748d0c6238add"
+    },
+    "failures_and_corrections": [
+      "Read-only beforebaseline01 wronglyprecreatedexclusiveoutputdirectories; correctedpathremapperinbefore02, no nativecodefailure.",
+      "Development03testusednonexistentx.frames instead ofactualframesowner; correctedfixturecollector. Development04auxfixtureinclude lackedrelativepath; correctedinclude only.",
+      "Auxv3soleSessionassertionfailedbecauseactualstartup.game_record_reset retainsSession; isolatedv4releasesonlythatprovedcompanionandkeepsheapowners.",
+      "Firstmovieplant invocation omittedrequiredassetpaths andrefusedusage; explicitassetinvocation reachedrealGPUdraw/readback thenexited2onplantedhashmismatch.",
+      "Firstfullbaselinefailedfourisolatedlinks fromfirst-scene/resetsharingoneobject andduplicatefixture0406/7/8symbols. Unchangedfirst-scenefunctionmovedintoseparateproductionobject; independentlyreviewed;59/65freshpasses.",
+      "all01passed26/28;twosceneassertionsstilldoublejournaledtexture-ownedRaster. UpdatedorphanschemaandaddedactualRasterclaim/finalretirementchecks;all02passed28/28.",
+      "Independentfalsificationrecheck01mistakenlyexpectedexit1forpositivecase; recheck02/03distinguishpositive0from20plants1;runtimeassertionsunchanged.",
+      "FINAL04includedoneunplantedfirst-scenefrozenpin; strictplanrequiresonlyfixture+plantsources. FINAL05keepsdependencyinmetadata/fullbuildreceiptwithoutweakeningverifier."
+    ],
+    "matching": {
+      "21F9C0": {
+        "range": "[0021F9C0,0021F9FC)",
+        "bytes": 60,
+        "words": 15,
+        "sha256": "69e59fc3b6fc1197b77e1f84f553e776772f0ddecee1a2ad7c93161c27c5ea41",
+        "exact_cells": 6,
+        "receipt": {
+          "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\source-aux01\\CW_MATRIX_SUMMARY01.json",
+          "bytes": 7629,
+          "sha256": "4300e7d88ddd4a1b274503885d339877101c796065090df08987efc103bb00cb"
+        }
+      },
+      "126F90": {
+        "range": "[00126F90,00126FB4)",
+        "bytes": 36,
+        "words": 9,
+        "sha256": "e209ca016fac9e4aa8f75da6c97fce60c6a877f8b9f8234203bf664eb25ac15f",
+        "exact_cells": 6,
+        "receipt": {
+          "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\queue-source01\\cw126f90-01\\RECHECK02.json",
+          "bytes": 5423,
+          "sha256": "6efcda0a95f1d15402c04a1da5998416da64c295ef920565286bc21b78b0e83b"
+        }
+      },
+      "provenance": {
+        "A1_A8": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\decisions\\DECISION_OWNER_CORRECTIONS_20261124.json",
+          "bytes": 73977,
+          "sha256": "7e388236d773b9f5d1e359ff560e3cf5a775f53a512ee82ea9cbab3ad5b8ce7d"
+        },
+        "matching_pilot_rule_paragraph": "The hash-pinned retail executable/data SELECTED for an implementation are its\nauthority; The Xbox image supports read-only library identification and measured PS2/Xbox capability comparisons. The owner decides the route. Xbox-derived algorithms are eligible only for renderer, viewport and HD presentation after comparison. GS packet decoding remains interim. Retail game logic\nuses the existing AOT transformation route or the owner-authorized bounded\nmatching-source/native-data pilot from pinned PS2 retail binaries, with proved\nABI, ownership and differential admission (zero `g_ram`, zero guest registers\n`c.r`, zero `$gp` offsets, zero 32-bit guest vtables). A matching body alone\nadds no Phase5 transformed or native credit;\nhand-written native C++ is restricted to platform boundaries and verified\nruntime services. Installing `ghidra-emotionengine-reloaded` does not make\ndecompiled C byte-exact or establish its ABI/types. For **every transformed or\nplatform-boundary function**, follow these five verification steps in order and record the address/range, input identity,\nsupporting evidence and unresolved behavior in the current work record. Reuse\nvalid existing evidence; keep one compact receipt instead of redundant reviews.",
+        "scope": "Staticwrappermatchesonly;callees,64bitownershipandwhole-gamebehavioraredistinctgates."
+      }
+    },
+    "final_gates": {
+      "path": "D:\\Codex\\work\\mkar-native-reset-resources-20261201\\final-gates01\\RESULT.json",
+      "bytes": 2172,
+      "sha256": "3d19633b2566bd526d967bfa58bfcf5d60a5faff8e361c4b6505d2c7f322ff6f"
+    },
+    "portable_evidence": {
+      "index": "research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/reset-resources/INDEX.json",
+      "sha256": "6848d27cd39a58427cfc5cc747de9c356e925912c0a5bbafb489739d67ba4865",
+      "authored_files": 103,
+      "stored_bytes": 2695379,
+      "scope": "Authoredmetadata/logs/controllers only; neverfollowreferencedoriginalinput/privateAOT/CWcompiler/object/executable paths. Componentonly; acceptanceOPEN."
+    }
   }
 }

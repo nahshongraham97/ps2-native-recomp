@@ -149,6 +149,7 @@ def main():
                  ("target", "ready_marker", "positive_assertion")), "exact target and output markers")
         need(re.fullmatch(r"test_[A-Za-z0-9_]+", family["target"]), "bounded component target only")
         allowed = {
+            "test_native_retail_auxiliary_texture": ("tests/test_retail_auxiliary_texture.cpp", [["{original_volume}", "{reference_vectors}"]]),
             "test_native_retail_particle_scene_scalar": ("tests/test_retail_particle_scene_scalar.cpp", [["{original_volume}", "{reference_vectors}"]]),
             "test_native_retail_scene_fog_reset": ("tests/test_retail_scene_fog_reset.cpp", [["{original_volume}", "{reference_vectors}"]]),
             "test_native_retail_first_scene_pipeline": ("tests/test_retail_first_scene_pipeline.cpp", [["{output}"]]),
@@ -182,6 +183,7 @@ def main():
                 ("SSF_ARMORY_LIT_GPU_READY", "SSF_ARMORY_LIT_GPU_PASS"),
             }, "only inspected Armory lighting readiness/positive marker tuples")
         if family["target"] in {
+                "test_native_retail_auxiliary_texture",
                 "test_native_retail_particle_scene_scalar",
                 "test_native_retail_scene_fog_reset",
                 "test_native_retail_first_scene_pipeline",
@@ -202,6 +204,7 @@ def main():
                 'test_native_retail_armory_rocks_emitter',
                 'test_native_retail_armory_background_topology'}:
             expected_markers = {
+                "test_native_retail_auxiliary_texture": ("NATIVE_AUXILIARY_TEXTURE_READY", "PASS_NATIVE_AUXILIARY_TEXTURE"),
                 "test_native_retail_particle_scene_scalar": ("NATIVE_RETAIL_PARTICLE_SCALAR_READY", "PASS_NATIVE_RETAIL_PARTICLE_SCALAR"),
                 "test_native_retail_scene_fog_reset": ("READY_SCENE_FOG_RESET", "PASS scene fog reset"),
                 "test_native_retail_first_scene_pipeline": ("NATIVE_SCENE_FOG_GUARD_GPU_READY", "PASS: test_retail_first_scene_pipeline (headless, fail-closed, PS2 unswizzle, live GPU + teardown)"),
@@ -228,10 +231,11 @@ def main():
         need(family["ready_marker"] in fixture_text and family["positive_assertion"] in fixture_text,
              "positive/readiness markers present in original immutable fixture")
     need((reference_vectors is not None) == any(
-             family["target"] in {"test_native_retail_scene_fog_reset",
+             family["target"] in {"test_native_retail_auxiliary_texture",
+                                  "test_native_retail_scene_fog_reset",
                                   "test_native_retail_particle_scene_scalar"}
              for family in families.values()),
-         "reference_vectors is required only by the exact inspected scene-fog/particle-scalar target/argv tuples")
+         "reference_vectors is required only by the exact inspected auxiliary-texture/scene-fog/particle-scalar target/argv tuples")
     for plant in plants:
         need(isinstance(plant, dict), "typed source plant")
         name = plant["name"]

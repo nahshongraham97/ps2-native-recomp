@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,hashlib,shutil
+R=Path(r'D:\Codex\work\mkar-native-reset-resources-20261201');F=Path(r'C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\external\forks\ps2-native-recomp');B='research/runs/native-ssf-native-geometry-v2-20261127/armory-light-research/reset-resources';base=F/B
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();read=lambda p:json.loads(Path(p).read_bytes())
+def save(p,d):p.write_text(json.dumps(d,indent=2)+'\n',newline='\n')
+index=read(base/'INDEX.json');shutil.copyfile(base/'INDEX.json',R/'publication01/INDEX96.before.json');names=['publish_checkpoint01.py','seal_source01.py','refresh_progress_pins01.py','prepare_publication01.py','prepare_publication_controllers01.py','model-review/verify_git_index_batch01.py','extend_publication02.py'];assert all(n not in {r['package_relative']for r in index['files']}for n in names)
+for n in names:
+ src=R/n;dst=base/n;assert src.is_file()and not dst.exists();dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst);h=sha(src);index['files'].append(dict(path=B+'/'+n,package_relative=n,encoding='identity',bytes=src.stat().st_size,sha256=h,uncompressed_bytes=src.stat().st_size,uncompressed_sha256=h,private_source_pin=dict(path=str(src),bytes=src.stat().st_size,sha256=h),reference_following_authorized=False))
+save(base/'INDEX.json',index);allow=read(R/'APPROVED_FORK_PATHS.json');save(R/'APPROVED_FORK_PATHS.json',sorted(set(allow)|{B+'/'+n for n in names}));p=F/'research/runs/native-ssf-native-geometry-v2-20261127.json';d=read(p);d['native_reset_resources_20261201']['portable_evidence'].update(sha256=sha(base/'INDEX.json'),authored_files=len(index['files']),stored_bytes=sum(r['bytes']for r in index['files']));save(p,d);print('PUBLICATION_INDEX',len(index['files']),sha(base/'INDEX.json'))

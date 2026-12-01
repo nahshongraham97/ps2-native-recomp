@@ -27,6 +27,10 @@ namespace {
 using namespace mka::retail;
 using namespace mka::video;
 
+struct PlantedMoviePixelMismatch : std::runtime_error {
+    PlantedMoviePixelMismatch() : std::runtime_error("MOVIE_PIXEL_PLANT_EXPECTED_HASH_MISMATCH") {}
+};
+
 void check(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
 }
@@ -121,6 +125,10 @@ int main(int argc, char** argv) try {
     std::filesystem::path movier_path;
     std::filesystem::path decoded_dir;
 
+    const bool corrupt_pixels = argc == 4 &&
+        std::string_view(argv[3]) == "--planted-failure-corrupt-pixels";
+    check(argc == 1 || argc == 3 || corrupt_pixels,
+        "usage: movie_presentation [MOVIER.ovl decoded_planes [--planted-failure-corrupt-pixels]]");
     if (argc >= 3) {
         movier_path = argv[1];
         decoded_dir = argv[2];
@@ -272,8 +280,33 @@ int main(int argc, char** argv) try {
     check(glGetError() == GL_NO_ERROR, "glReadPixels failed during frame 0 diagnostic capture");
     display->record_diagnostic_readback(1);
 
+    // Test-only negative is admitted only after an actual successful GPU draw
+    // and diagnostic readback of the independently pinned original fixture.
+    constexpr std::string_view expected_frame0_sha =
+        "ba848e89025edbb7a00d11be30040c23e036d1e57606c86074e65dd2c70191d7";
+    if (corrupt_pixels) {
+        const auto reached = display->telemetry();
+        check(client_w == 1280 && client_h == 720 && reached.gl_draw_calls == 1 &&
+            reached.frame_readbacks == 0 && reached.diagnostic_readbacks == 1 &&
+            reached.cpu_composited_pixels == 0 && reached.fallback_pixels == 0,
+            "Movie pixel plant did not reach exact actual draw/readback");
+        check(compute_sha256_hex(actual_pixels.data(), actual_pixels.size()) == expected_frame0_sha,
+            "Movie pixel plant original capture does not match independent fixture hash");
+        std::printf("MOVIE_PIXEL_PLANT_REACHED_DRAW draws=1 diagnostic_readbacks=1 width=1280 height=720 sha256=%s\n",
+            expected_frame0_sha.data());
+        std::fflush(stdout);
+        actual_pixels.at(0) ^= 0xff;
+    }
+
     const std::uint64_t frame0_fnv = compute_fnv1a64(actual_pixels.data(), actual_pixels.size());
     const std::string frame0_sha = compute_sha256_hex(actual_pixels.data(), actual_pixels.size());
+    // Both the positive and planted readback use this same expected-hash
+    // comparison. Only its reached-draw planted mismatch has dedicated exit2.
+    if (frame0_sha != expected_frame0_sha) {
+        if (corrupt_pixels) throw PlantedMoviePixelMismatch{};
+        check(false, "Movie frame0 capture does not match independent fixture hash");
+    }
+    check(!corrupt_pixels, "Movie pixel plant unexpectedly preserved expected hash");
     std::printf("  [external-frame-capture] Captured Frame 0 (LOGOW.SFD) %ux%u (driver regression pin): FNV1a64=0x%016llx, SHA256=%s\n",
         client_w, client_h, static_cast<unsigned long long>(frame0_fnv), frame0_sha.c_str());
 
@@ -369,6 +402,9 @@ int main(int argc, char** argv) try {
     std::fprintf(stderr, "Offscreen display service requires Windows OpenGL\n");
     return 1;
 #endif
+} catch (const PlantedMoviePixelMismatch& e) {
+    std::fprintf(stderr, "%s\n", e.what());
+    return 2;
 } catch (const std::exception& e) {
     std::fprintf(stderr, "FAIL test_retail_display_movie_presentation: %s\n", e.what());
     return 1;

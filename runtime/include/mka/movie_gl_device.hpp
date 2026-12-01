@@ -7,6 +7,9 @@ namespace mka::video {
 // drain retained sessions before host/context teardown.
 class NativeMovieGlDevice:public NativeMovieGpuBackend,public graphics::NativeGlTextureUpload {
 public:
+    // True only for this module's private final WGL implementation whose
+    // image-release path has no game callbacks and is noexcept.
+    static bool has_native_image_release(const graphics::NativeGlTextureUpload*) noexcept;
     static std::shared_ptr<NativeMovieGlDevice> attach_current_context(void* host_window,
         std::uint64_t destination, const std::shared_ptr<NativeMovieGpuRetirementOwner>&,
         MovieGpuError&);

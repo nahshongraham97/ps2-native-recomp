@@ -36,6 +36,7 @@ struct RetailGameRecordsValues {
     std::uint32_t word_64e00c{}, word_64e008{}, word_64e004{};
     std::uint32_t word_64dfec{}, word_64dfe8{};
     std::uint32_t word_64e180{};
+    std::uint32_t word_64e290{}; //1861D4 full-word clear; proved loader-zero birth.
     RetailSceneFogState scene_fog;
 };
 } // namespace mka::retail

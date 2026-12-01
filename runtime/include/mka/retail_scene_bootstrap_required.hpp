@@ -21,6 +21,9 @@ RetailStartupGate continue_first_scene_at_1a6dd0(NativeRetailMainState&,
 // pluginsetup/EngineOpen/Start/everyerrorunwind/finalgame effects.
 RetailStartupGate continue_first_scene_at_225d40(NativeRetailMainState&,
     std::shared_ptr<NativeRetailRendererCore>,StartupFailure&);
+// Source1861D4/1861DC clears and live auxiliary cleanup21F9C0; the real126F90
+// native queue/deferred-effect owner remains a named required boundary.
+bool continue_scene_reset_after_125d60(NativeRetailMainState&,StartupFailure&);
 // Historical name: follows native181A30 and125D60 scalar effects. The current
 // implementation is a diagnostic resource-release seam, not the full1861B0
 // suffix (including21F9C0,126F90 and later effects), which remains required.

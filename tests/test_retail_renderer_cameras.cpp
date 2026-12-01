@@ -796,8 +796,9 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   bad_txd_body.insert(bad_txd_body.end(),bad_txd_hdr.begin(),bad_txd_hdr.end());
   bad_txd_body.insert(bad_txd_body.end(),bad_tn_chunk.begin(),bad_tn_chunk.end());
   auto full_bad_txd=wrap_chunk(0x0016u,bad_txd_body);
+  RetailSceneResources txd_resources(x.rasters,tex_mod,mat_mod,frames,world_ptr);
   const auto tex_count_before=tex_mod->active_count();
-  gpu_check(!ingest_rw_tex_dictionary_stream(full_bad_txd,*x.rasters,*tex_mod,rtf)&&
+  gpu_check(!ingest_rw_tex_dictionary_stream(full_bad_txd,*x.rasters,*tex_mod,rtf,&txd_resources)&&
             tex_mod->active_count()==tex_count_before,
             "malformed TXD rejected fail-closed with zero leaked textures");
 
@@ -819,7 +820,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   auto tn_chunk=wrap_chunk(0x0015u,wrap_chunk(0x0001u,tn_p));
   txd_body.insert(txd_body.end(),tn_chunk.begin(),tn_chunk.end());
   auto valid_txd=wrap_chunk(0x0016u,txd_body);
-  gpu_check(ingest_rw_tex_dictionary_stream(valid_txd,*x.rasters,*tex_mod,rtf),
+  gpu_check(ingest_rw_tex_dictionary_stream(valid_txd,*x.rasters,*tex_mod,rtf,&txd_resources),
             "ingest valid TXD texture dictionary");
   auto gold_found=tex_mod->find_texture("bsp_gold",rtf);
   gpu_check(gold_found&&!gold_found->empty(),"TXD registered named texture bsp_gold");
@@ -926,7 +927,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
     b.insert(b.end(),tn.begin(),tn.end());return b;
    }());
    const auto before_pal_cnt=tex_mod->active_count();
-   gpu_check(!ingest_rw_tex_dictionary_stream(bad_pal4_txd,*x.rasters,*tex_mod,rtf)&&
+   gpu_check(!ingest_rw_tex_dictionary_stream(bad_pal4_txd,*x.rasters,*tex_mod,rtf,&txd_resources)&&
              tex_mod->active_count()==before_pal_cnt,
              "truncated PAL4 palette/pixel TXD rejected fail-closed");
 
@@ -961,7 +962,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
    txd2_body.insert(txd2_body.end(),c_p8.begin(),c_p8.end());
    auto pal_txd=wrap_chunk(0x0016u,txd2_body);
 
-   gpu_check(ingest_rw_tex_dictionary_stream(pal_txd,*x.rasters,*tex_mod,rtf),
+   gpu_check(ingest_rw_tex_dictionary_stream(pal_txd,*x.rasters,*tex_mod,rtf,&txd_resources),
              "ingest PAL4 + PAL8 CSM1 TXD dictionary");
    auto h_p4=tex_mod->find_texture("pal4_cyan",rtf);
    auto h_p8=tex_mod->find_texture("pal8_magenta",rtf);
@@ -1058,7 +1059,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
    // Truncated swizzled PSMCT32 must fail closed.
    auto bad_swiz=make_swizzled_txd("bad_swiz32",64,32,32,0x00020500u,{},std::vector<std::byte>(128,std::byte{0}));
    RetailRendererTextureFailure stf;
-   gpu_check(!ingest_rw_tex_dictionary_stream(bad_swiz,*x.rasters,*tex_mod,stf)&&
+   gpu_check(!ingest_rw_tex_dictionary_stream(bad_swiz,*x.rasters,*tex_mod,stf,&txd_resources)&&
              !tex_mod->find_texture("bad_swiz32",stf).has_value(),
              "truncated swizzled PSMCT32 TXD rejected fail-closed");
 
@@ -1067,7 +1068,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
    std::vector<std::byte> pix32(8192,std::byte{0});
    pix32[108+0]=std::byte{11};pix32[108+1]=std::byte{22};pix32[108+2]=std::byte{33};pix32[108+3]=std::byte{255};
    auto ok_swiz32=make_swizzled_txd("ok_swiz32",64,32,32,0x00020500u,{},pix32);
-   gpu_check(ingest_rw_tex_dictionary_stream(ok_swiz32,*x.rasters,*tex_mod,stf),
+   gpu_check(ingest_rw_tex_dictionary_stream(ok_swiz32,*x.rasters,*tex_mod,stf,&txd_resources),
              "swizzled PSMCT32 TXD ingested");
    auto h32=tex_mod->find_texture("ok_swiz32",stf);
    gpu_check(h32.has_value(),"swizzled PSMCT32 texture lookup succeeded");
@@ -1090,7 +1091,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
    std::vector<std::byte> pix8(8192,std::byte{0});
    pix8[0]=std::byte{9};
    auto ok_swiz8=make_swizzled_txd("ok_swiz8",128,64,8,0x00022000u,pal8,pix8);
-   gpu_check(ingest_rw_tex_dictionary_stream(ok_swiz8,*x.rasters,*tex_mod,stf),
+   gpu_check(ingest_rw_tex_dictionary_stream(ok_swiz8,*x.rasters,*tex_mod,stf,&txd_resources),
              "swizzled PSMT8 TXD ingested");
    auto h8=tex_mod->find_texture("ok_swiz8",stf);
    gpu_check(h8.has_value(),"swizzled PSMT8 texture lookup succeeded");
@@ -1110,7 +1111,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
    std::vector<std::byte> pix4(8192,std::byte{0});
    pix4[0]=std::byte{7};
    auto ok_swiz4=make_swizzled_txd("ok_swiz4",128,128,4,0x00024000u,pal4,pix4);
-   gpu_check(ingest_rw_tex_dictionary_stream(ok_swiz4,*x.rasters,*tex_mod,stf),
+   gpu_check(ingest_rw_tex_dictionary_stream(ok_swiz4,*x.rasters,*tex_mod,stf,&txd_resources),
              "swizzled PSMT4 TXD ingested");
    auto h4=tex_mod->find_texture("ok_swiz4",stf);
    gpu_check(h4.has_value(),"swizzled PSMT4 texture lookup succeeded");
@@ -1248,6 +1249,7 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   gpu_check(geometry_owner.cleanup(rwf)&&geometry_owner.empty(),"persistent geometry journal releases exact lifetimes and typed dependencies");
   gpu_check(world_mod->destroy_world(*world_h,rwf),"destroy NativeRetailWorld");
   renderer_required::destroy_core_plugin_040a(*x.core);
+  gpu_check(txd_resources.cleanup(rwf)&&txd_resources.empty(),"persistent TXD journal retires actual textures before module retirement");
   renderer_required::destroy_core_plugin_0408(*x.core);
   renderer_required::destroy_core_plugin_0412(*x.core);
 

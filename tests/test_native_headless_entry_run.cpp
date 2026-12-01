@@ -1,6 +1,10 @@
 #include "native_retail_startup.hpp"
 #include "mka/retail_movie_controller.hpp"
 #include "mka/content_volume.hpp"
+#include "mka/retail_game_records_values.hpp"
+#include "mka/retail_auxiliary_texture.hpp"
+#include <optional>
+#include <bit>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -23,87 +27,17 @@
 #include <bcrypt.h>
 #endif
 
-namespace {
-
-static bool s_corrupt_planted_failure = false;
-
-static std::uint64_t compute_fnv1a64(const std::uint8_t* data, std::size_t size) {
-    std::uint64_t hash = 14695981039346656037ull;
-    for (std::size_t i = 0; i < size; ++i) {
-        hash ^= data[i];
-        hash *= 1099511628211ull;
-    }
-    return hash;
-}
-
-#ifdef _WIN32
-static std::string compute_sha256_hex(const std::uint8_t* data, std::size_t size) {
-    BCRYPT_ALG_HANDLE alg = nullptr;
-    BCRYPT_HASH_HANDLE hash = nullptr;
-    if (BCryptOpenAlgorithmProvider(&alg, BCRYPT_SHA256_ALGORITHM, nullptr, 0) != 0) return "";
-    DWORD hash_obj_size = 0, data_len = 0;
-    BCryptGetProperty(alg, BCRYPT_OBJECT_LENGTH, reinterpret_cast<PUCHAR>(&hash_obj_size), sizeof(DWORD), &data_len, 0);
-    std::vector<UCHAR> hash_obj(hash_obj_size);
-    UCHAR hash_buf[32]{};
-    BCryptCreateHash(alg, &hash, hash_obj.data(), hash_obj_size, nullptr, 0, 0);
-    BCryptHashData(hash, const_cast<PUCHAR>(data), static_cast<ULONG>(size), 0);
-    BCryptFinishHash(hash, hash_buf, sizeof(hash_buf), 0);
-    BCryptDestroyHash(hash);
-    BCryptCloseAlgorithmProvider(alg, 0);
-    char hex[65]{};
-    for (int i = 0; i < 32; ++i) {
-        std::snprintf(hex + i * 2, 3, "%02x", hash_buf[i]);
-    }
-    return std::string(hex, 64);
-}
-
-static void headless_movie_diagnostic_hook(
-    void*,
-    mka::retail::NativeProductionDisplayService& display,
-    std::uint32_t client_w,
-    std::uint32_t client_h,
-    std::uint32_t /*movie_id*/,
-    bool /*widescreen_active*/) {
-    // Legitimate diagnostic capture in test harness under tests/
-    std::vector<std::uint8_t> actual_pixels(std::size_t(client_w) * client_h * 4);
-    glPixelStorei(GL_PACK_ALIGNMENT, 1);
-    glReadBuffer(GL_BACK);
-    glReadPixels(0, 0, client_w, client_h, GL_RGBA, GL_UNSIGNED_BYTE, actual_pixels.data());
-    display.record_diagnostic_readback(1);
-
-    if (s_corrupt_planted_failure && !actual_pixels.empty()) {
-        actual_pixels[0] ^= 0xff;
-    }
-
-    const std::uint64_t actual_fnv = compute_fnv1a64(actual_pixels.data(), actual_pixels.size());
-    const std::string actual_sha = compute_sha256_hex(actual_pixels.data(), actual_pixels.size());
-
-    mka::retail::RetailMoviePresentationTelemetry t{};
-    t.gl_draw_calls = display.telemetry().gl_draw_calls;
-    t.presents = 1;
-    t.frame_readbacks = display.telemetry().frame_readbacks;
-    t.diagnostic_readbacks = display.telemetry().diagnostic_readbacks;
-    t.last_frame_fnv1a64 = actual_fnv;
-    std::memcpy(t.last_frame_sha256, actual_sha.c_str(), 64);
-    t.last_frame_sha256[64] = '\0';
-    mka::retail::record_movie_presentation_telemetry(t);
-}
-#endif
-
-} // namespace
-
 auto* volatile required_native_entry = &mka::retail::run_native_retail;
 
 int main(int argc, char** argv) {
     std::printf("=== Headless Offscreen Full-Entry Run (Zero Visible Windows, Zero Audio Endpoints) ===\n");
     std::printf("TASK_BOARD.md row 10 compliance: offscreen SDL_WINDOW_HIDDEN context only.\n\n");
 
-    for (int i = 1; i < argc; ++i) {
-        if (std::string_view(argv[i]) == "--planted-failure-corrupt-pixels") {
-            s_corrupt_planted_failure = true;
-            std::printf("[headless-planted-failure] Corrupt pixels mode active\n");
-        }
+    if (argc != 1) {
+        std::fprintf(stderr, "FAIL: headless full-entry accepts no arguments; movie corruption plant belongs to test_native_retail_display_movie_presentation.\n");
+        return 1;
     }
+    (void)argv;
 
     // Set bounded iteration count for headless diagnostic observation
     if (!std::getenv("MKA_HEADLESS_MAX_FRAMES")) {
@@ -231,38 +165,6 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    // Check for movie presentation assets
-    const std::filesystem::path movier_candidates[] = {
-        "../../../../private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon/MOVIER.ovl",
-        "../../../private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon/MOVIER.ovl",
-        "../../private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon/MOVIER.ovl",
-        "../../../research/inputs/modules/MOVIER.ovl",
-        "../../../../research/inputs/modules/MOVIER.ovl",
-        "research/inputs/modules/MOVIER.ovl",
-        "private-inputs/SLUS_214.10.Mortal_Kombat_Armageddon/MOVIER.ovl"
-    };
-    bool movier_found = false;
-    for (const auto& c : movier_candidates) {
-        if (std::filesystem::exists(c)) { movier_found = true; break; }
-    }
-
-    const std::filesystem::path plane_candidates[] = {
-        "../../../../research/runs/native-movie-decode-20261119/decoded-02/LOGOW.SFD.first.plane0",
-        "../../../research/runs/native-movie-decode-20261119/decoded-02/LOGOW.SFD.first.plane0",
-        "../../research/runs/native-movie-decode-20261119/decoded-02/LOGOW.SFD.first.plane0",
-        "research/runs/native-movie-decode-20261119/decoded-02/LOGOW.SFD.first.plane0"
-    };
-    bool planes_found = false;
-    for (const auto& c : plane_candidates) {
-        if (std::filesystem::exists(c)) { planes_found = true; break; }
-    }
-
-    const bool movie_assets_available = (movier_found && planes_found);
-    if (!movie_assets_available) {
-        std::printf("[headless-setup] SKIP: Required local movie assets missing (MOVIER.ovl or decoded LOGOW.SFD planes not found).\n");
-        std::printf("[headless-setup] Local assets must be staged for movie presentation verification (see README.md / PORT_STATUS.md for clone setup).\n");
-    }
-
     // Initialize startup state
     mka::retail::NativeRetailStartupState state(std::move(*volume), {"cdrom0:\\SLUS_214.10"});
     mka::retail::StartupFailure f;
@@ -270,18 +172,8 @@ int main(int argc, char** argv) {
     // Clear telemetry log prior to run
     mka::retail::clear_placeholder_telemetry();
 
-    // Register legitimate diagnostic capture hook in test fixture if assets available
-    if (movie_assets_available) {
-#ifdef _WIN32
-        mka::retail::set_movie_presentation_diagnostic_hook(&headless_movie_diagnostic_hook, nullptr);
-#endif
-    }
-
     std::printf("[headless-run] Calling run_native_retail...\n");
     auto result = mka::retail::run_native_retail(state, f);
-
-    // Unregister diagnostic hook
-    mka::retail::set_movie_presentation_diagnostic_hook(nullptr, nullptr);
 
     // Retrieve recorded placeholder telemetry
     const auto& log = mka::retail::placeholder_telemetry_log();
@@ -289,7 +181,7 @@ int main(int argc, char** argv) {
     if (result) {
         std::printf("  run_native_retail returned: exit code %lld\n", static_cast<long long>(*result));
     } else {
-        std::printf("  run_native_retail returned: (terminated / frame limit reached)\n");
+        std::printf("  run_native_retail returned: no value (inspect exact StartupFailure below)\n");
     }
     std::printf("  StartupFailure kind: %d, operation: %s\n", static_cast<int>(f.kind), f.operation ? f.operation : "(none)");
     std::printf("  Total placeholder invocations recorded: %zu\n\n", log.size());
@@ -317,80 +209,48 @@ int main(int argc, char** argv) {
         std::printf("  Placeholder #%u: called %u time(s)\n", id, count);
     }
 
-    std::printf("\n--- Execution Blocker Analysis ---\n");
-    std::printf("1. First Blocker for 3D Geometry Submission:\n");
-    std::printf("   Placeholder #0 (continue_first_scene_at_225d40):\n");
-    std::printf("   Returns ready lifecycle status but does not load world sector / clump geometry.\n");
-    std::printf("   As a result, retail_render_enabled() observes has_world = false,\n");
-    std::printf("   preventing Placeholder #2 (render_retail_frame) from being called with live scene geometry.\n\n");
-
-    std::printf("2. First Blocker for Movie Stream Decoding Loop:\n");
-    std::printf("   Placeholder #3 (begin_menu_18d450):\n");
-    std::printf("   Its child procedure (NativeRetailMoviePlaybackChild) completes immediately upon\n");
-    std::printf("   presenting frame 0 rather than driving asynchronous MPEG-2 / SFD stream packet\n");
-    std::printf("   demuxing loops across multi-second attract playback.\n\n");
-
-    std::printf("3. First Blocker for Game Mode Task Dispatch:\n");
-    std::printf("   Placeholder #12 (transition_1225d0) / Placeholder #17 (dispatch_retail_enabled_mode):\n");
-    std::printf("   Pushes mode transition records into mode_history, but mode task bodies remain placeholders.\n\n");
-
-    if (!movie_assets_available) {
-        std::printf("[headless-gate] SKIP: Bounded run reached without movie presentation assets (movie planes not found).\n");
-        if (!fixture_root.empty()) {
-            std::filesystem::remove_all(fixture_root, ec);
-        }
-        return 0;
-    }
-
-    // Query and verify authentic movie presentation telemetry from frame 5 (begin_menu_18d450 -> LOGOW.SFD frame 0)
-    const auto movie_telemetry = mka::retail::last_movie_presentation_telemetry();
-    std::printf("[headless-movie-telemetry] GL draw calls = %u, buffer presents = %u, frame readbacks = %u, diagnostic readbacks = %u, FNV1a64 = 0x%016llx, SHA256 = %s\n",
-        movie_telemetry.gl_draw_calls,
-        movie_telemetry.presents,
-        movie_telemetry.frame_readbacks,
-        movie_telemetry.diagnostic_readbacks,
-        static_cast<unsigned long long>(movie_telemetry.last_frame_fnv1a64),
-        movie_telemetry.last_frame_sha256);
-
-    const bool movie_telemetry_valid = (movie_telemetry.gl_draw_calls == 1 &&
-                                        movie_telemetry.presents == 1 &&
-                                        movie_telemetry.frame_readbacks == 0 &&
-                                        movie_telemetry.diagnostic_readbacks == 1 &&
-                                        movie_telemetry.last_frame_fnv1a64 == 0x2cb5ec60e4e72325ull &&
-                                        std::string_view(movie_telemetry.last_frame_sha256) == "ba848e89025edbb7a00d11be30040c23e036d1e57606c86074e65dd2c70191d7");
-    if (!movie_telemetry_valid) {
-        std::fprintf(stderr, "FAIL: Headless movie presentation telemetry mismatch!\n");
-        std::fprintf(stderr, "  Observed: draws=%u, presents=%u, frame_readbacks=%u, diagnostic_readbacks=%u, FNV=0x%016llx, SHA=%s\n",
-            movie_telemetry.gl_draw_calls,
-            movie_telemetry.presents,
-            movie_telemetry.frame_readbacks,
-            movie_telemetry.diagnostic_readbacks,
-            static_cast<unsigned long long>(movie_telemetry.last_frame_fnv1a64),
-            movie_telemetry.last_frame_sha256);
+    // This is a required-source-boundary test, not a completed game/frame run.
+    constexpr std::string_view expected_operation =
+        "1861B0: native renderer queue completion 126F90 is unbound";
+    const bool expected_stop = !result &&
+        f.kind == mka::retail::StartupError::memory_owners && f.operation &&
+        std::string_view(f.operation) == expected_operation;
+    bool no_game_frames = true;
+    for (const auto& rec : log) no_game_frames = no_game_frames && rec.frame_hit == 0;
+    const auto movie = mka::retail::last_movie_presentation_telemetry();
+    const bool no_movie_work = movie.gl_draw_calls == 0 && movie.presents == 0 &&
+        movie.frame_readbacks == 0 && movie.diagnostic_readbacks == 0;
+    mka::retail::RetailGameSessionFailure sf;
+    const auto session = state.game_session;
+    auto* words = session ? session->game_records_values(sf) : nullptr;
+    const bool source_prefix_effects = words && words->word_64e2a0 == 1 &&
+        words->word_64e290 == 0 &&
+        std::bit_cast<std::uint32_t>(words->scene_fog.red) == 0 &&
+        std::bit_cast<std::uint32_t>(words->scene_fog.green) == 0 &&
+        std::bit_cast<std::uint32_t>(words->scene_fog.blue) == 0 &&
+        words->scene_fog.auxiliary_word == 0 && words->scene_fog.enabled_word == 0;
+    // Read the one actual Session-owned auxiliary owner. Missing owner or
+    // failed observation is a failure, not inferred source absence.
+    auto* auxiliary = session ? session->auxiliary_texture(sf) : nullptr;
+    mka::retail::RetailAuxiliaryTextureFailure auxiliary_failure;
+    const auto auxiliary_state = auxiliary ? auxiliary->observe(auxiliary_failure) :
+        std::optional<mka::retail::RetailAuxiliaryTextureObservation>{};
+    const bool auxiliary_prefix_effects = auxiliary_state &&
+        auxiliary_state->gate_word == 0 && !auxiliary_state->has_texture &&
+        !auxiliary_state->has_cached_raster && !auxiliary_state->residency_retained &&
+        !auxiliary_state->clearing;
+    // Initial BSS-null full-entry assertions do not prove live-alias cleanup;
+    // that remains the connected real Texture/Raster resource-owner fixture.
+    if (!fixture_root.empty()) std::filesystem::remove_all(fixture_root, ec);
+    if (!expected_stop || !no_game_frames || !no_movie_work || !source_prefix_effects || !auxiliary_prefix_effects) {
+        std::fprintf(stderr, "FAIL: Headless required126F90 source frontier mismatch!\n");
+        std::fprintf(stderr, "  Expected: no result, memory_owners, exact126F90 operation, completed source prefix and actual auxiliary null state, no game/movie frames\n");
+        std::fprintf(stderr, "  Observed: kind=%d operation=%s prefix=%d auxiliary=%d no_game_frames=%d no_movie_work=%d placeholders=%zu distinct/%zu calls\n",
+            static_cast<int>(f.kind), f.operation ? f.operation : "(none)",
+            source_prefix_effects, auxiliary_prefix_effects, no_game_frames, no_movie_work, seen_ids.size(), log.size());
         return 1;
     }
-
-    // Clean up temporary fixture if one was created
-    if (!fixture_root.empty()) {
-        std::filesystem::remove_all(fixture_root, ec);
-    }
-
-    // Assert pinned expected stop point:
-    // With task 0x18e100 wired and input_assignments bound, execution reaches the bounded frame limit
-    // (MKA_HEADLESS_MAX_FRAMES=60), executing 60 frames cleanly (StartupFailure kind: 0),
-    // encountering exactly 12 distinct placeholders across 309 total invocations.
-    const bool reached_expected_frame_limit = (f.kind == mka::retail::StartupError::none &&
-                                              seen_ids.size() == 12 &&
-                                              seen_ids.count(18) == 0 &&
-                                              log.size() == 309);
-    if (!reached_expected_frame_limit) {
-        std::fprintf(stderr, "FAIL: Headless run diverged from pinned expected stop point!\n");
-        std::fprintf(stderr, "  Expected: frame limit 60 reached, failure kind 0, 12 distinct placeholders, 309 invocations\n");
-        std::fprintf(stderr, "  Observed: failure kind %d, %zu distinct placeholders, %zu invocations\n",
-            static_cast<int>(f.kind), seen_ids.size(), log.size());
-        return 1;
-    }
-
-    std::printf("[headless-gate] Pinned expected stop verified: bounded 60-frame run completed cleanly with task 0x18e100 dispatched at frame 5 (12 distinct placeholders, 309 invocations).\n");
+    std::printf("[headless-gate] PASS_REQUIRED_126F90_STOP: exact source boundary; completed reset prefix; zero game/movie frames; %zu distinct placeholders/%zu calls (observed, not whole-game acceptance).\n",
+        seen_ids.size(), log.size());
     return 0;
 }

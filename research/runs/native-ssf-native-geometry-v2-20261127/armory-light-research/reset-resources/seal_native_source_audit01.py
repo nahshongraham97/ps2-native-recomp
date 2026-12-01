@@ -1,0 +1,15 @@
+from pathlib import Path
+import subprocess,hashlib,json,re,os
+R=Path(r'D:\Codex\work\mkar-native-reset-resources-20261201');P=Path(r'C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation');F=P/'external/forks/ps2-native-recomp';O=R/'source-audit01';O.mkdir();sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();names=['runtime/include/mka/retail_auxiliary_texture.hpp','runtime/src/native/retail_auxiliary_texture.cpp','runtime/src/native/retail_first_scene_count.cpp','runtime/src/native/retail_scene_bootstrap_continuation.cpp','runtime/include/mka/retail_renderer_rasters.hpp','runtime/src/native/retail_renderer_rasters.cpp','runtime/include/mka/retail_renderer_textures.hpp','runtime/src/native/retail_renderer_textures.cpp','runtime/include/mka/retail_scene_resources.hpp','runtime/src/native/retail_scene_archive.cpp','runtime/src/native/retail_renderer_cameras.cpp','runtime/src/native/retail_armory_rocks_smoke.cpp','runtime/src/native/movie_gl_device.cpp']
+patterns=[r'\bc\s*\.\s*r\s*\[',r'\bg_(?:ram|spr|memory)\b',r'\$(?:gp|sp|ra)\b',r'\b(?:execute_ee|execute_vu|interpret_ee|interpret_vu|sceCdRead|sceSifCallRpc)\s*\('];violations=[]
+for name in names:
+ s=(F/name).read_text();code=re.sub(r'/\*.*?\*/|//[^\n]*','',s,flags=re.S)
+ for pat in patterns:
+  if re.search(pat,code):violations.append(dict(source=name,pattern=pat))
+assert not violations,violations
+reset=(F/'runtime/src/native/retail_scene_bootstrap_continuation.cpp').read_text();assert 'return continue_scene_reset_after_125d60(main,f);'in reset and 'continue_scene_reset_at_125d60(main,f)'not in reset
+assert '1861B0: native renderer queue completion 126F90 is unbound'in reset and 'return true;'not in reset[reset.index('bool continue_scene_reset_after_125d60'):reset.index('bool continue_scene_reset_at_181a30')]
+nm=P.parent/'dependencies/compiler/llvm-mingw-20261006-ucrt-x86_64/bin/llvm-nm.exe';symbols=[]
+for stem in ('retail_auxiliary_texture','retail_first_scene_count','retail_scene_bootstrap_continuation','retail_renderer_textures'):
+ obj=R/'build/CMakeFiles/mka_native_retail_startup.dir/runtime/src/native'/(stem+'.cpp.obj');x=subprocess.run(list(map(str,[nm,'--undefined-only','--demangle',obj])),capture_output=True);assert x.returncode==0;(O/(stem+'.undefined.log')).write_bytes(x.stdout+x.stderr);assert not re.search(rb'\b(?:g_ram|g_spr|sceCdRead|sceSifCallRpc|interpret_ee|execute_ee|execute_vu)\b',x.stdout);symbols.append(dict(object=str(obj),sha256=sha(obj),nm_exit=0,log_sha256=sha(O/(stem+'.undefined.log'))))
+result=dict(status='PASS_BOUNDED_NATIVE_RESET_RESOURCE_SOURCE_AND_OBJECT_AUDIT',sources={n:sha(F/n)for n in names},forbidden_patterns=patterns,violations=violations,actual_reset_required_stop=True,diagnostic_fallback_absent=True,objects=symbols,scope='Selectedcurrentnativeproductioncode/objectboundariesonly. Existingcompatibilityassetformatdecodingisdata. Thisdoesnotproveentiregame/IOP/VU/GPUbehavior, readiness or whole-game nativeacceptance.',ledger_delta=0);(O/'AUDIT01.json').write_text(json.dumps(result,indent=2)+'\n',newline='\n');print(result['status'])

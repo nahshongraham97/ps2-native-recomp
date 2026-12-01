@@ -1,4 +1,5 @@
 #include "mka/retail_renderer_rasters.hpp"
+#include "mka/movie_gl_device.hpp"
 #include "mka/retail_game_session.hpp"
 #include "mka/retail_display_service.hpp"
 #include "retail_main_control.hpp"
@@ -80,6 +81,8 @@ struct NativeRetailRasterRecord {
  bool is_subview{false};
  bool is_sentinel{false};
 
+ std::weak_ptr<NativeRetailTextureRecord> texture_owner;
+ std::weak_ptr<NativeRetailRasterResidencyState> residency;
  std::weak_ptr<NativeRetailRasterRecord> parent;
  std::shared_ptr<NativeRetailRasterRecord> root_alias;
  // Native display descriptors borrow host storage; raster destruction never owns it.
@@ -104,9 +107,65 @@ struct NativeRetailRasterRecord {
  bool destroying{false};
  bool callout_active{false};
  bool backend_destroyed{false};
+ bool gpu_release_after_effect_unknown{false};
  bool locked_pixels{false};
  bool locked_palette{false};
 };
+
+struct NativeRetailRasterResidencyState final {
+ std::shared_ptr<NativeRetailRasterRecord> raster;
+};
+bool NativeRetailRasterResidencyLease::same_raster(const NativeRetailRasterHandle& handle)const noexcept {
+ if(!state_||handle.empty())return false;
+ const auto rec=handle.record_.lock();
+ const auto root=rec&&rec->is_subview?rec->root_alias:rec;
+ return rec&&rec->alive&&root&&root->alive&&!state_->raster.owner_before(root)&&!root.owner_before(state_->raster);
+}
+std::optional<NativeRetailRasterResidencyLease> NativeRetailRendererRasters::retain_native_residency(
+ const NativeRetailRasterHandle& handle,RetailRendererRasterFailure& f)noexcept {
+ const auto retained_session=admit(f);if(!retained_session)return {};
+ const auto retained_self=shared_from_this();
+ const auto selected=record(handle,f);if(!selected)return {};
+ // Original1C3A60 operates the actual parent/root, including subviews.
+ const auto rec=selected->is_subview?selected->root_alias:selected;
+ if(!rec||!rec->alive){reject(f,RetailRendererRasterError::retired_raster,"native residency subview root expired");return {};}
+ if(rec->destroying||rec->callout_active){reject(f,RetailRendererRasterError::reentrant,"native raster residency during destruction");return {};}
+ try {
+  auto state=rec->residency.lock();
+  if(!state){
+   auto candidate=std::make_shared<NativeRetailRasterResidencyState>();
+   // Host allocation may reenter actual resource owners. Never publish a
+   // lease for backing destroyed or a module retired during that callout.
+   if(!admit(f)||!selected->alive||!rec->alive||rec->destroying||rec->callout_active){
+    if(f.kind==RetailRendererRasterError::none)reject(f,RetailRendererRasterError::retired_raster,"native residency resource changed during allocation");return {};
+   }
+   // An allocation callout may itself have installed a valid lease.
+   state=rec->residency.lock();
+   if(!state){candidate->raster=rec;rec->residency=candidate;state=std::move(candidate);}
+  }
+  return NativeRetailRasterResidencyLease(std::move(state));
+ }catch(const std::bad_alloc&){reject(f,RetailRendererRasterError::allocation,"native raster residency owner allocation");}
+ catch(...){reject(f,RetailRendererRasterError::native_exception,"native raster residency owner");}
+ return {};
+}
+bool NativeRetailRendererRasters::claim_texture_raster(const NativeRetailRasterHandle& handle,
+ const std::shared_ptr<NativeRetailTextureRecord>& texture,RetailRendererRasterFailure& f)noexcept {
+ if(!admit(f))return false;
+ const auto rec=record(handle,f);if(!rec)return false;
+ if(!texture||rec->is_sentinel)return reject(f,RetailRendererRasterError::owner,"texture requires an actual non-sentinel raster owner");
+ if(rec->destroying||rec->callout_active)return reject(f,RetailRendererRasterError::reentrant,"texture claim during raster destruction");
+ if(rec->is_subview&&(!rec->root_alias||!rec->root_alias->alive))return reject(f,RetailRendererRasterError::retired_raster,"texture subview root already retired");
+ if(const auto prior=rec->texture_owner.lock();prior&&prior!=texture)
+  return reject(f,RetailRendererRasterError::texture_owned,"raster already belongs to a different texture; shared-raster policy unbound");
+ rec->texture_owner=texture;return true;
+}
+void NativeRetailRendererRasters::release_texture_raster_claim(const NativeRetailRasterHandle& handle,
+ const std::shared_ptr<NativeRetailTextureRecord>& texture)noexcept {
+ // Native teardown bookkeeping has no callback and also runs during forced
+ // module retirement, when the enclosing Session may already be expiring.
+ if(std::this_thread::get_id()!=thread_||handle.owner_.lock().get()!=this)return;
+ if(const auto rec=handle.record_.lock();rec&&rec->texture_owner.lock()==texture)rec->texture_owner.reset();
+}
 
 NativeRetailRendererRasters::NativeRetailRendererRasters(
  std::weak_ptr<NativeRetailGameSession> session,
@@ -246,8 +305,25 @@ NativeRetailRasterHandle NativeRetailRendererRasters::default_sentinel() const n
   std::const_pointer_cast<NativeRetailRendererRasters>(shared_from_this()), sentinel_);
 }
 
-void NativeRetailRendererRasters::set_backend_callbacks(RetailRendererRasterBackendCallbacks callbacks) noexcept {
- backend_callbacks_ = std::move(callbacks);
+bool NativeRetailRendererRasters::seal_diagnostic_no_game_callouts(RetailRendererRasterFailure& f)noexcept {
+ if(!admit(f))return false;
+ if(diagnostic_no_game_callouts_)return true;
+ for(const auto& extension:extensions_)if(extension&&(extension->construct||extension->destroy))
+  return reject(f,RetailRendererRasterError::callback_required,"diagnostic raster journal custom-extension continuation is unbound");
+ if(backend_callbacks_.create||backend_callbacks_.destroy||backend_callbacks_.set_context||backend_callbacks_.subraster||backend_callbacks_.query_mips)
+  return reject(f,RetailRendererRasterError::callback_required,"diagnostic raster journal game-callout continuation is unbound");
+ if(gpu_device_&&!video::NativeMovieGlDevice::has_native_image_release(gpu_device_.get()))
+  return reject(f,RetailRendererRasterError::callback_required,"diagnostic raster journal requires the actual native GL image-release owner");
+ diagnostic_no_game_callouts_=true;return true;
+}
+bool NativeRetailRendererRasters::set_backend_callbacks(RetailRendererRasterBackendCallbacks callbacks,
+ RetailRendererRasterFailure& f) noexcept {
+ if(!admit(f))return false;
+ if(diagnostic_no_game_callouts_&&(callbacks.create||callbacks.destroy||callbacks.set_context||callbacks.subraster||callbacks.query_mips))
+  return reject(f,RetailRendererRasterError::callback_required,"diagnostic raster callback profile is sealed; game-callout continuation is unbound");
+ for(const auto& rec:records_)if(rec&&rec->callout_active)
+  return reject(f,RetailRendererRasterError::reentrant,"cannot replace a raster callback while it is executing");
+ backend_callbacks_=std::move(callbacks);return true;
 }
 
 std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_raster(
@@ -397,11 +473,30 @@ std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_rast
 }
 
 bool NativeRetailRendererRasters::destroy_raster(
- const NativeRetailRasterHandle& handle,
+ const NativeRetailRasterHandle& handle,RetailRendererRasterFailure& f) {
+ return destroy_raster_impl(handle,{},f);
+}
+bool NativeRetailRendererRasters::destroy_texture_raster(
+ const NativeRetailRasterHandle& handle,const std::shared_ptr<NativeRetailTextureRecord>& texture,
+ RetailRendererRasterFailure& f) {
+ return destroy_raster_impl(handle,texture,f);
+}
+bool NativeRetailRendererRasters::destroy_raster_impl(
+ const NativeRetailRasterHandle& handle,const std::shared_ptr<NativeRetailTextureRecord>& texture,
  RetailRendererRasterFailure& f) {
  if (!admit(f)) return false;
  auto rec = record(handle, f);
  if (!rec) return false;
+ if(rec->gpu_release_after_effect_unknown)
+  return reject(f,RetailRendererRasterError::after_effect_unknown,"native raster GPU deletion outcome requires actual host-context recovery");
+ const auto attached=rec->texture_owner.lock();
+ if((attached&&attached!=texture)||(texture&&attached!=texture))
+  return reject(f,RetailRendererRasterError::texture_owned,"raster destruction requires its current texture owner");
+ if(!rec->residency.expired())
+  return reject(f,RetailRendererRasterError::resident_resource,"native raster residency lease must be released before destruction");
+ if(!rec->is_subview)for(const auto& child:records_)
+  if(child&&child->alive&&child->is_subview&&child->root_alias==rec&&!child->texture_owner.expired())
+   return reject(f,RetailRendererRasterError::texture_owned,"root raster still has a texture-owned subview");
 
  if (rec->callout_active) {
   return reject(f, RetailRendererRasterError::reentrant, "0407 raster destruction reentrant callout");
@@ -451,12 +546,18 @@ bool NativeRetailRendererRasters::destroy_raster(
  }
 
  // Release backing and GPU texture
- bool gpu_revocation_failed = false;
  if (!rec->is_subview) {
   if (rec->gpu_texture && gpu_device_) {
-   graphics::NativeTextureFailure tf;
-   if (!gpu_device_->revoke_image(rec->gpu_texture, tf)) {
-    gpu_revocation_failed = true;
+   graphics::NativeTextureFailure tf;bool revoked=false;
+   try {revoked=gpu_device_->revoke_image(rec->gpu_texture,tf);}
+   catch(const detail::NativeMainReentry&){throw;}
+   catch(...){tf={graphics::NativeTextureError::completion_failed,"native GPU release exception"};}
+   if(!revoked) {
+    using E=graphics::NativeTextureError;
+    const bool before_effect=tf.kind==E::wrong_thread||tf.kind==E::stale_resource||tf.kind==E::admission_closed;
+    rec->gpu_release_after_effect_unknown=!before_effect;
+    return reject(f,before_effect?RetailRendererRasterError::backend_refusal:RetailRendererRasterError::after_effect_unknown,
+                  before_effect?"native GPU raster release admission refused; resource journal retained":"native GPU raster deletion outcome unknown; resource journal retained");
    }
    rec->gpu_texture.reset();
   }
@@ -478,10 +579,6 @@ bool NativeRetailRendererRasters::destroy_raster(
  rec->alive = false;
  auto it = std::find(records_.begin(), records_.end(), rec);
  if (it != records_.end()) records_.erase(it);
-
- if (gpu_revocation_failed) {
-  return reject(f, RetailRendererRasterError::after_effect_unknown, "0407 GPU texture revocation failed");
- }
 
  return true;
 }
@@ -1086,24 +1183,13 @@ bool NativeRetailRendererRasters::attach_gpu_device(
  std::shared_ptr<graphics::NativeGlTextureUpload> device,
  RetailRendererRasterFailure& f) noexcept {
  if (!admit(f)) return false;
- if (gpu_device_ && gpu_device_ != device) {
-  // Revoke live GPU textures from old device
-  graphics::NativeTextureFailure tf;
-  bool failed = false;
-  for (const auto& r : records_) {
-   if (r && r->gpu_texture && !r->is_subview) {
-    if (!gpu_device_->revoke_image(r->gpu_texture, tf)) {
-     failed = true;
-    }
-    r->gpu_texture.reset();
-   }
-  }
-  for (const auto& r : records_) {
-   if (r && r->is_subview) r->gpu_texture.reset();
-  }
-  if (failed) {
-   return reject(f, RetailRendererRasterError::after_effect_unknown, "0407 prior GPU texture revocation failed on device replacement");
-  }
+ if(diagnostic_no_game_callouts_&&device&&!video::NativeMovieGlDevice::has_native_image_release(device.get()))
+  return reject(f,RetailRendererRasterError::callback_required,"diagnostic raster GPU profile is sealed; unknown release owner refused");
+ if(gpu_device_!=device) {
+  // Device migration has no proved continuation for live image aliases or
+  // active resource callouts. Refuse BEFORE deleting or losing capabilities.
+  for(const auto& r:records_)if(r&&r->alive&&(r->gpu_texture||r->callout_active))
+   return reject(f,RetailRendererRasterError::resident_resource,"native GPU device replacement requires completed image retirement and no active callout");
  }
  gpu_device_ = std::move(device);
  return true;

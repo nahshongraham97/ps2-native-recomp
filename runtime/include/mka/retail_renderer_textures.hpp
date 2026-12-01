@@ -3,6 +3,7 @@
 #include "mka/retail_renderer_rasters.hpp"
 #include <array>
 #include <cstdint>
+#include <cstddef>
 #include <memory>
 #include <optional>
 #include <string>
@@ -31,7 +32,8 @@ enum class RetailRendererTextureError {
     duplicate_name,
     ref_count_underflow,
     after_effect_unknown,
-    native_exception
+    native_exception,
+    reference_capacity
 };
 
 struct RetailRendererTextureFailure {
@@ -39,6 +41,7 @@ struct RetailRendererTextureFailure {
     const char* operation{""};
     std::uint32_t source_code{0};
     RetailRendererAllocatorFailure allocator{};
+    RetailRendererRasterFailure raster{};
 };
 
 enum class RetailRendererTextureFilter : std::uint32_t {
@@ -89,7 +92,7 @@ struct RetailRendererTextureObservation {
     RetailRendererTextureFilter filter{RetailRendererTextureFilter::linear};
     RetailRendererTextureAddress address_u{RetailRendererTextureAddress::wrap};
     RetailRendererTextureAddress address_v{RetailRendererTextureAddress::wrap};
-    std::int32_t ref_count{0};
+    std::size_t ref_count{0};
     bool has_raster{false};
     bool is_default{false};
     bool destroying{false};
@@ -112,11 +115,13 @@ public:
         NativeRetailRasterHandle raster,
         RetailRendererTextureFailure& f) noexcept;
 
+    // Releases one native reference; the last owns destruction of its CURRENT
+    // raster. NativeMainReentry from raster cleanup propagates for resumption.
     bool destroy_texture(
         NativeRetailTextureHandle handle,
-        RetailRendererTextureFailure& f) noexcept;
+        RetailRendererTextureFailure& f);
 
-    std::optional<std::int32_t> add_ref(
+    std::optional<std::size_t> add_ref(
         NativeRetailTextureHandle handle,
         RetailRendererTextureFailure& f) noexcept;
 
@@ -124,6 +129,7 @@ public:
         NativeRetailTextureHandle handle,
         RetailRendererTextureFailure& f) const noexcept;
 
+    // Exchange/detach leaves the displaced raster alive for its actual owner.
     bool set_raster(
         NativeRetailTextureHandle handle,
         NativeRetailRasterHandle raster,
@@ -170,7 +176,9 @@ private:
     std::shared_ptr<NativeRetailTextureRecord> default_record_;
     NativeRetailTextureHandle default_handle_;
 
+    void finish_retire() noexcept;
     bool retired_{false};
+    bool retire_pending_{false};
     bool busy_{false};
     std::size_t destroy_cursor_{0};
     const std::thread::id thread_{std::this_thread::get_id()};

@@ -24,7 +24,10 @@ public:
         std::shared_ptr<NativeRetailRendererFrames> f,
         std::shared_ptr<NativeRetailWorld> w) noexcept
         : raster_owner(std::move(r)), texture_owner(std::move(t)), material_owner(std::move(m)),
-          frame_owner(std::move(f)), world_owner(std::move(w)) {}
+          frame_owner(std::move(f)), world_owner(std::move(w)) {
+        RetailRendererRasterFailure failure;
+        diagnostic_profile_admitted=raster_owner&&raster_owner->seal_diagnostic_no_game_callouts(failure);
+    }
     ~RetailSceneResources();
     RetailSceneResources(const RetailSceneResources&) = delete;
     RetailSceneResources& operator=(const RetailSceneResources&) = delete;
@@ -48,6 +51,7 @@ private:
     std::shared_ptr<NativeRetailRendererMaterials> material_owner;
     std::shared_ptr<NativeRetailRendererFrames> frame_owner;
     std::shared_ptr<NativeRetailWorld> world_owner;
+    bool diagnostic_profile_admitted{false};
     const std::thread::id thread{std::this_thread::get_id()};
 };
 } // namespace mka::retail

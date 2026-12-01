@@ -1,4 +1,6 @@
 #include "mka/retail_game_records.hpp"
+#include "mka/retail_auxiliary_texture.hpp"
+#include <string_view>
 #include "mka/retail_main.hpp"
 #include "mka/retail_scene_bootstrap_required.hpp"
 #include "native_retail_startup.hpp"
@@ -39,9 +41,12 @@ void operator delete[](void* p,std::size_t)noexcept{std::free(p);}
 
 using namespace mka::retail;
 namespace {
-std::size_t checks{},first_calls{},suffix_calls{};
-enum class SuffixEffect { success,failure,main_transfer };
-SuffixEffect suffix_effect{};
+std::size_t checks{},first_calls{};
+bool required_queue_stop(bool result,const StartupFailure& f)noexcept{
+ return !result&&f.kind==StartupError::memory_owners&&f.operation&&
+  std::string_view(f.operation)=="1861B0: native renderer queue completion 126F90 is unbound";
+}
+
 void check(bool okay,const char* why){++checks;if(!okay)throw std::runtime_error(why);}
 using FogWords=std::array<std::uint32_t,5>;
 constexpr FogWords birth{0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u,0};
@@ -65,7 +70,7 @@ constexpr std::array guard_members{
  &RetailGameRecordsValues::word_64dff8,&RetailGameRecordsValues::word_64e018,&RetailGameRecordsValues::word_64e014,
  &RetailGameRecordsValues::word_64e010,&RetailGameRecordsValues::word_64e00c,&RetailGameRecordsValues::word_64e008,
  &RetailGameRecordsValues::word_64e004,&RetailGameRecordsValues::word_64dfec,&RetailGameRecordsValues::word_64dfe8,
- &RetailGameRecordsValues::word_64e180};
+ &RetailGameRecordsValues::word_64e180,&RetailGameRecordsValues::word_64e290};
 struct Guards {
  std::array<std::uint32_t,guard_members.size()> words;
  std::uint64_t aggregate{};
@@ -118,30 +123,18 @@ std::vector<Vector> load_vectors(const std::filesystem::path& path){
 struct WorldFixture final:NativeRetailRenderWorld {
  explicit WorldFixture(const std::shared_ptr<NativeRetailGameSession>& session):NativeRetailRenderWorld(session){}
 };
-std::shared_ptr<NativeRetailCameraWorldLink> expected_detached_link;
 }
 namespace mka::retail::scene_bootstrap_required {
-// These two providers delimit the tested prefix. They are NEVER production
-//220900/remaining1861B0 implementations or fullscene-reset success bindings.
+// Only the first-scene remainder is a fixture provider. Reset uses the actual
+//linked181A30/125D60/resource continuation and must stop at required126F90.
 RetailStartupGate continue_first_scene_at_220900(NativeRetailMainState& main,StartupFailure& failure){
  ++first_calls;failure={};RetailGameSessionFailure sf;RetailCameraWorldFailure cf;
  const auto observed=main.startup.game_session->render_cameras(sf)->observe(cf);
  check(observed&&observed->count==1&&observed->count_producer_admitted,"fog fixture actual127260 count precedes test-only220900");
  return RetailStartupGate::ready;
 }
-bool continue_scene_reset_at_125d60(NativeRetailMainState& main,StartupFailure& failure){
- ++suffix_calls;failure={};RetailGameSessionFailure sf;RetailCameraWorldFailure cf;
- auto* values=main.startup.game_session->game_records_values(sf);const auto camera=main.startup.game_session->render_cameras(sf)->observe(cf);
- check(camera&&camera->render_suspended,"actual181A30 detachment precedes test-only legacy diagnostic suffix");
- check(values&&read_fog(values->scene_fog)==cleared,"actual125D60 five scalar clears precede required suffix provider");
- check(values->word_64e2a0==1,"actual1861C0 phase persists before required suffix provider");
- if(expected_detached_link){const auto attached=expected_detached_link->world_from_1cf380(cf);
-  check(attached&&!*attached,"actual camera world association removed before fog/suffix observation");}
- if(suffix_effect==SuffixEffect::failure){failure={StartupError::game_session,"test-only remaining reset suffix failure"};return false;}
- if(suffix_effect==SuffixEffect::main_transfer)reenter_native_retail_main(main,12560);
- return true;
 }
-}
+
 namespace {
 void verify_scalar_owner(NativeRetailGameSession& session,RetailGameRecordsValues& values,
  const std::vector<Vector>& vectors){
@@ -182,11 +175,21 @@ void verify_scalar_owner(NativeRetailGameSession& session,RetailGameRecordsValue
 }
 std::shared_ptr<NativeRetailCameraWorldLink> verify_camera_order(NativeRetailStartupState& startup,NativeRetailMainState& main,RetailGameRecordsValues& values){
  auto session=startup.game_session;RetailGameSessionFailure sf;RetailCameraWorldFailure cf;StartupFailure failure;
- auto* cameras=session->render_cameras(sf);check(bool(cameras),"fog ordering actual Session camera owner");
+ auto* cameras=session->render_cameras(sf);auto* auxiliary=session->auxiliary_texture(sf);RetailAuxiliaryTextureFailure af;
+ check(cameras&&auxiliary,"fog ordering actual Session camera/auxiliary owners");
  constexpr FogWords pattern{0x80000000u,0x7fc12345u,0xff800000u,0xabcdef01u,7};
- seed_fog(values.scene_fog,pattern);const auto original_suffix=suffix_calls;
- check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&suffix_calls==original_suffix&&
-  read_fog(values.scene_fog)==pattern,"unadmitted actual camera count blocks125D60 before clear or suffix");
+ auto seed_downstream=[&]{values.word_64e290=0x87654321u;check(auxiliary->store_gate_from_source(7,af),"seed actual resource-prefix gate");};
+ auto downstream_untouched=[&]{const auto state=auxiliary->observe(af);return values.word_64e290==0x87654321u&&state&&state->gate_word==7;};
+ auto real_stop=[&](const char* why){
+  check(required_queue_stop(main_binding::initialize_retail_post_scene_timing(main,failure),failure),why);
+  const auto state=auxiliary->observe(af);
+  check(read_fog(values.scene_fog)==cleared&&values.word_64e2a0==1&&values.word_64e290==0&&state&&
+   state->gate_word==0&&!state->has_texture&&!state->has_cached_raster&&!state->residency_retained&&!state->clearing,
+   "actual source fog/resource effects survive real required126F90 refusal");
+ };
+ seed_fog(values.scene_fog,pattern);seed_downstream();
+ check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&!required_queue_stop(false,failure)&&
+  read_fog(values.scene_fog)==pattern&&downstream_untouched(),"unadmitted actual camera count blocks125D60 before fog/resource clears");
  check(values.word_64e2a0==1,"camera refusal retains earlier source1861C0 phase store");
  check(main_binding::initialize_retail_first_scene(main,failure)==RetailStartupGate::ready&&first_calls==1,
   "test-only first-scene remainder follows actual camera count birth");
@@ -194,43 +197,42 @@ std::shared_ptr<NativeRetailCameraWorldLink> verify_camera_order(NativeRetailSta
  check(link&&link->attach_after_frame_update_from_1cf300(world,cf)&&
   cameras->publish_camera_link_after_180ed0(0,link,cf)&&cameras->publish_world_after_186404(world,cf),
   "fog fixture publishes actual same-Session camera/world associations");
- expected_detached_link=link;suffix_effect=SuffixEffect::failure;
- check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&
-  std::string(failure.operation)=="test-only remaining reset suffix failure"&&read_fog(values.scene_fog)==cleared,
-  "required suffix failure retains actual detach and125D60 scalar effects");
+ real_stop("real linked after125D60 continuation reaches exact required126F90 failure");
+ auto detached=link->world_from_1cf380(cf);check(detached&&!*detached,"actual camera world detached before named126F90 frontier");
  check(cameras->observe(cf)->count==1&&cameras->observe(cf)->retained_records==1,
   "125D60 scalar path preserves actual camera records and count");
  check(link->attach_after_frame_update_from_1cf300(world,cf),"fog fixture actual camera reattachment boundary");
- seed_fog(values.scene_fog,pattern);suffix_effect=SuffixEffect::main_transfer;bool transferred=false;
- try{main_binding::initialize_retail_post_scene_timing(main,failure);}catch(const detail::NativeMainReentry& transfer){
-  transferred=transfer.owner==&main&&transfer.value==12560;}
- check(transferred&&read_fog(values.scene_fog)==cleared&&values.word_64e2a0==1,
-  "NativeMainReentry propagates unchanged after actual125D60 clears");
- suffix_effect=SuffixEffect::success;expected_detached_link.reset();
+ seed_fog(values.scene_fog,pattern);seed_downstream();
+ real_stop("repeated actual source entry preserves exact required126F90 refusal without fake queue success");
+ detached=link->world_from_1cf380(cf);check(detached&&!*detached,"actual repeated source detach remains visible after refusal");
  auto abandoned=NativeRetailCameraWorldLink::create_initial(session,cf);
  check(abandoned&&cameras->publish_camera_link_after_180ed0(0,abandoned,cf),"fog fixture actual expiring camera publication");abandoned.reset();
- seed_fog(values.scene_fog,pattern);const auto before_expired=suffix_calls;
- check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&suffix_calls==before_expired&&read_fog(values.scene_fog)==pattern,
-  "expired published camera refuses before125D60 writes and required suffix");
+ seed_fog(values.scene_fog,pattern);seed_downstream();
+ check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&!required_queue_stop(false,failure)&&
+  read_fog(values.scene_fog)==pattern&&downstream_untouched(),"expired published camera refuses before125D60 and downstream resource writes");
  check(cameras->publish_camera_link_after_180ed0(0,link,cf),"fog fixture restores actual camera producer");
  auto temporary=std::make_shared<WorldFixture>(session);
  check(link->attach_after_frame_update_from_1cf300(temporary,cf),"fog fixture actual expiring world publication");temporary.reset();
- seed_fog(values.scene_fog,pattern);
- check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&suffix_calls==before_expired&&read_fog(values.scene_fog)==pattern,
-  "expired camera world refuses before125D60 writes and required suffix");
+ seed_fog(values.scene_fog,pattern);seed_downstream();
+ check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&!required_queue_stop(false,failure)&&
+  read_fog(values.scene_fog)==pattern&&downstream_untouched(),"expired camera world refuses before125D60 and downstream resource writes");
  check(bool(link->remove_from_1cf350(world,cf)),"fog fixture clears stale association through actual source method");
- check(link->attach_after_frame_update_from_1cf300(world,cf),"fog fixture restores actual source association");expected_detached_link=link;
- seed_fog(values.scene_fog,pattern);values.word_64e2a0=0x11223344u;const auto before_thread=guards(values);const auto before_thread_suffix=suffix_calls;
+ check(link->attach_after_frame_update_from_1cf300(world,cf),"fog fixture restores actual source association");
+ real_stop("recovered actual camera producer reaches real126F90 frontier");
+ seed_fog(values.scene_fog,pattern);values.word_64e2a0=0x11223344u;seed_downstream();const auto before_thread=guards(values);
  bool foreign_okay=true;StartupFailure foreign_failure;
  std::thread worker([&]{foreign_okay=main_binding::initialize_retail_post_scene_timing(main,foreign_failure);});worker.join();
- check(!foreign_okay&&read_fog(values.scene_fog)==pattern&&guards(values)==before_thread&&suffix_calls==before_thread_suffix,
-  "foreign-thread Main continuation refuses before phase fog detach or suffix writes");
+ check(!foreign_okay&&foreign_failure.kind==StartupError::game_session&&read_fog(values.scene_fog)==pattern&&guards(values)==before_thread&&downstream_untouched(),
+  "foreign-thread Main continuation refuses before phase fog detach or resource writes");
+ startup.game_session.reset();
+ check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&read_fog(values.scene_fog)==pattern&&guards(values)==before_thread&&downstream_untouched(),
+  "missing actual Session refuses before phase fog or resource writes");startup.game_session=session;
  main.lifetime->retire();
- check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&read_fog(values.scene_fog)==pattern&&
-  guards(values)==before_thread&&suffix_calls==before_thread_suffix,"retired Main refuses before phase fog or suffix writes");
- expected_detached_link.reset();
+ check(!main_binding::initialize_retail_post_scene_timing(main,failure)&&read_fog(values.scene_fog)==pattern&&guards(values)==before_thread&&downstream_untouched(),
+  "retired Main refuses before phase fog or resource writes");
  return link; // Actual source camera producer remains owned across Main recreation.
 }
+
 }
 int main(int argc,char** argv){try{
  check(argc==3,"expected actual content root and required independent AOT vector TSV");
@@ -254,10 +256,9 @@ int main(int argc,char** argv){try{
  const auto retained_link=verify_camera_order(startup,main,*values);
  NativeRetailMainState next(startup,input);check(next.startup.game_session->game_records_values(sf)==values,
   "retired Main does not replace or retire shared Session fog values");
- suffix_effect=SuffixEffect::success;
- check(main_binding::initialize_retail_post_scene_timing(next,failure)&&read_fog(values->scene_fog)==cleared,
-  "new actual Main reuses scalar reset prefix with explicitly test-only remaining suffix");
+ check(required_queue_stop(main_binding::initialize_retail_post_scene_timing(next,failure),failure)&&read_fog(values->scene_fog)==cleared&&values->word_64e290==0,
+  "new actual Main reuses actual scalar/resource prefix then required126F90 refusal");
  RetailCameraWorldFailure cf;const auto detached=retained_link->world_from_1cf380(cf);
  check(detached&&!*detached,"new Main actual camera link remains owned and source-detached");
- std::printf("PASS scene fog reset %zu checks %zu retained-AOT rows; remaining1861B0/render suffix test-only, no admission\n",checks,vectors.size());return 0;
+ std::printf("PASS scene fog reset %zu checks %zu retained-AOT rows; actual required126F90 frontier; no remaining1861B0/gameplay admission\n",checks,vectors.size());return 0;
 }catch(const std::exception& e){reject_allocation=false;std::fprintf(stderr,"FAIL %s\n",e.what());return 1;}}

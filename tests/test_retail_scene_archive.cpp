@@ -120,13 +120,19 @@ int main(int argc,char** argv)try{
  {
   auto owner=x.collector();const auto c=config();auto result=x.load(c,*owner,f);
   check(result&&result->txd_ingested&&result->world_ingested&&result->geometry_ingested&&result->bytes_read==t.size()+w.size()+g.size(),"all explicitly selected PAK streams reach actual typed modules");
-  check(owner->textures.size()==1&&owner->rasters.size()==1&&owner->materials.size()==2&&owner->frames.size()==1&&
+  check(owner->textures.size()==1&&owner->rasters.empty()&&owner->materials.size()==2&&owner->frames.size()==1&&
    owner->scene_objects.size()==1&&owner->owns_bsp,"successful ingestion retains actual created handles in Scene owner");
+  RetailRendererTextureFailure texture_failure;RetailRendererRasterFailure raster_failure;
+  const auto adopted=x.textures->raster(owner->textures.front(),texture_failure);
+  check(adopted&&x.rasters->observe(*adopted,raster_failure)&&!x.rasters->destroy_raster(*adopted,raster_failure)&&
+   raster_failure.kind==RetailRendererRasterError::texture_owned,"scene texture owns current raster; orphan journal cannot delete it");
   const auto live=x.counts();check(live==std::array<std::size_t,4>{baseline[0]+1,baseline[1]+1,baseline[2]+2,baseline[3]+1},"actual module records account for all created resources");
   check(x.world->scene_objects().size()==1&&x.world->bsp_sectors().size()==1,"actual selected geometry and BSP published");
   check(!x.load(c,*owner,f)&&f.kind==RetailSceneArchiveError::resource_owner,"populated collector cannot be stolen or silently replaced");
   check(owner->cleanup(wf)&&owner->empty()&&owner->cleanup(wf),"reverse dependency cleanup is explicit and idempotent");
   check(x.counts()==baseline&&x.world->scene_objects().empty()&&x.world->bsp_sectors().empty(),"scene teardown restores all actual module and world counts");
+  check(!x.rasters->observe(*adopted,raster_failure)&&raster_failure.kind==RetailRendererRasterError::retired_raster,
+   "scene texture final release retires actual adopted raster");
  }
  for(const auto& [key,expected]:std::array<std::pair<const char*,RetailSceneArchiveError>,4>{{
   {"late-failure.pak",RetailSceneArchiveError::ingestion},{"sec.pak",RetailSceneArchiveError::unsupported_sec},

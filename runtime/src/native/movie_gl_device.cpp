@@ -374,7 +374,7 @@ public:
          catch(const std::length_error&){return {{T::host_capacity,"native GL image ownership capacity"},{}};}
     }
     bool revoke_image(const std::shared_ptr<const graphics::NativeGlTexture>& image,
-        graphics::NativeTextureFailure& failure)override{
+        graphics::NativeTextureFailure& failure)noexcept override{
         using T=graphics::NativeTextureError;failure={};
         if(auto e=movie_current(*session_);e!=MovieGpuError::none){failure={texture_error(e),"native GL image revoke context"};return false;}
         if(auto e=session_->completion->admission();e!=MovieGpuError::none){failure={texture_error(e),"native GL image revoke admission"};return false;}
@@ -493,6 +493,13 @@ private:std::shared_ptr<Session> session_;MovieBindBuffer bind_;
 };
 } // namespace
 #endif
+bool NativeMovieGlDevice::has_native_image_release(const graphics::NativeGlTextureUpload* value)noexcept {
+#ifdef _WIN32
+    return dynamic_cast<const GlMovieBackend*>(value)!=nullptr;
+#else
+    (void)value;return false;
+#endif
+}
 std::shared_ptr<NativeMovieGlDevice> NativeMovieGlDevice::attach_current_context(void* host_window,std::uint64_t destination,
     const std::shared_ptr<NativeMovieGpuRetirementOwner>& retirement,MovieGpuError& error){
     error=MovieGpuError::unavailable;

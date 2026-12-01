@@ -339,7 +339,7 @@ int main() {
     }
     return true;
    };
-   rasters->set_backend_callbacks(cb);
+   {RetailRendererRasterFailure callback_failure;check(rasters->set_backend_callbacks(cb,callback_failure),"checked native raster callback admission");}
 
    // Refusal on push: stack remains unchanged
    callback_refuse = true;
@@ -401,7 +401,7 @@ int main() {
     ++create_callbacks;
     return true;
    };
-   rasters->set_backend_callbacks(cb);
+   {RetailRendererRasterFailure callback_failure;check(rasters->set_backend_callbacks(cb,callback_failure),"checked native raster callback admission");}
    auto color = rasters->create_raster({640, 448, 0, 0, 2, 0}, rf);
    auto depth = rasters->create_raster({640, 448, 0, 0, 1, 0}, rf);
    check(color && depth && create_callbacks == 2, "source flag2/flag1 logical raster creation");
@@ -538,7 +538,7 @@ int main() {
     }
     return true;
    };
-   rasters->set_backend_callbacks(cb);
+   {RetailRendererRasterFailure callback_failure;check(rasters->set_backend_callbacks(cb,callback_failure),"checked native raster callback admission");}
 
    // Wrapping test: parent offset (0xFFFF, 0x7FFF) + rect (1, 1) -> (0x0000, 0x8000)
    // First create subview 1 with offset (0xFFFF, 0x7FFF)
@@ -648,7 +648,7 @@ int main() {
     check(ext_events.size() == 2 && ext_events[0] == -0x102 && ext_events[1] == -0x101,
           "reverse extension destruction precedes platform destroy");
    };
-   rasters->set_backend_callbacks(cb);
+   {RetailRendererRasterFailure callback_failure;check(rasters->set_backend_callbacks(cb,callback_failure),"checked native raster callback admission");}
    check(rasters->destroy_raster(*r_ext_ok, rf), "destroy raster");
    check(platform_destroy_called, "platform destroy called");
 
@@ -673,7 +673,7 @@ int main() {
    cb.query_mips = [](NativeRetailRendererRasters&, NativeRetailRasterHandle, RetailRendererRasterFailure&) -> std::optional<std::int32_t> {
     return 4;
    };
-   rasters->set_backend_callbacks(cb);
+   {RetailRendererRasterFailure callback_failure;check(rasters->set_backend_callbacks(cb,callback_failure),"checked native raster callback admission");}
    check(rasters->mip_count(*r_mip, rf) == 4, "backend query mips returns 4");
   }
 
@@ -847,6 +847,30 @@ int main() {
    auto gl_id = tex->gl_object(gtf);
    check(gl_id.has_value() && *gl_id > 0, "real OpenGL texture object allocated");
    check(glIsTexture(*gl_id) == GL_TRUE, "valid OpenGL texture object verified via glIsTexture");
+
+   // Device replacement cannot discard a live native image capability.
+   check(!rasters->attach_gpu_device({},rf)&&rf.kind==RetailRendererRasterError::resident_resource,
+         "live GPU device replacement refuses before image retirement");
+   check(rasters->gpu_texture(*r_gpu,rf)==tex&&glIsTexture(*gl_id)==GL_TRUE,
+         "refused device replacement preserves actual GPU image alias");
+   check(rasters->attach_gpu_device(host_gl.device,rf),"same actual GPU device remains admitted");
+   auto residency=rasters->retain_native_residency(*r_gpu,rf);
+   check(residency&&!rasters->destroy_raster(*r_gpu,rf)&&rf.kind==RetailRendererRasterError::resident_resource,
+         "actual GPU residency lease protects backing before any deletion");
+   check(glIsTexture(*gl_id)==GL_TRUE,"residency refusal leaves actual GL texture live");residency.reset();
+   // A known pre-effect context refusal retains the image and permits retry.
+   auto pending=rasters->create_raster({4,4,32,4,4,0x0500},rf);
+   check(pending&&rasters->set_from_image(*pending,*images,*img_h,rf),"GPU refusal fixture has actual uploaded image");
+   auto pending_image=rasters->gpu_texture(*pending,rf);auto pending_id=pending_image->gl_object(gtf);
+   check(pending_id&&wglMakeCurrent(nullptr,nullptr),"GPU refusal fixture releases current context");
+   const bool refused_release=!rasters->destroy_raster(*pending,rf);
+   const auto refused_kind=rf.kind;
+   check(wglMakeCurrent(host_gl.dc,host_gl.context),"GPU refusal fixture restores actual context");
+   check(refused_release&&refused_kind==RetailRendererRasterError::backend_refusal&&
+         rasters->gpu_texture(*pending,rf)==pending_image&&glIsTexture(*pending_id)==GL_TRUE,
+         "pre-effect GPU release refusal retains actual record/image alias");
+   check(rasters->destroy_raster(*pending,rf)&&glIsTexture(*pending_id)==GL_FALSE,
+         "restored actual context retries exactly the retained GPU deletion");
 
    // Create a subview and verify it shares the GPU texture
    auto sub_gpu = rasters->create_subview(*r_gpu, 0, 0, 2, 2, rf);

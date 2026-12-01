@@ -11,6 +11,9 @@ NativeRetailGameSession::NativeRetailGameSession(std::shared_ptr<NativeRetailGam
     : controls_(std::move(controls)), settings_(std::move(settings)),
       task_domain_(std::move(task_domain)) {}
 NativeRetailGameSession::~NativeRetailGameSession() = default;
+NativeRetailAuxiliaryTexture* NativeRetailGameSession::auxiliary_texture(RetailGameSessionFailure& failure)noexcept {
+ if(!validate_current_thread(failure))return nullptr;return &auxiliary_texture_;
+}
 std::shared_ptr<NativeRetailGameSession> NativeRetailGameSession::create(RetailGameSessionFailure& failure) noexcept {
     failure = {};
     try {

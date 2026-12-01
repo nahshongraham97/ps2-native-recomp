@@ -256,6 +256,8 @@ if(WIN32)
         runtime/src/native/retail_frame_work_storage_main.cpp
         runtime/src/native/retail_scene_bootstrap_prefix.cpp
         runtime/src/native/retail_scene_bootstrap_continuation.cpp
+  runtime/src/native/retail_first_scene_count.cpp
+        runtime/src/native/retail_auxiliary_texture.cpp
         runtime/src/native/retail_renderer_allocator.cpp
         runtime/src/native/retail_renderer_core.cpp
         runtime/src/native/retail_renderer_raster_registration.cpp
@@ -602,6 +604,8 @@ add_executable(test_native_retail_renderer_rasters EXCLUDE_FROM_ALL tests/test_r
 target_link_libraries(test_native_retail_renderer_rasters PRIVATE mka_native_retail_system_art_cpu opengl32 gdi32 user32)
 add_executable(test_native_retail_renderer_textures EXCLUDE_FROM_ALL tests/test_retail_renderer_textures.cpp)
 target_link_libraries(test_native_retail_renderer_textures PRIVATE mka_native_retail_system_art_cpu opengl32 gdi32 user32)
+add_executable(test_native_retail_auxiliary_texture EXCLUDE_FROM_ALL tests/test_retail_auxiliary_texture.cpp)
+target_link_libraries(test_native_retail_auxiliary_texture PRIVATE mka_native_retail_system_art_cpu opengl32 gdi32 user32 bcrypt)
 add_executable(test_native_retail_renderer_texture_dictionaries EXCLUDE_FROM_ALL tests/test_retail_renderer_texture_dictionaries.cpp)
 target_link_libraries(test_native_retail_renderer_texture_dictionaries PRIVATE mka_native_retail_system_art_cpu opengl32 gdi32 user32)
 add_executable(test_native_retail_renderer_world EXCLUDE_FROM_ALL tests/test_retail_renderer_world.cpp)

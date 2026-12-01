@@ -15,6 +15,7 @@
 #include "mka/retail_profile_aggregate.hpp"
 #include "mka/retail_live_scene_reference.hpp"
 #include "mka/retail_camera_world.hpp"
+#include "mka/retail_auxiliary_texture.hpp"
 #include "mka/retail_arcade_ladder.hpp"
 #include "mka/material_maintenance.hpp"
 #include <cstdint>
@@ -84,6 +85,7 @@ public:
     RetailGameRecordResetSnapshot* game_record_values(RetailGameSessionFailure&) noexcept;
     RetailGameRecordsValues* game_records_values(RetailGameSessionFailure&) noexcept;
     NativeRetailRenderCameras* render_cameras(RetailGameSessionFailure&) noexcept;
+    NativeRetailAuxiliaryTexture* auxiliary_texture(RetailGameSessionFailure&) noexcept;
     RetailArcadeLadderValues* arcade_ladder_values(RetailGameSessionFailure&) noexcept;
     NativeRetailProfileResourceIds* profile_resource_ids(RetailGameSessionFailure&) noexcept;
     NativeRetailProfileAggregate* profile_aggregate(RetailGameSessionFailure&) noexcept;
@@ -124,6 +126,7 @@ private:
     RetailGameRecordResetSnapshot game_record_values_;
     RetailGameRecordsValues game_records_values_;
     NativeRetailRenderCameras render_cameras_{*this};
+    NativeRetailAuxiliaryTexture auxiliary_texture_{*this};
     RetailArcadeLadderValues arcade_ladder_values_;
     NativeRetailProfileResourceIds profile_resource_ids_{*this};
     NativeRetailProfileAggregate profile_aggregate_;

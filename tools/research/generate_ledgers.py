@@ -1321,7 +1321,7 @@ def generate_progress_markdown_block(ps2_ledger, xbox_ledger, ps2_map, fork_sha=
         "",
         "### Tier 5 · Verified Vectors & Acceptance Placeholders",
         f"- **Verified Differential Vectors**: **72 / 72** bit-exact match on xemu movie-variant oracle (`LOGON`/`LOGOW` selector); **0** dual-platform whole-function vectors awarding donor credit (`ps2_xbox_map.csv`: `{len(ps2_map):,}` rows = `{map_exact}` exact, `{map_struct}` structural, `{map_comp}` composite, `{map_role}` mapped-by-role, `{map_none:,}` unmapped)",
-        f"- **Acceptance Placeholders**: **{ph_cnt}** registered unrecovered placeholders (`0` undefined link symbols; `12` hit across 309 calls in 60-frame headless probe); whole-game acceptance strictly **OPEN**",
+        f"- **Acceptance Placeholders**: **{ph_cnt}** registered unrecovered placeholders (`0` undefined link symbols; `1` hit across 1 call before required126F90 refusal; zero game/movie frames in the current headless probe); whole-game acceptance strictly **OPEN**",
         "",
         "### Xbox Reference (`default.xbe` — read-only identification and comparison; no completion percentage)",
         f"- **Reference Catalog**: **{len(xbox_ledger):,}** `default.xbe` routines inspected (`{xb_in_scope:,}` in non-XONLINE candidate set, `{xb_donor_cnt}` donor-credited, `{map_role}` role-mapped candidates). Read-only library identification and measured Xbox-versus-PS2 capability comparisons are authorized. Algorithm adoption remains limited to renderer, viewport, and HD presentation after the per-capability comparison; the owner decides the route. GS packet decoding is an interim concession only.",

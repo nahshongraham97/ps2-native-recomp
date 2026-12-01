@@ -10,11 +10,14 @@
 #include <span>
 #include <string_view>
 #include <vector>
+#include <utility>
 
 namespace mka::retail {
 
 class NativeRetailRendererRasters;
 struct NativeRetailRasterRecord;
+struct NativeRetailTextureRecord;
+struct NativeRetailRasterResidencyState;
 class NativeProductionDisplayService;
 
 enum class RetailRendererRasterError {
@@ -43,7 +46,9 @@ enum class RetailRendererRasterError {
  after_effect_unknown,
  native_exception,
  display_binding,
- stale_display
+ stale_display,
+ texture_owned,
+ resident_resource
 };
 
 struct RetailRendererRasterFailure {
@@ -69,11 +74,30 @@ public:
 private:
  friend class NativeRetailRendererRasters;
  friend class NativeRetailRendererCameraModule;
+ friend class NativeRetailRasterResidencyLease;
  NativeRetailRasterHandle(std::weak_ptr<NativeRetailRendererRasters> o, std::weak_ptr<NativeRetailRasterRecord> r)
   : owner_(std::move(o)), record_(std::move(r)), assigned_(true) {}
  std::weak_ptr<NativeRetailRendererRasters> owner_;
  std::weak_ptr<NativeRetailRasterRecord> record_;
  bool assigned_{false};
+};
+
+// A native resource-retention lease, not a console cache flag or device slot.
+// It retains the actual raster owner while source-proved residency is needed.
+class NativeRetailRasterResidencyLease final {
+public:
+ NativeRetailRasterResidencyLease() noexcept=default;
+ NativeRetailRasterResidencyLease(NativeRetailRasterResidencyLease&&) noexcept=default;
+ NativeRetailRasterResidencyLease& operator=(NativeRetailRasterResidencyLease&&) noexcept=default;
+ NativeRetailRasterResidencyLease(const NativeRetailRasterResidencyLease&)=delete;
+ NativeRetailRasterResidencyLease& operator=(const NativeRetailRasterResidencyLease&)=delete;
+ bool empty()const noexcept{return !state_;}
+ bool same_raster(const NativeRetailRasterHandle&)const noexcept;
+ void reset()noexcept{state_.reset();}
+private:
+ friend class NativeRetailRendererRasters;
+ explicit NativeRetailRasterResidencyLease(std::shared_ptr<NativeRetailRasterResidencyState> state)noexcept:state_(std::move(state)){}
+ std::shared_ptr<NativeRetailRasterResidencyState> state_;
 };
 
 struct RetailRendererRasterDescription {
@@ -131,6 +155,8 @@ public:
 
  std::optional<NativeRetailRasterHandle> create_raster(RetailRendererRasterDescription, RetailRendererRasterFailure&);
  bool destroy_raster(const NativeRetailRasterHandle&, RetailRendererRasterFailure&);
+ std::optional<NativeRetailRasterResidencyLease> retain_native_residency(
+     const NativeRetailRasterHandle&,RetailRendererRasterFailure&)noexcept;
  std::optional<RetailRendererRasterObservation> observe(const NativeRetailRasterHandle&, RetailRendererRasterFailure&) const noexcept;
  // Source raster.parent identity: roots name themselves; subviews name the root.
  // The host context sentinel has an empty parent. Storage/GPU readiness is separate.
@@ -169,13 +195,26 @@ public:
  std::optional<graphics::NativeTextureSampler> sampler(const NativeRetailRasterHandle&, RetailRendererRasterFailure&) const noexcept;
 
  // Backend callbacks hook (for test fixtures / custom backend)
- void set_backend_callbacks(RetailRendererRasterBackendCallbacks) noexcept;
+ bool set_backend_callbacks(RetailRendererRasterBackendCallbacks,RetailRendererRasterFailure&) noexcept;
+ // Diagnostic ingestion/journals cannot resume arbitrary game callouts. Seal
+ // their actual fixed module profile BEFORE allocating or retiring resources;
+ // incompatible later callback/device replacement refuses by name.
+ bool seal_diagnostic_no_game_callouts(RetailRendererRasterFailure&)noexcept;
 
  // Default sentinel handle
  NativeRetailRasterHandle default_sentinel() const noexcept;
 
 private:
+ friend class NativeRetailRendererTextures;
  friend class NativeRetailRendererCameraModule;
+ bool claim_texture_raster(const NativeRetailRasterHandle&,
+     const std::shared_ptr<NativeRetailTextureRecord>&,RetailRendererRasterFailure&)noexcept;
+ void release_texture_raster_claim(const NativeRetailRasterHandle&,
+     const std::shared_ptr<NativeRetailTextureRecord>&)noexcept;
+ bool destroy_texture_raster(const NativeRetailRasterHandle&,
+     const std::shared_ptr<NativeRetailTextureRecord>&,RetailRendererRasterFailure&);
+ bool destroy_raster_impl(const NativeRetailRasterHandle&,
+     const std::shared_ptr<NativeRetailTextureRecord>&,RetailRendererRasterFailure&);
  friend bool renderer_required::construct_core_plugin_0407(NativeRetailRendererCore&, RetailRendererCoreFailure&);
  friend void renderer_required::destroy_core_plugin_0407(NativeRetailRendererCore&) noexcept;
 
@@ -198,6 +237,7 @@ private:
  std::shared_ptr<graphics::NativeGlTextureUpload> gpu_device_;
  RetailRendererRasterBackendCallbacks backend_callbacks_;
  bool active_{true};
+ bool diagnostic_no_game_callouts_{false};
  const std::thread::id thread_{std::this_thread::get_id()};
 };
 

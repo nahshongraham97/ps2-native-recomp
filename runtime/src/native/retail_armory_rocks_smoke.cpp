@@ -113,6 +113,9 @@ std::shared_ptr<NativeRetailArmoryRockSmokeOwner> NativeRetailArmoryRockSmokeOwn
   owner->session_=current_session;owner->rasters_=std::move(rasters);owner->textures_=std::move(textures);owner->materials_=std::move(materials);owner->frames_=std::move(frames);owner->world_=std::move(world);
   owner->resources_=std::make_unique<RetailSceneResources>(owner->rasters_,owner->textures_,owner->materials_,owner->frames_,owner->world_);
   auto& journal=*owner->resources_;
+  if(!journal.matches(owner->rasters_.get(),owner->textures_.get(),owner->materials_.get(),owner->frames_.get(),owner->world_.get())){
+   reject(failure,RetailArmoryRockSmokeError::owner,"smoke diagnostic retirement with game callouts requires its unbound explicit continuation");return rollback();
+  }
   journal.rasters.reserve(1);journal.textures.reserve(1);journal.materials.reserve(1);journal.frames.reserve(1);journal.scene_objects.reserve(12);
   auto domain=current_session->task_domain(failure.session);RetailTaskDomainFailure df;const auto cookie=domain?domain->next_cookie_from_130a50(df):std::nullopt;
   if(!cookie||!*cookie){reject(failure,RetailArmoryRockSmokeError::owner,"smoke actual Domain live cookie required");return rollback();}
@@ -128,7 +131,8 @@ std::shared_ptr<NativeRetailArmoryRockSmokeOwner> NativeRetailArmoryRockSmokeOwn
   if(!owner->rasters_->unlock_pixels(*raster,rf)){reject(failure,RetailArmoryRockSmokeError::raster,rf.operation);return rollback();}
   RetailRendererTextureFailure txf;
   auto texture=owner->textures_->create_texture({pixels->name,"",RetailRendererTextureFilter::linear,RetailRendererTextureAddress::wrap,RetailRendererTextureAddress::wrap},*raster,txf);
-  if(!texture){reject(failure,RetailArmoryRockSmokeError::texture,txf.operation);return rollback();}journal.textures.push_back(*texture);
+  if(!texture){reject(failure,RetailArmoryRockSmokeError::texture,txf.operation);return rollback();}
+  journal.textures.push_back(*texture);journal.rasters.pop_back(); // Current raster now belongs to texture.
   RetailRendererMaterialFailure mf;auto material=owner->materials_->create_material({{255,255,255,255},{1,1,1},*texture},mf);
   if(!material){reject(failure,RetailArmoryRockSmokeError::material,mf.operation);return rollback();}journal.materials.push_back(*material);
   auto frame=owner->frames_->create_base_frame(failure.frame);

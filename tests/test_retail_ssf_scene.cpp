@@ -240,9 +240,15 @@ int main(int argc,char** argv) try {
         "SSF allocation sweep reaches texture material frame and world publication failures");
     std::printf("SSF_ALLOCATION_PREFIX cuts=%zu texture=%u material=%u frame=%u object=%u\n",
         allocation_cuts,texture_cut,material_cut,frame_cut,object_cut);
-    ssf_check(resources->rasters.size()==1&&resources->textures.size()==1&&resources->materials.size()==1&&
+    ssf_check(resources->rasters.empty()&&resources->textures.size()==1&&resources->materials.size()==1&&
         resources->frames.size()==5&&resources->scene_objects.size()==1&&world->scene_objects().size()==1,
         "actual resource ownership journal accounts for complete five-frame source clump and selected mesh");
+    RetailRendererTextureFailure texture_ownership_failure;RetailRendererRasterFailure raster_ownership_failure;
+    const auto adopted_raster=textures->raster(resources->textures.front(),texture_ownership_failure);
+    ssf_check(adopted_raster&&native.rasters->observe(*adopted_raster,raster_ownership_failure)&&
+        !native.rasters->destroy_raster(*adopted_raster,raster_ownership_failure)&&
+        raster_ownership_failure.kind==RetailRendererRasterError::texture_owned,
+        "authentic SSF texture owns current raster outside orphan journal");
     const auto& object=world->scene_objects().front();
     ssf_check(object.triangles.size()==384&&object.diagnostic_unlit_raw_rgba8&&
         object.triangles.front().color[0]==88.0f/255&&object.triangles.front().color[1]==72.0f/255,
@@ -303,6 +309,9 @@ int main(int argc,char** argv) try {
     ssf_check(resources->cleanup(wf)&&resources->empty()&&world->scene_objects().empty()&&
         textures->active_count()==texture_baseline&&materials->active_count()==material_baseline,
         "selected SSF resource teardown restores actual module ownership counts");
+    ssf_check(!native.rasters->observe(*adopted_raster,raster_ownership_failure)&&
+        raster_ownership_failure.kind==RetailRendererRasterError::retired_raster,
+        "authentic SSF texture teardown retires actual adopted raster");
     ssf_check(native.cameras->destroy_base_camera(camera,camera_failure)&&frames->destroy_leaf(*camera_frame,ff),"preview camera and frame released");
     world->clear_lights();worlds->retire();world.reset();resources.reset();
     const auto retired=native.world_retirement->poll();

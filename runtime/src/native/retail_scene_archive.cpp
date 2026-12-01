@@ -80,7 +80,7 @@ bool RetailSceneResources::empty() const noexcept {
 }
 bool RetailSceneResources::matches(NativeRetailRendererRasters* r, NativeRetailRendererTextures* t,
     NativeRetailRendererMaterials* m, NativeRetailRendererFrames* f, NativeRetailWorld* w) const noexcept {
-    return thread == std::this_thread::get_id() &&
+    return diagnostic_profile_admitted && thread == std::this_thread::get_id() &&
         (!r || raster_owner.get() == r) && (!t || texture_owner.get() == t) &&
         (!m || material_owner.get() == m) && (!f || frame_owner.get() == f) && (!w || world_owner.get() == w);
 }
@@ -98,6 +98,9 @@ bool RetailSceneResources::cleanup(RetailRendererWorldFailure& failure) noexcept
     const auto reject = [&](const char* operation) {
         failure.kind = RetailRendererWorldError::owner; failure.operation = operation; return false;
     };
+    RetailRendererRasterFailure profile_failure;
+    if(!diagnostic_profile_admitted||!raster_owner||!raster_owner->seal_diagnostic_no_game_callouts(profile_failure))
+        return reject("diagnostic scene retirement with game callouts requires its unbound explicit continuation");
     try {
         while (!scene_objects.empty()) {
             if (!world_owner) return reject("scene resource cleanup missing world");
@@ -476,7 +479,9 @@ std::optional<RetailDecodedSsfScene> load_retail_ssf_scene_from_archive(
             if(!rasters.unlock_pixels(*raster,rf)){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=rf.operation;return {};}
             RetailRendererTextureFailure tf;auto texture=textures.create_texture(std::move(desc),*raster,tf);
             if(!texture){failure.kind=RetailSceneArchiveError::ingestion;failure.operation=tf.operation;return {};}
-            resources.textures.push_back(*texture);texture_handles.push_back(*texture);
+            resources.textures.push_back(*texture);
+            resources.rasters.pop_back(); // Successful texture birth takes this current raster.
+            texture_handles.push_back(*texture);
         }
         const RetailRendererAffine identity{{1,0,0},{0,1,0},{0,0,1},{0,0,0}};
         std::shared_ptr<RetailLoadedSsfClumpBinding> shared_clump;

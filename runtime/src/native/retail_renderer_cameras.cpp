@@ -1592,25 +1592,35 @@ bool ingest_rw_tex_dictionary_stream(
   return false;
  }
 
- std::vector<NativeRetailTextureHandle> created_textures;
- std::vector<NativeRetailRasterHandle> created_rasters;
+ if(count&&!ownership){failure.kind=RetailRendererTextureError::owner;failure.operation="TXD resource production requires a persistent native collector";return false;}
+ if(count&&!rasters.seal_diagnostic_no_game_callouts(failure.raster)) {
+  failure.kind=RetailRendererTextureError::raster_owner;failure.operation=failure.raster.operation;return false;
+ }
+ const std::size_t initial_textures=ownership?ownership->textures.size():0;
+ const std::size_t initial_rasters=ownership?ownership->rasters.size():0;
+ if(ownership){reserve_scene_journal(ownership->textures,count);reserve_scene_journal(ownership->rasters,count);}
  std::optional<NativeRetailRasterHandle> pixel_lock;
  auto rollback=[&]()noexcept{
   RetailRendererRasterFailure rf;
-  if(pixel_lock){(void)rasters.unlock_pixels(*pixel_lock,rf);pixel_lock.reset();}
-  RetailRendererTextureFailure tf;
-  for(auto i=created_textures.rbegin();i!=created_textures.rend();++i)(void)textures.destroy_texture(*i,tf);
-  for(auto i=created_rasters.rbegin();i!=created_rasters.rend();++i)(void)rasters.destroy_raster(*i,rf);
-  created_textures.clear();created_rasters.clear();
+  if(pixel_lock){if(!rasters.unlock_pixels(*pixel_lock,rf)){failure.kind=RetailRendererTextureError::raster_owner;failure.operation=rf.operation;return;}pixel_lock.reset();}
+  if(!ownership)return;
+  while(ownership->textures.size()>initial_textures){
+   RetailRendererTextureFailure tf;
+   if(!textures.destroy_texture(ownership->textures.back(),tf)){failure=tf;return;}
+   ownership->textures.pop_back();
+  }
+  while(ownership->rasters.size()>initial_rasters){
+   if(!rasters.destroy_raster(ownership->rasters.back(),rf)){failure.kind=RetailRendererTextureError::raster_owner;failure.operation=rf.operation;failure.raster=rf;return;}
+   ownership->rasters.pop_back();
+  }
  };
  SceneIngestRollback guard{rollback};
- created_textures.reserve(count);created_rasters.reserve(count);
 
  std::uint16_t parsed=0;
  while(body.remaining()>=12&&parsed<count){
   std::uint32_t ct=0,cl=0,clib=0;
   if(!body.read_chunk(ct,cl,clib)){
-   rollback();failure.kind=RetailRendererTextureError::invalid_handle;failure.operation="TXD child chunk truncated";return false;
+   failure.kind=RetailRendererTextureError::invalid_handle;failure.operation="TXD child chunk truncated";return false;
   }
   RwStreamCursor cbody{body.data.subspan(body.pos,cl),0};
   if(!body.skip(cl))return false;
@@ -1618,7 +1628,7 @@ bool ingest_rw_tex_dictionary_stream(
 
   std::uint32_t nt=0,nl=0,nlib=0;
   if(!cbody.read_chunk(nt,nl,nlib)||nt!=0x0001u||nl<88){
-   rollback();failure.kind=RetailRendererTextureError::invalid_handle;failure.operation="TXD rwID_TEXTURENATIVE struct truncated";return false;
+   failure.kind=RetailRendererTextureError::invalid_handle;failure.operation="TXD rwID_TEXTURENATIVE struct truncated";return false;
   }
   RwStreamCursor nb{cbody.data.subspan(cbody.pos,nl),0};
   if(!cbody.skip(nl))return false;
@@ -1632,16 +1642,16 @@ bool ingest_rw_tex_dictionary_stream(
     !nb.read_u32(fmt)||!nb.read_u32(has_alpha)||
     !nb.read_u16(width)||!nb.read_u16(height)||
     !nb.read_bytes(&depth,1)||!nb.read_bytes(&mips,1)||!nb.read_bytes(&rtype,1)||!nb.read_bytes(&comp,1)){
-   rollback();failure.kind=RetailRendererTextureError::invalid_handle;failure.operation="TXD texture header fields truncated";return false;
+   failure.kind=RetailRendererTextureError::invalid_handle;failure.operation="TXD texture header fields truncated";return false;
   }
   if(width==0||height==0||width>4096||height>4096){
-   rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD texture dimensions invalid";return false;
+   failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD texture dimensions invalid";return false;
   }
   const bool is_pal4=(depth==4)||((fmt&0x4000u)!=0&&depth!=8&&depth!=32);
   const bool is_pal8=(depth==8)||((fmt&0x2000u)!=0&&depth!=4&&depth!=32);
   const bool is_rgba32=(depth==32)&&!is_pal4&&!is_pal8;
   if(!is_pal4&&!is_pal8&&!is_rgba32){
-   rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD texture depth/format unsupported";return false;
+   failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD texture depth/format unsupported";return false;
   }
 
   const std::size_t total_pixels=static_cast<std::size_t>(width)*static_cast<std::size_t>(height);
@@ -1654,20 +1664,20 @@ bool ingest_rw_tex_dictionary_stream(
     const std::size_t pages_y=(static_cast<std::size_t>(height)+31u)/32u;
     const std::size_t swizzled_bytes=pages_x*pages_y*8192u;
     if(nb.remaining()<swizzled_bytes){
-     rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PSMCT32 payload truncated";return false;
+     failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PSMCT32 payload truncated";return false;
     }
     std::vector<std::uint8_t> raw_swizzled(swizzled_bytes);
     if(!nb.read_bytes(raw_swizzled.data(),swizzled_bytes)){
-     rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PSMCT32 read failed";return false;
+     failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PSMCT32 read failed";return false;
     }
     try{decoded_rgba.resize(rgba_bytes);}catch(...){
-     rollback();failure.kind=RetailRendererTextureError::allocation;failure.operation="TXD swizzled PSMCT32 decode allocation";return false;
+     failure.kind=RetailRendererTextureError::allocation;failure.operation="TXD swizzled PSMCT32 decode allocation";return false;
     }
     for(std::uint32_t y=0;y<height;++y){
      for(std::uint32_t x=0;x<width;++x){
       const std::size_t src_off=ps2_swizzle_offset_ct32(x,y,width);
       if(src_off+3u>=raw_swizzled.size()){
-       rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PSMCT32 offset out of bounds";return false;
+       failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PSMCT32 offset out of bounds";return false;
       }
       const std::size_t out_off=(static_cast<std::size_t>(y)*width+x)*4u;
       decoded_rgba[out_off+0]=static_cast<std::byte>(raw_swizzled[src_off+0]);
@@ -1677,11 +1687,11 @@ bool ingest_rw_tex_dictionary_stream(
      }
     }
    }else if(nb.remaining()<rgba_bytes){
-    rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD texture pixel payload truncated";return false;
+    failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD texture pixel payload truncated";return false;
    }
   }else if(is_pal4){
    if((total_pixels%2u)!=0){
-    rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL4 pixel count must be even";return false;
+    failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL4 pixel count must be even";return false;
    }
    const std::size_t pal_bytes=16u*4u;
    const std::size_t idx_bytes=total_pixels/2u;
@@ -1689,24 +1699,24 @@ bool ingest_rw_tex_dictionary_stream(
    const std::size_t pages_y=(static_cast<std::size_t>(height)+127u)/128u;
    const std::size_t payload_bytes=is_swizzled?(pages_x*pages_y*8192u):idx_bytes;
    if(nb.remaining()<pal_bytes+payload_bytes){
-    rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL4 palette/pixel payload truncated";return false;
+    failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL4 palette/pixel payload truncated";return false;
    }
    std::array<std::uint8_t,64> pal{};
    if(!nb.read_bytes(pal.data(),pal_bytes)){
-    rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL4 palette read failed";return false;
+    failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL4 palette read failed";return false;
    }
    std::vector<std::uint8_t> indices(idx_bytes);
    if(is_swizzled){
     std::vector<std::uint8_t> raw_swizzled(payload_bytes);
     if(!nb.read_bytes(raw_swizzled.data(),payload_bytes)){
-     rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PAL4 index read failed";return false;
+     failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PAL4 index read failed";return false;
     }
     for(std::uint32_t y=0;y<height;++y){
      for(std::uint32_t x=0;x<width;++x){
       const std::size_t nib=ps2_swizzle_nibble_t4(x,y,width);
       const std::size_t src_byte=nib/2u;
       if(src_byte>=raw_swizzled.size()){
-       rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PAL4 offset out of bounds";return false;
+       failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PAL4 offset out of bounds";return false;
       }
       const std::uint8_t b=raw_swizzled[src_byte];
       const std::uint8_t val=(nib&1u)?static_cast<std::uint8_t>(b>>4u):static_cast<std::uint8_t>(b&0x0Fu);
@@ -1717,14 +1727,14 @@ bool ingest_rw_tex_dictionary_stream(
     }
    }else{
     if(!nb.read_bytes(indices.data(),idx_bytes)){
-     rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL4 index read failed";return false;
+     failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL4 index read failed";return false;
     }
    }
    auto expand_gs_alpha=[](std::uint8_t a)noexcept->std::uint8_t{
     return (a>=0x80u)?0xFFu:static_cast<std::uint8_t>((static_cast<std::uint32_t>(a)*255u+64u)/128u);
    };
    try{decoded_rgba.resize(rgba_bytes);}catch(...){
-    rollback();failure.kind=RetailRendererTextureError::allocation;failure.operation="TXD PAL4 decode allocation";return false;
+    failure.kind=RetailRendererTextureError::allocation;failure.operation="TXD PAL4 decode allocation";return false;
    }
    for(std::size_t i=0;i<idx_bytes;++i){
     const std::uint8_t packed=indices[i];
@@ -1748,30 +1758,30 @@ bool ingest_rw_tex_dictionary_stream(
    const std::size_t pages_y=(static_cast<std::size_t>(height)+63u)/64u;
    const std::size_t payload_bytes=is_swizzled?(pages_x*pages_y*8192u):idx_bytes;
    if(nb.remaining()<pal_bytes+payload_bytes){
-    rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL8 palette/pixel payload truncated";return false;
+    failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL8 palette/pixel payload truncated";return false;
    }
    std::array<std::uint8_t,1024> raw_pal{};
    if(!nb.read_bytes(raw_pal.data(),pal_bytes)){
-    rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL8 palette read failed";return false;
+    failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL8 palette read failed";return false;
    }
    std::vector<std::uint8_t> indices(idx_bytes);
    if(is_swizzled){
     std::vector<std::uint8_t> raw_swizzled(payload_bytes);
     if(!nb.read_bytes(raw_swizzled.data(),payload_bytes)){
-     rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PAL8 index read failed";return false;
+     failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PAL8 index read failed";return false;
     }
     for(std::uint32_t y=0;y<height;++y){
      for(std::uint32_t x=0;x<width;++x){
       const std::size_t src_off=ps2_swizzle_offset_t8(x,y,width);
       if(src_off>=raw_swizzled.size()){
-       rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PAL8 offset out of bounds";return false;
+       failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD swizzled PAL8 offset out of bounds";return false;
       }
       indices[static_cast<std::size_t>(y)*width+x]=raw_swizzled[src_off];
      }
     }
    }else{
     if(!nb.read_bytes(indices.data(),idx_bytes)){
-     rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL8 index read failed";return false;
+     failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD PAL8 index read failed";return false;
     }
    }
    auto csm1_unswizzle=[](std::size_t idx)noexcept->std::size_t{
@@ -1783,7 +1793,7 @@ bool ingest_rw_tex_dictionary_stream(
     return (a>=0x80u)?0xFFu:static_cast<std::uint8_t>((static_cast<std::uint32_t>(a)*255u+64u)/128u);
    };
    try{decoded_rgba.resize(rgba_bytes);}catch(...){
-    rollback();failure.kind=RetailRendererTextureError::allocation;failure.operation="TXD PAL8 decode allocation";return false;
+    failure.kind=RetailRendererTextureError::allocation;failure.operation="TXD PAL8 decode allocation";return false;
    }
    for(std::size_t i=0;i<total_pixels;++i){
     const std::size_t src_idx=csm1_unswizzle(static_cast<std::size_t>(indices[i]))*4u;
@@ -1798,19 +1808,19 @@ bool ingest_rw_tex_dictionary_stream(
   RetailRendererRasterFailure rf;
   auto rh=rasters.create_raster({static_cast<std::int32_t>(width),static_cast<std::int32_t>(height),32,4u,0x0500u,0x0500u},rf);
   if(!rh){
-   rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation=rf.operation;return false;
+   failure.kind=RetailRendererTextureError::invalid_raster;failure.operation=rf.operation;return false;
   }
-  created_rasters.push_back(*rh);
+  ownership->rasters.push_back(*rh);
   auto locked=rasters.lock_pixels(*rh,rf);
   if(locked)pixel_lock=*rh;
   if(!locked||locked->size()<rgba_bytes){
-   rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD raster pixel lock failed";return false;
+   failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD raster pixel lock failed";return false;
   }
   if(is_rgba32&&!is_swizzled){
    if(!nb.read_bytes(locked->data(),rgba_bytes)){
     (void)rasters.unlock_pixels(*rh,rf);
     pixel_lock.reset();
-    rollback();failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD pixel copy failed";return false;
+    failure.kind=RetailRendererTextureError::invalid_raster;failure.operation="TXD pixel copy failed";return false;
    }
   }else{
    std::memcpy(locked->data(),decoded_rgba.data(),rgba_bytes);
@@ -1829,26 +1839,21 @@ bool ingest_rw_tex_dictionary_stream(
   };
   auto th=textures.create_texture(std::move(tdesc),*rh,failure);
   if(!th){
-   rollback();return false;
+   return false;
   }
-  created_textures.push_back(*th);
+  ownership->textures.push_back(*th);
+  ownership->rasters.pop_back(); // Orphan journal transfers only on successful texture birth.
   ++parsed;
  }
  if(parsed!=count){
-  rollback();failure.kind=RetailRendererTextureError::invalid_handle;failure.operation="TXD stream ended before declared texture count";return false;
- }
- if(ownership){
-  reserve_scene_journal(ownership->textures,created_textures.size());
-  reserve_scene_journal(ownership->rasters,created_rasters.size());
-  ownership->textures.insert(ownership->textures.end(),created_textures.begin(),created_textures.end());
-  ownership->rasters.insert(ownership->rasters.end(),created_rasters.begin(),created_rasters.end());
+  failure.kind=RetailRendererTextureError::invalid_handle;failure.operation="TXD stream ended before declared texture count";return false;
  }
  guard.committed=true;
  return true;
 }catch(const std::bad_alloc&){
- failure.kind=RetailRendererTextureError::allocation;failure.operation="TXD native parser allocation";return false;
+ if(failure.kind==RetailRendererTextureError::none){failure.kind=RetailRendererTextureError::allocation;failure.operation="TXD native parser allocation";}return false;
 }catch(...){
- failure.kind=RetailRendererTextureError::native_exception;failure.operation="TXD native parser exception";return false;
+ if(failure.kind==RetailRendererTextureError::none){failure.kind=RetailRendererTextureError::native_exception;failure.operation="TXD native parser exception";}return false;
 }
 
 bool ingest_rw_world_bsp_stream(

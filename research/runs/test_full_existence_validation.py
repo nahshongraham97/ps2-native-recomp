@@ -7,6 +7,8 @@ import subprocess
 import hashlib
 import ast
 import tempfile
+import os
+import shutil
 
 _this_file = Path(__file__).resolve()
 if (_this_file.parents[2] / "external" / "forks" / "ps2-native-recomp").exists():
@@ -480,29 +482,72 @@ def test_planted_failures():
     finally:
         ev_path.write_text(orig_ev_text, encoding="utf-8", newline="\n")
 
-    # Planted Failure 12: Headless movie presentation with corrupted pixels / invalid hash fails closed
-    print("Testing planted failure 12: headless movie telemetry with corrupted pixels rejection...")
-    headless_exe = None
-    for cand in [
-        FORK_ROOT / "b" / "test_native_headless_entry_run.exe",
-        REPO / "b" / "test_native_headless_entry_run.exe",
-    ]:
-        if cand.exists():
-            headless_exe = cand
-            break
-    if headless_exe:
-        res = subprocess.run(
-            [str(headless_exe), "--planted-failure-corrupt-pixels"],
-            capture_output=True,
-            text=True,
-            cwd=str(headless_exe.parent.parent)
-        )
-        assert res.returncode != 0, "Corrupted pixel presentation FAILED to exit with error code!"
-        assert "Headless movie presentation telemetry mismatch" in res.stderr or "Headless movie presentation telemetry mismatch" in res.stdout, \
-            f"Expected mismatch error message, got: {res.stdout}\n{res.stderr}"
-        print("  Corrupted pixel headless presentation caught as expected: returned non-zero with telemetry mismatch.")
-    else:
-        print("  SKIP: test_native_headless_entry_run.exe not built yet; binary check deferred.")
+    # Planted Failure12 is an actual hidden-GL movie component, independent of
+    # Main's required126F90 refusal. A crash/refusal/zero-draw is never a pass.
+    print("Testing planted failure12: actual movie draw/capture pixel corruption rejection...")
+    from native_build_paths import owned_d_build_child
+    build_value = os.environ.get("MKA_CHECK_BUILD_DIR")
+    assert build_value, "Plant12 requires explicit source-bound D: MKA_CHECK_BUILD_DIR"
+    build = Path(build_value).resolve()
+    movie_exe = build / "test_native_retail_display_movie_presentation.exe"
+    assert owned_d_build_child(movie_exe, FORK_ROOT), "Plant12 build must be exact checkout-owned D: Ninja build"
+    work = Path(os.environ.get("MKA_CHECK_WORK_ROOT", r"D:\Codex\work\mkar-native-validation")).resolve() / "movie-pixel-plant12"
+    assert work.is_relative_to(Path(r"D:\Codex").resolve()), "Plant12 outputs must remain D:"
+    assert shutil.disk_usage(work.anchor).free >= 12 * (1 << 30), "12 GiB artifact reserve guard"
+    work.mkdir(parents=True, exist_ok=True)
+    temp = work / "temp"
+    temp.mkdir(exist_ok=True)
+    run_env = dict(os.environ, TEMP=str(temp), TMP=str(temp), TMPDIR=str(temp), PYTHONDONTWRITEBYTECODE="1")
+    cache_fields = {}
+    for line in (build / "CMakeCache.txt").read_text(encoding="utf-8").splitlines():
+        if ":" in line and "=" in line and not line.startswith(("#", "//")):
+            key, value = line.split("=", 1)
+            cache_fields[key.split(":", 1)[0]] = value
+    cmake = Path(cache_fields["CMAKE_COMMAND"])
+    assert cmake.is_file(), "Source-bound native build CMake executable missing"
+    argv_build = [str(cmake), "--build", str(build), "--target", "test_native_retail_display_movie_presentation", "-j3"]
+    built = subprocess.run(argv_build, cwd=FORK_ROOT, env=run_env, capture_output=True, text=True, timeout=300)
+    (work / "build.stdout.log").write_text(built.stdout, encoding="utf-8")
+    (work / "build.stderr.log").write_text(built.stderr, encoding="utf-8")
+    assert built.returncode == 0, f"Movie plant12 focused build failed: {built.stderr[-2000:]}"
+    assert movie_exe.is_file(), "Built movie component executable missing"
+    movier = REPO / "research/inputs/modules/MOVIER.ovl"
+    decoded = REPO / "research/runs/native-movie-decode-20261119/decoded-02"
+    fixture_pins = {
+        movier: (547072, "3a34e3838042aa0bde0ce687a4e61e128b2eb965e60e65c34713e0a73891adb8"),
+        decoded / "LOGOW.SFD.first.plane0": (286720, "2e273fa063f9c0826d5cbe9ec598f76cd933fc26e04d6c0468cc5e9896a50a1b"),
+        decoded / "LOGOW.SFD.first.plane1": (71680, "7b52c391108d98a2b0d27e6d8fc99d7f4384de8200845668ae7f2ca7a18e7ae1"),
+        decoded / "LOGOW.SFD.first.plane2": (71680, "7b52c391108d98a2b0d27e6d8fc99d7f4384de8200845668ae7f2ca7a18e7ae1"),
+        decoded / "OPENINGW.SFD.first.plane0": (286720, "bfdaa4b77998fd0c2e991c3c3526715c1ce5f3b60590594d8375758fc8aa678d"),
+        decoded / "OPENINGW.SFD.first.plane1": (71680, "9d327c72fe4fd6f40043ed5b2d58db6218abbdd45c083407850fa93e04ff0a6d"),
+        decoded / "OPENINGW.SFD.first.plane2": (71680, "2b40a758fd9d13ccaa18e9ad68f7246a8cae9e4a8e2c54ab316e62c7d7eb562f"),
+    }
+    def verify_movie_pins():
+        for path, (size, digest) in fixture_pins.items():
+            assert path.is_file() and path.stat().st_size == size and hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Movie plant fixture pin mismatch: {path}"
+    verify_movie_pins()
+    source = FORK_ROOT / "tests/test_retail_display_movie_presentation.cpp"
+    source_sha = hashlib.sha256(source.read_bytes()).hexdigest()
+    exe_sha = hashlib.sha256(movie_exe.read_bytes()).hexdigest()
+    def movie_run(label, extra):
+        argv = [str(movie_exe), str(movier), str(decoded), *extra]
+        run = subprocess.run(argv, cwd=FORK_ROOT, env=run_env, capture_output=True, text=True, timeout=120)
+        (work / (label + ".stdout.log")).write_text(run.stdout, encoding="utf-8")
+        (work / (label + ".stderr.log")).write_text(run.stderr, encoding="utf-8")
+        (work / (label + ".json")).write_text(json.dumps(dict(argv=argv, exit_code=run.returncode, source_sha256=source_sha, executable_sha256=exe_sha), indent=2) + "\n", encoding="utf-8")
+        return run
+    positive = movie_run("positive", [])
+    assert positive.returncode == 0 and "PASS: test_retail_display_movie_presentation completed successfully." in positive.stdout, f"Movie plant positive failed: {positive.stdout}\n{positive.stderr}"
+    expected_capture = "SHA256=ba848e89025edbb7a00d11be30040c23e036d1e57606c86074e65dd2c70191d7"
+    assert expected_capture in positive.stdout, "Movie plant positive did not reach pinned original frame0 capture"
+    negative = movie_run("corrupt", ["--planted-failure-corrupt-pixels"])
+    reached = "MOVIE_PIXEL_PLANT_REACHED_DRAW draws=1 diagnostic_readbacks=1 width=1280 height=720 sha256=ba848e89025edbb7a00d11be30040c23e036d1e57606c86074e65dd2c70191d7"
+    assert negative.returncode == 2, f"Movie plant expected dedicated mismatch exit2, got{negative.returncode}: {negative.stdout}\n{negative.stderr}"
+    assert reached in negative.stdout and "MOVIE_PIXEL_PLANT_EXPECTED_HASH_MISMATCH" in negative.stderr, "Movie plant must reach real draw and then exact planted mismatch"
+    assert "PASS: test_retail_display_movie_presentation" not in negative.stdout, "Corrupt movie component unexpectedly passed"
+    verify_movie_pins()
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == source_sha and hashlib.sha256(movie_exe.read_bytes()).hexdigest() == exe_sha, "Movie plant source/exe changed between control and negative"
+    print("  Corrupted movie component caught after actual pinned draw/readback: dedicated exit2; positive first passed.")
 
 
     # Planted Failure 13: file:/// link and broken relative link in current docs fail closed

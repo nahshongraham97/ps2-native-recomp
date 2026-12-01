@@ -5,6 +5,7 @@
 #include <cctype>
 #include <cstring>
 #include <new>
+#include <limits>
 
 namespace mka::retail {
 
@@ -58,10 +59,12 @@ struct NativeRetailTextureRecord final {
     RetailRendererTextureAddress address_u{RetailRendererTextureAddress::wrap};
     RetailRendererTextureAddress address_v{RetailRendererTextureAddress::wrap};
     NativeRetailRasterHandle raster;
-    std::int32_t ref_count{1};
+    std::size_t ref_count{1};
     bool is_default{false};
     bool destroying{false};
     bool retired{false};
+    bool release_callout_active{false};
+    bool release_after_effect_unknown{false};
 
     NativeRetailTextureRecord() = default;
 };
@@ -188,6 +191,13 @@ std::optional<NativeRetailTextureHandle> NativeRetailRendererTextures::create_te
         f.operation = "texture creation reentrant";
         return {};
     }
+    const auto retained_self=shared_from_this();
+    const auto retained_session=session_.lock();
+    busy_=true;
+    struct Mutation {
+        NativeRetailRendererTextures& owner;
+        ~Mutation(){owner.busy_=false;if(owner.retire_pending_)owner.finish_retire();}
+    } mutation{*this};
     if (raster.empty()) {
         f.kind = RetailRendererTextureError::raster_required;
         f.operation = "texture creation requires valid raster handle";
@@ -216,7 +226,9 @@ std::optional<NativeRetailTextureHandle> NativeRetailRendererTextures::create_te
         return rec;
     });
     if (!record) return {};
-
+    // Allocation is a native callout. Never register/claim a raster after
+    // reentrant Core/Texture retirement or Session invalidation.
+    if(!access(f))return {};
     try {
         records_.push_back(record);
     } catch (const std::bad_alloc&) {
@@ -229,45 +241,72 @@ std::optional<NativeRetailTextureHandle> NativeRetailRendererTextures::create_te
         return {};
     }
 
+    if(!access(f)) {
+        const auto it=std::find(records_.begin(),records_.end(),record);
+        if(it!=records_.end())records_.erase(it);
+        return {};
+    }
+    if(!rasters_->claim_texture_raster(raster,record,f.raster)) {
+        records_.pop_back();
+        f.kind=RetailRendererTextureError::raster_owner;
+        f.operation=f.raster.operation;
+        return {};
+    }
     return NativeRetailTextureHandle(shared_from_this(), record);
 }
 
 bool NativeRetailRendererTextures::destroy_texture(
-    NativeRetailTextureHandle handle,
-    RetailRendererTextureFailure& f) noexcept {
-    auto rec = validate(handle, f);
-    if (!rec) return false;
-
-    if (rec->is_default) {
-        // Default sentinel texture is owned by manager lifetime
-        return true;
+    NativeRetailTextureHandle handle,RetailRendererTextureFailure& f) {
+    auto rec=validate(handle,f);if(!rec)return false;
+    const auto retained_session=session_.lock();
+    if(rec->is_default)return true;
+    if(rec->release_after_effect_unknown) {
+        f.kind=RetailRendererTextureError::after_effect_unknown;
+        f.operation="texture raster release has an unresolved prior after-effect";return false;
     }
-
-    if (rec->ref_count > 1) {
-        --rec->ref_count;
-        return true;
+    if(rec->release_callout_active) {
+        f.kind=RetailRendererTextureError::reentrant;
+        f.operation="texture release during its raster callout";return false;
     }
-
-    // Ref count reached 0 -> retire record
-    rec->ref_count = 0;
-    rec->destroying = true;
-    rec->raster = NativeRetailRasterHandle{};
-    rec->retired = true;
-
-    auto it = std::find(records_.begin(), records_.end(), rec);
-    if (it != records_.end()) {
-        records_.erase(it);
+    if(!rec->ref_count) {
+        f.kind=RetailRendererTextureError::ref_count_underflow;
+        f.operation="native texture reference underflow";return false;
     }
+    if(rec->ref_count>1) {--rec->ref_count;return true;}
+    // Original1A97E0 restores count1 around last-reference cleanup. Keep the
+    // record and current raster until actual cleanup completes, including a
+    // resumable NativeMainReentry through the raster's destruction cursor.
+    rec->destroying=true;
+    if(!rec->raster.empty()) {
+        rec->release_callout_active=true;
+        struct Callout {bool& active;~Callout(){active=false;}} guard{rec->release_callout_active};
+        // Callbacks may retire this Texture manager and clear rec->raster.
+        // Every raster extension/backend must still receive the same value.
+        const auto raster_snapshot=rec->raster;
+        if(!rasters_->destroy_texture_raster(raster_snapshot,rec,f.raster)) {
+            rec->release_after_effect_unknown=f.raster.kind==RetailRendererRasterError::after_effect_unknown;
+            f.kind=rec->release_after_effect_unknown?RetailRendererTextureError::after_effect_unknown:RetailRendererTextureError::raster_owner;
+            f.operation=f.raster.operation;return false;
+        }
+        if(!access(f)||rec->retired) {
+            f.kind=RetailRendererTextureError::after_effect_unknown;
+            f.operation="texture owner retired during actual raster release";return false;
+        }
+    }
+    rec->raster={};rec->ref_count=0;rec->retired=true;
+    const auto it=std::find(records_.begin(),records_.end(),rec);
+    if(it!=records_.end())records_.erase(it);
     return true;
 }
 
-std::optional<std::int32_t> NativeRetailRendererTextures::add_ref(
-    NativeRetailTextureHandle handle,
-    RetailRendererTextureFailure& f) noexcept {
-    auto rec = validate(handle, f);
-    if (!rec) return {};
-    ++rec->ref_count;
-    return rec->ref_count;
+std::optional<std::size_t> NativeRetailRendererTextures::add_ref(
+    NativeRetailTextureHandle handle,RetailRendererTextureFailure& f) noexcept {
+    auto rec=validate(handle,f);if(!rec)return {};
+    if(rec->destroying) {f.kind=RetailRendererTextureError::reentrant;f.operation="texture reference acquisition during final release";return {};}
+    if(rec->ref_count==std::numeric_limits<std::size_t>::max()) {
+        f.kind=RetailRendererTextureError::reference_capacity;f.operation="native texture reference host capacity";return {};
+    }
+    return ++rec->ref_count;
 }
 
 std::optional<NativeRetailRasterHandle> NativeRetailRendererTextures::raster(
@@ -284,15 +323,14 @@ bool NativeRetailRendererTextures::set_raster(
     RetailRendererTextureFailure& f) noexcept {
     auto rec = validate(handle, f);
     if (!rec) return false;
-    if (!raster.empty()) {
-        RetailRendererRasterFailure rf;
-        auto obs = rasters_->observe(raster, rf);
-        if (!obs) {
-            f.kind = RetailRendererTextureError::invalid_raster;
-            f.operation = "set_raster: invalid raster handle";
-            return false;
-        }
+    if(rec->destroying) {
+        f.kind=RetailRendererTextureError::reentrant;
+        f.operation="texture raster exchange during final release";return false;
     }
+    if(!raster.empty()&&!rasters_->claim_texture_raster(raster,rec,f.raster)) {
+        f.kind=RetailRendererTextureError::raster_owner;f.operation=f.raster.operation;return false;
+    }
+    if(!rec->raster.same_identity(raster))rasters_->release_texture_raster_claim(rec->raster,rec);
     rec->raster = raster;
     return true;
 }
@@ -352,10 +390,19 @@ std::size_t NativeRetailRendererTextures::active_count() const noexcept {
 }
 
 void NativeRetailRendererTextures::retire() noexcept {
-    if (retired_) return;
-    retired_ = true;
+    if(retired_&&!retire_pending_)return;
+    retired_=true;
+    // A host-allocation callout may request retirement while vector growth
+    // is suspended. Publish refusal immediately; mutate the container only
+    // after the creation operation regains a stable native stack.
+    if(busy_){retire_pending_=true;return;}
+    finish_retire();
+}
+void NativeRetailRendererTextures::finish_retire() noexcept {
+    retired_=true;retire_pending_=false;
     for (auto& rec : records_) {
         if (rec) {
+            rasters_->release_texture_raster_claim(rec->raster,rec);
             rec->retired = true;
             rec->raster = NativeRetailRasterHandle{};
         }

@@ -1,0 +1,17 @@
+from pathlib import Path
+R=Path(r'D:\Codex\work\mkar-native-reset-resources-20261201');T=Path(r'D:\Codex\work\mkar-particle-scene-scalar-20261201');s=(T/'publish_checkpoint01.py').read_text().replace('armory-light-research/particle-scene-scalar/','armory-light-research/reset-resources/').replace('PASS_NATIVE_PARTICLE_SCENE_SCALAR_COMPONENT_CLOSEOUT_GATES','PASS_NATIVE_RESET_RESOURCE_COMPONENT_CLOSEOUT_GATES').replace('baseline-01/SOURCES_BEFORE.json','baseline-after03/SOURCES_BEFORE.json').replace('all-01/SOURCE_FILES.json','all-02/SOURCE_FILES.json');(R/'publish_checkpoint01.py').write_text(s,newline='\n')
+s=(T/'seal_source01.py').read_text().replace('armory-light-research/particle-scene-scalar/','armory-light-research/reset-resources/').replace("R/'baseline-01/SOURCES_BEFORE.json'","R/'baseline-after03/SOURCES_BEFORE.json'").replace("R/'all-01/SOURCE_FILES.json'","R/'all-02/SOURCE_FILES.json'").replace('mkar.native-particle-scene-scalar.source-publication.v1','mkar.native-reset-resource.source-publication.v1').replace("original_measurement_head='ae0a3c0fa1f6841b9334b6d326ea97afcc06483d'","original_measurement_head='d77e5e741dec01f65fea2132b090d9b652a8a3f4'").replace("particle13_falsification=pin(R/'particle-falsification02/RESULT.json')","source20_falsification=pin(R/'auxiliary-falsification02/RESULT.json')").replace("numeric_scope='Raw32bit FPR transfer only, no newarithmetic; physicalEE and wholefunction admission OPEN'","numeric_scope='No arithmetic convention changed; existing retainedAOT policy preserved. Native size_t resource counts replace console capacity/overflow. Source/fullcallee and gameplay admission OPEN'").replace("gpu_scope='Bounded60frame headlessmovieGPU regression and3authenticArmorycomponent clients; diagnosticunlitRGBA8, wholeGameOPEN'","gpu_scope='Current headless test reaches required126F90 stop withzero game/movieframes. Separate native hiddenGPU movie/raster/camera and3authenticArmory components pass; diagnosticunlitRGBA8, wholeGameOPEN'").replace("d['native_particle_scene_scalar_20261201']","d['native_reset_resources_20261201']").replace('SEALED_PARTICLE_SCENE_SCALAR_COMPONENT_SOURCE','SEALED_NATIVE_RESET_RESOURCE_COMPONENT_SOURCE');(R/'seal_source01.py').write_text(s,newline='\n')
+s='''from pathlib import Path
+import json,re,hashlib,sys
+R=Path(__file__).resolve().parent
+P=Path(r'C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation');F=P/'external/forks/ps2-native-recomp'
+sha,tag=sys.argv[1:3];assert re.fullmatch('[0-9a-f]{40}',sha)
+pattern=r'(\\*\\*Verified Fork Commit\\*\\*: \\[\\x60)[0-9a-f]{8}(\\x60\\]\\(https://github.com/nahshongraham97/ps2-native-recomp/commit/)[0-9a-f]{40}(\\))'
+rows=[]
+for root in(P,F):
+ for name in('README.md','PORT_STATUS.md','TASK_BOARD.md'):
+  p=root/name;before=p.read_text();after,count=re.subn(pattern,lambda m:m[1]+sha[:8]+m[2]+sha+m[3],before)
+  assert count==1,p;p.write_text(after,newline='\\n');rows.append(dict(path=str(p),before_sha256=hashlib.sha256(before.encode()).hexdigest(),after_sha256=hashlib.sha256(after.encode()).hexdigest()))
+(R/(tag+'-PROGRESS_PIN_REFRESH.json')).write_text(json.dumps(dict(source_and_evidence_commit=sha,rows=rows,scope='Pin-only field update; source/evidence commit can precede finalpin-only main head. No credit change.'),indent=2)+'\\n',newline='\\n')
+''';compile(s,'refresh_progress_pins01.py','exec');(R/'refresh_progress_pins01.py').write_text(s,newline='\n')
+print('PUBLICATION_CONTROLLERS_PREPARED')
