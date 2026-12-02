@@ -5774,6 +5774,22 @@
       "fork": "9a4b277045c15c43a4ba6ee6ff7eefd29e3af89b",
       "parent": "65e83eff739a3250e89238a85352b2a309310bf1"
     },
-    "handoff": "HANDOFF.md owner-requested2026-12-02; all subagent turns interrupted; no further implementation."
+    "handoff": "HANDOFF.md owner-requested2026-12-02; all subagent turns interrupted; no further implementation.",
+    "owner_tool_goal_20261202": {
+      "interface": "Single invocation over the requested retail target; complete automatically discovered native code/data/ABI dependency closure generated and compiled ahead of time.",
+      "includes": [
+        "types and64bit-safe layouts",
+        "globals and constants",
+        "direct, virtual and indirect dispatch",
+        "overlays",
+        "generator-written behavior",
+        "native service bindings",
+        "automatic internal analysis/lowering/verification fixed point"
+      ],
+      "manual_batch_workflow": "NOT_ACCEPTABLE_AS_THE_TARGET_INTERFACE",
+      "zero_emulation_or_runtime_translation": true,
+      "current_tool_meets_goal": false,
+      "whole_game_acceptance": "OPEN"
+    }
   }
 }

@@ -4,6 +4,8 @@
 
 Implementation has stopped for this handoff. The goal remains **all retail-game memory and ABI transformed into working production native C++, with zero emulation and no coverage gaps**. That goal is NOT achieved. This is a partial tooling and production Frame checkpoint, not a completed port. Do not resume implementation automatically.
 
+**Required tool interface — latest owner clarification:** One invocation accepts the requested retail target and pinned inputs, automatically discovers its complete transitive code/data/ABI dependency closure, and generates all contract-compliant native C++ required to compile and link that target ahead of time. This includes types/layouts, globals, constants, direct and indirect/virtual calls, overlays, generator-written behavior and native service bindings. Analysis, inference, lowering, validation and dependency fixed-point passes may iterate internally; they must not require manual function/cohort batches or replay-derived whitelists. A successful result must cover the complete requested closure with zero guest registers/RAM/GP/vtables, interpreters/devices, runtime translation or success placeholders. Unresolved obligations remain a failed generation and an explicit incomplete goal, never a partial result labelled complete. The current tool does NOT satisfy this requirement.
+
 Published code/evidence checkpoints before this handoff:
 
 - Fork main: `9a4b277045c15c43a4ba6ee6ff7eefd29e3af89b`; implementation `7dda5d8d8d25b6fbd517fe34cf225e1aad564185`.
