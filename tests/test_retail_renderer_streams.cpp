@@ -39,22 +39,28 @@ extern "C" std::size_t __wrap_fread(void* out,std::size_t size,std::size_t count
 using namespace mka::retail;
 namespace {
 void check(bool value,const char* why){if(!value)throw std::runtime_error(why);}
-enum class Later {refuse,transfer,allow};Later later{Later::refuse};
+enum class Later {refuse,transfer};Later later{Later::refuse};
 std::shared_ptr<NativeRetailRendererStreams> captured;NativeRetailRendererStreamHandle captured_stream;
 NativeRetailMainState* transfer_main{};unsigned suffix_calls{},module_cuts{},record_cuts{};bool unwind_close_fault{};
 auto memory_bytes(){return std::make_shared<const std::vector<std::uint8_t>>(std::initializer_list<std::uint8_t>{1,2,3,4,5});}
-bool fixture_construct(unsigned id,NativeRetailRendererCore& core,RetailRendererCoreFailure&){
- if(id==0x405&&later!=Later::allow){
-  RetailRendererCoreFailure cf;captured=core.streams(cf);check(bool(captured),"later fixture sees real0404 resource");
-  RetailRendererStreamFailure f;auto h=unwind_close_fault?captured->open_resource_read("data.bin",f):captured->open_memory_read(memory_bytes(),f);
-  check(bool(h),"real stream allocation before later fixture");captured_stream=*h;
-  if(later==Later::transfer)reenter_native_retail_main(*transfer_main,71);
-  if(unwind_close_fault)fail_close=true;
-  return false;
- }
- if(later!=Later::allow)std::abort();return true;
+// This locally named callback is a deliberate negative/transfer observer,
+// registered AFTER actual40F/0403/0404. No production symbols are replaced.
+bool test_stream_suffix(NativeRetailRendererCore& core,RetailRendererCoreFailure&){
+ ++suffix_calls;RetailRendererCoreFailure cf;captured=core.streams(cf);check(bool(captured),"negative suffix sees actual prior stream resource");
+ RetailRendererStreamFailure f;
+ if(unwind_close_fault){auto h=captured->open_resource_read("data.bin",f);check(bool(h),"actual owned file before later constructor refusal");captured_stream=*h;}
+ else {auto h=captured->open_memory_read(memory_bytes(),f);check(bool(h),"actual memory resource before transfer/refusal");captured_stream=*h;}
+ if(later==Later::transfer)reenter_native_retail_main(*transfer_main,71);
+ if(unwind_close_fault)fail_close=true;
+ return false;
 }
-void fixture_destroy(unsigned)noexcept{if(later!=Later::allow)std::abort();}
+void never_stream_suffix_destroy(NativeRetailRendererCore&)noexcept{std::abort();}
+void register_stream_callbacks(const std::shared_ptr<NativeRetailRendererCore>& c,RetailRendererCoreFailure& f,bool suffix=false){
+ check(bool(c->register_factory({0x40f,8},{construct_native_renderer_error,destroy_native_renderer_error},f)),"actual40F callback in bare stream registry");
+ check(bool(c->register_factory({0x403,4},{renderer_required::construct_core_plugin_0403,renderer_required::destroy_core_plugin_0403},f)),"actual0403 callback in bare stream registry");
+ check(bool(c->register_factory({0x404,4},{renderer_required::construct_core_plugin_0404,renderer_required::destroy_core_plugin_0404},f)),"actual0404 callback in bare stream registry");
+ if(suffix)check(bool(c->register_factory({0xf005,0},{test_stream_suffix,never_stream_suffix_destroy},f)),"local negative/transfer stream suffix");
+}
 struct Fixture {
  NativeRetailStartupState startup;mka::input::ControllerInput input;NativeRetailMainState main;
  StartupFailure sf;RetailRendererCoreFailure f;RetailRendererAllocatorFailure af;
@@ -66,7 +72,7 @@ struct Fixture {
  static mka::content::NativeContentVolume open(const std::filesystem::path& root){mka::content::ContentVolumeFailure f;
   auto v=mka::content::NativeContentVolume::open(root,f);check(bool(v),"actual fixture volume");return std::move(*v);}
  std::shared_ptr<NativeRetailRendererCore> core(){auto c=NativeRetailRendererCore::for_session(startup.game_session,allocator,startup.content,f);check(bool(c),"actual Core");return c;}
- void prepare(){auto c=core();auto initialized=c->initialize_core(f);check(initialized&&*initialized&&construct_native_renderer_error(*c,f),"actual CoreInit and40F");}
+ void prepare(){auto c=core();register_stream_callbacks(c,f);check(construct_native_renderer_error(*c,f),"actual40F owner for isolated stream factory");}
  std::shared_ptr<NativeRetailRendererStreams> module(){prepare();auto c=core();check(renderer_required::construct_core_plugin_0404(*c,f),"ACTUAL0404 factory");return c->streams(f);}
  std::size_t live(){RetailMemoryOwnerFailure f;auto x=startup.memory_owners->observe(RetailMemoryRole::permanent,f);check(bool(x),"actual heap observation");return x->heap.actual_live_allocations;}
  void tasks(){RetailGamePoolFailure pf;startup.game_pool=std::shared_ptr<NativeRetailGamePool>(NativeRetailGamePool::initialize(3,pf));
@@ -76,28 +82,6 @@ struct Fixture {
 void expect_error(const std::shared_ptr<NativeRetailRendererStreams>& m,RetailRendererErrorRecord expected){
  RetailRendererStreamFailure f;auto e=m->take_source_error(f);check(e&&*e==expected,"independent original40F diagnostic");
 }
-}
-namespace mka::retail::renderer_required {
-#define OTHER(ID,VALUE) bool construct_core_plugin_##ID(NativeRetailRendererCore& c,RetailRendererCoreFailure& f){return fixture_construct(VALUE,c,f);} \
- void destroy_core_plugin_##ID(NativeRetailRendererCore&)noexcept{fixture_destroy(VALUE);}
-OTHER(0405,0x405) OTHER(0406,0x406) OTHER(0407,0x407) OTHER(0408,0x408)
-OTHER(0409,0x409) OTHER(0412,0x412) OTHER(040a,0x40a) OTHER(040b,0x40b)
-#undef OTHER
-//0403/0404/registration are production. All unimplemented math must not execute.
-void transform_point_exact(RetailRendererPoint3&,const RetailRendererPoint3&,const RetailRendererAffine&){std::abort();}
-void transform_points_exact(std::span<RetailRendererPoint3>,std::span<const RetailRendererPoint3>,const RetailRendererAffine&){std::abort();}
-void transform_vector_exact(RetailRendererPoint3&,const RetailRendererPoint3&,const RetailRendererAffine&){std::abort();}
-void transform_vectors_exact(std::span<RetailRendererPoint3>,std::span<const RetailRendererPoint3>,const RetailRendererAffine&){std::abort();}
-bool multiply_affines_19f680(RetailRendererAffine&,const RetailRendererAffine&,const RetailRendererAffine&,RetailRendererMatrixFailure&){std::abort();}
-bool classify_matrix_1a0240(RetailRendererMatrixValue&,const RetailRendererMatrixTolerances&,RetailRendererMatrixFailure&){std::abort();}
-bool invert_nonidentity_matrix_1a07a0(RetailRendererMatrixValue&,const RetailRendererMatrixValue&,RetailRendererMatrixFailure&){std::abort();}
-}
-namespace mka::retail::scene_bootstrap_required {
-RetailStartupGate continue_first_scene_at_126420(NativeRetailMainState&,std::shared_ptr<NativeRetailRendererCore> c,StartupFailure& f){
- ++suffix_calls;RetailRendererCoreFailure cf;check(!c->construct_registered(cf),"explicit later0405 refusal after real0403/0404");
- f={StartupError::memory_owners,"test-only later0405/full suffix refusal"};return RetailStartupGate::native_failure;
-}
-bool continue_scene_reset_at_125d60(NativeRetailMainState&,StartupFailure&){std::abort();}
 }
 int main(int argc,char** argv)try{
  check(argc==2,"NEW disposable fixture directory required");
@@ -187,11 +171,11 @@ int main(int argc,char** argv)try{
   }check(done&&record_cuts==stream_allocation_count,"all reached stream/open allocation cuts");
  }
  {
-  Fixture x(root);later=Later::refuse;check(main_binding::initialize_retail_first_scene(x.main,x.sf)==RetailStartupGate::native_failure&&suffix_calls==1,"actual Main/Core constructors execute0404 before explicit0405 refusal");
+  Fixture x(root);later=Later::refuse;auto c=x.core();register_stream_callbacks(c,x.f,true);check(!c->construct_registered(x.f)&&suffix_calls==1,"real Core executes actual0403/0404 before local negative suffix");
   RetailRendererStreamFailure f;check(captured&&!captured->live_streams(f)&&f.kind==RetailRendererStreamError::retired,"prefix refusal retires actual stream state");captured.reset();
  }
  {
-  Fixture x(root);x.tasks();auto c=x.core();auto initialized=c->initialize_core(x.f);check(initialized&&*initialized,"actual transfer CoreInit");
+  Fixture x(root);x.tasks();auto c=x.core();register_stream_callbacks(c,x.f,true);
   later=Later::transfer;transfer_main=&x.main;bool moved=false;
   try{(void)c->construct_registered(x.f);}catch(const detail::NativeMainReentry& e){moved=e.owner==&x.main&&e.value==71;}
   RetailRendererStreamFailure f;std::array<std::uint8_t,1> b{};
@@ -200,15 +184,15 @@ int main(int argc,char** argv)try{
   check(c->destroy_constructed(x.f)&&!captured->live_streams(f),"actual retained prefix cleanup");captured.reset();transfer_main=nullptr;later=Later::refuse;
  }
  {
-  Fixture x(root);auto c=x.core();auto initialized=c->initialize_core(x.f);later=Later::allow;
-  check(initialized&&*initialized&&c->construct_registered(x.f),"explicit later-factory fixtures for checked cleanup");auto m=c->streams(x.f);RetailRendererStreamFailure f;
+  Fixture x(root);auto c=x.core();register_stream_callbacks(c,x.f);
+  check(c->construct_registered(x.f),"actual bare stream callbacks for checked cleanup");auto m=c->streams(x.f);RetailRendererStreamFailure f;
   auto h=m->open_resource_read("data.bin",f);check(bool(h),"actual owned file before retirement fault");const auto n=close_calls;fail_close=true;
   check(!c->destroy_constructed(x.f)&&x.f.kind==RetailRendererCoreError::after_effect_unknown&&x.f.cleanup_content.kind==mka::content::ContentVolumeError::close_failed&&x.f.cleanup_content.host_error.value()==EIO,"Core does not report successful checked cleanup failure");
   check(close_calls==n+1&&!c->destroy_constructed(x.f)&&close_calls==n+1,"ordinary cleanup failure cannot replay effects");
   check(!m->live_streams(f)&&f.kind==RetailRendererStreamError::retired,"failed cleanup still retired all records");later=Later::refuse;
  }
  {
-  Fixture x(root);auto c=x.core();auto initialized=c->initialize_core(x.f);check(initialized&&*initialized,"actual constructor-unwind fault fixture");
+  Fixture x(root);auto c=x.core();register_stream_callbacks(c,x.f,true);
   later=Later::refuse;unwind_close_fault=true;const auto before=close_calls;
   check(!c->construct_registered(x.f)&&x.f.kind==RetailRendererCoreError::after_effect_unknown&&
     x.f.cleanup_content.kind==mka::content::ContentVolumeError::close_failed&&x.f.cleanup_content.host_error.value()==EIO,
@@ -219,11 +203,11 @@ int main(int argc,char** argv)try{
   captured.reset();unwind_close_fault=false;
  }
  {
-  std::shared_ptr<NativeRetailRendererStreams> held;std::weak_ptr<NativeRetailGameSession> session;later=Later::allow;
-  {Fixture x(root);auto c=x.core();auto initialized=c->initialize_core(x.f);check(initialized&&*initialized&&c->construct_registered(x.f),"actual lifetime prefix");
+  std::shared_ptr<NativeRetailRendererStreams> held;std::weak_ptr<NativeRetailGameSession> session;
+  {Fixture x(root);auto c=x.core();register_stream_callbacks(c,x.f);check(c->construct_registered(x.f),"actual bare40F/0403/0404 lifetime");
    held=c->streams(x.f);session=x.startup.game_session;RetailRendererStreamFailure f;check(bool(held->open_resource_read("data.bin",f)),"actual file lifetime");}
   RetailRendererStreamFailure f;check(session.expired()&&!held->live_streams(f)&&f.kind==RetailRendererStreamError::retired,"external module cannot retain Session/usable resources");later=Later::refuse;
  }
- std::printf("PASS_NATIVE0404_READ_STREAM_RESOURCE; actual Core/Main prefix,memory/borrowed/owned reads,partial/EOF/skip64/checked close,64 allocations,weak physical release,thread/identity/lifetime/Main transfer/Core cleanup no replay; allocation cuts module=%u stream=%u; writes/custom/source-wrap/chunks/GPU/game OPEN; no window/audio\n",module_cuts,record_cuts);
+ std::printf("PASS_NATIVE0404_READ_STREAM_RESOURCE; actual Core callbacks/bare stream registry,memory/borrowed/owned reads,partial/EOF/skip64/checked close,64 allocations,weak physical release,thread/identity/lifetime/Main transfer/Core cleanup no replay; allocation cuts module=%u stream=%u; writes/custom/source-wrap/chunks/GPU/game OPEN; no window/audio\n",module_cuts,record_cuts);
  return 0;
 }catch(const std::exception& e){fail_after=-1;fail_close=false;short_read=false;std::fprintf(stderr,"FAIL native0404 streams: %s\n",e.what());return 1;}

@@ -1,8 +1,11 @@
 #pragma once
 #include "mka/retail_renderer_core.hpp"
+#include "mka/retail_skin_handles.hpp"
+#include "mka/retail_skin_plugins.hpp"
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <span>
 #include <vector>
 
 namespace mka::retail {
@@ -23,7 +26,8 @@ enum class RetailRendererGeometryError {
     allocation,
     ref_count_underflow,
     after_effect_unknown,
-    native_exception
+    native_exception,
+    skin
 };
 
 struct RetailRendererGeometryFailure {
@@ -31,6 +35,7 @@ struct RetailRendererGeometryFailure {
     const char* operation{""};
     std::uint32_t source_code{0};
     RetailRendererAllocatorFailure allocator{};
+    RetailSkinPluginFailure skin{};
 };
 
 // Generational typed handle: provides fail-closed lifecycle tracking and prevents
@@ -66,7 +71,7 @@ struct RetailRendererGeometryObservation {
     std::uint32_t flags{0};
     std::int32_t num_triangles{0};
     std::int32_t num_vertices{0};
-    std::int32_t ref_count{1};
+    std::size_t ref_count{1};
     bool destroying{false};
 };
 
@@ -98,7 +103,7 @@ public:
         NativeRetailGeometryHandle handle,
         RetailRendererGeometryFailure& f) noexcept;
 
-    std::optional<std::int32_t> add_ref(
+    std::optional<std::size_t> add_ref(
         NativeRetailGeometryHandle handle,
         RetailRendererGeometryFailure& f) noexcept;
 
@@ -110,6 +115,12 @@ public:
         NativeRetailGeometryHandle handle,
         RetailRendererGeometryFailure& f) const noexcept;
 
+    // Installed source Skin state belongs to this actual Geometry lifetime.
+    // Engaged-empty proves the plugin was absent when the base object was born.
+    std::optional<NativeRetailSkinGeometryHandle> skin_state(NativeRetailGeometryHandle,RetailRendererGeometryFailure&) const noexcept;
+    std::optional<std::size_t> read_skin(NativeRetailGeometryHandle,std::span<const std::byte>,bool compact_native,RetailRendererGeometryFailure&) noexcept;
+    bool copy_skin(NativeRetailGeometryHandle destination,NativeRetailGeometryHandle source,RetailRendererGeometryFailure&) noexcept;
+
     std::size_t active_count() const noexcept;
 
     void retire() noexcept;
@@ -120,6 +131,7 @@ private:
         std::weak_ptr<NativeRetailGameSession> session,
         std::shared_ptr<NativeRetailRendererAllocatorService> allocator);
 
+    std::optional<std::shared_ptr<NativeRetailSkinResources>> skin_resources(RetailRendererGeometryFailure&)const noexcept;
     bool access_owner(RetailRendererGeometryFailure& f) const noexcept;
     bool access(RetailRendererGeometryFailure& f) const noexcept;
     std::shared_ptr<NativeRetailGeometryRecord> validate(

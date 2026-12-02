@@ -1,0 +1,80 @@
+{
+  "status": "EXPLICIT_TEN_PINNED_FORMATTING_ONLY_EXCEPTIONS",
+  "policy": "Strict Git whitespace checker retained; its exact10 known warnings accepted only with full staged-file and source hash equality. No additional warnings, code changes, fixture changes or receipt repins allowed.",
+  "files": [
+    {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/animation-plants01/final17-preparation01/verify_native_animation_services17_buildless.py",
+      "line": 222,
+      "classification": "trailing whitespace.",
+      "sha256": "795af85d2a7f08440b1001feccc5df162796c79d151b8da32c1aecb951eadc71",
+      "scope": "Immutable authored verifier evidence"
+    },
+    {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/animation-plants01/finalkey18-preparation01/capture_final_closure17.py",
+      "line": 66,
+      "classification": "new blank line at EOF.",
+      "sha256": "5e3cd3244009e7e076223b56961cc257435b62957884da279e1bc4da49bd5a6d",
+      "scope": "Immutable authored verifier evidence"
+    },
+    {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/animation-plants01/finalkey18-preparation01/verify_native_animation_services17.py",
+      "line": 222,
+      "classification": "trailing whitespace.",
+      "sha256": "795af85d2a7f08440b1001feccc5df162796c79d151b8da32c1aecb951eadc71",
+      "scope": "Immutable authored verifier evidence"
+    },
+    {
+      "path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/services-gates04/run_canonical_gates04.py",
+      "line": 26,
+      "classification": "new blank line at EOF.",
+      "sha256": "306d885cb117b86e33050cf4658f70208cc35c43c7fec5ccb9edcc02aa24e9ae",
+      "scope": "Immutable authored verifier evidence"
+    },
+    {
+      "path": "runtime/include/mka/retail_hanim.hpp",
+      "line": 131,
+      "classification": "new blank line at EOF.",
+      "sha256": "adf6845789cac3e3d8278b8f5701e0908104c704aed33f3cf892aaa0660da1a0",
+      "scope": "Measured source terminal blank line; no C++ statement or assertion changed"
+    },
+    {
+      "path": "runtime/include/mka/retail_world_object_services.hpp",
+      "line": 108,
+      "classification": "new blank line at EOF.",
+      "sha256": "db946ff3525ddb2b3074bc6b469a224775ad2e83117f93e834988e74c846034d",
+      "scope": "Measured source terminal blank line; no C++ statement or assertion changed"
+    },
+    {
+      "path": "runtime/src/native/retail_hanim.cpp",
+      "line": 324,
+      "classification": "new blank line at EOF.",
+      "sha256": "1b0056d9b74867fe258078960badd5282b8f5185dc01a61f37b7d68f8a7d895c",
+      "scope": "Measured source terminal blank line; no C++ statement or assertion changed"
+    },
+    {
+      "path": "runtime/src/native/retail_world_object_services.cpp",
+      "line": 180,
+      "classification": "new blank line at EOF.",
+      "sha256": "52d6f928b8ea71652cac4d6fb5369a04ec05bdf909ba4cadfdebf59f231ec115",
+      "scope": "Measured source terminal blank line; no C++ statement or assertion changed"
+    },
+    {
+      "path": "tests/test_retail_hanim.cpp",
+      "line": 217,
+      "classification": "new blank line at EOF.",
+      "sha256": "05e4961adef0af8e14594f095367b974fc19ef376945c2c0a25403dd315bef95",
+      "scope": "Measured source terminal blank line; no C++ statement or assertion changed"
+    },
+    {
+      "path": "tests/test_retail_world_object_services.cpp",
+      "line": 201,
+      "classification": "new blank line at EOF.",
+      "sha256": "8c7bc8d0d5e37f15e9b27f9d791aa97abc7170f05283ee7407c3abc5f56ec9de",
+      "scope": "Measured source terminal blank line; no C++ statement or assertion changed"
+    }
+  ],
+  "all_other_whitespace_warnings_refused": true,
+  "source_bytes_changed": false,
+  "verification_assertions_changed": false,
+  "output": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/animation-plants01/final17-preparation01/verify_native_animation_services17_buildless.py:222: trailing whitespace.\n+   result['status']='PASS_ANIMATION_SERVICES_FALSIFICATION' \r\nresearch/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/animation-plants01/finalkey18-preparation01/capture_final_closure17.py:66: new blank line at EOF.\nresearch/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/animation-plants01/finalkey18-preparation01/verify_native_animation_services17.py:222: trailing whitespace.\n+   result['status']='PASS_ANIMATION_SERVICES_FALSIFICATION' \r\nresearch/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/services-gates04/run_canonical_gates04.py:26: new blank line at EOF.\nruntime/include/mka/retail_hanim.hpp:131: new blank line at EOF.\nruntime/include/mka/retail_world_object_services.hpp:108: new blank line at EOF.\nruntime/src/native/retail_hanim.cpp:324: new blank line at EOF.\nruntime/src/native/retail_world_object_services.cpp:180: new blank line at EOF.\ntests/test_retail_hanim.cpp:217: new blank line at EOF.\ntests/test_retail_world_object_services.cpp:201: new blank line at EOF.\n"
+}

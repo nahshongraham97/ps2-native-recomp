@@ -7,6 +7,7 @@
 #include <vector>
 namespace mka::retail {
 class NativeRetailGameSession;
+class NativeRetailWorldObjectServices;
 enum class RetailCameraWorldError { none, session, wrong_thread, foreign_owner, missing_producer, missing_record, expired_camera, expired_world, allocation, native_exception };
 struct RetailCameraWorldFailure { RetailCameraWorldError kind{};const char* operation{""}; };
 // The real native1CD6E0 producer supplies a concrete world. No world, actor,
@@ -36,6 +37,7 @@ public:
  std::uint32_t observed_update_word() const noexcept {return update_word_;}
 private:
  friend class NativeRetailRenderCameras;
+ friend class NativeRetailWorldObjectServices;
  explicit NativeRetailCameraWorldLink(const std::shared_ptr<NativeRetailGameSession>&) noexcept;
  bool access(RetailCameraWorldFailure&) const noexcept;
  std::weak_ptr<NativeRetailGameSession> session_;
@@ -66,6 +68,7 @@ public:
  std::optional<RetailRenderCameraObservation> observe(RetailCameraWorldFailure&) const noexcept;
 private:
  friend class NativeRetailGameSession;
+class NativeRetailWorldObjectServices;
  explicit NativeRetailRenderCameras(NativeRetailGameSession& session) noexcept:session_(&session){}
  bool access(RetailCameraWorldFailure&) const noexcept;
  NativeRetailGameSession* session_; // borrowed from enclosing Session

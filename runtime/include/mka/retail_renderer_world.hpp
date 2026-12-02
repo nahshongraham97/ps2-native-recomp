@@ -146,6 +146,7 @@ struct RetailWorldSceneObjectUpdate {
     RetailWorldSceneObjectSubmission submission;
 };
 
+class NativeRetailSsfAtomic;
 struct RetailWorldSceneObject {
     std::uint64_t id{0};
     NativeRetailRendererFrameHandle frame;
@@ -163,6 +164,8 @@ struct RetailWorldSceneObject {
     std::optional<RetailArmoryLitDraw> armory_lit;
     std::optional<std::int32_t> source_queue_key;
     NativeRetailWorldSceneObjectHandle identity;
+    std::optional<std::weak_ptr<NativeRetailSsfAtomic>> source_atomic;
+    std::size_t source_material_group{};
 };
 
 // Fixed topology native diagnostic sprite geometry. The producer owns the
@@ -327,6 +330,7 @@ private:
     friend class NativeRetailRendererWorldModule;
     friend class NativeRetailWorldSceneSubmissionScope;
     friend class NativeRetailArmoryRocksSceneBinding;
+    friend class RetailSsfSceneBindingBuilder;
     explicit NativeRetailWorld(const std::shared_ptr<NativeRetailGameSession>&,
         std::weak_ptr<NativeRetailRendererCore>) noexcept;
     bool access_world(RetailRendererWorldFailure&) const noexcept;

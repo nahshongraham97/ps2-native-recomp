@@ -1,0 +1,164 @@
+{
+  "schema": "mkar.phaseb.refresh04-independent-delivery.v1",
+  "status": "PASS_FRESH_615_RECEIPTS_PREVIEW_ONLY",
+  "execution": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\execution04\\RESULT.json",
+    "bytes": 5631,
+    "sha256": "55e0e253279f6b3647ec08fa8d8710870162be4c210c1fd1bdbd85dd8e54386d"
+  },
+  "legacy": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof04\\VERIFICATION.json",
+    "bytes": 142838,
+    "sha256": "ae4ceb22906b4b517ad1db3bb7f6c7396ec6421338753b2356133ff81737f2f4"
+  },
+  "strict_proof": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof04\\V2_STAGE_B_PROOF.json",
+    "bytes": 78837,
+    "sha256": "5fc93586b84b96b079166ce09e6e983223171ba48eea480b45086b992f51a3ea"
+  },
+  "strict_receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof04\\V2_STAGE_B_RECEIPT.json",
+    "bytes": 70559,
+    "sha256": "946fa698db7d59ea4200a6be56d5b44fc816a9f84bedd24dd49ad5a71dff155e"
+  },
+  "verification": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\verification04\\VERIFICATION.json",
+    "bytes": 142838,
+    "sha256": "ae4ceb22906b4b517ad1db3bb7f6c7396ec6421338753b2356133ff81737f2f4"
+  },
+  "preview": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\PREVIEW04.json",
+    "bytes": 2155,
+    "sha256": "35f07b02de0366843ca84c276d37f5283f61cffa77288a36482fb096ae04e2aa"
+  },
+  "candidate": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\inventory.candidate.json",
+    "bytes": 885889,
+    "sha256": "9e2bc2e3de26ebae8e12c3098419b9a47116e335c9691eb534811381fb9d2d60"
+  },
+  "computed": {
+    "legacy": 2,
+    "strict": 613,
+    "combined": 615
+  },
+  "strict_e2": 604,
+  "strict_session": 9,
+  "source_counts": {
+    "legacy": 1220,
+    "strict": 12
+  },
+  "legacy_checks": [
+    {
+      "name": "build",
+      "status": "PASS",
+      "exit_code": 0,
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\RESULT.json",
+        "bytes": 161279,
+        "sha256": "a5ad0d9d49c2994b87776422e5b5b599e42bb342ff2d11ac38dcfdd67ef391f1"
+      },
+      "source_manifest": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\SOURCE_AFTER.json",
+        "bytes": 136798,
+        "sha256": "eee1ba75300dc3670766970631273bcb6a6162f1c3aa896368a2ad41622384c8"
+      }
+    },
+    {
+      "name": "differential",
+      "status": "PASS",
+      "exit_code": 0,
+      "states": 61,
+      "generated_typed_comparisons": 122,
+      "synthetic_comparisons": 8,
+      "full_RAM_bytes": 33554432
+    },
+    {
+      "name": "planted-mode",
+      "status": "PASS",
+      "exit_code": 1
+    },
+    {
+      "name": "native-audit",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "renamed-accessor",
+      "status": "PASS",
+      "exit_code": 1
+    },
+    {
+      "name": "native-object",
+      "status": "PASS",
+      "exit_code": 0,
+      "undefined_symbols": 0,
+      "archive_sha256": "ec10495e28721310e16c0e65d8d85f48c367db54dfc0e32075dbf193ae45053f"
+    }
+  ],
+  "strict_checks": [
+    {
+      "name": "v2-unit",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "05e79dbe7e60817afd4cc6a0f006124cc73fa7cc85fb0c9ed43f9551fb843a11",
+      "tail": [
+        "PASS test_native_typed_v2: fail-closed refusals + zero-emulation contract checks passed"
+      ]
+    },
+    {
+      "name": "v2-e2",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "3b87d7705019548a7bc047aa60c546ec319f22f3ba856fc0142cdf4cf5d251fa",
+      "tail": [
+        "E2 Differential Summary: total=604 passed=604 mismatches=0 timeouts=0 planted_defects=REJECTED"
+      ],
+      "total": 604,
+      "passed": 604,
+      "mismatches": 0,
+      "timeouts": 0,
+      "planted_defects": "REJECTED"
+    },
+    {
+      "name": "v2-retail",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "d9e47a1f6fccda6736042cc68ee6b42a6e41eb6f81168fac70f37768ff713749",
+      "tail": [
+        "PASS test_native_typed_v2_retail: strict Stage-B + live session scalar_mode/auxiliary/open-frontier checks passed"
+      ]
+    },
+    {
+      "name": "native-object",
+      "status": "PASS",
+      "archive_sha256": "b29781a8d3328fd64b53b757df822d297f494e916b45459c2b2dc9ba1d375bc4",
+      "defined_function_count": 613,
+      "undefined_symbols": [
+        "mka::retail::NativeRetailGameSession::auxiliary_second(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::scalar_mode(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::store_auxiliary_first_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_auxiliary_second_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64deb8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e0dc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e1f0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_scalar_mode_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::validate_current_thread(mka::retail::RetailGameSessionFailure&) const"
+      ],
+      "disallowed_undefined_symbols": []
+    }
+  ],
+  "exact_changed_json_paths": [
+    ".memory_abi_transform.measurement.receipt_path",
+    ".memory_abi_transform.measurement.receipt_sha256",
+    ".memory_abi_transform.additional_measurements[0].proof_path",
+    ".memory_abi_transform.additional_measurements[0].receipt_path",
+    ".memory_abi_transform.additional_measurements[0].receipt_sha256"
+  ],
+  "unchanged_function_rows": true,
+  "new_native_credit": 0,
+  "canonical_inventory_changes": [],
+  "commands_scope": "Existingbinarydifferential/negativeclients plusprivateAST/native-objectaudits. NoCMake/Ninja/fullAOTregeneration orcanonicalinventory/ledgerwrites.",
+  "process_pid": 40896,
+  "process_exited": true,
+  "live_processes": 0
+}

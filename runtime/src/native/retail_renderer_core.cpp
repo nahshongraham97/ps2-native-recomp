@@ -1,4 +1,5 @@
 #include "mka/retail_renderer_core.hpp"
+#include "mka/retail_skin_plugins.hpp"
 #include "mka/retail_renderer_transforms.hpp"
 #include "mka/retail_game_session.hpp"
 #include "retail_main_control.hpp"
@@ -14,7 +15,12 @@ template<class T,class Create>std::shared_ptr<T> heap_object(
  if(!allocation){fail(f,RetailRendererCoreError::allocator,"native renderer typed object allocation");return {};}
  try {
   auto* object=create(allocation->data());
-  return std::shared_ptr<T>(object,[heap,allocation=std::move(*allocation)](T* p)mutable{p->~T();});
+  return std::shared_ptr<T>(object,[heap,allocation=std::move(*allocation)](T* p)mutable{
+   p->~T();
+   // Weak metadata observers may outlive the object. Its native heap storage
+   // belongs to the object lifetime, not to that shared control block.
+   allocation=memory::NativeAllocation{};
+  });
  }catch(const std::bad_alloc&){fail(f,RetailRendererCoreError::allocation,"native renderer owner allocation");}
  catch(...){fail(f,RetailRendererCoreError::native_exception,"native renderer owner construction");}
  return {};
@@ -72,10 +78,14 @@ std::shared_ptr<NativeRetailRendererCore> NativeRetailGameSession::renderer_core
  if (!validate_current_thread(f)) return {};
  return renderer_core_;
 }
-bool NativeRetailRendererCore::access(RetailRendererCoreFailure& f)const noexcept{
+bool NativeRetailRendererCore::access(RetailRendererCoreFailure& f,bool allow_pending_cleanup)const noexcept{
  f={};if(std::this_thread::get_id()!=thread_)return fail(f,RetailRendererCoreError::wrong_thread,"native renderer registry thread");
  const auto owner=session_.lock();RetailGameSessionFailure sf;
  if(!owner||!owner->validate_current_thread(sf))return fail(f,RetailRendererCoreError::owner,"native renderer registry Session lifetime");
+ if(ssf_cleanup_pending_&&!allow_pending_cleanup){
+  f.cleanup_plugin_id=0x504;f.cleanup_operation=ssf_cleanup_operation_;
+  return fail(f,RetailRendererCoreError::pending_cleanup,"0504 prior Atomic/Clump cleanup requires EngineClose completion");
+ }
  if(after_effect_unknown_){
   f.cleanup_content=cleanup_content_failure_;
   return fail(f,RetailRendererCoreError::after_effect_unknown,cleanup_content_failure_.kind==content::ContentVolumeError::none?
@@ -253,6 +263,7 @@ bool NativeRetailRendererCore::construct_with_profile(ConstructionProfile profil
   catch(...){after_effect_unknown_=true;return fail(f,RetailRendererCoreError::after_effect_unknown,"1A3480 native constructor exception");}
    if(!ok){
     while(!constructed_.empty()){auto previous=constructed_.back();constructed_.pop_back();previous.effective_callbacks.destroy(*this);}
+    if(!finish_ssf_object_cleanup(f))return false;
     if(cleanup_content_failure_.kind!=content::ContentVolumeError::none){
      f.kind=RetailRendererCoreError::after_effect_unknown;f.cleanup_content=cleanup_content_failure_;
      if(!f.operation||!*f.operation)f.operation="0404 checked stream cleanup failed during constructor unwind";
@@ -266,10 +277,11 @@ bool NativeRetailRendererCore::construct_with_profile(ConstructionProfile profil
  return true;
 }
 bool NativeRetailRendererCore::destroy_constructed(RetailRendererCoreFailure& f)noexcept{
- if(!access(f))return false;
+ if(!access(f,true))return false;
  // Keep the actual Session-owned Core alive through every callback and guard unwind.
  const auto session_lease=session_.lock();if(busy_||diagnostic_factory_active_)return fail(f,RetailRendererCoreError::reentrant,"native renderer destruction active");
  Busy guard(busy_);while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();entry.effective_callbacks.destroy(*this);}
+ if(!finish_ssf_object_cleanup(f))return false;
  if(cleanup_content_failure_.kind!=content::ContentVolumeError::none){
   f.cleanup_content=cleanup_content_failure_;
   return fail(f,RetailRendererCoreError::after_effect_unknown,"0404 checked stream cleanup failed; successful prefix already retired");
@@ -281,6 +293,10 @@ void NativeRetailRendererCore::discard_object_extensions()noexcept{
 }
 NativeRetailRendererCore::~NativeRetailRendererCore(){
  while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();entry.effective_callbacks.destroy(*this);}
+ retire_ssf_objects();
+ retire_hanim_frames();retire_animation_types();retire_world_object_services();
+ if(skin_plugins_)skin_plugins_->retire();
+ skin_plugins_.reset();
  retire_game_render_definitions();
  discard_object_extensions();
 }

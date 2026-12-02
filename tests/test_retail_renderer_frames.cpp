@@ -29,25 +29,29 @@ static_assert(!ExposesRootBatchWithoutWorld<NativeRetailRendererFrames>,
  "World-associated root batches cannot bypass actual World submission admission");
 namespace {
 void check(bool value,const char* reason){if(!value)throw std::runtime_error(reason);}
-enum class SuffixFixture {refuse_at_0404,transfer_at_0404,allow_unported_factories};
+enum class SuffixFixture {refuse_at_0404,transfer_at_0404};
 SuffixFixture suffix_fixture{SuffixFixture::refuse_at_0404};
 NativeRetailMainState* transfer_main{};
 std::shared_ptr<NativeRetailRendererFrames> captured;
 NativeRetailRendererFrameHandle captured_frame;
 unsigned ctor_cuts{},frame_cuts{},suffix_calls{};
-bool other_construct(unsigned id,NativeRetailRendererCore& core,RetailRendererCoreFailure&){
- if(id==0x404&&suffix_fixture!=SuffixFixture::allow_unported_factories){
-  RetailRendererCoreFailure cf;captured=core.frames(cf);check(bool(captured),"0404 fixture sees actual prior0403 resource");
-  RetailRendererFrameFailure f;auto frame=captured->create_base_frame(f);
-  check(frame&&captured->mark_dirty(*frame,f),"actual base allocation/list before later fixture refusal");captured_frame=*frame;
-  if(suffix_fixture==SuffixFixture::transfer_at_0404)reenter_native_retail_main(*transfer_main,67);
-  return false;
- }
- if(suffix_fixture!=SuffixFixture::allow_unported_factories)std::abort();
- return true; // Explicit other-factory lifetime fixture, not renderer behavior.
+// A locally named refusing/transfer callback exercises the real Core ordered
+// protocol after its actual0403 callback. It never replaces a production
+// symbol or supplies a fake successful unported factory prefix.
+bool test_suffix(NativeRetailRendererCore& core,RetailRendererCoreFailure&){
+ ++suffix_calls;RetailRendererCoreFailure cf;captured=core.frames(cf);
+ check(bool(captured),"refusing suffix sees actual prior0403 resource");
+ RetailRendererFrameFailure f;auto frame=captured->create_base_frame(f);
+ check(frame&&captured->mark_dirty(*frame,f),"actual base allocation/list before suffix refusal");captured_frame=*frame;
+ if(suffix_fixture==SuffixFixture::transfer_at_0404)reenter_native_retail_main(*transfer_main,67);
+ return false;
 }
-void other_destroy(unsigned)noexcept{
- if(suffix_fixture!=SuffixFixture::allow_unported_factories)std::abort();
+void test_suffix_destroy(NativeRetailRendererCore&)noexcept{std::abort();}
+void register_frame(const std::shared_ptr<NativeRetailRendererCore>& c,RetailRendererCoreFailure& f){
+ check(bool(c->register_factory({0x403,4},{renderer_required::construct_core_plugin_0403,renderer_required::destroy_core_plugin_0403},f)),"actual0403 callback registration in bare component registry");
+}
+void register_suffix(const std::shared_ptr<NativeRetailRendererCore>& c,RetailRendererCoreFailure& f){
+ register_frame(c,f);check(bool(c->register_factory({0xf004,0},{test_suffix,test_suffix_destroy},f)),"test-only refusing/transfer suffix registration");
 }
 struct Fixture {
  NativeRetailStartupState startup;mka::input::ControllerInput input;NativeRetailMainState main;
@@ -66,8 +70,8 @@ struct Fixture {
   check(bool(c),"actual persistent Core");return c;
  }
  std::shared_ptr<NativeRetailRendererFrames> module(){
-  auto c=core();auto initialized=c->initialize_core(f);check(initialized&&*initialized,"actual CoreInit and selected raster registration");
-  check(renderer_required::construct_core_plugin_0403(*c,f),"ACTUAL0403 native factory");
+  auto c=core();register_frame(c,f);
+  check(c->construct_registered(f),"actual0403 callback through native Core construction");
   auto m=c->frames(f);check(bool(m),"actual0403 publication");return m;
  }
  std::size_t live(){
@@ -90,32 +94,9 @@ void queue(const std::shared_ptr<NativeRetailRendererFrames>& m,
  std::size_t i{};for(const auto& h:expected)check((*actual)[i++].same_identity(h),"independent source dirty-root order");
 }
 }
-namespace mka::retail::renderer_required {
-#define FIXTURE(ID,VALUE) \
- bool construct_core_plugin_##ID(NativeRetailRendererCore& c,RetailRendererCoreFailure& f){return other_construct(VALUE,c,f);} \
- void destroy_core_plugin_##ID(NativeRetailRendererCore&)noexcept{other_destroy(VALUE);}
-FIXTURE(0404,0x404) FIXTURE(0405,0x405) FIXTURE(0406,0x406) FIXTURE(0407,0x407)
-FIXTURE(0408,0x408) FIXTURE(0409,0x409) FIXTURE(0412,0x412) FIXTURE(040a,0x40a) FIXTURE(040b,0x40b)
-#undef FIXTURE
-// Math is not used by base birth/link/list ownership and must not be invented.
-void transform_point_exact(RetailRendererPoint3&,const RetailRendererPoint3&,const RetailRendererAffine&){std::abort();}
-void transform_points_exact(std::span<RetailRendererPoint3>,std::span<const RetailRendererPoint3>,const RetailRendererAffine&){std::abort();}
-void transform_vector_exact(RetailRendererPoint3&,const RetailRendererPoint3&,const RetailRendererAffine&){std::abort();}
-void transform_vectors_exact(std::span<RetailRendererPoint3>,std::span<const RetailRendererPoint3>,const RetailRendererAffine&){std::abort();}
-bool multiply_affines_19f680(RetailRendererAffine&,const RetailRendererAffine&,const RetailRendererAffine&,RetailRendererMatrixFailure&){std::abort();}
-bool classify_matrix_1a0240(RetailRendererMatrixValue&,const RetailRendererMatrixTolerances&,RetailRendererMatrixFailure&){std::abort();}
-bool invert_nonidentity_matrix_1a07a0(RetailRendererMatrixValue&,const RetailRendererMatrixValue&,RetailRendererMatrixFailure&){std::abort();}
-//0403 and object-extension registration/cleanup are production, not fixtures.
-}
-namespace mka::retail::scene_bootstrap_required {
-RetailStartupGate continue_first_scene_at_126420(NativeRetailMainState&,
- std::shared_ptr<NativeRetailRendererCore> core,StartupFailure& f){
- ++suffix_calls;RetailRendererCoreFailure cf;
- check(!core->construct_registered(cf),"explicit0404 suffix fixture refusal after actual0403");
- f={StartupError::memory_owners,"test-only later0404/full renderer suffix refused"};return RetailStartupGate::native_failure;
-}
-bool continue_scene_reset_at_125d60(NativeRetailMainState&,StartupFailure&){std::abort();}
-}
+// No production factory, arithmetic or scene symbols are overridden here.
+// The source Main-transfer protocol is tested below through its real API;
+// this bare resource client does not claim the complete startup prefix.
 static_assert(!std::is_default_constructible_v<NativeRetailRendererFrames>);
 static_assert(!std::is_copy_constructible_v<NativeRetailRendererFrames>);
 int main(int argc,char** argv)try{
@@ -194,7 +175,7 @@ int main(int argc,char** argv)try{
  {
   bool end=false;
   for(int cut=0;cut<16;++cut){
-   Fixture x(root);auto c=x.core();auto initialized=c->initialize_core(x.f);check(initialized&&*initialized,"allocation fixture real CoreInit");
+   Fixture x(root);auto c=x.core();register_frame(c,x.f);
    const auto baseline=x.live();fail_after=cut;const bool ok=renderer_required::construct_core_plugin_0403(*c,x.f);fail_after=-1;
    if(ok){end=true;renderer_required::destroy_core_plugin_0403(*c);break;}
    ++ctor_cuts;check(x.f.kind==RetailRendererCoreError::allocation||x.f.kind==RetailRendererCoreError::allocator,"module allocation refusal remains named");
@@ -220,12 +201,13 @@ int main(int argc,char** argv)try{
  }
  {
   Fixture x(root);suffix_fixture=SuffixFixture::refuse_at_0404;
-  check(main_binding::initialize_retail_first_scene(x.main,x.sf)==RetailStartupGate::native_failure&&suffix_calls==1,"actual Main/Core registered construction reaches real0403 then explicit later refusal");
+  auto c=x.core();register_suffix(c,x.f);
+  check(!c->construct_registered(x.f)&&suffix_calls==1,"real Core ordered construction reaches actual0403 then explicit test refusal");
   RetailRendererFrameFailure f;check(captured&&!captured->observe(captured_frame,f)&&f.kind==RetailRendererFrameError::retired&&x.core()->module_0403_count(x.f)==0,"later constructor refusal really retires prior0403 payload/list/count");
   captured.reset();
  }
  {
-  Fixture x(root);x.task_roots();auto c=x.core();auto initialized=c->initialize_core(x.f);check(initialized&&*initialized,"actual transfer fixture CoreInit");
+  Fixture x(root);x.task_roots();auto c=x.core();register_suffix(c,x.f);
   suffix_fixture=SuffixFixture::transfer_at_0404;transfer_main=&x.main;bool moved=false;
   try{(void)c->construct_registered(x.f);}catch(const detail::NativeMainReentry& e){moved=e.owner==&x.main&&e.value==67;}
   RetailRendererFrameFailure f;
@@ -237,13 +219,13 @@ int main(int argc,char** argv)try{
  }
  {
   std::shared_ptr<NativeRetailRendererFrames> retained;NativeRetailRendererFrameHandle weak;
-  std::weak_ptr<NativeRetailGameSession> session;suffix_fixture=SuffixFixture::allow_unported_factories;
-  {Fixture x(root);auto c=x.core();auto initialized=c->initialize_core(x.f);check(initialized&&*initialized&&c->construct_registered(x.f),"explicit other-factory fixtures around actual0403 lifetime");
+  std::weak_ptr<NativeRetailGameSession> session;
+  {Fixture x(root);auto c=x.core();register_frame(c,x.f);check(c->construct_registered(x.f),"actual0403 lifetime with no successful factory substitutes");
    retained=c->frames(x.f);weak=create(retained);session=x.startup.game_session;
   }
   RetailRendererFrameFailure f;check(session.expired()&&!retained->observe(weak,f)&&f.kind==RetailRendererFrameError::retired,"external resource/weak handles cannot retain Session or usable game data");
   suffix_fixture=SuffixFixture::refuse_at_0404;
  }
- std::printf("PASS_NATIVE0403_RESOURCE_BASE_FRAMES; actual Core factory/Main prefix,120 real allocations,birth/hierarchy/dirty order,physical release,thread/foreign/lifetime/Main transfer; allocation cuts module=%u frame=%u; plugins/clone/sync/GPU/game OPEN; no window/audio\n",ctor_cuts,frame_cuts);
+ std::printf("PASS_NATIVE0403_RESOURCE_BASE_FRAMES; actual Core callback/bare component registry,120 real allocations,birth/hierarchy/dirty order,physical release,thread/foreign/lifetime/Main transfer; allocation cuts module=%u frame=%u; plugins/clone/sync/GPU/game OPEN; no window/audio\n",ctor_cuts,frame_cuts);
  return 0;
 }catch(const std::exception& e){fail_after=-1;std::fprintf(stderr,"FAIL native0403 frames: %s\n",e.what());return 1;}

@@ -262,6 +262,18 @@ if(WIN32)
         runtime/src/native/retail_renderer_core.cpp
         runtime/src/native/retail_world_plugins.cpp
         runtime/src/native/retail_world_plugins_required.cpp
+        runtime/src/native/retail_skin_plugins.cpp
+        runtime/src/native/retail_skin_resources.cpp
+        runtime/src/native/retail_renderer_skin_integration.cpp
+        runtime/src/native/retail_renderer_animation_integration.cpp
+        runtime/src/native/retail_renderer_world_object_services.cpp
+        runtime/src/native/retail_renderer_ssf_objects.cpp
+        runtime/src/native/retail_ssf_objects.cpp
+        runtime/src/native/retail_ssf_object_store.cpp
+        runtime/src/native/retail_world_object_services.cpp
+        runtime/src/native/retail_animation_types.cpp
+        runtime/src/native/retail_hanim.cpp
+        runtime/src/native/retail_hanim_animation.cpp
         runtime/src/native/retail_renderer_world_materials.cpp
         runtime/src/native/retail_renderer_world_geometry.cpp
         runtime/src/native/retail_render_definitions.cpp
@@ -611,6 +623,14 @@ add_executable(test_native_retail_world_plugins EXCLUDE_FROM_ALL tests/test_reta
 target_link_libraries(test_native_retail_world_plugins PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_renderer_world_stores EXCLUDE_FROM_ALL tests/test_retail_renderer_world_stores.cpp)
 target_link_libraries(test_native_retail_renderer_world_stores PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_skin_plugins EXCLUDE_FROM_ALL tests/test_retail_skin_plugins.cpp)
+target_link_libraries(test_native_retail_skin_plugins PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_animation_types EXCLUDE_FROM_ALL tests/test_retail_animation_types.cpp)
+target_link_libraries(test_native_retail_animation_types PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_hanim EXCLUDE_FROM_ALL tests/test_retail_hanim.cpp)
+target_link_libraries(test_native_retail_hanim PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_world_object_services EXCLUDE_FROM_ALL tests/test_retail_world_object_services.cpp)
+target_link_libraries(test_native_retail_world_object_services PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_renderer_raster_registration EXCLUDE_FROM_ALL tests/test_retail_renderer_raster_registration.cpp)
 target_link_libraries(test_native_retail_renderer_raster_registration PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_renderer_frames EXCLUDE_FROM_ALL tests/test_retail_renderer_frames.cpp)

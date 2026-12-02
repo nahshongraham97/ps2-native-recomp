@@ -1,0 +1,77 @@
+{
+  "schema": "mkar.animation-services.final17.delivery.v1",
+  "status": "PASS_ACTUAL_TWO_PRIVATE_CONTROLS_SEVENTEEN_UNIQUE_PLANTS",
+  "focus": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-02\\RESULT.json",
+    "bytes": 17613,
+    "sha256": "f08f6d20eb53c111e0f5eabd0c77acd367566eee8438dada6a38652850f8c5b8"
+  },
+  "replay": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-02\\RESULT.json",
+    "bytes": 6287825,
+    "sha256": "25b79259e9993031422a5ccd70e5963cab6d39a36820759d0f831b67ee301c23"
+  },
+  "plan": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\SOURCE_PLANT_PLAN17_SEALED03.json",
+    "bytes": 24435,
+    "sha256": "83ae531bbd1e5134ba3a9bc46aee5a518e8e25f760fbcc8728bc1587b09f0dc0"
+  },
+  "fixture_sdk_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-02\\closure-before\\LOCKED.json",
+    "bytes": 569075,
+    "sha256": "dcc4b8c12748819b1527b7bf502113856bcf9e13f12073b5474b75c1dddff9b9"
+  },
+  "artifact_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-02\\ARTIFACTS_AFTER.json",
+    "bytes": 237077,
+    "sha256": "5717f2b3399acdce050310d522f264aee3aafc16dad3f77d4a179addc10bc6d0"
+  },
+  "final_recheck": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-delivery01\\FINAL_INPUT_RECHECK.json",
+    "bytes": 197,
+    "sha256": "66ca6028b987a94c4212fae7a7b38da76ad6d54295ac7ed7151087153246dedb"
+  },
+  "source_keys": 1206,
+  "full_build_artifact_keys": 1197,
+  "locked_replay_inputs": 1985,
+  "actual_focus_clients": 4,
+  "canonical_family_rechecks": 3,
+  "actual_private_positive_controls": 2,
+  "actual_unique_source_plants": 17,
+  "normal_exit_one_plants": 17,
+  "crash_or_timeout_credit": 0,
+  "gpu_guard_plants": 0,
+  "fixture_mutations": 0,
+  "native_credit_added": 0,
+  "full_game_claim": false,
+  "first_mapping_failure_preserved": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-01\\RESULT.json",
+    "bytes": 4720057,
+    "sha256": "bd315ad6306525d7f65ae9e8c27027e265e77a5370f3d61f835c382267d9579d"
+  },
+  "mapping_correction": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\PLANT11_MAPPING_CORRECTION03.json",
+    "bytes": 2143,
+    "sha256": "29e88ed069cf1b297fdcca0ff263255ad69ed68277c64ad5fe1d04aabb03717b"
+  },
+  "plant11_mutant_bytes_preserved": true,
+  "first_focus_scope_note": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-01\\SCOPE_NOTE01.json",
+    "bytes": 2316,
+    "sha256": "28275b8f73b5ce552c867611a8f28833c1eba6b1f298dea71723d88b0b87f6b6"
+  },
+  "buildless_schema_adaptation": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\BUILDLESS_DRIVER_ADAPTATION02.json",
+    "bytes": 1474,
+    "sha256": "e221ad1060f25a66197a4ed53dbce9e22311526bab95d0220859d3e004b75da4"
+  },
+  "known_first_focus_helper_invocations": 1,
+  "second_focus_builds": 0,
+  "second_focus_generators": 0,
+  "notes": [
+    "Actual positive controls have expected_assertion:null and exit0 even though generic raw status label is PASS_EXPECTED_ASSERTION.",
+    "Fresh final17 unique count excludes earlier prefix/mapping failure; no27-plant double credit.",
+    "Actual sourceSkin GPU/render guards remain unexecuted behind realWorld0507/pipeline admission.",
+    "Full-suite-services03 actual86targets/107cases is separate upstream build provenance; no extra full baseline executed here."
+  ]
+}

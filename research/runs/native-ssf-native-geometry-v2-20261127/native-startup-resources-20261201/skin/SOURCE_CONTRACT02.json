@@ -1,0 +1,160 @@
+{
+  "schema": "mkar.skin-ssf-connected-source-contract.v2",
+  "status": "SOURCE_PROVED_TYPED_RESOURCE_COMPONENTS_TESTED_CONSUMER_REVISION_UNBUILT",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\WORD_JOIN06.json",
+    "bytes": 240903,
+    "sha256": "7c5aea4e2f09f5155f972468758804162c0ff119f4c5207735264eb137574df3"
+  },
+  "supersedes": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\SOURCE_CONTRACT01.json",
+    "bytes": 7883,
+    "sha256": "896b977a8da0c701ac795ccddd4dc2fb6e4fab692a3710c13e21c55e828f9f04"
+  },
+  "corrections": [
+    "Source 1C9730 constructs the Atomic/Clump stores; 1C9670 destroys them. Early reversed labels are withdrawn.",
+    "1C9360 is an 8-byte identity thunk, not a sphere-copy body. Sphere-copy semantics belong1C9370. The failed preparation is preserved separately.",
+    "Source 22B460 creates a Clump; 22B7B0 creates an Atomic. Neither class is inferred from a plugin number.",
+    "Skin backend 21AFC0 and 21AFD0 return literal one, and 21AFE0 returns its first argument; the early hidden-pipeline-construction blocker was incorrect.",
+    "World0509 captured Clump state is proved source-null, not a proved code callback.",
+    "15FDB0 hierarchy selection has nested local-stop behavior; it is not global first-match.",
+    "A diagnostic NativeRetailWorld is distinct from the original World association. Bound Atomic submission does not establish actual production World or GPU ingress."
+  ],
+  "source_contract": {
+    "attach": {
+      "entry": "0021a630",
+      "end_exclusive": "0021a71c",
+      "words": 59,
+      "registrations": [
+        "Core0116",
+        "Atomic0116 lifecycle/read/always/rights",
+        "Geometry0116 lifecycle/read/size"
+      ],
+      "source_return": "literal one after seven registration calls; individual registration failures ignored",
+      "native_safety_difference": "coherent publication/rollback and named allocation failure"
+    },
+    "geometry": {
+      "source": [
+        "001ca7a0",
+        "0022bd90",
+        "0022aeb0",
+        "0021a060",
+        "00219dd0"
+      ],
+      "effects": "Typed base Geometry and Skin state birth, complete compact/generic Skin read, last-reference Skin teardown, preserved shallow copy semantics.",
+      "creator_reference": "1C9270 releases Geometry-list roots after Atomic reads; an Atomic-owned reference remains valid."
+    },
+    "atomic": {
+      "source": [
+        "001c9ac0",
+        "0022b7b0",
+        "001c9be0",
+        "001c9cb0",
+        "001ca300",
+        "001c91c0",
+        "001c9370",
+        "001c9360"
+      ],
+      "effects": "Real Geometry reference, Frame object link, Skin borrowed hierarchy, actual504 engine identity, actual509 default state, bounded one-morph/null-World sync and owner-held draw span."
+    },
+    "clump": {
+      "source": [
+        "001c9f00",
+        "001ca110",
+        "001ca140",
+        "001c9fc0"
+      ],
+      "effects": "Typed owned Atomic membership and Frame journal, exact insertion/removal identity, ordered resumable teardown, actual509 source-null capture."
+    },
+    "frame_sync": {
+      "source": [
+        "001a8e70",
+        "001a8cf0",
+        "001a8aa0",
+        "001a8be0"
+      ],
+      "order": "Matrix, current-node object callbacks, children, then successful flag clearing. Failed callbacks preserve dirty retry work.",
+      "limit": "No admitted producer writes private flag0x20. Matrix-only1A90B0 is not the whole object dispatcher."
+    },
+    "main_registration_order": [
+      {
+        "call_pc": "0012654c",
+        "target": "0021a630",
+        "test_pc": "00126554",
+        "failure": "163CB0 then return0"
+      },
+      {
+        "call_pc": "00126570",
+        "target": "003102f0",
+        "return": "ignored"
+      },
+      {
+        "call_pc": "00126578",
+        "target": "0021b640",
+        "test_pc": "00126580",
+        "failure": "163CB0 then return0"
+      },
+      {
+        "call_pc": "0012659c",
+        "target": "002dfd70",
+        "test_pc": "001265a4",
+        "failure": "163CB0 then return0"
+      }
+    ]
+  },
+  "implementation": {
+    "resource_revision": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\full-resource01\\adoption02\\MANIFEST02.json",
+      "bytes": 9222,
+      "sha256": "26289ad1452f7a9033fcb7960bbf3a44fb15763cd4129069b9764a46a8365aa7"
+    },
+    "pending_revision": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\full-resource01\\adoption03\\MANIFEST03.json",
+      "bytes": 3630,
+      "sha256": "0a67679170caa8530e7608dbf1624783a7c6f41911749c17df815bead62c29b1"
+    },
+    "consumer_revision": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\full-resource01\\adoption04\\MANIFEST04.json",
+      "bytes": 5817,
+      "sha256": "3633abf53b1e22c94de8a50e3db8d283568b3ab1086afc2726048f197db51522"
+    },
+    "coupled_resource_result": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\ssf-objects-units05\\RESULT.json",
+      "bytes": 5076,
+      "sha256": "97cd813af7015cef2c0b4fafefa30e25a7bfcc3d89764d53eaa5b81fac3a14b5"
+    },
+    "skin_pass_output": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\ssf-objects-units05\\test_native_retail_skin_plugins.stdout.log",
+      "bytes": 305,
+      "sha256": "b6f5a042aa397c2baa819966ab4f8906e24b2a6d33c53565de7b3be222fc7807"
+    },
+    "consumer_scope": "Live Frame LTM, actual Atomic draw borrow and owner-held Geometry vertices in the existing native renderer; consumer revision not executed by this controller."
+  },
+  "remaining_required": [
+    "Actual production World0507 default/pipeline owner1CD2C0 and BSP/World association are unbound.",
+    "Actual EngineOpen/Start, pipeline context0409 and remaining source resource services are not proved by these resource units.",
+    "Non-null World/ties, multiple morph targets/controllers/instancing cache construction and other plugin rights dispatch remain named requirements.",
+    "The source15F370 game hierarchy producer and its exact selected hierarchy must be bound separately; SSF Atomic birth correctly retains a null hierarchy.",
+    "Skinned rendering in the diagnostic renderer does not establish original VU shader, lighting, or whole-game equivalence."
+  ],
+  "claims": {
+    "original_execution": false,
+    "physical_ee_equivalence": false,
+    "engine_start": false,
+    "actual_source_gpu_ingress": false,
+    "whole_game_acceptance": false,
+    "credit_delta": 0
+  },
+  "current_boundary_pins": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_world_plugins_required.cpp",
+      "bytes": 996,
+      "sha256": "5c228fc19dd077ca37c058930502703ba09ae0507773ebd25c8b4f097c8d30eb"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_skin_resources.cpp",
+      "bytes": 32576,
+      "sha256": "3b4999498b9237d725b45cb724aca2364f3b55a2b644a4025948e714e1f27c41"
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "schema": "mkar.world0509.source-native-contract.v1",
+  "status": "SOURCE_JOINED_D_IMPLEMENTATION_UNBUILT",
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "word_join": {
+    "path": "source/WORD_JOIN03.json",
+    "sha256": "bf24f40f0e4aa23a4f8b8e962ff88ae76e11932d993b706cfdf818e20535f0ca",
+    "ghidra_bodies": 13,
+    "gnu_spans": 7,
+    "physical_words": 811,
+    "omitted_nops_closed": 6
+  },
+  "registration": {
+    "source": "1CF020 earlier sealed native-integration-review01/WORD_JOIN01.json",
+    "core": {
+      "id": "0509",
+      "source_extension_bytes": 12,
+      "constructor": "001CDD50",
+      "destructor": "001CDE40"
+    },
+    "object_profiles": {
+      "Camera": {
+        "id": "0509",
+        "bytes": 28,
+        "ctor": "001CDFD0",
+        "dtor": "001CE080",
+        "copy": "001CE030"
+      },
+      "Atomic": {
+        "id": "0509",
+        "bytes": 8,
+        "ctor": "001CE4C0",
+        "dtor": "001CE510"
+      },
+      "Clump": {
+        "id": "0509",
+        "bytes": 8,
+        "ctor": "001CE5F0",
+        "dtor": "001CE660"
+      },
+      "Light": {
+        "id": "0509",
+        "bytes": 8,
+        "route": "nonnullWorld source1CE670 remains required"
+      }
+    }
+  },
+  "constructor": {
+    "entry": "001CDD50",
+    "ABI": "a0 originalCore owner returned on success/NULL failure; a1 registeredoffset stored64E758. Native eliminates layoutoffset, keeps same actualCore ownership.",
+    "ordered_effects": [
+      "Save registeredoffset beforeallocation",
+      "1A0FD0(element24,block256,align4,preallocate1,static6A4DF0,tag40507); storepoolA",
+      "IfA NULL returnNULL",
+      "1A0FD0(element24,block32,align4,preallocate1,static6A4DC0,tag40507); storepoolB",
+      "IfB NULL destroyA,clearA,returnNULL",
+      "SH69F298=1",
+      "SWengineextension+8=0",
+      "ADDIU/SW64E75C incrementwrap32",
+      "Return originalCore"
+    ],
+    "not_written": [
+      "global currentWorld69F294",
+      "actual source Camera/Atomic/Clump/Light objects"
+    ],
+    "native": "Two actual NativePermanent-backed typedArena owners, not fakecount or source24B blob. Dynamic hoststorage has no256/32 quota. NativeContext token only revokes real engine lifetime; it is not a sourcepointer or packedref."
+  },
+  "destructor": {
+    "entry": "001CDE40",
+    "ABI": "a0 Core returned",
+    "order": [
+      "IfpoolB nonNULL destroy,clearB",
+      "IfpoolA nonNULL destroy,clearA",
+      "ADDIU/SW64E75C decrementwrap32"
+    ],
+    "not_written": [
+      "global serial69F298",
+      "global currentWorld69F294"
+    ],
+    "native": "Revoke all opaque enginebirth contexts before actual arenas release; metadata/cache owner persists across close/reopen. Idempotent native teardown guards sourceDtor only called for actual constructedengine."
+  },
+  "pool_identity": {
+    "A": {
+      "consumer": "001CE1F0",
+      "original_role": "Atomic/WorldLeaf sector overlap tie; sphere min/maxBSP traversal then allocate24Brecord; record+8=actualAtomic,+14=actualLeaf, two intrusive link nodes+0 and+C",
+      "native": "Typed weakAtomic/weakWorldLeaf record arena; actual WorldLeaf producer and BSP population unbound. No sector can be minted from an ID."
+    },
+    "B": {
+      "consumer": "001CE670",
+      "original_role": "Light/WorldLeaf sector overlap tie; radius bounds then allocate24Brecord; record+8=actualLight,+14=actualLeaf, two intrusive link nodes+0 and+C",
+      "native": "Typed weakSourceLight/weakWorldLeaf record arena; real Light/WorldLeaf constructors andBSP population remain required."
+    }
+  },
+  "globals": {
+    "registeredoffset": {
+      "address": "0064E758",
+      "width": 4,
+      "birth": "BSS0; Source ctorwritesregistration offset, native layoutoffset removed"
+    },
+    "livecount": {
+      "address": "0064E75C",
+      "width": 4,
+      "birth": "BSS0",
+      "native": "single source_live_count in actualservice, Coredelegatesinstead ofmirroring"
+    },
+    "currentWorld": {
+      "address": "0069F294",
+      "width": 4,
+      "birth": "BSSNULL",
+      "native": "single weakactual NativeRetailRenderWorld cache + assignedbit to distinguish stale from NULL; source ctor/dtor do notclear"
+    },
+    "serial": {
+      "address": "0069F298",
+      "width": 2,
+      "birth": "BSS0 beforeengine",
+      "producer": "Source successfulconstructorSH1; Camera begin LHU+ADDIU1+SHwrap16",
+      "consumer": "Atomicctor LHU-1+SH means stale serial is(u16)(currentserial-1), not a constant manufactured0"
+    }
+  },
+  "clump_context": {
+    "source": "1CDD50 writeszero to extension+8 onlyaftertwoallocsuccess.1CE5F0 readsit intoClump509+4 in JRdelay;1CF4E0 readsagain afteractual Worldattach",
+    "known": "Proven copiedNULL state at actualconstructor-borncontext. NOT proven CODEcallback.",
+    "refusal": "Nonnullproducer/consumer semantics are unknown; no callback type/address/token interpretation or defaultfunction is installed.",
+    "native": "RetailWorldClumpCapturedContext::source_null onlyborninside actualengineSource; optionalobservation absent beforeengine."
+  },
+  "camera": {
+    "ctor": "001CDFD0 preservesactual saved+18 begin,+1C end,+10 Frame-object-sync; writesnew wrappers; initializessector cachepointer/capacity/count,WorldNULL",
+    "source_base_identities": {
+      "sync": "001A6040",
+      "begin": "001A6100",
+      "end": "001A60B0"
+    },
+    "correction": "Prior explanatorymessage1A64A0 as Camera savedsync was incorrect; actual1A65A0SW+10 is1A6040. Rootnotifiedbeforeadoption.",
+    "begin_wrapper": {
+      "entry": "001CDEE0",
+      "order": [
+        "LHU serial",
+        "storecamera509.World into globalcurrentWorld",
+        "incrementSHserial",
+        "tailcall savedbegin"
+      ],
+      "delay": "JR saved callback delayNOP; only16bitserial result retained"
+    },
+    "end_wrapper": {
+      "entry": "001CDF20",
+      "order": [
+        "clear globalcurrentWorld beforecallback",
+        "tailcall savedend"
+      ]
+    },
+    "sync_wrapper": {
+      "entry": "001CDF40",
+      "order": [
+        "callactualsavedbase sync first",
+        "NULL base result=>NULL",
+        "cameraWorldNULL=>returnactualCamera",
+        "nonnullWorld=>1CEA70(World,Camera),callback69F330(0,0,World+0C==1),returnCamera"
+      ]
+    },
+    "unbound_base_effects": {
+      "sync": "1A6040 invokes projection-dependent matrix/frustum helpers plus1A46B0 box; existing diagnostic hostFP synchronize is not this source admission.",
+      "begin": "1A6100 storeglobalcurrentCamera69F290;1A8E70;device69F2DC(0,Camera,0); onsuccess1C4B00. Existing directGPU begin is not wholeSourcecallback.",
+      "end": "1A60B0 device69F300(0,Camera,0); clearcurrentCamera69F290 onlyonsuccess."
+    },
+    "reuse": "Same actualNativeRetailCameraWorldLink on realCamera record. Source0509 cannot create a copied standaloneWorld link. Camera birth/hook dispatch remains required until inheritedbaseeffects are bound; zero-Camera authenticatedSSFprofile doesnot invoke them."
+  },
+  "atomic_and_clump_ingress": {
+    "owner": "Skin agent actual NativeRetailSsfAtomic/NativeRetailSsfClump",
+    "API": "PRIVATE birth_context(f) returns optional<NativeRetailWorldObjectBirthContext>; onlyprivatefriends actualAtomic/Clump canrequest. Context has no default/publicproducer.",
+    "facts": [
+      "u16atomic_stale_serial snapshot derivedfromactualserial",
+      "neutral capturedNULLClumpcontext",
+      "weakactualCore/service/engineepoch validatescurrentSession/thread/owner/lifetime beforeuse"
+    ],
+    "required": "ActualSourceCore0509 constructor must havecompleted; metadata-only/nativeabsence is not acceptedasNULL. Revalidate afterfallibleSSA allocation beforepublication."
+  },
+  "native_limits": [
+    "NonnullWorld/BSP, actualLight/Leaf producers, multimorph and liveCamera basebody remain required; no wholeWorld/Game claim.",
+    "Sourceclassforwarddeclarations do not construct fakeobjects. The arena has zero live ties under provenNULLWorld path; poolresource exists and canfail physically.",
+    "NativeAPI failure is named and transactional; originalsourceignored pointerallocationcases/partialwrites are not general native admission.",
+    "Original sourceoffsets/links/pools/globaladdresses appearonlyinprivateproof, notnative runtime layouts."
+  ],
+  "verification": {
+    "canonical_edits": 0,
+    "builds": 0,
+    "original_runs": 0,
+    "claims": "Source/control/ownership proposal only; native test/behavioural equivalence pendingRootadoption."
+  }
+}

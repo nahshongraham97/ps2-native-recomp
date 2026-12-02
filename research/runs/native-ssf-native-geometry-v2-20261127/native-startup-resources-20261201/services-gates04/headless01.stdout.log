@@ -1,0 +1,21 @@
+START_BUILD headless C:\Users\nahsh\mk port\Armageddon-backup\dependencies\cmake\cmake-4.4.5-windows-x86_64\bin\cmake.exe --build D:\Codex\work\mkar-pivot-20261201\build --target test_native_headless_entry_run -j2
+START_CHECK headless deadline 90 seconds D:\Codex\work\mkar-pivot-20261201\build\test_native_headless_entry_run.exe
+=== Headless Offscreen Full-Entry Run (Zero Visible Windows, Zero Audio Endpoints) ===
+TASK_BOARD.md row 10 compliance: offscreen SDL_WINDOW_HIDDEN context only.
+
+[headless-setup] Frame limit bounded by MKA_HEADLESS_MAX_FRAMES = 60
+[headless-setup] Content volume root: D:\Codex\work\check-temp\mka_headless_retail_fixture
+[headless-run] Calling run_native_retail...
+
+=== Headless Run Execution Telemetry ===
+  run_native_retail returned: no value (inspect exact StartupFailure below)
+  StartupFailure kind: 8, operation: 126420: native Specular plugin 2DFD70 and later engine effects are unbound
+  Total placeholder invocations recorded: 1
+
+--- Ordered Sequence of Placeholders Hit ---
+  [1] First hit at frame 0: #0 continue_first_scene_at_2dfd70
+
+--- Distinct Placeholders Encountered (1 of 25 registered) ---
+  Placeholder #0: called 1 time(s)
+[headless-gate] PASS_REQUIRED_2DFD70_STOP: exact source boundary; registration/flag/count plus five pending definitions, World/Skin/1B7/HAnim registration; engine construction and later reset not reached; zero game/movie frames; 1 distinct placeholders/1 calls (observed, not whole-game acceptance).
+PASS headless exit 0 seconds 2.61

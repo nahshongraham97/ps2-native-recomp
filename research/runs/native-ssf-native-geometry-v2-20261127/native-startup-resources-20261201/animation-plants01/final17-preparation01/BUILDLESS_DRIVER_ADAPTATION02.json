@@ -1,0 +1,28 @@
+{
+  "status": "NEW_SCHEMA_ONLY_DRIVER_ADAPTATION_BEFORE_PRIVATE_EXECUTION",
+  "prior_driver": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\verify_native_animation_services17.py",
+    "bytes": 21294,
+    "sha256": "16240c27ec3442d7cdfd61a58190cd24164622204662b1728be4ed7604819b0b"
+  },
+  "driver": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\verify_native_animation_services17_buildless.py",
+    "bytes": 21544,
+    "sha256": "795af85d2a7f08440b1001feccc5df162796c79d151b8da32c1aecb951eadc71"
+  },
+  "prior_sealer": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\seal_plan17.py",
+    "bytes": 4355,
+    "sha256": "84eb4c43ef95edb2aa61f095ee852ba6bfc968e804e551fe863cfe1a45d354d0"
+  },
+  "sealer": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\seal_plan17_buildless.py",
+    "bytes": 4788,
+    "sha256": "1ccdab914545e0ebc568f8816af8bd3ff08a14c06ed6d7af7798fad5707bdef5"
+  },
+  "reason": "RootGO02 explicitly skips Ninja/build, requiring actual immutable source/artifact/SDK before-after and four rebuilt-binary executions; build provenance is actual full-suite-services03 PASS, not fictitious new build.",
+  "native_assertions_changed": 0,
+  "plant_edits_changed": 0,
+  "private_controls_changed": 0,
+  "executions": 0
+}

@@ -49,32 +49,6 @@ struct Fixture {
 };
 }
 
-namespace mka::retail::renderer_required {
-// Other core plugins remain stubbed in this isolated matrix test.
-bool construct_core_plugin_0403(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_0403(NativeRetailRendererCore&)noexcept{std::abort();}
-bool construct_core_plugin_0404(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_0404(NativeRetailRendererCore&)noexcept{std::abort();}
-bool construct_core_plugin_0405(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_0405(NativeRetailRendererCore&)noexcept{std::abort();}
-bool construct_core_plugin_0406(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_0406(NativeRetailRendererCore&)noexcept{std::abort();}
-bool construct_core_plugin_0407(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_0407(NativeRetailRendererCore&)noexcept{std::abort();}
-bool construct_core_plugin_0408(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_0408(NativeRetailRendererCore&)noexcept{std::abort();}
-bool construct_core_plugin_0409(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_0409(NativeRetailRendererCore&)noexcept{std::abort();}
-bool construct_core_plugin_0412(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_0412(NativeRetailRendererCore&)noexcept{std::abort();}
-bool construct_core_plugin_040a(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_040a(NativeRetailRendererCore&)noexcept{std::abort();}
-bool construct_core_plugin_040b(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void destroy_core_plugin_040b(NativeRetailRendererCore&)noexcept{std::abort();}
-std::optional<bool> register_object_extensions_1b72b0(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();}
-void discard_object_extensions_after_core_init(NativeRetailRendererCore&)noexcept{std::abort();}
-}
-
 static_assert(!std::is_default_constructible_v<NativeRetailRendererMatrixDomain>);
 static_assert(!std::is_copy_constructible_v<NativeRetailRendererMatrixDomain>);
 static_assert(!std::is_move_constructible_v<NativeRetailRendererMatrixDomain>);

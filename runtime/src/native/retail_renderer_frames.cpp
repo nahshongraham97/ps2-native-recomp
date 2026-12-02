@@ -1,5 +1,6 @@
 #include "mka/retail_renderer_frames.hpp"
 #include "mka/retail_game_session.hpp"
+#include "mka/retail_hanim.hpp"
 #include <algorithm>
 #include <bit>
 #include <cmath>
@@ -64,6 +65,10 @@ struct NativeRetailRendererFrameRecord {
  NativeRetailRendererFrameObjectLink* objects_last{};
  std::weak_ptr<NativeRetailRendererFrameRecord> self;
  std::weak_ptr<NativeRetailRendererFrames> owner;
+ std::weak_ptr<NativeRetailHAnimFrames> hanim_owner;
+ bool hanim_constructed{};
+ std::uint32_t hanim_id{0xffffffffu};
+ std::shared_ptr<NativeRetailHAnimHierarchy> hanim_hierarchy;
 };
 NativeRetailRendererFrameObjectLink::~NativeRetailRendererFrameObjectLink(){
  if(auto owner=owner_.lock())owner->release_object_link(*this);
@@ -120,6 +125,8 @@ std::optional<NativeRetailRendererFrameHandle> NativeRetailRendererFrames::creat
    records_.reserve(records_.empty()?1:records_.size()<=maximum/2?records_.size()*2:maximum);
   } // Complete geometrically growing host ownership before publication.
   if(!active_.load(std::memory_order_acquire)){fail(f,RetailRendererFrameError::retired,"0403 retired during native allocation");return {};}
+  node->hanim_constructed=hanim_registered_;
+  node->hanim_owner=hanim_; // Actual21B1D0 default fields are already initialized.
   records_.push_back(node);
   return handle(node.get());
  }catch(const std::bad_alloc&){fail(f,RetailRendererFrameError::allocation,"0403 native frame ownership growth");}
@@ -289,20 +296,41 @@ bool NativeRetailRendererFrames::set_root_modelling_batch(
 bool NativeRetailRendererFrames::synchronize_dirty(RetailRendererFrameFailure& f)noexcept{
  const auto lease=admit(f);if(!lease)return false;
  Busy guard(busy_);
- auto sync_node=[](auto& self,NativeRetailRendererFrameRecord* node,bool parent_dirty)noexcept->void{
-  const bool dirty=parent_dirty||((node->flags&0x0fu)!=0);
-  if(dirty){
-   node->world=node->parent?multiply_row_affine(node->modelling,node->parent->world):node->modelling;
-   node->flags=static_cast<std::uint8_t>(node->flags&0xf0u);
+ //1A8E70/1A8CF0: parent matrix first, this node's object list in
+ // head order next, then child subtrees. Object-only dirty roots retain the
+ // matrices already produced by the separate source matrix synchronization.
+ auto sync_node=[&](auto& self,NativeRetailRendererFrameRecord* node,bool parent_matrix_dirty)noexcept->bool{
+  const auto node_keep=node->self.lock();
+  if(!node_keep||!node_keep->alive||!active_.load(std::memory_order_acquire))return fail(f,RetailRendererFrameError::retired,"Frame synchronization owner retired");
+  const auto before=node->flags;
+  const bool matrix_dirty=parent_matrix_dirty||((before&4u)!=0);
+  if(matrix_dirty)node->world=node->parent?multiply_row_affine(node->modelling,node->parent->world):node->modelling;
+  for(auto* object=node->objects_first;object;object=object->next_){
+   const auto object_keep=object->self_.lock();
+   if(!object_keep){mark_record(node);return fail(f,RetailRendererFrameError::invalid_handle,"Frame object membership lost its actual owner");}
+   if(object->synchronizer_assigned_){
+    const auto keep=object->synchronizer_.lock();
+    const bool completed=keep&&keep->synchronize_frame_object(f);
+    // Retain actual records across the typed callback, then readmit before
+    // touching intrusive next/child pointers. Core retirement can drain them.
+    if(!active_.load(std::memory_order_acquire)||!node_keep->alive)return fail(f,RetailRendererFrameError::retired,"Frame owner retired during object synchronization");
+    if(!completed||object->node_!=node){
+     if(!keep)fail(f,RetailRendererFrameError::invalid_handle,"native frame-object synchronization owner retired");
+     else if(completed)fail(f,RetailRendererFrameError::invalid_handle,"Frame object membership changed during synchronization");
+     mark_record(node);return false;
+    }
+   }
   }
-  for(auto* child=node->first_child;child;child=child->next_sibling){
-   self(self,child,dirty);
-  }
+  node->flags=static_cast<std::uint8_t>(node->flags&0xf3u);
+  for(auto* child=node->first_child;child;child=child->next_sibling)if(!self(self,child,matrix_dirty))return false;
+  return true;
  };
  while(dirty_first_){
   auto* root=dirty_first_;
+  const auto root_keep=root->self.lock();
+  if(!root_keep||!root_keep->alive)return fail(f,RetailRendererFrameError::retired,"dirty Frame root retired before synchronization");
   unlink_dirty(root);
-  sync_node(sync_node,root,false);
+  if(!sync_node(sync_node,root,false))return false;
   root->flags=static_cast<std::uint8_t>(root->flags&0xf0u);
  }
  return true;
@@ -341,6 +369,8 @@ bool NativeRetailRendererFrames::detach(const NativeRetailRendererFrameHandle& f
  detach_record(node.get());return true;
 }
 void NativeRetailRendererFrames::release_record(NativeRetailRendererFrameRecord* node)noexcept{
+ if(auto owner=node->hanim_owner.lock())owner->frame_destroyed(handle(node),node->hanim_id,node->hanim_hierarchy);
+ node->hanim_hierarchy.reset();node->hanim_owner.reset();
  unlink_dirty(node);node->alive=false;
  const auto found=std::find_if(records_.begin(),records_.end(),[node](const auto& owned){return owned.get()==node;});
  records_.erase(found);
@@ -384,9 +414,41 @@ void NativeRetailRendererFrames::retire()noexcept{
   while(node->objects_first){
    auto* object=node->objects_first;release_object_link(*object);object->owner_.reset();
   }
+  if(auto owner=node->hanim_owner.lock())owner->frame_destroyed(handle(node.get()),node->hanim_id,node->hanim_hierarchy);
+  node->hanim_hierarchy.reset();node->hanim_owner.reset();
   node->alive=false;
  }
  records_.clear();
+}
+bool NativeRetailRendererFrames::configure_hanim_registration(RetailRendererFrameFailure& f)noexcept{
+ const auto lease=admit(f);if(!lease)return false;
+ if(hanim_registered_||!hanim_.expired()||!records_.empty())
+  return fail(f,RetailRendererFrameError::reentrant,"011E Frame registration must precede actual Frame birth");
+ hanim_registered_=true;return true;
+}
+void NativeRetailRendererFrames::bind_hanim_owner(const std::shared_ptr<NativeRetailHAnimFrames>& owner)noexcept{
+ for(auto& n:records_)if(n->hanim_constructed)n->hanim_owner=owner;
+}
+std::optional<NativeRetailRendererFrames::HAnimState> NativeRetailRendererFrames::hanim_state(
+ NativeRetailRendererFrameHandle h,const NativeRetailHAnimFrames* owner,RetailRendererFrameFailure& f)const noexcept{
+ const auto n=record(h,f);if(!n)return {};
+ if(!n->hanim_constructed||n->hanim_owner.lock().get()!=owner){fail(f,RetailRendererFrameError::foreign_owner,"011E Frame was not constructed by this actual HAnim owner");return {};}
+ return HAnimState{n->hanim_id,n->hanim_hierarchy};
+}
+bool NativeRetailRendererFrames::write_hanim_state(NativeRetailRendererFrameHandle h,
+ const NativeRetailHAnimFrames* owner,HAnimState value,RetailRendererFrameFailure& f)noexcept{
+ const auto n=record(h,f);if(!n)return false;
+ if(!n->hanim_constructed||n->hanim_owner.lock().get()!=owner)return fail(f,RetailRendererFrameError::foreign_owner,"011E actual HAnim Frame extension required");
+ n->hanim_id=value.id;n->hanim_hierarchy=std::move(value.hierarchy);return true;
+}
+NativeRetailRendererFrameHandle NativeRetailRendererFrames::hanim_child(NativeRetailRendererFrameHandle h,RetailRendererFrameFailure& f)const noexcept{
+ const auto n=record(h,f);return n?handle(n->first_child):NativeRetailRendererFrameHandle{};
+}
+NativeRetailRendererFrameHandle NativeRetailRendererFrames::hanim_sibling(NativeRetailRendererFrameHandle h,RetailRendererFrameFailure& f)const noexcept{
+ const auto n=record(h,f);return n?handle(n->next_sibling):NativeRetailRendererFrameHandle{};
+}
+NativeRetailRendererFrameHandle NativeRetailRendererFrames::hanim_parent(NativeRetailRendererFrameHandle h,RetailRendererFrameFailure& f)const noexcept{
+ const auto n=record(h,f);return n?handle(n->parent):NativeRetailRendererFrameHandle{};
 }
 std::shared_ptr<NativeRetailRendererFrames> NativeRetailRendererCore::frames(RetailRendererCoreFailure& f)const noexcept{
  if(!access(f))return {};
@@ -407,6 +469,7 @@ bool construct_core_plugin_0403(NativeRetailRendererCore& core,RetailRendererCor
    RetailRendererCoreError::native_exception:RetailRendererCoreError::allocator;
   f.operation=detail.operation;f.allocator=detail.allocator;return false;
  }
+ if(core.hanim_registered_&&!resource->configure_hanim_registration(detail)){f.kind=RetailRendererCoreError::construction;f.operation=detail.operation;return false;}
  core.frames_=std::move(resource);core.module_0403_count_.fetch_add(1,std::memory_order_relaxed);return true;
 }
 void destroy_core_plugin_0403(NativeRetailRendererCore& core)noexcept{

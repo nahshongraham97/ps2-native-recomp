@@ -1,0 +1,140 @@
+{
+  "schema": "mkar.phaseb.receipt-refresh04-result.v1",
+  "status": "PASS_FRESH_RECEIPTS_D_ONLY_PREVIEW",
+  "commands": [
+    {
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\refresh_legacy04.py",
+        "--freeze-receipt",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\RESULT.json",
+        "--source-manifest",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\SOURCE_AFTER.json"
+      ],
+      "exit_code": 0,
+      "seconds": 13.329329100000905,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\execution04\\00.stdout.log",
+        "bytes": 311,
+        "sha256": "728191c23240e650e1d7a030855a56cc3b79b6724adb67799db416fa8e2a1a4e"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\execution04\\00.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\refresh_strict04_v2.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6717403999937233,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\execution04\\01.stdout.log",
+        "bytes": 25,
+        "sha256": "b56baf10c4301147e886dcdf9c1f4c82db7c23300c46d5546544b492600ba025"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\execution04\\01.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\preview_inventory04.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21129219999420457,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\execution04\\02.stdout.log",
+        "bytes": 2155,
+        "sha256": "35f07b02de0366843ca84c276d37f5283f61cffa77288a36482fb096ae04e2aa"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\execution04\\02.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "freeze": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\RESULT.json",
+    "bytes": 161279,
+    "sha256": "a5ad0d9d49c2994b87776422e5b5b599e42bb342ff2d11ac38dcfdd67ef391f1"
+  },
+  "source_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\SOURCE_AFTER.json",
+    "bytes": 136798,
+    "sha256": "eee1ba75300dc3670766970631273bcb6a6162f1c3aa896368a2ad41622384c8"
+  },
+  "preview": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\PREVIEW04.json",
+    "bytes": 2155,
+    "sha256": "35f07b02de0366843ca84c276d37f5283f61cffa77288a36482fb096ae04e2aa"
+  },
+  "legacy": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof04\\VERIFICATION.json",
+    "bytes": 142838,
+    "sha256": "ae4ceb22906b4b517ad1db3bb7f6c7396ec6421338753b2356133ff81737f2f4"
+  },
+  "strict_proof": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof04\\V2_STAGE_B_PROOF.json",
+    "bytes": 78837,
+    "sha256": "5fc93586b84b96b079166ce09e6e983223171ba48eea480b45086b992f51a3ea"
+  },
+  "strict_receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof04\\V2_STAGE_B_RECEIPT.json",
+    "bytes": 70559,
+    "sha256": "946fa698db7d59ea4200a6be56d5b44fc816a9f84bedd24dd49ad5a71dff155e"
+  },
+  "verification": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\verification04\\VERIFICATION.json",
+    "bytes": 142838,
+    "sha256": "ae4ceb22906b4b517ad1db3bb7f6c7396ec6421338753b2356133ff81737f2f4"
+  },
+  "candidate": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh04\\inventory.candidate.json",
+    "bytes": 885889,
+    "sha256": "9e2bc2e3de26ebae8e12c3098419b9a47116e335c9691eb534811381fb9d2d60"
+  },
+  "computed": {
+    "legacy": 2,
+    "strict": 613,
+    "combined": 615
+  },
+  "inventories_before": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\aot_coverage_inventory.json",
+      "bytes": 848016,
+      "sha256": "2033ff81a7d520241721420486f5ddd3ea7a61b0efbd4339b79b1a878476347c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\aot_coverage_inventory.json",
+      "bytes": 848016,
+      "sha256": "2033ff81a7d520241721420486f5ddd3ea7a61b0efbd4339b79b1a878476347c"
+    }
+  ],
+  "inventories_after": [
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\aot_coverage_inventory.json",
+      "bytes": 848016,
+      "sha256": "2033ff81a7d520241721420486f5ddd3ea7a61b0efbd4339b79b1a878476347c"
+    },
+    {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\aot_coverage_inventory.json",
+      "bytes": 848016,
+      "sha256": "2033ff81a7d520241721420486f5ddd3ea7a61b0efbd4339b79b1a878476347c"
+    }
+  ],
+  "canonical_writes": 0,
+  "build_commands": 0,
+  "full_AOT_regenerations": 0,
+  "new_credit": 0
+}

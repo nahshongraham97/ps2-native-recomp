@@ -1,4 +1,6 @@
 #include "mka/retail_renderer_cameras.hpp"
+#include "mka/retail_ssf_objects.hpp"
+#include <span>
 #include "mka/retail_camera_world.hpp"
 #include "mka/retail_renderer_world.hpp"
 #include "mka/retail_scene_resources.hpp"
@@ -2352,7 +2354,26 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
  };
  std::vector<AlphaEntry> alpha_queue;
 
- auto submit_object=[&](const RetailWorldSceneObject& obj,const RetailRendererAffine& m)->bool{
+ auto submit_object=[&](const RetailWorldSceneObject& obj,const RetailRendererAffine& imported_matrix)->bool{
+  auto m=imported_matrix;auto draw_frame=obj.frame;
+  std::span<const RetailWorldTriangleVertex> triangles(obj.triangles);
+  std::optional<NativeRetailSsfAtomic::Draw> source_draw;
+  if(obj.source_atomic){
+   if(!obj.bone_frames.empty()||!obj.bone_matrices.empty()||!obj.inv_bind_matrices.empty()){
+    failure.operation="source Atomic cannot consume diagnostic bone Frames/matrices or inverse-bind palette";return false;
+   }
+   const auto owner=obj.source_atomic->lock();RetailSsfObjectFailure source_failure;
+   auto borrowed=owner?owner->begin_draw(obj.source_material_group,source_failure):std::nullopt;
+   if(!borrowed){failure.operation=owner?source_failure.operation:"source Atomic lifetime expired before native draw";return false;}
+   if(borrowed->requires_skin_pose()){
+    failure.operation="source Atomic Skin rendering requires actual produced HAnim palette consumer";return false;
+   }
+   source_draw.emplace(std::move(*borrowed));draw_frame=source_draw->frame();triangles=source_draw->vertices();
+   const auto current=frames.observe(draw_frame,failure.frame);if(!current){failure.operation=failure.frame.operation;return false;}
+   m=current->world.affine;
+  }
+  const auto validate_source_draw=[&](){if(!source_draw)return true;RetailSsfObjectFailure f;
+   if(source_draw->validate(f))return true;failure.operation=f.operation;return false;};
   if(!scene_submission->validate(wf)){failure.operation=wf.operation;return false;}
   if(obj.armory_lit){
    const auto& draw=*obj.armory_lit;
@@ -2389,7 +2410,7 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
    if(obj.diagnostic_unlit_raw_rgba8||!obj.bone_frames.empty()||!obj.bone_matrices.empty()||!obj.inv_bind_matrices.empty()){
     failure.operation="Armory lit policy requires unskinned geometry and its separate draw binding";return false;
    }
-   const auto observed_frame=frames.observe(obj.frame,failure.frame);
+   const auto observed_frame=frames.observe(draw_frame,failure.frame);
    if(!observed_frame){failure.operation=failure.frame.operation;return false;}
    RetailRendererMatrixValue inverse;RetailRendererMatrixFailure matrix_failure;
    if(!renderer_required::invert_nonidentity_matrix_1a07a0(inverse,observed_frame->world,matrix_failure)){
@@ -2444,8 +2465,8 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
      environment.directional_color=light.color;environment.directional_at=light.direction;
     }else if(light.type!=RetailWorldLightType::ambient){failure.operation="Armory lit point or unknown light type refused";return false;}
    }
-   std::vector<std::array<std::uint8_t,4>> vertex_colors;vertex_colors.reserve(obj.triangles.size());
-   for(const auto& vertex:obj.triangles){
+   std::vector<std::array<std::uint8_t,4>> vertex_colors;vertex_colors.reserve(triangles.size());
+   for(const auto& vertex:triangles){
     if(!vertex.quantized_normal||!vertex.stored_color){failure.operation="Armory lit source signed-byte normal and RGBA8 color required";return false;}
     for(float weight:vertex.bone_weights)if(weight!=0){failure.operation="Armory lit skinned vertex weights refused";return false;}
     RetailArmoryLightingFailure lighting_failure;
@@ -2483,9 +2504,10 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
     m.at.x,m.at.y,m.at.z,0.0f,m.translation.x,m.translation.y,m.translation.z,1.0f
    };
    glLoadMatrixf(cam_obs->view_matrix.elements.data());glMultMatrixf(model_col_major.data());
+   if(!validate_source_draw())return false;
    glBegin(GL_TRIANGLES);
-   for(std::size_t i=0;i<obj.triangles.size();++i){
-    const auto& vertex=obj.triangles[i];const auto& color=vertex_colors[i];
+   for(std::size_t i=0;i<triangles.size();++i){
+    const auto& vertex=triangles[i];const auto& color=vertex_colors[i];
     glTexCoord2f(vertex.u,vertex.v);
     // Both RGB and alpha carry source bytes/255 into the compatibility attribute.
     // The fragment shader alone applies GS MODULATE and the alpha128 curve.
@@ -2494,7 +2516,7 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
    }
    glEnd();
    if(glGetError()!=GL_NO_ERROR){failure.operation="Armory lit native triangle submission failed";return false;}
-   display->record_gl_draw();stats.submitted_triangles+=obj.triangles.size()/3;
+   display->record_gl_draw();stats.submitted_triangles+=triangles.size()/3;
    return light_scope.finish();
   }
 
@@ -2526,8 +2548,9 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
   };
   glLoadMatrixf(cam_obs->view_matrix.elements.data());
   glMultMatrixf(model_col_major.data());
+  if(!validate_source_draw())return false;
   glBegin(GL_TRIANGLES);
-  for(const auto& v:obj.triangles){
+  for(const auto& v:triangles){
    RetailRendererPoint3 pos=v.position;
    RetailRendererPoint3 nrm=v.normal;
    const float wsum=v.bone_weights[0]+v.bone_weights[1]+v.bone_weights[2]+v.bone_weights[3];
@@ -2557,7 +2580,7 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
 #endif
   if(glGetError()!=GL_NO_ERROR){failure.operation="native scene triangle submission failed";return false;}
   display->record_gl_draw();
-  stats.submitted_triangles+=obj.triangles.size()/3;
+  stats.submitted_triangles+=triangles.size()/3;
   return true;
  };
 
@@ -2566,7 +2589,13 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
   const auto& obj=objs[oi];
   if(!obj.visible)continue;
   ++stats.total_objects;
-  const auto f_obs=frames.observe(obj.frame,failure.frame);
+  auto current_frame=obj.frame;auto local_center=obj.local_center;auto local_radius=obj.bounding_radius;
+  if(obj.source_atomic){
+   const auto owner=obj.source_atomic->lock();RetailSsfObjectFailure source_failure;const auto source=owner?owner->observe(source_failure):std::nullopt;
+   if(!source||source->local_bounds_dirty){failure.operation=source?"actual Atomic bounds need Frame synchronization":owner?source_failure.operation:"source Atomic lifetime expired before culling";restore_gl_state();cleanup_end();return {};}
+   current_frame=source->frame;local_center=source->local_center;local_radius=source->local_radius;
+  }
+  const auto f_obs=frames.observe(current_frame,failure.frame);
   if(!f_obs){
    failure.operation=failure.frame.operation;
    restore_gl_state();
@@ -2574,12 +2603,12 @@ std::optional<RetailWorldRenderStats> render_world_scene_frame(
    return {};
   }
   const auto& m=f_obs->world.affine;
-  const auto world_center=xform_pt(m,obj.local_center);
+  const auto world_center=xform_pt(m,local_center);
   const auto len3=[](const RetailRendererPoint3& v)noexcept{
    return std::sqrt(v.x*v.x+v.y*v.y+v.z*v.z);
   };
   const float max_scale=std::max({len3(m.right),len3(m.up),len3(m.at)});
-  const float world_radius=obj.bounding_radius*max_scale;
+  const float world_radius=local_radius*max_scale;
   if(!sphere_in_frustum(cam_obs->frustum_planes,world_center,world_radius)){
    ++stats.culled_objects;
    continue;

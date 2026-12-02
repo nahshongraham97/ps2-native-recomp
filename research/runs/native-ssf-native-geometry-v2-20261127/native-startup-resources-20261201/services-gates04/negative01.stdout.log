@@ -1,0 +1,4 @@
+START_CHECK negative deadline 90 seconds C:\Users\nahsh\mk port\Armageddon-backup\dependencies\cmake\cmake-4.4.5-windows-x86_64\bin\cmake.exe --build D:\Codex\work\mkar-pivot-20261201\build --target test_native_startup_missing_bindings -j2
+[0/2] Re-checking globbed directories...
+[1/7] AOT compile source-verified retail scalar functions to typed native C++
+PASS negative exit 0 seconds 0.21

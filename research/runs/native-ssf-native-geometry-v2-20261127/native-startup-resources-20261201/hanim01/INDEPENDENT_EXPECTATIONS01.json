@@ -1,0 +1,183 @@
+{
+  "schema": "mkar.hanim.independent-source-vectors.v1",
+  "authority": "Original-word HANIM_SOURCE_CORRECTION02 plus explicit constructed inputs; expectations manually derived from instructions, not produced by candidate/nativeexecution.",
+  "cases": [
+    {
+      "name": "ctor_default",
+      "expected": {
+        "nodeID": "FFFFFFFF",
+        "hierarchy": null,
+        "stream_size": 0
+      }
+    },
+    {
+      "name": "positive_stream",
+      "input_words": [
+        "00000100",
+        "00001234",
+        "00000002",
+        "00000000",
+        "00000024",
+        "00000065",
+        "00000009",
+        "00000002",
+        "000000CA",
+        "00000004",
+        "00000001"
+      ],
+      "expected": {
+        "bytes_consumed": 44,
+        "nodeID": 4660,
+        "nodeIDs": [
+          101,
+          202
+        ],
+        "indices": [
+          9,
+          4
+        ],
+        "flags": [
+          2,
+          1
+        ],
+        "nodeFrames": [
+          null,
+          null
+        ],
+        "palette_slots": 2,
+        "palette_values": "unproduced",
+        "owner": "same actualFrame"
+      }
+    },
+    {
+      "name": "negative_count",
+      "input_header_words": [
+        "00000100",
+        "00000013",
+        "FFFFFFFF"
+      ],
+      "priorHierarchy": "H",
+      "expected": {
+        "bytes_consumed": 12,
+        "nodeID": 19,
+        "hierarchy": "sameH"
+      }
+    },
+    {
+      "name": "copy_source_null",
+      "source": {
+        "nodeID": "FFFFFFFF",
+        "hierarchy": null
+      },
+      "destination": {
+        "nodeID": 4660,
+        "hierarchy": "H"
+      },
+      "expected": {
+        "nodeID": "FFFFFFFF",
+        "hierarchy": "sameH"
+      }
+    },
+    {
+      "name": "constructor_optional_arrays",
+      "input": {
+        "count": 200,
+        "ID_array": null,
+        "flags_array": null,
+        "flags": 2,
+        "max_interpolation_frame_size": 36
+      },
+      "expected": {
+        "indices": "0..199",
+        "IDs": "unproduced",
+        "nodeFlags": "unproduced",
+        "palette": "absent",
+        "source_poolblock_128": "not hostquota"
+      }
+    },
+    {
+      "name": "nested_walk",
+      "sourceChildOrder": {
+        "root": [
+          "A",
+          "B"
+        ],
+        "A": [
+          "A1",
+          "A2"
+        ],
+        "B": [
+          "B1"
+        ]
+      },
+      "hierarchies": [
+        "root=Hroot",
+        "A1=H1",
+        "A2=H2",
+        "B1=H3"
+      ],
+      "expected": {
+        "writes": [
+          "H1",
+          "H3"
+        ],
+        "skip": [
+          "Hroot",
+          "H2"
+        ],
+        "result": "H3",
+        "reason": "15FDB0 NULLstops only immediate1A7930walk"
+      }
+    },
+    {
+      "name": "previous_reference",
+      "count": 3,
+      "offsets": [
+        0,
+        35,
+        36,
+        71,
+        72,
+        107
+      ],
+      "expected_indices": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "outOfRangeOffset": 108,
+      "native_refusal": "malformed_stream"
+    },
+    {
+      "name": "raw_real_bits",
+      "input_words": [
+        "00000000",
+        "80000000",
+        "7FC12345",
+        "7F800000",
+        "FF800000",
+        "00000001",
+        "3F800000",
+        "FFFFFFFF"
+      ],
+      "expected": "sameeightwords bitforbit; no FP operation or semanticlabel"
+    },
+    {
+      "name": "size_wrap",
+      "count": "FFFFFFFF",
+      "expected_low32": "FFFFFFDC"
+    },
+    {
+      "name": "logical_retirement",
+      "input": "external strong hierarchyalias + priorSkinborrow",
+      "expected": "lifetime tokenrevoked before node/interpolatorretirement; newskin_handle empty; observe refusesretired; priorborrow cannot attachthroughSkin"
+    }
+  ],
+  "unverified": [
+    "No original entry execution, hardware arithmetic, animation/poseupdate or fullnativeadmission.",
+    "Partial read/allocation failure uses transactional native safety divergence, separately tested."
+  ]
+}

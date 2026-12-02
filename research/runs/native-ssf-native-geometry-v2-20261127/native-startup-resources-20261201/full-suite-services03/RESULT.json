@@ -1,0 +1,3403 @@
+{
+  "schema": "mkar.stageb.full-suite.v1",
+  "status": "PASS",
+  "incremental_retained_build": true,
+  "build_dir": "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+  "target_count": 86,
+  "targets": [
+    "test_generated_stack_frames",
+    "test_native_allocation_class",
+    "test_native_content_volume_owner",
+    "test_native_file",
+    "test_native_headless_entry_run",
+    "test_native_movie_gl_device",
+    "test_native_retail_action_history",
+    "test_native_retail_active_overlay",
+    "test_native_retail_animation_types",
+    "test_native_retail_archive",
+    "test_native_retail_archive_mode",
+    "test_native_retail_camera_bootstrap",
+    "test_native_retail_display_movie_presentation",
+    "test_native_retail_first_scene_pipeline",
+    "test_native_retail_frame_work_storage",
+    "test_native_retail_game_pool",
+    "test_native_retail_game_records_main",
+    "test_native_retail_game_resource_registry",
+    "test_native_retail_game_session",
+    "test_native_retail_hanim",
+    "test_native_retail_hud_submission",
+    "test_native_retail_initial_game_tasks",
+    "test_native_retail_initial_reset_arcade",
+    "test_native_retail_input_admission",
+    "test_native_retail_input_assignments",
+    "test_native_retail_input_poll",
+    "test_native_retail_input_roles",
+    "test_native_retail_input_selection",
+    "test_native_retail_input_task_argument",
+    "test_native_retail_loaded_system_art",
+    "test_native_retail_main_frame_gates",
+    "test_native_retail_mka_binding",
+    "test_native_retail_mka_interpolation",
+    "test_native_retail_mka_selectors",
+    "test_native_retail_mode_service",
+    "test_native_retail_movie_variant_oracle",
+    "test_native_retail_online_stub",
+    "test_native_retail_pad_control",
+    "test_native_retail_permanent_strings",
+    "test_native_retail_profile_aggregate_main",
+    "test_native_retail_profile_image",
+    "test_native_retail_profile_input_reset",
+    "test_native_retail_random",
+    "test_native_retail_render_definitions",
+    "test_native_retail_renderer_allocator",
+    "test_native_retail_renderer_cameras",
+    "test_native_retail_renderer_core",
+    "test_native_retail_renderer_frames",
+    "test_native_retail_renderer_geometry",
+    "test_native_retail_renderer_images",
+    "test_native_retail_renderer_materials",
+    "test_native_retail_renderer_matrix",
+    "test_native_retail_renderer_notifications",
+    "test_native_retail_renderer_profiles",
+    "test_native_retail_renderer_raster_registration",
+    "test_native_retail_renderer_rasters",
+    "test_native_retail_renderer_streams",
+    "test_native_retail_renderer_texture_dictionaries",
+    "test_native_retail_renderer_textures",
+    "test_native_retail_renderer_world",
+    "test_native_retail_reset_sound",
+    "test_native_retail_saved_profile_child",
+    "test_native_retail_saved_profile_records",
+    "test_native_retail_scene_archive",
+    "test_native_retail_scene_fog_reset",
+    "test_native_retail_skin_plugins",
+    "test_native_retail_sound_metadata",
+    "test_native_retail_ssf_animation",
+    "test_native_retail_ssf_bundle",
+    "test_native_retail_ssf_native_geometry",
+    "test_native_retail_ssf_scene",
+    "test_native_retail_ssf_texture",
+    "test_native_retail_startup_initialization",
+    "test_native_retail_task_domain",
+    "test_native_retail_task_registry",
+    "test_native_retail_text_storage",
+    "test_native_retail_world_object_services",
+    "test_native_startup_missing_bindings",
+    "test_native_typed_codegen",
+    "test_native_typed_retail",
+    "test_native_typed_v2",
+    "test_native_typed_v2_e2",
+    "test_native_typed_v2_retail",
+    "test_phase4_aot_equivalence",
+    "test_phase5_generated_transform",
+    "test_phase5_index_transform"
+  ],
+  "planned_cases": 107,
+  "baseline_denominator": 65,
+  "clients_denominator": 31,
+  "additional_denominator": 11,
+  "results": [
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_allocation_class.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_0",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.043967299978248775,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\000_test_native_allocation_class.stdout.log",
+        "bytes": 146,
+        "sha256": "66c7150a0bf970a7d2b87a603a6b3e334e183f58a5b241e938e4f85ba289a0b0"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\000_test_native_allocation_class.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_allocation_class",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_allocation_class.exe",
+        "bytes": 809984,
+        "sha256": "b7394fc8757ae5d2c68d8b8382e0b3ef846f40cabcc3a4962c21bec11b3b3838"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_content_volume_owner.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_1_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_1",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.08248780001304112,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\001_test_native_content_volume_owner.stdout.log",
+        "bytes": 167,
+        "sha256": "42a434f1cdf859f7cca96cd57ede81c547c64e2c290b0e12f28a6298bcece717"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\001_test_native_content_volume_owner.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_content_volume_owner",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_content_volume_owner.exe",
+        "bytes": 1591296,
+        "sha256": "eedd590e93b80419fe49a092ae46a5f953536b2723ab4feca9aa84f93a4c4051"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_file.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_2",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.029879100009566173,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\002_test_native_file.stdout.log",
+        "bytes": 26,
+        "sha256": "294b951feb4fbe616a4f904e7f97c02bf3f041691c79609e57a047d79e720a79"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\002_test_native_file.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_file",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_file.exe",
+        "bytes": 1545216,
+        "sha256": "155dc77431086683b78b608a4258f61f1345971af7798f8b3a1278fab6f4b9df"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_movie_gl_device.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\modules\\MOVIER.ovl",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-movie-decode-20261119\\decoded-02"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_3",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.3235182999924291,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\003_test_native_movie_gl_device.stdout.log",
+        "bytes": 266,
+        "sha256": "046ce8d2dceace50d277260114efdc50e8931464f2e5d9b896772e4db8b61ea6"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\003_test_native_movie_gl_device.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_movie_gl_device",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_movie_gl_device.exe",
+        "bytes": 1601024,
+        "sha256": "f53e80fb11f7699b91a687d86516489e916ac28d2b81ea4cf6e4d3bd639f11db"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_action_history.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.04522399997222237,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\004_test_native_retail_action_history.stdout.log",
+        "bytes": 71,
+        "sha256": "8c2443795a5fa7afcdd6516dc4c893f129948faf35ed467f821c1b7248e9c19a"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\004_test_native_retail_action_history.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_action_history",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_action_history.exe",
+        "bytes": 1475584,
+        "sha256": "c474e76f62fde6d06b49f7ca6b17a0edc2d3ce5d8550b653facf167fe11ba5c9"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_camera_bootstrap.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_5_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_5",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.12181620000046678,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\005_test_native_retail_camera_bootstrap.stdout.log",
+        "bytes": 108,
+        "sha256": "136d8a2808430afdf8e1c23084535293abd9bee1b6c76fe00fa5c9a18f1a6219"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\005_test_native_retail_camera_bootstrap.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_camera_bootstrap",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_camera_bootstrap.exe",
+        "bytes": 5572608,
+        "sha256": "d2841e576bba7ecf56c1b3a05df462cddb47bd1439def287dc7863d6e3f3cc34"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_frame_work_storage.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_6_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_6",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11945890000788495,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\006_test_native_retail_frame_work_storage.stdout.log",
+        "bytes": 168,
+        "sha256": "27c062768fd1f76789530874423c3882a102a0bf79b5759143f33e2d2b5617ae"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\006_test_native_retail_frame_work_storage.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_frame_work_storage",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_frame_work_storage.exe",
+        "bytes": 3052544,
+        "sha256": "5aa260a3414bea926a3904b38efc6650ed52fe47c45f6b645fc97441c8fada7d"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_pool.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_7",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.041094699990935624,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\007_test_native_retail_game_pool.stdout.log",
+        "bytes": 31,
+        "sha256": "dde4b4f8641099954fb2e5d9d6e773e76adc7ffda6aa14b957e489ed06b1a925"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\007_test_native_retail_game_pool.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_game_pool",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_pool.exe",
+        "bytes": 782336,
+        "sha256": "d54d638dd299f4328a491d32c317351e234052a0a27094c62f414178f3eba38b"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_resource_registry.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_8",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.034015400015050545,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\008_test_native_retail_game_resource_registry.stdout.log",
+        "bytes": 84,
+        "sha256": "9e43a89ba4768192be8d21395294786a7184fc618053396025a6b74be6d3fe30"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\008_test_native_retail_game_resource_registry.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_game_resource_registry",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_resource_registry.exe",
+        "bytes": 821248,
+        "sha256": "d55a6394401ae8a77ac49ddd26676b04da83c28c962be35f7fdba9ae021a24a8"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_session.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_9",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.02826429999549873,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\009_test_native_retail_game_session.stdout.log",
+        "bytes": 153,
+        "sha256": "a6f07ee12bd8eaeca26280fb9ad793b25d067d3a0ce9a35631f85cf07ba31b20"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\009_test_native_retail_game_session.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_game_session",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_session.exe",
+        "bytes": 1069056,
+        "sha256": "6b9954c70325e1163246ed64f7af7e367f16922c3d5668cb4413f9ffcb740e3e"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_initial_game_tasks.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_10",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.054304399993270636,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\010_test_native_retail_initial_game_tasks.stdout.log",
+        "bytes": 40,
+        "sha256": "f47215e384d887f0464bcb608edc0c8c00838dad803d1c232f9bb1d6821bab60"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\010_test_native_retail_initial_game_tasks.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_initial_game_tasks",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_initial_game_tasks.exe",
+        "bytes": 911872,
+        "sha256": "b96b399983709f8c99b743834e96bbd4692c5877861bce20e09c2f5f17583c47"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_initial_reset_arcade.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_11_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_11",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.1068807999836281,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\011_test_native_retail_initial_reset_arcade.stdout.log",
+        "bytes": 138,
+        "sha256": "bb06c9ce02fc7c24f027992aa2ca97303ef9047f1becbd8681c341094a58c03f"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\011_test_native_retail_initial_reset_arcade.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_initial_reset_arcade",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_initial_reset_arcade.exe",
+        "bytes": 3250688,
+        "sha256": "06590b925584ff74d3626e0237141128a9f16333d1e3ff41cfc2dfb9c9823f92"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_admission.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_12_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_12",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.0997823000070639,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\012_test_native_retail_input_admission.stdout.log",
+        "bytes": 56,
+        "sha256": "20dbe7d469186f4b8d2557567d15066d4ce76d92d572ab31852dd27e8dd927f5"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\012_test_native_retail_input_admission.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_input_admission",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_admission.exe",
+        "bytes": 3073536,
+        "sha256": "fe4f453ed69c7434ae4049916ab459cddccd590626710e68185a3bcac2d4c5d0"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_assignments.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_13",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.04080609997618012,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\013_test_native_retail_input_assignments.stdout.log",
+        "bytes": 73,
+        "sha256": "c7efc0b2c224258d27481666fc1eed2d3127362fd97e40ce4c8ac824a172d7d6"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\013_test_native_retail_input_assignments.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_input_assignments",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_assignments.exe",
+        "bytes": 808448,
+        "sha256": "7120ff9c51865be56d184506732ad1de1fcec7cad0c9f88d3bf146e108c5706f"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_poll.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_14",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.05489610001677647,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\014_test_native_retail_input_poll.stdout.log",
+        "bytes": 75,
+        "sha256": "ba7d6f71f91d907e574ca6e42882d30802dc44e1ebe0627e8fbe767e5939af32"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\014_test_native_retail_input_poll.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_input_poll",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_poll.exe",
+        "bytes": 830464,
+        "sha256": "ca7ce2b981d63cea8f605c72ee72e8523c0e63e1435eecd50cfa5f60d5e5e44a"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_roles.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_15",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.03998539998428896,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\015_test_native_retail_input_roles.stdout.log",
+        "bytes": 95,
+        "sha256": "596b2f54ef0f3157fd3db7e96d20bce773ab8a57ef49e523f7c39280ac08f004"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\015_test_native_retail_input_roles.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_input_roles",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_roles.exe",
+        "bytes": 818688,
+        "sha256": "a86b3feacc1e4c30b5a83bc356a3bff20d8136263f6e1426533fef68cf7a53b5"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_selection.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_16",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.04363010000088252,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\016_test_native_retail_input_selection.stdout.log",
+        "bytes": 91,
+        "sha256": "20eaf6b34bdf012320c932e64f99e99b8aff166fcd0f62f014abcc95c6520480"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\016_test_native_retail_input_selection.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_input_selection",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_selection.exe",
+        "bytes": 1112576,
+        "sha256": "c8870f5b169a545fd776cb62a7c60da7cefb8709df5982ab8b47783ee04926cf"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_task_argument.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_17",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.041493199998512864,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\017_test_native_retail_input_task_argument.stdout.log",
+        "bytes": 63,
+        "sha256": "dabd23068433a0c21d50c3e2a163c7d1576f294df0573e889fe7f3dd55bb1648"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\017_test_native_retail_input_task_argument.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_input_task_argument",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_task_argument.exe",
+        "bytes": 780800,
+        "sha256": "3a29c93ff30f7d68370087261a13b9fff96b00eba69777d5c085569ef70b6afb"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_loaded_system_art.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_18_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_18",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 1.0948503999970853,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\018_test_native_retail_loaded_system_art.stdout.log",
+        "bytes": 196,
+        "sha256": "058180c79b02f51d57efedaa7bd2c0b3292eefbab882fa2a995935c6b953c66a"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\018_test_native_retail_loaded_system_art.stderr.log",
+        "bytes": 139,
+        "sha256": "bb613e90fdf91d43e66d0b261abb6be1deaee144aba3f92962206df7ec9b6b65"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_loaded_system_art",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_loaded_system_art.exe",
+        "bytes": 3160064,
+        "sha256": "8c42cbc8e7650efa00c14d3c07f24868a18eac93507aa5085c8739f7dc5f04e3"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_main_frame_gates.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_19_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_19",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.1330127000110224,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\019_test_native_retail_main_frame_gates.stdout.log",
+        "bytes": 206,
+        "sha256": "14459d966411f0da990f5d7cc7e4c14b6173fbf648c1238df959381437f11708"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\019_test_native_retail_main_frame_gates.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_main_frame_gates",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_main_frame_gates.exe",
+        "bytes": 3045888,
+        "sha256": "93c3fc329c399976047b8b8df5bd363c4cb925b01945d47076a4adb0c27498dd"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mode_service.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_20",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.15451799999573268,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\020_test_native_retail_mode_service.stdout.log",
+        "bytes": 289,
+        "sha256": "bb72972479acbd42cec63f2abfdd235ac2664a3eddbaf5ce3a28c711807fb6b7"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\020_test_native_retail_mode_service.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_mode_service",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mode_service.exe",
+        "bytes": 3077632,
+        "sha256": "a64a69689275918319d65e4a751cda765c2318a6106963b28ba625105b61f973"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_online_stub.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_21",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.04231299998355098,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\021_test_native_retail_online_stub.stdout.log",
+        "bytes": 70,
+        "sha256": "197783f2cabe9e9bd0d76b0f31d2cbb59ef30271e11b4a6ab2e027b45c752dbe"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\021_test_native_retail_online_stub.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_online_stub",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_online_stub.exe",
+        "bytes": 1460224,
+        "sha256": "a988e28ce7c30a992369110486cf0f29b690a96bfa6e256cab111ecd1c165691"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_pad_control.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_22",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.051190400001360103,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\022_test_native_retail_pad_control.stdout.log",
+        "bytes": 98,
+        "sha256": "a911ab295f5fa39a4fe8a67dfa499c12918daa798587b92c8a6f0284a964a0cd"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\022_test_native_retail_pad_control.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_pad_control",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_pad_control.exe",
+        "bytes": 1090048,
+        "sha256": "e903c18ce436db2b86168d41da3cf678d56da65c9d921a550e00e9021702b3be"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_permanent_strings.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\tsv_b_23_strings.tsv",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_23_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_23",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.8928604999964591,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\023_test_native_retail_permanent_strings.stdout.log",
+        "bytes": 198,
+        "sha256": "33dd02e550ecb53273f9b4d8bb2d018e501ef91b92a1ede2be0e9cc726bfbec9"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\023_test_native_retail_permanent_strings.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_permanent_strings",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_permanent_strings.exe",
+        "bytes": 3035648,
+        "sha256": "b3227a15c2c39a1a7f2a20fdcb037f8a4d8956e73a730415e8d263eb429f70dd"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_profile_aggregate_main.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_24_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_24",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11164209997514263,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\024_test_native_retail_profile_aggregate_main.stdout.log",
+        "bytes": 109,
+        "sha256": "8eb718bb277a5e94031b0ab7a51a62b377f1fea492d7222122cd2fd6d758232a"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\024_test_native_retail_profile_aggregate_main.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_profile_aggregate_main",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_profile_aggregate_main.exe",
+        "bytes": 3052544,
+        "sha256": "4dca3052e4be679f67c94ec3c8b52f8feaf13216df13b42779d9f1e4f866e7e4"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_profile_image.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_25",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.03195639999466948,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\025_test_native_retail_profile_image.stdout.log",
+        "bytes": 98,
+        "sha256": "12600a23c0aae8873755f3c98531de93acfd5ea6eb18f6aa9a709c8cb567394f"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\025_test_native_retail_profile_image.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_profile_image",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_profile_image.exe",
+        "bytes": 1459712,
+        "sha256": "23dd79e4d29686155064764b3e844a75e01db47c072a8329d1b04d791aff18e5"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_profile_input_reset.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_26",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.043964400014374405,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\026_test_native_retail_profile_input_reset.stdout.log",
+        "bytes": 109,
+        "sha256": "65cccc46289320a9fe9774bff0786b6512665cc0bd45dc1f64c90976c937fbc6"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\026_test_native_retail_profile_input_reset.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_profile_input_reset",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_profile_input_reset.exe",
+        "bytes": 809472,
+        "sha256": "7d96094c3e8cb6c2d38a8d0144c633bc19216f5fada60b63d1be1659fa836fdb"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_random.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\tsv_b_27_reference-vectors.tsv"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_27",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.03834679999272339,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\027_test_native_retail_random.stdout.log",
+        "bytes": 39,
+        "sha256": "bf22b2b34e961a72065a0aace8f6ea78bdcaf95bd9190e1a7289c1b870546c22"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\027_test_native_retail_random.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_random",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_random.exe",
+        "bytes": 1483264,
+        "sha256": "559565555c64aa40b65b72bd166c1e37ffb8e71042bc448047d6b822749e6335"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_reset_sound.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_28_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_28",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11747070000274107,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\028_test_native_retail_reset_sound.stdout.log",
+        "bytes": 144,
+        "sha256": "1a36832a93a7b89bc117a34ab53cc3144e8e779a5ebbda6e3cf28ded6348c0a2"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\028_test_native_retail_reset_sound.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_reset_sound",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_reset_sound.exe",
+        "bytes": 3301888,
+        "sha256": "66f7f3e3dacb5dd7b51ea76d134fd5966a691f0fbfa9045efbae6efcc6ce6eb3"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_saved_profile_child.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_29",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.02632199999061413,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\029_test_native_retail_saved_profile_child.stdout.log",
+        "bytes": 110,
+        "sha256": "d9090ed425aa44d7537dc02e503f62f4b8f01c6b737f374c7e2f43a9e73bd9d6"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\029_test_native_retail_saved_profile_child.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_saved_profile_child",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_saved_profile_child.exe",
+        "bytes": 566272,
+        "sha256": "b349cd3ec3b2ed5728a2a0a064c15d0fe68bc3de88ba4ecedaf852822cb48b25"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_saved_profile_records.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_30_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_30",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.16212970000924543,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\030_test_native_retail_saved_profile_records.stdout.log",
+        "bytes": 389,
+        "sha256": "f99ea4b50bd6a3ea59eea0c91aaa26b1b1ffe13f6e0930c462e198b2e5abc0ef"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\030_test_native_retail_saved_profile_records.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_saved_profile_records",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_saved_profile_records.exe",
+        "bytes": 3144704,
+        "sha256": "80d4466f9ee6a20a2977b5c36d24a8fad1ec29992f3b326e8937f766276e902b"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_sound_metadata.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\tsv_b_31_expected-metadata.tsv"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_31",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.12467740001739003,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\031_test_native_retail_sound_metadata.stdout.log",
+        "bytes": 150,
+        "sha256": "02d31cfaf5d0678946a14dc4547c6fce9b58ed3b7fae001dfd348525194ea0f2"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\031_test_native_retail_sound_metadata.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_sound_metadata",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_sound_metadata.exe",
+        "bytes": 3080192,
+        "sha256": "526070147a934cbe179782c437a52e8dafe34aa3587af9544266dcab00c3f157"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_startup_initialization.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_32",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11271029998897575,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\032_test_native_retail_startup_initialization.stdout.log",
+        "bytes": 107,
+        "sha256": "951c34d3e2622ca78d8226c95129a0b7c18b14f48d3006337b535e4f5b3557b9"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\032_test_native_retail_startup_initialization.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_startup_initialization",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_startup_initialization.exe",
+        "bytes": 3339776,
+        "sha256": "5f7502c0b4a0428eab7f2a486d5d01f8b399173d1eb3d242acda1ec538e84793"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_task_domain.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_33",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.03569009999046102,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\033_test_native_retail_task_domain.stdout.log",
+        "bytes": 33,
+        "sha256": "5c3cf05ac3e2cde66ad019a62c0dc26a0757eb92f6d133be2219adb68767a677"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\033_test_native_retail_task_domain.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_task_domain",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_task_domain.exe",
+        "bytes": 879104,
+        "sha256": "ccf25808411645a54f0ac5e955a4df28b97da908c426d4598f08369e28de661b"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_task_registry.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_34",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.02676830001291819,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\034_test_native_retail_task_registry.stdout.log",
+        "bytes": 189,
+        "sha256": "51952eecafdf2b63a231850c68387cef5390dc4c31f32a44569bb44faedd27ed"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\034_test_native_retail_task_registry.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_task_registry",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_task_registry.exe",
+        "bytes": 988160,
+        "sha256": "2163d2706fdb6945d5cb487a8228f3cae223abcdea332eee1364164e3edfd1c9"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_text_storage.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_35",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.026022499980172142,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\035_test_native_retail_text_storage.stdout.log",
+        "bytes": 159,
+        "sha256": "22ca4600eaf02a893ff3b8e509be33853bdd9bbbb437e2a42f1b2b366dde29a1"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\035_test_native_retail_text_storage.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_text_storage",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_text_storage.exe",
+        "bytes": 821760,
+        "sha256": "b4a727ad78dd391888a26c46fc6a5e7cac3d6cb5b45168a2f6ac5b5e1ea7d5eb"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_allocator.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.10635719998390414,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\036_test_native_retail_renderer_allocator.stdout.log",
+        "bytes": 166,
+        "sha256": "f708c44121d52d01b73f83a75dfd8b1fdf13fd6c0ba74e94147a392ed99f3c70"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\036_test_native_retail_renderer_allocator.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_allocator",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_allocator.exe",
+        "bytes": 3212288,
+        "sha256": "955b90ab637a3938ca937b05de3d79447a7acd5c0303354f7ec133fc46b0f328"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_core.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11577149998629466,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\037_test_native_retail_renderer_core.stdout.log",
+        "bytes": 171,
+        "sha256": "54ed5645e701324877f26c6ca219a9e9cee520df6088101a6dc82775f91880b0"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\037_test_native_retail_renderer_core.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_core",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_core.exe",
+        "bytes": 6529536,
+        "sha256": "fab6a53a54b2997475b2fad2d7cb3b05ede7a384e34f715c912f2111f4d629b1"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_matrix.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.12287260001176037,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\038_test_native_retail_renderer_matrix.stdout.log",
+        "bytes": 1284,
+        "sha256": "6a901ffcfa015ecedf4b9a16e0b3012d1bb37480765e4ebd42467238afba4a73"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\038_test_native_retail_renderer_matrix.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_matrix",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_matrix.exe",
+        "bytes": 4612608,
+        "sha256": "05928895f2e40d426dc61b484638c4a4193169bea134f10a70b7c217ca253618"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_frames.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11810039999545552,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\039_test_native_retail_renderer_frames.stdout.log",
+        "bytes": 273,
+        "sha256": "0bd70b6887b8df8f44ab608afe654425098b915299e1191cabea16bf02fb0f61"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\039_test_native_retail_renderer_frames.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_frames",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_frames.exe",
+        "bytes": 4645376,
+        "sha256": "9704701e8d33a68d0b239b1f12b45666f4df4a8148985e1eabb5e0c0b54aa193"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_streams.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_40_fixture"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.15358410001499578,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\040_test_native_retail_renderer_streams.stdout.log",
+        "bytes": 343,
+        "sha256": "e35c1ad91f7ad9b5e30b8e08f03f99fc341943ba5aac08e8f0c013347e99ee39"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\040_test_native_retail_renderer_streams.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_streams",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_streams.exe",
+        "bytes": 4652544,
+        "sha256": "0c4ad736770e63321362e466c2d9dcf36a54fc97f10f9bfc614d8e968b64d668"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_cameras.exe",
+        ".",
+        "research/runs/native-xbox-renderer-0405-20261122/depth-expected.tsv"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.3370643999951426,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\041_test_native_retail_renderer_cameras.stdout.log",
+        "bytes": 1068,
+        "sha256": "8576fe39fd76cb406020bb2db81cdb8bd1f75e5a0e484ef7c9f15b1cd6e7646b"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\041_test_native_retail_renderer_cameras.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_cameras",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_cameras.exe",
+        "bytes": 5918208,
+        "sha256": "34396cc7c76bd9ec132737ab75a616a703ad09b4f0355b8cd5b0e9c3b54cb314"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_images.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_42_fixture",
+        "research/runs/native-xbox-renderer-0406-implementation-20261122/gamma-one-expected.json"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.13242839998565614,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\042_test_native_retail_renderer_images.stdout.log",
+        "bytes": 360,
+        "sha256": "98b66d6149ed8dcc15b31f0795f6ad318cc69d5adf792b1f9693f4311846a752"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\042_test_native_retail_renderer_images.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_images",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_images.exe",
+        "bytes": 5774336,
+        "sha256": "4679787b08143e11b1af6bf0df66d7514dacf2d8c5666d25391bfdc6b7d1f920"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_raster_registration.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11087959998985752,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\043_test_native_retail_renderer_raster_registration.stdout.log",
+        "bytes": 214,
+        "sha256": "2f0cd2dbd357a45f80bf38c4da722ce811712484c7256b1ea015268bda40917e"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\043_test_native_retail_renderer_raster_registration.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_raster_registration",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_raster_registration.exe",
+        "bytes": 6595072,
+        "sha256": "6738d91d2a16027fc63116020891d2e633be10d34005c0cb32636ac8ed5fd5a1"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_rasters.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.2690151999995578,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\044_test_native_retail_renderer_rasters.stdout.log",
+        "bytes": 329,
+        "sha256": "6141b3459591aceed7ad61509a10837a2a568f8cc908ed22ce375d8f97ffa399"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\044_test_native_retail_renderer_rasters.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_rasters",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_rasters.exe",
+        "bytes": 5803520,
+        "sha256": "a0ecdbd9601b49a7fc058b0c2abe28a8ed55c3aaa41e6109f9aff762eb8bc524"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_textures.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.12458419997710735,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\045_test_native_retail_renderer_textures.stdout.log",
+        "bytes": 78,
+        "sha256": "e3428a8d2c715e7f14c60ecd61be486b2353afedef5f7ba4e1386a15c8fc6073"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\045_test_native_retail_renderer_textures.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_textures",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_textures.exe",
+        "bytes": 4613632,
+        "sha256": "1c06596852a279eca3eaf484b54185e91b3d0256aec56d16366c6d36bb3e178a"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_texture_dictionaries.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.10397109997575171,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\046_test_native_retail_renderer_texture_dictionaries.stdout.log",
+        "bytes": 97,
+        "sha256": "f66e85528b824672f9d502c1f21c59b952fd29fbc1e8fe03f11169a129b34975"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\046_test_native_retail_renderer_texture_dictionaries.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_texture_dictionaries",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_texture_dictionaries.exe",
+        "bytes": 4612608,
+        "sha256": "363c474c700d733f8bb928a0d63e6beba25c7597e363aa0fe176b25a725ef2ea"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_world.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.10496060000150464,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\047_test_native_retail_renderer_world.stdout.log",
+        "bytes": 493,
+        "sha256": "b0a2e35896b4ecb1acb13fa31e5c1dc9d0bf18faf78bba544253812956804814"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\047_test_native_retail_renderer_world.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_world",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_world.exe",
+        "bytes": 4724224,
+        "sha256": "656a7e5aec0a79742f8f0e298ae259ce3043eb9e0f09e8c7fc6d1c75bca709a2"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_materials.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.12777099999948405,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\048_test_native_retail_renderer_materials.stdout.log",
+        "bytes": 87,
+        "sha256": "e91ac48464397ca324e2c887438b714e8b4bfb8af3213f761c6a8e9a81d2350f"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\048_test_native_retail_renderer_materials.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_materials",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_materials.exe",
+        "bytes": 4610560,
+        "sha256": "5ca39296e3dbad2922b0d31cde2f5b220cf9f91fcb57884f5317c6219846babf"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_geometry.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.10200079999049194,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\049_test_native_retail_renderer_geometry.stdout.log",
+        "bytes": 86,
+        "sha256": "547a4faa09623bad10a4b47495ec9f0e2e1deb9c37a5bf505b8ec3349c7d4693"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\049_test_native_retail_renderer_geometry.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_renderer_geometry",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_geometry.exe",
+        "bytes": 4609536,
+        "sha256": "8b02d7238880f5aade32b10f30fb488191a088280e40dcedc337058e13b88675"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_display_movie_presentation.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.27163599999039434,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\050_test_native_retail_display_movie_presentation.stdout.log",
+        "bytes": 885,
+        "sha256": "b560938c60d18efa4c7fcecb083408c730ffb7812d652f42e916a711cd946e5b"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\050_test_native_retail_display_movie_presentation.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_display_movie_presentation",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_display_movie_presentation.exe",
+        "bytes": 4262912,
+        "sha256": "5fd3db989c5f0fc8a6808a01b22013dd4b4e830413c2fe999f4ac64c9563ffe5"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_headless_entry_run.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.5878990000055637,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\051_test_native_headless_entry_run.stdout.log",
+        "bytes": 1208,
+        "sha256": "ddf257d8e0bf285d7bea395bc4aff30fa26ba46b4cb8ef03009709c0c058742c"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\051_test_native_headless_entry_run.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_headless_entry_run",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_headless_entry_run.exe",
+        "bytes": 9041408,
+        "sha256": "883aead8116b4c489ff1dceb4f88845938886836ffd45345fe696ace243f6f44"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_movie_variant_oracle.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11294280001311563,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\052_test_native_retail_movie_variant_oracle.stdout.log",
+        "bytes": 468,
+        "sha256": "a89170b53fa2bc6a90cc0da73e0b97523df2a737dd37a8df0824c6024d5a3769"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\052_test_native_retail_movie_variant_oracle.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_movie_variant_oracle",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_movie_variant_oracle.exe",
+        "bytes": 4239872,
+        "sha256": "022673435662e94fdbccaac7a8a1ecef7facc540c60b704715c40e564d080cab"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_startup_missing_bindings.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.22307110001565889,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\053_test_native_startup_missing_bindings.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\053_test_native_startup_missing_bindings.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_startup_missing_bindings",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_startup_missing_bindings.exe",
+        "bytes": 9009664,
+        "sha256": "7da4a508323dc45542f6fcf499c74cc01bd916b8a93678368f87ab45f2c7e8e5"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase4_aot_equivalence.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\vu1\\vu1_table.cpp"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.602336100011598,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\054_test_phase4_aot_equivalence-states.stdout.log",
+        "bytes": 30987,
+        "sha256": "abcd16116f70389b9ef857b4d517cc5ade39211aeb65f358da2772c3aa3ada67"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\054_test_phase4_aot_equivalence-states.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_phase4_aot_equivalence-states",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase4_aot_equivalence.exe",
+        "bytes": 97872384,
+        "sha256": "6a7ec93a268ca42b48cd7403d40870278a2e6567bebd285b2c223590a52cbcdc"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase4_aot_equivalence.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\vu1\\vu1_table.cpp",
+        "--planted-failure-vu-packet"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.31356350000714883,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\055_test_phase4_aot_equivalence-planted-packet.stdout.log",
+        "bytes": 573,
+        "sha256": "dd7d397376938e7f6d82aded103822387af4bdaa5fe1bbb686b6897c0dddcadb"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\055_test_phase4_aot_equivalence-planted-packet.stderr.log",
+        "bytes": 58,
+        "sha256": "8609b3adbf610a9e26cb1539da8efc775d613d3274031dbab81049b1e612457e"
+      },
+      "family": "baseline",
+      "name": "test_phase4_aot_equivalence-planted-packet",
+      "expected_exit": 1,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase4_aot_equivalence.exe",
+        "bytes": 97872384,
+        "sha256": "6a7ec93a268ca42b48cd7403d40870278a2e6567bebd285b2c223590a52cbcdc"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_active_overlay.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_56_actual-overlay"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.0509728999750223,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\056_test_native_retail_active_overlay.stdout.log",
+        "bytes": 36,
+        "sha256": "6151d22c909555dbc77a8f1ec883cbb464e0f56ad070877d79b5f9544e7402ad"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\056_test_native_retail_active_overlay.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_native_retail_active_overlay",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_active_overlay.exe",
+        "bytes": 1622016,
+        "sha256": "2cd1209f295ff431e299df706aab3a46748b1220566c305f38b35db1f47f46d1"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_generated_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.891467599984026,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\057_test_phase5_generated_transform-normal.stdout.log",
+        "bytes": 752,
+        "sha256": "0e7094a5ed2b84a3b875c8d5a077825b291631b737e7c2f119ad05dc60b82463"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\057_test_phase5_generated_transform-normal.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_phase5_generated_transform-normal",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_generated_transform.exe",
+        "bytes": 97888256,
+        "sha256": "1ca637d44040c6c4a17dfa0163417b73dd47987aee68584118f82cb844a56446"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_generated_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "--planted-failure-mode"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.06897809999645688,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\058_test_phase5_generated_transform-planted-mode.stdout.log",
+        "bytes": 209,
+        "sha256": "d8716ebf073f7a1b296cd65893d36a4d01e758eb5f34512043e74d3db1cf65bd"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\058_test_phase5_generated_transform-planted-mode.stderr.log",
+        "bytes": 98,
+        "sha256": "529fd8de3810db877ef078c78eed67c9cd7c24bdf596aa0d67fbad9e87600262"
+      },
+      "family": "baseline",
+      "name": "test_phase5_generated_transform-planted-mode",
+      "expected_exit": 1,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_generated_transform.exe",
+        "bytes": 97888256,
+        "sha256": "1ca637d44040c6c4a17dfa0163417b73dd47987aee68584118f82cb844a56446"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_index_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 9.928380099998321,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\059_test_phase5_index_transform-corpus-inapplicable.stdout.log",
+        "bytes": 8318,
+        "sha256": "6d9bd2d0e032538b1b367ebd23a0ebeaeb179698e1b604177d5cdf12c478d4b3"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\059_test_phase5_index_transform-corpus-inapplicable.stderr.log",
+        "bytes": 139,
+        "sha256": "730ee0d6299b753accded40a5330d64bc6782653e8d754e884d8cc765bab2230"
+      },
+      "family": "baseline",
+      "name": "test_phase5_index_transform-corpus-inapplicable",
+      "expected_exit": 1,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_index_transform.exe",
+        "bytes": 97886208,
+        "sha256": "2fa349ee7e003d80cd068d8ed89dd9b518bdba1913d99dfca028a0e16a3098b0"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_index_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10",
+        "--planted-value"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.08076769998297095,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\060_test_phase5_index_transform-planted-value.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\060_test_phase5_index_transform-planted-value.stderr.log",
+        "bytes": 89,
+        "sha256": "e45ae9a1991e865270b9ee44c9b99400642f92c67118187d05a24a8609aad628"
+      },
+      "family": "baseline",
+      "name": "test_phase5_index_transform-planted-value",
+      "expected_exit": 1,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_index_transform.exe",
+        "bytes": 97886208,
+        "sha256": "2fa349ee7e003d80cd068d8ed89dd9b518bdba1913d99dfca028a0e16a3098b0"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_index_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10",
+        "--planted-field"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.08427569997729734,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\061_test_phase5_index_transform-planted-field.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\061_test_phase5_index_transform-planted-field.stderr.log",
+        "bytes": 89,
+        "sha256": "e45ae9a1991e865270b9ee44c9b99400642f92c67118187d05a24a8609aad628"
+      },
+      "family": "baseline",
+      "name": "test_phase5_index_transform-planted-field",
+      "expected_exit": 1,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_index_transform.exe",
+        "bytes": 97886208,
+        "sha256": "2fa349ee7e003d80cd068d8ed89dd9b518bdba1913d99dfca028a0e16a3098b0"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_generated_stack_frames.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 63.642540700006066,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\062_test_generated_stack_frames-normal.stdout.log",
+        "bytes": 1742630,
+        "sha256": "dd35d7e627e6b7a3622b1e37ca28e70b4a28654cb432905d564d3f101a987175"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\062_test_generated_stack_frames-normal.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "baseline",
+      "name": "test_generated_stack_frames-normal",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_generated_stack_frames.exe",
+        "bytes": 100920320,
+        "sha256": "180127e82bec9411964e869271475aa1d0a29d371c9c19e912a3178a7fcdfa73"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_generated_stack_frames.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "--planted-frame-size"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.19740860001184046,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\063_test_generated_stack_frames-planted-frame-size.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\063_test_generated_stack_frames-planted-frame-size.stderr.log",
+        "bytes": 162,
+        "sha256": "62178acdcdd914dfb0774f24bf4e8d2a291273a6e1d9ee09a589011a75090f55"
+      },
+      "family": "baseline",
+      "name": "test_generated_stack_frames-planted-frame-size",
+      "expected_exit": 1,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_generated_stack_frames.exe",
+        "bytes": 100920320,
+        "sha256": "180127e82bec9411964e869271475aa1d0a29d371c9c19e912a3178a7fcdfa73"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_generated_stack_frames.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "--planted-ra-clobber"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.17871140001807362,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\064_test_generated_stack_frames-planted-ra-clobber.stdout.log",
+        "bytes": 512,
+        "sha256": "581246efe4e77dac31a0d69f32c246726570695e6f58454c49c5508024ec248b"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\064_test_generated_stack_frames-planted-ra-clobber.stderr.log",
+        "bytes": 157,
+        "sha256": "af0358fbf4a45b5e687edca8e915ba1fcd7018ba72f342568d98d193c57b4114"
+      },
+      "family": "baseline",
+      "name": "test_generated_stack_frames-planted-ra-clobber",
+      "expected_exit": 1,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_generated_stack_frames.exe",
+        "bytes": 100920320,
+        "sha256": "180127e82bec9411964e869271475aa1d0a29d371c9c19e912a3178a7fcdfa73"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_allocator.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.10623420000774786,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\065_test_native_retail_renderer_allocator.stdout.log",
+        "bytes": 166,
+        "sha256": "f708c44121d52d01b73f83a75dfd8b1fdf13fd6c0ba74e94147a392ed99f3c70"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\065_test_native_retail_renderer_allocator.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_allocator",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_allocator.exe",
+        "bytes": 3212288,
+        "sha256": "955b90ab637a3938ca937b05de3d79447a7acd5c0303354f7ec133fc46b0f328"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_core.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.08947500001522712,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\066_test_native_retail_renderer_core.stdout.log",
+        "bytes": 171,
+        "sha256": "54ed5645e701324877f26c6ca219a9e9cee520df6088101a6dc82775f91880b0"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\066_test_native_retail_renderer_core.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_core",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_core.exe",
+        "bytes": 6529536,
+        "sha256": "fab6a53a54b2997475b2fad2d7cb3b05ede7a384e34f715c912f2111f4d629b1"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_notifications.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.04145079999580048,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\067_test_native_retail_renderer_notifications.stdout.log",
+        "bytes": 151,
+        "sha256": "5d8f40dd12ad15dec17c3fe0bd612fab5d54c01069564f3a322d45ce90f05cdf"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\067_test_native_retail_renderer_notifications.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_notifications",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_notifications.exe",
+        "bytes": 1995264,
+        "sha256": "9c256d0e2656a8017585f9e24acab01fa945563c2deb14258a25c807b30584a7"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_render_definitions.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11742100000265054,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\068_test_native_retail_render_definitions.stdout.log",
+        "bytes": 236,
+        "sha256": "69e59a1aa98164949b08a6aed6929f9ae0c7d0465bace1c4f1b529776dc37862"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\068_test_native_retail_render_definitions.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_render_definitions",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_render_definitions.exe",
+        "bytes": 3504128,
+        "sha256": "8edd5204eaf26e91e2e0ae6ec1af579a361f16c2cd3c44e3483de91d8f43cdf8"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_profiles.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.10559059999650344,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\069_test_native_retail_renderer_profiles.stdout.log",
+        "bytes": 177,
+        "sha256": "49ac30a05959e1a410c6226a1fe623e8a4fe05f8677cadfba062958b303bb6bc"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\069_test_native_retail_renderer_profiles.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_profiles",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_profiles.exe",
+        "bytes": 3498496,
+        "sha256": "b2c9567166da2bad29ce75d257601ce90f4bd1aac2e68c60e458d75cfd91c7d7"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_matrix.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.09854790000827052,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\070_test_native_retail_renderer_matrix.stdout.log",
+        "bytes": 1284,
+        "sha256": "6a901ffcfa015ecedf4b9a16e0b3012d1bb37480765e4ebd42467238afba4a73"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\070_test_native_retail_renderer_matrix.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_matrix",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_matrix.exe",
+        "bytes": 4612608,
+        "sha256": "05928895f2e40d426dc61b484638c4a4193169bea134f10a70b7c217ca253618"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_frames.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.0909603999753017,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\071_test_native_retail_renderer_frames.stdout.log",
+        "bytes": 273,
+        "sha256": "0bd70b6887b8df8f44ab608afe654425098b915299e1191cabea16bf02fb0f61"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\071_test_native_retail_renderer_frames.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_frames",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_frames.exe",
+        "bytes": 4645376,
+        "sha256": "9704701e8d33a68d0b239b1f12b45666f4df4a8148985e1eabb5e0c0b54aa193"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_streams.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_7_fixtures"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.11514440001337789,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\072_test_native_retail_renderer_streams.stdout.log",
+        "bytes": 343,
+        "sha256": "e35c1ad91f7ad9b5e30b8e08f03f99fc341943ba5aac08e8f0c013347e99ee39"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\072_test_native_retail_renderer_streams.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_streams",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_streams.exe",
+        "bytes": 4652544,
+        "sha256": "0c4ad736770e63321362e466c2d9dcf36a54fc97f10f9bfc614d8e968b64d668"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_cameras.exe",
+        ".",
+        "research/runs/native-xbox-renderer-0405-20261122/depth-expected.tsv"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.25816510000731796,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\073_test_native_retail_renderer_cameras.stdout.log",
+        "bytes": 1068,
+        "sha256": "8576fe39fd76cb406020bb2db81cdb8bd1f75e5a0e484ef7c9f15b1cd6e7646b"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\073_test_native_retail_renderer_cameras.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_cameras",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_cameras.exe",
+        "bytes": 5918208,
+        "sha256": "34396cc7c76bd9ec132737ab75a616a703ad09b4f0355b8cd5b0e9c3b54cb314"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_images.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_9_fixtures",
+        "research/runs/native-xbox-renderer-0406-implementation-20261122/gamma-one-expected.json"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.09511779999593273,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\074_test_native_retail_renderer_images.stdout.log",
+        "bytes": 360,
+        "sha256": "98b66d6149ed8dcc15b31f0795f6ad318cc69d5adf792b1f9693f4311846a752"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\074_test_native_retail_renderer_images.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_images",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_images.exe",
+        "bytes": 5774336,
+        "sha256": "4679787b08143e11b1af6bf0df66d7514dacf2d8c5666d25391bfdc6b7d1f920"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_raster_registration.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.09682619999512099,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\075_test_native_retail_renderer_raster_registration.stdout.log",
+        "bytes": 214,
+        "sha256": "2f0cd2dbd357a45f80bf38c4da722ce811712484c7256b1ea015268bda40917e"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\075_test_native_retail_renderer_raster_registration.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_raster_registration",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_raster_registration.exe",
+        "bytes": 6595072,
+        "sha256": "6738d91d2a16027fc63116020891d2e633be10d34005c0cb32636ac8ed5fd5a1"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_rasters.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.20176269998773932,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\076_test_native_retail_renderer_rasters.stdout.log",
+        "bytes": 329,
+        "sha256": "6141b3459591aceed7ad61509a10837a2a568f8cc908ed22ce375d8f97ffa399"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\076_test_native_retail_renderer_rasters.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_rasters",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_rasters.exe",
+        "bytes": 5803520,
+        "sha256": "a0ecdbd9601b49a7fc058b0c2abe28a8ed55c3aaa41e6109f9aff762eb8bc524"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_textures.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.09284559998195618,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\077_test_native_retail_renderer_textures.stdout.log",
+        "bytes": 78,
+        "sha256": "e3428a8d2c715e7f14c60ecd61be486b2353afedef5f7ba4e1386a15c8fc6073"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\077_test_native_retail_renderer_textures.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_textures",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_textures.exe",
+        "bytes": 4613632,
+        "sha256": "1c06596852a279eca3eaf484b54185e91b3d0256aec56d16366c6d36bb3e178a"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_texture_dictionaries.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.0878023000259418,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\078_test_native_retail_renderer_texture_dictionaries.stdout.log",
+        "bytes": 97,
+        "sha256": "f66e85528b824672f9d502c1f21c59b952fd29fbc1e8fe03f11169a129b34975"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\078_test_native_retail_renderer_texture_dictionaries.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_texture_dictionaries",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_texture_dictionaries.exe",
+        "bytes": 4612608,
+        "sha256": "363c474c700d733f8bb928a0d63e6beba25c7597e363aa0fe176b25a725ef2ea"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_world.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.08769630000460893,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\079_test_native_retail_renderer_world.stdout.log",
+        "bytes": 493,
+        "sha256": "b0a2e35896b4ecb1acb13fa31e5c1dc9d0bf18faf78bba544253812956804814"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\079_test_native_retail_renderer_world.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_world",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_world.exe",
+        "bytes": 4724224,
+        "sha256": "656a7e5aec0a79742f8f0e298ae259ce3043eb9e0f09e8c7fc6d1c75bca709a2"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_materials.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.08812030000262894,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\080_test_native_retail_renderer_materials.stdout.log",
+        "bytes": 87,
+        "sha256": "e91ac48464397ca324e2c887438b714e8b4bfb8af3213f761c6a8e9a81d2350f"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\080_test_native_retail_renderer_materials.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_materials",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_materials.exe",
+        "bytes": 4610560,
+        "sha256": "5ca39296e3dbad2922b0d31cde2f5b220cf9f91fcb57884f5317c6219846babf"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_geometry.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.08518530000583269,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\081_test_native_retail_renderer_geometry.stdout.log",
+        "bytes": 86,
+        "sha256": "547a4faa09623bad10a4b47495ec9f0e2e1deb9c37a5bf505b8ec3349c7d4693"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\081_test_native_retail_renderer_geometry.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_renderer_geometry",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_geometry.exe",
+        "bytes": 4609536,
+        "sha256": "8b02d7238880f5aade32b10f30fb488191a088280e40dcedc337058e13b88675"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_display_movie_presentation.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.22143160001724027,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\082_test_native_retail_display_movie_presentation.stdout.log",
+        "bytes": 885,
+        "sha256": "b560938c60d18efa4c7fcecb083408c730ffb7812d652f42e916a711cd946e5b"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\082_test_native_retail_display_movie_presentation.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_display_movie_presentation",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_display_movie_presentation.exe",
+        "bytes": 4262912,
+        "sha256": "5fd3db989c5f0fc8a6808a01b22013dd4b4e830413c2fe999f4ac64c9563ffe5"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_first_scene_pipeline.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_18_fixtures_first_scene_pipeline"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.2091018999926746,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\083_test_native_retail_first_scene_pipeline.stdout.log",
+        "bytes": 134,
+        "sha256": "cee6caf7e080726ae43b4c2e555740c01c97dba5b6ffbc5dd6e45dfb4995c09d"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\083_test_native_retail_first_scene_pipeline.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_first_scene_pipeline",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_first_scene_pipeline.exe",
+        "bytes": 5426176,
+        "sha256": "7a9bcfa65ab358b828cfb26c0617a37a8353df9484a9bfd931f2b7ced2fdd597"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_archive.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_19_fixtures_archive"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.07848009999725036,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\084_test_native_retail_archive.stdout.log",
+        "bytes": 146,
+        "sha256": "7a53df2f91000df3ea0a1dff10472c3a8d118391b8567f879a9dc2669eac8f43"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\084_test_native_retail_archive.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_archive",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_archive.exe",
+        "bytes": 1714176,
+        "sha256": "e87d28d1e20c8ff62a324bb5145d560aafd2f45c55281bdbdf2d2b726542348e"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_scene_archive.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_20_fixtures_scene_archive"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.1294906999974046,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\085_test_native_retail_scene_archive.stdout.log",
+        "bytes": 137,
+        "sha256": "6e09dff631550e1af36d7be291058d03439289d8b7fd9a9b6f196fa6b547ee11"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\085_test_native_retail_scene_archive.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_scene_archive",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_scene_archive.exe",
+        "bytes": 3873280,
+        "sha256": "25c2309f3660fb81ed247f7f3f7ebc8584a043957c92f19b28f655794dce9ccb"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_archive_mode.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_21_fixtures_archive_mode"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.21672519997810014,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\086_test_native_retail_archive_mode.stdout.log",
+        "bytes": 333,
+        "sha256": "a4e961628fb6e86beef83b2b9a2a46af663adc5f1725f8c6a15c20afbacda343"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\086_test_native_retail_archive_mode.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_archive_mode",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_archive_mode.exe",
+        "bytes": 5415936,
+        "sha256": "a8e60d23630f7a0a9c74884ee4750e05b2d7ba08cfc869fd4d3514b8473ee216"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hud_submission.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.23044689997914247,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\087_test_native_retail_hud_submission.stdout.log",
+        "bytes": 495,
+        "sha256": "f4e4c113752c1038ce5ae118139b935c4c8324f8cc3e0a896ad85f7f475476ae"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\087_test_native_retail_hud_submission.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_hud_submission",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hud_submission.exe",
+        "bytes": 5955072,
+        "sha256": "e91545a367a78d55f470841ba367848f9d1b777123d118aeebfb5b0455b82fd0"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_bundle.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 1.1626793000032194,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\088_test_native_retail_ssf_bundle.stdout.log",
+        "bytes": 172,
+        "sha256": "009d259fc1babfbc66472c93d7eef8c86c3d25fde4a47ceda9784357d603197b"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\088_test_native_retail_ssf_bundle.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_ssf_bundle",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_bundle.exe",
+        "bytes": 1726976,
+        "sha256": "ece67308d9a3468e9ac6f1aed989d9ae6f983a22d90d74e51d9a68377192da8e"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_texture.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\mkda.pak"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.04358860000502318,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\089_test_native_retail_ssf_texture.stdout.log",
+        "bytes": 122,
+        "sha256": "20b8974b8647ee116645955d707278893340911cf3a48eac0d7123b5f7733023"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\089_test_native_retail_ssf_texture.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_ssf_texture",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_texture.exe",
+        "bytes": 1479168,
+        "sha256": "52e22b1f7a29c2e1def7e3599ea7237728db163f1612a00f40764343ca3e56ea"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_scene.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_25_fixtures_ssf_scene"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.6183461000036914,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\090_test_native_retail_ssf_scene.stdout.log",
+        "bytes": 2273,
+        "sha256": "9f6859779b1e3272eae1f458047e9d52b5af5de59c16f7c9d08b3cc989993af4"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\090_test_native_retail_ssf_scene.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_ssf_scene",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_scene.exe",
+        "bytes": 5415424,
+        "sha256": "458ff7dbe92071ddff0ef42e9f635460698e9db04e850af90cb18c6c96e1c30b"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_animation.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.9100215000216849,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\091_test_native_retail_ssf_animation.stdout.log",
+        "bytes": 610,
+        "sha256": "f2958cc90ea3adf881a4b32f583c697f957db74ab0483b041d64c5acbcf9feb8"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\091_test_native_retail_ssf_animation.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_ssf_animation",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_animation.exe",
+        "bytes": 1709568,
+        "sha256": "f0dca57e8d9dccb5b0604243164bdb2dda1240f3dc62e43bc95e1abe16230835"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_interpolation.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.04986800000187941,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\092_test_native_retail_mka_interpolation.stdout.log",
+        "bytes": 75,
+        "sha256": "5e58fa274e2828014c6c4d269a508a789fb3f245a100292fde3dd848f5b35634"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\092_test_native_retail_mka_interpolation.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_mka_interpolation",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_interpolation.exe",
+        "bytes": 526336,
+        "sha256": "8edcdc6f85b8c2a051b6fed2ee88746200b0acaee3f59a8210749e9d4d271104"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_binding.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.03613059999770485,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\093_test_native_retail_mka_binding.stdout.log",
+        "bytes": 67,
+        "sha256": "1b22ff86ae7655251cf2cd25bb8e2e5318a81d5370b365a76cfb210c60d5ce92"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\093_test_native_retail_mka_binding.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_mka_binding",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_binding.exe",
+        "bytes": 821760,
+        "sha256": "2f8e3d8e822d83398f825a963ba8cb52e2f81489564a3acba2917809238b5fe0"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_selectors.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.0396832000114955,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\094_test_native_retail_mka_selectors.stdout.log",
+        "bytes": 114,
+        "sha256": "1e430f5651119eca1ad33993006e99ca0b3c80ef9528040e374efbdae498ba20"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\094_test_native_retail_mka_selectors.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_mka_selectors",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_selectors.exe",
+        "bytes": 801792,
+        "sha256": "3dcd66fa960bfe5be632d38c4cbb46acf8889229eb19af9e1595f078f3cb3d93"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_native_geometry.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_30_fixtures_ssf_native_geometry"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 13.386128100013593,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\095_test_native_retail_ssf_native_geometry.stdout.log",
+        "bytes": 1907,
+        "sha256": "9f9a91cd4cef36adbd28c5ed3b360955e98cbe939ab21ac544da144da511a76b"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\095_test_native_retail_ssf_native_geometry.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "clients31",
+      "name": "test_native_retail_ssf_native_geometry",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_native_geometry.exe",
+        "bytes": 5564928,
+        "sha256": "aafd8f4c76e5be0c38dd01a86cde6eb8153feffdf9529e5175092c34f51dac9d"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+        "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.16609600000083447,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\096_test_native_typed_v2.stdout.log",
+        "bytes": 89,
+        "sha256": "dd0da4596bb6d5c8afa37decc520a646859745c925d366ac5bf0308ba88ce01a"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\096_test_native_typed_v2.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_typed_v2",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2.exe",
+        "bytes": 2005504,
+        "sha256": "05e79dbe7e60817afd4cc6a0f006124cc73fa7cc85fb0c9ed43f9551fb843a11"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2_e2.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.058358200010843575,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\097_test_native_typed_v2_e2.stdout.log",
+        "bytes": 96,
+        "sha256": "08cbdf139f9ab85bfc24a58376ec49e5f99ed15b9216cb8da13f69156348d58b"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\097_test_native_typed_v2_e2.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_typed_v2_e2",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2_e2.exe",
+        "bytes": 2869760,
+        "sha256": "3b87d7705019548a7bc047aa60c546ec319f22f3ba856fc0142cdf4cf5d251fa"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2_retail.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.05406490000314079,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\098_test_native_typed_v2_retail.stdout.log",
+        "bytes": 115,
+        "sha256": "c592a5e386156ba3021dcb40d4d6a684b40c1a55e90cbe31516b48f79ccc4244"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\098_test_native_typed_v2_retail.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_typed_v2_retail",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2_retail.exe",
+        "bytes": 2007040,
+        "sha256": "d9e47a1f6fccda6736042cc68ee6b42a6e41eb6f81168fac70f37768ff713749"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_codegen.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\typed-codegen-output"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.18687190001946874,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\099_test_native_typed_codegen.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\099_test_native_typed_codegen.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_typed_codegen",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_codegen.exe",
+        "bytes": 1632768,
+        "sha256": "a1402879e4d4ae77c171acf253e6d3b5094eb63ee9beaf8808fe406a66364788"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_retail.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.06343550002202392,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\100_test_native_typed_retail.stdout.log",
+        "bytes": 154,
+        "sha256": "20829f60036d64e92e40e9704cd847d3854266d6f11a771d931ffa6fa83639f6"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\100_test_native_typed_retail.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_typed_retail",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_retail.exe",
+        "bytes": 1062400,
+        "sha256": "4743b1bed1b3e86903859986ff1641946dcfd6fd30dceb6867a8fbbd657efa2e"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_scene_fog_reset.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-reference01\\cases.private.tsv"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.1627425999904517,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\101_test_native_retail_scene_fog_reset.stdout.log",
+        "bytes": 152,
+        "sha256": "e76ae445d7e4eb873bf7a0f3d2b3b2303a8ec5653e510594145e861764f3c7cc"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\101_test_native_retail_scene_fog_reset.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_retail_scene_fog_reset",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_scene_fog_reset.exe",
+        "bytes": 5596160,
+        "sha256": "f74df5aa2c9c24d1fa34d97c0d2b784bc92f4f32077dbb6f9cfb73899a7d91c1"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_records_main.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.1557833999977447,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\102_test_native_retail_game_records_main.stdout.log",
+        "bytes": 190,
+        "sha256": "cb1d9ad16651dc0c60956fcbca2578eab5312c88a8dedee8fd7529790e2c382f"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\102_test_native_retail_game_records_main.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_retail_game_records_main",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_records_main.exe",
+        "bytes": 4353024,
+        "sha256": "7daf7d1785678385538a9ea0096ab550d1a3eaa081919cffaab21e643347566e"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_world_object_services.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.09365199998137541,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\103_test_native_retail_world_object_services.stdout.log",
+        "bytes": 208,
+        "sha256": "31546c0f83fc8b7eda97772985678f58bd5e72dfa360bdd1d8530fc5c1b46425"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\103_test_native_retail_world_object_services.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_retail_world_object_services",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_world_object_services.exe",
+        "bytes": 3494912,
+        "sha256": "feceb505ab1d0d81aa720b66195f021c5c2442eb55433cefa231d8b58d66f8c2"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_animation_types.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.09222170000430197,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\104_test_native_retail_animation_types.stdout.log",
+        "bytes": 166,
+        "sha256": "55906e13b12378ae323bf4949a7113574dde6f0de26f9fb2bd2bc2051b465e85"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\104_test_native_retail_animation_types.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_retail_animation_types",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_animation_types.exe",
+        "bytes": 3512320,
+        "sha256": "441cda73d1d2cf28fe2bb26b23e38da3cfa784367665f16fc7e39110c67898d8"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hanim.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.09098979999544099,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\105_test_native_retail_hanim.stdout.log",
+        "bytes": 153,
+        "sha256": "285d1ecbbaf79dcaeec70b0749475a00c4faefea3fa5dc5e549589e8c8bf5d16"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\105_test_native_retail_hanim.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_retail_hanim",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hanim.exe",
+        "bytes": 3519488,
+        "sha256": "2eed4d39e1237c90113bf5c4c8eb82375307baef3a1e453c3a0ceb52cffb5202"
+      },
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_skin_plugins.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.10715669998899102,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\106_test_native_retail_skin_plugins.stdout.log",
+        "bytes": 305,
+        "sha256": "84af702b020ef677b08d597b5fa5d051c76e3708ab1ab72c67a65f50bb2a5daa"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\106_test_native_retail_skin_plugins.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "family": "additional",
+      "name": "test_native_retail_skin_plugins",
+      "expected_exit": 0,
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_skin_plugins.exe",
+        "bytes": 3599360,
+        "sha256": "e5c8d07f0f44c3b436d376f096a6c6378a281f396cbee56c0928f46966cf6e97"
+      },
+      "status": "PASS"
+    }
+  ],
+  "source_plan_receipts": [
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\RESULT.json",
+      "bytes": 93267,
+      "sha256": "6a37aa317c68f3a64a12d017550b1ba5ce4453710a96f1391779139c623428a0"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\all-02\\RESULT.json",
+      "bytes": 68712,
+      "sha256": "9d84a76e366a7748bd468eb999e0bc700f9df953f710479a05b7c022ff074cfa"
+    }
+  ],
+  "input_files": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+      "bytes": 5562792,
+      "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+    },
+    "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-reference01\\cases.private.tsv": {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-reference01\\cases.private.tsv",
+      "bytes": 148492,
+      "sha256": "0e22cf5056153d03d06167fcede982ae829cd1191d5fcf968c80b8261c5f36bc"
+    },
+    "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\f2941a7\\strings.tsv": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\f2941a7\\strings.tsv",
+      "bytes": 28248,
+      "sha256": "e855937a48012755bd4e2bf5bb2ee12629c49e34a7ec78ee1897d3194eb184fd"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\reference-01\\reference-vectors.tsv": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\reference-01\\reference-vectors.tsv",
+      "bytes": 525881,
+      "sha256": "4077398fe5d5a4917c97c58c4204f31f4a8a1579a44d25aa4be8a26aed951f94"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-sound-metadata-resolver-20261122\\expected-metadata.tsv": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-sound-metadata-resolver-20261122\\expected-metadata.tsv",
+      "bytes": 312716,
+      "sha256": "5efbfc7e57e24087bcfc094cb15b81716cd2c4560d3a00d23c569576bf7239c3"
+    }
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\services-pipeline02\\run_full_suite03.py",
+    "bytes": 7994,
+    "sha256": "d11820ca37d3a8a16d277e84a0822c46a0517a1daf5cb4d7a4d6341b28d4130a"
+  },
+  "generated_before": {
+    "native_typed_retail_v2.cpp": {
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\native_typed_retail_v2.cpp",
+      "bytes": 2436741,
+      "sha256": "f6304c308b18e95c14db5c511fa05863178227a5d9800b345132ed025ce102a3"
+    },
+    "native_typed_retail_v2.hpp": {
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\native_typed_retail_v2.hpp",
+      "bytes": 83263,
+      "sha256": "a0c4ec4bc37a54708d8d2519f4e97fc9cb885e9d90bac8d661c8ca518ef820bc"
+    },
+    "e2_dispatch.inc": {
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\e2_dispatch.inc",
+      "bytes": 645695,
+      "sha256": "8f859a53a9baf6e08102264c65c12befa302b4edca650a6191f5ffc00d40826b"
+    }
+  },
+  "build": {
+    "argv": [
+      "C:\\Users\\nahsh\\MKPORT~1\\ARMAGE~1\\DEPEND~1\\ninja\\ninja.exe",
+      "-C",
+      "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+      "-j3",
+      "-v",
+      "test_generated_stack_frames.exe",
+      "test_native_allocation_class.exe",
+      "test_native_content_volume_owner.exe",
+      "test_native_file.exe",
+      "test_native_headless_entry_run.exe",
+      "test_native_movie_gl_device.exe",
+      "test_native_retail_action_history.exe",
+      "test_native_retail_active_overlay.exe",
+      "test_native_retail_animation_types.exe",
+      "test_native_retail_archive.exe",
+      "test_native_retail_archive_mode.exe",
+      "test_native_retail_camera_bootstrap.exe",
+      "test_native_retail_display_movie_presentation.exe",
+      "test_native_retail_first_scene_pipeline.exe",
+      "test_native_retail_frame_work_storage.exe",
+      "test_native_retail_game_pool.exe",
+      "test_native_retail_game_records_main.exe",
+      "test_native_retail_game_resource_registry.exe",
+      "test_native_retail_game_session.exe",
+      "test_native_retail_hanim.exe",
+      "test_native_retail_hud_submission.exe",
+      "test_native_retail_initial_game_tasks.exe",
+      "test_native_retail_initial_reset_arcade.exe",
+      "test_native_retail_input_admission.exe",
+      "test_native_retail_input_assignments.exe",
+      "test_native_retail_input_poll.exe",
+      "test_native_retail_input_roles.exe",
+      "test_native_retail_input_selection.exe",
+      "test_native_retail_input_task_argument.exe",
+      "test_native_retail_loaded_system_art.exe",
+      "test_native_retail_main_frame_gates.exe",
+      "test_native_retail_mka_binding.exe",
+      "test_native_retail_mka_interpolation.exe",
+      "test_native_retail_mka_selectors.exe",
+      "test_native_retail_mode_service.exe",
+      "test_native_retail_movie_variant_oracle.exe",
+      "test_native_retail_online_stub.exe",
+      "test_native_retail_pad_control.exe",
+      "test_native_retail_permanent_strings.exe",
+      "test_native_retail_profile_aggregate_main.exe",
+      "test_native_retail_profile_image.exe",
+      "test_native_retail_profile_input_reset.exe",
+      "test_native_retail_random.exe",
+      "test_native_retail_render_definitions.exe",
+      "test_native_retail_renderer_allocator.exe",
+      "test_native_retail_renderer_cameras.exe",
+      "test_native_retail_renderer_core.exe",
+      "test_native_retail_renderer_frames.exe",
+      "test_native_retail_renderer_geometry.exe",
+      "test_native_retail_renderer_images.exe",
+      "test_native_retail_renderer_materials.exe",
+      "test_native_retail_renderer_matrix.exe",
+      "test_native_retail_renderer_notifications.exe",
+      "test_native_retail_renderer_profiles.exe",
+      "test_native_retail_renderer_raster_registration.exe",
+      "test_native_retail_renderer_rasters.exe",
+      "test_native_retail_renderer_streams.exe",
+      "test_native_retail_renderer_texture_dictionaries.exe",
+      "test_native_retail_renderer_textures.exe",
+      "test_native_retail_renderer_world.exe",
+      "test_native_retail_reset_sound.exe",
+      "test_native_retail_saved_profile_child.exe",
+      "test_native_retail_saved_profile_records.exe",
+      "test_native_retail_scene_archive.exe",
+      "test_native_retail_scene_fog_reset.exe",
+      "test_native_retail_skin_plugins.exe",
+      "test_native_retail_sound_metadata.exe",
+      "test_native_retail_ssf_animation.exe",
+      "test_native_retail_ssf_bundle.exe",
+      "test_native_retail_ssf_native_geometry.exe",
+      "test_native_retail_ssf_scene.exe",
+      "test_native_retail_ssf_texture.exe",
+      "test_native_retail_startup_initialization.exe",
+      "test_native_retail_task_domain.exe",
+      "test_native_retail_task_registry.exe",
+      "test_native_retail_text_storage.exe",
+      "test_native_retail_world_object_services.exe",
+      "test_native_startup_missing_bindings.exe",
+      "test_native_typed_codegen.exe",
+      "test_native_typed_retail.exe",
+      "test_native_typed_v2.exe",
+      "test_native_typed_v2_e2.exe",
+      "test_native_typed_v2_retail.exe",
+      "test_phase4_aot_equivalence.exe",
+      "test_phase5_generated_transform.exe",
+      "test_phase5_index_transform.exe"
+    ],
+    "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 33.22656700000516,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\BUILD.stdout.log",
+      "bytes": 155702,
+      "sha256": "1ef605707d9fbc151df19bd0aefb4cc880d89e2bf5083893e44cd94ffd45b75a"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\logs\\BUILD.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "generated_after": {
+    "native_typed_retail_v2.cpp": {
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\native_typed_retail_v2.cpp",
+      "bytes": 2436741,
+      "sha256": "f6304c308b18e95c14db5c511fa05863178227a5d9800b345132ed025ce102a3"
+    },
+    "native_typed_retail_v2.hpp": {
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\native_typed_retail_v2.hpp",
+      "bytes": 83263,
+      "sha256": "a0c4ec4bc37a54708d8d2519f4e97fc9cb885e9d90bac8d661c8ca518ef820bc"
+    },
+    "e2_dispatch.inc": {
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\e2_dispatch.inc",
+      "bytes": 645695,
+      "sha256": "8f859a53a9baf6e08102264c65c12befa302b4edca650a6191f5ffc00d40826b"
+    }
+  },
+  "generated_bytes_identical": {
+    "native_typed_retail_v2.cpp": true,
+    "native_typed_retail_v2.hpp": true,
+    "e2_dispatch.inc": true
+  },
+  "source_changed": [],
+  "input_changed": [],
+  "source_before": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\SOURCE_BEFORE.json",
+    "bytes": 136798,
+    "sha256": "eee1ba75300dc3670766970631273bcb6a6162f1c3aa896368a2ad41622384c8"
+  },
+  "source_after": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\SOURCE_AFTER.json",
+    "bytes": 136798,
+    "sha256": "eee1ba75300dc3670766970631273bcb6a6162f1c3aa896368a2ad41622384c8"
+  },
+  "passed_by_family": {
+    "baseline": 65,
+    "clients31": 31,
+    "additional": 11
+  },
+  "executed": 107,
+  "not_run": 0
+}

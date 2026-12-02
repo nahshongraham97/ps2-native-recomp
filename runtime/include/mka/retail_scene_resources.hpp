@@ -1,5 +1,6 @@
 #pragma once
 #include "mka/retail_renderer_world.hpp"
+#include "mka/retail_ssf_objects.hpp"
 #include <thread>
 #include <type_traits>
 #include <utility>
@@ -44,6 +45,10 @@ public:
     std::vector<NativeRetailMaterialHandle> materials;
     std::vector<NativeRetailRendererFrameHandle> frames;
     std::vector<RetailSceneObjectResource> scene_objects;
+    // Source Atomic extensions/Geometry refs detach before source Frame cleanup.
+    std::vector<std::shared_ptr<NativeRetailSsfAtomic>> source_atomics;
+    std::vector<std::shared_ptr<NativeRetailSsfClump>> source_clumps;
+    std::vector<std::shared_ptr<NativeRetailSsfGeometry>> source_geometries;
     bool owns_bsp{false};
 private:
     std::shared_ptr<NativeRetailRendererRasters> raster_owner;

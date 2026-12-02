@@ -30,10 +30,16 @@ class NativeRetailRendererMaterials;
 class NativeRetailRendererGeometry;
 class NativeRetailRenderDefinitions;
 class NativeRetailWorldPlugins;
-enum class RetailRendererCoreError {none,owner,wrong_thread,allocation,native_exception,allocator,content,unbound_factory,registration_closed,reentrant,construction,after_effect_unknown};
+class NativeRetailSkinPlugins;
+class NativeAnimationTypeRegistry;
+class NativeRetailHAnimFrames;
+class NativeRetailWorldObjectServices;
+class NativeRetailSsfObjects;
+enum class RetailRendererCoreError {none,owner,wrong_thread,allocation,native_exception,allocator,content,unbound_factory,registration_closed,reentrant,construction,after_effect_unknown,pending_cleanup};
 struct RetailRendererCoreFailure {
  RetailRendererCoreError kind{RetailRendererCoreError::none};const char* operation{""};
  RetailRendererAllocatorFailure allocator;content::ContentVolumeFailure content,cleanup_content;
+ std::uint32_t cleanup_plugin_id{};const char* cleanup_operation{""};
 };
 struct RetailRendererErrorRecord {std::uint32_t plugin{},code{};bool operator==(const RetailRendererErrorRecord&)const=default;};
 struct RetailRendererPluginSpec {std::uint32_t id{},source_payload_bytes{};bool operator==(const RetailRendererPluginSpec&)const=default;};
@@ -63,6 +69,13 @@ struct RetailRendererPluginCallbacks {
  void(*destroy)(NativeRetailRendererCore&) noexcept;
 };
 namespace renderer_required {
+bool construct_animation_plugin_01b7(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_animation_plugin_01b7(NativeRetailRendererCore&)noexcept;
+bool construct_hanim_plugin_011e(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_hanim_plugin_011e(NativeRetailRendererCore&)noexcept;
+bool construct_skin_plugin_0116(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+void destroy_skin_plugin_0116(NativeRetailRendererCore&)noexcept;
+
 bool construct_world_plugin_0501(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 void destroy_world_plugin_0501(NativeRetailRendererCore&)noexcept;
 bool construct_world_plugin_0502(NativeRetailRendererCore&,RetailRendererCoreFailure&);
@@ -176,6 +189,37 @@ class NativeRetailRendererCore final {
   NativeRetailRendererCore* core_;
   std::shared_ptr<NativeRetailGameSession> session_;
  };
+ class SourceSkinServiceLease {
+ public:
+  SourceSkinServiceLease(SourceSkinServiceLease&&)noexcept;
+  SourceSkinServiceLease(const SourceSkinServiceLease&)=delete;
+  SourceSkinServiceLease& operator=(const SourceSkinServiceLease&)=delete;
+  ~SourceSkinServiceLease();
+ private:
+  friend class NativeRetailRendererCore;
+  SourceSkinServiceLease(NativeRetailRendererCore* core,std::shared_ptr<NativeRetailGameSession> session,
+      std::shared_ptr<NativeRetailRendererCore> retained)noexcept
+   :core_(core),session_(std::move(session)),retained_(std::move(retained)){}
+  NativeRetailRendererCore* core_;
+  std::shared_ptr<NativeRetailGameSession> session_;
+  std::shared_ptr<NativeRetailRendererCore> retained_;
+ };
+
+ class SourceAnimationServiceLease {
+ public:
+  SourceAnimationServiceLease(SourceAnimationServiceLease&&)noexcept;
+  SourceAnimationServiceLease(const SourceAnimationServiceLease&)=delete;
+  SourceAnimationServiceLease& operator=(const SourceAnimationServiceLease&)=delete;
+  ~SourceAnimationServiceLease();
+ private:
+  friend class NativeRetailRendererCore;
+  SourceAnimationServiceLease(NativeRetailRendererCore* core,std::shared_ptr<NativeRetailGameSession> session,
+      std::shared_ptr<NativeRetailRendererCore> retained)noexcept
+   :core_(core),session_(std::move(session)),retained_(std::move(retained)){}
+  NativeRetailRendererCore* core_;
+  std::shared_ptr<NativeRetailGameSession> session_;
+  std::shared_ptr<NativeRetailRendererCore> retained_;
+ };
 public:
  bool same_session(const std::shared_ptr<NativeRetailGameSession>& session) const noexcept {
   return session && session_.lock()==session;
@@ -202,7 +246,21 @@ public:
  std::optional<bool> initialize_core(RetailRendererCoreFailure&);
  std::optional<std::vector<RetailRendererPluginSpec>> registered(RetailRendererCoreFailure&)const noexcept;
  bool initialize_world_plugins(RetailRendererCoreFailure&)noexcept;
+ bool initialize_skin_plugins(RetailRendererCoreFailure&)noexcept;
+ bool initialize_animation_types(RetailRendererCoreFailure&)noexcept;
+ bool initialize_hanim_plugins(RetailRendererCoreFailure&)noexcept;
+ std::shared_ptr<NativeAnimationTypeRegistry> animation_types(RetailRendererCoreFailure&)const noexcept;
+ std::shared_ptr<NativeRetailHAnimFrames> hanim_frames(RetailRendererCoreFailure&)const noexcept;
+ std::shared_ptr<NativeRetailSkinPlugins> skin_plugins(RetailRendererCoreFailure&)const noexcept;
+ // Engaged-null proves registry absence under actual live Core admission.
+ std::optional<std::shared_ptr<NativeRetailSkinPlugins>> skin_plugins_if_registered(RetailRendererCoreFailure&)const noexcept;
+
  std::shared_ptr<NativeRetailWorldPlugins> world_plugins(RetailRendererCoreFailure&)const noexcept;
+ std::optional<std::shared_ptr<NativeRetailWorldPlugins>> world_plugins_if_registered(RetailRendererCoreFailure&)const noexcept;
+ std::shared_ptr<NativeRetailWorldObjectServices> world_object_services(RetailRendererCoreFailure&)const noexcept;
+ std::optional<std::shared_ptr<NativeRetailWorldObjectServices>> world_object_services_if_registered(RetailRendererCoreFailure&)const noexcept;
+ std::shared_ptr<NativeRetailSsfObjects> ssf_objects(RetailRendererCoreFailure&)const noexcept;
+ std::optional<std::shared_ptr<NativeRetailSsfObjects>> ssf_objects_if_registered(RetailRendererCoreFailure&)const noexcept;
  std::optional<std::size_t> module_0501_count(RetailRendererCoreFailure&)const noexcept;
  std::optional<std::size_t> module_0503_count(RetailRendererCoreFailure&)const noexcept;
  std::optional<std::size_t> module_050a_count(RetailRendererCoreFailure&)const noexcept;
@@ -253,7 +311,7 @@ public:
  memory::NativeHeapIdentity allocator_identity()const noexcept{return allocator_->owner_identity();}
 private:
  NativeRetailRendererCore(std::weak_ptr<NativeRetailGameSession>,std::shared_ptr<NativeRetailRendererAllocatorService>,content::NativeContentVolume&&);
- bool access(RetailRendererCoreFailure&)const noexcept;
+ bool access(RetailRendererCoreFailure&,bool allow_pending_cleanup=false)const noexcept;
  bool construct_with_profile(ConstructionProfile,std::span<const ConstructionOverride>,RetailRendererCoreFailure&);
  std::optional<DiagnosticServiceLease> begin_diagnostic_service(std::uint32_t,RetailRendererCoreFailure&)noexcept;
  bool activate_game_render_definitions(RetailRendererCoreFailure&);
@@ -327,6 +385,36 @@ private:
  friend class NativeRetailWorldPlugins;
  std::optional<SourceWorldServiceLease> begin_world_service(std::uint32_t,RetailRendererCoreFailure&)noexcept;
  std::shared_ptr<NativeRetailWorldPlugins> world_plugins_;
+ std::shared_ptr<NativeRetailWorldObjectServices> world_object_services_;
+ bool construct_world_object_services(RetailRendererCoreFailure&);
+ void retire_world_object_services()noexcept;
+ friend class NativeRetailSsfObjects;
+ std::shared_ptr<NativeRetailSsfObjects> ssf_objects_;
+ bool ssf_cleanup_pending_{};
+ const char* ssf_cleanup_operation_{""};
+ bool construct_ssf_objects(RetailRendererCoreFailure&);
+ bool finish_ssf_object_cleanup(RetailRendererCoreFailure&)noexcept;
+ void retire_ssf_objects()noexcept;
+ std::shared_ptr<NativeRetailSkinPlugins> skin_plugins_;
+ std::shared_ptr<NativeAnimationTypeRegistry> animation_types_;
+ std::shared_ptr<NativeRetailHAnimFrames> hanim_frames_;
+ bool animation_types_registered_{},hanim_registered_{},animation_factory_active_{};
+ bool register_animation_service(std::uint32_t,RetailRendererPluginCallbacks,bool&,RetailRendererCoreFailure&)noexcept;
+ std::optional<SourceAnimationServiceLease> begin_animation_service(std::uint32_t,RetailRendererCoreFailure&)noexcept;
+ bool construct_animation_types(RetailRendererCoreFailure&);
+ bool construct_hanim_frames(RetailRendererCoreFailure&);
+ void retire_animation_types()noexcept;
+ void retire_hanim_frames()noexcept;
+ friend bool renderer_required::construct_animation_plugin_01b7(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_animation_plugin_01b7(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::construct_hanim_plugin_011e(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_hanim_plugin_011e(NativeRetailRendererCore&)noexcept;
+ bool skin_factory_active_{};
+ std::optional<SourceSkinServiceLease> begin_skin_service(std::uint32_t,RetailRendererCoreFailure&)noexcept;
+ friend class NativeRetailSkinPlugins;
+ friend bool renderer_required::construct_skin_plugin_0116(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend void renderer_required::destroy_skin_plugin_0116(NativeRetailRendererCore&)noexcept;
+
  bool world_factory_active_{};
  std::atomic<std::size_t> module_0501_count_{},module_0503_count_{},module_050a_count_{},module_050b_count_{};
  friend bool renderer_required::construct_world_plugin_0501(NativeRetailRendererCore&,RetailRendererCoreFailure&);

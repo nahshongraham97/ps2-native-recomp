@@ -1,0 +1,113 @@
+{
+  "status": "PASS_WINDOWS_EOL_RECOGNIZED_REAL_WHITESPACE_STILL_REJECTED",
+  "policy": "blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+  "default_canonical_failure": {
+    "argv": [
+      "diff",
+      "--check",
+      "--",
+      "runtime",
+      "tests",
+      "cmake"
+    ],
+    "exit_code": 2,
+    "stdout": "runtime/include/mka/retail_camera_world.hpp:9: trailing whitespace.\n+class NativeRetailGameSession;\nruntime/include/mka/retail_camera_world.hpp:39: trailing whitespace.\n+ friend class NativeRetailRenderCameras;\nruntime/include/mka/retail_camera_world.hpp:70: trailing whitespace.\n+ friend class NativeRetailGameSession;\n",
+    "stderr": ""
+  },
+  "windows_eol_check": {
+    "argv": [
+      "-c",
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+      "diff",
+      "--check",
+      "--",
+      "runtime",
+      "tests",
+      "cmake"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "controls": [
+    {
+      "name": "valid_crlf",
+      "expected_whitespace_error": false,
+      "actual": {
+        "argv": [
+          "-c",
+          "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+          "diff",
+          "--no-index",
+          "--check",
+          "--",
+          "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\before.cpp",
+          "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\valid_crlf.cpp"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "space",
+      "expected_whitespace_error": true,
+      "actual": {
+        "argv": [
+          "-c",
+          "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+          "diff",
+          "--no-index",
+          "--check",
+          "--",
+          "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\before.cpp",
+          "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\space.cpp"
+        ],
+        "exit_code": 3,
+        "stdout": "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\space.cpp:1: trailing whitespace.\n+int native; \n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "tab",
+      "expected_whitespace_error": true,
+      "actual": {
+        "argv": [
+          "-c",
+          "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+          "diff",
+          "--no-index",
+          "--check",
+          "--",
+          "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\before.cpp",
+          "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\tab.cpp"
+        ],
+        "exit_code": 3,
+        "stdout": "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\tab.cpp:1: trailing whitespace.\n+int native;\t\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "blank_eof",
+      "expected_whitespace_error": true,
+      "actual": {
+        "argv": [
+          "-c",
+          "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+          "diff",
+          "--no-index",
+          "--check",
+          "--",
+          "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\before.cpp",
+          "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\blank_eof.cpp"
+        ],
+        "exit_code": 3,
+        "stdout": "D:\\Codex\\work\\mkar-stageb-next-20261201\\git-eol-policy01\\blank_eof.cpp:2: new blank line at EOF.\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "persistent_configuration_changes": false,
+  "source_byte_changes": false,
+  "reason": "Preserve exactly measured native Windows header bytes; three CRLF line endings were classified as trailing whitespace. Recognize CR at EOL per process while retaining all default whitespace error categories."
+}

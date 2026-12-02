@@ -149,7 +149,7 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
         r.need(parts[1].id==14&&parts[2].id==26,RetailSsfGeometryError::chunk,"SSF clump frame and geometry order",parts[1].at);
         r.need(atomic_count<=parts.size()-4&&parts.size()==std::size_t(atomic_count)+4,RetailSsfGeometryError::chunk,"SSF clump atomic count and complete partition",parts[0].at);
         r.shape(parts.back(),3,0,"SSF clump unknown extension");
-        RetailSsfGeometryData result;result.atomic_index=selection.atomic_index;result.morph_index=selection.morph_index;
+        RetailSsfGeometryData result;result.source_atomic_count=atomic_count;result.source_light_count=r.word(parts[0].begin+4);result.source_camera_count=r.word(parts[0].begin+8);result.atomic_index=selection.atomic_index;result.morph_index=selection.morph_index;
         const auto frame_chunks=r.children(parts[1].begin,parts[1].end);
         r.need(!frame_chunks.empty()&&frame_chunks[0].id==1&&frame_chunks[0].end-frame_chunks[0].begin>=4,RetailSsfGeometryError::frame,"SSF frame list structure",parts[1].at);
         const auto frame_count=r.word(frame_chunks[0].begin);
@@ -222,6 +222,11 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                     if(i==selection.atomic_index) {
                         result.right_to_render=std::array<std::uint32_t,2>{r.word(e.begin),r.word(e.begin+4)};
                     }
+                } else if(e.id==0x116u) {
+                    if(i==selection.atomic_index){
+                        r.need(result.atomic_skin_stream.empty(),RetailSsfGeometryError::unsupported_plugin,"SSF duplicate Atomic Skin chunk",e.at);
+                        result.atomic_skin_stream.assign(bytes.begin()+e.begin,bytes.begin()+e.end);
+                    }
                 } else if(e.id==0x120u) {
                     const auto sz=e.end-e.begin;
                     r.need(sz>=4&&(sz%4)==0,RetailSsfGeometryError::unsupported_plugin,"SSF atomic 0x120 extension extent",e.at);
@@ -244,6 +249,7 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
         // geometries may have stream-consumer lengths that are not nesting bounds.
         r.need(geometry.end-geometry.begin>=28&&r.word(geometry.begin)==1,RetailSsfGeometryError::geometry,"SSF selected geometry fixed header",geometry.at);
         result.geometry_flags=r.word(geometry.begin+12);
+        result.serialized_geometry.assign(bytes.begin()+geometry.at,bytes.begin()+geometry.end);
         r.need(!optimized||(result.geometry_flags&0x01000000u),RetailSsfGeometryError::selection,
             "SSF optimized topology requires native serialized geometry",geometry.at);
         if(result.geometry_flags&0x01000000u) {
@@ -252,6 +258,7 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
             const auto p0=geometry.begin+12;
             const auto flags=r.word(p0),triangle_count=r.word(p0+4),vertex_count=r.word(p0+8),morph_count=r.word(p0+12);
             result.native_declared_triangle_count=triangle_count;
+            result.native_declared_vertex_count=vertex_count;
             r.need(morph_count>=1&&selection.morph_index==0,RetailSsfGeometryError::selection,"SSF native geometry morph selection",p0);
             r.need(vertex_count&&triangle_count,RetailSsfGeometryError::geometry,"SSF native geometry vertex and triangle counts",p0);
             r.need(morph_count<=(geometry.end-(p0+16))/24,RetailSsfGeometryError::range,"SSF native geometry morph extent",p0+16);
@@ -261,6 +268,7 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                 const auto radius=r.scalar(mp+12);
                 const auto has_v=r.word(mp+16),has_n=r.word(mp+20);
                 r.need(radius>=0&&has_v==0&&has_n==0,RetailSsfGeometryError::geometry,"SSF native geometry morph must have zero non-native arrays",mp);
+                result.source_morph_bounds.push_back({center,radius});
                 if(i==0){result.bound_center=center;result.bound_radius=radius;}
                 mp+=24;
             }
@@ -291,8 +299,14 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
             const auto ex_end=ssf_geometry_detail::bounded_chunk_end(ep,ex_len,geometry.end);
             r.need(bool(ex_end)&&ex_id==3,RetailSsfGeometryError::unsupported_plugin,"SSF native extension bounds",ep);
             const auto ext=r.children(ep+12,*ex_end);
-            r.need(ext.size()==1&&ext[0].id==0x50e,RetailSsfGeometryError::unsupported_plugin,"SSF native geometry requires rwID_BINMESHPLG",ep);
-            const auto& bm=ext[0];
+            const auto binmesh=std::find_if(ext.begin(),ext.end(),[](const auto& e){return e.id==0x50e;});
+            r.need(binmesh!=ext.end()&&std::count_if(ext.begin(),ext.end(),[](const auto& e){return e.id==0x50e;})==1,
+                RetailSsfGeometryError::unsupported_plugin,"SSF native geometry requires one BINMESH",ep);
+            for(const auto& e:ext)if(e.id!=0x50e){
+                r.need(e.id==0x116&&result.geometry_skin_stream.empty(),RetailSsfGeometryError::unsupported_plugin,"SSF native Geometry unknown or duplicate extension",e.at);
+                result.geometry_skin_stream.assign(bytes.begin()+e.begin,bytes.begin()+e.end);
+            }
+            const auto& bm=*binmesh;
             r.need(bm.end-bm.begin>=12,RetailSsfGeometryError::topology,"SSF native binmesh header",bm.at);
             const auto strip=r.word(bm.begin),meshes=r.word(bm.begin+4);
             r.need(strip<=1&&meshes>=1&&meshes<=material_count&&bm.end-bm.begin==12+std::size_t(meshes)*8,
@@ -661,8 +675,8 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                     else dp=vend;
                 }
             }
-            if(np<geometry.end) {
-                r.need(is_skinned_pipe&&geometry.end-np>=20,RetailSsfGeometryError::skinned_native_pipe_unsupported,"SSF native geometry trailing skinning/custom pipe unsupported",np);
+            if(result.geometry_flags&0x100u) {
+                r.need(geometry.end-np>=20,RetailSsfGeometryError::skinned_native_pipe_unsupported,"SSF native geometry trailing skinning/custom pipe unsupported",np);
                 r.need(r.word(np)==1u&&r.word(np+8)==0x1803ffffu,RetailSsfGeometryError::skinned_native_pipe_unsupported,"SSF native RpSkin trailing struct header invalid",np);
                 auto sp=np+12;
                 const auto platform_id=r.word(sp);
@@ -685,7 +699,12 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                 }
                 sp+=used_bone_count;
                 skin_data.inv_bind_matrices.resize(bone_count);
+                skin_data.full_inverse_bind_matrices.resize(bone_count);
                 for(std::size_t bi=0;bi<bone_count;++bi) {
+                    //22B058 copies all64 serialized bytes. The fourth words
+                    // are not affine coordinates; retain their exact bits.
+                    // Validate only the twelve numeric lanes below.
+                    for(unsigned lane=0;lane<16;++lane)skin_data.full_inverse_bind_matrices[bi][lane]=std::bit_cast<float>(r.word(sp+lane*4));
                     skin_data.inv_bind_matrices[bi]={
                         {r.scalar(sp+0),r.scalar(sp+4),r.scalar(sp+8)},
                         {r.scalar(sp+16),r.scalar(sp+20),r.scalar(sp+24)},
@@ -694,9 +713,10 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                     };
                     sp+=64;
                 }
-                const auto num_meshes=r.word(sp+4),num_rle=r.word(sp+8);
+                for(unsigned group=0;group<4;++group)skin_data.vertices_by_secondary_influences[group]=r.word(sp+group*4);
                 sp+=16;
-                r.need(num_meshes==0&&num_rle==0&&sp==geometry.end,RetailSsfGeometryError::skinned_native_pipe_unsupported,"SSF native RpSkin split-data or trailing bytes unsupported",sp);
+                r.need(sp==geometry.end,RetailSsfGeometryError::skinned_native_pipe_unsupported,"SSF compact RpSkin trailing bytes unsupported",sp);
+                result.compact_skin_stream.assign(bytes.begin()+np,bytes.begin()+sp);
                 for(const auto& v:result.vertices) {
                     for(unsigned k=0;k<4;++k) {
                         if(v.bone_weights[k]>0.0f) {
@@ -706,6 +726,7 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
                 }
                 result.skin=std::move(skin_data);
             } else {
+                r.need(np==geometry.end,RetailSsfGeometryError::skinned_native_pipe_unsupported,"SSF native geometry bytes without source0x100 compact-Skin selector",np);
                 r.need(!is_skinned_pipe,RetailSsfGeometryError::skinned_native_pipe_unsupported,"SSF skinned native geometry missing RpSkin trailing data",np);
             }
             r.need(!result.triangles.empty(),RetailSsfGeometryError::topology,"SSF native geometry produced zero triangles",geometry.at);
@@ -735,6 +756,7 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
             fits(1,24);const RetailRendererPoint3 center{r.scalar(p),r.scalar(p+4),r.scalar(p+8)};const auto radius=r.scalar(p+12);
             const auto has_vertices=r.word(p+16),has_normals=r.word(p+20);p+=24;
             r.need(radius>=0&&has_vertices<=1&&has_normals<=1,RetailSsfGeometryError::geometry,"SSF source morph sphere or attribute booleans",p-24);
+            result.source_morph_bounds.push_back({center,radius});
             if(i==selection.morph_index){r.need(has_vertices,RetailSsfGeometryError::geometry,"SSF selected morph has no source vertices",p-8);result.bound_center=center;result.bound_radius=radius;}
             for(unsigned attribute=0;attribute<2;++attribute)if(attribute?has_normals:has_vertices) {
                 // Original22BD90 aligns each source position/normal array to16,
@@ -760,10 +782,16 @@ std::optional<RetailSsfGeometryData> decode_retail_ssf_geometry(std::span<const 
         }
         for(const auto& t:result.triangles)r.need(t.material<result.materials.size(),RetailSsfGeometryError::topology,"SSF source triangle material index",gc[0].at);
         const auto ext=r.children(gc[2].begin,gc[2].end);
-        r.need(ext.size()==1&&ext[0].id==0x50e,RetailSsfGeometryError::unsupported_plugin,"SSF unknown geometry extension",gc[2].at);
+        const auto binmesh=std::find_if(ext.begin(),ext.end(),[](const auto& e){return e.id==0x50e;});
+        r.need(binmesh!=ext.end()&&std::count_if(ext.begin(),ext.end(),[](const auto& e){return e.id==0x50e;})==1,
+            RetailSsfGeometryError::unsupported_plugin,"SSF requires one Geometry BINMESH",gc[2].at);
+        for(const auto& e:ext)if(e.id!=0x50e){
+            r.need(e.id==0x116&&result.geometry_skin_stream.empty(),RetailSsfGeometryError::unsupported_plugin,"SSF unknown or duplicate Geometry extension",e.at);
+            result.geometry_skin_stream.assign(bytes.begin()+e.begin,bytes.begin()+e.end);
+        }
         // The BINMESH index stream is retained source corroboration, not a VIF
         // device. Rendering uses the independently serialized triangle records.
-        const auto& bm=ext[0];r.need(bm.end-bm.begin>=12,RetailSsfGeometryError::topology,"SSF binmesh header",bm.at);
+        const auto& bm=*binmesh;r.need(bm.end-bm.begin>=12,RetailSsfGeometryError::topology,"SSF binmesh header",bm.at);
         auto q=bm.begin;const auto strip=r.word(q),meshes=r.word(q+4),indices=r.word(q+8);q+=12;
         r.need(strip<=1&&meshes&&meshes<=material_count,RetailSsfGeometryError::topology,"SSF binmesh topology or material count",bm.at);
         std::uint64_t seen=0;

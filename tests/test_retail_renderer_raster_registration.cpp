@@ -23,7 +23,7 @@ void operator delete(void* p,std::size_t)noexcept{std::free(p);}
 using namespace mka::retail;
 namespace {
 void check(bool ok,const char* reason){if(!ok)throw std::runtime_error(reason);}
-unsigned suffix_calls{},allocation_cuts{};bool callback_refused{};
+unsigned allocation_cuts{};bool callback_refused{};
 struct Fixture {
  NativeRetailStartupState startup;mka::input::ControllerInput input;NativeRetailMainState main;
  StartupFailure sf;RetailRendererCoreFailure f;RetailRendererAllocatorFailure af;
@@ -50,35 +50,6 @@ bool reject_constructor(NativeRetailRendererCore& core,RetailRendererCoreFailure
 }
 void never_destroy(NativeRetailRendererCore&)noexcept{std::abort();}
 }
-namespace mka::retail::renderer_required {
-// Still-unimplemented factories/math must NEVER execute in this metadata test.
-#define UNPORTED(ID) \
- bool construct_core_plugin_##ID(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();} \
- void destroy_core_plugin_##ID(NativeRetailRendererCore&)noexcept{std::abort();}
-UNPORTED(0403) UNPORTED(0404) UNPORTED(0405) UNPORTED(0406) UNPORTED(0407)
-UNPORTED(0408) UNPORTED(0409) UNPORTED(0412) UNPORTED(040a) UNPORTED(040b)
-#undef UNPORTED
-void transform_point_exact(RetailRendererPoint3&,const RetailRendererPoint3&,const RetailRendererAffine&){std::abort();}
-void transform_points_exact(std::span<RetailRendererPoint3>,std::span<const RetailRendererPoint3>,const RetailRendererAffine&){std::abort();}
-void transform_vector_exact(RetailRendererPoint3&,const RetailRendererPoint3&,const RetailRendererAffine&){std::abort();}
-void transform_vectors_exact(std::span<RetailRendererPoint3>,std::span<const RetailRendererPoint3>,const RetailRendererAffine&){std::abort();}
-bool multiply_affines_19f680(RetailRendererAffine&,const RetailRendererAffine&,const RetailRendererAffine&,RetailRendererMatrixFailure&){std::abort();}
-bool classify_matrix_1a0240(RetailRendererMatrixValue&,const RetailRendererMatrixTolerances&,RetailRendererMatrixFailure&){std::abort();}
-bool invert_nonidentity_matrix_1a07a0(RetailRendererMatrixValue&,const RetailRendererMatrixValue&,RetailRendererMatrixFailure&){std::abort();}
-// NO object-extension registration/cleanup fixtures: both are production.
-}
-namespace mka::retail::scene_bootstrap_required {
-RetailStartupGate continue_first_scene_at_126420(NativeRetailMainState&,
- std::shared_ptr<NativeRetailRendererCore> core,StartupFailure& f){
- ++suffix_calls;RetailRendererCoreFailure cf;auto definition=core->raster_extension(cf);
- check(bool(definition),"actual CoreInit publishes real metadata before still-required suffix");
- check(definition->observe(cf)==RetailRendererRasterExtensionSpec{0x40c,false,false,false},
-       "original ID and all three explicit null callbacks");
- f={StartupError::game_session,"test-only entire EngineOpen/Start suffix refusal"};
- return RetailStartupGate::native_failure;
-}
-bool continue_scene_reset_at_125d60(NativeRetailMainState&,StartupFailure&){std::abort();}
-}
 static_assert(!std::is_copy_constructible_v<NativeRetailRendererRasterExtensionRegistration>);
 static_assert(!std::is_default_constructible_v<NativeRetailRendererRasterExtensionRegistration>);
 int main(int argc,char** argv)try{
@@ -86,8 +57,8 @@ int main(int argc,char** argv)try{
  {
   Fixture x(root);auto core=x.core();
   check(!core->raster_extension(x.f)&&x.f.kind==RetailRendererCoreError::owner,"no fabricated pre-registration handle");
-  check(main_binding::initialize_retail_first_scene(x.main,x.sf)==RetailStartupGate::native_failure&&suffix_calls==1,
-        "actual connected first-scene reaches real CoreInit registration then explicit suffix refusal");
+  check(main_binding::initialize_retail_first_scene(x.main,x.sf)==RetailStartupGate::native_failure,
+        "actual first-scene remains gated after real CoreInit metadata; no test suffix overrides production");
   auto definition=core->raster_extension(x.f);check(bool(definition),"production metadata retained by actual Core");
   auto initialized=core->initialize_core(x.f);
   check(initialized&&!*initialized&&core->raster_extension(x.f)==definition,"repeated CoreInit preserves actual metadata identity");

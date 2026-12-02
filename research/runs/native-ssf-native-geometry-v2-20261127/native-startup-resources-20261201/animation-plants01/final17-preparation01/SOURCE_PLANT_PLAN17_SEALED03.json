@@ -1,0 +1,479 @@
+{
+  "schema": "mkar.animation-services.source-plans.v1",
+  "status": "SEALED_ACTUAL_FOUR_TARGET_BUILDLESS_FOCUS_SEVENTEEN_PLANTS_NOT_RUN",
+  "source_root": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+  "families": {
+    "registry": {
+      "target": "test_native_retail_animation_types.exe",
+      "fixture": "tests/test_retail_animation_types.cpp",
+      "ready": "NATIVE_ANIMATION_TYPES_READY",
+      "passed": "PASS_NATIVE_ANIMATION_TYPES",
+      "fail_prefix": "FAIL animation types: ",
+      "argv": [
+        "{volume}"
+      ],
+      "positive_source": "runtime/src/native/retail_animation_types.cpp"
+    },
+    "hanim": {
+      "target": "test_native_retail_hanim.exe",
+      "fixture": "tests/test_retail_hanim.cpp",
+      "ready": "NATIVE_HANIM_READY",
+      "passed": "PASS_NATIVE_HANIM",
+      "fail_prefix": "FAIL HAnim: ",
+      "argv": [
+        "{volume}"
+      ],
+      "positive_source": "runtime/src/native/retail_hanim.cpp"
+    },
+    "skin": {
+      "target": "test_native_retail_skin_plugins.exe",
+      "fixture": "tests/test_retail_skin_plugins.cpp",
+      "ready": "NATIVE_SKIN_PLUGIN_RESOURCES_READY",
+      "passed": "PASS_NATIVE_SKIN_PLUGIN_RESOURCES",
+      "fail_prefix": "FAIL native Skin resources: ",
+      "argv": [
+        "{volume}"
+      ],
+      "positive_source": "runtime/src/native/retail_skin_resources.cpp"
+    }
+  },
+  "plants": [
+    {
+      "name": "registry_codec_refusal_swallowed",
+      "family": "registry",
+      "source": "runtime/src/native/retail_animation_types.cpp",
+      "edits": [
+        {
+          "old": "if(f.kind!=NativeAnimationError::none)return {};",
+          "new": "if(f.kind==NativeAnimationError::none){}"
+        }
+      ],
+      "expected_assertion": "native codec refusal cannot be swallowed by post-callback admission",
+      "proof": "Preserve actual callback failure even if it returns a typed value.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "registry_duplicate_error_plugin_corrupt",
+      "family": "registry",
+      "source": "runtime/src/native/retail_animation_types.cpp",
+      "edits": [
+        {
+          "old": "errors_->store({0x1b7,0},f.core)",
+          "new": "errors_->store({0x1b8,0},f.core)"
+        }
+      ],
+      "expected_assertion": "310330 duplicate stores original19F460 record",
+      "proof": "Source first-error record has plugin1B7/code0.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "registry_interpolator_source_arguments_swapped",
+      "family": "registry",
+      "source": "runtime/src/native/retail_animation_types.cpp",
+      "edits": [
+        {
+          "old": "NativeAnimationInterpolator(weak_from_this(),count,max_frame_size,std::move(frames))",
+          "new": "NativeAnimationInterpolator(weak_from_this(),max_frame_size,count,std::move(frames))"
+        }
+      ],
+      "expected_assertion": "310450 count and size metadata retain distinct source arguments",
+      "proof": "Actual count200 and max-frame36 remain distinct metadata.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "hanim_serialized_node_index_replaced",
+      "family": "hanim",
+      "source": "runtime/src/native/retail_hanim.cpp",
+      "edits": [
+        {
+          "old": "for(std::uint32_t i=0;i<count;++i){const auto at=20+std::size_t(i)*12;d.nodes.push_back({word(at),word(at+4),word(at+8),{}});}",
+          "new": "for(std::uint32_t i=0;i<count;++i){const auto at=20+std::size_t(i)*12;d.nodes.push_back({word(at),i,word(at+8),{}});}"
+        }
+      ],
+      "expected_assertion": "21B380 retains serialized node ID/index/flags independently",
+      "proof": "Read serialized9/4 indices rather than invent sequential0/1.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "hanim_unproduced_palette_invented",
+      "family": "hanim",
+      "source": "runtime/src/native/retail_hanim.cpp",
+      "edits": [
+        {
+          "old": "if(!(d.flags&2u))h->matrices_.resize(d.nodes.size());",
+          "new": "if(!(d.flags&2u))h->matrices_.assign(d.nodes.size(),RetailRendererMatrixValue{});"
+        }
+      ],
+      "expected_assertion": "HAnim allocated palette remains unproduced instead of identity",
+      "proof": "An allocated palette must not become fabricated produced matrices.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "hanim_empty_source_clears_destination",
+      "family": "hanim",
+      "source": "runtime/src/native/retail_hanim.cpp",
+      "edits": [
+        {
+          "old": "if(clone){hierarchies_.push_back(clone);target->hierarchy=clone;clone->owner_frame_=dst;}",
+          "new": "if(clone){hierarchies_.push_back(clone);target->hierarchy=clone;clone->owner_frame_=dst;}else target->hierarchy.reset();"
+        }
+      ],
+      "expected_assertion": "21B280 source-null hierarchy preserves destination hierarchy",
+      "proof": "Original source-null copy preserves existing destination hierarchy.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "skin_raw_weight_prefix_numeric_zero",
+      "family": "skin",
+      "source": "runtime/src/native/retail_skin_resources.cpp",
+      "edits": [
+        {
+          "old": "while(b.maximum_weights<4&&std::bit_cast<std::uint32_t>(vertex.weights[b.maximum_weights])!=0)",
+          "new": "while(b.maximum_weights<4&&vertex.weights[b.maximum_weights]!=0.0f)"
+        }
+      ],
+      "expected_assertion": "raw -0/subnormal words contribute to source prefix and used list",
+      "proof": "Raw-prefix zero policy differs from arithmetic float zero.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "skin_index255_weight_carry_wrong_bit",
+      "family": "skin",
+      "source": "runtime/src/native/retail_skin_resources.cpp",
+      "edits": [
+        {
+          "old": "const auto carry=palette==255?0x400u:0u;",
+          "new": "const auto carry=palette==255?0x800u:0u;"
+        }
+      ],
+      "expected_assertion": "source index255 carry survives as weight value without packed address",
+      "proof": "Original byte-index255 carry contributes weight bit10.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "skin_native_influence_counts_dropped",
+      "family": "skin",
+      "source": "runtime/src/native/retail_skin_resources.cpp",
+      "edits": [
+        {
+          "old": "if(native)for(auto& count:b.vertices_by_secondary_influences)count=r.word();",
+          "new": "if(native)for(auto& count:b.vertices_by_secondary_influences){(void)r.word();count=0;}"
+        }
+      ],
+      "expected_assertion": "native influence counts and split remap retained",
+      "proof": "Consume serialized words but deliberately drop their logical counts.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "skin_resource_reentry_guard_disabled",
+      "family": "skin",
+      "source": "runtime/src/native/retail_skin_resources.cpp",
+      "edits": [
+        {
+          "old": "if(busy_&&!own_operation){fail(f,RetailSkinPluginError::reentrant,\"Skin data operation active\");return {};}",
+          "new": "if(busy_&&!own_operation&&!active_){fail(f,RetailSkinPluginError::reentrant,\"Skin data operation active\");return {};}"
+        }
+      ],
+      "expected_assertion": "Skin resource birth excludes nested publication",
+      "proof": "Actual one-shot allocation observer must refuse nested publication.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "ssf504_core_pending_admission_bypassed",
+      "family": "skin",
+      "source": "runtime/src/native/retail_renderer_core.cpp",
+      "edits": [
+        {
+          "old": "if(ssf_cleanup_pending_&&!allow_pending_cleanup){",
+          "new": "if(false&&ssf_cleanup_pending_&&!allow_pending_cleanup){"
+        }
+      ],
+      "expected_assertion": "pending Core refuses public504 getter and reconstruction",
+      "proof": "First affected immutable check occurs in birth observer before draw admission test; disabled Core pending guard permits attempted replay with wrong refusal kind.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "ssf504_finish_retry_skipped",
+      "family": "skin",
+      "source": "runtime/src/native/retail_renderer_ssf_objects.cpp",
+      "edits": [
+        {
+          "old": "if(!ssf_cleanup_pending_)return true;",
+          "new": "if(ssf_cleanup_pending_)return true;"
+        }
+      ],
+      "expected_assertion": "Core finish retry drains actual arenas and clears pending state",
+      "proof": "Skip retained-store cleanup after reverse Frame callbacks; metadata observer must still see actual arenas/pending state.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "skin_retired_tombstone_after_parent_admission",
+      "family": "skin",
+      "source": "runtime/src/native/retail_skin_resources.cpp",
+      "edits": [
+        {
+          "old": "if(!active_){fail(f,RetailSkinPluginError::retired,\"Skin data service retired\");return {};}",
+          "new": "/* source plant: defer tombstone to existing post-parent active check */"
+        }
+      ],
+      "expected_assertion": "actual Core preserves504 pending stores until ordered Frame teardown resolves retry",
+      "proof": "Restores actual failed parent-first admission while preserving immutable thread check and existing late active/identity check. PendingCore refusal masks retired Skin state and blocks Atomic cleanup.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "source_pose_actual_binding_forced_false",
+      "family": "skin",
+      "source": "runtime/src/native/retail_ssf_objects.cpp",
+      "edits": [
+        {
+          "old": "return !geometry->binding.empty();",
+          "new": "return false;"
+        }
+      ],
+      "expected_assertion": "CPU source draw requires pose from actual SkinData without decoded mesh optional",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "source_pose_empty_binding_forced_true",
+      "family": "skin",
+      "source": "runtime/src/native/retail_ssf_objects.cpp",
+      "edits": [
+        {
+          "old": "return !geometry->binding.empty();",
+          "new": "return true;"
+        }
+      ],
+      "expected_assertion": "CPU source draw does not require pose when actual Skin binding is empty",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "source_pose_live_requirement_recheck_skipped",
+      "family": "skin",
+      "source": "runtime/src/native/retail_ssf_objects.cpp",
+      "edits": [
+        {
+          "old": "if(*current!=requires_skin_pose_)return fail",
+          "new": "if(false&&*current!=requires_skin_pose_)return fail"
+        }
+      ],
+      "expected_assertion": "CPU source borrow refuses actual Skin binding requirement change",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "name": "source_pose_move_invents_requirement",
+      "family": "skin",
+      "source": "runtime/src/native/retail_ssf_objects.cpp",
+      "edits": [
+        {
+          "old": "requires_skin_pose_(other.requires_skin_pose_)",
+          "new": "requires_skin_pose_(true)"
+        }
+      ],
+      "expected_assertion": "CPU source draw does not require pose when actual Skin binding is empty",
+      "first_assertion_note": "The returned Draw may move into optional before explicit moved-borrow check; first empty-binding assertion is deliberately the expected earliest failure, not an invented later assertion.",
+      "status": "CURRENT_CANONICAL_STATIC_NOT_COMPILED_NOT_RUN"
+    }
+  ],
+  "positive_controls": [
+    {
+      "name": "positive_registry_hanim",
+      "family": "hanim",
+      "sources": [
+        "runtime/src/native/retail_animation_types.cpp",
+        "runtime/src/native/retail_hanim.cpp"
+      ],
+      "edits": []
+    },
+    {
+      "name": "positive_skin",
+      "family": "skin",
+      "sources": [
+        "runtime/src/native/retail_skin_resources.cpp",
+        "runtime/src/native/retail_renderer_core.cpp",
+        "runtime/src/native/retail_renderer_ssf_objects.cpp",
+        "runtime/src/native/retail_ssf_objects.cpp"
+      ],
+      "edits": []
+    }
+  ],
+  "frozen_source_pins": {
+    "runtime/src/native/retail_hanim.cpp": "1b0056d9b74867fe258078960badd5282b8f5185dc01a61f37b7d68f8a7d895c",
+    "tests/test_retail_hanim.cpp": "05e4961adef0af8e14594f095367b974fc19ef376945c2c0a25403dd315bef95",
+    "runtime/src/native/retail_animation_types.cpp": "a6243078046f9376129eb52485feadb74e002176b0ae1e8cb7ede16e8d476b14",
+    "tests/test_retail_animation_types.cpp": "43e069763e38a9225496293b0249dd47a69821b867df9de20c1442998644cbb6",
+    "runtime/src/native/retail_skin_resources.cpp": "3b4999498b9237d725b45cb724aca2364f3b55a2b644a4025948e714e1f27c41",
+    "tests/test_retail_skin_plugins.cpp": "f7f24236f02dc32a37dad4de8d8e2f06451a83d3c3c29581025e815a846914a2",
+    "runtime/src/native/retail_renderer_core.cpp": "e021a4a0387036107a2aa3fc54af0b80211e596b3f392c5f2d15ff18a29b81ad",
+    "runtime/src/native/retail_renderer_ssf_objects.cpp": "a3d57a2710c8de3e5bf5278642af08094f54aa2c7bc4f157d466c5c10dfb4c79",
+    "runtime/src/native/retail_ssf_objects.cpp": "74110691bf578f0bf227b2cd80dc06e5427af80a963992ad3266f079a838d49d",
+    "runtime/src/native/retail_ssf_object_store.cpp": "e8586873d534df52ff0a34496be2dc6f161b0deebac1b8aca3f723fd9a67ddf7",
+    "runtime/src/native/retail_renderer_skin_integration.cpp": "34330e5153cfd6ce82c53cc4595fc6f88a6d924359f9062e5fc9a7e537c486b8",
+    "runtime/src/native/retail_renderer_animation_integration.cpp": "adfde7a401c6a8e5b29923f17ccec6cb8f59085856fc084e46cf5b23465b3bc0",
+    "runtime/src/native/retail_first_scene_world_plugins_required.cpp": "0c4f3e047344d63c986034e74ee2a6119a92e9cdc61bad89147b0c925c881b9a",
+    "runtime/src/native/retail_first_scene_game_plugins_required.cpp": "ee0c2b38a3333e5117c414394b8e7114cfde52b83fdba1abeb8cf4cae3197b6f",
+    "runtime/src/native/retail_hanim_animation.cpp": "2bc06ee97bb9e166dfe896df1c1827fe4bb71f7b1091728fe277767b3db9bcce",
+    "runtime/src/native/retail_renderer_world.cpp": "28358f7291827f2979b85dc131c3db1b0edb6ff9d8bdaf064ead54da3c64fcf0",
+    "runtime/src/native/retail_renderer_cameras.cpp": "4bd28d444f5f18700edad7466ef95334ef24e8a756508ee567fbde235e71bfaa",
+    "runtime/src/native/retail_scene_archive.cpp": "b63d1d9490456ec030b4b8fc692cda21562755632bd69a9dd91c4888551b0702",
+    "runtime/src/native/retail_ssf_skin_binding.cpp": "da90e244fe6a21e4c7355e38186f3c8404ba2d99472aecc24603dea32f949799",
+    "tests/test_retail_world_object_services.cpp": "8c7bc8d0d5e37f15e9b27f9d791aa97abc7170f05283ee7407c3abc5f56ec9de",
+    "runtime/include/mka/retail_renderer_core.hpp": "e9adfebd175617cfacd27cd49564832d4c026f34f70c0e913a321acc23f42ae0",
+    "runtime/include/mka/retail_ssf_objects.hpp": "732ce1b448e67217d408c69a9a532b604854c2661763830c5bfbab1e519a80ac",
+    "runtime/include/mka/retail_ssf_object_store.hpp": "87234aae3c3f0a86d8b2d13bacaf24acfaea82757232c780c4abdccfaece0203",
+    "runtime/include/mka/retail_renderer_world.hpp": "b3f0cc8e9eb80acef4fa3e14a9b7c084d5106657aa02eca1a914e50e5982f6c0",
+    "runtime/include/mka/retail_scene_resources.hpp": "cf1bca095a1b109805b686c63d601d4e7d48bcccea7e8efb86e886e0386af26c",
+    "runtime/include/mka/retail_scene_archive.hpp": "e250a16ca24a7310f9a5daa8c3186cf8ea902a4d036e7733198a89c1664d9173",
+    "cmake/native_game.cmake": "82f7dd97bf6c1b8aa68dc273f759c42c3a3ab2bf1b371e24f6449128b48ef8a6",
+    "runtime/src/native/retail_ssf_geometry.cpp": "14b2d9805bb9003158deb3a9d087fc38773beb5270b6e727b872ef300296556f"
+  },
+  "build_receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-02\\RESULT.json",
+    "bytes": 17613,
+    "sha256": "f08f6d20eb53c111e0f5eabd0c77acd367566eee8438dada6a38652850f8c5b8"
+  },
+  "artifact_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-02\\ARTIFACTS_AFTER.json",
+    "bytes": 237077,
+    "sha256": "5717f2b3399acdce050310d522f264aee3aafc16dad3f77d4a179addc10bc6d0"
+  },
+  "historical_actual_units": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\ssf-objects-units02\\RESULT.json",
+    "sha256": "c8e519f7abff887cafb6026cca44573a7c22cbebdcc99e3d4de1853b5eacfa4a",
+    "note": "Actual four-target PASS, not finalfreeze; raw log counts retained verbatim, no missing source/object pins invented"
+  },
+  "execution_requirements": [
+    "Root final source freeze",
+    "Fresh passing measured focused receipt with source/artifact/binary pins",
+    "PLAN02 sealed against that receipt",
+    "Two private controls must pass before any plant",
+    "Only exit1+READY+unique immutable assertion is rejection credit; no compile failure/crash/timeout credit"
+  ],
+  "prior_plan": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\FUTURE_SOURCE_PLANT_PLAN17.json",
+    "bytes": 22139,
+    "sha256": "cab4738e0556fe5ea08323e36f4b641c0a0fe2aa050ff33ec9a81b56483461ed"
+  },
+  "source_delta": [
+    {
+      "path": "tests/test_retail_skin_plugins.cpp",
+      "old_sha256": "c5d40ac8881abe29abc6535c95e795dbde2cba2a4a4be8130ef110547fbf5c11",
+      "current_sha256": "78206263161f0c877d14f8b42fd2436b07ce84f3c031259ea0fc7c9a6c0a358e",
+      "reason": "Current revised Skin producer/native component; no old1040 epoch join inferred"
+    }
+  ],
+  "pending_revision": {
+    "final_current_fixture": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_skin_plugins.cpp",
+      "bytes": 44777,
+      "sha256": "3a87ae5025e147b5e3d331f3b38c87ea1eb6532600c8b9bcbef3c36ceeaa70ae"
+    },
+    "check_source": "void check(bool okay,const char* why){\n    ++checks;if(okay)return;\n    // A planted broken cleanup path may be impossible to unwind safely.\n    // Report its actual assertion as normal failure before any secondary\n    // destructor invariant failure can mask it. Mutant cleanup earns no credit.\n    std::fprintf(stderr,\"FAIL native Skin resources: %s\\n\",why);\n    std::exit(EXIT_FAILURE);\n}",
+    "mechanics": "Only failed assertion prints+exit1; no failing-mutant teardown credit. All positive cleanup assertions unchanged.",
+    "new_unit_result": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\ssf-objects-units05\\RESULT.json",
+      "bytes": 5076,
+      "sha256": "97cd813af7015cef2c0b4fafefa30e25a7bfcc3d89764d53eaa5b81fac3a14b5"
+    },
+    "old_1040_1941_epochs_not_repinned": true
+  },
+  "deferred_epoch_candidate": {
+    "name": "ssf504_atomic_engine_epoch_ignored",
+    "family": "skin",
+    "source": "runtime/src/native/retail_ssf_objects.cpp",
+    "edits": [
+      {
+        "old": "if(registered_&&engine_lifetime_.expired())return fail(f,RetailSsfObjectError::retired,\"SSF Atomic0504 engine lifetime retired\");",
+        "new": "if(false&&registered_&&engine_lifetime_.expired())return fail(f,RetailSsfObjectError::retired,\"SSF Atomic0504 engine lifetime retired\");"
+      }
+    ],
+    "expected_assertion": "revoked504 engine epoch rejects a still-registered busy Atomic and draw",
+    "proof": "A registered busy Atomic must report revoked engine epoch before ordinary reentry/admission; immutable test checks exact retired kind.",
+    "status": "STATIC_REVIEWED_NOT_COMPILED_NOT_EXECUTED"
+  },
+  "current_measured_receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\ssf-objects-units04\\RESULT.json",
+    "sha256": "8ecd6411b4b17053c0be04ba0b4bf24470691d811b7b8343544732181b01be68",
+    "bytes": 5077
+  },
+  "retirement_negative_limit": "Fail-fast immutable check now avoids destructor unwinding, but actual mutant must still compile and exit1 with READY+exact assertion; this static plan does not prove rejection.",
+  "closure_extra_sources": [
+    "runtime/src/native/retail_ssf_object_store.cpp",
+    "runtime/src/native/retail_renderer_skin_integration.cpp",
+    "runtime/src/native/retail_renderer_animation_integration.cpp",
+    "runtime/src/native/retail_first_scene_world_plugins_required.cpp",
+    "runtime/src/native/retail_first_scene_game_plugins_required.cpp",
+    "runtime/src/native/retail_hanim_animation.cpp",
+    "runtime/src/native/retail_renderer_world.cpp",
+    "runtime/src/native/retail_renderer_cameras.cpp",
+    "runtime/src/native/retail_scene_archive.cpp",
+    "runtime/src/native/retail_ssf_skin_binding.cpp",
+    "tests/test_retail_world_object_services.cpp",
+    "runtime/src/native/retail_ssf_geometry.cpp"
+  ],
+  "closure_extra_binaries": [
+    "test_native_retail_world_object_services.exe"
+  ],
+  "reviewed_source_delta_from_plan04": [
+    {
+      "path": "tests/test_retail_skin_plugins.cpp",
+      "before": "0c29d446abec37508f152566d04a6369b2177f4300fa00bf290fa6a8b71e97a8",
+      "current": "3a87ae5025e147b5e3d331f3b38c87ea1eb6532600c8b9bcbef3c36ceeaa70ae"
+    }
+  ],
+  "proposal": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\DELIVERY01.json",
+    "bytes": 5294,
+    "sha256": "0afb2b50a126ab19e2db6d20c9b147dc2f51930ccd219ed482fe926c4a3a676f"
+  },
+  "requires_new_approved_driver": false,
+  "renderer_guard_plants_not_credited": [
+    {
+      "name": "source_atomic_diagnostic_palette_guard_removed",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "operation": "source Atomic cannot consume diagnostic bone Frames/matrices or inverse-bind palette",
+      "status": "BLOCKED_ACTUAL_GPU_ROUTE_UNEXECUTED_REAL_WORLD0507_PIPELINE_REQUIRED"
+    },
+    {
+      "name": "source_atomic_produced_hanim_guard_removed",
+      "source": "runtime/src/native/retail_renderer_cameras.cpp",
+      "operation": "source Atomic Skin rendering requires actual produced HAnim palette consumer",
+      "status": "BLOCKED_ACTUAL_GPU_ROUTE_UNEXECUTED_REAL_WORLD0507_PIPELINE_REQUIRED"
+    }
+  ],
+  "closure_observation_families": {
+    "world_objects": {
+      "target": "test_native_retail_world_object_services.exe",
+      "fixture": "tests/test_retail_world_object_services.cpp",
+      "positive_source": "runtime/src/native/retail_world_object_services.cpp"
+    }
+  },
+  "reviewed_source_deltas": [
+    {
+      "path": "runtime/src/native/retail_scene_archive.cpp",
+      "before": "07762d73343a669cacd60323559494f22091e7f24124f4b01752618a09c95258",
+      "after": "b63d1d9490456ec030b4b8fc692cda21562755632bd69a9dd91c4888551b0702",
+      "reason": "Root authorized actual sourceOwners/skinned early refusal and unconditional actualAtomic sourceOwned ingress; canonical lines436..454 and645 inspected."
+    }
+  ],
+  "pending_decoder": {
+    "path": "runtime/src/native/retail_ssf_geometry.cpp",
+    "before": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\DECODER_BEFORE_PENDING_FIX.cpp",
+      "bytes": 63279,
+      "sha256": "14b2d9805bb9003158deb3a9d087fc38773beb5270b6e727b872ef300296556f"
+    },
+    "limit": "Only exact one-line authored decoder delta may be reviewed by sealer. Never relax numeric census acceptance or repin unrelated source."
+  },
+  "expected_runtime_controls": {
+    "focused_targets": 4,
+    "mutation_family_clients": 3,
+    "private_positive_controls": 2,
+    "source_plants": 17,
+    "gpu_guard_plants": 0
+  },
+  "seal_limits": [
+    "ActualCPU component positive execution only; no rendererGPU guard execution claim.",
+    "Exactly2private positives and17normal-exit named failures still required; compile/crash/timeout never count.",
+    "No threshold decrease or historical Skin decoder census repin implied."
+  ]
+}

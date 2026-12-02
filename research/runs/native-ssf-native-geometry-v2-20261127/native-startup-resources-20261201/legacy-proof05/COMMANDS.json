@@ -1,0 +1,110 @@
+[
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_generated_transform.exe",
+      "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+    ],
+    "exit_code": 0,
+    "seconds": 10.978489999979502,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_00.stdout.log",
+      "bytes": 748,
+      "sha256": "ee24a1c6c640b3274fce170bf730b35e477d7a7a85aa24bc5c5ca3f6965ca8c2"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_00.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "argv": [
+      "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_generated_transform.exe",
+      "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+      "--planted-failure-mode"
+    ],
+    "exit_code": 1,
+    "seconds": 0.06054569999105297,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_01.stdout.log",
+      "bytes": 207,
+      "sha256": "6993959884a20b6f8d69548e79b93d59a50e176e9d54c5d15315d747e7e962c8"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_01.stderr.log",
+      "bytes": 97,
+      "sha256": "44243c5ec34ccf1242ef49619bfeff6b8ea7f8fb749aa781784c664bf0b52ae6"
+    }
+  },
+  {
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\transform_generated_units.py",
+      "--repo",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "--compiler",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "--audit-native",
+      "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-overlay-initializers"
+    ],
+    "exit_code": 0,
+    "seconds": 0.24582559999544173,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_02.stdout.log",
+      "bytes": 252,
+      "sha256": "ecf9bbaf59c9c510a13a5856dfa63e3d557c41e270a8af52d542d80e9ea5fc80"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_02.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "argv": [
+      "C:\\Python315\\python.exe",
+      "-B",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\transform_generated_units.py",
+      "--repo",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "--compiler",
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "--audit-native",
+      "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\renamed_accessor.cpp"
+    ],
+    "exit_code": 1,
+    "seconds": 0.19517000002088025,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_03.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_03.stderr.log",
+      "bytes": 66,
+      "sha256": "31f57635f6e1640dcfa0b0b06f47539a50f371a914ee8bf5ce026760bd32e386"
+    }
+  },
+  {
+    "argv": [
+      "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-nm.exe",
+      "--undefined-only",
+      "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_transformed_overlay_initializers.a"
+    ],
+    "exit_code": 0,
+    "seconds": 0.05693760002031922,
+    "stdout": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_04.stdout.log",
+      "bytes": 38,
+      "sha256": "1982a9c5af0a8f53fe2998a633f6c41045cdc1f72ad1174ca150018584e8e94a"
+    },
+    "stderr": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\command_04.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

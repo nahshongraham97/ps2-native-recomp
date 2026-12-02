@@ -1,0 +1,377 @@
+{
+  "status": "READ_ONLY_BOUNDED_ARTIFACT_DELTA_NO_REPIN",
+  "old_generated_dir": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49",
+  "new_generated_dir": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc",
+  "generated": [
+    {
+      "leaf": "native_typed_retail_v2.hpp",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\native_typed_retail_v2.hpp",
+        "bytes": 83263,
+        "sha256": "a0c4ec4bc37a54708d8d2519f4e97fc9cb885e9d90bac8d661c8ca518ef820bc"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc\\native_typed_retail_v2.hpp",
+        "bytes": 83263,
+        "sha256": "a0c4ec4bc37a54708d8d2519f4e97fc9cb885e9d90bac8d661c8ca518ef820bc"
+      },
+      "byte_identical": true
+    },
+    {
+      "leaf": "native_typed_retail_v2.cpp",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\native_typed_retail_v2.cpp",
+        "bytes": 2436741,
+        "sha256": "f6304c308b18e95c14db5c511fa05863178227a5d9800b345132ed025ce102a3"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc\\native_typed_retail_v2.cpp",
+        "bytes": 2436741,
+        "sha256": "f6304c308b18e95c14db5c511fa05863178227a5d9800b345132ed025ce102a3"
+      },
+      "byte_identical": true
+    },
+    {
+      "leaf": "e2_dispatch.inc",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\e2_dispatch.inc",
+        "bytes": 645695,
+        "sha256": "8f859a53a9baf6e08102264c65c12befa302b4edca650a6191f5ffc00d40826b"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc\\e2_dispatch.inc",
+        "bytes": 645695,
+        "sha256": "8f859a53a9baf6e08102264c65c12befa302b4edca650a6191f5ffc00d40826b"
+      },
+      "byte_identical": true
+    }
+  ],
+  "archive": {
+    "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_typed_v2_retail.a",
+    "bytes": 1013784,
+    "sha256": "00087bd3aa7bebc4e7373a7e54c814e008fec3a505d994f01135ceaeb1e8ec5d"
+  },
+  "undefined_symbols": [
+    "mka::retail::NativeRetailGameSession::auxiliary_second(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::scalar_mode(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_auxiliary_first_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::store_auxiliary_second_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::store_record_word_64deb8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e0dc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e1f0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::store_scalar_mode_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::validate_current_thread(mka::retail::RetailGameSessionFailure&) const"
+  ],
+  "undefined_symbols_identical_to_strict04": true,
+  "disallowed_new_dependencies": [],
+  "compile_recipe_comparisons": [
+    {
+      "source": "runtime/src/native/retail_animation_types.cpp",
+      "old_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_animation_types.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_animation_types.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_animation_types.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_animation_types.cpp\"",
+      "new_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_animation_types.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_animation_types.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_animation_types.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_animation_types.cpp\"",
+      "only_generated_include_key_changed": true
+    },
+    {
+      "source": "runtime/src/native/retail_hanim.cpp",
+      "old_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_hanim.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_hanim.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_hanim.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_hanim.cpp\"",
+      "new_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_hanim.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_hanim.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_hanim.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_hanim.cpp\"",
+      "only_generated_include_key_changed": true
+    },
+    {
+      "source": "runtime/src/native/retail_skin_resources.cpp",
+      "old_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_skin_resources.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_skin_resources.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_skin_resources.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_skin_resources.cpp\"",
+      "new_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_skin_resources.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_skin_resources.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_skin_resources.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_skin_resources.cpp\"",
+      "only_generated_include_key_changed": true
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_core.cpp",
+      "old_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_core.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_core.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_core.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_core.cpp\"",
+      "new_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_core.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_core.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_core.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_core.cpp\"",
+      "only_generated_include_key_changed": true
+    },
+    {
+      "source": "runtime/src/native/retail_renderer_ssf_objects.cpp",
+      "old_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_ssf_objects.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_ssf_objects.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_ssf_objects.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_ssf_objects.cpp\"",
+      "new_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_ssf_objects.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_ssf_objects.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_renderer_ssf_objects.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_renderer_ssf_objects.cpp\"",
+      "only_generated_include_key_changed": true
+    },
+    {
+      "source": "runtime/src/native/retail_ssf_objects.cpp",
+      "old_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49 -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_ssf_objects.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_ssf_objects.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_ssf_objects.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_ssf_objects.cpp\"",
+      "new_compile_command": "\"C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe\"  -ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77 -ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include\" -isystem \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2\" -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_ssf_objects.cpp.obj -MF CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_ssf_objects.cpp.obj.d -o CMakeFiles/mka_native_retail_startup.dir/runtime/src/native/retail_ssf_objects.cpp.obj -c \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/src/native/retail_ssf_objects.cpp\"",
+      "only_generated_include_key_changed": true
+    }
+  ],
+  "coff_comparisons": [
+    {
+      "label": "typed_v2_retained_old_key_object",
+      "scope": "Exact retained canonical old/new generated object; excludes only COFF timestamp/debug sections and compares other section bytes/flags/resolved relocation targets.",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_typed_v2_retail.dir\\native-typed-v2-bbe181238eb51252646fea87ee9414a775a3be3b98769a637f1661a1b464bf49\\native_typed_retail_v2.cpp.obj",
+        "bytes": 931592,
+        "sha256": "7de066294992efdf7833235e69bba90b156b7c4b11123f4597dcada12a90a158"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_typed_v2_retail.dir\\native-typed-v2-e6fda0c4ddc1a798989eb29e8b4e004f49a59373bf702225ac0f10a5133498dc\\native_typed_retail_v2.cpp.obj",
+        "bytes": 931592,
+        "sha256": "a09e2f597c1a308ccf955fa9dda2147b366bdb868b203e9b405d5ed14a4de8d8"
+      },
+      "old_timestamp": 1796164870,
+      "new_timestamp": 1796169175,
+      "old_debug_sections": [
+        ".debug$S"
+      ],
+      "new_debug_sections": [
+        ".debug$S"
+      ],
+      "nondebug_section_changes": [],
+      "nondebug_sections_and_symbol_resolved_relocations_identical": true
+    },
+    {
+      "label": "runtime/src/native/retail_animation_types.cpp",
+      "scope": "Old-key private POSITIVE unchanged-source object versus current canonical object; source filename/quote-directory differ. This is not an exact old canonical object copy.",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-02\\positive_registry_hanim\\candidate_0.obj",
+        "bytes": 69706,
+        "sha256": "ea6b952d2043a3ff49e7efea571e2f91fd714703ea6edd84c46dc67d976943cd"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_animation_types.cpp.obj",
+        "bytes": 69724,
+        "sha256": "c3e86a02b14e18020d2b97ba6a13958646e9af503d71b4ba8c70f67739818ea7"
+      },
+      "old_timestamp": 1796168023,
+      "new_timestamp": 1796169194,
+      "old_debug_sections": [
+        ".debug$S"
+      ],
+      "new_debug_sections": [
+        ".debug$S"
+      ],
+      "nondebug_section_changes": [],
+      "nondebug_sections_and_symbol_resolved_relocations_identical": true
+    },
+    {
+      "label": "runtime/src/native/retail_hanim.cpp",
+      "scope": "Old-key private POSITIVE unchanged-source object versus current canonical object; source filename/quote-directory differ. This is not an exact old canonical object copy.",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-02\\positive_registry_hanim\\candidate_1.obj",
+        "bytes": 110764,
+        "sha256": "c3bf697093799e44352f0ad5793b57267e90e8da6851a0e5e09ae38963cb9cad"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_hanim.cpp.obj",
+        "bytes": 110764,
+        "sha256": "189610126e9d4a8c7c90aeb32a2e441bac0d23a58c9708a8a289438d58a51bb5"
+      },
+      "old_timestamp": 1796168025,
+      "new_timestamp": 1796169195,
+      "old_debug_sections": [
+        ".debug$S"
+      ],
+      "new_debug_sections": [
+        ".debug$S"
+      ],
+      "nondebug_section_changes": [],
+      "nondebug_sections_and_symbol_resolved_relocations_identical": true
+    },
+    {
+      "label": "runtime/src/native/retail_skin_resources.cpp",
+      "scope": "Old-key private POSITIVE unchanged-source object versus current canonical object; source filename/quote-directory differ. This is not an exact old canonical object copy.",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-02\\positive_skin\\candidate_0.obj",
+        "bytes": 123853,
+        "sha256": "25a0ad021175031facf6823a6662b4ea150e4e481c6d6bb1999f914b41b1b94a"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_skin_resources.cpp.obj",
+        "bytes": 123871,
+        "sha256": "f443466336d170ccf2a96c57b62e3ab5a7b131f6fd8998c999f1b2484b2472a4"
+      },
+      "old_timestamp": 1796168030,
+      "new_timestamp": 1796169192,
+      "old_debug_sections": [
+        ".debug$S"
+      ],
+      "new_debug_sections": [
+        ".debug$S"
+      ],
+      "nondebug_section_changes": [],
+      "nondebug_sections_and_symbol_resolved_relocations_identical": true
+    },
+    {
+      "label": "runtime/src/native/retail_renderer_core.cpp",
+      "scope": "Old-key private POSITIVE unchanged-source object versus current canonical object; source filename/quote-directory differ. This is not an exact old canonical object copy.",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-02\\positive_skin\\candidate_1.obj",
+        "bytes": 96738,
+        "sha256": "cd2403e32eb81c6fd6d28022c3f9fdd6e184327f8cd6ba3d92dd1ead03dcf0ab"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_core.cpp.obj",
+        "bytes": 96756,
+        "sha256": "0fe7ea4a57dcf78d1b1c3930eea02dd79c5df3016fd9cf5d3b5ead57198f4367"
+      },
+      "old_timestamp": 1796168032,
+      "new_timestamp": 1796169190,
+      "old_debug_sections": [
+        ".debug$S"
+      ],
+      "new_debug_sections": [
+        ".debug$S"
+      ],
+      "nondebug_section_changes": [],
+      "nondebug_sections_and_symbol_resolved_relocations_identical": true
+    },
+    {
+      "label": "runtime/src/native/retail_renderer_ssf_objects.cpp",
+      "scope": "Old-key private POSITIVE unchanged-source object versus current canonical object; source filename/quote-directory differ. This is not an exact old canonical object copy.",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-02\\positive_skin\\candidate_2.obj",
+        "bytes": 11733,
+        "sha256": "5d281dd56bc81ae0027736b22795b94fdfe19445311db5c9b0bce41600c0dbad"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_ssf_objects.cpp.obj",
+        "bytes": 11751,
+        "sha256": "e12a8f5e9310ead4cb9d8fa7e657598eef9f2e2cb6cd615132d2e0a82d75b0ad"
+      },
+      "old_timestamp": 1796168033,
+      "new_timestamp": 1796169193,
+      "old_debug_sections": [
+        ".debug$S"
+      ],
+      "new_debug_sections": [
+        ".debug$S"
+      ],
+      "nondebug_section_changes": [],
+      "nondebug_sections_and_symbol_resolved_relocations_identical": true
+    },
+    {
+      "label": "runtime/src/native/retail_ssf_objects.cpp",
+      "scope": "Old-key private POSITIVE unchanged-source object versus current canonical object; source filename/quote-directory differ. This is not an exact old canonical object copy.",
+      "old": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-02\\positive_skin\\candidate_3.obj",
+        "bytes": 151175,
+        "sha256": "037eeabd7c3ddbee97a93ec9d744db27c7a8bc8fd4cde85a95888e04ed7a109d"
+      },
+      "new": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_ssf_objects.cpp.obj",
+        "bytes": 151193,
+        "sha256": "295f250fa080c472295705a952e35918fb420c610ae5778f700661859ae6b545"
+      },
+      "old_timestamp": 1796168036,
+      "new_timestamp": 1796169193,
+      "old_debug_sections": [
+        ".debug$S"
+      ],
+      "new_debug_sections": [
+        ".debug$S"
+      ],
+      "nondebug_section_changes": [],
+      "nondebug_sections_and_symbol_resolved_relocations_identical": true
+    }
+  ],
+  "changed_artifacts_from_validation": [
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_typed_v2_retail.a",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_typed_v2_retail.a",
+      "expected_sha256": "b29781a8d3328fd64b53b757df822d297f494e916b45459c2b2dc9ba1d375bc4",
+      "actual_sha256": "00087bd3aa7bebc4e7373a7e54c814e008fec3a505d994f01135ceaeb1e8ec5d",
+      "matches": false
+    },
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_animation_types.cpp.obj",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_animation_types.cpp.obj",
+      "expected_sha256": "4318f1f7702b22f920ce6e72479f716cc039d33742bcda3a118b5875649e2f1c",
+      "actual_sha256": "c3e86a02b14e18020d2b97ba6a13958646e9af503d71b4ba8c70f67739818ea7",
+      "matches": false
+    },
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_retail_startup.a",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_retail_startup.a",
+      "expected_sha256": "54410413aef46bbf4aa94c68ed836262b06fad9badc5d7f9152e4e998e699780",
+      "actual_sha256": "1d9e4d00458d79d1f5bf60f9a4bfc8e2f1d5ad9c441efdc2eb9c6f298edec2bc",
+      "matches": false
+    },
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_retail_system_art_cpu.a",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_retail_system_art_cpu.a",
+      "expected_sha256": "13431fc2c46710906a3f45c048da4fb2072f281b7b471a73402c92a516a1a3b4",
+      "actual_sha256": "6ae20aac14935d0fd1277e7835a4d3f642312a2ce8b3e4d83664361b313be31d",
+      "matches": false
+    },
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_media.a",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\libmka_native_media.a",
+      "expected_sha256": "6241ffcdf2c5cb32dab476048a6adfc2f2c6d4da9274bf736bd06074c17b4e01",
+      "actual_sha256": "f9a8a7e27f2afb15b1fdc8366f970a40c949a7bc2efed926228412eae0ab19b6",
+      "matches": false
+    },
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_hanim.cpp.obj",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_hanim.cpp.obj",
+      "expected_sha256": "a112f1f05a482354ff1cc91aa2def5dd5718370a6d92f0ec9e67ab2786856801",
+      "actual_sha256": "189610126e9d4a8c7c90aeb32a2e441bac0d23a58c9708a8a289438d58a51bb5",
+      "matches": false
+    },
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_skin_resources.cpp.obj",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_skin_resources.cpp.obj",
+      "expected_sha256": "ac356805e39d653727a279b79c137e18b85e5ba8c44992fec4a8054ef5df84e9",
+      "actual_sha256": "f443466336d170ccf2a96c57b62e3ab5a7b131f6fd8998c999f1b2484b2472a4",
+      "matches": false
+    },
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_core.cpp.obj",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_core.cpp.obj",
+      "expected_sha256": "f2d344e0d972d4b8317581302770aff9f8ded3d4fa3b83ca0e6dc8716b3e49a6",
+      "actual_sha256": "0fe7ea4a57dcf78d1b1c3930eea02dd79c5df3016fd9cf5d3b5ead57198f4367",
+      "matches": false
+    },
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_ssf_objects.cpp.obj",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_ssf_objects.cpp.obj",
+      "expected_sha256": "3cdb75e9fd1b7b23b987d8bb9464f3314a92b1d8f0ca3e21033a897cb7c0af9f",
+      "actual_sha256": "e12a8f5e9310ead4cb9d8fa7e657598eef9f2e2cb6cd615132d2e0a82d75b0ad",
+      "matches": false
+    },
+    {
+      "family": "final17",
+      "kind": "source_fixture_object_binary_or_SDK",
+      "key": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_ssf_objects.cpp.obj",
+      "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_ssf_objects.cpp.obj",
+      "expected_sha256": "a74c3ba6312089121cec3e65dc2de84db337d873f7ea4c218da0308d58d7e501",
+      "actual_sha256": "295f250fa080c472295705a952e35918fb420c610ae5778f700661859ae6b545",
+      "matches": false
+    }
+  ],
+  "exact_changed_artifact_count": 10,
+  "limits": [
+    "Raw old receipts remain immutable; changed archive/objects invalidate current-byte joins even when authored generated text matches.",
+    "No old canonical copies retained for overwritten media/system-art/startup objects; private-positive comparisons are explicitly separate references.",
+    "No broad debug-info/path-only assertion is made when nondebug section/relocation differences exist.",
+    "Actual current typed client/verifier pass belongs to Root typed-finalkey05 and material strict05 receipts; this script runs no build/client."
+  ],
+  "builds": 0,
+  "clients": 0,
+  "canonical_edits": 0
+}

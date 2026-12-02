@@ -19,7 +19,7 @@ thread_local int allocation_cut=-1;
 thread_local void(*allocation_callout)(){};
 unsigned checks{},allocation_failures{},birth_allocation_failures{};
 std::atomic<std::ptrdiff_t> host_live_allocations{};
-bool allow_constructor_refusal{};
+
 void check(bool okay,const char* text){++checks;if(!okay)throw std::runtime_error(text);}
 }
 void* operator new(std::size_t bytes){
@@ -129,9 +129,9 @@ NativeRetailRendererCore* phase_core{};
 bool callout_constructor_refused{};
 void close_registration_phase(){
     RetailRendererCoreFailure f;
-    allow_constructor_refusal=true;
-    callout_constructor_refused=!phase_core->construct_registered(f);
-    allow_constructor_refusal=false;
+    callout_constructor_refused=!phase_core->construct_registered(f)&&
+        f.kind==RetailRendererCoreError::unbound_factory&&
+        std::string_view(f.operation)=="0409: native pipeline allocation/context 1C4A80 is unbound";
 }
 void drop_external_owners(){
     release_catalogue->reset();release_core->reset();release_session->reset();
@@ -223,10 +223,12 @@ void lifetime(const std::filesystem::path& volume){
 void sealed_registration(const std::filesystem::path& volume){
     Fixture f(volume);RetailRendererCoreFailure cf;RetailRenderDefinitionsFailure df;
     const auto before=snapshot(f.catalogue);
-    // Explicit constructor-refusal fixture only: real Core seals and unwinds
-    // its earlier base constructors. No131 activation or whole EngineOpen claim.
-    allow_constructor_refusal=true;const bool constructed=f.core->construct_registered(cf);allow_constructor_refusal=false;
-    check(!constructed,"explicit base-constructor refusal leaves actual Core construction phase sealed");
+    // Actual production callbacks construct their resources and stop at the
+    // named0409 required implementation. No fake successful source prefix.
+    const bool constructed=f.core->construct_registered(cf);
+    check(!constructed&&cf.kind==RetailRendererCoreError::unbound_factory&&
+        std::string_view(cf.operation)=="0409: native pipeline allocation/context 1C4A80 is unbound",
+        "actual required0409 refusal leaves Core construction phase sealed");
     check(!f.catalogue->append(expected[0],df)&&df.kind==RetailRenderDefinitionsError::core&&df.core.kind==RetailRendererCoreError::registration_closed,"sealed Core refuses unimplemented active insertion before mutation");
     unchanged(f.catalogue,before);
     Fixture during(volume);const auto original=snapshot(during.catalogue);
@@ -238,25 +240,7 @@ void sealed_registration(const std::filesystem::path& volume){
 }
 }
 
-namespace mka::retail::renderer_required {
-// These unresolved module fixtures are NEVER successful implementations. Only
-// the labelled0403 refusal above is invoked; all other constructor uses abort.
-bool construct_core_plugin_0403(NativeRetailRendererCore&,RetailRendererCoreFailure& f){
-    if(!allow_constructor_refusal)std::abort();f={};f.kind=RetailRendererCoreError::construction;f.operation="explicit unit0403 constructor refusal";return false;
-}
-void destroy_core_plugin_0403(NativeRetailRendererCore&)noexcept{std::abort();}
-#define UNUSED_MODULE(ID) bool construct_core_plugin_##ID(NativeRetailRendererCore&,RetailRendererCoreFailure&){std::abort();} void destroy_core_plugin_##ID(NativeRetailRendererCore&)noexcept{std::abort();}
-UNUSED_MODULE(0404) UNUSED_MODULE(0405) UNUSED_MODULE(0406) UNUSED_MODULE(0407)
-UNUSED_MODULE(0408) UNUSED_MODULE(0409) UNUSED_MODULE(040a) UNUSED_MODULE(040b) UNUSED_MODULE(0412)
-#undef UNUSED_MODULE
-void transform_point_exact(RetailRendererPoint3&,const RetailRendererPoint3&,const RetailRendererAffine&){std::abort();}
-void transform_points_exact(std::span<RetailRendererPoint3>,std::span<const RetailRendererPoint3>,const RetailRendererAffine&){std::abort();}
-void transform_vector_exact(RetailRendererPoint3&,const RetailRendererPoint3&,const RetailRendererAffine&){std::abort();}
-void transform_vectors_exact(std::span<RetailRendererPoint3>,std::span<const RetailRendererPoint3>,const RetailRendererAffine&){std::abort();}
-bool multiply_affines_19f680(RetailRendererAffine&,const RetailRendererAffine&,const RetailRendererAffine&,RetailRendererMatrixFailure&){std::abort();}
-bool classify_matrix_1a0240(RetailRendererMatrixValue&,const RetailRendererMatrixTolerances&,RetailRendererMatrixFailure&){std::abort();}
-bool invert_nonidentity_matrix_1a07a0(RetailRendererMatrixValue&,const RetailRendererMatrixValue&,RetailRendererMatrixFailure&){std::abort();}
-}
+// All production factory/math/object-registration symbols remain linked.
 int main(int argc,char** argv)try{
     std::puts("NATIVE_RENDER_DEFINITIONS_READY");std::fflush(stdout);
     check(argc==2,"requires one read-only native asset volume argument");

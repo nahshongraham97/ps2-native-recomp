@@ -1,0 +1,44 @@
+{
+  "status": "PASS_FIVE_EXISTING_CREDIT_ROWS_ONLY_EVIDENCE_LOCATORS_CORRECTED",
+  "changes": [
+    {
+      "address": "001a0210",
+      "before": "runtime/src/native/retail_renderer_matrix.cpp:49 [set_tolerances] (tests/test_retail_renderer_matrix.cpp:98 \"1A0210 exact data copies,not numeric validation;un\")",
+      "after": "runtime/src/native/retail_renderer_matrix.cpp:49 [set_tolerances] (tests/test_retail_renderer_matrix.cpp:76 \"1A0210 exact data copies,not numeric validation;un\")",
+      "scope": "Evidence anchor corrected to current independently executed actual callback/runtime assertions. No new admission."
+    },
+    {
+      "address": "001a3190",
+      "before": "runtime/src/native/retail_renderer_core.cpp:90 [register_factory] (tests/test_retail_renderer_core.cpp:30 \"if(id==0x403){RetailRendererCoreFailure nested;aut\")",
+      "after": "runtime/src/native/retail_renderer_core.cpp:97 [register_factory] (tests/test_retail_renderer_core.cpp:185 \"duplicate keeps first real entry and factory\")",
+      "scope": "Evidence anchor corrected to current independently executed actual callback/runtime assertions. No new admission."
+    },
+    {
+      "address": "001a3480",
+      "before": "runtime/src/native/retail_renderer_core.cpp:235 [construct_registered] (tests/test_retail_renderer_core.cpp:153 \"diagnostic prefix before destroy\")",
+      "after": "runtime/src/native/retail_renderer_core.cpp:237 [construct_registered] (tests/test_retail_renderer_core.cpp:217 \"bare callback protocol retains actual prefix owners\")",
+      "scope": "Evidence anchor corrected to current independently executed actual callback/runtime assertions. No new admission."
+    },
+    {
+      "address": "001a66a0",
+      "before": "runtime/src/native/retail_renderer_core.cpp:141 [register_factory] (tests/test_retail_renderer_core.cpp:131 \"all14 actual core metadata registrations precede entire suffix fixture\")",
+      "after": "runtime/src/native/retail_renderer_core.cpp:194 [register_core_plugins] (tests/test_retail_renderer_core.cpp:209 \"independent original registration order/sizeIDs\")",
+      "scope": "Evidence anchor corrected to current independently executed actual callback/runtime assertions. No new admission."
+    },
+    {
+      "address": "001b72b0",
+      "before": "runtime/src/native/retail_renderer_core.cpp:220 [initialization] (tests/test_retail_renderer_core.cpp:117 \"test-only whole1B72B0 refusal\")",
+      "after": "runtime/src/native/retail_renderer_raster_registration.cpp:6 [register_object_extensions_1b72b0] (tests/test_retail_renderer_raster_registration.cpp:62 \"production metadata retained by actual Core\")",
+      "scope": "Evidence anchor corrected to current independently executed actual callback/runtime assertions. No new admission."
+    }
+  ],
+  "functions_rows": 17510,
+  "changed_fields": [
+    "evidence_path"
+  ],
+  "unchanged_fields": "All other CSV fields including ownership/status/credit/membership/transformation.",
+  "fork_evidence_sha256": "d622c30e2756ed70868993953f13e819cfee20e920bfd4e77adf735797ea1a3c",
+  "fork_functions_sha256": "d1202b9db5cd8add7dae0c74d1127ead6ccdc4ed65ed4d463b2f519acc33d1d9",
+  "no_compiled_sources_changed": true,
+  "full_suite03_scope": "Original suite1196-source manifest retained unchanged. Five metadata locators updated after suite; final fresh legacy05 receipt must authenticate new CSV/anchor JSON. No claim that the old1196-key manifest matches this new metadata epoch."
+}

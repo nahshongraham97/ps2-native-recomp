@@ -1,0 +1,150 @@
+{
+  "schema": "mkar.hanim.native-source-contract.v1",
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "word_join": {
+    "path": "source/WORD_JOIN01.json",
+    "sha256": "da22a0988c269d3a1a60afe93957edc86c590d6dd70edb77990c8ffb50570eef",
+    "listed_words": 690,
+    "ghidra_bodies": 16,
+    "gnu_leaves": 3
+  },
+  "registration": {
+    "entry": "0021B640",
+    "order": [
+      "Core id011E size0 ctor21B0E0 dtor21B190",
+      "Frame id011E size8 ctor21B1D0 dtor21B1F0 copy21B280",
+      "Frame stream id011E reader21B380 writerNULL size21B5C0"
+    ],
+    "failure": "Core negative registration returnsfalse before Frame registration. Frame offsetnegative still reaches stream registration. Returnsfalse if streamnegative or Frame offsetnegative; source effects not rolled back.",
+    "native_divergence": "Prepare all typed registration state before publication; host allocation failure refuses. No source pool/block hint or 16-entry cap constrains nativehost."
+  },
+  "core_lifecycle": {
+    "ctor": "21B0E0 creates hierarchy pool, then regardless poolfailure attempts scheme1 registration310330. Returns incomingCore if pool nonnull otherwiseNULL; scheme registration result ignored.",
+    "descriptor": {
+      "type": 1,
+      "interpolation_frame_bytes": 36,
+      "keyframe_bytes": 36,
+      "callbacks": {
+        "stream_read": "0021AFF0",
+        "stream_size": "0021B0D0"
+      },
+      "all_other_callback_slots": "NULL"
+    },
+    "destructor": "21B190 destroys nonnullpool, storesNULL, returnsincomingCore. Outstanding hierarchy logical lifetimes must be invalidated natively before storage retirement."
+  },
+  "frame_ctor": {
+    "entry": "0021B1D0",
+    "effects": [
+      "hierarchy=NULL",
+      "nodeID=FFFFFFFF in final JR delay"
+    ],
+    "returns": "inputFrame"
+  },
+  "frame_dtor": {
+    "entry": "0021B1F0",
+    "effects": [
+      "if hierarchy!=NULL clear every node's Frame association",
+      "if hierarchy.ownerFrame==thisFrame destroyhierarchy21B840",
+      "clear thisFrame.hierarchy",
+      "store nodeID=FFFFFFFF"
+    ],
+    "native_limit": "Other Frame references to logically retired hierarchy become named stale/refuse, never dangling."
+  },
+  "copy": {
+    "entry": "0021B280",
+    "order": [
+      "copy nodeID first",
+      "if source hierarchy nonnull and flags bit0clear create fresh hierarchy with count/flags/sourceinterpolator.maximum_frame_size",
+      "copy each node flags,index,ID; clear Frame association",
+      "publish destinationhierarchy; set hierarchy.ownerFrame=destination"
+    ],
+    "not_written": [
+      "sourceNULL or flagsbit0set leaves destinationhierarchy unchanged",
+      "matrixvalues",
+      "interpolatedframepayload"
+    ],
+    "native_divergence": "Prepare clone then commit under actualFrames+manager guards; allocationfailure preserves destination, source IDpartial failure mutation intentionally not reproduced."
+  },
+  "read": {
+    "entry": "0021B380",
+    "endian": "little-endian u32 from actual19F380/1A2610 exactbyte reader",
+    "layout": [
+      "u32 version==00000100",
+      "u32 nodeID",
+      "i32 nodecount",
+      "if signedcount>0:u32 flags,u32 maximum_frame_size, then count*(u32 ID,u32 index,u32 flags)"
+    ],
+    "effects": "Count<=0 leaves hierarchy unchanged, but nodeID alreadywritten. Positive count constructs ownerhierarchy, nullFrame associations, palette reserved but values unproduced. Reader's source lengthargument notused as itsbound; native serializedspan adds failclosed bounds.",
+    "native_divergence": "Reject truncated/invalid references transactionally with no partialowner publication; source leaks/partialwrites on failure are not reproduced."
+  },
+  "size": {
+    "entry": "0021B5C0",
+    "rules": [
+      "nodeID==FFFFFFFF and hierarchyNULL =>0",
+      "otherwise12",
+      "if nonnull hierarchy and flagsbit0clear =>20+12*count"
+    ],
+    "width": "source32b wrapping sizes; nativehost checkedsize_t and serializer representability refusal."
+  },
+  "hierarchy": {
+    "create": "0021B6E0",
+    "destroy": "0021B840",
+    "fields": {
+      "flags": "u32",
+      "count": "source signedword/nativecheckedsize",
+      "nodes": "ID(optional if constructorinputNULL),ordinal(alwaysi),flags(optional if constructorinputNULL), FrameAssociationNULL",
+      "palette": "absent if flagsbit1set, otherwise allocatedunproduced values",
+      "parentFrame": "NULL until explicitFrameattach or stream/copy",
+      "parentHierarchy": "self on creation",
+      "interpolator": "actual310450 count,maxFrameSize; noinventedpayload"
+    },
+    "destroy_order": [
+      "unless flagsbit0: freepalette when !bit1, free nodes",
+      "clearpalette/node storage references",
+      "destroyactualinterpolator3104F0",
+      "returnhierarchyrecord",
+      "if ownerFrame clear its hierarchyfield"
+    ],
+    "unsupported": "Borrowed subhierarchy topology/producer not decoded in thisbounded slice; flagsbit0 stream/constructor input requires namedsubhierarchyproducer refusal before publication, not guessed standalone ownership."
+  },
+  "set": {
+    "entry": "0021B8F0",
+    "effects": [
+      "oldhierarchy ifnonNULL ownerFrame=NULL",
+      "thisFrame.hierarchy=new",
+      "newhierarchy ifnonnull ownerFrame=thisFrame"
+    ],
+    "source_limit": "Does not clear any otherFrame's stale reference; native lifetime checks preserve identity without danglingpointer."
+  },
+  "lookup": {
+    "entry": "0021B930",
+    "returns": "thisFrame.hierarchy"
+  },
+  "walk": {
+    "entry": "001A7930",
+    "callback": "0015FDB0",
+    "order": "Parent's firstchild siblingorder; cache nextsibling BEFOREcallback, stop current siblingloop on callbackNULL;15FDB0 recurse childwalk onlywhen currentFrame's hierarchyNULL. Parent itself not examined by1A7930.",
+    "native_selected_domain": "Immutablehierarchy traversal underFramesguard; callback's source sideeffects restricted to firstHAnimresult. No arbitrarymutationcallback alias claims."
+  },
+  "animation_stream": {
+    "entry": "0021AFF0",
+    "count": "signedword animation+4; <=0 returnsanimationwithnoreads",
+    "record": "36B logicalkeyframe: read8real32words, then u32previousoffset",
+    "previous": "unsignedfloor(previousOffset/36) selects sourcebase+ordinal*36; offset0 meansfirstrecord, notNULL. Native out-of-range previousordinal namedrefusal. Nonmultiple offsets retainfloor semantics.",
+    "size": "21B0D0 returns low32(count*36) in multiplyJRdelay",
+    "arithmetic": "No floatingpoint arithmetic in selected stream/copy/lifecycle bodies; rawscalarbits preserved. Actualanimationevaluation remains separate requiredproducer."
+  },
+  "native_ownership": {
+    "manager": "ActualCore+Frames identity; no duplicateFrameDomain",
+    "frame_state": "Typed state on actualFrameRecord, no separatefakeFrame token",
+    "hierarchy": "Strongtypedstorageowner with weakCore/manager/Frame refs; revocationtoken reset before logicalretirement; externalsharedaliases do notpreservevalidSkinhandle",
+    "palette": "Unproduced is distinct from zero/identity; no shader submission until actualproducer supplies typedpalette",
+    "admission": "Ownerthread before mutablefields; retainedSession/Core/Frames acrossallocation; Busy beforealloc; postallocation revalidateactualowners+Frameidentities; no partialpublication"
+  },
+  "limits": [
+    "No original oracle/game execution; instruction words and caller joins only.",
+    "Full15F370 gameboneproducer, hierarchy attachment/update math and animation evaluation remain separate source dependencies; creation/streaming do not imply poseproduction.",
+    "No fullnative/gameplay/GPU equivalence or credit.",
+    "Firstwordjoin controller had an overescaped regex assertionfailure before receipt; retained join_original_words.failed-regex01.py. Fixed regex performs literal wordjoins."
+  ]
+}

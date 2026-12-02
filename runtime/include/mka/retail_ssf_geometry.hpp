@@ -62,6 +62,8 @@ struct RetailSsfSkinData {
     std::uint32_t bone_count{}, used_bone_count{}, max_weights_per_vertex{};
     std::vector<std::uint8_t> used_bones;
     std::vector<RetailRendererAffine> inv_bind_matrices;
+    std::vector<std::array<float,16>> full_inverse_bind_matrices;
+    std::array<std::uint32_t,4> vertices_by_secondary_influences{};
 };
 struct RetailSsfGeometryTriangle {
     std::array<std::size_t, 3> vertices{};
@@ -92,7 +94,9 @@ struct RetailSsfGeometryMaterial {
     std::array<float, 4> material_ext_vec4{};
     bool has_material_ext_vec4{};
 };
+struct RetailSsfMorphBound {RetailRendererPoint3 center{};float radius{};};
 struct RetailSsfGeometryData {
+    std::uint32_t source_atomic_count{},source_light_count{},source_camera_count{};
     std::size_t atomic_index{}, geometry_index{}, frame_index{}, morph_index{}, morph_count{};
     std::uint32_t geometry_flags{}, atomic_flags{};
     std::array<std::uint32_t, 4> atomic_plugin_words{};
@@ -105,13 +109,18 @@ struct RetailSsfGeometryData {
     std::vector<RetailSsfGeometryVertex> vertices;
     std::vector<RetailSsfGeometryTriangle> triangles;
     std::vector<RetailSsfGeometryMaterial> materials;
+    std::vector<RetailSsfMorphBound> source_morph_bounds;
     RetailRendererPoint3 bound_center{};
     float bound_radius{};
     bool has_colors{}, has_uv{}, has_normals{};
     bool is_native_ps2_vif{};
     std::size_t adc_strip_breaks{};
+    std::uint32_t native_declared_vertex_count{};
     std::uint32_t native_declared_triangle_count{}; // Metadata, not the native packet draw count.
     RetailSsfNativeTopologyProfile native_topology{RetailSsfNativeTopologyProfile::contiguous};
+    // Bounded serialized asset data consumed by the real source callbacks.
+    // Compact22AEB0 includes its STRUCT header and no generic split trailer.
+    std::vector<std::byte> serialized_geometry,geometry_skin_stream,compact_skin_stream,atomic_skin_stream;
     std::optional<RetailSsfSkinData> skin;
     std::optional<std::array<std::uint32_t, 2>> right_to_render;
     std::vector<std::uint32_t> atomic_userdata_words;

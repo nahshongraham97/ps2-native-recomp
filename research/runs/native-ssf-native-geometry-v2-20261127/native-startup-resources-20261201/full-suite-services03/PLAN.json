@@ -1,0 +1,1177 @@
+{
+  "targets": [
+    "test_generated_stack_frames",
+    "test_native_allocation_class",
+    "test_native_content_volume_owner",
+    "test_native_file",
+    "test_native_headless_entry_run",
+    "test_native_movie_gl_device",
+    "test_native_retail_action_history",
+    "test_native_retail_active_overlay",
+    "test_native_retail_animation_types",
+    "test_native_retail_archive",
+    "test_native_retail_archive_mode",
+    "test_native_retail_camera_bootstrap",
+    "test_native_retail_display_movie_presentation",
+    "test_native_retail_first_scene_pipeline",
+    "test_native_retail_frame_work_storage",
+    "test_native_retail_game_pool",
+    "test_native_retail_game_records_main",
+    "test_native_retail_game_resource_registry",
+    "test_native_retail_game_session",
+    "test_native_retail_hanim",
+    "test_native_retail_hud_submission",
+    "test_native_retail_initial_game_tasks",
+    "test_native_retail_initial_reset_arcade",
+    "test_native_retail_input_admission",
+    "test_native_retail_input_assignments",
+    "test_native_retail_input_poll",
+    "test_native_retail_input_roles",
+    "test_native_retail_input_selection",
+    "test_native_retail_input_task_argument",
+    "test_native_retail_loaded_system_art",
+    "test_native_retail_main_frame_gates",
+    "test_native_retail_mka_binding",
+    "test_native_retail_mka_interpolation",
+    "test_native_retail_mka_selectors",
+    "test_native_retail_mode_service",
+    "test_native_retail_movie_variant_oracle",
+    "test_native_retail_online_stub",
+    "test_native_retail_pad_control",
+    "test_native_retail_permanent_strings",
+    "test_native_retail_profile_aggregate_main",
+    "test_native_retail_profile_image",
+    "test_native_retail_profile_input_reset",
+    "test_native_retail_random",
+    "test_native_retail_render_definitions",
+    "test_native_retail_renderer_allocator",
+    "test_native_retail_renderer_cameras",
+    "test_native_retail_renderer_core",
+    "test_native_retail_renderer_frames",
+    "test_native_retail_renderer_geometry",
+    "test_native_retail_renderer_images",
+    "test_native_retail_renderer_materials",
+    "test_native_retail_renderer_matrix",
+    "test_native_retail_renderer_notifications",
+    "test_native_retail_renderer_profiles",
+    "test_native_retail_renderer_raster_registration",
+    "test_native_retail_renderer_rasters",
+    "test_native_retail_renderer_streams",
+    "test_native_retail_renderer_texture_dictionaries",
+    "test_native_retail_renderer_textures",
+    "test_native_retail_renderer_world",
+    "test_native_retail_reset_sound",
+    "test_native_retail_saved_profile_child",
+    "test_native_retail_saved_profile_records",
+    "test_native_retail_scene_archive",
+    "test_native_retail_scene_fog_reset",
+    "test_native_retail_skin_plugins",
+    "test_native_retail_sound_metadata",
+    "test_native_retail_ssf_animation",
+    "test_native_retail_ssf_bundle",
+    "test_native_retail_ssf_native_geometry",
+    "test_native_retail_ssf_scene",
+    "test_native_retail_ssf_texture",
+    "test_native_retail_startup_initialization",
+    "test_native_retail_task_domain",
+    "test_native_retail_task_registry",
+    "test_native_retail_text_storage",
+    "test_native_retail_world_object_services",
+    "test_native_startup_missing_bindings",
+    "test_native_typed_codegen",
+    "test_native_typed_retail",
+    "test_native_typed_v2",
+    "test_native_typed_v2_e2",
+    "test_native_typed_v2_retail",
+    "test_phase4_aot_equivalence",
+    "test_phase5_generated_transform",
+    "test_phase5_index_transform"
+  ],
+  "cases": [
+    {
+      "family": "baseline",
+      "name": "test_native_allocation_class",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_allocation_class.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_0",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_content_volume_owner",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_content_volume_owner.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_1_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_1",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_file",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_file.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_2",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_movie_gl_device",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_movie_gl_device.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\modules\\MOVIER.ovl",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-movie-decode-20261119\\decoded-02"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_3",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_action_history",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_action_history.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_4",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_camera_bootstrap",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_camera_bootstrap.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_5_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_5",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_frame_work_storage",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_frame_work_storage.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_6_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_6",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_game_pool",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_pool.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_7",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_game_resource_registry",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_resource_registry.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_8",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_game_session",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_session.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_9",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_initial_game_tasks",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_initial_game_tasks.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_10",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_initial_reset_arcade",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_initial_reset_arcade.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_11_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_11",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_input_admission",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_admission.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_12_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_12",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_input_assignments",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_assignments.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_13",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_input_poll",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_poll.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_14",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_input_roles",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_roles.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_15",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_input_selection",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_selection.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_16",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_input_task_argument",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_input_task_argument.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_17",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_loaded_system_art",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_loaded_system_art.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_18_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_18",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_main_frame_gates",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_main_frame_gates.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_19_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_19",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_mode_service",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mode_service.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_20",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_online_stub",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_online_stub.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_21",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_pad_control",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_pad_control.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_22",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_permanent_strings",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_permanent_strings.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\native-ps2-loose-20261121",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\tsv_b_23_strings.tsv",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_23_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_23",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_profile_aggregate_main",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_profile_aggregate_main.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_24_empty"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_24",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_profile_image",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_profile_image.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_25",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_profile_input_reset",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_profile_input_reset.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_26",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_random",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_random.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\tsv_b_27_reference-vectors.tsv"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_27",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_reset_sound",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_reset_sound.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_28_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_28",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_saved_profile_child",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_saved_profile_child.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_29",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_saved_profile_records",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_saved_profile_records.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_30_fixture"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_30",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_sound_metadata",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_sound_metadata.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\tsv_b_31_expected-metadata.tsv"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_31",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_startup_initialization",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_startup_initialization.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_32",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_task_domain",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_task_domain.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_33",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_task_registry",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_task_registry.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_34",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_text_storage",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_text_storage.exe"
+      ],
+      "cwd": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\cwd_35",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_allocator",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_allocator.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_core",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_core.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_matrix",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_matrix.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_frames",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_frames.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_streams",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_streams.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_40_fixture"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_cameras",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_cameras.exe",
+        ".",
+        "research/runs/native-xbox-renderer-0405-20261122/depth-expected.tsv"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_images",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_images.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_42_fixture",
+        "research/runs/native-xbox-renderer-0406-implementation-20261122/gamma-one-expected.json"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_raster_registration",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_raster_registration.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_rasters",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_rasters.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_textures",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_textures.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_texture_dictionaries",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_texture_dictionaries.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_world",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_world.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_materials",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_materials.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_renderer_geometry",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_geometry.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_display_movie_presentation",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_display_movie_presentation.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_headless_entry_run",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_headless_entry_run.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_movie_variant_oracle",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_movie_variant_oracle.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_startup_missing_bindings",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_startup_missing_bindings.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_phase4_aot_equivalence-states",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase4_aot_equivalence.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\vu1\\vu1_table.cpp"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_phase4_aot_equivalence-planted-packet",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase4_aot_equivalence.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\generated-aot\\vu1\\vu1_table.cpp",
+        "--planted-failure-vu-packet"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "family": "baseline",
+      "name": "test_native_retail_active_overlay",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_active_overlay.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_b_56_actual-overlay"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_phase5_generated_transform-normal",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_generated_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_phase5_generated_transform-planted-mode",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_generated_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "--planted-failure-mode"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "family": "baseline",
+      "name": "test_phase5_index_transform-corpus-inapplicable",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_index_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "family": "baseline",
+      "name": "test_phase5_index_transform-planted-value",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_index_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10",
+        "--planted-value"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "family": "baseline",
+      "name": "test_phase5_index_transform-planted-field",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_phase5_index_transform.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\SLUS_214.10",
+        "--planted-field"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "family": "baseline",
+      "name": "test_generated_stack_frames-normal",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_generated_stack_frames.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "baseline",
+      "name": "test_generated_stack_frames-planted-frame-size",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_generated_stack_frames.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "--planted-frame-size"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "family": "baseline",
+      "name": "test_generated_stack_frames-planted-ra-clobber",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_generated_stack_frames.exe",
+        "C:\\Users\\nahsh\\mk port\\milestone_work_verified_playable_20261110\\games\\mkarmageddon\\disc\\states",
+        "--planted-ra-clobber"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 1
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_allocator",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_allocator.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_core",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_core.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_notifications",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_notifications.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_render_definitions",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_render_definitions.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_profiles",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_profiles.exe",
+        "research/runs/parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_matrix",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_matrix.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_frames",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_frames.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_streams",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_streams.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_7_fixtures"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_cameras",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_cameras.exe",
+        ".",
+        "research/runs/native-xbox-renderer-0405-20261122/depth-expected.tsv"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_images",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_images.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_9_fixtures",
+        "research/runs/native-xbox-renderer-0406-implementation-20261122/gamma-one-expected.json"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_raster_registration",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_raster_registration.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_rasters",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_rasters.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_textures",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_textures.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_texture_dictionaries",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_texture_dictionaries.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_world",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_world.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_materials",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_materials.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_renderer_geometry",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_geometry.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_display_movie_presentation",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_display_movie_presentation.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_first_scene_pipeline",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_first_scene_pipeline.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_18_fixtures_first_scene_pipeline"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_archive",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_archive.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_19_fixtures_archive"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_scene_archive",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_scene_archive.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_20_fixtures_scene_archive"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_archive_mode",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_archive_mode.exe",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_21_fixtures_archive_mode"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_hud_submission",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hud_submission.exe",
+        "."
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_ssf_bundle",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_bundle.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_ssf_texture",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_texture.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon\\mkda.pak"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_ssf_scene",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_scene.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_25_fixtures_ssf_scene"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_ssf_animation",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_animation.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_mka_interpolation",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_interpolation.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_mka_binding",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_binding.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_mka_selectors",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_mka_selectors.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "clients31",
+      "name": "test_native_retail_ssf_native_geometry",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_ssf_native_geometry.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\arg_c_30_fixtures_ssf_native_geometry"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_typed_v2",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+        "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_typed_v2_e2",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2_e2.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_typed_v2_retail",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_v2_retail.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_typed_codegen",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_codegen.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\typed-codegen-output"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_typed_retail",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_typed_retail.exe"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_retail_scene_fog_reset",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_scene_fog_reset.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon",
+        "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-reference01\\cases.private.tsv"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_retail_game_records_main",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_game_records_main.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\private-inputs\\SLUS_214.10.Mortal_Kombat_Armageddon"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_retail_world_object_services",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_world_object_services.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_retail_animation_types",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_animation_types.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_retail_hanim",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hanim.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    },
+    {
+      "family": "additional",
+      "name": "test_native_retail_skin_plugins",
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_skin_plugins.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "expected_exit": 0
+    }
+  ],
+  "input_files": {
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+      "bytes": 5562792,
+      "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+    },
+    "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-reference01\\cases.private.tsv": {
+      "path": "D:\\Codex\\work\\mkar-retail-scene-reset-20261130\\fog-reference01\\cases.private.tsv",
+      "bytes": 148492,
+      "sha256": "0e22cf5056153d03d06167fcede982ae829cd1191d5fcf968c80b8261c5f36bc"
+    },
+    "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\f2941a7\\strings.tsv": {
+      "path": "D:\\Codex\\work\\mkar-native-world-plugins-20261201\\registry-publication01\\baseline-after01\\f2941a7\\strings.tsv",
+      "bytes": 28248,
+      "sha256": "e855937a48012755bd4e2bf5bb2ee12629c49e34a7ec78ee1897d3194eb184fd"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\reference-01\\reference-vectors.tsv": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\runs\\native-retail-startup-20261120\\connected-retail-entry-01\\native-retail-random-12\\reference-01\\reference-vectors.tsv",
+      "bytes": 525881,
+      "sha256": "4077398fe5d5a4917c97c58c4204f31f4a8a1579a44d25aa4be8a26aed951f94"
+    },
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-sound-metadata-resolver-20261122\\expected-metadata.tsv": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-sound-metadata-resolver-20261122\\expected-metadata.tsv",
+      "bytes": 312716,
+      "sha256": "5efbfc7e57e24087bcfc094cb15b81716cd2c4560d3a00d23c569576bf7239c3"
+    }
+  }
+}

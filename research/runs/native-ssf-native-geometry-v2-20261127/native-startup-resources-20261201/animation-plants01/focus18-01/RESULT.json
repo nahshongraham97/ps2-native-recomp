@@ -1,0 +1,342 @@
+{
+  "schema": "mkar.animation-services.buildless-focus.v2",
+  "status": "PASS",
+  "build_performed": false,
+  "build": {
+    "status": "NOT_RUN_BUILDLESS_REPLAY",
+    "exit_code": null
+  },
+  "build_targets": 4,
+  "targets_executed": 4,
+  "targets_passed": 4,
+  "results": [
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_world_object_services.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.09367349999956787,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_world_object_services.stdout.log",
+        "bytes": 208,
+        "sha256": "31546c0f83fc8b7eda97772985678f58bd5e72dfa360bdd1d8530fc5c1b46425"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_world_object_services.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": "test_native_retail_world_object_services",
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_world_object_services.exe",
+        "bytes": 3494912,
+        "sha256": "f8657fd58ba144f2135c06dcfd7a188464a8c04fdb5ceb587b5a7a40fd37a08b"
+      },
+      "ready_marker": "NATIVE_WORLD_OBJECT_SERVICES_READY",
+      "pass_marker": "PASS_NATIVE_WORLD_OBJECT_SERVICES"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_animation_types.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.08856750000268221,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_animation_types.stdout.log",
+        "bytes": 166,
+        "sha256": "55906e13b12378ae323bf4949a7113574dde6f0de26f9fb2bd2bc2051b465e85"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_animation_types.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": "test_native_retail_animation_types",
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_animation_types.exe",
+        "bytes": 3512320,
+        "sha256": "a73d545f2b507d20a4ba9705c5089072a67f70d57c31a23b94e207a1aa7d3a5f"
+      },
+      "ready_marker": "NATIVE_ANIMATION_TYPES_READY",
+      "pass_marker": "PASS_NATIVE_ANIMATION_TYPES"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hanim.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.08809710000059567,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_hanim.stdout.log",
+        "bytes": 153,
+        "sha256": "285d1ecbbaf79dcaeec70b0749475a00c4faefea3fa5dc5e549589e8c8bf5d16"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_hanim.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": "test_native_retail_hanim",
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hanim.exe",
+        "bytes": 3519488,
+        "sha256": "692a42505632d1a7e0dd83dcf4b1297f97f99bfe4c54424d45154322afab66bb"
+      },
+      "ready_marker": "NATIVE_HANIM_READY",
+      "pass_marker": "PASS_NATIVE_HANIM"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_skin_plugins.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.10478039999725297,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_skin_plugins.stdout.log",
+        "bytes": 305,
+        "sha256": "84af702b020ef677b08d597b5fa5d051c76e3708ab1ab72c67a65f50bb2a5daa"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_skin_plugins.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": "test_native_retail_skin_plugins",
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_skin_plugins.exe",
+        "bytes": 3599360,
+        "sha256": "65e83cbe966636f2240923ae9f6cd1c86f4fca2830f61a687a74cd34b6de0b5b"
+      },
+      "ready_marker": "NATIVE_SKIN_PLUGIN_RESOURCES_READY",
+      "pass_marker": "PASS_NATIVE_SKIN_PLUGIN_RESOURCES"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\finalkey18-preparation01\\capture_final_closure17.py",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\closure-before",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\finalkey18-preparation01\\SOURCE_PLANT_PLAN18_PREPARED.json",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\PRE_EXECUTION_INPUTS.json"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 21.721283099992434,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\CLOSURE_BEFORE.stdout.log",
+        "bytes": 1305,
+        "sha256": "068b38d48a777e6091d001ba05c849ff48f54c0df0f39a8825e80e1f6cd236b1"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\CLOSURE_BEFORE.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_world_object_services.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.09367349999956787,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_world_object_services.stdout.log",
+        "bytes": 208,
+        "sha256": "31546c0f83fc8b7eda97772985678f58bd5e72dfa360bdd1d8530fc5c1b46425"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_world_object_services.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": "test_native_retail_world_object_services",
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_world_object_services.exe",
+        "bytes": 3494912,
+        "sha256": "f8657fd58ba144f2135c06dcfd7a188464a8c04fdb5ceb587b5a7a40fd37a08b"
+      },
+      "ready_marker": "NATIVE_WORLD_OBJECT_SERVICES_READY",
+      "pass_marker": "PASS_NATIVE_WORLD_OBJECT_SERVICES"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_animation_types.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.08856750000268221,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_animation_types.stdout.log",
+        "bytes": 166,
+        "sha256": "55906e13b12378ae323bf4949a7113574dde6f0de26f9fb2bd2bc2051b465e85"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_animation_types.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": "test_native_retail_animation_types",
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_animation_types.exe",
+        "bytes": 3512320,
+        "sha256": "a73d545f2b507d20a4ba9705c5089072a67f70d57c31a23b94e207a1aa7d3a5f"
+      },
+      "ready_marker": "NATIVE_ANIMATION_TYPES_READY",
+      "pass_marker": "PASS_NATIVE_ANIMATION_TYPES"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hanim.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.08809710000059567,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_hanim.stdout.log",
+        "bytes": 153,
+        "sha256": "285d1ecbbaf79dcaeec70b0749475a00c4faefea3fa5dc5e549589e8c8bf5d16"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_hanim.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": "test_native_retail_hanim",
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_hanim.exe",
+        "bytes": 3519488,
+        "sha256": "692a42505632d1a7e0dd83dcf4b1297f97f99bfe4c54424d45154322afab66bb"
+      },
+      "ready_marker": "NATIVE_HANIM_READY",
+      "pass_marker": "PASS_NATIVE_HANIM"
+    },
+    {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_skin_plugins.exe",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\parallel-renderer-engine-init-20261122"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 0.10478039999725297,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_skin_plugins.stdout.log",
+        "bytes": 305,
+        "sha256": "84af702b020ef677b08d597b5fa5d051c76e3708ab1ab72c67a65f50bb2a5daa"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\test_native_retail_skin_plugins.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target": "test_native_retail_skin_plugins",
+      "status": "PASS",
+      "binary": {
+        "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_skin_plugins.exe",
+        "bytes": 3599360,
+        "sha256": "65e83cbe966636f2240923ae9f6cd1c86f4fca2830f61a687a74cd34b6de0b5b"
+      },
+      "ready_marker": "NATIVE_SKIN_PLUGIN_RESOURCES_READY",
+      "pass_marker": "PASS_NATIVE_SKIN_PLUGIN_RESOURCES"
+    },
+    {
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\finalkey18-preparation01\\capture_final_closure17.py",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\closure-after",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\finalkey18-preparation01\\SOURCE_PLANT_PLAN18_PREPARED.json",
+        "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\PRE_EXECUTION_INPUTS.json"
+      ],
+      "cwd": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+      "exit_code": 0,
+      "seconds": 21.13258279999718,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\CLOSURE_AFTER.stdout.log",
+        "bytes": 1305,
+        "sha256": "068b38d48a777e6091d001ba05c849ff48f54c0df0f39a8825e80e1f6cd236b1"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\CLOSURE_AFTER.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "parent_full_suite": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services04\\RESULT.json",
+    "bytes": 161277,
+    "sha256": "ead25db0d7e7a5035324fc50d965e92e7402a01d7aefad2109ef6ec3a51262c9"
+  },
+  "source_changes": [],
+  "artifact_changes": [],
+  "sdk_dependency_changes": [],
+  "source_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\SOURCE_FILES.json",
+    "bytes": 138011,
+    "sha256": "ee0a986df38d4c4adf27ff832010f56952816851f33b956912b2918c721f40b8"
+  },
+  "artifact_before_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\ARTIFACTS_BEFORE.json",
+    "bytes": 238016,
+    "sha256": "d1dcc7ad6959317df09405d67d191f02d7d491bc055c6cd337575c9b76e3c5a5"
+  },
+  "artifact_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\ARTIFACTS_AFTER.json",
+    "bytes": 238016,
+    "sha256": "d1dcc7ad6959317df09405d67d191f02d7d491bc055c6cd337575c9b76e3c5a5"
+  },
+  "dependency_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\closure-before\\LOCKED.json",
+    "bytes": 569083,
+    "sha256": "f15768e43189389d8e6d1abccd28fb2132882804b466d88c380f46402fe2be78"
+  },
+  "dependency_after_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\closure-after\\LOCKED.json",
+    "bytes": 569083,
+    "sha256": "f15768e43189389d8e6d1abccd28fb2132882804b466d88c380f46402fe2be78"
+  },
+  "authored_plan": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\finalkey18-preparation01\\SOURCE_PLANT_PLAN18_PREPARED.json",
+    "bytes": 24088,
+    "sha256": "dae1d6e914438b420a63e3e65ae5cd7b464e2396d822b0708213710d566e5ecb"
+  },
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "bytes": 13824,
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+  },
+  "ninja": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\ninja\\ninja.exe",
+    "bytes": 603648,
+    "sha256": "e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8"
+  },
+  "actual_native_generation_events": [],
+  "native_compiles": 0,
+  "new_credit": 0,
+  "fatal": null
+}

@@ -11,7 +11,11 @@
 namespace mka::retail {
 class NativeRetailRendererFrames;
 class NativeRetailRendererCameraModule;
+class NativeRetailSsfAtomic;
 struct NativeRetailRendererFrameRecord;
+class NativeRetailHAnimFrames;
+class NativeRetailHAnimHierarchy;
+class NativeRetailSsfAtomic;
 struct NativeRetailRendererBaseCameraRecord;
 class NativeRetailRendererFrameObjectLink;
 enum class RetailRendererFrameError {
@@ -33,6 +37,7 @@ public:
 private:
  friend class NativeRetailRendererFrames;
  friend class NativeRetailRendererCameraModule;
+ friend class NativeRetailSsfAtomic;
  NativeRetailRendererFrameHandle(std::weak_ptr<NativeRetailRendererFrames> owner,
      std::weak_ptr<NativeRetailRendererFrameRecord> record):owner_(std::move(owner)),record_(std::move(record)),assigned_(true){}
  std::weak_ptr<NativeRetailRendererFrames> owner_;
@@ -51,10 +56,20 @@ public:
 private:
  friend class NativeRetailRendererFrames;
  friend class NativeRetailRendererCameraModule;
+ friend class NativeRetailSsfAtomic;
  explicit NativeRetailRendererFrameObjectHandle(std::weak_ptr<NativeRetailRendererFrameObjectLink> object)noexcept
   :object_(std::move(object)),assigned_(true){}
  std::weak_ptr<NativeRetailRendererFrameObjectLink> object_;
  bool assigned_{};
+};
+// Native object owners install their own proved synchronization behavior.
+// Only private producer friends can attach it; no source callback address or
+// arbitrary user callback is accepted. Implementations must not allocate or
+// call game code while Frames holds its native synchronization guard.
+class NativeRetailFrameObjectSynchronizer {
+public:
+ virtual ~NativeRetailFrameObjectSynchronizer()=default;
+ virtual bool synchronize_frame_object(RetailRendererFrameFailure&)noexcept=0;
 };
 // One stable host subobject per renderer object. The containing owner supplies
 // the weak self identity; frames borrow membership, never retain the object.
@@ -67,12 +82,16 @@ public:
 private:
  friend class NativeRetailRendererFrames;
  friend class NativeRetailRendererCameraModule;
+ friend class NativeRetailSsfAtomic;
  friend struct NativeRetailRendererBaseCameraRecord;
+ friend class NativeRetailSsfAtomic;
  explicit NativeRetailRendererFrameObjectLink(std::weak_ptr<NativeRetailGameSession> session)noexcept
   :session_(std::move(session)){}
  std::weak_ptr<NativeRetailGameSession> session_;
  std::weak_ptr<NativeRetailRendererFrames> owner_;
  std::weak_ptr<NativeRetailRendererFrameObjectLink> self_;
+ std::weak_ptr<NativeRetailFrameObjectSynchronizer> synchronizer_;
+ bool synchronizer_assigned_{};
  NativeRetailRendererFrameHandle frame_;
  NativeRetailRendererFrameRecord* node_{};
  NativeRetailRendererFrameObjectLink* previous_{};
@@ -116,11 +135,23 @@ public:
  // Refuses outstanding work; does NOT implement generic/game synchronization.
  bool require_fully_synchronized(const NativeRetailRendererFrameHandle&,RetailRendererFrameFailure&)const noexcept;
 private:
+ friend class NativeRetailRendererCore;
+ friend class NativeRetailHAnimFrames;
+ friend class NativeRetailSsfAtomic;
  friend class NativeRetailRendererCameraModule;
+ friend class NativeRetailSsfAtomic;
  friend class NativeRetailRendererFrameObjectLink;
  friend class NativeRetailWorld;
  friend bool renderer_required::construct_core_plugin_0403(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend void renderer_required::destroy_core_plugin_0403(NativeRetailRendererCore&)noexcept;
+ struct HAnimState {std::uint32_t id{0xffffffffu};std::shared_ptr<NativeRetailHAnimHierarchy> hierarchy;};
+ bool configure_hanim_registration(RetailRendererFrameFailure&)noexcept;
+ void bind_hanim_owner(const std::shared_ptr<NativeRetailHAnimFrames>&)noexcept;
+ std::optional<HAnimState> hanim_state(NativeRetailRendererFrameHandle,const NativeRetailHAnimFrames*,RetailRendererFrameFailure&)const noexcept;
+ bool write_hanim_state(NativeRetailRendererFrameHandle,const NativeRetailHAnimFrames*,HAnimState,RetailRendererFrameFailure&)noexcept;
+ NativeRetailRendererFrameHandle hanim_child(NativeRetailRendererFrameHandle,RetailRendererFrameFailure&)const noexcept;
+ NativeRetailRendererFrameHandle hanim_sibling(NativeRetailRendererFrameHandle,RetailRendererFrameFailure&)const noexcept;
+ NativeRetailRendererFrameHandle hanim_parent(NativeRetailRendererFrameHandle,RetailRendererFrameFailure&)const noexcept;
  NativeRetailRendererFrames(std::weak_ptr<NativeRetailGameSession>,
      std::shared_ptr<NativeRetailRendererAllocatorService>)noexcept;
  static std::shared_ptr<NativeRetailRendererFrames> create(
@@ -149,6 +180,8 @@ private:
  std::weak_ptr<NativeRetailGameSession> session_;
  std::shared_ptr<NativeRetailRendererAllocatorService> allocator_;
  std::vector<std::shared_ptr<NativeRetailRendererFrameRecord>> records_;
+ std::weak_ptr<NativeRetailHAnimFrames> hanim_;
+ bool hanim_registered_{}; // Set only from actual Core21B640 registration.
  NativeRetailRendererFrameRecord* dirty_first_{};
  NativeRetailRendererFrameRecord* dirty_last_{};
  std::atomic<bool> active_{true};

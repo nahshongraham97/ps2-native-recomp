@@ -1,4 +1,5 @@
 #include "mka/retail_world_plugins.hpp"
+#include "mka/retail_skin_plugins.hpp"
 #include "native_retail_startup.hpp"
 #include "mka/retail_movie_controller.hpp"
 #include "mka/content_volume.hpp"
@@ -213,7 +214,7 @@ int main(int argc, char** argv) {
 
     // This is a required-source-boundary test, not a completed game/frame run.
     constexpr std::string_view expected_operation =
-        "126420: native pipeline setup 21A630 and later engine effects are unbound";
+        "126420: native Specular plugin 2DFD70 and later engine effects are unbound";
     const bool expected_stop = !result &&
         f.kind == mka::retail::StartupError::memory_owners && f.operation &&
         std::string_view(f.operation) == expected_operation;
@@ -225,7 +226,7 @@ int main(int argc, char** argv) {
     mka::retail::RetailGameSessionFailure sf;
     const auto session = state.game_session;
     auto* words = session ? session->game_records_values(sf) : nullptr;
-    // Original Main calls127260 before1861B0. The required21A630 stop must
+    // Original Main calls127260 before1861B0. The required2DFD70 stop must
     // retain225D40/225DA0 effects and leave later1861C0/125D60 effects absent.
     // Independent birth goldens:64E2A0/64E290/64E500 are BSS zero;
     // file-backed59B560..56C are four0x3f800000 words (including auxiliary).
@@ -261,7 +262,11 @@ int main(int argc, char** argv) {
     const auto registrations = core ? core->registered(core_failure) :
         std::optional<std::vector<mka::retail::RetailRendererPluginSpec>>{};
     const bool actual_game_definitions = pending && pending->definitions==source_rows &&
-        registrations && registrations->size()==24 && (*registrations)[14]==mka::retail::RetailRendererPluginSpec{0x131,0} && registrations->back()==mka::retail::RetailRendererPluginSpec{0x509,12} &&
+        registrations && registrations->size()==27 && (*registrations)[14]==mka::retail::RetailRendererPluginSpec{0x131,0} &&
+        (*registrations)[23]==mka::retail::RetailRendererPluginSpec{0x509,12} &&
+        (*registrations)[24]==mka::retail::RetailRendererPluginSpec{0x116,0} &&
+        (*registrations)[25]==mka::retail::RetailRendererPluginSpec{0x1b7,0} &&
+        (*registrations)[26]==mka::retail::RetailRendererPluginSpec{0x11e,0} &&
         !core->native_plugins_constructed() && !core->diagnostic_services_constructed();
     const auto world_definitions=core?core->world_plugins(core_failure):nullptr;
     mka::retail::RetailWorldPluginFailure world_failure;
@@ -270,8 +275,14 @@ int main(int argc, char** argv) {
     const bool actual_world_definitions=world_registration && world_registration->core_profiles.size()==9 &&
         world_registration->object_profiles.size()==17 && world_registration->source_registration_operations==35 &&
         world_registration->source_no_effect_stream_setters==4;
+    const auto skin=core?core->skin_plugins(core_failure):nullptr;
+    mka::retail::RetailSkinPluginFailure skin_failure;
+    const auto skin_registration=skin?skin->observe(skin_failure):
+        std::optional<mka::retail::RetailSkinPluginObservation>{};
+    const bool actual_skin_definition=skin_registration&&skin_registration->source_registration_operations==7&&
+        !skin->resources(skin_failure)&&skin_failure.kind==mka::retail::RetailSkinPluginError::engine_required;
     const bool actual_required_call = log.size() == 1 && log.front().placeholder_id == 0 &&
-        log.front().frame_hit == 0 && std::string_view(log.front().name) == "continue_first_scene_at_21a630";
+        log.front().frame_hit == 0 && std::string_view(log.front().name) == "continue_first_scene_at_2dfd70";
     // Read the one actual Session-owned auxiliary owner. Missing owner or
     // failed observation is a failure, not inferred source absence.
     auto* auxiliary = session ? session->auxiliary_texture(sf) : nullptr;
@@ -285,15 +296,15 @@ int main(int argc, char** argv) {
     // Untouched BSS-null owner assertions do not prove live-alias cleanup;
     // that remains the connected real Texture/Raster resource-owner fixture.
     if (!fixture_root.empty()) std::filesystem::remove_all(fixture_root, ec);
-    if (!expected_stop || !no_game_frames || !no_movie_work || !source_prefix_effects || !auxiliary_prefix_effects || !actual_first_scene_count || !actual_required_call || !actual_game_definitions || !actual_world_definitions) {
-        std::fprintf(stderr, "FAIL: Headless required21A630 source frontier mismatch!\n");
-        std::fprintf(stderr, "  Expected: no result, memory_owners, exact21A630 operation, registration/flag/count prefix, untouched later reset state and actual auxiliary null state, no game/movie frames\n");
+    if (!expected_stop || !no_game_frames || !no_movie_work || !source_prefix_effects || !auxiliary_prefix_effects || !actual_first_scene_count || !actual_required_call || !actual_game_definitions || !actual_world_definitions || !actual_skin_definition) {
+        std::fprintf(stderr, "FAIL: Headless required2DFD70 source frontier mismatch!\n");
+        std::fprintf(stderr, "  Expected: no result, memory_owners, exact2DFD70 operation, actual27registrations including Skin/1B7/HAnim, registration/flag/count prefix, untouched later reset state and actual auxiliary null state, no game/movie frames\n");
         std::fprintf(stderr, "  Observed: kind=%d operation=%s prefix=%d auxiliary=%d no_game_frames=%d no_movie_work=%d placeholders=%zu distinct/%zu calls\n",
             static_cast<int>(f.kind), f.operation ? f.operation : "(none)",
             source_prefix_effects, auxiliary_prefix_effects, no_game_frames, no_movie_work, seen_ids.size(), log.size());
         return 1;
     }
-    std::printf("[headless-gate] PASS_REQUIRED_21A630_STOP: exact source boundary; registration/flag/count plus five pending definitions and actual World registration; later reset not reached; zero game/movie frames; %zu distinct placeholders/%zu calls (observed, not whole-game acceptance).\n",
+    std::printf("[headless-gate] PASS_REQUIRED_2DFD70_STOP: exact source boundary; registration/flag/count plus five pending definitions, World/Skin/1B7/HAnim registration; engine construction and later reset not reached; zero game/movie frames; %zu distinct placeholders/%zu calls (observed, not whole-game acceptance).\n",
         seen_ids.size(), log.size());
     return 0;
 }

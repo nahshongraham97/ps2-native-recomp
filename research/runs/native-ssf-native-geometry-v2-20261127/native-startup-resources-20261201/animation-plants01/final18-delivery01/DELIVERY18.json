@@ -1,0 +1,83 @@
+{
+  "schema": "mkar.animation-services.final17.delivery.v1",
+  "status": "PASS_ACTUAL_TWO_PRIVATE_CONTROLS_SEVENTEEN_UNIQUE_PLANTS",
+  "focus": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\RESULT.json",
+    "bytes": 17572,
+    "sha256": "cd2ec94dc05a909309cb62bca0261d7e30bae3d09fe6c3efc26992a159aac7e9"
+  },
+  "replay": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification18-01\\RESULT.json",
+    "bytes": 6287812,
+    "sha256": "84f73c6ab50a552459f25d24ca662bf860c19cac5fd7afa95612a04d675c3aa5"
+  },
+  "plan": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\finalkey18-preparation01\\SOURCE_PLANT_PLAN18_SEALED01.json",
+    "bytes": 24446,
+    "sha256": "cbca49752473933cd3d6858fcdaa4b103869f3e61928a75d2b12049c10fccf4a"
+  },
+  "fixture_sdk_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\closure-before\\LOCKED.json",
+    "bytes": 569083,
+    "sha256": "f15768e43189389d8e6d1abccd28fb2132882804b466d88c380f46402fe2be78"
+  },
+  "artifact_manifest": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focus18-01\\ARTIFACTS_AFTER.json",
+    "bytes": 238016,
+    "sha256": "d1dcc7ad6959317df09405d67d191f02d7d491bc055c6cd337575c9b76e3c5a5"
+  },
+  "final_recheck": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final18-delivery01\\FINAL_INPUT_RECHECK.json",
+    "bytes": 197,
+    "sha256": "4ae32d10caaf75bd9fb8bb05115197e044eba212e1d3938ec8551f0f1adc9b48"
+  },
+  "source_keys": 1206,
+  "full_build_artifact_keys": 1201,
+  "locked_replay_inputs": 1985,
+  "actual_focus_clients": 4,
+  "canonical_family_rechecks": 3,
+  "actual_private_positive_controls": 2,
+  "actual_unique_source_plants": 17,
+  "normal_exit_one_plants": 17,
+  "crash_or_timeout_credit": 0,
+  "gpu_guard_plants": 0,
+  "fixture_mutations": 0,
+  "native_credit_added": 0,
+  "full_game_claim": false,
+  "first_mapping_failure_preserved": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-01\\RESULT.json",
+    "bytes": 4720057,
+    "sha256": "bd315ad6306525d7f65ae9e8c27027e265e77a5370f3d61f835c382267d9579d"
+  },
+  "mapping_correction": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\PLANT11_MAPPING_CORRECTION03.json",
+    "bytes": 2143,
+    "sha256": "29e88ed069cf1b297fdcca0ff263255ad69ed68277c64ad5fe1d04aabb03717b"
+  },
+  "plant11_mutant_bytes_preserved": true,
+  "first_focus_scope_note": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-01\\SCOPE_NOTE01.json",
+    "bytes": 2316,
+    "sha256": "28275b8f73b5ce552c867611a8f28833c1eba6b1f298dea71723d88b0b87f6b6"
+  },
+  "buildless_schema_adaptation": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\BUILDLESS_DRIVER_ADAPTATION02.json",
+    "bytes": 1474,
+    "sha256": "e221ad1060f25a66197a4ed53dbce9e22311526bab95d0220859d3e004b75da4"
+  },
+  "known_first_focus_helper_invocations": 1,
+  "second_focus_builds": 0,
+  "second_focus_generators": 0,
+  "prior_final17_delivery": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-delivery01\\DELIVERY17.json",
+    "bytes": 3758,
+    "sha256": "09476e3771c27db9f2604da79e6f3f7dfe20a583cc676118495d132b7902f5c2"
+  },
+  "current_epoch": "Final e6fda0c4 generated include key after metadata-only functionsCSV locator changes; no new unique faults",
+  "notes": [
+    "Actual positive controls have expected_assertion:null and exit0 even though generic raw status label is PASS_EXPECTED_ASSERTION.",
+    "Fresh final17 unique count excludes earlier prefix/mapping failure; no27-plant double credit.",
+    "Actual sourceSkin GPU/render guards remain unexecuted behind realWorld0507/pipeline admission.",
+    "Full-suite-services04 actual86targets/107cases is separate upstream build provenance; no extra full baseline executed here."
+  ]
+}

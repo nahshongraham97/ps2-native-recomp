@@ -1,4 +1,5 @@
 #include "mka/retail_renderer_world.hpp"
+#include "mka/retail_ssf_objects.hpp"
 #include "mka/retail_scene_light_owners.hpp"
 #include "mka/retail_game_session.hpp"
 #include "retail_main_control.hpp"
@@ -396,6 +397,15 @@ bool NativeRetailWorld::add_scene_object(RetailWorldSceneObject obj, RetailRende
             }
         }
     }
+    std::optional<NativeRetailSsfAtomic::Draw> source_draw;
+    if(obj.source_atomic){
+        const auto owner=obj.source_atomic->lock();RetailSsfObjectFailure source_failure;
+        auto borrowed=owner?owner->begin_draw(obj.source_material_group,source_failure):std::nullopt;
+        if(!borrowed||!borrowed->frame().same_identity(obj.frame)||borrowed->vertices().size()!=obj.triangles.size()){
+            f.kind=RetailRendererWorldError::invalid_handle;f.operation=borrowed?"source Atomic instance/group differs from World draw":owner?source_failure.operation:"source Atomic lifetime expired";return false;
+        }
+        source_draw.emplace(std::move(*borrowed));
+    }
     static_assert(std::is_nothrow_move_constructible_v<RetailWorldSceneObject>);
     scene_object_mutation_active_=true;
     struct MutationGuard {
@@ -420,6 +430,9 @@ bool NativeRetailWorld::add_scene_object(RetailWorldSceneObject obj, RetailRende
         if(!access_world(f))return false;
         reserve_next(scene_objects_);
         if(!access_world(f))return false;
+        if(source_draw){RetailSsfObjectFailure source_failure;if(!source_draw->validate(source_failure)){
+            f.kind=RetailRendererWorldError::invalid_handle;f.operation=source_failure.operation;return false;
+        }}
         // All allocations finished; these moves/copies cannot call user code.
         obj.identity=NativeRetailWorldSceneObjectHandle(record);
         scene_objects_.push_back(std::move(obj));

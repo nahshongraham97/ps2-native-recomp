@@ -30,6 +30,9 @@ RetailStartupGate continue_first_scene_at_1cdbe0(NativeRetailMainState&,
 // Remaining126420 after the complete World metadata registration batch.
 RetailStartupGate continue_first_scene_at_21a630(NativeRetailMainState&,
     std::shared_ptr<NativeRetailRendererCore>,StartupFailure&);
+// Remaining126420 after actual Skin, animation-type and HAnim registration.
+RetailStartupGate continue_first_scene_at_2dfd70(NativeRetailMainState&,
+    std::shared_ptr<NativeRetailRendererCore>,StartupFailure&);
 // Source1861D4/1861DC clears and live auxiliary cleanup21F9C0; the real126F90
 // native queue/deferred-effect owner remains a named required boundary.
 bool continue_scene_reset_after_125d60(NativeRetailMainState&,StartupFailure&);

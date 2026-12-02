@@ -1,9 +1,11 @@
 #include "mka/retail_renderer_geometry.hpp"
+#include "mka/retail_skin_resources.hpp"
 #include "mka/retail_game_session.hpp"
 #include "retail_main_control.hpp"
 #include <algorithm>
 #include <cstring>
 #include <new>
+#include <limits>
 
 namespace mka::retail {
 
@@ -11,7 +13,7 @@ namespace {
 
 struct NativeRetailGeometryObject {
     RetailRendererGeometryDescription desc{};
-    std::int32_t ref_count{1};
+    std::size_t ref_count{1};
 };
 
 template<class T, class Create, class Readmit>
@@ -69,6 +71,8 @@ struct StoreCreationGuard {
 
 struct NativeRetailGeometryRecord final {
     std::shared_ptr<NativeRetailGeometryObject> geometry;
+    std::weak_ptr<NativeRetailSkinResources> skin_owner;
+    NativeRetailSkinGeometryHandle skin;
     bool destroying{false};
     bool retired{false};
 
@@ -222,8 +226,17 @@ std::optional<NativeRetailGeometryHandle> NativeRetailRendererGeometry::create_g
             if (!readmit()) return {};
         }
         if (!readmit()) return {};
-        // Reserved storage and shared_ptr copy do not allocate or call game code.
-        records_.push_back(rec);
+        auto installed=skin_resources(f);if(!installed)return {};
+        const NativeRetailGeometryHandle handle(self,rec);
+        if(*installed){
+            auto plan=(*installed)->prepare_geometry_birth(self,handle,desc,f.skin);
+            if(!plan){f.kind=RetailRendererGeometryError::skin;f.operation=f.skin.operation;return {};}
+            if(!readmit())return {};
+            rec->skin_owner=*installed;rec->skin=plan->handle();
+            // Both containers were reserved before this paired publication.
+            records_.push_back(rec);
+            if(!plan->commit(f.skin)){records_.pop_back();f.kind=RetailRendererGeometryError::skin;f.operation=f.skin.operation;return {};}
+        }else records_.push_back(rec);
     } catch (const std::bad_alloc&) {
         f.kind = RetailRendererGeometryError::allocation;
         f.operation = "native Geometry record retention allocation";
@@ -243,6 +256,7 @@ bool NativeRetailRendererGeometry::destroy_geometry(
     if (!rec) return false;
 
     rec->destroying = true;
+    if(auto skin=rec->skin_owner.lock())skin->retire_geometry_exact(rec->skin);
     rec->retired = true;
     rec->geometry.reset();
 
@@ -256,11 +270,12 @@ bool NativeRetailRendererGeometry::destroy_geometry(
     return true;
 }
 
-std::optional<std::int32_t> NativeRetailRendererGeometry::add_ref(
+std::optional<std::size_t> NativeRetailRendererGeometry::add_ref(
     NativeRetailGeometryHandle handle,
     RetailRendererGeometryFailure& f) noexcept {
     auto rec = validate(handle, f);
     if (!rec) return {};
+    if(rec->geometry->ref_count==std::numeric_limits<std::size_t>::max()){f.kind=RetailRendererGeometryError::ref_count_underflow;f.operation="native Geometry reference overflow";return {};}
     rec->geometry->ref_count += 1;
     return rec->geometry->ref_count;
 }
@@ -297,6 +312,39 @@ std::optional<RetailRendererGeometryObservation> NativeRetailRendererGeometry::o
     return obs;
 }
 
+std::optional<std::shared_ptr<NativeRetailSkinResources>> NativeRetailRendererGeometry::skin_resources(RetailRendererGeometryFailure& f)const noexcept {
+    auto session=session_.lock();RetailGameSessionFailure sf;
+    auto core=session?session->renderer_core(sf):nullptr;
+    if(!core){f.kind=RetailRendererGeometryError::owner;f.operation="Geometry requires actual Session Core";return {};}
+    RetailRendererCoreFailure cf;auto installed=core->skin_plugins_if_registered(cf);
+    if(!installed){f.kind=RetailRendererGeometryError::owner;f.operation=cf.operation;return {};}
+    if(!*installed)return std::shared_ptr<NativeRetailSkinResources>{};
+    auto resources=(*installed)->resources(f.skin);
+    if(!resources){f.kind=RetailRendererGeometryError::skin;f.operation=f.skin.operation;return {};}
+    return resources;
+}
+std::optional<NativeRetailSkinGeometryHandle> NativeRetailRendererGeometry::skin_state(NativeRetailGeometryHandle handle,RetailRendererGeometryFailure& f)const noexcept {
+    auto row=validate(handle,f);if(!row)return {};
+    auto installed=skin_resources(f);if(!installed)return {};
+    if(!*installed){if(!row->skin.empty()){f.kind=RetailRendererGeometryError::skin;f.operation="Geometry Skin state outlived its installed owner";return {};}return NativeRetailSkinGeometryHandle{};}
+    if(row->skin.empty()||row->skin_owner.lock()!=*installed){f.kind=RetailRendererGeometryError::skin;f.operation="Actual Geometry was not born under this Skin service";return {};}
+    return row->skin;
+}
+std::optional<std::size_t> NativeRetailRendererGeometry::read_skin(NativeRetailGeometryHandle handle,std::span<const std::byte> payload,bool compact,RetailRendererGeometryFailure& f)noexcept {
+    auto state=skin_state(handle,f);if(!state)return {};
+    auto owner=skin_resources(f);if(!owner)return {};
+    if(!*owner||state->empty()){f.kind=RetailRendererGeometryError::skin;f.operation="Actual Skin reader is not installed on Geometry";return {};}
+    const auto result=compact?(*owner)->read_compact_geometry(*state,payload,f.skin):(*owner)->read_geometry(*state,payload,f.skin);
+    if(!result){f.kind=RetailRendererGeometryError::skin;f.operation=f.skin.operation;return {};}return result;
+}
+bool NativeRetailRendererGeometry::copy_skin(NativeRetailGeometryHandle destination,NativeRetailGeometryHandle source,RetailRendererGeometryFailure& f)noexcept {
+    const auto dst=skin_state(destination,f);if(!dst)return false;
+    const auto src=skin_state(source,f);if(!src)return false;
+    auto owner=skin_resources(f);if(!owner)return false;
+    if(!*owner)return dst->empty()&&src->empty();
+    if(!(*owner)->copy_geometry_state(*dst,*src,f.skin)){f.kind=RetailRendererGeometryError::skin;f.operation=f.skin.operation;return false;}return true;
+}
+
 std::size_t NativeRetailRendererGeometry::active_count() const noexcept {
     if (retired_) return 0;
     return std::count_if(records_.begin(), records_.end(),
@@ -310,6 +358,7 @@ void NativeRetailRendererGeometry::retire() noexcept {
     if (private_store_creation_) return;
     for (auto& r : records_) {
         if (r) {
+            if(auto skin=r->skin_owner.lock())skin->retire_geometry_exact(r->skin);
             r->retired = true;
             r->geometry.reset();
         }

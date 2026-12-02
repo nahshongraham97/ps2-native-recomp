@@ -1,0 +1,86 @@
+{
+  "schema": "mkar.ssf-decoder-regression-delivery.v1",
+  "status": "PASS_DIAGNOSIS_PARENT_FIX_POSTRUN_UNBUILT_HERE",
+  "files": [
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\census-regression01\\run01.py",
+      "bytes": 3883,
+      "sha256": "2a3adc16d4788909bc56dfcb3df7af7ba53e9e6303df8146e4aad8a14280f152"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\census-regression01\\census.cpp",
+      "bytes": 3203,
+      "sha256": "1734db42f4c858500c91f725082c40c10c9f69425d7ca8ab034bb693f129a43e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\census-regression01\\join_matrix_lanes01.py",
+      "bytes": 4775,
+      "sha256": "f1f7c73da8185518f3e7fa58e3b72ad71be4889c724b35784fb4658deafb0838"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\census-regression01\\run01\\RESULT.json",
+      "bytes": 11855,
+      "sha256": "a72d5c15dd225a3e400dad33a4e29e8ed35cce21b79664a80303f047d6e72840"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\census-regression01\\run02\\RESULT.json",
+      "bytes": 1568,
+      "sha256": "168b51d0d4979ecccaf20ede85f812a9627f0551ccec9009a9d755939a109455"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\census-regression01\\MATRIX_LANE_REGRESSION01.json",
+      "bytes": 66353,
+      "sha256": "e9cf7bd6849915852a0d053543961c5530eca5f545fa88e3e1b154d37cdfa65e"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\census-regression01\\fix01\\PROPOSAL01.json",
+      "bytes": 2426,
+      "sha256": "669c56615adb61bac039c921c6739c7caa41e98c9023503557db734e5e1b31c8"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\census-regression01\\fix01\\FIX01.patch",
+      "bytes": 1200,
+      "sha256": "21fa9d20e8b7986468bedeb8f3ec23959237673fe00bc064beee4189dce7cae2"
+    },
+    {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\census-regression01\\DELIVERY_PREPARATION_FAILURE01.json",
+      "bytes": 1025,
+      "sha256": "488787d9876ceafdbfc60d1d2fd98a0766ce1f6d6443debe4c75adb5cbbc57f9"
+    }
+  ],
+  "counts": {
+    "bounded_clumps": 3774,
+    "old_total_ok": 2052,
+    "old_native_ok": 2050,
+    "old_skinned": 1855,
+    "current_total_ok": 1959,
+    "current_native_ok": 1957,
+    "current_skinned": 1762,
+    "lost": 93,
+    "gained": 0
+  },
+  "cause": "New16-word rawinversebind retention incorrectly reusedfinite-arithmetic scalarreader onopaque fourthrowwords. All93firstfailures arelanes7/11/15. Original22AEB0 bulkcopies64bytes; twelveaffinefinitechecksunchanged.",
+  "preserved_failure": "PrivatecompilePASSED; firstprobeusedEnginefixturevolume lackingmkda.pak, exited4. Samebinarycorrectedtoactualsuitevolume, no recompile.",
+  "scope": "Privateoldnativevsnewnative comparison plus independentboundedrawassetoffsetjoin; not originalexecution orphysicalEEequivalence.",
+  "within_each_measured_run_input_pins_unchanged": true,
+  "postrun_current_source_delta": [
+    {
+      "historical": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_ssf_geometry.cpp",
+        "bytes": 63037,
+        "sha256": "edfc586434edfaa15d639c386853150c24cbaeb4ae7e02f22fbe076a8d91420f"
+      },
+      "current": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_ssf_geometry.cpp",
+        "bytes": 63279,
+        "sha256": "14b2d9805bb9003158deb3a9d087fc38773beb5270b6e727b872ef300296556f"
+      }
+    }
+  ],
+  "postrun_delta_review": "Exactsourcehunkmatchesagreedbitpreservingretentionpluscomment. Runtimefixwasappliedbyparentaftermeasurement; no retroactivepass/repin.",
+  "canonical_writes_by_this_agent": false,
+  "compiler_invocations": 1,
+  "native_probe_invocations": 2,
+  "raw_asset_join_invocations": 1,
+  "next": "Parentcompile/runactualunchangedcensus thresholds/fullclient. No fullpassclaimedhere."
+}

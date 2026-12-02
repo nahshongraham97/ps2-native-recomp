@@ -1,0 +1,34 @@
+{
+  "schema": "mkar.hanim.source-correction.v2",
+  "prior_contract": {
+    "path": "HANIM_SOURCE_CONTRACT01.json",
+    "sha256": "79d9d4e4d8e344cb719028eef5b3a95d4a6e47c7987e58f5b778198fe46880b1"
+  },
+  "word_join": {
+    "path": "source/WORD_JOIN02.json",
+    "sha256": "70fa3dd19db304b1c5c798776b0920d658e4447c5979683180830277e58df1d6",
+    "ghidra_bodies": 17,
+    "gnu_leaves": 3,
+    "total_words": 712,
+    "missing_words": 0
+  },
+  "correction": {
+    "prior": "First HAnim hierarchy/globalfirst shorthand and initial Dselection candidate.",
+    "actual": "15FDB0 on a Frame with hierarchy writes output and returnsNULL. On a nullhierarchy Frame it calls1A7930 recursively then returns ORIGINALINPUTFRAME (15FDE8 branch15FDEC movev0,s1), regardless recursive success. 1A7930 caches sibling BEFOREcallback and stops only its own siblingloop onNULL. ParentFrame itself is not considered by1A7930. Hence outer sibling subtrees continue and may replace result.",
+    "native_api": "select_child_hierarchy(root)",
+    "test_vector": "root children A,B; A children A1,A2 with bothhierarchies; B childB1 withhierarchy. Sourcewalk picks A1, skipsA2, then visitsB1 and FINAL=B1. Root's ownhierarchy is ignored."
+  },
+  "additional_native_contract": {
+    "frame_registration": "Real immutableFrame011E registration capability configures actualFrame module before anyFramebirth. Constructor defaultID/hierarchy may precede engineHAnimmanager, which later binds sameactualFrame records. Unregistered diagnosticFrames remainunconfigured.",
+    "initializer": "Core011E requires real1B7registry, registers actualfixedtype1 streamcallbacks then publishes actualHAnimmanager. Duplicate/allocation failclosed native safety divergence; sourceignoredregisterreturn not generalized.",
+    "interpolator": "Realshared NativeAnimationTypeRegistry. TypedunproducedInterpolationFrameState storage, no rawallocationpayload. OnlyprovedHAnim36 class admitted; unknownsize explicitlyunbound.",
+    "hierarchy_constructor": "21B6E0 alwaysproduces sequentialnodeindex=i. Stream andcopy preserve their explicitnodeindex fields; create_hierarchy normalizesonlyconstructorindices.",
+    "metadata_role_limit": "8source_reals perkeyframe are logicalserializedfloatingfields with no guessed quaternion/translationmeaning. No poseproducer supplied."
+  },
+  "verification": {
+    "canonical_edits": 0,
+    "builds": 0,
+    "original_executions": 0,
+    "status": "D proposal only; uncompiled, no admission or credit."
+  }
+}

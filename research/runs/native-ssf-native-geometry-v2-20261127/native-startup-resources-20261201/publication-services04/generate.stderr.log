@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\tools\research\generate_ledgers.py", line 1852, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\tools\research\generate_ledgers.py", line 1774, in main
+    validate_ledgers(ps2_ledger, xbox_ledger, ps2_map, measured_ownership=measured_ownership)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nahsh\mk port\Armageddon-backup\armageddon-reimplementation\tools\research\generate_ledgers.py", line 1598, in validate_ledgers
+    assert found_assertion, f"Assertion \"{assertion}\" missing near {tfile}:{tline}"
+           ^^^^^^^^^^^^^^^
+AssertionError: Assertion "1A0210 exact data copies,not numeric validation;un" missing near tests/test_retail_renderer_matrix.cpp:98

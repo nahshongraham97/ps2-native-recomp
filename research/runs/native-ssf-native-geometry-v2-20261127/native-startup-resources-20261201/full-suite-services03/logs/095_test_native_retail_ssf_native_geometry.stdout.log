@@ -1,0 +1,25 @@
+SSF_ARMORY_LIGHT_INPUT_READY
+SSF_MATERIAL_SOURCE_INPUT_READY
+SSF_NATIVE_CENSUS total_clumps=3774 non_native_clumps=2 native_clumps=2120 decoded_ok=2050 decoded_skinned_ok=1855 refused_skinned=0 refused_unpack=40 refused_vif=30 refused_other=1652
+SSF_ORIGINAL_MATERIAL_AUDIT materials=18391 optional_vectors=150 index_arrays=17936 max_indices=55 scope=decoded_atomic0_materials
+ARMORY_CAMERA world_center=(0.00, 0.00, 0.00) radius=0.05 dist=0.09 v0=(0.01, -0.01, 0.02)
+ARMORY_GPU_PIXELS drawn=903 verts=66 tris=22 adc_breaks=40
+ARMORY_MULTI_GPU_PIXELS drawn=350 textures=3 scene_objects=6
+ASHRAH_BINDING_ALLOCATION_CUTS cuts=3585 success=1
+SSF_COMBINED_CPU_OWNERS phase=before225D40 frames=0 dirty_roots=0 cameras=0 rasters=0 textures=1 materials=0 worlds=0
+SSF_COMBINED_ARMORY_OBJECTS actual=6 expected=6 atomic_material_groups=2,2,2
+SSF_ANIMATION_BINDING_INPUT_READY
+SSF_SIGNED_NORMAL_PROPAGATION vertices=15990 objects=54
+SSF_ANIMATION_COMBINED_GPU_READY
+ASHRAH_SKIN_GPU mka=PT_ashrah_1.mka t0=0.000 t1=23.000 rest_drawn=130 posed_drawn=124 diff_pixels=167 bones=125
+SSF_ANIMATION_COMBINED_GPU armory0=17 armory1=17 ashrah0=130 ashrah1=124 stage_diff=0 clip_diff=167 aliases=33
+SSF_COMBINED_CPU_OWNERS phase=loadedBothAssets frames=343 dirty_roots=0 cameras=1 rasters=9 textures=8 materials=54 worlds=1
+SSF_COMBINED_CPU_OWNERS phase=after125D60 frames=0 dirty_roots=0 cameras=0 rasters=0 textures=1 materials=0 worlds=0
+SSF_COMBINED_CORE_MODULES before=1,1,1,1,1,1 after=1,1,1,1,1,1
+SSF_COMBINED_SESSION_CAMERAS before_count=1 after_count=1 before_records=1 after_records=1 after_suspended=1 after_world=0
+SSF_ANIMATION_COMBINED_GPU_PASS
+SSF_ARMORY_LIT_GPU_READY
+SSF_ARMORY_LIT_GPU pixels=42 direction=42 intensity=42 material=42 blended=42
+SSF_ARMORY_LIT_OWNERS before=0,0,0,0,1,0,0 after=0,0,0,0,1,0,0
+SSF_ARMORY_LIT_GPU_PASS
+PASS: test_retail_ssf_native_geometry checks=908197

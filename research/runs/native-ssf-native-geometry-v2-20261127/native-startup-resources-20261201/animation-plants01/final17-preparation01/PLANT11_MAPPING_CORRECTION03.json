@@ -1,0 +1,37 @@
+{
+  "status": "ROOT_AUTHORIZED_EXPECTED_LITERAL_CORRECTION_ONLY",
+  "before_plan": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\SOURCE_PLANT_PLAN17_SEALED02.json",
+    "bytes": 24469,
+    "sha256": "d09171d53bc80f8af8690c620256deaa8db82dc879d310076beb9ad24a5245c1"
+  },
+  "after_plan": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\final17-preparation01\\SOURCE_PLANT_PLAN17_SEALED03.json",
+    "bytes": 24435,
+    "sha256": "83ae531bbd1e5134ba3a9bc46aee5a518e8e25f760fbcc8728bc1587b09f0dc0"
+  },
+  "only_changed_json_field": "plants[name=ssf504_core_pending_admission_bypassed].expected_assertion",
+  "before": "active504 object birth defers Core cleanup and cannot publish/reconstruct revoked lifetime",
+  "after": "pending Core refuses public504 getter and reconstruction",
+  "fixture": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_skin_plugins.cpp",
+    "bytes": 45792,
+    "sha256": "f7f24236f02dc32a37dad4de8d8e2f06451a83d3c3c29581025e815a846914a2"
+  },
+  "prior_failure": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-01\\RESULT.json",
+    "bytes": 4720057,
+    "sha256": "bd315ad6306525d7f65ae9e8c27027e265e77a5370f3d61f835c382267d9579d"
+  },
+  "normal_failure_log": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\falsification17-01\\ssf504_core_pending_admission_bypassed_run.log",
+    "bytes": 208,
+    "sha256": "3222f214043f7956cb28160f4be33db64f57a86c9ca6325c6fe7d7127178bd3c"
+  },
+  "old_predicted_proof_scope_superseded": "The public getter is the first false short-circuit condition in the draw-case assertion. Earlier predicted birth-case failure did not occur; no claimed birth failure is derived from this plant.",
+  "runtime_changes": 0,
+  "fixture_changes": 0,
+  "mutant_changes": 0,
+  "remaining_guards_unchanged": true,
+  "new_replay": "fresh complete2privatecontrols+17unique plants; no prefix double credit"
+}

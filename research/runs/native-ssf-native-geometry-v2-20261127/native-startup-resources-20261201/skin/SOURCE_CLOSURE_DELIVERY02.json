@@ -1,0 +1,40 @@
+{
+  "schema": "mkar.skin-source-closure-delivery.v1",
+  "status": "PASS_PRIVATE_SOURCE_CLOSURE",
+  "word_join": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\WORD_JOIN06.json",
+    "bytes": 240903,
+    "sha256": "7c5aea4e2f09f5155f972468758804162c0ff119f4c5207735264eb137574df3"
+  },
+  "contract": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\SOURCE_CONTRACT02.json",
+    "bytes": 7257,
+    "sha256": "17db6bb44fade142c06466a8225aeaa9524b140058752ef1d34af89deb1fcd12"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\seal_source06.py",
+    "bytes": 8858,
+    "sha256": "54ff33906f61454bee2300f9247d5065ebaf67924e790f9aa8cc5c7ccdcfa1dd"
+  },
+  "preserved_failure": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\SOURCE_SEAL06_PREPARATION_FAILURE01.json",
+    "bytes": 518,
+    "sha256": "d9669bf56ef1bd17aa4ebacff8568df4585fe4073c273e944122021917582427"
+  },
+  "preserved_failed_controller": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\skin\\seal_source06.failed01.py",
+    "bytes": 7670,
+    "sha256": "05f40c567d016256a71a6a4a95428bfde5e1d945c161e2987b8a65d917f994ce"
+  },
+  "pinned_rows_revalidated": 180,
+  "body_count": 88,
+  "listed_words": 4611,
+  "gnu_words": 59,
+  "omitted_zero_nops": 11,
+  "containing_aliases": 1,
+  "canonical_writes": false,
+  "builds_or_execution": false,
+  "original_words_private": true,
+  "actual_source_gpu_ingress": false,
+  "scope": "Original-word joins and typed resource contract; current consumer revision remains separate from real World0507/EngineOpen and full admission."
+}

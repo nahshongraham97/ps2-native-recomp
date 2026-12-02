@@ -32,6 +32,7 @@ struct RetailSceneArchiveFailure {
     RetailSsfGeometryFailure geometry{};
     RetailSsfTextureFailure texture{};
     RetailRendererWorldFailure cleanup{};
+    RetailSsfObjectFailure source_object{};
 };
 struct RetailArchiveSceneLoadResult {
     std::size_t bytes_read{};
@@ -114,6 +115,11 @@ struct RetailDecodedSsfScene {
     // unskinned source frame graph. Skinned rest-palette diagnostics remain
     // separate and do not claim a source-owner frame-alias witness.
     std::vector<NativeRetailLoadedSsfAtomicBinding> loaded_atomic_bindings;
+    // Real source Atomic lifetimes, populated only by successful ingestion.
+    // Diagnostic skinned palettes without an installed Skin module do not mint
+    // a source Skin owner or hierarchy and leave this vector empty for them.
+    std::vector<std::shared_ptr<NativeRetailSsfAtomic>> source_atomics;
+    std::shared_ptr<NativeRetailSsfClump> source_clump;
 };
 // Explicit table-based selection and CPU decoding. Texture body names must
 // match the selected geometry's material references; SEC directory names are

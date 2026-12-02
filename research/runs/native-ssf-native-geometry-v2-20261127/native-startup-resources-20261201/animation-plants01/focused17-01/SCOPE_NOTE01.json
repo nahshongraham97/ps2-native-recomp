@@ -1,0 +1,34 @@
+{
+  "schema": "mkar.animation17.first-focus.scope-note.v1",
+  "status": "FOUR_CLIENTS_PASS_WITH_KNOWN_D_HELPER_NOT_STRICT_NOOP",
+  "raw_receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-01\\RESULT.json",
+    "bytes": 9544,
+    "sha256": "934b5a0cef6fe3ece421c42733c845a70fca1435a75f9ba4ac6fbf31e87ea1e3"
+  },
+  "build_stdout": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-01\\BUILD.stdout.log",
+    "bytes": 671,
+    "sha256": "30b4a86b5e4ecbc85afe185473acb8ff08892a983906228bebd99ae8bd9e3f31"
+  },
+  "actual_helper_events": [
+    {
+      "line": 3,
+      "command": "[1/10] C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D D:\\Codex\\work\\mkar-pivot-20261201\\build && D:\\Codex\\work\\mkar-pivot-20261201\\build\\native_typed_recomp.exe \"C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/../../../research/inputs/SLUS_214.10\" D:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77\""
+    }
+  ],
+  "full_pre_run_artifact_snapshot_present": false,
+  "source_changes": [],
+  "strict_noop_claim": false,
+  "unchanged_build_artifacts_claim": false,
+  "actual_cpp_compiler_commands_in_build_log": 0,
+  "reason": "Attempted extra no-op guard edit failed with PowerShell ParserError; original prepared controller ran. Known native_typed_recomp D-output helper was authorized scope but is not a no-op. RawPASS applies four clients and source-identical focus, not missing artifact-before requirement.",
+  "world_marker_correction": "Earlier preparation note incorrectly inferred no READY from main tail. Actual fixture line70 emits NATIVE_WORLD_OBJECT_SERVICES_READY; buildless02 explicitly requires actual marker.",
+  "superseding_measurement": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\animation-plants01\\focused17-02\\RESULT.json",
+    "bytes": 17613,
+    "sha256": "f08f6d20eb53c111e0f5eabd0c77acd367566eee8438dada6a38652850f8c5b8"
+  },
+  "buildless02_description": "Fresh source/fullB-artifact/actualSDK before-after snapshots, fouractual rebuilt-binary executions, all changes[]; no Ninja/build invocation02.",
+  "retries_or_records_overwritten": false
+}

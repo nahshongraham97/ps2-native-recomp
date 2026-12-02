@@ -1,0 +1,139 @@
+{
+  "schema": "mkar.phaseb.fresh-legacy05-delivery.v1",
+  "status": "PASS_FRESH_LEGACY_POST_METADATA_CORRECTION",
+  "receipt": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\VERIFICATION.json",
+    "bytes": 144470,
+    "sha256": "1b94a2830e6697131d21acfdbfc63033bf8cc2888d4b1b806d0230b30da64025"
+  },
+  "controller": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\proof-refresh05\\refresh_legacy05.py",
+    "bytes": 11836,
+    "sha256": "5017a89ef2ed2ea8f9c9a1bcb6743521f4127a69933f7ac037471cc60eafc42c"
+  },
+  "commands": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\legacy-proof05\\COMMANDS.json",
+    "bytes": 4948,
+    "sha256": "35817f141f7a0d1847453a8e2b923a344202ebd59c1c44efbc5045fba4eb6112"
+  },
+  "source_key_count": 1220,
+  "approved_post_suite_metadata_delta": {
+    "delta": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\anchor-correction05\\METADATA_DELTA05.json",
+      "bytes": 3484,
+      "sha256": "7733d949a8f414ef1c6aa0cff7115755e3c5cda47064e93ad7328f7b858d8450"
+    },
+    "evidence_json": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\ledger\\ported_function_evidence.json",
+      "bytes": 50650,
+      "sha256": "d622c30e2756ed70868993953f13e819cfee20e920bfd4e77adf735797ea1a3c"
+    },
+    "before_csv": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\anchor-correction05\\fork-functions.before.csv",
+      "bytes": 4638829,
+      "sha256": "5ef325db64acfcdef6d1fc461d46444a9554ef69cc47e797158170bfaa826065"
+    },
+    "before_evidence": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\anchor-correction05\\fork-evidence.before.json",
+      "bytes": 50594,
+      "sha256": "8171b30f2b1e3df997953bb1a48e83a4025990c6e4224a7fd5dda50da0770dba"
+    },
+    "original_suite_source_manifest": {
+      "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\SOURCE_AFTER.json",
+      "bytes": 136798,
+      "sha256": "eee1ba75300dc3670766970631273bcb6a6162f1c3aa896368a2ad41622384c8"
+    },
+    "metadata_changed_keys": [
+      "research/ledger/functions.csv"
+    ],
+    "other_suite_keys_unchanged": 1195,
+    "scope": "Original Suite03 compiled/source epoch retained; five evidence locators corrected afterward, current CSV and anchorJSON independently authenticated. No old receipt repin."
+  },
+  "strict04_unchanged_source_keys": 12,
+  "strict04": {
+    "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\strict-proof04\\V2_STAGE_B_RECEIPT.json",
+    "bytes": 70559,
+    "sha256": "946fa698db7d59ea4200a6be56d5b44fc816a9f84bedd24dd49ad5a71dff155e"
+  },
+  "functions": [
+    {
+      "module": "GAMER.ovl",
+      "address": "007c4980",
+      "native_name": "initialize_gamer"
+    },
+    {
+      "module": "MOVIER.ovl",
+      "address": "0084a100",
+      "native_name": "initialize_movier"
+    }
+  ],
+  "differential": {
+    "name": "differential",
+    "status": "PASS",
+    "exit_code": 0,
+    "states": 61,
+    "generated_typed_comparisons": 122,
+    "synthetic_comparisons": 8,
+    "full_RAM_bytes": 33554432
+  },
+  "all_checks": [
+    {
+      "name": "build",
+      "status": "PASS",
+      "exit_code": 0,
+      "receipt": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\RESULT.json",
+        "bytes": 161279,
+        "sha256": "a5ad0d9d49c2994b87776422e5b5b599e42bb342ff2d11ac38dcfdd67ef391f1"
+      },
+      "source_manifest": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\full-suite-services03\\SOURCE_AFTER.json",
+        "bytes": 136798,
+        "sha256": "eee1ba75300dc3670766970631273bcb6a6162f1c3aa896368a2ad41622384c8"
+      }
+    },
+    {
+      "name": "differential",
+      "status": "PASS",
+      "exit_code": 0,
+      "states": 61,
+      "generated_typed_comparisons": 122,
+      "synthetic_comparisons": 8,
+      "full_RAM_bytes": 33554432
+    },
+    {
+      "name": "planted-mode",
+      "status": "PASS",
+      "exit_code": 1
+    },
+    {
+      "name": "native-audit",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "renamed-accessor",
+      "status": "PASS",
+      "exit_code": 1
+    },
+    {
+      "name": "native-object",
+      "status": "PASS",
+      "exit_code": 0,
+      "undefined_symbols": 0,
+      "archive_sha256": "ec10495e28721310e16c0e65d8d85f48c367db54dfc0e32075dbf193ae45053f"
+    }
+  ],
+  "canonical_inventory_writes": 0,
+  "ledger_generation": 0,
+  "cmake_ninja": 0,
+  "full_AOT_generation": 0,
+  "new_credit": 0,
+  "live_processes": 0,
+  "execution": {
+    "exec_session": 52608,
+    "exit_code": 0,
+    "warning": "Nonfatal PythonSyntaxWarning for dense17510and literal preserved; no logic/source changes during execution."
+  },
+  "scope": "Fresh actualclient/audit execution. Suite03 original1196manifestkept; onlyapprovedCSVmetadatahaslaterpin. EvidenceJSON separatelyauthenticated, neverassertedpartofprevious1220SourceScope."
+}

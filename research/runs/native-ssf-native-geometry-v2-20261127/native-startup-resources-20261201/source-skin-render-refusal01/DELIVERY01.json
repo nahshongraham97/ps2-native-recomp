@@ -1,0 +1,99 @@
+{
+  "schema": "mkar.source-atomic.skin-render-refusal.proposal.v1",
+  "status": "D_ONLY_UNCOMPILED_UNRUN",
+  "files": [
+    {
+      "target": "runtime/include/mka/retail_ssf_objects.hpp",
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\before\\runtime\\include\\mka\\retail_ssf_objects.hpp",
+        "bytes": 9658,
+        "sha256": "d140acbbee5c298a8d346903da00404e186d3c8fc4f5aa6d126922907c5b1d8a"
+      },
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\proposal\\runtime\\include\\mka\\retail_ssf_objects.hpp",
+        "bytes": 10015,
+        "sha256": "732ce1b448e67217d408c69a9a532b604854c2661763830c5bfbab1e519a80ac"
+      },
+      "patch": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\retail_ssf_objects.hpp.patch",
+        "bytes": 2095,
+        "sha256": "c55e6ee777ffe797e93cdb015b8657f584e018b255a47868f9a813bd07b7a415"
+      }
+    },
+    {
+      "target": "runtime/src/native/retail_ssf_objects.cpp",
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\before\\runtime\\src\\native\\retail_ssf_objects.cpp",
+        "bytes": 35045,
+        "sha256": "4c9d2e91eea7c171244d24735025faf2fa9b08150812300bc521af6ad0a2cb56"
+      },
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\proposal\\runtime\\src\\native\\retail_ssf_objects.cpp",
+        "bytes": 36260,
+        "sha256": "74110691bf578f0bf227b2cd80dc06e5427af80a963992ad3266f079a838d49d"
+      },
+      "patch": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\retail_ssf_objects.cpp.patch",
+        "bytes": 3799,
+        "sha256": "666071f605e9b053a69bd772a4d73accba833dc29a5bd1c1e5242d86fe2ab621"
+      }
+    },
+    {
+      "target": "runtime/src/native/retail_renderer_cameras.cpp",
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\before\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+        "bytes": 140610,
+        "sha256": "eadc3dd36ddaeabbf651aa443382223a01fac94d1cc986fbfb9c28d0c630ecae"
+      },
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\proposal\\runtime\\src\\native\\retail_renderer_cameras.cpp",
+        "bytes": 140990,
+        "sha256": "4bd28d444f5f18700edad7466ef95334ef24e8a756508ee567fbde235e71bfaa"
+      },
+      "patch": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\retail_renderer_cameras.cpp.patch",
+        "bytes": 1284,
+        "sha256": "f683b20f8fd874b52f164e1d9a4f9c203764cac2e43904af12abe90ff466ddf0"
+      }
+    },
+    {
+      "target": "tests/test_retail_skin_plugins.cpp",
+      "before": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\before\\tests\\test_retail_skin_plugins.cpp",
+        "bytes": 44777,
+        "sha256": "3a87ae5025e147b5e3d331f3b38c87ea1eb6532600c8b9bcbef3c36ceeaa70ae"
+      },
+      "proposal": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\proposal\\tests\\test_retail_skin_plugins.cpp",
+        "bytes": 45792,
+        "sha256": "f7f24236f02dc32a37dad4de8d8e2f06451a83d3c3c29581025e815a846914a2"
+      },
+      "patch": {
+        "path": "D:\\Codex\\work\\mkar-stageb-next-20261201\\source-skin-render-refusal01\\test_retail_skin_plugins.cpp.patch",
+        "bytes": 1813,
+        "sha256": "d1adb929768f3d3f640647a4eb866c76472aae297429aa6eb1d597156180ff48"
+      }
+    }
+  ],
+  "contract": [
+    "requires_skin_pose is computed through actual SkinResources.observe_atomic -> linked Geometry.observe_geometry.binding, never mesh.skin or a user flag.",
+    "Draw remains a CPU input borrow. A true requirement does not admit final Skin rendering.",
+    "Draw validates its actual engine/owner epoch and re-observes requirement; false-to-true binding changes during callbacks fail before renderer submission.",
+    "Source Atomic render path rejects diagnostic bone Frames, matrices and inverse-bind palettes; then refuses actual bound Skin data until produced HAnim palette consumer is implemented."
+  ],
+  "new_unit_assertions": [
+    "CPU source draw requires pose from actual SkinData without decoded mesh optional",
+    "CPU source draw does not require pose when actual Skin binding is empty",
+    "moved CPU source borrow preserves derived pose requirement",
+    "CPU source borrow refuses actual Skin binding requirement change"
+  ],
+  "limits": [
+    "Actual sourceAtomic GPU branch is still unexecuted behind realWorld0507/pipeline admission. Source guards are not claimed GPU-tested.",
+    "No native resource/scene test hooks, guessed pose, default matrices or fake producer.",
+    "Root owns Archive early mixed-profile/skinned guards separately.",
+    "Current13plants remain unrun; new readiness/renderer guards require fresh pinned fixtures and measured kills before any17+ claim."
+  ],
+  "builds": 0,
+  "tests": 0,
+  "canonical_edits": 0
+}
