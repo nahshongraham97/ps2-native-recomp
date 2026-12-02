@@ -3966,7 +3966,7 @@
     "provenance": "research/decisions/DECISION_OWNER_CORRECTIONS_20261124.json (A1-A8) and AGENTS.md matching-source/native-data pilot. librw HEAD18532c2e13efbc1aa43f0b00b4459831f9414de0 read from Git objects under MIT for structural orientation only; original retail words are authority, no code copied, existing donor worktree deletions preserved.",
     "dependency_correction": {
       "status": "SOURCE_PROOF_IN_PROGRESS_NATIVE_CORRECTION_REQUIRED",
-      "0409": "Original1C4A80\u21921C4C10 creates pipeline context/freelist consumed byactual1C5110 pipelineconstructor usedby30EBC0/30EDE0. NativeTextureDictionaries alone is not this effect.",
+      "0409": "Original1C4A80→1C4C10 creates pipeline context/freelist consumed byactual1C5110 pipelineconstructor usedby30EBC0/30EDE0. NativeTextureDictionaries alone is not this effect.",
       "related": "040A context feedsvertex/pipelineexecution;040B resourcebudget/list destructorcallback;0412 unknown33bytefreelist role. Exact proof before changing callback bodies.",
       "plan": "Keep proved typed host services for explicit diagnostic scene components. Separate their construction profile from real retail callbacks, whose unproved native effects fail by name. No flags/fallback on actual boot; preserve generic callback ordering/lifetime tests.",
       "admission": "Original callback entries have no direct native credit; do not withdraw/reassign unrelated service-function credit or add new credit from this correction."
@@ -4956,10 +4956,10 @@
       "source": "world-runtime01/STARTUP_WORD_JOIN02.json",
       "source_sha256": "915bcc3f63fdbb8428e002e21bf6ca0c213a8df67fc01d0a9ee26e20ec6c1e2e",
       "order": [
-        "12654C\u219221A630 checked126554",
-        "126570\u21923102F0 return originally ignored",
-        "126578\u219221B640 checked126580",
-        "12659C\u21922DFD70 required"
+        "12654C→21A630 checked126554",
+        "126570→3102F0 return originally ignored",
+        "126578→21B640 checked126580",
+        "12659C→2DFD70 required"
       ],
       "native_safety_divergence": "Fail closed on native1B7 allocation/identity error before unusable animation registration can reach EngineOpen; original ignored3102F0 result. Native registration stages publication instead of unchecked guest offsets.",
       "new_expected_core_registrations": 27,
@@ -5261,6 +5261,430 @@
       "sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343",
       "tracked": false,
       "action": "preserved untouched; excluded from commit"
+    }
+  },
+  "automatic_conversion_integration_20261202": {
+    "status": "VERIFIED_COMPONENT_IMPLEMENTATION_PENDING_LEDGER_PUBLICATION",
+    "source_checkpoint": {
+      "fork": "8b49006a97a816c06b02ca82e84d44a79005d6d1",
+      "parent": "b7a57457b42c26465914050e429e89fbac721736"
+    },
+    "scope": "exhaustive automatic memory/ABI conversion toolchain; actual generator and native callers; main only",
+    "adopted": [
+      "alias-preserving typed native field views",
+      "ordinary pointer provenance checks before branch-likely delay slots",
+      "strict rejection of original-address readonly window",
+      "portable source storage/CFG/affine role modules; native owner closure remains refused",
+      "production CMake alias, branch and lifetime regression targets; shared build pending"
+    ],
+    "measured": {
+      "fresh_actual_reference_E2_passed": 611,
+      "fresh_session_client": "PASS",
+      "compiler_client": "PASS with original-address-window negative and three genuine strict positive fixtures",
+      "native_credit_delta": 0,
+      "fresh_strict_measurement_before_image_range_correction": 695,
+      "baseline": {
+        "passed": 65,
+        "total": 65
+      },
+      "component_clients": {
+        "passed": 31,
+        "total": 31
+      },
+      "protected_files": {
+        "files": 4730,
+        "bytes": 4810394876,
+        "changed": 0
+      },
+      "portable_storage_tests": 74
+    },
+    "failed_attempts": [
+      "adopt01: CRCRLF patch could not apply; LF canonical source unchanged",
+      "adopt02: guard source hash comparison failed because private measured file used CRLF and canonical LF; decoded texts identical",
+      "run01 compiler invocation omitted required SHA argument; usage refusal retained",
+      "compiler-correct-argv01: preexisting strict-positive00102478 assertion now fails by explicit required native immutable-data contract"
+    ],
+    "open": [
+      "fresh canonical verifier/ledger proof",
+      "complete role/alias and service contracts",
+      "source64E1F0 has a proved loaded-pointer-base consumer; its selected reset is not whole-owner type proof",
+      "original61-state comparisons, ownership and whole-game native admission"
+    ],
+    "evidence": {
+      "ADOPTION03.json": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\ADOPTION03.json",
+        "sha256": "5b52a25ef6f89d11487e7484b9ce414ba6ddeb83bcd8ab15408928418d3a46b7"
+      },
+      "BUILD01.json": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\BUILD01.json",
+        "sha256": "2ca91efb9be3682e222b4b6ce6a6cf63585c21505263fee2d90a0122c2c189d4"
+      },
+      "RUN01.json": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\RUN01.json",
+        "sha256": "f767e813fa983590d9ab3c7b762d0c77495dbdd3ec569497c1da1c0165c0930a"
+      },
+      "compiler-correct-argv01.log": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\compiler-correct-argv01.log",
+        "sha256": "5a6a2904fd888bfa25b32239a706c5d777000423a2cf5b68b917caa3bbc7b58f"
+      },
+      "COMPILER02.json": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\COMPILER02.json",
+        "sha256": "1fe4d900bb48fd40e36be180117569eedeb1fe1c1c89c6e53b14380fd165028f"
+      },
+      "strict01": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\strict01\\RESULT.json",
+        "sha256": "24055442e6d872ce0dde6f39b698b398dddb0a35601d6dd209a146a91e6d5050"
+      },
+      "full_suite": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\full-suite01\\RESULT.json",
+        "sha256": "180785a6ca07d51a51ba8e9128f47ffad6b876769b685e12793ff722e9038dc0"
+      },
+      "legacy01": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\legacy01\\RESULT.json",
+        "sha256": "b16bd882c391c3928dff6b0fa5d010da9043a49d1b42c81e1508d0325b73d5be"
+      },
+      "storage": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\storage01\\STORAGE_RECEIPT.json",
+        "sha256": "c0dc9a5d2a9d1f36e95c56c59ba9bcb0f4937151321bcf970f8266866df52829"
+      },
+      "source_semantic": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\semantic01\\SEMANTIC_TEST_RECEIPT.json",
+        "sha256": "ab03c759b16875c4e232b5a538484efe8762181538e34314c6a1731d7e8d50ef"
+      },
+      "protected": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\protection01\\RESULT.json",
+        "sha256": "23850e452cca5f7cb6ef4c06776181957884b909cbbe95f3ca8650a2accea69b"
+      }
+    },
+    "worker_delivery_receipts": {
+      "storage_owners": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\owners\\portable_final01\\DELIVERY.json",
+        "sha256": "0eaa1eb2074f29dc7fb21c5b02d75dcc631984ca4ea26860708a72f3cd2d08b6"
+      },
+      "regression": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\regression\\DELIVERY.json",
+        "sha256": "90199279cd262bab14a555eff05d0b2c3cc4180129e86eb01b11d2a7e57452b3"
+      },
+      "lowering": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\lowering\\VALIDATION.json",
+        "sha256": "bac99489537a2a948e6a2f7dbb3811e162c52565a02e60b83def236a68f3b8af"
+      }
+    },
+    "not_verified": [
+      "No complete all-source pointer, owner, ABI, producer or native-service closure",
+      "No physical EE equivalence or complete historical entry-state validation from constructed reference cases",
+      "Actual-AOT comparison is independently measured on7371 constructed cases with150 stack prerequisites and5 instruction-bound refusals retained",
+      "No full native gameplay, movie/audio or whole-game acceptance; native Frame credit awaits mechanical admission"
+    ],
+    "source_findings": {
+      "overlay_address_escape": "Eight observed-pass overlay functions return original source-address constants above00800000; the shared taint predicate uses a hardcoded00500000..00800000 window. No overlay credit was added. A shared image/caller-derived fix and fresh main+overlay audit are required.",
+      "frame_leaf_footprint": "Unrelated object lists are not read by001A7510; earlier broad owner-graph blocker was over-scoped. Actual production return-identity ABI, ordered writes and connected lifetime/alias admission remain required."
+    },
+    "independent_actual_AOT_reference": {
+      "functions_accounted": 611,
+      "attempted": 461,
+      "complete_16_case_functions": 460,
+      "partial_11_case_functions": 1,
+      "unproved_stack_binding_functions": 150,
+      "completed_cases": 7371,
+      "AOT_VM_mismatches": 0,
+      "native_VM_mismatches": 0,
+      "instruction_bound_refusals": 5,
+      "CLI_exit_code": 1,
+      "original_AOT_units": 132,
+      "scope": "Constructed inputs; low64 GPR/FPR/HI/LO/FPUcondition/SPR/return comparisons; no historical entry-state or physical EE admission"
+    },
+    "frame_leaf_production_correction": {
+      "status": "actual_normal_archive_built_and_7_groups_pass_native_admission_pending",
+      "change": "Actual typed selected-Frame identity return, existing boolean callers delegate to it; source next-store precedes previous-store",
+      "source": {
+        "runtime/include/mka/retail_renderer_frames.hpp": {
+          "before_sha256": "4329605ad6b7bbd17813ce1ace32a623b058eda536c4c10f08d9e98a3ea00cb9",
+          "proposal_sha256": "15a9892ce8ed016b9f4a54ff27ebf40aabfddf51076516e7803bd012791bf5b2",
+          "after_sha256": "15a9892ce8ed016b9f4a54ff27ebf40aabfddf51076516e7803bd012791bf5b2"
+        },
+        "runtime/src/native/retail_renderer_frames.cpp": {
+          "before_sha256": "2b99d5a162436d6007cef0f30845d1adaef01c6ff5f44d428af549a8ef121f27",
+          "proposal_sha256": "8969f2f9762f6ca6badf0c48b9d7874bad13240110a95d1f28822cb9d8a5bb1d",
+          "after_sha256": "8969f2f9762f6ca6badf0c48b9d7874bad13240110a95d1f28822cb9d8a5bb1d"
+        }
+      },
+      "verification_pending": [
+        "portable authenticated fresh capture gate and mechanical native ledger provider"
+      ],
+      "native_credit_added": 0
+    },
+    "source_role_guard_integration": {
+      "status": "fresh_canonical_main_verified_overlay_measurement_running",
+      "canonical_compiler_sha256": "08858627a7db231e5950a06535eb1faf8f99d2bce5fe0ed194fe60e4d9256ffb",
+      "source_manifest": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\SOURCE_ROLE_GUARD_ADOPTION02.json",
+        "sha256": "d0b3d140fc57c73c834e9efc6adeb64c27756b3ecd2a604d34ce788af322b781"
+      },
+      "image_roles": "Authenticated complete ELF PT_LOAD memory spans and MWo3 file-plus-source-proved zero-fill span; cached aliases carry negative source-address roles only, not a runtime address map",
+      "boundary": "Original00102418 body plus five actual DMAC consumers require native service ABI before strict lowering",
+      "main_functions": 688,
+      "E2_functions": 604,
+      "Session_functions": 84,
+      "native_credit_delta": 0,
+      "conservative_refusals": [
+        "00124e80 numeric-bit decomposition",
+        "004a39f0 flag mask"
+      ],
+      "unverified": "Source roles reject known unsafe representations; they do not prove every possible pointer, original code producer or owner is known."
+    },
+    "fresh_verification": {
+      "strict02": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\strict02\\RESULT.json",
+        "sha256": "74d3655a6996e9577f70e6beaea7e4ff4667cc29f8b0b255a1da3a43012d4285"
+      },
+      "strict03": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\strict03\\RESULT.json",
+        "sha256": "bb314839e5788aff7feac6513f36eac8098ca758ea6bd906b957bef55749b1e1"
+      },
+      "frame-normal02": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\frame-normal02\\RESULT.json",
+        "sha256": "245ece27205d4455e6d05b7bdd760d0faf5915f99da56235b8f61947b0693089"
+      },
+      "unit_refusal_order_correction": "strict02 refused the prior later-byte-window diagnostic expectation because the new original-image address-role check rejects earlier. Test now explicitly accepts only that exact named early refusal or the exact later window refusal; no generic error success. strict03 passes.",
+      "final_validation": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\final_validation01\\FINAL_CHECKS_SUMMARY.json",
+        "sha256": "f412a811f65102c721d01232de6de2feb851333c1711169af9fbb008deb7bbcb"
+      },
+      "protected": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\owners\\protection_review02\\RESULT.json",
+        "sha256": "d46ac27e83e89a43629ca261105df8fb261be4ff7a9a4b08ae20b0c45a71a94f"
+      },
+      "storage04": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\storage04\\STORAGE_RECEIPT.json",
+        "sha256": "9fff07f3b0bc7ab9b236cbd5bfeec62aa26b0f8e52d30045c65f284bf1fa31e4"
+      },
+      "module_summary_marker_correction": "Overlay common-control guard still required old39 source-role tests; corrected to actual source-bound49 then reran actual module proof. Earlier outerdriver08 producer snapshot remains historical after that one-line helper change; terminal accounting will be rerun after ledger regeneration."
+    },
+    "definite_assignment_correction": {
+      "status": "real_bug_reproduced_correction_under_full_source_verification",
+      "counterexamples": 9,
+      "matched_controls": 5,
+      "source": {
+        "before": "08858627a7db231e5950a06535eb1faf8f99d2bce5fe0ed194fe60e4d9256ffb",
+        "proposed": "55229c1f5d0c7a048dc71f69754be31d6144ef05661acc0c63af86b7bb95ed7c"
+      },
+      "cases": "Reachable unknown incoming registers at branch/zero-iteration loop/annulled delay joins; scalar reads, partial returns, restored saved registers; conditional argument5 required rather than implicitly zeroed",
+      "full_image_failure": "Preserved whole-image failure at001DE330 was an actual entry-selection bug: sortedCFG block0 was0010CFB0, a valid lower-address body fragment, while original entry is001DE330. Original ranges are[0010CFB0,0010CFB8) and[001DE330,001DE344); entry words27BDFFF0 FFBF0000 DFBF0000 080433EC 27BD0010 jump to03E00008 24020001. Retained AOT case177 reaches the lower fragment. The earlier dead-code/metadata hypothesis was disproved.",
+      "next": "Sourceentry initializes frame discovery, abstract worklist and native initialgoto; final verification also requires full low64 arguments, hidden-state definite assignment, and stack/RA exit contracts."
+    },
+    "fresh_canonical_pre_join_measurement": {
+      "status": "superseded_source_snapshot_preserved_not_current_admission",
+      "driver": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\inventory\\canonical07\\RUN_RECEIPT.json",
+        "sha256": "480605d88889fbf6a792dfaadf1d330e226777fadb43cc20014214f69bcd5755"
+      },
+      "all_in_scope_callable_attempts": 15669,
+      "unattempted": 0,
+      "main_emitted": 688,
+      "overlay_emitted": 280,
+      "overlay_all_measured_modes_pass": 276,
+      "overlay_unverified": 4,
+      "inventory_limit": "Source-producer and native-service completeness remain OPEN; accounting does not establish native completion."
+    },
+    "native_frame_admission": {
+      "status": "all_function_gates_recomputed_pass_ledger_generation_pending",
+      "provider": "Actual typed production mark_dirty_with_identity; original source caller/footprint/ordered stores and identity; connected owner/thread/retirement/Session cases; full COFF and archive object/data identity",
+      "historical_captures": 56,
+      "fresh_authenticated_captures": 1,
+      "constructed_owner_partitions": 36,
+      "ordinary_production_groups": 7,
+      "new_caller": "0021D2CC actual JAL001A7510, not limited to three earlier E1 corroboration callers",
+      "source_body_sha256": "624ddc6f40f31d001aa72a3b386aa2ce2754f08918b32646261f254348ac5906",
+      "credit": "PENDING_REAL_GENERATOR; no manual credit",
+      "normal_build": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\BUILD13.json",
+        "sha256": "5240e622643a72e720aca01c74ea276fd75a891c0f2ea431a4311cd51d18edc7"
+      }
+    },
+    "integration_negative_controls": {
+      "admission_plants_rejected": 26,
+      "frame_leaf_controls": 16,
+      "origin_negative_controls": 9,
+      "native_ledger_controls": 7,
+      "semantic_plants_rejected": 12,
+      "semantic_positive_controls": 5
+    },
+    "integration_attempts_preserved": [
+      "Canonical overlay replay06 refused obsolete6-argument CLI; resident-qualified8-argument replay now passes2538.",
+      "Overlay symbol auditor imported unadopted private source_intervals module; now uses pinned portable evidence.elf_segments with bounds.",
+      "Storage02 refused missing scalar auditor in parent; actual fork source path is now resolved and pinned. Storage03 passed74tests under pre-join source.",
+      "Origin test output outside run root refused; correct in-run output passed9negative controls.",
+      "Native Frame replay01 refused a relative compiler path after changing cwd; absolute authenticated compiler path replay02 passed all per-function gates.",
+      "Strict02 refused expected later byte-window error after earlier stronger source-role refusal; exact diagnostic-order expectation corrected; strict03passed688 before newjoinfinding."
+    ],
+    "native_ledger_gate_policy": "Retained legacy membership is decoded from immutable published8b49006 functions.csv SHA65d9304d70bbaa767e74e2f3e024714e69a8a7b6f600bdbf200ca45c469bf116; no editable current-row grandfathership. Fresh known executable provider is the only added membership. Request hashes verify actual imported source dependencies. Full COFF comparison includes constant data, ignoring only timestamp. Sync now includes15artifacts and3docs because the native admission request is an additional machine configuration artifact.",
+    "build_efficiency": "Content key derives only ordered SLUS source entry addresses actually consumed by compiler; mutable credit/evidence outputs no longer churn generated directories. Constructed CMake controls reject changed entry/order and accept metadata-only changes.",
+    "full64_and_hidden_state_correction": {
+      "status": "VERIFIED_CURRENT_SOURCE_COMPONENT_SCOPE",
+      "semantics": [
+        "Inferred scalar inputs retain their full low64 bits; explicit word inputs and returns require width evidence.",
+        "Word sign extension is a source dataflow fact across CFG joins, spills and calls, not an inferred ABI convenience.",
+        "Full low64 PLZCW processes both32-bit lanes, checked against retained runtime helper.",
+        "Unbound GPR/FPR/condition/ACC/FCR/HI/LO and uninitialized stack observations refuse by name.",
+        "Opaque callee-saved FPR spill tokens preserve identity only; computed values survive a call only under recursive original-body no-COP1 proof.",
+        "Raw SP/GP observations cannot become frameoffset/zero scalar results or stores."
+      ],
+      "evidence_package": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\inventory\\e2_true64\\SOURCE_MANIFEST.json",
+      "native_credit_added": 0,
+      "earlier_counts": "Pre-join and32bit-input receipts remain historical; no count is carried forward without final current-source checks.",
+      "controls": {
+        "definite_assignment": 30,
+        "declared_entry_runtime": 5,
+        "width_analysis": 51,
+        "width_runtime": 60,
+        "definite_state_SP_RA": 76,
+        "source_roles_and_spills": 49,
+        "true64_constructed_functions": 5,
+        "true64_commands": 11,
+        "alias_runtime": 98,
+        "branch_runtime": 10,
+        "field_lifetime": 4
+      }
+    },
+    "head64e1f0_bounded_recovery": {
+      "status": "SOURCE_DERIVED_NATIVE_OWNER_OPEN",
+      "receipt": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\owners\\head64e1f0_01\\DELIVERY.json",
+      "receipt_sha256": "d11c771b73eecf20c0ece930224b736039931b0a62e05a82d3021e734fdc45a8",
+      "source": "1733C8/1734CC pass headslot64E1F0 to12FD80, which allocates24byte pooled nodes and appends to an existing tail. Pool allocation12DA70/429D20 and initialization130030 bind64DF68/64DF6C; existing9GameTaskList roots exclude64E1F0.",
+      "limits": "Six concrete owner/payload/callback/order/reset/alias obligations remain; a zero-reset function projection does not establish a native pointee or complete lifetime.",
+      "controls": 14,
+      "native_credit_added": 0
+    },
+    "known_source_dispatch_accounting": {
+      "status": "PORTABLE_IMPLEMENTATION_ADOPTED_FRESH_CANONICAL_RUN_PENDING",
+      "source_package": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\inventory\\aot_known_entries01\\SOURCE_MANIFEST.json",
+      "historical_measured_nonzero_targets": 1346660,
+      "historical_measured_static_noncatalogue_labels": 1169272,
+      "remaining_static_unclassified_labels": 119898,
+      "policy": "Dispatch labels/body fragments are not new functions or credit. Require complete known-entry census and named whole-function/resume/API obligations separately from15669callable catalogue attempts.",
+      "large_JSONL": "D only, never committed",
+      "native_credit_added": 0
+    },
+    "final_compiler_source": {
+      "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_typed_v2.cpp",
+      "sha256": "bdf5fddac8bf1081a69170478df9475f594cb35ae334ed3bab560aa3426f0fc8"
+    },
+    "final_component_measurement": {
+      "strict_main": {
+        "functions": 652,
+        "constructed_full64_E2_functions": 571,
+        "Session_functions": 81,
+        "receipt": {
+          "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\strict04\\V2_STAGE_B_RECEIPT.json",
+          "sha256": "52ebd03b29614aef4ff18cb88827b6995ce06c3e41420d18915e6a48b248022d"
+        }
+      },
+      "overlay": {
+        "full_catalogue_attempts": 2538,
+        "emitted": 283,
+        "refused": 2255,
+        "all_required_modes_and_objects_pass": 279,
+        "unverified": 4,
+        "receipt": {
+          "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\inventory\\canonical08_module_proof02\\OVERLAY_STAGE_B_RECEIPT.json",
+          "sha256": "f7ca4ce14aab04a005d6985e651087d48f7ebd16e9a96261a80c9125c2bf3178"
+        }
+      },
+      "original_game_state_comparisons_added": 0,
+      "native_credit_delta": "PENDING_REAL_LEDGER_PROVIDER",
+      "scope": "Compiled strict typed native units, constructed and held-out differential inputs; no historical-state assertion for these931 units."
+    },
+    "final_refusals_and_corrections": [
+      "Provisional full64 batch682had679passes and3pointer-spill scalarization mismatches at00389530/0038CE10/003AE0B0; generic stack-pointer guard now refuses such inputs before typed-view admission. No address whitelist.",
+      "Source00296D08 lacks a proved incomingr3 ABI. Earlier positive stack claim withdrawn; exact input refusal retained, constructed scalar stack positives remain.",
+      "New SP/RA proof refused old constructed alias caller SW/LW return-address spill. Fixture now SD/LD of full low64; checker was not weakened. BUILD11 failure retained.",
+      "Main current652 replaces old688: new bindings do not grandfather earlier unsafe admissions. All current functions require both baseline and held-out full64 checks.",
+      "run_check first final wrapper used a too-narrow D workroot and refused before building; corrected common D workroot, freshfinal-checks04passed."
+    ],
+    "main_membership_change": {
+      "old_count": 688,
+      "new_count": 652,
+      "added": [
+        "00130ce0",
+        "00151240",
+        "00151250",
+        "001ca790",
+        "001d77d0",
+        "001de330",
+        "0021ad30",
+        "0021afe0",
+        "0027a6b0",
+        "002d39b0",
+        "002e0840",
+        "00324b60",
+        "00324b70",
+        "00324ba0",
+        "00324bb0",
+        "00430f00",
+        "00436d30",
+        "00437720",
+        "0048a880",
+        "00497d50"
+      ],
+      "withdrawn": [
+        "00102418",
+        "00102478",
+        "00124e80",
+        "00133720",
+        "00137fb0",
+        "00138010",
+        "00138050",
+        "00138080",
+        "001380e0",
+        "00138120",
+        "00138150",
+        "001381f0",
+        "00138390",
+        "00155d70",
+        "00155e10",
+        "00155eb0",
+        "00155f80",
+        "00156220",
+        "00156270",
+        "00156340",
+        "001564e0",
+        "0015e920",
+        "0017c4a0",
+        "00184540",
+        "00192620",
+        "0019ddc0",
+        "0019ded0",
+        "0022c5f0",
+        "0022c620",
+        "0022c650",
+        "0023cf40",
+        "0025b8e0",
+        "0026df10",
+        "00296d08",
+        "00296d40",
+        "0029bba8",
+        "0029bbe0",
+        "002b78a0",
+        "002d2290",
+        "002d22e0",
+        "002d23c8",
+        "002e2740",
+        "002e95a0",
+        "002ebde0",
+        "00317140",
+        "003dd6e8",
+        "003dd768",
+        "003dd808",
+        "003dd828",
+        "003dd848",
+        "003dd868",
+        "0042d130",
+        "0042d530",
+        "00460470",
+        "00492130",
+        "004a39f0"
+      ]
     }
   }
 }

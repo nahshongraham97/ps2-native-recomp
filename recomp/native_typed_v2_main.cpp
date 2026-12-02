@@ -1,4 +1,5 @@
 #include "native_typed_v2.hpp"
+#include "native_source_boundary_contracts.hpp"
 
 #include <algorithm>
 #include <array>
@@ -85,6 +86,11 @@ int main(int argc, char** argv) {
             if (arg == "--strict-stage-b") strict_stage_b = true;
             else if (arg == "--with-session-gp") with_session_gp = true;
         }
+
+        FailureV2 boundary_failure;
+        const auto source_boundaries = authenticate_native_typed_v2_source_boundaries(
+            elf, sha, retail_source_boundary_contracts(), boundary_failure);
+        if (!source_boundaries) throw std::runtime_error("source boundary authentication refused: " + boundary_failure.detail);
 
         std::unordered_set<std::uint32_t> all_entries(addrs.begin(), addrs.end());
         std::vector<ConstDataRegion> ro_regions = {
@@ -232,6 +238,7 @@ int main(int argc, char** argv) {
                 FunctionSpec spec;
                 spec.native_name = std::format("fn_{:08x}", va);
                 spec.source_entry = va;
+                spec.source_boundaries = &*source_boundaries;
                 spec.source_gp = 0x006540f0u;
                 spec.infer_signature = true;
                 spec.allow_gp_fields = with_session_gp;
@@ -249,11 +256,12 @@ int main(int argc, char** argv) {
             for (const auto& a : wave_new) {
                 lifted_by_entry[a.source_entry] = a;
                 known_callees[a.source_entry] = CalleeSpec{
-                    a.source_entry, a.native_name, a.params, a.ret, a.ret_mem_param_reg, a.needs_session
+                    a.source_entry, a.native_name, a.params, a.ret, a.ret_mem_param_reg, a.needs_session, true
                 };
                 FunctionSpec fs;
                 fs.native_name = a.native_name;
                 fs.source_entry = a.source_entry;
+                fs.source_boundaries = &*source_boundaries;
                 fs.source_gp = 0x006540f0u;
                 fs.params = a.params;
                 fs.ret = a.ret;
@@ -309,7 +317,7 @@ int main(int argc, char** argv) {
             const auto& a = sources->analyzed[idx];
             if (a.needs_session) continue;
             pure_indices.push_back(idx);
-            e2 << "static E2Result invoke_" << idx << "(std::uint32_t* gpr, float* fpr, E2SpanArg* spans) {\n"
+            e2 << "static E2Result invoke_" << idx << "(std::uint64_t* gpr, float* fpr, E2SpanArg* spans) {\n"
                << "    (void)gpr; (void)fpr; (void)spans;\n"
                << "    E2Result res{};\n"
                << "    res.ret_kind = " << int(a.ret) << ";\n";
@@ -319,8 +327,8 @@ int main(int argc, char** argv) {
                 if (pi) call_args << ", ";
                 const auto& p = a.params[pi];
                 switch (p.kind) {
-                case ParamKind::gpr_u32: call_args << "gpr[" << unsigned(p.reg_index) << "]"; break;
-                case ParamKind::gpr_u64: call_args << "static_cast<std::uint64_t>(static_cast<std::int64_t>(static_cast<std::int32_t>(gpr[" << unsigned(p.reg_index) << "])))"; break;
+                case ParamKind::gpr_u32: call_args << "static_cast<std::uint32_t>(gpr[" << unsigned(p.reg_index) << "])"; break;
+                case ParamKind::gpr_u64: call_args << "gpr[" << unsigned(p.reg_index) << "]"; break;
                 case ParamKind::fpr_f32: call_args << "fpr[" << unsigned(p.reg_index) << "]"; break;
                 case ParamKind::mem_mut:
                     if (!strict_stage_b) call_args << "spans[" << unsigned(p.reg_index - 4) << "]";
@@ -386,10 +394,11 @@ int main(int argc, char** argv) {
         e2 << "const E2Entry kE2Entries[] = {\n";
         for (const std::size_t idx : pure_indices) {
             const auto& a = sources->analyzed[idx];
-            std::uint32_t mem_mask = 0;
+            std::uint32_t mem_mask = 0, gpr_u64_mask = 0;
             std::array<std::uint32_t, 8> span_bytes{};
             span_bytes.fill(512u); // Preserve the existing seed domain.
             for (const auto& p : a.params) {
+                if (p.kind == ParamKind::gpr_u64) gpr_u64_mask |= (1u << (p.reg_index - 4u));
                 if (p.kind == ParamKind::mem_mut || p.kind == ParamKind::mem_const ||
                     p.kind == ParamKind::struct_mut || p.kind == ParamKind::struct_const) {
                     mem_mask |= (1u << (p.reg_index - 4));
@@ -408,7 +417,7 @@ int main(int argc, char** argv) {
                 if (k) e2 << ", ";
                 e2 << span_bytes[k] << "u";
             }
-            e2 << "}},\n";
+            e2 << "}, " << gpr_u64_mask << "u},\n";
         }
         e2 << "};\n";
 

@@ -2,6 +2,7 @@
 
 #include "native_closure_codegen.hpp"
 #include "r5900.hpp"
+#include "snr2.hpp"
 
 #include <algorithm>
 #include <array>
@@ -52,17 +53,55 @@ std::uint32_t le32(std::span<const std::uint8_t> b, std::size_t off) {
            (std::uint32_t(b[off + 2]) << 16) | (std::uint32_t(b[off + 3]) << 24);
 }
 
+// Negative source-role aliases, from the source-bound R5900 memory policy
+// (runtime/src/memory.cpp physical KSEG0/KSEG1 rule). This creates no runtime
+// mapper and supplies no bytes/native pointers. Only aliases of authenticated
+// original mapped intervals carry the ambiguous source address role.
+bool source_role_contains(std::uint32_t value, std::uint32_t begin, std::uint32_t size) {
+    if (value >= begin && std::uint64_t(value) - begin < size) return true;
+    if (std::uint64_t(begin) + size <= 0x20000000ull) {
+        for (const std::uint64_t alias : {0x80000000ull, 0xA0000000ull}) {
+            const auto start = alias + begin;
+            if (value >= start && std::uint64_t(value) - start < size) return true;
+        }
+    }
+    return false;
+}
+
 struct ElfSegment {
     std::uint32_t vaddr{};
     std::uint32_t filesz{};
     std::uint32_t fileoff{};
     std::uint32_t flags{};
+    std::uint32_t memsz{}; // Source role interval only; zero-fill is never readable source bytes.
 };
 
 struct ElfImage {
     std::vector<ElfSegment> segments;
+    bool is_overlay{};
 
     static std::optional<ElfImage> parse(std::span<const std::uint8_t> b) {
+
+        // Fixed-image MWo3 mapping comes from the original parser/header.
+        // Real file-backed bytes only: aligned prefix padding is never code.
+        if (b.size() >= 64 && le32(b,0) == 0x336f574du) {
+            const std::uint32_t base=le32(b,8);
+            if (!base || (base&15u) || std::uint64_t(base)+b.size()+le32(b,20)>0x100000000ull ||
+                64ull+le32(b,12)+le32(b,16)!=b.size()) return {};
+            auto m=recomp::read_mwo3_module({b.begin(),b.end()},"qualified_overlay");
+            if(!m||!m->fixed||!m->links.empty()||m->base+m->code_begin!=base+64u||
+               std::uint64_t(m->base)+m->code_end!=std::uint64_t(base)+b.size()) return {};
+            ElfImage img;img.is_overlay=true;
+            img.segments.push_back({base,64u,0u,0u,64u});
+            img.segments.push_back({base+64u,std::uint32_t(b.size()-64u),64u,1u,std::uint32_t(b.size()-64u)});
+            // Retail loader 003342e0 uses header+0x14 as zero-fill length at
+            // destination+read_count (00334370..00334398). For the authenticated
+            // full-file image, this is an unproved original storage-role range.
+            // It supplies no bytes, executable mapping, owner, or native binding.
+            if (le32(b,20)) img.segments.push_back({std::uint32_t(base+b.size()),0u,0u,0u,le32(b,20)});
+            return img;
+        }
+
         if (b.size() < 52 || b[0] != 0x7f || b[1] != 'E' || b[2] != 'L' || b[3] != 'F' ||
             b[4] != 1 || b[5] != 1) {
             return {};
@@ -81,9 +120,11 @@ struct ElfImage {
             const std::uint32_t off = le32(b, p + 4);
             const std::uint32_t vaddr = le32(b, p + 8);
             const std::uint32_t filesz = le32(b, p + 16);
+            const std::uint32_t memsz = le32(b, p + 20);
             const std::uint32_t flags = le32(b, p + 24);
-            if (std::uint64_t(off) + filesz > b.size()) return {};
-            img.segments.push_back(ElfSegment{vaddr, filesz, off, flags});
+            if (filesz > memsz || std::uint64_t(off) + filesz > b.size() ||
+                std::uint64_t(vaddr) + memsz > 0x100000000ull) return {};
+            img.segments.push_back(ElfSegment{vaddr, filesz, off, flags, memsz});
         }
         return img;
     }
@@ -96,6 +137,13 @@ struct ElfImage {
             }
         }
         return {};
+    }
+
+    bool has_unbound_source_address_role(std::uint32_t va) const {
+        for (const auto& s : segments) {
+            if (source_role_contains(va, s.vaddr, s.memsz)) return true;
+        }
+        return false;
     }
 
     bool executable(std::uint32_t va) const {
@@ -476,7 +524,7 @@ std::optional<Cfg> build_cfg(const ElfImage& elf,
             }
             if (!elf.executable(pc)) {
                 set_fail(failure, ErrorKind::decode_error, spec.source_entry, pc,
-                         "PC outside executable ELF segment");
+                         "PC outside authenticated image executable file-backed range");
                 return {};
             }
             const auto word = elf.word(elf_bytes, pc);
@@ -678,13 +726,20 @@ struct AbsVal {
     std::int32_t ro_region_idx{-1}; // for rodata_ptr
     bool const_known{false};
     std::uint32_t const_u32{};
+    std::optional<std::uint64_t> exact_scalar{}; // Auxiliary exact bit value; never grants a memory/ABI binding.
+
+    // True only when all 64 bits equal sign-extension of the low word.
+    // False includes full-width and unproved values; it never permits narrowing.
+    bool word_sign_extended{false};
 
     bool operator==(const AbsVal& o) const = default;
 };
 
-AbsVal join_abs(const AbsVal& a, const AbsVal& b) {
-    if (a.prov == Prov::uninit) return b;
-    if (b.prov == Prov::uninit) return a;
+AbsVal join_abs_provenance(const AbsVal& a, const AbsVal& b) {
+    // Unvisited CFG blocks have their own visited bit. An unbound incoming
+    // register on a reachable edge is a real ABI dependency, not lattice bottom.
+    if (a.prov == Prov::uninit || b.prov == Prov::uninit)
+        return AbsVal{Prov::uninit, 0, 0, -1, false, 0};
     if (a == b) return a;
     if (a.prov == b.prov) {
         if (a.prov == Prov::scalar) {
@@ -724,8 +779,28 @@ AbsVal join_abs(const AbsVal& a, const AbsVal& b) {
     return AbsVal{Prov::unknown, 0, 0, -1, false, 0};
 }
 
+AbsVal join_abs(const AbsVal& a, const AbsVal& b) {
+    auto value = join_abs_provenance(a, b);
+    value.word_sign_extended = a.word_sign_extended && b.word_sign_extended;
+    return value;
+}
+
 struct AbsState {
     std::array<AbsVal, 32> r{};
+    std::array<bool, 32> gpr_written{};
+    // Offline must-definition facts only, never production architectural state.
+    std::array<bool, 32> fpr_available{};
+    std::array<bool, 32> fpr_written{};
+    // Identity-only incoming callee-saved FPRs are not readable float values.
+    std::array<bool, 32> fpr_opaque{};
+    std::map<std::int32_t, std::uint8_t> stack_opaque_fprs;
+    bool fp_cond_defined{}, facc_defined{}, fcr31_defined{};
+    std::array<bool, 2> hi_defined{}, lo_defined{};
+    std::set<std::int32_t> stack_defined_bytes;
+    std::array<bool, 4> hilo_word_sign_extended{}; // hi, lo, hi1, lo1
+    // Exact scalar stack slots carry entry dependencies through save/restore.
+    // Missing or overlapping slot facts never manufacture an initialized value.
+    std::map<std::int32_t, std::pair<std::uint32_t, AbsVal>> stack_values;
     // Track constants for GPRs derived cleanly; $zero=0 always scalar const 0
 };
 
@@ -773,6 +848,10 @@ struct ProvenanceResult {
     std::set<std::uint8_t> read_gpr_params;  // r4..r11
     std::set<std::uint8_t> read_fpr_params;  // f12..f19
     bool returns_v0{false};
+    bool unbound_v0_return{false};
+    bool unbound_f0_return{false};
+    std::set<std::uint32_t> opaque_fpr_spill_pcs;
+    std::set<std::uint32_t> opaque_ra_spill_pcs;
     bool returns_v0_64{false};
     bool returns_f0{false};
     int last_ret_reg{0}; // 0=none, 1=v0, 2=f0 (tracked to distinguish f0 funcs that use v0 as scratch)
@@ -824,7 +903,147 @@ const NativeFieldContract* find_gp_field(const FunctionSpec& spec, Op op, std::i
     return nullptr;
 }
 
+// Offline source-context identities only. No source SP/RA value is emitted.
+bool prove_return_context(const Cfg& cfg, const FunctionSpec& spec,
+                          std::set<std::uint32_t>& opaque_ra_pcs, FailureV2& failure) {
+    if (!spec.strict_stage_b) return true;
+    struct State {
+        std::array<std::optional<std::int64_t>, 32> relative;
+        std::array<bool, 32> may_stack{};
+        bool entry_ra{true};
+        std::map<std::int64_t, unsigned> saved_ra;
+    };
+    const auto entry = cfg.pc_to_block.find(spec.source_entry);
+    if (entry == cfg.pc_to_block.end()) return false;
+    std::vector<State> incoming(cfg.blocks.size());
+    std::vector<bool> visited(cfg.blocks.size());
+    incoming[entry->second].relative[29] = 0;
+    incoming[entry->second].may_stack[29] = true;
+    visited[entry->second] = true;
+    auto step = [&](const Insn& i, State& st, bool record) {
+        const auto source = st.relative[i.rs()], other = st.relative[i.rt()];
+        const bool source_stack = st.may_stack[i.rs()], other_stack = st.may_stack[i.rt()];
+        const auto dst = insn_dst_gpr(i);
+        const bool ra_before = st.entry_ra;
+        if (dst) {
+            st.relative[dst].reset();
+            st.may_stack[dst] = source_stack || other_stack;
+            if (dst == 31) st.entry_ra = false;
+            if ((i.op == Addiu || i.op == Daddiu) && source) st.relative[dst] = *source + i.simm();
+            if ((i.op == Or || i.op == Addu || i.op == Daddu || i.op == Add || i.op == Dadd) && i.rt() == 0)
+                st.relative[dst] = source;
+            if ((i.op == Or || i.op == Addu || i.op == Daddu || i.op == Add || i.op == Dadd) && i.rs() == 0)
+                st.relative[dst] = other;
+            if (i.op == Movz || i.op == Movn) {
+                // No guessed condition value; both possible assignments must agree.
+                if (st.relative[dst] != source) st.relative[dst].reset();
+            }
+        }
+        if (!is_mem_op(i.op)) return;
+        std::optional<std::int64_t> at;
+        if (source) at = *source + i.simm();
+        const auto width = mem_width_bytes(i.op);
+        if (is_mem_store(i.op)) {
+            if (source_stack && !at) st.saved_ra.clear();
+            if (source_stack && (i.op == Swl || i.op == Swr || i.op == Sdl || i.op == Sdr ||
+                (i.op == Sq && at && (*at & 15) != 0))) st.saved_ra.clear();
+            if (at) {
+                // Refuse alignment-dependent RA identities rather than assume bits.
+                const bool aligned = (i.op != Sq || (*at & 15) == 0) && (i.op != Sd || (*at & 7) == 0);
+                for (auto it = st.saved_ra.begin(); it != st.saved_ra.end();) {
+                    if (it->first < *at + width && *at < it->first + it->second) it = st.saved_ra.erase(it);
+                    else ++it;
+                }
+                if (i.rt() == 31 && (i.op == Sd || i.op == Sq) && ra_before && aligned) {
+                    st.saved_ra[*at] = width;
+                    if (record) opaque_ra_pcs.insert(i.pc);
+                }
+            }
+        } else if (i.rt() == 31 && i.op != Lwc1) {
+            if (at && (i.op == Ld || i.op == Lq)) {
+                const auto saved = st.saved_ra.find(*at);
+                const bool aligned = i.op != Lq || (*at & 15) == 0;
+                st.entry_ra = aligned && saved != st.saved_ra.end() && saved->second >= width;
+                if (record && st.entry_ra) opaque_ra_pcs.insert(i.pc);
+            }
+        }
+    };
+    auto process = [&](const BasicBlock& bb, State& st, bool record) {
+        for (const auto& i : bb.body) step(i, st, record);
+        const auto pc = bb.term ? bb.term->pc : bb.start_pc;
+        auto require = [&](bool ok, const char* text) {
+            if (!ok && record) set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, pc, text);
+            return ok || !record;
+        };
+        if (bb.returns && !bb.calls && !require(st.entry_ra, "strict_stage_b JR requires symbolic entry RA before its delay")) return false;
+        // JAL writes its link before the delay slot: a delay-slot save must not
+        // be mistaken for a save of the caller's entry RA.
+        if (bb.calls && !bb.returns) st.entry_ra = false;
+        if (bb.delay && (!bb.term || flow(bb.term->op) != Flow::BranchLikely)) step(*bb.delay, st, record);
+        if (bb.returns) {
+            if (!require(st.relative[29] && *st.relative[29] == 0,
+                    "strict_stage_b return requires exact entry SP after its delay")) return false;
+            if (!require(st.entry_ra, "strict_stage_b return/tailcall requires symbolic entry RA")) return false;
+        }
+        if (bb.calls && !bb.returns) {
+            st.entry_ra = false;
+            const auto passed_stack = st.may_stack;
+            for (unsigned r : {1u,2u,3u,4u,5u,6u,7u,8u,9u,10u,11u,12u,13u,14u,15u,24u,25u,31u}) {
+                st.relative[r].reset(); st.may_stack[r] = false;
+            }
+            const CalleeSpec* callee = nullptr;
+            if (spec.shared_callees) { const auto it = spec.shared_callees->find(bb.taken_pc); if (it != spec.shared_callees->end()) callee = &it->second; }
+            if (!callee) for (const auto& c : spec.callees) if (c.source_entry == bb.taken_pc) { callee = &c; break; }
+            // A mutable borrowed stack argument can overwrite a saved RA.
+            // Its narrower native write footprint is not inferred here.
+            if (callee) for (const auto& p : callee->params)
+                if ((p.kind == ParamKind::mem_mut || p.kind == ParamKind::struct_mut) &&
+                    p.reg_index < 32 && passed_stack[p.reg_index]) st.saved_ra.clear();
+        }
+        return true;
+    };
+    std::deque<std::size_t> work{entry->second};
+    while (!work.empty()) {
+        const auto n = work.front(); work.pop_front(); const auto& bb = cfg.blocks[n]; State st = incoming[n];
+        process(bb, st, false);
+        auto propagate = [&](std::uint32_t target, const State& edge) {
+            const auto it = cfg.pc_to_block.find(target); if (it == cfg.pc_to_block.end()) return;
+            const auto next = it->second;
+            if (!visited[next]) { incoming[next] = edge; visited[next] = true; work.push_back(next); return; }
+            auto merged = incoming[next]; bool changed = false;
+            for (unsigned r = 1; r < 32; ++r) {
+                if (merged.relative[r] != edge.relative[r] && merged.relative[r]) { merged.relative[r].reset(); changed = true; }
+                if (edge.may_stack[r] && !merged.may_stack[r]) { merged.may_stack[r] = true; changed = true; }
+            }
+            if (merged.entry_ra && !edge.entry_ra) { merged.entry_ra = false; changed = true; }
+            for (auto slot = merged.saved_ra.begin(); slot != merged.saved_ra.end();) {
+                const auto found = edge.saved_ra.find(slot->first);
+                if (found == edge.saved_ra.end() || found->second != slot->second) { slot = merged.saved_ra.erase(slot); changed = true; }
+                else ++slot;
+            }
+            if (changed) { incoming[next] = std::move(merged); work.push_back(next); }
+        };
+        if (bb.is_switch) for (auto target : bb.switch_targets) propagate(target, st);
+        else if (bb.term && flow(bb.term->op) == Flow::BranchLikely) {
+            auto taken = st; if (bb.delay) step(*bb.delay, taken, false);
+            if (bb.has_taken) propagate(bb.taken_pc, taken);
+            if (bb.has_fall) propagate(bb.fall_pc, st);
+        } else {
+            if (bb.has_taken && !bb.calls) propagate(bb.taken_pc, st);
+            if (bb.has_fall) propagate(bb.fall_pc, st);
+        }
+    }
+    for (std::size_t n = 0; n < cfg.blocks.size(); ++n) if (visited[n]) {
+        auto st = incoming[n]; if (!process(cfg.blocks[n], st, true)) return false;
+        if (cfg.blocks[n].term && flow(cfg.blocks[n].term->op) == Flow::BranchLikely && cfg.blocks[n].delay)
+            step(*cfg.blocks[n].delay, st, true);
+    }
+    return true;
+}
+
 std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
+                                            const ElfImage& image,
+                                            std::span<const std::uint8_t> elf_bytes,
                                             const FunctionSpec& spec,
                                             FailureV2& failure) {
     ProvenanceResult res;
@@ -832,10 +1051,18 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
         if (bb.is_switch) res.switch_load_pcs.insert(bb.switch_load_pc);
     }
 
+    const auto entry_it = cfg.pc_to_block.find(spec.source_entry);
+    if (entry_it == cfg.pc_to_block.end()) {
+        set_fail(failure, ErrorKind::unsupported_control_flow, spec.source_entry, spec.source_entry,
+                 "CFG does not contain the declared function entry");
+        return {};
+    }
+    const auto entry_index = entry_it->second;
+
     // Step 1: Detect stack frame allocation in entry block (optional)
     // Only allow a constant frame adjustment in entry (e.g. addiu sp, sp, -N or daddiu sp, sp, -N)
     if (!cfg.blocks.empty()) {
-        const auto& b0 = cfg.blocks[0];
+        const auto& b0 = cfg.blocks[entry_index];
         for (const auto& i : b0.body) {
             if ((i.op == Addiu || i.op == Daddiu) && i.rt() == 29 && i.rs() == 29) {
                 const std::int32_t imm = i.simm();
@@ -855,7 +1082,9 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
 
     auto init_entry_state = [&]() {
         AbsState s;
-        for (int r = 0; r < 32; ++r) s.r[r] = AbsVal{Prov::scalar, 0, 0, -1, r == 0, 0};
+        for (int r = 0; r < 32; ++r) s.r[r] = AbsVal{Prov::uninit, 0, 0, -1, false, 0};
+        s.r[0] = AbsVal{Prov::scalar, 0, 0, -1, true, 0};
+        s.r[0].word_sign_extended = true;
         s.r[28] = AbsVal{Prov::gp_reg, 0, 0, -1, spec.source_gp != 0, spec.source_gp};
         s.r[29] = AbsVal{Prov::stack_ptr, static_cast<std::int32_t>(res.frame_size), 0, -1, false, 0};
         for (std::uint8_t r = 4; r <= 11; ++r) {
@@ -865,6 +1094,11 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
         for (int r = 16; r <= 23; ++r) s.r[r] = AbsVal{Prov::uninit, 0, 0, -1, false, 0};
         s.r[30] = AbsVal{Prov::uninit, 0, 0, -1, false, 0};
         s.r[31] = AbsVal{Prov::uninit, 0, 0, -1, false, 0};
+        for (std::uint8_t fr = 20; fr < 32; ++fr) s.fpr_opaque[fr] = true;
+        for (std::uint8_t fr = 12; fr <= 19; ++fr) {
+            s.fpr_available[fr] = spec.infer_signature || std::any_of(spec.params.begin(), spec.params.end(),
+                [&](const ParamSpec& p) { return p.kind == ParamKind::fpr_f32 && p.reg_index == fr; });
+        }
         return s;
     };
 
@@ -873,6 +1107,8 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
     if (!spec.infer_signature && !spec.params.empty()) {
         for (std::uint8_t r = 4; r <= 11; ++r) entry_state.r[r] = AbsVal{Prov::scalar, 0, 0, -1, false, 0};
         for (const auto& p : spec.params) {
+            if (p.reg_index >= 4 && p.reg_index <= 11 && p.kind == ParamKind::gpr_u32)
+                entry_state.r[p.reg_index].word_sign_extended = true;
             if (p.reg_index >= 4 && p.reg_index <= 11 &&
                 (p.kind == ParamKind::mem_mut || p.kind == ParamKind::mem_const ||
                  p.kind == ParamKind::struct_mut || p.kind == ParamKind::struct_const)) {
@@ -881,8 +1117,8 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
         }
     }
 
-    in_states[0] = entry_state;
-    visited[0] = true;
+    in_states[entry_index] = entry_state;
+    visited[entry_index] = true;
 
     const CalleeSpec* find_callee = nullptr;
     auto get_callee = [&](std::uint32_t target) -> const CalleeSpec* {
@@ -897,16 +1133,243 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
     };
     (void)find_callee;
 
+    auto require_state = [&](bool defined, const char* name, std::uint32_t pc, bool record_errors) {
+        if (!spec.strict_stage_b || defined) return true;
+        if (record_errors) set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, pc,
+            std::format("strict_stage_b unbound incoming {} state", name));
+        return false;
+    };
+    auto require_fpr = [&](AbsState& st, std::uint32_t fr, std::uint32_t pc, bool record_errors) {
+        if (!require_state(st.fpr_available[fr], "FPR", pc, record_errors)) return false;
+        if (record_errors && !st.fpr_written[fr] && fr >= 12 && fr <= 19)
+            res.read_fpr_params.insert(static_cast<std::uint8_t>(fr));
+        return true;
+    };
+    // Preserve only high FPR locals when the actual source CFG and all direct
+    // callees contain no COP1 access. No ABI flag or native callee name can
+    // certify preservation. Unknown/indirect/recursive/over-budget closure
+    // remains a clobber. This is offline code-footprint analysis, not execution.
+    const auto mentions_saved_fpr = [](const Insn& insn) {
+        return ((insn.word >> 26) == 17 && (insn.fs() >= 20 || insn.ft() >= 20 || insn.fd() >= 20)) ||
+            ((insn.op == Lwc1 || insn.op == Swc1) && insn.ft() >= 20);
+    };
+    const bool caller_uses_saved_fprs = std::any_of(cfg.blocks.begin(), cfg.blocks.end(), [&](const BasicBlock& block) {
+        return std::any_of(block.body.begin(), block.body.end(), mentions_saved_fpr) ||
+            (block.term && mentions_saved_fpr(*block.term)) || (block.delay && mentions_saved_fpr(*block.delay));
+    });
+    std::unordered_map<std::uint32_t, bool> saved_fpr_source_cache;
+    auto source_preserves_saved_fprs = [&](std::uint32_t target) {
+        std::unordered_set<std::uint32_t> visiting;
+        std::size_t budget = 0;
+        auto prove = [&](auto&& self, std::uint32_t entry, unsigned depth) -> bool {
+            if (auto it = saved_fpr_source_cache.find(entry); it != saved_fpr_source_cache.end()) return it->second;
+            if (depth >= 16 || !visiting.insert(entry).second) return false;
+            auto finish = [&](bool value) { visiting.erase(entry); saved_fpr_source_cache[entry] = value; return value; };
+            FunctionSpec child = spec;
+            child.source_entry = entry; child.allow_direct_calls = true;
+            child.shared_callees = nullptr; child.callees.clear();
+            std::optional<Cfg> body;
+            for (unsigned attempts = 0; attempts < 64; ++attempts) {
+                FailureV2 error;
+                body = build_cfg(image, elf_bytes, child, error);
+                if (body) break;
+                if (error.kind != ErrorKind::unbound_callee) return finish(false);
+                auto word = image.word(elf_bytes, error.pc);
+                if (!word) return finish(false);
+                auto insn = decode(*word, error.pc);
+                if (flow(insn.op) != Flow::Call && flow(insn.op) != Flow::Jump) return finish(false);
+                const auto called = insn.branch_target_of();
+                if (!image.executable(called) || std::any_of(child.callees.begin(), child.callees.end(),
+                    [&](const CalleeSpec& c) { return c.source_entry == called; })) return finish(false);
+                CalleeSpec discovered; discovered.source_entry = called;
+                child.callees.push_back(std::move(discovered));
+            }
+            if (!body || (budget += body->insn_count) > 16384) return finish(false);
+            auto integer_only = [](const Insn& insn) {
+                return (insn.word >> 26) != 17 && insn.op != Lwc1 && insn.op != Swc1;
+            };
+            for (const auto& block : body->blocks) {
+                for (const auto& insn : block.body) if (!integer_only(insn)) return finish(false);
+                if ((block.term && !integer_only(*block.term)) || (block.delay && !integer_only(*block.delay))) return finish(false);
+                if (block.calls && !self(self, block.taken_pc, depth + 1)) return finish(false);
+            }
+            return finish(true);
+        };
+        return prove(prove, target, 0);
+    };
+    auto clobber_hidden_state = [&](AbsState& st, const CalleeSpec* callee) {
+        const bool preserve_saved = caller_uses_saved_fprs && callee && source_preserves_saved_fprs(callee->source_entry);
+        for (unsigned fr = 0; fr < 32; ++fr) if (fr < 20 || !preserve_saved) {
+            st.fpr_available[fr] = st.fpr_written[fr] = st.fpr_opaque[fr] = false;
+        }
+        st.fp_cond_defined = st.facc_defined = st.fcr31_defined = false;
+        st.hi_defined.fill(false); st.lo_defined.fill(false);
+        if (callee && callee->ret == ReturnKind::fpr_f32)
+            st.fpr_available[0] = st.fpr_written[0] = true;
+    };
+
     auto step_insn = [&](const Insn& i, AbsState& st, bool record_errors) -> bool {
         auto reg_val = [&](std::uint32_t r) -> AbsVal {
-            return r == 0 ? AbsVal{Prov::scalar, 0, 0, -1, true, 0} : st.r[r];
+            if (r == 0) { auto z = AbsVal{Prov::scalar, 0, 0, -1, true, 0}; z.exact_scalar = 0; z.word_sign_extended = true; return z; }
+            return st.r[r];
         };
-        auto set_reg = [&](std::uint32_t r, const AbsVal& v) {
-            if (r != 0) st.r[r] = v;
-        };
-
         const std::uint32_t rs = i.rs(), rt = i.rt(), rd = i.rd();
         const AbsVal vs = reg_val(rs), vt = reg_val(rt);
+        auto read_fpr = [&](std::uint32_t fr) { return require_fpr(st, fr, i.pc, record_errors); };
+        auto write_fpr = [&](std::uint32_t fr) { st.fpr_available[fr] = st.fpr_written[fr] = true; st.fpr_opaque[fr] = false; };
+        auto state = [&](bool defined, const char* name) { return require_state(defined, name, i.pc, record_errors); };
+        switch (i.op) {
+        case Mfc1: if (!read_fpr(i.fs())) return false; break;
+        case Mtc1:
+            if (spec.strict_stage_b && (vt.prov == Prov::stack_ptr || vt.prov == Prov::gp_reg || vt.prov == Prov::unknown)) {
+                if (record_errors) set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, i.pc,
+                    "strict_stage_b unbound pointer/address role scalarized through MTC1");
+                return false;
+            }
+            if (record_errors && vt.prov == Prov::param_ptr) res.param_ptr_disqualified[vt.param_reg] = true;
+            write_fpr(i.fs()); break;
+        case Cfc1:
+            if (!state(i.fs() == 31 && st.fcr31_defined && st.fp_cond_defined, "COP1 control")) return false;
+            break;
+        case Ctc1:
+            if (!state(i.fs() == 31, "unsupported COP1 control-register binding")) return false;
+            st.fcr31_defined = st.fp_cond_defined = true; break;
+        case Lwc1: write_fpr(i.ft()); break;
+        case Swc1:
+            if (!(vs.prov == Prov::stack_ptr && (vs.const_known || rs == 29) && i.ft() >= 20 && st.fpr_opaque[i.ft()]) && !read_fpr(i.ft())) return false;
+            break;
+        case AbsS: case MovS: case NegS: case CvtWS: case CvtSW:
+            if (!read_fpr(i.fs())) return false; write_fpr(i.fd()); break;
+        case SqrtS:
+            if (!read_fpr(i.ft())) return false; write_fpr(i.fd()); break;
+        case AddS: case SubS: case MulS: case DivS: case RsqrtS: case MaxS: case MinS:
+            if (!read_fpr(i.fs()) || !read_fpr(i.ft())) return false; write_fpr(i.fd()); break;
+        case AddaS: case SubaS: case MulaS:
+            if (!read_fpr(i.fs()) || !read_fpr(i.ft())) return false; st.facc_defined = true; break;
+        case MaddS: case MsubS: case MaddaS: case MsubaS:
+            if (!state(st.facc_defined, "COP1 accumulator") || !read_fpr(i.fs()) || !read_fpr(i.ft())) return false;
+            if (i.op == MaddaS || i.op == MsubaS) st.facc_defined = true; else write_fpr(i.fd());
+            break;
+        case CF: st.fp_cond_defined = true; break;
+        case CEq: case CLt: case CLe:
+            if (!read_fpr(i.fs()) || !read_fpr(i.ft())) return false; st.fp_cond_defined = true; break;
+        case Bc1f: case Bc1t: case Bc1fl: case Bc1tl:
+            if (!state(st.fp_cond_defined, "COP1 condition")) return false; break;
+        case Mfhi: case Mfhi1:
+            if (!state(st.hi_defined[i.op == Mfhi1], "HI")) return false; break;
+        case Mflo: case Mflo1:
+            if (!state(st.lo_defined[i.op == Mflo1], "LO")) return false; break;
+        case Mthi: case Mthi1: st.hi_defined[i.op == Mthi1] = true; break;
+        case Mtlo: case Mtlo1: st.lo_defined[i.op == Mtlo1] = true; break;
+        case Mult: case Multu: case Div: case Divu: case Mult1: case Multu1: case Div1: case Divu1: {
+            const bool bank = i.op == Mult1 || i.op == Multu1 || i.op == Div1 || i.op == Divu1;
+            st.hi_defined[bank] = st.lo_defined[bank] = true; break;
+        }
+        case Madd: case Maddu: case Madd1: case Maddu1: {
+            const bool bank = i.op == Madd1 || i.op == Maddu1;
+            if (!state(st.hi_defined[bank] && st.lo_defined[bank], "HI/LO accumulator")) return false;
+            st.hi_defined[bank] = st.lo_defined[bank] = true; break;
+        }
+        default: break;
+        }
+        const auto sx32 = [](std::uint32_t value) { return std::uint64_t(std::int64_t(std::bit_cast<std::int32_t>(value))); };
+        std::optional<std::uint64_t> exact;
+        std::uint32_t exact_reg = rt;
+        const auto x = vs.exact_scalar, y = vt.exact_scalar;
+        // Exact scalar construction is tracked separately from pointer/region
+        // provenance. It cannot grant a read-only region, owner, or callee ABI.
+        switch (i.op) {
+        case Lui: exact = sx32(i.uimm() << 16); break;
+        case Addi: case Addiu: if (x) exact = sx32(std::uint32_t(*x) + std::uint32_t(i.simm())); break;
+        case Daddi: case Daddiu: if (x) exact = *x + std::uint64_t(std::int64_t(i.simm())); break;
+        case Andi: if (x) exact = *x & i.uimm(); break;
+        case Ori: if (x) exact = *x | i.uimm(); break;
+        case Xori: if (x) exact = *x ^ i.uimm(); break;
+        case Slti: if (x) exact = std::bit_cast<std::int64_t>(*x) < std::int64_t(i.simm()); break;
+        case Sltiu: if (x) exact = *x < std::uint64_t(std::int64_t(i.simm())); break;
+        case Sll: case Srl: case Sra: case Dsll: case Dsrl: case Dsra:
+        case Dsll32: case Dsrl32: case Dsra32:
+            exact_reg = rd;
+            if (y) {
+                const unsigned shift = i.sa();
+                if (i.op == Sll) exact = sx32(std::uint32_t(*y) << shift);
+                else if (i.op == Srl) exact = sx32(std::uint32_t(*y) >> shift);
+                else if (i.op == Sra) exact = sx32(std::uint32_t(std::bit_cast<std::int32_t>(std::uint32_t(*y)) >> shift));
+                else if (i.op == Dsll || i.op == Dsll32) exact = *y << (shift + (i.op == Dsll32 ? 32u : 0u));
+                else if (i.op == Dsrl || i.op == Dsrl32) exact = *y >> (shift + (i.op == Dsrl32 ? 32u : 0u));
+                else exact = std::uint64_t(std::bit_cast<std::int64_t>(*y) >> (shift + (i.op == Dsra32 ? 32u : 0u)));
+            }
+            break;
+        case Sllv: case Srlv: case Srav: case Dsllv: case Dsrlv: case Dsrav:
+            exact_reg = rd;
+            if (x && y) {
+                const unsigned shift = unsigned(*x) & 31u;
+                if (i.op == Sllv) exact = sx32(std::uint32_t(*y) << shift);
+                else if (i.op == Srlv) exact = sx32(std::uint32_t(*y) >> shift);
+                else if (i.op == Srav) exact = sx32(std::uint32_t(std::bit_cast<std::int32_t>(std::uint32_t(*y)) >> shift));
+                else if (i.op == Dsllv) exact = *y << (unsigned(*x) & 63u);
+                else if (i.op == Dsrlv) exact = *y >> (unsigned(*x) & 63u);
+                else exact = std::uint64_t(std::bit_cast<std::int64_t>(*y) >> (unsigned(*x) & 63u));
+            }
+            break;
+        case Add: case Addu: case Dadd: case Daddu: case Sub: case Subu: case Dsub: case Dsubu:
+        case And: case Or: case Xor: case Nor: case Slt: case Sltu:
+            exact_reg = rd;
+            if (x && y) {
+                if (i.op == Add || i.op == Addu) exact = sx32(std::uint32_t(*x) + std::uint32_t(*y));
+                else if (i.op == Sub || i.op == Subu) exact = sx32(std::uint32_t(*x) - std::uint32_t(*y));
+                else if (i.op == Dadd || i.op == Daddu) exact = *x + *y;
+                else if (i.op == Dsub || i.op == Dsubu) exact = *x - *y;
+                else if (i.op == And) exact = *x & *y;
+                else if (i.op == Or) exact = *x | *y;
+                else if (i.op == Xor) exact = *x ^ *y;
+                else if (i.op == Nor) exact = ~(*x | *y);
+                else if (i.op == Slt) exact = std::bit_cast<std::int64_t>(*x) < std::bit_cast<std::int64_t>(*y);
+                else exact = *x < *y;
+            }
+            break;
+        default: break;
+        }
+        auto set_reg = [&](std::uint32_t r, AbsVal v) {
+            if (!r) return;
+            if (r == exact_reg && exact && v.prov == Prov::scalar) {
+                v.exact_scalar = exact;
+                const auto low = std::uint32_t(*exact);
+                if (image.has_unbound_source_address_role(low) || (spec.source_context && spec.source_context->contains(low))) {
+                    v.prov = Prov::guest_data_ptr; v.const_known = true; v.const_u32 = low;
+                }
+            }
+            // Width follows the source operation, independently of pointer provenance.
+            // Copies/conditional copies and exact SD/LD forwarding retain the input fact.
+            switch (i.op) {
+            case Sll: case Srl: case Sra: case Sllv: case Srlv: case Srav:
+            case Add: case Addu: case Sub: case Subu: case Addi: case Addiu:
+            case Lui: case Slt: case Sltu: case Slti: case Sltiu: case Andi:
+            case Lb: case Lbu: case Lh: case Lhu: case Lw:
+            case Mfc1: case Cfc1:
+            case Mult: case Multu: case Madd: case Maddu:
+            case Mult1: case Multu1: case Madd1: case Maddu1:
+                v.word_sign_extended = true; break;
+            case And: case Or: case Xor: case Nor:
+                v.word_sign_extended = vs.word_sign_extended && vt.word_sign_extended; break;
+            case Ori: case Xori:
+                v.word_sign_extended = vs.word_sign_extended; break;
+            case Mfhi: v.word_sign_extended = st.hilo_word_sign_extended[0]; break;
+            case Mflo: v.word_sign_extended = st.hilo_word_sign_extended[1]; break;
+            case Mfhi1: v.word_sign_extended = st.hilo_word_sign_extended[2]; break;
+            case Mflo1: v.word_sign_extended = st.hilo_word_sign_extended[3]; break;
+            case Dadd: case Daddu:
+                v.word_sign_extended = (rt == 0 && vs.word_sign_extended) || (rs == 0 && vt.word_sign_extended); break;
+            case Plzcw: case Dsub: case Dsubu: case Daddi: case Daddiu:
+            case Dsll: case Dsrl: case Dsra: case Dsll32: case Dsrl32: case Dsra32:
+            case Dsllv: case Dsrlv: case Dsrav: case Lwu:
+                v.word_sign_extended = false; break;
+            default: break;
+            }
+            if (v.exact_scalar) v.word_sign_extended = *v.exact_scalar == sx32(std::uint32_t(*v.exact_scalar));
+            st.gpr_written[r] = v.prov != Prov::uninit;
+            st.r[r] = std::move(v);
+        };
 
         if (record_errors && res.switch_load_pcs.count(i.pc)) {
             if (is_mem_load(i.op) && i.op != Lwc1) {
@@ -920,6 +1383,7 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
         }
 
         if (is_mem_op(i.op)) {
+            std::optional<AbsVal> scalar_stack_load;
             if (is_mem_load(i.op) && i.op != Lwc1 && i.rt() == 31 && vs.prov != Prov::stack_ptr) {
                 if (record_errors) {
                     set_fail(failure, ErrorKind::unsupported_control_flow, spec.source_entry, i.pc,
@@ -941,6 +1405,79 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                                  std::format("stack access offset {} size {} outside frame [0, {})", off, w, res.frame_size));
                     }
                     return false;
+                }
+                if (!(vs.const_known || rs == 29)) {
+                    if (is_mem_store(i.op)) {
+                        st.stack_opaque_fprs.clear(); st.stack_defined_bytes.clear(); st.stack_values.clear();
+                    }
+                    if (i.op == Lwc1 && !state(false, "LWC1 stack-byte identity after unresolved stack alias")) return false;
+                }
+                if (vs.const_known || rs == 29) {
+                    const auto slot = static_cast<std::int32_t>(off);
+                    if (i.op == Lwc1) {
+                        const auto opaque = st.stack_opaque_fprs.find(slot);
+                        if (opaque != st.stack_opaque_fprs.end()) {
+                            if (!state(opaque->second == i.ft() && i.ft() >= 20, "mismatched opaque callee-saved FPR restore")) return false;
+                            st.fpr_available[i.ft()] = st.fpr_written[i.ft()] = false;
+                            st.fpr_opaque[i.ft()] = true;
+                            if (record_errors) res.opaque_fpr_spill_pcs.insert(i.pc);
+                        } else {
+                        bool defined = true;
+                        for (std::int64_t byte = off; byte < off + w; ++byte)
+                            defined = defined && st.stack_defined_bytes.count(static_cast<std::int32_t>(byte));
+                        if (!defined) {
+                            st.fpr_available[i.ft()] = st.fpr_written[i.ft()] = false;
+                            if (!state(false, "local stack bytes read by LWC1")) return false;
+                        }
+                        if (record_errors) for (const auto& [other, value] : st.stack_values)
+                            if (std::int64_t(other) < off + w && off < std::int64_t(other) + value.first && value.second.prov == Prov::param_ptr)
+                                res.param_ptr_disqualified[value.second.param_reg] = true;
+                        }
+                    }
+                    if (is_mem_store(i.op)) {
+                        for (auto it = st.stack_opaque_fprs.begin(); it != st.stack_opaque_fprs.end();) {
+                            if (std::int64_t(it->first) < off + w && off < std::int64_t(it->first) + 4) it = st.stack_opaque_fprs.erase(it);
+                            else ++it;
+                        }
+                        if (i.op == Swc1 && i.ft() >= 20 && st.fpr_opaque[i.ft()]) {
+                            st.stack_opaque_fprs[slot] = static_cast<std::uint8_t>(i.ft());
+                            if (record_errors) res.opaque_fpr_spill_pcs.insert(i.pc);
+                        }
+                        for (std::int64_t byte = off; byte < off + w; ++byte)
+                            st.stack_defined_bytes.erase(static_cast<std::int32_t>(byte));
+                        const bool bound_scalar = i.op == Swc1 ? st.fpr_available[i.ft()] :
+                            (vt.prov == Prov::scalar || vt.prov == Prov::param_ptr);
+                        // Native scalar GPR values contain at most64bits. SQ's
+                        // unrepresented upper lane never creates defined bytes.
+                        const auto defined_width = i.op == Swc1 ? w : std::min(w, 8u);
+                        if (bound_scalar) for (std::uint32_t byte = 0; byte < defined_width; ++byte)
+                            st.stack_defined_bytes.insert(slot + static_cast<std::int32_t>(byte));
+                    }
+                    if (is_mem_store(i.op)) {
+                        // A numeric stack slot cannot retain a native field-view
+                        // identity. Later pointer/null joins may erase provenance,
+                        // so prevent that input from becoming a typed field view.
+                        // Ordinary scalar spills remain eligible when the input
+                        // has no memory/typed-owner uses.
+                        if (record_errors && spec.strict_stage_b && i.op != Swc1 && vt.prov == Prov::param_ptr)
+                            res.param_ptr_disqualified[vt.param_reg] = true;
+                        for (auto it = st.stack_values.begin(); it != st.stack_values.end();) {
+                            if (std::int64_t(it->first) < off + w && off < std::int64_t(it->first) + it->second.first)
+                                it = st.stack_values.erase(it);
+                            else ++it;
+                        }
+                        const auto value = i.op == Swc1
+                            ? AbsVal{st.fpr_available[i.ft()] ? Prov::scalar : Prov::uninit, 0, 0, -1, false, 0} : vt;
+                        st.stack_values[slot] = {w, value};
+                    } else if (i.op != Lwc1) {
+                        const auto it = st.stack_values.find(slot);
+                        scalar_stack_load = it != st.stack_values.end() && it->second.first == w
+                            ? it->second.second : AbsVal{Prov::uninit, 0, 0, -1, false, 0};
+                        if (scalar_stack_load->prov == Prov::scalar) {
+                            scalar_stack_load->const_known = false;
+                            scalar_stack_load->exact_scalar.reset();
+                        }
+                    }
                 }
                 if (record_errors) {
                     res.mem_insn_prov[i.pc] = Prov::stack_ptr;
@@ -1095,14 +1632,32 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                 return false;
             }
             if (is_mem_load(i.op) && i.op != Lwc1) {
-                set_reg(rt, AbsVal{Prov::scalar, 0, 0, -1, false, 0});
+                set_reg(rt, scalar_stack_load.value_or(AbsVal{Prov::scalar, 0, 0, -1, false, 0}));
             }
             return true;
         }
 
-        auto is_guest_elf_data_ptr = [](std::uint32_t va) -> bool {
-            return va >= 0x00500000u && va < 0x00800000u;
+        // A numeric hit establishes an unresolved original address role, not
+        // a pointer type or ownership. A caller/data/callback contract is needed
+        // before strict native output may expose that original identity.
+        auto is_guest_elf_data_ptr = [&](std::uint32_t va) -> bool {
+            return image.has_unbound_source_address_role(va) ||
+                   (spec.source_context && spec.source_context->contains(va));
         };
+
+        // Source HI/LO arithmetic produces sign-extended words; MTHI/MTLO copy
+        // the complete input. Unknown incoming/call-clobbered state stays full-width.
+        switch (i.op) {
+        case Mthi: st.hilo_word_sign_extended[0] = vs.word_sign_extended; break;
+        case Mtlo: st.hilo_word_sign_extended[1] = vs.word_sign_extended; break;
+        case Mthi1: st.hilo_word_sign_extended[2] = vs.word_sign_extended; break;
+        case Mtlo1: st.hilo_word_sign_extended[3] = vs.word_sign_extended; break;
+        case Mult: case Multu: case Madd: case Maddu: case Div: case Divu:
+            st.hilo_word_sign_extended[0] = st.hilo_word_sign_extended[1] = true; break;
+        case Mult1: case Multu1: case Madd1: case Maddu1: case Div1: case Divu1:
+            st.hilo_word_sign_extended[2] = st.hilo_word_sign_extended[3] = true; break;
+        default: break;
+        }
 
         // Non-memory instructions updating GPRs
         switch (i.op) {
@@ -1197,14 +1752,25 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                 set_reg(rd, AbsVal{Prov::scalar, 0, 0, -1, false, 0});
             }
             break;
-        case Movz: case Movn:
-            set_reg(rd, join_abs(reg_val(rd), vs));
+        case Movz: case Movn: {
+            if (vt.exact_scalar) {
+                const bool take = i.op == Movz ? *vt.exact_scalar == 0 : *vt.exact_scalar != 0;
+                if (take) set_reg(rd, vs);
+            } else {
+                const bool old_written = st.gpr_written[rd];
+                set_reg(rd, join_abs(reg_val(rd), vs));
+                st.gpr_written[rd] = old_written && vs.prov != Prov::uninit;
+            }
             break;
+        }
         case Sub: case Subu: case Dsub: case Dsubu:
         case And: case Xor: case Nor: case Slt: case Sltu:
-        case Mfhi: case Mflo: case Mfhi1: case Mflo1: case Mfc1: case Cfc1:
+        case Mfhi: case Mflo: case Mfhi1: case Mflo1:
         case Plzcw:
             set_reg(rd ? rd : rt, AbsVal{Prov::scalar, 0, 0, -1, false, 0});
+            break;
+        case Mfc1: case Cfc1:
+            set_reg(rt, AbsVal{Prov::scalar, 0, 0, -1, false, 0});
             break;
         case Mult: case Multu: case Madd: case Maddu:
         case Mult1: case Multu1: case Madd1: case Maddu1:
@@ -1221,7 +1787,7 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
 
     // Fixed-point worklist over blocks
     std::deque<std::size_t> q;
-    q.push_back(0);
+    q.push_back(entry_index);
     while (!q.empty()) {
         const std::size_t bidx = q.front();
         q.pop_front();
@@ -1236,9 +1802,19 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
         if (bb.calls) {
             if (bb.delay) apply(*bb.delay);
             // Clobber caller-saved regs per ABI: r1..r15, r24, r25, r31
-            for (int r = 1; r <= 15; ++r) st.r[r] = AbsVal{Prov::scalar, 0, 0, -1, false, 0};
-            st.r[24] = AbsVal{Prov::scalar, 0, 0, -1, false, 0};
-            st.r[25] = AbsVal{Prov::scalar, 0, 0, -1, false, 0};
+            for (const int r : {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,24,25}) {
+                st.r[r] = AbsVal{Prov::uninit, 0, 0, -1, false, 0};
+                st.gpr_written[r] = false;
+            }
+            st.hilo_word_sign_extended.fill(false);
+            const auto* callee = get_callee(bb.taken_pc);
+            if (callee && (callee->ret == ReturnKind::gpr_u32 || callee->ret == ReturnKind::gpr_u64 ||
+                           callee->ret == ReturnKind::mem_mut || callee->ret == ReturnKind::mem_const)) {
+                st.r[2] = AbsVal{Prov::scalar, 0, 0, -1, false, 0};
+                st.gpr_written[2] = true;
+                st.r[2].word_sign_extended = callee->ret == ReturnKind::gpr_u32;
+            }
+            clobber_hidden_state(st, callee);
         } else if (bb.delay && (!bb.term || flow(bb.term->op) != Flow::BranchLikely)) {
             apply(*bb.delay);
         }
@@ -1260,6 +1836,47 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                     const AbsVal j = join_abs(merged.r[r], edge_st.r[r]);
                     if (j != merged.r[r]) {
                         merged.r[r] = j;
+                        changed = true;
+                    }
+                    const bool definite = merged.gpr_written[r] && edge_st.gpr_written[r];
+                    if (definite != merged.gpr_written[r]) { merged.gpr_written[r] = definite; changed = true; }
+                }
+                auto meet = [&](bool& dst, bool incoming) { const bool value = dst && incoming; if (value != dst) { dst = value; changed = true; } };
+                for (unsigned fr = 0; fr < 32; ++fr) {
+                    meet(merged.fpr_available[fr], edge_st.fpr_available[fr]);
+                    meet(merged.fpr_written[fr], edge_st.fpr_written[fr]);
+                    meet(merged.fpr_opaque[fr], edge_st.fpr_opaque[fr]);
+                }
+                meet(merged.fp_cond_defined, edge_st.fp_cond_defined);
+                meet(merged.facc_defined, edge_st.facc_defined);
+                meet(merged.fcr31_defined, edge_st.fcr31_defined);
+                for (unsigned bank = 0; bank < 2; ++bank) {
+                    meet(merged.hi_defined[bank], edge_st.hi_defined[bank]);
+                    meet(merged.lo_defined[bank], edge_st.lo_defined[bank]);
+                }
+                for (auto it = merged.stack_opaque_fprs.begin(); it != merged.stack_opaque_fprs.end();) {
+                    const auto found = edge_st.stack_opaque_fprs.find(it->first);
+                    if (found == edge_st.stack_opaque_fprs.end() || found->second != it->second) {
+                        it = merged.stack_opaque_fprs.erase(it); changed = true;
+                    } else ++it;
+                }
+                for (auto it = merged.stack_defined_bytes.begin(); it != merged.stack_defined_bytes.end();) {
+                    if (!edge_st.stack_defined_bytes.count(*it)) { it = merged.stack_defined_bytes.erase(it); changed = true; }
+                    else ++it;
+                }
+                for (std::size_t h = 0; h < merged.hilo_word_sign_extended.size(); ++h) {
+                    const bool word = merged.hilo_word_sign_extended[h] && edge_st.hilo_word_sign_extended[h];
+                    if (word != merged.hilo_word_sign_extended[h]) { merged.hilo_word_sign_extended[h] = word; changed = true; }
+                }
+                for (auto& [slot, value] : merged.stack_values) {
+                    const auto it = edge_st.stack_values.find(slot);
+                    const auto joined = it != edge_st.stack_values.end() && it->second.first == value.first
+                        ? join_abs(value.second, it->second.second) : AbsVal{Prov::uninit, 0, 0, -1, false, 0};
+                    if (joined != value.second) { value.second = joined; changed = true; }
+                }
+                for (const auto& [slot, value] : edge_st.stack_values) {
+                    if (!merged.stack_values.count(slot)) {
+                        merged.stack_values[slot] = {value.first, AbsVal{Prov::uninit, 0, 0, -1, false, 0}};
                         changed = true;
                     }
                 }
@@ -1287,19 +1904,29 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
     // Verification pass recording errors & collecting metadata
     std::set<std::uint32_t> callee_set;
     std::unordered_set<std::uint32_t> read_before_write_gpr;
-    std::unordered_set<std::uint32_t> written_gpr;
 
     for (std::size_t bidx = 0; bidx < cfg.blocks.size(); ++bidx) {
+        if (!visited[bidx]) continue;
         const auto& bb = cfg.blocks[bidx];
         AbsState st = in_states[bidx];
 
         auto check_and_mark = [&](const Insn& insn) -> bool {
             // Check register usage, FPU usage, HI/LO, and provenance
             const Flow f = flow(insn.op);
+            bool reads_unresolved_source_role = false;
+            bool reads_unbound_native_identity = false;
+            std::uint32_t unbound_incoming = 0;
             auto mark_gpr_read = [&](std::uint32_t r) {
+                if (r && (st.r[r].prov == Prov::guest_data_ptr || st.r[r].prov == Prov::rodata_ptr))
+                    reads_unresolved_source_role = true;
+                if (r && (st.r[r].prov == Prov::gp_reg || st.r[r].prov == Prov::stack_ptr))
+                    reads_unbound_native_identity = true;
                 if (r) {
                     res.used_gprs[r] = true;
-                    if (r >= 4 && r <= 11 && !written_gpr.count(r)) {
+                    if (st.r[r].prov == Prov::uninit ||
+                        (!st.gpr_written[r] && !(r >= 4 && r <= 11) && r != 28 && r != 29))
+                        unbound_incoming = r;
+                    if (r >= 4 && r <= 11 && !st.gpr_written[r]) {
                         res.read_gpr_params.insert(static_cast<std::uint8_t>(r));
                     }
                 }
@@ -1307,20 +1934,24 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
             auto mark_gpr_write = [&](std::uint32_t r) {
                 if (r) {
                     res.used_gprs[r] = true;
-                    written_gpr.insert(r);
                     if (r == 2) {
                         res.returns_v0 = true;
                         res.last_ret_reg = 1;
-                        if (insn.op == Daddu || insn.op == Dadd || insn.op == Dsub || insn.op == Dsubu ||
-                            insn.op == Daddi || insn.op == Daddiu || insn.op == Dsll || insn.op == Dsrl ||
-                            insn.op == Dsra || insn.op == Dsll32 || insn.op == Dsrl32 || insn.op == Dsra32 ||
-                            insn.op == Dsllv || insn.op == Dsrlv || insn.op == Dsrav || insn.op == Ld) {
-                            res.returns_v0_64 = true;
-                        }
                     }
                 }
             };
 
+            // Opaque saves/restores have no generated FPR value or data read.
+            // step_insn still proves the exact bounded local slot and identity.
+            const auto& base = st.r[insn.rs()];
+            if ((insn.op == Swc1 || insn.op == Lwc1) && base.prov == Prov::stack_ptr &&
+                (base.const_known || insn.rs() == 29) && insn.ft() >= 20) {
+                const auto slot = static_cast<std::int32_t>(std::int64_t(base.offset) + insn.simm());
+                const auto saved = st.stack_opaque_fprs.find(slot);
+                if ((insn.op == Swc1 && st.fpr_opaque[insn.ft()]) ||
+                    (insn.op == Lwc1 && saved != st.stack_opaque_fprs.end() && saved->second == insn.ft()))
+                    return step_insn(insn, st, true);
+            }
             const std::uint32_t op_hi = insn.word >> 26;
             if (res.switch_load_pcs.count(insn.pc)) {
                 return step_insn(insn, st, true);
@@ -1421,6 +2052,12 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                     check_alu_param(insn.rt());
                     // R-type vs I-type
                     if (op_hi == 0 || op_hi == 28) {
+                        if (insn.op == Movz || insn.op == Movn) {
+                            const auto condition = insn.rt() == 0 ? std::optional<std::uint64_t>{0} : st.r[insn.rt()].exact_scalar;
+                            const bool guaranteed_write = condition &&
+                                (insn.op == Movz ? *condition == 0 : *condition != 0);
+                            if (!guaranteed_write) mark_gpr_read(insn.rd());
+                        }
                         if (insn.op != Sll && insn.op != Srl && insn.op != Sra &&
                             insn.op != Dsll && insn.op != Dsrl && insn.op != Dsra &&
                             insn.op != Dsll32 && insn.op != Dsrl32 && insn.op != Dsra32 &&
@@ -1437,6 +2074,41 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                     }
                 }
             }
+            if (spec.strict_stage_b) {
+                if (unbound_incoming) {
+                    set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, insn.pc,
+                             std::format("strict_stage_b unbound incoming register ABI r{}", unbound_incoming));
+                    return false;
+                }
+                // Only construction and exact GPR copies may carry an original
+                // address role onward. Bound read-only loads consume their
+                // explicit region. All other observable uses require a binding.
+                const bool build = insn.op == Addiu || insn.op == Daddiu || insn.op == Ori;
+                const bool copy = (insn.op == Or || insn.op == Addu || insn.op == Daddu ||
+                                   insn.op == Add || insn.op == Dadd) && (insn.rs() == 0 || insn.rt() == 0);
+                const bool bound_read = is_mem_load(insn.op) && st.r[insn.rs()].prov == Prov::rodata_ptr &&
+                    !((insn.op == Lwl || insn.op == Lwr || insn.op == Ldl || insn.op == Ldr) &&
+                      (st.r[insn.rt()].prov == Prov::guest_data_ptr || st.r[insn.rt()].prov == Prov::rodata_ptr));
+                // The ABI read marker deliberately excludes saved-register
+                // spills. Those stores still expose the source role to storage.
+                if (is_mem_store(insn.op) && insn.op != Swc1 &&
+                    (st.r[insn.rt()].prov == Prov::guest_data_ptr || st.r[insn.rt()].prov == Prov::rodata_ptr))
+                    reads_unresolved_source_role = true;
+                const bool native_base = is_mem_op(insn.op) &&
+                    (st.r[insn.rs()].prov == Prov::gp_reg || st.r[insn.rs()].prov == Prov::stack_ptr);
+                const bool address_as_store_data = is_mem_store(insn.op) && insn.op != Swc1 &&
+                    (st.r[insn.rt()].prov == Prov::gp_reg || st.r[insn.rt()].prov == Prov::stack_ptr);
+                if (reads_unbound_native_identity && !build && !copy && !(native_base && !address_as_store_data)) {
+                    set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, insn.pc,
+                             "strict_stage_b stack/global address observation requires native owner identity contract");
+                    return false;
+                }
+                if (reads_unresolved_source_role && !build && !copy && !bound_read) {
+                    set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, insn.pc,
+                             "strict_stage_b unproved original-image address role observable; native data/callback/scalar binding required");
+                    return false;
+                }
+            }
             return step_insn(insn, st, true);
         };
 
@@ -1447,18 +2119,8 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
             if (flow(bb.term->op) != Flow::BranchLikely) {
                 if (!check_and_mark(*bb.term)) return {};
             } else {
-                // Only check branch condition regs cleanly before delay slot
-                auto mark_br = [&](std::uint32_t r) {
-                    if (r) {
-                        res.used_gprs[r] = true;
-                        if (r >= 4 && r <= 11 && !written_gpr.count(r)) {
-                            res.read_gpr_params.insert(static_cast<std::uint8_t>(r));
-                        }
-                    }
-                };
-                mark_br(bb.term->rs());
-                if (bb.term->op == Beql || bb.term->op == Bnel) mark_br(bb.term->rt());
-                if (bb.term->op == Bc1fl || bb.term->op == Bc1tl) res.uses_fpu = true;
+                // Apply the same provenance/nullability checks before a branch-likely delay slot.
+                if (!check_and_mark(*bb.term)) return {};
             }
         }
         if (bb.delay) {
@@ -1466,7 +2128,7 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
         }
         if (bb.is_switch) {
             res.used_gprs[bb.switch_reg] = true;
-            if (bb.switch_reg >= 4 && bb.switch_reg <= 11 && !written_gpr.count(bb.switch_reg)) {
+            if (bb.switch_reg >= 4 && bb.switch_reg <= 11 && !st.gpr_written[bb.switch_reg]) {
                 res.read_gpr_params.insert(bb.switch_reg);
             }
         }
@@ -1478,10 +2140,15 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                 if (cp.kind == ParamKind::fpr_f32) {
                     res.uses_fpu = true;
                     res.used_fprs[cp.reg_index] = true;
-                    res.read_fpr_params.insert(cp.reg_index);
+                    if (!require_fpr(st, cp.reg_index, call_pc, true)) return {};
                 } else {
                     res.used_gprs[cp.reg_index] = true;
-                    if (cp.reg_index >= 4 && cp.reg_index <= 11 && !written_gpr.count(cp.reg_index)) {
+                    if (spec.strict_stage_b && st.r[cp.reg_index].prov == Prov::uninit) {
+                        set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, call_pc,
+                                 std::format("strict_stage_b unbound callee argument ABI r{}", cp.reg_index));
+                        return {};
+                    }
+                    if (cp.reg_index >= 4 && cp.reg_index <= 11 && !st.gpr_written[cp.reg_index]) {
                         res.read_gpr_params.insert(cp.reg_index);
                     }
                     if (cp.kind == ParamKind::mem_mut || cp.kind == ParamKind::mem_const) {
@@ -1502,6 +2169,11 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                             return {};
                         }
                     } else if (cp.kind == ParamKind::struct_mut || cp.kind == ParamKind::struct_const) {
+                        if (!callee->native_field_views) {
+                            set_fail(failure, ErrorKind::signature_mismatch, spec.source_entry, call_pc,
+                                     "typed struct callee lacks alias-preserving native field view ABI");
+                            return {};
+                        }
                         const AbsVal& av = st.r[cp.reg_index];
                         const bool is_mut = (cp.kind == ParamKind::struct_mut);
                         if (av.prov == Prov::param_ptr && av.const_known && av.offset >= 0 &&
@@ -1525,6 +2197,11 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                                 else itf->second.all_fpu = itf->second.all_fpu && cf_fpu;
                             }
                             if (!ok) {
+                                if (spec.strict_stage_b) {
+                                    set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, call_pc,
+                                             "native field view cannot represent partial or unequal-width overlap");
+                                    return {};
+                                }
                                 res.param_ptr_disqualified[preg] = true;
                                 res.uses_mem_span = true;
                             } else {
@@ -1574,7 +2251,7 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
                 res.returns_v0 = true;
                 res.last_ret_reg = 1;
                 res.used_gprs[2] = true;
-                if (callee->ret == ReturnKind::gpr_u64) res.returns_v0_64 = true;
+                if (bb.returns && callee->ret == ReturnKind::gpr_u64) res.returns_v0_64 = true;
             } else if (callee->ret == ReturnKind::fpr_f32) {
                 res.returns_f0 = true;
                 res.last_ret_reg = 2;
@@ -1586,17 +2263,43 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
             if (res.ret_mem_param_reg == 0) res.ret_mem_param_reg = st.r[2].param_reg;
             else if (res.ret_mem_param_reg != st.r[2].param_reg) res.ret_mem_ambiguous = true;
             res.param_ptr_disqualified[st.r[2].param_reg] = true;
-            res.uses_mem_span = true;
         }
+        if (bb.calls) clobber_hidden_state(st, get_callee(bb.taken_pc));
+        if (bb.returns && !bb.calls && !st.fpr_available[0]) res.unbound_f0_return = true;
+        if (bb.returns && !bb.calls && st.gpr_written[2] && !st.r[2].word_sign_extended)
+            res.returns_v0_64 = true;
+        if (spec.strict_stage_b && bb.returns && !bb.calls &&
+            (st.r[2].prov == Prov::gp_reg || st.r[2].prov == Prov::stack_ptr)) {
+            set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, spec.source_entry,
+                     "strict_stage_b stack/global address return requires native owner identity contract");
+            return {};
+        }
+        if (bb.returns && !bb.calls && !st.gpr_written[2]) res.unbound_v0_return = true;
         if (bb.returns && !bb.calls && (st.r[2].prov == Prov::rodata_ptr || st.r[2].prov == Prov::guest_data_ptr)) {
             res.returns_guest_addr = true;
         }
+    }
+    if (spec.strict_stage_b && res.returns_v0 && res.unbound_v0_return &&
+        (!res.returns_f0 || res.last_ret_reg != 2) &&
+        (spec.infer_signature || spec.ret != ReturnKind::none_void)) {
+        set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, spec.source_entry,
+                 "strict_stage_b unbound return register ABI r2 on a reachable path");
+        return {};
+    }
+    if (spec.strict_stage_b && res.returns_f0 && res.unbound_f0_return &&
+        (!res.returns_v0 || res.last_ret_reg == 2) &&
+        (spec.infer_signature || spec.ret == ReturnKind::fpr_f32)) {
+        set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, spec.source_entry,
+                 "strict_stage_b unbound return FPR ABI f0 on a reachable path");
+        return {};
     }
     if (res.ret_mem_param_reg != 0 &&
         !res.mut_param_regs.count(res.ret_mem_param_reg) &&
         !res.const_param_regs.count(res.ret_mem_param_reg)) {
         // Param was never dereferenced or passed as MemSpan, so it is a plain scalar param!
         res.ret_mem_param_reg = 0;
+    } else if (res.ret_mem_param_reg != 0) {
+        res.uses_mem_span = true;
     }
     if (res.ret_mem_ambiguous) {
         set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, spec.source_entry,
@@ -1604,11 +2307,7 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
         return {};
     }
 
-    // Also include $f12/$f14 parameter reads cleanly if used before written
-    // Simplified sound heuristic: check entry block + global used_fprs in 12..19
-    for (std::uint8_t fr = 12; fr <= 19; ++fr) {
-        if (res.used_fprs[fr]) res.read_fpr_params.insert(fr);
-    }
+    // FPR ABI inputs were collected from actual reads using CFG must-definition facts.
 
     // Partition static $sp accesses into disjoint scalar local slots or require byte frame
     if (!res.stack_requires_byte_frame && !res.stack_insn_info.empty()) {
@@ -1665,7 +2364,7 @@ std::optional<ProvenanceResult> analyze_cfg(const Cfg& cfg,
         }
         if (res.returns_guest_addr) {
             set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, spec.source_entry,
-                     "strict_stage_b disallows returning raw guest ELF/BSS pointer");
+                     "strict_stage_b unproved original-image address role returned; native data/callback/scalar binding required");
             return {};
         }
         if (res.uses_byte_frame || res.stack_requires_byte_frame) {
@@ -1688,7 +2387,8 @@ std::vector<ParamSpec> infer_params(const ProvenanceResult& prov) {
     for (std::uint8_t r = 4; r <= max_gpr; ++r) {
         ParamSpec ps;
         ps.reg_index = r;
-        ps.kind = ParamKind::gpr_u32;
+        // No inferred source ABI proves the high bits of an incoming scalar.
+        ps.kind = ParamKind::gpr_u64;
         if (prov.mut_param_regs.count(r)) {
             if (!prov.param_struct_fields[r].empty()) {
                 ps.kind = ParamKind::struct_mut;
@@ -1738,7 +2438,7 @@ std::string span_tag_of(std::uint8_t param_reg) {
     return std::format("0x{:08X}u", 0x10000000u * (static_cast<std::uint32_t>(param_reg - 4) + 1u));
 }
 
-void emit_preamble(std::ostringstream& hdr, bool any_fpu, bool any_mem_span, bool any_session) {
+void emit_preamble(std::ostringstream& hdr, bool any_fpu, bool any_mem_span, bool any_session, bool any_struct) {
     hdr << "#pragma once\n";
     if (any_mem_span) {
         hdr << "#include <array>\n";
@@ -1749,12 +2449,57 @@ void emit_preamble(std::ostringstream& hdr, bool any_fpu, bool any_mem_span, boo
         hdr << "#include <cstring>\n";
     }
     hdr << "#include <optional>\n";
+    if (any_struct) hdr << "#include <type_traits>\n#include <stdexcept>\n";
     if (any_mem_span) {
         hdr << "#include <span>\n";
     }
     if (any_fpu) hdr << "#include \"ps2/fpu.hpp\"\n";
     if (any_session) hdr << "#include \"mka/retail_game_session.hpp\"\n";
     hdr << "\nnamespace mka::retail::generated_v2 {\n\n";
+    if (any_struct) {
+        // This is a typed scalar borrow, with no address/range/width lookup.
+        // The only alternate projection is a proved uint32_t/float bit pattern.
+        hdr << R"cpp(template<class T, bool Mutable> class NativeFieldRef {
+    template<class, bool> friend class NativeFieldRef;
+    using Alternate = std::conditional_t<std::is_same_v<T, float>, std::uint32_t,
+        std::conditional_t<std::is_same_v<T, std::uint32_t>, float, T>>;
+    using Direct = std::conditional_t<Mutable, T, const T>;
+    using Other = std::conditional_t<Mutable, Alternate, const Alternate>;
+    Direct* value_{};
+    Other* alternate_{};
+public:
+    NativeFieldRef() = default;
+    explicit NativeFieldRef(Direct* value) noexcept : value_(value) {}
+    explicit NativeFieldRef(Direct& value) noexcept : value_(&value) {}
+    template<class U, bool M> requires ((!Mutable || M) &&
+        (std::is_same_v<T, U> ||
+         (std::is_same_v<T, float> && std::is_same_v<U, std::uint32_t>) ||
+         (std::is_same_v<T, std::uint32_t> && std::is_same_v<U, float>)))
+    NativeFieldRef(const NativeFieldRef<U, M>& source) noexcept {
+        if constexpr (std::is_same_v<T, U>) {
+            value_ = source.value_; alternate_ = source.alternate_;
+        } else {
+            value_ = source.alternate_; alternate_ = source.value_;
+        }
+    }
+    T get() const {
+        if (value_) return *value_;
+        if constexpr (!std::is_same_v<T, Alternate>) {
+            if (alternate_) return std::bit_cast<T>(*alternate_);
+        }
+        throw std::logic_error("unbound_native_field_view");
+    }
+    void set(T value) const requires Mutable {
+        if (value_) { *value_ = value; return; }
+        else if constexpr (!std::is_same_v<T, Alternate>) {
+            if (alternate_) { *alternate_ = std::bit_cast<Alternate>(value); return; }
+        }
+        throw std::logic_error("unbound_native_field_view");
+    }
+};
+
+)cpp";
+    }
     if (any_mem_span) {
         hdr << "struct MemSpan {\n"
             << "    std::uint8_t* data{};\n"
@@ -1796,6 +2541,10 @@ void emit_impl_helpers(std::ostringstream& impl,
          << "}\n\n"
          << "[[maybe_unused]] inline std::uint32_t plzcw32(std::uint32_t x) noexcept {\n"
          << "    return static_cast<std::uint32_t>(std::countl_zero(static_cast<std::int32_t>(x) < 0 ? ~x : x)) - 1u;\n"
+         << "}\n\n"
+         << "[[maybe_unused]] inline std::uint64_t plzcw64(std::uint64_t x) noexcept {\n"
+         << "    return static_cast<std::uint64_t>(plzcw32(static_cast<std::uint32_t>(x))) |\n"
+         << "        (static_cast<std::uint64_t>(plzcw32(static_cast<std::uint32_t>(x >> 32))) << 32);\n"
          << "}\n\n";
 
     if (emit_rw_mem_helpers || emit_rodata_helpers) {
@@ -1948,10 +2697,23 @@ void emit_struct_defs(const AnalyzedFunction& fn, std::ostringstream& hdr) {
             hdr << "    " << struct_field_cpp_type(f.type) << ' ' << std::format("f_{:04x}", f.offset) << "{};\n";
         }
         hdr << "};\n";
+        hdr << "struct " << struct_type_name(fn.native_name, p.reg_index) << "_view {\n";
+        for (const auto& f : p.struct_fields) {
+            hdr << "    NativeFieldRef<" << struct_field_cpp_type(f.type) << ", "
+                << (p.kind == ParamKind::struct_mut ? "true" : "false") << "> "
+                << std::format("f_{:04x}", f.offset) << "{};\n";
+        }
+        hdr << "    bool present{true};\n};\n";
     }
 }
 
-std::string param_list_cpp(const AnalyzedFunction& fn) {
+bool has_struct_params(const AnalyzedFunction& fn) {
+    return std::any_of(fn.params.begin(), fn.params.end(), [](const ParamSpec& p) {
+        return p.kind == ParamKind::struct_mut || p.kind == ParamKind::struct_const;
+    });
+}
+
+std::string param_list_cpp(const AnalyzedFunction& fn, bool views = false) {
     std::ostringstream ss;
     bool first = true;
     auto sep = [&]() { if (!first) ss << ", "; first = false; };
@@ -1968,10 +2730,18 @@ std::string param_list_cpp(const AnalyzedFunction& fn) {
         case ParamKind::mem_mut: ss << "MemSpan arg_m" << unsigned(p.reg_index); break;
         case ParamKind::mem_const: ss << "ConstMemSpan arg_m" << unsigned(p.reg_index); break;
         case ParamKind::struct_mut:
+            if (views) {
+                ss << struct_type_name(fn.native_name, p.reg_index) << "_view arg_s" << unsigned(p.reg_index);
+                break;
+            }
             ss << struct_type_name(fn.native_name, p.reg_index) << (p.nullable ? "* arg_s" : "& arg_s")
                << unsigned(p.reg_index);
             break;
         case ParamKind::struct_const:
+            if (views) {
+                ss << struct_type_name(fn.native_name, p.reg_index) << "_view arg_s" << unsigned(p.reg_index);
+                break;
+            }
             ss << "const " << struct_type_name(fn.native_name, p.reg_index) << (p.nullable ? "* arg_s" : "& arg_s")
                << unsigned(p.reg_index);
             break;
@@ -1987,8 +2757,10 @@ void emit_function_body(const FunctionSpec& spec,
                         const ElfImage& elf,
                         std::span<const std::uint8_t> elf_bytes,
                         std::ostringstream& impl) {
+    const bool use_views = has_struct_params(meta);
     impl << return_type_cpp(meta.ret, meta.needs_session) << ' ' << meta.native_name
-         << '(' << param_list_cpp(meta) << ") {\n";
+         << (use_views ? "_native_view" : "")
+         << '(' << param_list_cpp(meta, use_views) << ") {\n";
     if (meta.needs_session) {
         impl << "    failure = {};\n"
              << "    if (!session.validate_current_thread(failure)) return "
@@ -2019,6 +2791,8 @@ void emit_function_body(const FunctionSpec& spec,
     }
     if (prov.frame_size > 0) decl_gpr[29] = true;
     std::set<std::uint32_t> label_targets;
+    const bool transfer_to_entry = !cfg.blocks.empty() && cfg.blocks.front().start_pc != meta.source_entry;
+    if (transfer_to_entry) label_targets.insert(meta.source_entry);
     for (const auto& bb : cfg.blocks) {
         if (bb.has_taken) label_targets.insert(bb.taken_pc);
         if (bb.has_fall) label_targets.insert(bb.fall_pc);
@@ -2075,7 +2849,7 @@ void emit_function_body(const FunctionSpec& spec,
             break;
         case ParamKind::struct_mut:
         case ParamKind::struct_const:
-            impl << "    r" << r << (p.nullable ? std::format(" = arg_s{} ? 1ull : 0ull;\n", r) : " = 1ull;\n");
+            impl << "    r" << r << (p.nullable ? std::format(" = arg_s{}.present ? 1ull : 0ull;\n", r) : " = 1ull;\n");
             break;
         }
     }
@@ -2129,7 +2903,7 @@ void emit_function_body(const FunctionSpec& spec,
     };
 
     auto emit_simple = [&](const Insn& i, const char* indent) {
-        if (prov.switch_load_pcs.count(i.pc)) return;
+        if (prov.switch_load_pcs.count(i.pc) || prov.opaque_fpr_spill_pcs.count(i.pc) || prov.opaque_ra_spill_pcs.count(i.pc)) return;
         const std::uint32_t rs = i.rs(), rt = i.rt(), rd = i.rd(), sa = i.sa();
         auto wr32 = [&](std::uint32_t dst, const std::string& expr) {
             if (dst) impl << indent << "r" << dst << " = sext32(" << expr << ");\n";
@@ -2148,12 +2922,8 @@ void emit_function_body(const FunctionSpec& spec,
                 if (const auto* ps = find_param_spec(pacc.param_reg);
                     ps && (ps->kind == ParamKind::struct_mut || ps->kind == ParamKind::struct_const)) {
                     const StructFieldType ft = find_struct_field(*ps, pacc.offset);
-                    const std::string field_acc = ps->nullable
-                        ? std::format("arg_s{}->f_{:04x}", unsigned(pacc.param_reg), pacc.offset)
-                        : std::format("arg_s{}.f_{:04x}", unsigned(pacc.param_reg), pacc.offset);
-                    const std::string rval = ps->nullable
-                        ? std::format("(arg_s{} ? {} : {}{{}})", unsigned(pacc.param_reg), field_acc, struct_field_cpp_type(ft))
-                        : field_acc;
+                    const std::string field_acc = std::format("arg_s{}.f_{:04x}", unsigned(pacc.param_reg), pacc.offset);
+                    const std::string rval = field_acc + ".get()";
                     if (is_mem_load(i.op)) {
                         switch (i.op) {
                         case Lb:  wr64(rt, std::format("static_cast<std::uint64_t>(static_cast<std::int64_t>(static_cast<std::int8_t>({})))", rval)); break;
@@ -2170,15 +2940,14 @@ void emit_function_body(const FunctionSpec& spec,
                         default: break;
                         }
                     } else {
-                        std::string lhs_prefix = ps->nullable ? std::format("if (arg_s{}) ", unsigned(pacc.param_reg)) : "";
                         switch (i.op) {
-                        case Sb: impl << indent << lhs_prefix << field_acc << " = static_cast<std::uint8_t>(" << u32_expr(rt) << ");\n"; break;
-                        case Sh: impl << indent << lhs_prefix << field_acc << " = static_cast<std::uint16_t>(" << u32_expr(rt) << ");\n"; break;
-                        case Sw: impl << indent << lhs_prefix << field_acc << " = " << u32_expr(rt) << ";\n"; break;
-                        case Sd: impl << indent << lhs_prefix << field_acc << " = " << reg_var(rt) << ";\n"; break;
+                        case Sb: impl << indent << field_acc << ".set(static_cast<std::uint8_t>(" << u32_expr(rt) << "));\n"; break;
+                        case Sh: impl << indent << field_acc << ".set(static_cast<std::uint16_t>(" << u32_expr(rt) << "));\n"; break;
+                        case Sw: impl << indent << field_acc << ".set(" << u32_expr(rt) << ");\n"; break;
+                        case Sd: impl << indent << field_acc << ".set(" << reg_var(rt) << ");\n"; break;
                         case Swc1:
-                            impl << indent << lhs_prefix << field_acc << " = "
-                                 << (ft == StructFieldType::f32 ? std::format("std::bit_cast<float>(f{})", i.ft()) : std::format("f{}", i.ft())) << ";\n";
+                            impl << indent << field_acc << ".set("
+                                 << (ft == StructFieldType::f32 ? std::format("std::bit_cast<float>(f{})", i.ft()) : std::format("f{}", i.ft())) << ");\n";
                             break;
                         default: break;
                         }
@@ -2348,7 +3117,7 @@ void emit_function_body(const FunctionSpec& spec,
         case Mflo1: wr64(rd, "lo1"); break;
         case Mthi1: impl << indent << "hi1 = " << reg_var(rs) << ";\n"; break;
         case Mtlo1: impl << indent << "lo1 = " << reg_var(rs) << ";\n"; break;
-        case Plzcw: wr32(rd, std::format("plzcw32({})", u32_expr(rs))); break;
+        case Plzcw: wr64(rd, std::format("plzcw64({})", reg_var(rs))); break;
         case Mult: case Mult1: {
             const char* p = (i.op == Mult1) ? "1" : "";
             impl << indent << "{ const std::int64_t prod = static_cast<std::int64_t>(" << s32_expr(rs) << ") * " << s32_expr(rt) << ";\n"
@@ -2369,8 +3138,9 @@ void emit_function_body(const FunctionSpec& spec,
         }
         case Madd: case Madd1: {
             const char* p = (i.op == Madd1) ? "1" : "";
-            impl << indent << "{ const std::int64_t acc = (static_cast<std::int64_t>(static_cast<std::int32_t>(static_cast<std::uint32_t>(hi" << p << "))) << 32) | static_cast<std::uint32_t>(lo" << p << ");\n"
-                 << indent << "  const std::int64_t prod = acc + static_cast<std::int64_t>(" << s32_expr(rs) << ") * " << s32_expr(rt) << ";\n"
+            impl << indent << "{ const std::uint64_t acc = (static_cast<std::uint64_t>(static_cast<std::uint32_t>(hi" << p << ")) << 32) | static_cast<std::uint32_t>(lo" << p << ");\n"
+                 << indent << "  const std::int64_t product = static_cast<std::int64_t>(" << s32_expr(rs) << ") * " << s32_expr(rt) << ";\n"
+                 << indent << "  const std::uint64_t prod = acc + static_cast<std::uint64_t>(product);\n"
                  << indent << "  lo" << p << " = sext32(static_cast<std::uint32_t>(static_cast<std::uint64_t>(prod)));\n"
                  << indent << "  hi" << p << " = sext32(static_cast<std::uint32_t>(static_cast<std::uint64_t>(prod) >> 32));\n";
             if (rd) impl << indent << "  r" << rd << " = lo" << p << ";\n";
@@ -2483,13 +3253,6 @@ void emit_function_body(const FunctionSpec& spec,
             sep();
             args << "session, failure";
         }
-        struct StructCopyBack {
-            std::string carg_name;
-            std::uint8_t caller_reg{};
-            std::int32_t base_off{};
-            const ParamSpec* callee_p{};
-        };
-        std::vector<StructCopyBack> copy_backs;
         std::ostringstream pre_call;
         for (const auto& p : callee->params) {
             sep();
@@ -2503,24 +3266,16 @@ void emit_function_body(const FunctionSpec& spec,
                 const std::int32_t base_off = prov.param_call_offset.at((call_pc << 5) | p.reg_index);
                 const ParamSpec* caller_p = find_param_spec(src_reg);
                 const std::string cname = std::format("carg_{}", unsigned(p.reg_index));
-                pre_call << "      " << struct_type_name(callee->native_name, p.reg_index) << ' ' << cname << "{};\n";
+                pre_call << "      " << struct_type_name(callee->native_name, p.reg_index) << "_view " << cname << "{\n";
                 for (const auto& cf : p.struct_fields) {
                     const std::uint32_t coff = static_cast<std::uint32_t>(base_off) + cf.offset;
-                    const StructFieldType cft = find_struct_field(*caller_p, coff);
-                    const std::string src_f = caller_p->nullable
-                        ? std::format("(arg_s{} ? arg_s{}->f_{:04x} : {}{{}})", unsigned(src_reg), unsigned(src_reg), coff, struct_field_cpp_type(cft))
-                        : std::format("arg_s{}.f_{:04x}", unsigned(src_reg), coff);
-                    if (cft == cf.type) {
-                        pre_call << "      " << cname << "." << std::format("f_{:04x}", cf.offset) << " = " << src_f << ";\n";
-                    } else {
-                        pre_call << "      " << cname << "." << std::format("f_{:04x}", cf.offset)
-                                 << " = std::bit_cast<" << struct_field_cpp_type(cf.type) << ">(" << src_f << ");\n";
-                    }
+                    pre_call << "        NativeFieldRef<" << struct_field_cpp_type(cf.type) << ", "
+                             << (p.kind == ParamKind::struct_mut ? "true" : "false") << ">{arg_s"
+                             << unsigned(src_reg) << '.' << std::format("f_{:04x}", coff) << "},\n";
                 }
+                pre_call << "        " << (caller_p->nullable ? std::format("arg_s{}.present", unsigned(src_reg)) : "true")
+                         << "};\n";
                 args << cname;
-                if (p.kind == ParamKind::struct_mut) {
-                    copy_backs.push_back(StructCopyBack{cname, src_reg, base_off, &p});
-                }
                 break;
             }
             case ParamKind::mem_mut:
@@ -2539,37 +3294,19 @@ void emit_function_body(const FunctionSpec& spec,
             }
             }
         }
-        auto emit_copy_backs = [&](const char* ind) {
-            for (const auto& cb : copy_backs) {
-                const ParamSpec* caller_p = find_param_spec(cb.caller_reg);
-                if (caller_p->nullable) impl << ind << "if (arg_s" << unsigned(cb.caller_reg) << ") {\n";
-                for (const auto& cf : cb.callee_p->struct_fields) {
-                    const std::uint32_t coff = static_cast<std::uint32_t>(cb.base_off) + cf.offset;
-                    const StructFieldType cft = find_struct_field(*caller_p, coff);
-                    const std::string dst_f = caller_p->nullable
-                        ? std::format("arg_s{}->f_{:04x}", unsigned(cb.caller_reg), coff)
-                        : std::format("arg_s{}.f_{:04x}", unsigned(cb.caller_reg), coff);
-                    const std::string rhs = std::format("{}.f_{:04x}", cb.carg_name, cf.offset);
-                    if (cft == cf.type) {
-                        impl << ind << "  " << dst_f << " = " << rhs << ";\n";
-                    } else {
-                        impl << ind << "  " << dst_f << " = std::bit_cast<" << struct_field_cpp_type(cft) << ">(" << rhs << ");\n";
-                    }
-                }
-                if (caller_p->nullable) impl << ind << "}\n";
-            }
-        };
+        const bool callee_has_structs = std::any_of(callee->params.begin(), callee->params.end(), [](const ParamSpec& p) {
+            return p.kind == ParamKind::struct_mut || p.kind == ParamKind::struct_const;
+        });
+        const std::string callee_name = callee->native_name + (callee_has_structs ? "_native_view" : "");
         const bool need_scope = !pre_call.str().empty();
         if (need_scope) impl << "    {\n" << pre_call.str();
         const char* ind = need_scope ? "      " : "    ";
         if (callee->needs_session) {
             if (callee->ret == ReturnKind::none_void) {
-                impl << ind << "if (!" << callee->native_name << "(" << args.str() << ")) return " << fail_ret() << ";\n";
-                emit_copy_backs(ind);
+                impl << ind << "if (!" << callee_name << "(" << args.str() << ")) return " << fail_ret() << ";\n";
             } else {
-                impl << ind << "{ const auto cres = " << callee->native_name << "(" << args.str() << ");\n"
+                impl << ind << "{ const auto cres = " << callee_name << "(" << args.str() << ");\n"
                      << ind << "  if (!cres) return " << fail_ret() << ";\n";
-                emit_copy_backs(ind);
                 if (callee->ret == ReturnKind::gpr_u32) impl << ind << "  r2 = sext32(*cres);\n";
                 else if (callee->ret == ReturnKind::gpr_u64) impl << ind << "  r2 = *cres;\n";
                 else if (callee->ret == ReturnKind::fpr_f32) impl << ind << "  f0 = std::bit_cast<std::uint32_t>(*cres);\n";
@@ -2583,31 +3320,29 @@ void emit_function_body(const FunctionSpec& spec,
             }
         } else {
             if (callee->ret == ReturnKind::none_void) {
-                impl << ind << callee->native_name << "(" << args.str() << ");\n";
-                emit_copy_backs(ind);
+                impl << ind << callee_name << "(" << args.str() << ");\n";
             } else if (callee->ret == ReturnKind::gpr_u32) {
-                impl << ind << "r2 = sext32(" << callee->native_name << "(" << args.str() << "));\n";
-                emit_copy_backs(ind);
+                impl << ind << "r2 = sext32(" << callee_name << "(" << args.str() << "));\n";
             } else if (callee->ret == ReturnKind::gpr_u64) {
-                impl << ind << "r2 = " << callee->native_name << "(" << args.str() << ");\n";
-                emit_copy_backs(ind);
+                impl << ind << "r2 = " << callee_name << "(" << args.str() << ");\n";
             } else if (callee->ret == ReturnKind::fpr_f32) {
-                impl << ind << "f0 = std::bit_cast<std::uint32_t>(" << callee->native_name << "(" << args.str() << "));\n";
-                emit_copy_backs(ind);
+                impl << ind << "f0 = std::bit_cast<std::uint32_t>(" << callee_name << "(" << args.str() << "));\n";
             } else if (callee->ret == ReturnKind::mem_mut || callee->ret == ReturnKind::mem_const) {
                 const auto [cprov, src_reg] = prov.call_arg_prov.at((call_pc << 5) | 2u);
                 (void)cprov;
-                impl << ind << "{ const auto cres = " << callee->native_name << "(" << args.str() << ");\n"
+                impl << ind << "{ const auto cres = " << callee_name << "(" << args.str() << ");\n"
                      << ind << "  r2 = cres.empty() ? 0ull : (std::uint64_t(" << span_tag_of(src_reg)
                      << ") + static_cast<std::uint32_t>(cres.data - arg_m" << unsigned(src_reg) << ".data));\n"
                      << ind << "}\n";
-                emit_copy_backs(ind);
             }
         }
         if (need_scope) impl << "    }\n";
         if (tail_ret) emit_ret();
     };
 
+    // Blocks are kept in source-address order; a noncontiguous fragment may
+    // precede the declared entry. Native execution must still start at entry.
+    if (transfer_to_entry) impl << std::format("    goto L_{:08X};\n", meta.source_entry);
     for (std::size_t bi = 0; bi < cfg.blocks.size(); ++bi) {
         const auto& bb = cfg.blocks[bi];
         if (label_targets.count(bb.start_pc)) {
@@ -2658,6 +3393,39 @@ void emit_function_body(const FunctionSpec& spec,
     impl << "}\n\n";
 }
 
+void emit_aggregate_wrapper(const AnalyzedFunction& meta, std::ostringstream& impl) {
+    if (!has_struct_params(meta)) return;
+    impl << return_type_cpp(meta.ret, meta.needs_session) << ' ' << meta.native_name
+         << '(' << param_list_cpp(meta) << ") {\n    return " << meta.native_name << "_native_view(";
+    bool first = true;
+    auto sep = [&]() { if (!first) impl << ", "; first = false; };
+    if (meta.needs_session) { sep(); impl << "session, failure"; }
+    for (const auto& p : meta.params) {
+        sep();
+        const unsigned r = p.reg_index;
+        switch (p.kind) {
+        case ParamKind::gpr_u32: case ParamKind::gpr_u64: impl << "arg_r" << r; break;
+        case ParamKind::fpr_f32: impl << "arg_f" << r; break;
+        case ParamKind::mem_mut: case ParamKind::mem_const: impl << "arg_m" << r; break;
+        case ParamKind::struct_mut: case ParamKind::struct_const:
+            impl << struct_type_name(meta.native_name, p.reg_index) << "_view{";
+            for (const auto& f : p.struct_fields) {
+                impl << "NativeFieldRef<" << struct_field_cpp_type(f.type) << ", "
+                     << (p.kind == ParamKind::struct_mut ? "true" : "false") << ">{";
+                if (p.nullable) {
+                    impl << "arg_s" << r << " ? &arg_s" << r << "->" << std::format("f_{:04x}", f.offset) << " : nullptr";
+                } else {
+                    impl << "arg_s" << r << '.' << std::format("f_{:04x}", f.offset);
+                }
+                impl << "}, ";
+            }
+            impl << (p.nullable ? std::format("arg_s{} != nullptr", r) : "true") << '}';
+            break;
+        }
+    }
+    impl << ");\n}\n\n";
+}
+
 struct PreparedFn {
     const FunctionSpec* spec{};
     Cfg cfg;
@@ -2674,10 +3442,69 @@ std::optional<PreparedFn> prepare_function(const ElfImage& elf,
                  "empty native name or zero entry");
         return {};
     }
+    if (elf.is_overlay && spec.strict_stage_b && (!spec.source_context || !spec.source_context->valid())) {
+        set_fail(failure, ErrorKind::source_identity, spec.source_entry, spec.source_entry,
+                 "strict overlay requires authenticated resident source-image role context");
+        return {};
+    }
+    if (spec.strict_stage_b && spec.source_boundaries) {
+        const auto requirement = spec.source_boundaries->unbound_requirement(spec.source_entry);
+        if (!requirement.empty()) {
+            set_fail(failure, ErrorKind::unbound_memory_provenance, spec.source_entry, spec.source_entry,
+                     "unbound native service ABI prerequisite: " + std::string(requirement));
+            return {};
+        }
+    }
     auto cfg = build_cfg(elf, elf_bytes, spec, failure);
     if (!cfg) return {};
-    auto prov = analyze_cfg(*cfg, spec, failure);
+
+    if(elf.is_overlay && spec.source_gp==0) {
+        auto touches_gp=[](const Insn&i) {
+            const auto hi=i.word>>26;
+            if(hi==17u) {const auto fmt=i.rs();return (fmt==0u||fmt==2u||fmt==4u||fmt==6u)&&i.rt()==28u;}
+            if(is_mem_op(i.op)) return i.rs()==28u || (i.op!=Lwc1&&i.op!=Swc1&&i.rt()==28u);
+            if(i.op==Cache||i.op==Pref) return i.rs()==28u;
+            const auto f=flow(i.op);
+            if(f==Flow::Branch||f==Flow::BranchLikely)
+                return i.rs()==28u || ((i.op==Beq||i.op==Bne||i.op==Beql||i.op==Bnel)&&i.rt()==28u);
+            if(f==Flow::Jump||f==Flow::Call) return false;
+            if(f==Flow::JumpRegister||f==Flow::CallRegister) return i.rs()==28u || (f==Flow::CallRegister&&i.rd()==28u);
+            if(hi==0u||hi==28u) return i.rs()==28u||i.rt()==28u||i.rd()==28u;
+            return (i.op!=Lui&&i.rs()==28u)||i.rt()==28u;
+        };
+        auto check=[&](const Insn&i) {
+            if(!touches_gp(i))return true;
+            set_fail(failure,ErrorKind::unbound_gp_field,spec.source_entry,i.pc,
+                     "overlay GP identity unavailable; decoded GPR28 read/write requires original caller/header proof");
+            return false;
+        };
+        for(const auto&bb:cfg->blocks) {
+            if(bb.is_switch) {
+                set_fail(failure,ErrorKind::unbound_memory_provenance,spec.source_entry,bb.switch_load_pc,
+                         "overlay switch-table read-only role/alias identity is unbound");return {};
+            }
+            for(const auto&i:bb.body)if(!check(i))return {};
+            if(bb.term&&!check(*bb.term))return {};
+            if(bb.delay&&!check(*bb.delay))return {};
+            if(bb.is_switch&&bb.switch_reg==28u) {
+                set_fail(failure,ErrorKind::unbound_gp_field,spec.source_entry,bb.start_pc,"overlay GP identity unavailable; switch register is GPR28");return {};
+            }
+        }
+    }
+
+    auto prov = analyze_cfg(*cfg, elf, elf_bytes, spec, failure);
     if (!prov) return {};
+    if (!prove_return_context(*cfg, spec, prov->opaque_ra_spill_pcs, failure)) return {};
+
+    // This provenance lowers through an original-VA-indexed ELF byte window.
+    // Strict native memory requires a separately proved typed data binding.
+    // Ordinary literal operations and native typed tables do not use it.
+    if (spec.strict_stage_b && prov->uses_rodata) {
+        set_fail(failure, ErrorKind::unbound_memory_provenance,
+                 spec.source_entry, spec.source_entry,
+                 "strict_stage_b original-address readonly window requires native immutable-data contract");
+        return {};
+    }
 
     AnalyzedFunction meta;
     meta.native_name = spec.native_name;
@@ -2703,6 +3530,11 @@ std::optional<PreparedFn> prepare_function(const ElfImage& elf,
         meta.ret_mem_param_reg = spec.ret_mem_param_reg ? spec.ret_mem_param_reg : prov->ret_mem_param_reg;
         // Validate inferred needs do not exceed explicit signature
         const auto inferred_ret = infer_return(*prov);
+        if (meta.ret == ReturnKind::gpr_u32 && inferred_ret == ReturnKind::gpr_u64) {
+            set_fail(failure, ErrorKind::signature_mismatch, spec.source_entry, spec.source_entry,
+                     "explicit word return ABI lacks all-path sign-extended word proof");
+            return {};
+        }
         if (meta.ret == ReturnKind::none_void && inferred_ret != ReturnKind::none_void) {
             // Ok only if caller explicitly declares void
         }
@@ -2736,6 +3568,104 @@ std::optional<PreparedFn> prepare_function(const ElfImage& elf,
 }
 
 } // namespace
+
+bool SourceImageContextV2::contains(std::uint32_t value) const noexcept {
+    for (const auto& r : ranges_) if (source_role_contains(value, r.begin, r.size)) return true;
+    return false;
+}
+
+bool verify_native_typed_v2_source(std::span<const std::uint8_t> original_image,
+                                    std::string_view expected_sha256,
+                                    FailureV2& failure) noexcept {
+    failure = {};
+    try {
+        if (sha256_hex(original_image) != expected_sha256) {
+            set_fail(failure, ErrorKind::source_identity, 0, 0, "original source image SHA-256 mismatch");
+            return false;
+        }
+        if (!ElfImage::parse(original_image)) {
+            set_fail(failure, ErrorKind::source_identity, 0, 0, "invalid source image mapping");
+            return false;
+        }
+        return true;
+    } catch (const std::bad_alloc&) {
+        set_fail(failure, ErrorKind::allocation, 0, 0, "allocation failure authenticating source image");
+    } catch (...) {
+        set_fail(failure, ErrorKind::native_exception, 0, 0, "source image authentication exception");
+    }
+    return false;
+}
+
+std::optional<SourceImageContextV2> authenticate_native_typed_v2_source_context(
+    std::span<const std::uint8_t> resident_elf, std::string_view expected_sha256,
+    FailureV2& failure) noexcept {
+    failure = {};
+    try {
+        if (!verify_native_typed_v2_source(resident_elf, expected_sha256, failure)) return {};
+        const auto image = ElfImage::parse(resident_elf);
+        if (!image || image->is_overlay || image->segments.empty()) {
+            set_fail(failure, ErrorKind::source_identity, 0, 0, "resident context requires authenticated nonempty ELF PT_LOAD map");
+            return {};
+        }
+        SourceImageContextV2 context;
+        context.sha256_ = expected_sha256;
+        for (const auto& segment : image->segments)
+            context.ranges_.push_back({segment.vaddr, segment.memsz});
+        if (!context.valid()) {
+            set_fail(failure, ErrorKind::source_identity, 0, 0, "resident context has no nonempty authenticated source interval");
+            return {};
+        }
+        return context;
+    } catch (const std::bad_alloc&) {
+        set_fail(failure, ErrorKind::allocation, 0, 0, "allocation failure authenticating resident source context");
+    } catch (...) {
+        set_fail(failure, ErrorKind::native_exception, 0, 0, "resident source context authentication exception");
+    }
+    return {};
+}
+
+std::optional<SourceBoundaryContextV2> authenticate_native_typed_v2_source_boundaries(
+    std::span<const std::uint8_t> original_image, std::string_view expected_sha256,
+    std::span<const SourceBoundaryContractV2> contracts, FailureV2& failure) noexcept {
+    failure = {};
+    try {
+        if (!verify_native_typed_v2_source(original_image, expected_sha256, failure)) return {};
+        const auto image = ElfImage::parse(original_image);
+        SourceBoundaryContextV2 context;
+        std::unordered_set<std::uint32_t> entries;
+        for (const auto& contract : contracts) {
+            if (contract.image_sha256 != expected_sha256 || contract.module.empty() ||
+                contract.source_role.empty() || contract.required_native_abi.empty() ||
+                contract.original_body.empty() || contract.consumer_words.empty() || contract.table_words.empty() ||
+                contract.original_body.front().address != contract.source_entry ||
+                !entries.insert(contract.source_entry).second) {
+                set_fail(failure, ErrorKind::source_identity, contract.source_entry, contract.source_entry,
+                         "malformed, wrong-image or duplicate source boundary contract");
+                return {};
+            }
+            auto check = [&](std::span<const SourceWordV2> words) {
+                for (const auto& fact : words) {
+                    const auto word = image->word(original_image, fact.address);
+                    if (!word || *word != fact.word) {
+                        set_fail(failure, ErrorKind::source_identity, contract.source_entry, fact.address,
+                                 "source boundary original body/consumer/table word mismatch");
+                        return false;
+                    }
+                }
+                return true;
+            };
+            if (!check(contract.original_body) || !check(contract.consumer_words) || !check(contract.table_words)) return {};
+            context.requirements_.push_back({contract.source_entry,
+                std::string(contract.source_role) + "; required " + std::string(contract.required_native_abi)});
+        }
+        return context;
+    } catch (const std::bad_alloc&) {
+        set_fail(failure, ErrorKind::allocation, 0, 0, "allocation failure authenticating source boundary contracts");
+    } catch (...) {
+        set_fail(failure, ErrorKind::native_exception, 0, 0, "source boundary authentication exception");
+    }
+    return {};
+}
 
 std::optional<AnalyzedFunction> analyze_function_v2(
     std::span<const std::uint8_t> original_elf,
@@ -2784,7 +3714,7 @@ std::optional<SourcesV2> emit_native_typed_v2(
         std::vector<PreparedFn> prepared;
         prepared.reserve(manifest.functions.size());
 
-        bool any_fpu = false, any_mem = false, any_byte_frame = false, any_session = false, any_rodata = false;
+        bool any_fpu = false, any_mem = false, any_byte_frame = false, any_session = false, any_rodata = false, any_struct = false;
         for (const auto& fn : manifest.functions) {
             if (!seen_names.insert(fn.native_name).second || !seen_entries.insert(fn.source_entry).second) {
                 set_fail(failure, ErrorKind::malformed_contract, fn.source_entry, fn.source_entry,
@@ -2803,12 +3733,54 @@ std::optional<SourcesV2> emit_native_typed_v2(
             any_byte_frame = any_byte_frame || p->meta.uses_byte_frame;
             any_session = any_session || p->meta.needs_session;
             any_rodata = any_rodata || p->meta.uses_rodata;
+            any_struct = any_struct || has_struct_params(p->meta);
             prepared.push_back(std::move(*p));
             prepared.back().spec = &fn; // wait: keep manifest lifetime cleanly or fix below
         }
 
+        // A borrowed ABI may name only the matching generated typed callee.
+        // An external owning aggregate function cannot be relabelled as a view.
+        for (const auto& caller : prepared) {
+            const auto& spec = *caller.spec;
+            for (const auto target : caller.meta.referenced_callees) {
+                const CalleeSpec* contract = nullptr;
+                if (spec.shared_callees) {
+                    const auto it = spec.shared_callees->find(target);
+                    if (it != spec.shared_callees->end()) contract = &it->second;
+                }
+                if (!contract) {
+                    for (const auto& c : spec.callees) if (c.source_entry == target) { contract = &c; break; }
+                }
+                if (!contract || !contract->native_field_views) continue;
+                const bool borrowed = std::any_of(contract->params.begin(), contract->params.end(), [](const ParamSpec& p) {
+                    return p.kind == ParamKind::struct_mut || p.kind == ParamKind::struct_const;
+                });
+                if (!borrowed) continue;
+                const auto found = std::find_if(prepared.begin(), prepared.end(), [&](const PreparedFn& p) {
+                    return p.meta.source_entry == target;
+                });
+                if (found == prepared.end()) {
+                    set_fail(failure, ErrorKind::signature_mismatch, caller.meta.source_entry, target,
+                             "native field view ABI requires an emitted typed callee");
+                    return {};
+                }
+                const auto& actual = found->meta;
+                bool same = actual.native_name == contract->native_name && actual.ret == contract->ret &&
+                    actual.needs_session == contract->needs_session && actual.params.size() == contract->params.size();
+                for (std::size_t pi = 0; same && pi < actual.params.size(); ++pi) {
+                    const auto& a = actual.params[pi]; const auto& c = contract->params[pi];
+                    same = a.reg_index == c.reg_index && a.kind == c.kind && a.nullable == c.nullable && a.struct_fields == c.struct_fields;
+                }
+                if (!same) {
+                    set_fail(failure, ErrorKind::signature_mismatch, caller.meta.source_entry, target,
+                             "native field view ABI disagrees with generated callee");
+                    return {};
+                }
+            }
+        }
+
         std::ostringstream hdr, impl;
-        emit_preamble(hdr, any_fpu, any_mem, any_session);
+        emit_preamble(hdr, any_fpu, any_mem, any_session, any_struct);
         impl << "#include \"native_typed_retail_v2.hpp\"\n";
         if (any_byte_frame || any_rodata) impl << "#include <array>\n";
         if (any_mem || any_byte_frame) impl << "#include <cstring>\n";
@@ -2829,7 +3801,20 @@ std::optional<SourcesV2> emit_native_typed_v2(
             emit_struct_defs(p.meta, hdr);
             hdr << return_type_cpp(p.meta.ret, p.meta.needs_session) << ' ' << p.meta.native_name
                 << '(' << param_list_cpp(p.meta) << ");\n";
-            emit_function_body(fn_eff, p.meta, p.cfg, p.prov, *elf, original_elf, impl);
+            if (has_struct_params(p.meta)) {
+                hdr << return_type_cpp(p.meta.ret, p.meta.needs_session) << ' ' << p.meta.native_name
+                    << "_native_view(" << param_list_cpp(p.meta, true) << ");\n";
+            }
+            try {
+                emit_function_body(fn_eff, p.meta, p.cfg, p.prov, *elf, original_elf, impl);
+            } catch (const std::bad_alloc&) {
+                throw;
+            } catch (const std::exception& error) {
+                set_fail(failure, ErrorKind::native_exception, p.meta.source_entry, p.meta.source_entry,
+                         "native function body emission: " + std::string(error.what()));
+                return {};
+            }
+            emit_aggregate_wrapper(p.meta, impl);
             out.analyzed.push_back(p.meta);
         }
 

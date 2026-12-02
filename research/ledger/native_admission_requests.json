@@ -1,0 +1,28 @@
+{
+  "schema": "mkar.native-admission-ledger-request/v1",
+  "sources": {
+    "admission_gate.py": "d7758b68966c4998aeaaef7e0ce04b332d7c62b3f89d670d930d775960c28e48",
+    "mechanical_evidence.py": "ca5ba136c562d84af8797f8d0fd39eeceb4a72503ddbe7eed7c281511028f1f3",
+    "frame_leaf_admission.py": "d760de1a3b13d9cdfaf7ec136eb4fb18d0b4b91fc736f6a5bdf87475db83b150",
+    "frame_leaf_gate.py": "4d2c9945e3b15dc90e01c104a3eff76e7126d04f42b3d3c05eef61fb02dd2369",
+    "authenticated_reference.py": "f146ff04e1a3fb415fac2ddfb065374362a452b8560c47c0d0ca4f1579ed2efb"
+  },
+  "build": "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+  "compiler": {
+    "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe"
+  },
+  "trace_selector": {
+    "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\frame_canonical04\\FRAME_ADMISSION_RECEIPT.json",
+    "sha256": "2bb40391b9776506167e11a9009608a73c4f7e66560fe7dda62e4bf6450eb8b4"
+  },
+  "normal_build_receipt": {
+    "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\BUILD13.json",
+    "sha256": "5240e622643a72e720aca01c74ea276fd75a891c0f2ea431a4311cd51d18edc7"
+  },
+  "authenticated_capsule": {
+    "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\fresh_capture\\run02\\CAPSULE.json",
+    "sha256": "003a104504fef628f61c42c6f7cc6abeed1cdd96d68151564cbd7b1deae51348"
+  },
+  "work_root": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs"
+}

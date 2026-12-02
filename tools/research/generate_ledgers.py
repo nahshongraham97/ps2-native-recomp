@@ -15,6 +15,7 @@ import argparse
 import collections
 import csv
 import html
+import hashlib
 import json
 from pathlib import Path, PureWindowsPath
 import re
@@ -778,6 +779,126 @@ if PARENT_TOOLS not in sys.path:
     sys.path.append(PARENT_TOOLS)
 
 
+
+# New native membership is computed by known executable per-function verifiers.
+# The existing retained legacy rows keep their original admission rules.
+AUTOMATED_NATIVE_KEYS = {("SLUS_214.10", "001a7510")}
+_NATIVE_ADMISSION_STATE = None
+_CLASSIFICATION_OVERRIDE = None
+
+def verified_native_admission_state():
+    global _NATIVE_ADMISSION_STATE
+    if _NATIVE_ADMISSION_STATE is not None:
+        return _NATIVE_ADMISSION_STATE
+    import os, tempfile
+    config_path = Path(os.environ.get("MKAR_NATIVE_ADMISSION_CONFIG", str(REPO / "research/ledger/native_admission_requests.json")))
+    if not config_path.is_file():
+        if "MKAR_NATIVE_ADMISSION_CONFIG" in os.environ:
+            raise AssertionError("Explicit native admission config is missing")
+        _NATIVE_ADMISSION_STATE = {"members": {}, "integrated_receipts": {}, "config_ref": None}
+        return _NATIVE_ADMISSION_STATE
+    raw = config_path.read_bytes(); config = json.loads(raw)
+    assert config.get("schema") == "mkar.native-admission-ledger-request/v1", "Unknown native admission request schema"
+    assert set(config) == {"schema", "sources", "build", "compiler", "trace_selector", "normal_build_receipt", "authenticated_capsule", "work_root"}, "Native admission request has unsupported fields"
+    fork = REPO / "external/forks/ps2-native-recomp" if (REPO / "external/forks/ps2-native-recomp").is_dir() else REPO
+    known = {"admission_gate.py", "mechanical_evidence.py", "frame_leaf_admission.py", "frame_leaf_gate.py", "authenticated_reference.py"}
+    assert set(config["sources"]) == known, "Native admission verifier closure incomplete"
+    def check(path, digest):
+        path = Path(path).resolve()
+        assert path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Native admission input/source changed: {path}"
+        return path
+    for name, digest in config["sources"].items():
+        check(fork / "tools/research/native_conversion" / name, digest)
+    def ref(name):
+        value = config[name]
+        assert isinstance(value, dict) and set(value) == {"path", "sha256"}, f"Malformed native admission reference: {name}"
+        return check(value["path"], value["sha256"])
+    build = Path(config["build"]).resolve(); work = Path(config["work_root"]).resolve()
+    assert work.drive.lower() == "d:", "Native admission output must stay on D:"
+    work.mkdir(parents=True, exist_ok=True)
+    output = Path(tempfile.mkdtemp(prefix="ledger-native-", dir=work)) / "verified"
+    from native_conversion import frame_leaf_gate as provider
+    # Parent and fork tool packages must not silently differ. Authenticate the
+    # implementation Python actually imported, as well as the canonical fork.
+    consumed = {"frame_leaf_gate.py": Path(provider.__file__), "admission_gate.py": Path(provider.gate.__file__),
+                "mechanical_evidence.py": Path(provider.mech.__file__), "frame_leaf_admission.py": Path(provider.__file__).with_name("frame_leaf_admission.py")}
+    for name, path in consumed.items(): check(path, config["sources"][name])
+    members = provider.verify_for_ledger(fork, build, ref("trace_selector"), ref("normal_build_receipt"), ref("compiler"), output,
+                                authenticated_capsule=ref("authenticated_capsule"))
+    assert set(members) <= AUTOMATED_NATIVE_KEYS, "Unknown native admission provider membership"
+    config_ref = str(config_path.resolve()) + ";sha256=" + hashlib.sha256(raw).hexdigest()
+    integrated = {}
+    for key, row in members.items():
+        assert row["status"] == "ported" and row["verification_class"] in ("source-derived", "oracle-differential"), "Native verifier returned invalid credit class"
+        assert row["native_verification_level"] == "differential" and row["dependencies"] == [], "Unproved native function dependency or level"
+        assert row["source_body_sha256"] == "624ddc6f40f31d001aa72a3b386aa2ce2754f08918b32646261f254348ac5906", "Native whole-body identity changed"
+        # The stable executable config references the sealed inputs. Fresh run
+        # receipts remain in the D verification directory for inspection.
+        integrated[key] = (row["native_verification_level"], config_ref + "#" + key[0] + ":" + key[1])
+    _NATIVE_ADMISSION_STATE = {"members": members, "integrated_receipts": integrated, "config_ref": config_ref, "output": str(output)}
+    return _NATIVE_ADMISSION_STATE
+
+def apply_verified_native_admissions(rows, measured):
+    state = verified_native_admission_state(); members = state["members"]
+    for row in rows:
+        key = row["module"], row["address"]
+        row["native_verification_ref"] = ""
+        if key not in AUTOMATED_NATIVE_KEYS:
+            continue
+        # Machine-admitted members never become grandfathered legacy rows.
+        if key not in members:
+            if row["status"] == "ported":
+                row.update(status="open", verification_level="none", evidence_path=row["ownership_evidence_ref"], notes="Current executable native admission is required")
+            continue
+        owner = measured[key[0] + ":" + key[1]]
+        assert owner["catalogue_kind"] == "callable" and owner["ownership_status"].startswith("verified-"), "Native credit without original-witness ownership"
+        admission = members[key]
+        row.update(status="ported", evidence_path=admission["evidence_path"], verification_level=admission["native_verification_level"],
+                   native_verification_ref=state["integrated_receipts"][key][1], donor="none",
+                   notes="Actual production native owner ABI and complete function effects verified by executable admission provider")
+
+def legacy_native_membership():
+    fork = REPO / "external/forks/ps2-native-recomp" if (REPO / "external/forks/ps2-native-recomp").is_dir() else REPO
+    # Preserve the exact published legacy membership, never a count and never
+    # whichever statuses happen to be in an editable working-tree CSV.
+    import io
+    commit = "8b49006a97a816c06b02ca82e84d44a79005d6d1"
+    raw = subprocess.check_output(["git", "show", commit + ":research/ledger/functions.csv"], cwd=fork)
+    assert hashlib.sha256(raw).hexdigest() == "65d9304d70bbaa767e74e2f3e024714e69a8a7b6f600bdbf200ca45c469bf116", "Published legacy native membership blob changed"
+    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+    return {status: {(r["module"], r["address"]) for r in rows if r["status"] == status} for status in ("ported", "host-replaced")}
+
+def expected_ported_membership():
+    return legacy_native_membership()["ported"] | set(verified_native_admission_state()["members"])
+
+def validate_native_membership(rows):
+    assert {(r["module"], r["address"]) for r in rows if r["status"] == "ported"} == expected_ported_membership(), "PS2 ported membership differs from published legacy and freshly verified native admissions"
+    assert {(r["module"], r["address"]) for r in rows if r["status"] == "host-replaced"} == legacy_native_membership()["host-replaced"], "PS2 host replacement membership differs from published retained service set"
+
+def recompute_function_classification(rows):
+    # Preserve the published role rule: identified SDK rows retain that role;
+    # credited platform files are boundaries; remaining implementation logic
+    # is retail logic. Bounded original ownership remains a separate column.
+    previous = load_classification_inventory(); result = dict(previous)
+    platform = set(previous["platform_boundary_source_files"])
+    modules = json.loads((REPO / "research/ledger/native_module_classification.json").read_text(encoding="utf-8"))
+    platform.update(Path(source).name for module in modules["modules"] if module["classification"] == "platform-boundary" for source in module["sources"])
+    catalog = collections.Counter(); in_scope = collections.Counter(); credited = collections.Counter(); matrix = collections.Counter()
+    implemented = {"ported", "host-replaced", "implemented-via-donor"}
+    for row in rows:
+        source_file = Path(row["evidence_path"].split(":", 1)[0]).name
+        role = "sdk-or-library" if row["status"] == "sdk-or-library" else "platform-boundary" if row["status"] in implemented and source_file in platform else "retail-logic"
+        catalog[role] += 1; matrix[role + ":" + row["status"]] += 1
+        if row["status"] != "out-of-scope-stubbed": in_scope[role] += 1
+        if row["status"] in implemented: credited[role] += 1
+    for counter in (catalog, in_scope, credited):
+        for role in ("platform-boundary", "retail-logic", "sdk-or-library"): counter.setdefault(role, 0)
+    result.update(total_catalog=len(rows), in_scope_total=sum(in_scope.values()), credited_total=sum(credited.values()),
+                  platform_boundary_source_files=sorted(platform),
+                  catalog_3way_partition=dict(catalog), in_scope_3way_partition=dict(in_scope), credited_breakdown=dict(credited), role_by_status_matrix=dict(sorted(matrix.items())))
+    return result
+
+
 def measure_bounded_rows(rows):
     fork = REPO / "external/forks/ps2-native-recomp"
     from measure_renderer_scope import measure_scope
@@ -803,6 +924,7 @@ def apply_bounded_ownership(rows):
                        ownership_evidence_ref="research/decisions/DECISION_ONLINE_OUT_OF_SCOPE.json")
         else:
             row.update(census[key])
+    apply_verified_native_admissions(rows, census)
     return census
 
 
@@ -962,6 +1084,8 @@ def generate_progress_svg(ps2_ledger, xbox_ledger, output_path: Path, ps2_map=No
 
 
 def load_classification_inventory():
+    if _CLASSIFICATION_OVERRIDE is not None:
+        return _CLASSIFICATION_OVERRIDE
     p = REPO / "research" / "ledger" / "function_classification_inventory.json"
     if not p.exists():
         raise AssertionError(f"Missing function classification inventory: {p}")
@@ -1416,7 +1540,7 @@ def validate_ledgers(ps2_ledger, xbox_ledger, ps2_map, *, measured_ownership=Non
     from bounded_ownership import validate_ledger_rows
     if measured_ownership is None:
         measured_ownership = measure_bounded_rows(ps2_ledger)
-    validate_ledger_rows(ps2_ledger, measured_ownership)
+    validate_ledger_rows(ps2_ledger, measured_ownership, integrated_receipts=verified_native_admission_state()["integrated_receipts"])
 
     if (REPO / "external" / "forks" / "ps2-native-recomp").exists():
         fork_root = REPO / "external" / "forks" / "ps2-native-recomp"
@@ -1546,7 +1670,7 @@ def validate_ledgers(ps2_ledger, xbox_ledger, ps2_map, *, measured_ownership=Non
     # 4. Uniqueness, address verification, and file existence check for PS2 ported rows
     pair_pattern = re.compile(r'^(.*?):(\d+)\s*\[(.*?)\]\s*\((.*?):(\d+)\s*"([^"]+)"\)$')
     ps2_ported = [r for r in ps2_ledger if r["status"] == "ported"]
-    assert len(ps2_ported) == 226, f"PS2 ported count mismatch: {len(ps2_ported)} != 226 after withdrawing the false raster alias"
+    validate_native_membership(ps2_ledger)
 
     all_ported_addrs = {r["address"].lower(): r["address"] for r in ps2_ported}
 
@@ -1750,6 +1874,7 @@ def validate_ledgers(ps2_ledger, xbox_ledger, ps2_map, *, measured_ownership=Non
 
 
 def main():
+    global _CLASSIFICATION_OVERRIDE
     print("Loading pointer scan evidence...")
     scan_json = REPO / "research" / "runs" / "pointer-and-imm-scan-20261123" / "POINTER_SCAN_EVIDENCE.json"
     with scan_json.open(encoding="utf-8") as f:
@@ -1770,8 +1895,13 @@ def main():
     measured_ownership = apply_bounded_ownership(ps2_ledger)
     ps2_map = merge_capability_map(ps2_map, capability_map_rows(donor_comparison()))
 
+    _CLASSIFICATION_OVERRIDE = recompute_function_classification(ps2_ledger)
+
     # Automated validation of board tiers, row counts, method uniqueness, signatures, and addresses
     validate_ledgers(ps2_ledger, xbox_ledger, ps2_map, measured_ownership=measured_ownership)
+
+    # Write only after every source/admission/classifier acceptance check passed.
+    (REPO / "research/ledger/function_classification_inventory.json").write_text(json.dumps(_CLASSIFICATION_OVERRIDE, indent=2) + "\n", encoding="utf-8")
 
     # Write research/ledger/xbox_functions.csv
     xbox_out = REPO / "research" / "ledger" / "xbox_functions.csv"
@@ -1794,7 +1924,7 @@ def main():
     # ledger evidence cannot invalidate identical compiled native units.
     import io
     output = io.StringIO(newline="")
-    w = csv.DictWriter(output, fieldnames=["module", "address", "symbol", "status", "verification_level", "evidence_path", "donor", "embedded_in", "notes", "legacy_verification_level", "transform_prototype_level"] + OWNERSHIP_FIELDS, lineterminator="\n")
+    w = csv.DictWriter(output, fieldnames=["module", "address", "symbol", "status", "verification_level", "evidence_path", "donor", "embedded_in", "notes", "legacy_verification_level", "transform_prototype_level", "native_verification_ref"] + OWNERSHIP_FIELDS, lineterminator="\n")
     w.writeheader()
     w.writerows(ps2_ledger)
     ps2_bytes = output.getvalue().encode("utf-8")

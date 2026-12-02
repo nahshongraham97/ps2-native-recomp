@@ -94,6 +94,9 @@ short = ctypes.create_unicode_buffer(32768)
 assert ctypes.windll.kernel32.GetShortPathNameW(str(build), short, len(short))
 
 KNOWN_CLIENTS = {
+    "test_native_retail_renderer_frame_leaf": {
+        "args": lambda root, out: ["."],
+    },
     "test_native_retail_renderer_allocator": {
         "args": lambda root, out: ["."],
     },

@@ -124,6 +124,7 @@ public:
  std::optional<std::vector<NativeRetailRendererFrameHandle>> dirty_roots(RetailRendererFrameFailure&)const noexcept;
  std::optional<std::vector<NativeRetailRendererFrameObjectHandle>> objects(
      const NativeRetailRendererFrameHandle&,RetailRendererFrameFailure&)noexcept;
+ std::optional<NativeRetailRendererFrameHandle> mark_dirty_with_identity(const NativeRetailRendererFrameHandle&,RetailRendererFrameFailure&)noexcept;
  bool mark_dirty(const NativeRetailRendererFrameHandle&,RetailRendererFrameFailure&)noexcept;
  bool set_modelling(const NativeRetailRendererFrameHandle&,const RetailRendererMatrixValue&,RetailRendererFrameFailure&)noexcept;
  bool synchronize_dirty(RetailRendererFrameFailure&)noexcept;

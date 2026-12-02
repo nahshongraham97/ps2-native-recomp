@@ -1,0 +1,623 @@
+{
+  "scope": "constructed width controls only",
+  "native_credit_added": 0,
+  "cases": [
+    {
+      "at": 4096,
+      "name": "or_return",
+      "words": [
+        8720421,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 4352,
+      "name": "and_return",
+      "words": [
+        8720420,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 4608,
+      "name": "xor_return",
+      "words": [
+        8720422,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 4864,
+      "name": "nor_return",
+      "words": [
+        8720423,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 5120,
+      "name": "or_move_return",
+      "words": [
+        8392741,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 5376,
+      "name": "movz_return",
+      "words": [
+        604110855,
+        8720394,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 5632,
+      "name": "movn_return",
+      "words": [
+        604110855,
+        8720395,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 5888,
+      "name": "hi_return",
+      "words": [
+        8388625,
+        4112,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 6144,
+      "name": "lo_return",
+      "words": [
+        8388627,
+        4114,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 6400,
+      "name": "addu_word",
+      "words": [
+        8720417,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 6656,
+      "name": "subu_word",
+      "words": [
+        8720419,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 6912,
+      "name": "sll_word",
+      "words": [
+        266240,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 7168,
+      "name": "srl_word",
+      "words": [
+        266306,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 7424,
+      "name": "sra_word",
+      "words": [
+        266307,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 7680,
+      "name": "addiu_word",
+      "words": [
+        612499457,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 7936,
+      "name": "andi_word",
+      "words": [
+        813891583,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 8192,
+      "name": "ori_return",
+      "words": [
+        880934913,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 8448,
+      "name": "xori_return",
+      "words": [
+        948043777,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 8704,
+      "name": "lui_word",
+      "words": [
+        1006796800,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 8960,
+      "name": "slt_word",
+      "words": [
+        8720426,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 9216,
+      "name": "daddiu_return",
+      "words": [
+        1686241281,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 9472,
+      "name": "wide_then_word",
+      "words": [
+        1686241281,
+        4198433,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 9728,
+      "name": "word_then_wide",
+      "words": [
+        8392737,
+        8392741,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 9984,
+      "name": "multiply_word",
+      "words": [
+        8716312,
+        4114,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 10240,
+      "name": "spill64_return",
+      "words": [
+        666763248,
+        4288937984,
+        3751936000,
+        65011720,
+        666697744
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 10496,
+      "name": "spill32_word",
+      "words": [
+        666763248,
+        2946760704,
+        2409758720,
+        65011720,
+        666697744
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 10752,
+      "name": "spill32_unsigned",
+      "words": [
+        666763248,
+        2946760704,
+        2678194176,
+        65011720,
+        666697744
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 11008,
+      "name": "word_spill64_word",
+      "words": [
+        666763248,
+        8405025,
+        4289200128,
+        3751936000,
+        65011720,
+        666697744
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 11264,
+      "name": "lwu_field",
+      "words": [
+        2625765376,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "field"
+    },
+    {
+      "at": 11520,
+      "name": "lw_field",
+      "words": [
+        2357329920,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "field"
+    },
+    {
+      "at": 11776,
+      "name": "ld_field",
+      "words": [
+        3699507200,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "field"
+    },
+    {
+      "at": 12032,
+      "name": "gp_lw_word",
+      "words": [
+        2407661568,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "gp"
+    },
+    {
+      "at": 12288,
+      "name": "branch_zero",
+      "words": [
+        276824068,
+        0,
+        604110849,
+        65011720,
+        0,
+        604110850,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 12544,
+      "name": "branch_sign",
+      "words": [
+        75497476,
+        0,
+        604110849,
+        65011720,
+        0,
+        604110850,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 12800,
+      "name": "join_mixed",
+      "words": [
+        278921220,
+        0,
+        604110855,
+        65011720,
+        0,
+        8392741,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 13056,
+      "name": "join_word",
+      "words": [
+        278921220,
+        0,
+        604110855,
+        65011720,
+        0,
+        8392737,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 13312,
+      "name": "meet_mixed",
+      "words": [
+        604110855,
+        278921218,
+        0,
+        8392741,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 13568,
+      "name": "meet_word",
+      "words": [
+        604110855,
+        278921218,
+        0,
+        8392737,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 13824,
+      "name": "explicit_word_copy",
+      "words": [
+        8392741,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "explicit"
+    },
+    {
+      "at": 14080,
+      "name": "explicit_bad_return",
+      "words": [
+        8392741,
+        65011720,
+        0
+      ],
+      "width": "refuse",
+      "special": "bad_return"
+    },
+    {
+      "at": 14336,
+      "name": "wide_callee",
+      "words": [
+        8392741,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 14592,
+      "name": "word_callee",
+      "words": [
+        8392737,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 14848,
+      "name": "tail_wide",
+      "words": [
+        134221312,
+        0
+      ],
+      "width": "u64",
+      "special": "tail_wide"
+    },
+    {
+      "at": 15104,
+      "name": "tail_word",
+      "words": [
+        134221376,
+        0
+      ],
+      "width": "u32",
+      "special": "tail_word"
+    },
+    {
+      "at": 15360,
+      "name": "addiu_branch",
+      "words": [
+        612564993,
+        274726916,
+        0,
+        604110849,
+        65011720,
+        0,
+        604110850,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 15616,
+      "name": "sll_sign_branch",
+      "words": [
+        268288,
+        73400324,
+        0,
+        604110849,
+        65011720,
+        0,
+        604110850,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "plain"
+    },
+    {
+      "at": 15872,
+      "name": "word_bits_to_wide",
+      "words": [
+        8394785,
+        6623269,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 16128,
+      "name": "plzcw_value",
+      "words": [
+        1887440900,
+        65011720,
+        0
+      ],
+      "width": "u64",
+      "special": "plain"
+    },
+    {
+      "at": 16384,
+      "name": "lw_daddu_word",
+      "words": [
+        2357395456,
+        6295597,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "field"
+    },
+    {
+      "at": 16640,
+      "name": "lw_dadd_word",
+      "words": [
+        2357395456,
+        200748,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "field"
+    },
+    {
+      "at": 16896,
+      "name": "gp_lw_daddu_word",
+      "words": [
+        2407727104,
+        6295597,
+        65011720,
+        0
+      ],
+      "width": "u32",
+      "special": "gp"
+    }
+  ]
+}

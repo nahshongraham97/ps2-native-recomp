@@ -12,6 +12,7 @@
 #include <limits>
 #include <optional>
 #include <span>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -30,7 +31,7 @@ struct E2SpanArg { std::uint8_t* data{}; std::uint32_t size{}; };
 #else
 using E2SpanArg = mka::retail::generated_v2::MemSpan;
 #endif
-using InvokeFn = E2Result(*)(std::uint32_t*, float*, E2SpanArg*);
+using InvokeFn = E2Result(*)(std::uint64_t*, float*, E2SpanArg*);
 
 struct E2Entry {
     std::uint32_t entry;
@@ -40,6 +41,7 @@ struct E2Entry {
     int ret_kind;
     InvokeFn invoke;
     std::array<std::uint32_t, 8> span_bytes{};
+    std::uint32_t gpr_u64_mask{}; // Emitted from actual ParamKind facts, never guessed by seeds.
 };
 
 #include "e2_dispatch.inc"
@@ -188,9 +190,13 @@ struct RefVm {
         case Mthi1: hi1 = r[rs]; break;
         case Mtlo1: lo1 = r[rs]; break;
         case Plzcw: {
-            const std::uint32_t x = u32(rs);
-            const std::uint32_t c = static_cast<std::uint32_t>(std::countl_zero(static_cast<std::int32_t>(x) < 0 ? ~x : x)) - 1u;
-            wr32(rd, c);
+            // Original runtime mmi.hpp writes both low 32-bit lane counts.
+            const auto count = [](std::uint32_t x) {
+                return std::uint32_t(std::countl_zero(std::bit_cast<std::int32_t>(x) < 0 ? ~x : x)) - 1u;
+            };
+            const auto low = count(std::uint32_t(r[rs]));
+            const auto high = count(std::uint32_t(r[rs] >> 32));
+            wr64(rd, std::uint64_t(low) | (std::uint64_t(high) << 32));
             break;
         }
         case Mult: case Mult1: {
@@ -426,7 +432,11 @@ struct RefVm {
 // Both ordinary comparisons and planted failures use this same oracle gate.
 bool matches_reference(const E2Entry& entry,const RefVm& vm,const E2Result& result,
                        const std::array<std::vector<std::uint8_t>,8>& buffers) {
-    if(entry.ret_kind==1 && result.ret_u64!=static_cast<std::uint32_t>(vm.r[2]))return false;
+    if(entry.ret_kind==1) {
+        const auto word = std::uint32_t(result.ret_u64);
+        const auto canonical = std::uint64_t(std::int64_t(std::bit_cast<std::int32_t>(word)));
+        if (result.ret_u64 != word || vm.r[2] != canonical) return false;
+    }
     if(entry.ret_kind==2 && result.ret_u64!=vm.r[2])return false;
     if(entry.ret_kind==3 && result.ret_f32!=vm.f[0])return false;
     if(entry.ret_kind==4 || entry.ret_kind==5) {
@@ -455,6 +465,21 @@ int main(int argc, char** argv) {
         0u, 1u, 0xFFFFFFFFu, 0x7FFFFFFFu, 0x80000000u, 0x12345678u
     };
 
+    const bool wide_heldout = argc > 2 && std::string_view(argv[2]) == "--heldout64";
+    const std::array<std::uint64_t, 12> wide_baseline = {
+        0ull, 1ull, 0x00000000ffffffffull, 0x0000000100000000ull,
+        0x0000000100000001ull, 0x7fffffffffffffffull, 0x8000000000000000ull,
+        0xffffffffffffffffull, 0xffffffff00000000ull, 0x123456789abcdef0ull,
+        0x000000007fffffffull, 0x0000000080000000ull
+    };
+    const std::array<std::uint64_t, 8> wide_heldout_seeds = {
+        0x0000000200000000ull, 0x0000000200000001ull, 0x55555555aaaaaaaaull,
+        0xaaaaaaaa55555555ull, 0x7fffffff00000001ull, 0x80000000ffffffffull,
+        0xffffffff00000001ull, 0xdeadbeef01234567ull
+    };
+    const auto wide_seeds = wide_heldout ? std::span<const std::uint64_t>(wide_heldout_seeds)
+                                       : std::span<const std::uint64_t>(wide_baseline);
+    std::size_t wide_cases_executed = 0;
     std::size_t tested = 0, skipped_timeout = 0, passed = 0, mismatches = 0;
     bool defect_ret_caught=false,defect_buf_caught=false;
 
@@ -468,7 +493,8 @@ int main(int argc, char** argv) {
         bool fn_ok = true;
         bool fn_timeout = false;
 
-        for (std::size_t tc = 0; tc < seeds.size(); ++tc) {
+        const std::size_t case_count = e.gpr_u64_mask ? std::max(seeds.size(), wide_seeds.size()) : seeds.size();
+        for (std::size_t tc = 0; tc < case_count; ++tc) {
             std::uint32_t rng = 0x9E3779B9u ^ (e.entry * 2654435761u) ^ static_cast<std::uint32_t>(tc * 1013904223u);
             auto next_rng = [&]() {
                 rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5;
@@ -480,7 +506,7 @@ int main(int argc, char** argv) {
             vm.segs = segs;
             vm.stack.assign(kStackSize, 0u);
 
-            std::uint32_t gpr[16]{};
+            std::uint64_t gpr[16]{};
             float fpr[32]{};
             std::array<std::vector<std::uint8_t>, 8> cpp_bufs;
             E2SpanArg cpp_spans[8]{};
@@ -504,9 +530,17 @@ int main(int argc, char** argv) {
                     cpp_spans[k] = E2SpanArg{cpp_bufs[k].data(), static_cast<std::uint32_t>(cpp_bufs[k].size())};
                     vm.r[reg] = 0x10000000u * (k + 1u);
                 } else {
-                    const std::uint32_t val = (tc == 0) ? 0u : (has_mem ? (seeds[tc] + (next_rng() % 32u)) : ((k == 0) ? seeds[tc] : next_rng()));
-                    gpr[reg] = val;
-                    vm.wr32(reg, val);
+                    if (e.gpr_u64_mask & (1u << k)) {
+                        const std::uint64_t val = wide_seeds[(tc + unsigned(k)) % wide_seeds.size()];
+                        gpr[reg] = val; vm.wr64(reg, val);
+                        ++wide_cases_executed;
+                    } else {
+                        const std::uint32_t seed = seeds[tc % seeds.size()];
+                        const std::uint32_t val = (tc == 0) ? 0u : (has_mem ? (seed + (next_rng() % 32u)) : ((k == 0) ? seed : next_rng()));
+                        // Explicit u32 source ABI is canonical signextension.
+                        gpr[reg] = std::uint64_t(std::int64_t(std::bit_cast<std::int32_t>(val)));
+                        vm.wr32(reg, val);
+                    }
                 }
             }
             for (int fr = 12; fr <= 19; ++fr) {
@@ -563,6 +597,7 @@ int main(int argc, char** argv) {
         else ++mismatches;
     }
 
+    std::printf("E2 Width Corpus: u64_argument_vectors=%zu heldout=%d\n", wide_cases_executed, wide_heldout ? 1 : 0);
     // Plants above corrupt actual matched results and enter the normal oracle gate.
     std::printf("E2 Differential Summary: total=%zu passed=%zu mismatches=%zu timeouts=%zu planted_defects=%s\n",
                 tested, passed, mismatches, skipped_timeout,

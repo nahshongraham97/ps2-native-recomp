@@ -47,8 +47,10 @@ target_link_libraries(test_native_typed_retail PRIVATE mka_native_typed_retail)
 
 # Isolated typed CFG/provenance v2 compiler (strict Stage-B scalar stack lowering).
 add_library(mka_native_typed_v2_compiler STATIC EXCLUDE_FROM_ALL
-    recomp/native_typed_v2.cpp recomp/native_closure_codegen.cpp recomp/r5900.cpp)
+    recomp/native_typed_v2.cpp recomp/native_closure_codegen.cpp recomp/r5900.cpp
+    recomp/snr2.cpp recomp/elf.cpp)
 target_include_directories(mka_native_typed_v2_compiler PUBLIC recomp)
+target_include_directories(mka_native_typed_v2_compiler PRIVATE runtime/include)
 target_compile_features(mka_native_typed_v2_compiler PUBLIC cxx_std_20)
 if(MSVC)
     target_compile_options(mka_native_typed_v2_compiler PRIVATE /W4 /WX)
@@ -57,17 +59,30 @@ else()
 endif()
 add_executable(native_typed_v2_recomp EXCLUDE_FROM_ALL recomp/native_typed_v2_main.cpp)
 target_link_libraries(native_typed_v2_recomp PRIVATE mka_native_typed_v2_compiler)
+# Offline module-qualified analysis only; generated objects never link this compiler.
+add_executable(native_typed_v2_overlay_recomp EXCLUDE_FROM_ALL
+    recomp/native_typed_v2_overlay_main.cpp)
+target_link_libraries(native_typed_v2_overlay_recomp PRIVATE mka_native_typed_v2_compiler)
 add_executable(test_native_typed_v2 EXCLUDE_FROM_ALL tests/test_native_typed_v2.cpp)
 target_link_libraries(test_native_typed_v2 PRIVATE mka_native_typed_v2_compiler)
 
 set(_typed_v2_inputs
     recomp/native_typed_v2.hpp recomp/native_typed_v2.cpp
-    recomp/native_typed_v2_main.cpp recomp/native_closure_codegen.hpp
+    recomp/native_typed_v2_main.cpp recomp/native_typed_v2_overlay_main.cpp
+    recomp/native_source_boundary_contracts.hpp
+    runtime/src/memory.cpp runtime/include/ps2/memory.hpp runtime/src/dmac.cpp
+    recomp/snr2.hpp recomp/snr2.cpp recomp/elf.hpp recomp/elf.cpp
+    runtime/include/ps2/os.hpp runtime/include/ps2/fpu.hpp runtime/include/ps2/mmi.hpp recomp/native_closure_codegen.hpp
     recomp/native_closure_codegen.cpp recomp/r5900.hpp recomp/r5900.cpp
     research/ledger/functions.csv)
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/native_typed_catalogue.cmake")
 set(_typed_v2_key_data "")
 foreach(_typed_v2_input IN LISTS _typed_v2_inputs)
-    file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/${_typed_v2_input}" _typed_v2_hash)
+    if(_typed_v2_input STREQUAL "research/ledger/functions.csv")
+        mka_native_typed_catalogue_hash("${CMAKE_CURRENT_SOURCE_DIR}/${_typed_v2_input}" _typed_v2_hash)
+    else()
+        file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/${_typed_v2_input}" _typed_v2_hash)
+    endif()
     string(APPEND _typed_v2_key_data "${_typed_v2_input}:${_typed_v2_hash}\n")
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
         "${CMAKE_CURRENT_SOURCE_DIR}/${_typed_v2_input}")

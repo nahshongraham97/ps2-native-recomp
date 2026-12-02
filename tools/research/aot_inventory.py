@@ -312,6 +312,9 @@ def verify_transformed_functions(repo: Path, inventory: dict, rows: list[dict]) 
             verify_relative_receiver_measurement(root, admitted_file, group, originals, sha(original_manifest))
         elif schema == "native_typed_v2_stage_b_v1":
             verify_native_typed_v2_measurement(admitted_file, group, originals, sha(original_manifest), rows)
+        elif schema == "native_typed_v2_stage_b_overlay_v1":
+            from native_conversion.overlay_proof import verify_overlay_measurement
+            verify_overlay_measurement(admitted_file, group, originals, sha(original_manifest), rows)
         else:
             raise AssertionError("Unsupported additional transform ABI/function identity")
     return all_functions
@@ -337,6 +340,34 @@ def verify_native_typed_v2_measurement(admitted_file, group, originals, input_ma
     sources = receipt["source_sha256"]
     v2_dir = proof["v2_output_dir"]
     required_sources = {
+        'CMakeLists.txt',
+        'cmake/native_typed_regression.cmake',
+        'cmake/native_typed_catalogue.cmake',
+        'cmake/native_typed_definite_assignment.cmake',
+        'tests/native_typed_v2/make_definite_assignment_fixtures.py',
+        'tests/test_native_typed_v2_definite_assignment.cpp',
+        'tests/test_native_typed_v2_entry.cpp',
+        'cmake/native_typed_width.cmake',
+        'tests/native_typed_v2/width_cases.json',
+        'tests/native_typed_v2/make_width_fixtures.py',
+        'tests/native_typed_v2/emit_width_cases.cpp',
+        'tests/test_native_typed_v2_width.cpp',
+        'tests/test_native_typed_v2_definite_state.cpp',
+        'tests/native_typed_v2/emit_true64_cases.cpp',
+        'tests/native_typed_v2/test_e2_true64.py',
+        'tools/research/native_conversion/e2.py',
+        'runtime/include/ps2/mmi.hpp',
+        'tests/native_typed_v2/make_constructed_fixtures.py',
+        'tests/native_typed_v2/emit_alias_cases.cpp',
+        'tests/native_typed_v2/emit_branch_cases.cpp',
+        'tests/test_native_typed_v2_alias.cpp',
+        'tests/test_native_typed_v2_branch.cpp',
+        'tests/test_native_typed_v2_field_lifetime.cpp',
+        'tests/test_native_typed_v2_source_roles.cpp',
+        'recomp/native_source_boundary_contracts.hpp',
+        'runtime/src/memory.cpp',
+        'runtime/include/ps2/memory.hpp',
+        'tools/research/native_conversion/overlay_source_memory_audit.py',
         "recomp/native_typed_v2.hpp", "recomp/native_typed_v2.cpp", "recomp/native_typed_v2_main.cpp",
         "cmake/native_typed.cmake", "tests/test_native_typed_v2.cpp",
         "tests/test_native_typed_v2_e2.cpp", "tests/test_native_typed_v2_retail.cpp",
@@ -344,6 +375,25 @@ def verify_native_typed_v2_measurement(admitted_file, group, originals, input_ma
         "tools/research/verify_native_typed_v2.py", "runtime/include/mka/retail_scalar_values.hpp",
         "runtime/include/mka/retail_auxiliary_texture.hpp", "runtime/src/native/retail_auxiliary_texture.cpp",
         v2_dir + "/native_typed_retail_v2.hpp", v2_dir + "/native_typed_retail_v2.cpp", v2_dir + "/e2_dispatch.inc",
+        "tools/research/native_conversion/__init__.py",
+        "tools/research/native_conversion/evidence.py",
+        "tools/research/native_conversion/source_memory_audit.py",
+        "tools/research/native_conversion/audit_native_readonly.py",
+        "tools/research/native_conversion/native_storage_contracts.py",
+        "recomp/native_closure_codegen.hpp",
+        "recomp/native_closure_codegen.cpp",
+        "recomp/native_typed_ir.hpp",
+        "recomp/native_typed_codegen.hpp",
+        "recomp/r5900.hpp",
+        "recomp/r5900.cpp",
+        "recomp/snr2.hpp",
+        "recomp/snr2.cpp",
+        "recomp/elf.hpp",
+        "recomp/elf.cpp",
+        "runtime/include/ps2/os.hpp",
+        "runtime/include/ps2/fpu.hpp",
+        "recomp/native_typed_v2_overlay_main.cpp",
+        "runtime/src/dmac.cpp",
     }
     if not required_sources <= sources.keys():
         raise AssertionError("Stage-B v2 source manifest omits required compiler/test/session/generated files")
@@ -353,6 +403,12 @@ def verify_native_typed_v2_measurement(admitted_file, group, originals, input_ma
     for name, expected in proof["outputs"].items():
         if sources.get(v2_dir + "/" + name) != expected:
             raise AssertionError("Stage-B v2 proof output digest differs from compiled source: " + name)
+    from native_conversion.source_memory_audit import require_generated_files, NATIVE_FIELD_REF_ERROR_UNDEFS, inspect_field_ref
+    image_candidates = [ancestor / "research/inputs/SLUS_214.10" for ancestor in Path(__file__).resolve().parents]
+    pinned_image = next((path for path in image_candidates if path.is_file() and sha(path) == expected_elf_sha), None)
+    if pinned_image is None:
+        raise AssertionError("Stage-B semantic audit requires the pinned original image")
+    semantic_audit = require_generated_files(admitted_file(v2_dir + "/native_typed_retail_v2.cpp"), admitted_file(v2_dir + "/native_typed_retail_v2.hpp"), pinned_image, admitted_file("recomp/native_typed_v2_main.cpp"), admitted_file("runtime/src/dmac.cpp"))
     hpp_text = admitted_file(v2_dir + "/native_typed_retail_v2.hpp").read_text(encoding="utf-8")
     cpp_text = admitted_file(v2_dir + "/native_typed_retail_v2.cpp").read_text(encoding="utf-8")
     inc_text = admitted_file(v2_dir + "/e2_dispatch.inc").read_text(encoding="utf-8")
@@ -382,14 +438,37 @@ def verify_native_typed_v2_measurement(admitted_file, group, originals, input_ma
     if e2_addrs != e2_expected or sorted(set(decls) - set(e2_addrs)) != sess_expected:
         raise AssertionError("Stage-B v2 E2/session partition differs from generated dispatch table")
     checks = {item["name"]: item for item in receipt.get("checks", [])}
-    required_checks = {"v2-unit", "v2-e2", "v2-retail", "native-object", "native-scalar-storage"}
+    required_checks = {"v2-unit", "v2-e2", "v2-e2-heldout64", "v2-true64-controls", "v2-retail", "native-object", "native-scalar-storage", "native-semantic", "v2-alias", "v2-branch", "v2-field_lifetime", "v2-source_roles", "v2-definite-assignment", "v2-entry", "v2-width-analysis", "v2-width", "v2-definite_state"}
     if not required_checks <= checks.keys() or any(checks[key].get("status") != "PASS" for key in required_checks):
         raise AssertionError("Stage-B v2 verification checks incomplete")
-    for key, bin_path in (("v2-unit", "b/test_native_typed_v2.exe"),
+    for key, bin_path in (("v2-alias", "b/test_native_typed_v2_alias.exe"),
+                          ("v2-branch", "b/test_native_typed_v2_branch.exe"),
+                          ("v2-field_lifetime", "b/test_native_typed_v2_field_lifetime.exe"),
+                          ("v2-source_roles", "b/test_native_typed_v2_source_roles.exe"),
+                          ("v2-unit", "b/test_native_typed_v2.exe"),
                           ("v2-e2", "b/test_native_typed_v2_e2.exe"),
+                          ("v2-e2-heldout64", "b/test_native_typed_v2_e2.exe"),
                           ("v2-retail", "b/test_native_typed_v2_retail.exe")):
         if checks[key].get("exit_code") != 0 or checks[key].get("binary_sha256") != sha(admitted_file(bin_path)):
             raise AssertionError("Stage-B v2 test executable changed or failed: " + key)
+    if checks["v2-entry"].get("exit_code") != 0 or checks["v2-entry"].get("binary_sha256") != sha(admitted_file("b/test_native_typed_v2_entry.exe")):
+        raise AssertionError("Native declared-entry executable changed or failed")
+    for check, binary in (("v2-width-analysis", "emit_native_typed_v2_width_cases.exe"),
+                          ("v2-width", "test_native_typed_v2_width.exe"),
+                          ("v2-definite_state", "test_native_typed_v2_definite_state.exe")):
+        if checks[check].get("exit_code") != 0 or checks[check].get("binary_sha256") != sha(admitted_file("b/" + binary)):
+            raise AssertionError("Native width/hidden-state executable changed: " + check)
+    for name in ("width.elf", "width.sha256", "functions.txt", "generated/native_typed_retail_v2.hpp", "generated/native_typed_retail_v2.cpp"):
+        relative = "b/native-typed-v2-width/" + name
+        if relative not in sources or sources[relative] != sha(admitted_file(relative)):
+            raise AssertionError("Width compiler/runtime fixture changed")
+    definite = checks["v2-definite-assignment"]
+    if definite.get("exit_code") != 0 or definite.get("binary_sha256") != sha(admitted_file("b/test_native_typed_v2_definite_assignment.exe")):
+        raise AssertionError("Definite-assignment compiler executable changed or failed")
+    for name in ("joins.elf", "joins.sha256", "functions.txt", "FIXTURES.json"):
+        relative = "b/native-typed-v2-definite-assignment/" + name
+        if relative not in sources or sources[relative] != sha(admitted_file(relative)):
+            raise AssertionError("Definite-assignment compiler fixture changed")
     storage = checks["native-scalar-storage"]
     if (storage.get("independent_fields") != 71 or storage.get("shared_existing_owners") != 1
         or storage.get("runtime_slot_apis") != 0):
@@ -399,7 +478,24 @@ def verify_native_typed_v2_measurement(admitted_file, group, originals, input_ma
         or e2_chk.get("mismatches") != 0 or e2_chk.get("timeouts") != 0
         or e2_chk.get("planted_defects") != "REJECTED"):
         raise AssertionError("Stage-B v2 E2 differential summary incomplete or mismatched")
+    heldout = checks["v2-e2-heldout64"]
+    if (heldout.get("total") != len(e2_addrs) or heldout.get("passed") != len(e2_addrs)
+        or heldout.get("mismatches") != 0 or heldout.get("timeouts") != 0
+        or heldout.get("planted_defects") != "REJECTED" or heldout.get("heldout_full64") is not True):
+        raise AssertionError("Full-width held-out Stage-B comparisons missing")
+    true64 = checks["v2-true64-controls"]
+    path = true64.get("receipt_path","")
+    if (true64.get("exit_code") != 0 or true64.get("constructed_functions") != 5 or true64.get("commands") != 11
+        or true64.get("retail_functions_measured") != 0 or path not in sources
+        or sources[path] != true64.get("receipt_sha256") or sha(admitted_file(path)) != sources[path]):
+        raise AssertionError("Full-width constructed falsification receipt missing")
+    semantic_check = checks["native-semantic"].get("audit", {})
+    if semantic_check.get("passed") is not True or semantic_check.get("issues") or not semantic_audit["passed"]:
+        raise AssertionError("Stage-B semantic memory/ABI proof missing or refused")
     obj = checks["native-object"]
+    native_error_support = NATIVE_FIELD_REF_ERROR_UNDEFS if inspect_field_ref(hpp_text)["error_support_allowed"] else frozenset()
+    if set(obj.get("native_field_ref_error_support_symbols", [])) - native_error_support:
+        raise AssertionError("Stage-B archive used unproved native error-support symbols")
     if (obj.get("archive_sha256") != sha(admitted_file("b/libmka_native_typed_v2_retail.a"))
         or obj.get("defined_function_count") != len(expected_addrs)
         or obj.get("disallowed_undefined_symbols")):

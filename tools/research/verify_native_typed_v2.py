@@ -8,7 +8,9 @@ import json
 import re
 import subprocess
 import sys
+import uuid
 from pathlib import Path
+from native_conversion.source_memory_audit import require_generated_files, inspect_field_ref, NATIVE_FIELD_REF_ERROR_UNDEFS
 
 FORBIDDEN_STAGE_B_TOKENS = (
     "MemSpan",
@@ -208,6 +210,53 @@ ALLOWED_SESSION_UNDEFS = frozenset({
 })
 
 REQUIRED_SOURCE_FILES = (
+    'CMakeLists.txt',
+    'cmake/native_typed_regression.cmake',
+    'cmake/native_typed_catalogue.cmake',
+    'cmake/native_typed_definite_assignment.cmake',
+    'tests/native_typed_v2/make_definite_assignment_fixtures.py',
+    'tests/test_native_typed_v2_definite_assignment.cpp',
+    'tests/test_native_typed_v2_entry.cpp',
+    'cmake/native_typed_width.cmake',
+    'tests/native_typed_v2/width_cases.json',
+    'tests/native_typed_v2/make_width_fixtures.py',
+    'tests/native_typed_v2/emit_width_cases.cpp',
+    'tests/test_native_typed_v2_width.cpp',
+    'tests/test_native_typed_v2_definite_state.cpp',
+    'tests/native_typed_v2/emit_true64_cases.cpp',
+    'tests/native_typed_v2/test_e2_true64.py',
+    'tools/research/native_conversion/e2.py',
+    'runtime/include/ps2/mmi.hpp',
+    'tests/native_typed_v2/make_constructed_fixtures.py',
+    'tests/native_typed_v2/emit_alias_cases.cpp',
+    'tests/native_typed_v2/emit_branch_cases.cpp',
+    'tests/test_native_typed_v2_alias.cpp',
+    'tests/test_native_typed_v2_branch.cpp',
+    'tests/test_native_typed_v2_field_lifetime.cpp',
+    'tests/test_native_typed_v2_source_roles.cpp',
+    'recomp/native_source_boundary_contracts.hpp',
+    'runtime/src/memory.cpp',
+    'runtime/include/ps2/memory.hpp',
+    'tools/research/native_conversion/overlay_source_memory_audit.py',
+    "tools/research/native_conversion/__init__.py",
+    "tools/research/native_conversion/evidence.py",
+    "tools/research/native_conversion/source_memory_audit.py",
+    "tools/research/native_conversion/audit_native_readonly.py",
+    "tools/research/native_conversion/native_storage_contracts.py",
+    "recomp/native_closure_codegen.hpp",
+    "recomp/native_closure_codegen.cpp",
+    "recomp/native_typed_ir.hpp",
+    "recomp/native_typed_codegen.hpp",
+    "recomp/r5900.hpp",
+    "recomp/r5900.cpp",
+    "recomp/snr2.hpp",
+    "recomp/snr2.cpp",
+    "recomp/elf.hpp",
+    "recomp/elf.cpp",
+    "runtime/include/ps2/os.hpp",
+    "runtime/include/ps2/fpu.hpp",
+    "recomp/native_typed_v2_overlay_main.cpp",
+    "runtime/src/dmac.cpp",
     "tools/research/verify_native_typed_v2.py",
     "recomp/native_typed_v2.hpp",
     "recomp/native_typed_v2.cpp",
@@ -261,7 +310,7 @@ def find_compiler_bin(cache_text: str, name: str) -> Path:
     return tool
 
 
-def parse_stage_b_outputs(hpp_path: Path, cpp_path: Path, inc_path: Path) -> tuple[list[str], list[str], list[str]]:
+def parse_stage_b_outputs(hpp_path: Path, cpp_path: Path, inc_path: Path, *, image_path: Path | None = None, generator_path: Path | None = None, dmac_path: Path | None = None) -> tuple[list[str], list[str], list[str]]:
     """Verify strict Stage-B zero-emulation invariants on generated C++ outputs and return ordered address lists."""
     hpp = hpp_path.read_text(encoding="utf-8")
     cpp = cpp_path.read_text(encoding="utf-8")
@@ -270,6 +319,10 @@ def parse_stage_b_outputs(hpp_path: Path, cpp_path: Path, inc_path: Path) -> tup
         for token in FORBIDDEN_STAGE_B_TOKENS:
             if token in text:
                 raise AssertionError(f"Forbidden Stage-B token {token!r} found in generated {label}")
+
+    if image_path is None or generator_path is None or dmac_path is None:
+        raise AssertionError("Stage-B semantic gate requires original-image, generator and actual device-role source identities")
+    require_generated_files(cpp_path, hpp_path, image_path, generator_path, dmac_path)
 
     decls = sorted(set(re.findall(r"\bfn_([0-9a-f]{8})\(", hpp)))
     defs = sorted(set(re.findall(r"^[^\s/][^\n]*\bfn_([0-9a-f]{8})\(", cpp, re.M)))
@@ -282,7 +335,7 @@ def parse_stage_b_outputs(hpp_path: Path, cpp_path: Path, inc_path: Path) -> tup
     return decls, e2_addrs, session_addrs
 
 
-def audit_static_archive(llvm_nm: Path, archive_path: Path, expected_addrs: list[str]) -> dict:
+def audit_static_archive(llvm_nm: Path, archive_path: Path, expected_addrs: list[str], *, native_header: Path | None = None) -> dict:
     """Verify every credited fn_<addr> symbol is defined in libmka_native_typed_v2_retail.a with no unallowed undefs."""
     defined_out = subprocess.check_output(
         [str(llvm_nm), "--defined-only", "--demangle", str(archive_path)],
@@ -303,7 +356,8 @@ def audit_static_archive(llvm_nm: Path, archive_path: Path, expected_addrs: list
         for line in undef_out.splitlines()
         if line.strip().startswith("U ")
     })
-    disallowed = [sym for sym in undefs if sym not in ALLOWED_SESSION_UNDEFS]
+    error_support = NATIVE_FIELD_REF_ERROR_UNDEFS if native_header is not None and inspect_field_ref(native_header.read_text(encoding="utf-8"))["error_support_allowed"] else frozenset()
+    disallowed = [sym for sym in undefs if sym not in ALLOWED_SESSION_UNDEFS and sym not in error_support]
     if disallowed:
         raise AssertionError(f"Disallowed undefined symbols in Stage-B archive: {disallowed}")
     return {
@@ -312,6 +366,8 @@ def audit_static_archive(llvm_nm: Path, archive_path: Path, expected_addrs: list
         "defined_function_count": len(defined_addrs),
         "undefined_symbols": undefs,
         "disallowed_undefined_symbols": [],
+        "native_field_ref_error_support_symbols": sorted(set(undefs) & error_support),
+        "native_field_ref_error_support_policy": sorted(error_support),
     }
 
 
@@ -379,10 +435,11 @@ def build_and_verify(build_dir: Path, write_receipts: bool) -> tuple[dict, dict]
     inc_path = v2_dir / "e2_dispatch.inc"
     archive_path = build_dir / "libmka_native_typed_v2_retail.a"
 
-    all_addrs, e2_addrs, session_addrs = parse_stage_b_outputs(hpp_path, cpp_path, inc_path)
+    semantic_audit = require_generated_files(cpp_path, hpp_path, elf_path, fork_root / "recomp/native_typed_v2_main.cpp", fork_root / "runtime/src/dmac.cpp")
+    all_addrs, e2_addrs, session_addrs = parse_stage_b_outputs(hpp_path, cpp_path, inc_path, image_path=elf_path, generator_path=fork_root / "recomp/native_typed_v2_main.cpp", dmac_path=fork_root / "runtime/src/dmac.cpp")
     cache_text = (build_dir / "CMakeCache.txt").read_text(encoding="utf-8")
     llvm_nm = find_compiler_bin(cache_text, "llvm-nm.exe")
-    archive_info = audit_static_archive(llvm_nm, archive_path, all_addrs)
+    archive_info = audit_static_archive(llvm_nm, archive_path, all_addrs, native_header=hpp_path)
 
     # Confirm all emitted addresses belong to the SLUS_214.10 retail ledger catalogue.
     with (fork_root / "research/ledger/functions.csv").open(encoding="utf-8", newline="") as f:
@@ -392,8 +449,43 @@ def build_and_verify(build_dir: Path, write_receipts: bool) -> tuple[dict, dict]
     if uncatalogued or stubbed:
         raise AssertionError(f"Invalid Stage-B catalogue membership: uncatalogued={uncatalogued}, stubbed={stubbed}")
 
+    regression_checks = []
+    for name, expected in (("alias", "PASS alias calls checks=98 mismatches=0"),
+                           ("branch", "PASS branch runtime checks=10"),
+                           ("field_lifetime", "PASS field lifetime checks=4"),
+                           ("source_roles", '{"tests_passed":49,"native_credit_added":0}')):
+        check = run_check_exe([str(build_dir / f"test_native_typed_v2_{name}.exe")], f"v2-{name}")
+        if expected not in "\n".join(check["tail"]):
+            raise AssertionError(f"Native typed regression did not execute its exact controls: {name}")
+        regression_checks.append(check)
+
+    fixture_dir = build_dir / "native-typed-v2-definite-assignment"
+    definite = run_check_exe([str(build_dir / "test_native_typed_v2_definite_assignment.exe"),
+                              str(fixture_dir / "joins.elf"), str(fixture_dir / "joins.sha256"),
+                              str(fixture_dir / "functions.txt")], "v2-definite-assignment")
+    if "PASS definite assignment cases=30 named_refusals=18 native_credit=0" not in "\n".join(definite["tail"]):
+        raise AssertionError("Definite-assignment compiler controls did not execute")
+    regression_checks.append(definite)
+    entry = run_check_exe([str(build_dir / "test_native_typed_v2_entry.exe")], "v2-entry")
+    if "PASS native declared entry/frame checks=5" not in "\n".join(entry["tail"]):
+        raise AssertionError("Actual native declared-entry controls failed")
+    regression_checks.append(entry)
+    width_dir = build_dir / "native-typed-v2-width"
+    width_analysis = run_check_exe([str(build_dir / "emit_native_typed_v2_width_cases.exe"),
+        str(width_dir / "width.elf"), str(width_dir / "width.sha256"), str(width_dir / "functions.txt")], "v2-width-analysis")
+    if "PASS width analysis=51 native_credit=0" not in "\n".join(width_analysis["tail"]):
+        raise AssertionError("Width analysis controls were not executed")
+    regression_checks.append(width_analysis)
+    for key, expected in (("width", "PASS emitted width controls=60 native_credit=0"),
+                          ("definite_state", "PASS strict-definite-state 76 cases accepted=30 refused=46")):
+        result = run_check_exe([str(build_dir / f"test_native_typed_v2_{key}.exe")], f"v2-{key}")
+        if expected not in "\n".join(result["tail"]):
+            raise AssertionError("Native width/hidden-state controls failed: " + key)
+        regression_checks.append(result)
+
     unit_chk = run_check_exe([str(build_dir / "test_native_typed_v2.exe"), str(elf_path), elf_sha], "v2-unit")
     e2_chk = run_check_exe([str(build_dir / "test_native_typed_v2_e2.exe"), str(elf_path)], "v2-e2")
+    heldout_chk = run_check_exe([str(build_dir / "test_native_typed_v2_e2.exe"), str(elf_path), "--heldout64"], "v2-e2-heldout64")
     retail_chk = run_check_exe([str(build_dir / "test_native_typed_v2_retail.exe")], "v2-retail")
 
     e2_summary = "\n".join(e2_chk["tail"])
@@ -404,11 +496,41 @@ def build_and_verify(build_dir: Path, write_receipts: bool) -> tuple[dict, dict]
     if total_e2 != len(e2_addrs) or passed_e2 != total_e2 or mismatches != 0 or timeouts != 0 or m.group(5) != "REJECTED":
         raise AssertionError(f"E2 differential count/pass mismatch: {m.group(0)} vs {len(e2_addrs)} emitted")
     e2_chk.update(total=total_e2, passed=passed_e2, mismatches=mismatches, timeouts=timeouts, planted_defects=m.group(5))
+    heldout_summary = "\n".join(heldout_chk["tail"])
+    heldout_match = re.search(r"E2 Differential Summary:\s*total=(\d+)\s+passed=(\d+)\s+mismatches=(\d+)\s+timeouts=(\d+)\s+planted_defects=(\w+)", heldout_summary)
+    if (not heldout_match or tuple(int(heldout_match.group(i)) for i in (1,2,3,4)) != (len(e2_addrs),len(e2_addrs),0,0)
+        or heldout_match.group(5) != "REJECTED" or "heldout=1" not in heldout_summary):
+        raise AssertionError("Full-width held-out differential evidence incomplete")
+    heldout_chk.update(total=len(e2_addrs),passed=len(e2_addrs),mismatches=0,timeouts=0,planted_defects="REJECTED",heldout_full64=True)
+    true64_dir = build_dir / ("native-typed-v2-true64-controls-" + uuid.uuid4().hex)
+    control = subprocess.run([sys.executable,"-B",str(fork_root / "tests/native_typed_v2/test_e2_true64.py"),
+        "--fork",str(fork_root),"--source-root",str(fork_root),"--build-reference",str(build_dir),"--out",str(true64_dir)],
+        capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=300)
+    if control.returncode != 0:
+        raise AssertionError("Full-width differential falsification failed: " + (control.stdout+control.stderr)[-2000:])
+    true64_result = __import__("json").loads((true64_dir / "CONTROLS.json").read_text())
+    if (true64_result.get("status") != "PASS_CONSTRUCTED_ONLY" or len(true64_result.get("inferred_rows",[])) != 5
+        or len(true64_result.get("steps",[])) != 11 or any(step["exit_code"] != step["expected"] for step in true64_result["steps"])):
+        raise AssertionError("Full-width constructed controls incomplete")
+    regression_checks.append({"name":"v2-true64-controls","status":"PASS","exit_code":0,
+        "constructed_functions":5,"commands":11,"retail_functions_measured":0,
+        "receipt_path":"b/"+true64_dir.name+"/CONTROLS.json","receipt_sha256":sha256_file(true64_dir/"CONTROLS.json")})
+
 
     print(f"native scalar storage: {scalar_storage}")
     source_sha = {rel: sha256_file(fork_root / rel) for rel in REQUIRED_SOURCE_FILES}
     for name in ("native_typed_retail_v2.hpp", "native_typed_retail_v2.cpp", "e2_dispatch.inc"):
         source_sha[f"b/{v2_subdir}/{name}"] = sha256_file(v2_dir / name)
+
+    for name in ("joins.elf", "joins.sha256", "functions.txt", "FIXTURES.json"):
+        source_sha["b/native-typed-v2-definite-assignment/" + name] = sha256_file(fixture_dir / name)
+
+    for relative in ("width.elf", "width.sha256", "functions.txt", "generated/native_typed_retail_v2.hpp", "generated/native_typed_retail_v2.cpp"):
+        source_sha["b/native-typed-v2-width/" + relative] = sha256_file(width_dir / relative)
+
+    for artifact in true64_dir.rglob("*"):
+        if artifact.is_file():
+            source_sha["b/"+artifact.relative_to(build_dir).as_posix()] = sha256_file(artifact)
 
     functions = [
         {"module": "SLUS_214.10", "address": addr, "native_name": f"fn_{addr}"}
@@ -428,6 +550,7 @@ def build_and_verify(build_dir: Path, write_receipts: bool) -> tuple[dict, dict]
         "e2_functions": [f"fn_{a}" for a in e2_addrs],
         "session_functions": [f"fn_{a}" for a in session_addrs],
         "forbidden_tokens_checked": list(FORBIDDEN_STAGE_B_TOKENS),
+        "native_semantic_audit": semantic_audit,
         "functions": functions,
     }
     proof_bytes = (json.dumps(proof, indent=2) + "\n").encode("utf-8")
@@ -442,10 +565,13 @@ def build_and_verify(build_dir: Path, write_receipts: bool) -> tuple[dict, dict]
         "functions": functions,
         "source_sha256": source_sha,
         "checks": [
+            *regression_checks,
             unit_chk,
             e2_chk,
+            heldout_chk,
             retail_chk,
             {"name": "native-object", **archive_info},
+            {"name": "native-semantic", "status": "PASS", "audit": semantic_audit},
             {"name": "native-scalar-storage", **scalar_storage},
         ],
     }

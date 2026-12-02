@@ -14,6 +14,7 @@ SYNC_FILES = [
     "research/ledger/aot_coverage_inventory.json",
     "research/ledger/function_classification_inventory.json",
     "research/ledger/native_module_classification.json",
+    "research/ledger/native_admission_requests.json",
     "progress.svg",
     "tools/research/generate_ledgers.py",
     "tools/research/aot_inventory.py",

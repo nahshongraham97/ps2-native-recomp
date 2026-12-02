@@ -6,6 +6,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -76,7 +77,61 @@ struct CalleeSpec {
     ReturnKind ret{ReturnKind::none_void};
     std::uint8_t ret_mem_param_reg{}; // for ReturnKind::mem_mut (source param register 4..11)
     bool needs_session{false};
+    // The generated callee accepts borrowed typed field views. A separate
+    // owning aggregate ABI cannot represent multiple aliases at a call site.
+    bool native_field_views{false};
 };
+
+struct FailureV2;
+
+// Immutable offline negative-role context authenticated from a resident ELF.
+// It contains no source bytes, runtime address resolver, or ownership binding.
+class SourceImageContextV2 {
+    struct Range { std::uint32_t begin; std::uint32_t size; };
+    std::vector<Range> ranges_;
+    std::string sha256_;
+    SourceImageContextV2() = default;
+    friend std::optional<SourceImageContextV2> authenticate_native_typed_v2_source_context(
+        std::span<const std::uint8_t>, std::string_view, FailureV2&) noexcept;
+public:
+    bool valid() const noexcept {
+        if (sha256_.size() != 64) return false;
+        for (const auto& r : ranges_) if (r.size) return true;
+        return false;
+    }
+    bool contains(std::uint32_t value) const noexcept;
+    std::string_view source_sha256() const noexcept { return sha256_; }
+};
+
+std::optional<SourceImageContextV2> authenticate_native_typed_v2_source_context(
+    std::span<const std::uint8_t> resident_elf, std::string_view expected_sha256,
+    FailureV2& failure) noexcept;
+
+struct SourceWordV2 { std::uint32_t address; std::uint32_t word; };
+struct SourceBoundaryContractV2 {
+    std::uint32_t source_entry;
+    std::string_view module, image_sha256, source_role, required_native_abi;
+    std::span<const SourceWordV2> original_body, consumer_words, table_words;
+};
+
+// An authenticated declaration of a missing native service ABI, never an
+// approval boolean. Source facts cannot manufacture a native implementation.
+class SourceBoundaryContextV2 {
+    struct Requirement { std::uint32_t entry; std::string detail; };
+    std::vector<Requirement> requirements_;
+    SourceBoundaryContextV2() = default;
+    friend std::optional<SourceBoundaryContextV2> authenticate_native_typed_v2_source_boundaries(
+        std::span<const std::uint8_t>, std::string_view,
+        std::span<const SourceBoundaryContractV2>, FailureV2&) noexcept;
+public:
+    std::string_view unbound_requirement(std::uint32_t entry) const noexcept {
+        for (const auto& r : requirements_) if (r.entry == entry) return r.detail;
+        return {};
+    }
+};
+std::optional<SourceBoundaryContextV2> authenticate_native_typed_v2_source_boundaries(
+    std::span<const std::uint8_t> original_image, std::string_view expected_sha256,
+    std::span<const SourceBoundaryContractV2> contracts, FailureV2& failure) noexcept;
 
 struct FunctionSpec {
     std::string native_name;
@@ -96,6 +151,8 @@ struct FunctionSpec {
     const std::unordered_set<std::uint32_t>* all_function_entries{};
     std::vector<ConstDataRegion> const_regions;
     const std::vector<ConstDataRegion>* shared_const_regions{};
+    const SourceBoundaryContextV2* source_boundaries{};
+    const SourceImageContextV2* source_context{}; // Required for strict overlays; never inherited callees/GP.
 };
 
 struct ManifestV2 {
@@ -151,6 +208,11 @@ struct SourcesV2 {
     std::string implementation;
     std::vector<AnalyzedFunction> analyzed;
 };
+
+// Offline authentication for a real ELF32LE or fixed MWo3 source image.
+// This is never linked into generated game objects.
+bool verify_native_typed_v2_source(std::span<const std::uint8_t> original_image,
+                                    std::string_view expected_sha256, FailureV2& failure) noexcept;
 
 // Analyze a single function from original ELF bytes and infer/validate its typed contract.
 std::optional<AnalyzedFunction> analyze_function_v2(

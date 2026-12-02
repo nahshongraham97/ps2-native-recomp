@@ -133,12 +133,35 @@ int main(int argc, char** argv) {
             require(!analyze_function_v2(elf, s, f) && f.kind == ErrorKind::unbound_memory_provenance,
                     "strict_stage_b must refuse MemSpan provenance");
 
-            // Stack-using leaf/scalar functions (0x00102478, 0x00121d30, 0x00296d08) emit zero frame[]/buf_ld/buf_st/MemSpan/memcpy
+            // Source00102478 indexes an original-VA ELF window returning DMA
+            // addresses. It needs a native device/service replacement, not a
+            // typed uint32 table containing the same device addresses.
+            FunctionSpec ro;
+            ro.native_name = "readonly_address_window_reject";
+            ro.source_entry = 0x00102478u;
+            ro.source_gp = 0x006540f0u;
+            ro.strict_stage_b = true;
+            const std::vector<ConstDataRegion> regions{
+                ConstDataRegion{0x00530000u, 0x00598110u, "diagnostic_source_bytes"}};
+            ro.shared_const_regions = &regions;
+            FailureV2 rf;
+            const auto rejected_ro = analyze_function_v2(elf, ro, rf);
+            // The image-derived address-role gate may reject the LUI/ADDIU
+            // observable before the later byte-window gate is reached.
+            const bool named_ro_refusal =
+                rf.detail.find("original-address readonly window") != std::string::npos ||
+                rf.detail.find("unproved original-image address role observable") != std::string::npos;
+            if (rejected_ro || rf.kind != ErrorKind::unbound_memory_provenance || !named_ro_refusal) {
+                throw std::runtime_error(std::format("opaque source-address refusal mismatch: {} ({})",
+                                                     error_kind_name(rf.kind), rf.detail));
+            }
+
+            // Native stack/scalar functions emit no byte frames or RAM helpers.
             ManifestV2 mb;
             mb.source_sha256 = good_sha;
             mb.shared_const_regions.push_back(ConstDataRegion{0x00530000u, 0x00598110u, "kSharedRodata_0"});
             mb.strict_stage_b = true;
-            for (const std::uint32_t va : {0x00102478u, 0x00102be0u, 0x00121d30u, 0x00296d08u}) {
+            for (const std::uint32_t va : {0x00102be0u, 0x00121d30u}) {
                 FunctionSpec fn;
                 fn.native_name = "sb_" + std::to_string(va);
                 fn.source_entry = va;
@@ -154,7 +177,21 @@ int main(int argc, char** argv) {
                                                      fb.source_entry, error_kind_name(fb.kind), fb.detail));
             }
             const std::string all_b = outb->header + "\n" + outb->implementation;
-            require(all_b.find("stk_w_0") != std::string::npos, "expected scalarized stk_w_0 in 0x00296d08");
+            // This source entry consumes r3 without a proved native input ABI.
+            // Earlier lowering substituted zero and incorrectly treated it as
+            // a positive stack case. Constructed frame controls cover actual
+            // stack scalarization; do not invent this entry binding.
+            FunctionSpec unbound;
+            unbound.native_name = "source_unbound_r3";
+            unbound.source_entry = 0x00296d08u;
+            unbound.source_gp = 0x006540f0u;
+            unbound.strict_stage_b = true;
+            unbound.allow_gp_fields = false;
+            FailureV2 input_failure;
+            require(!analyze_function_v2(elf, unbound, input_failure) &&
+                    input_failure.kind == ErrorKind::unbound_memory_provenance &&
+                    input_failure.detail.find("unbound incoming register ABI r3") != std::string::npos,
+                    "source00296d08 requires a proved r3 input binding");
             require(all_b.find("sb_1059808_arg4") != std::string::npos || all_b.find("arg_s4.f_0004") != std::string::npos,
                     "expected typed struct arg_s4.f_0004 in 0x00102be0");
             require(all_b.find("arg_s4.f_0000") != std::string::npos, "expected typed struct arg_s4.f_0000 in 0x00102be0");

@@ -236,7 +236,7 @@ bool NativeRetailRendererFrames::update_object_frame(NativeRetailRendererFrameOb
 void NativeRetailRendererFrames::mark_record(NativeRetailRendererFrameRecord* node)noexcept{
  auto* root=node->root;
  if(!(root->flags&3u)){
-  root->dirty_previous=nullptr;root->dirty_next=dirty_first_;root->queued=true;
+  root->dirty_next=dirty_first_;root->dirty_previous=nullptr;root->queued=true;
   if(dirty_first_)dirty_first_->dirty_previous=root;else dirty_last_=root;
   dirty_first_=root;
  }
@@ -249,9 +249,12 @@ void NativeRetailRendererFrames::unlink_dirty(NativeRetailRendererFrameRecord* n
  if(node->dirty_next)node->dirty_next->dirty_previous=node->dirty_previous;else dirty_last_=node->dirty_previous;
  node->dirty_previous=node->dirty_next=nullptr;node->queued=false;
 }
+std::optional<NativeRetailRendererFrameHandle> NativeRetailRendererFrames::mark_dirty_with_identity(const NativeRetailRendererFrameHandle& frame,RetailRendererFrameFailure& f)noexcept{
+ const auto lease=admit(f);if(!lease)return {};const auto node=record(frame,f);if(!node)return {};
+ mark_record(node.get());return frame;
+}
 bool NativeRetailRendererFrames::mark_dirty(const NativeRetailRendererFrameHandle& frame,RetailRendererFrameFailure& f)noexcept{
- const auto lease=admit(f);if(!lease)return false;const auto node=record(frame,f);if(!node)return false;
- mark_record(node.get());return true;
+ return mark_dirty_with_identity(frame,f).has_value();
 }
 bool NativeRetailRendererFrames::set_modelling(const NativeRetailRendererFrameHandle& frame,
  const RetailRendererMatrixValue& matrix,RetailRendererFrameFailure& f)noexcept{
