@@ -12,6 +12,8 @@ from pathlib import Path
 
 FORBIDDEN_STAGE_B_TOKENS = (
     "MemSpan",
+    "gp_scalar_word<",
+    "audited_gp_scalar",
     "ConstMemSpan",
     "buf_ld",
     "buf_st",
@@ -54,8 +56,150 @@ ALLOWED_SESSION_UNDEFS = frozenset({
     "mka::retail::NativeRetailGameSession::store_record_word_64eac4_from_source(int, mka::retail::RetailGameSessionFailure&)",
     "mka::retail::NativeRetailGameSession::store_scalar_mode_from_source(int, mka::retail::RetailGameSessionFailure&)",
     "mka::retail::NativeRetailGameSession::validate_current_thread(mka::retail::RetailGameSessionFailure&) const",
-    "mka::retail::NativeRetailGameSession::audited_gp_scalar_word(unsigned int, mka::retail::RetailGameSessionFailure&) const",
-    "mka::retail::NativeRetailGameSession::store_audited_gp_scalar_word_from_source(unsigned int, int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64deb0(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64deb0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64deb4(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64deb4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64dfa8(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64dfa8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64dfac(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64dfac_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64dfcc(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64dfcc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64dfd0(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64dfd0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64dfd4(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64dfd4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e09c(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e09c_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e0ac(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e0ac_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e0b4(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e0b4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e0bc(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e0bc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e0c4(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e0c4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e0e0(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e0e0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e148(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e148_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e1cc(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e1cc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e1d0(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e1d0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e1e8(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e1e8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e2a4(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e2a4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e2a8(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e2a8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e2ac(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e2ac_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e6ac(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e6ac_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e784(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e784_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e788(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e788_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e78c(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e78c_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e790(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e790_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e7a0(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e7a0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e7fc(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e7fc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e85c(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e85c_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e860(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e860_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e874(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e874_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e878(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e878_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e904(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e904_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e908(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e908_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64e9cc(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64e9cc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ea04(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ea04_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ea80(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ea80_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64eae0(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64eae0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64eb34(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64eb34_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64eb54(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64eb54_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64eb70(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64eb70_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64eb7c(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64eb7c_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64eb80(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64eb80_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64eb84(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64eb84_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64eb88(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64eb88_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ecfc(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ecfc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ed04(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ed04_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ed8c(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ed8c_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ed98(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ed98_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64edf4(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64edf4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64edfc(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64edfc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64eee4(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64eee4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ef04(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ef04_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ef08(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ef08_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ef10(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ef10_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ef20(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ef20_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ef44(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ef44_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ef60(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ef60_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ef6c(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ef6c_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ef70(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ef70_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64ef84(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64ef84_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f080(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f080_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f094(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f094_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f098(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f098_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f0a8(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f0a8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f140(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f140_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f218(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f218_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f270(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f270_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f3ac(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f3ac_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f3b0(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f3b0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f3fc(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f3fc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f400(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f400_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::record_word_64f408(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_record_word_64f408_from_source(int, mka::retail::RetailGameSessionFailure&)",
     "mka::retail::NativeRetailGameSession::fx_random_state_word(mka::retail::RetailGameSessionFailure&) const",
     "mka::retail::NativeRetailGameSession::store_fx_random_state_word_from_source(int, mka::retail::RetailGameSessionFailure&)",
     "mka::retail::NativeRetailGameSession::random_low16_range_185c30(unsigned int, mka::retail::RetailGameSessionFailure&)",
@@ -64,6 +208,7 @@ ALLOWED_SESSION_UNDEFS = frozenset({
 })
 
 REQUIRED_SOURCE_FILES = (
+    "tools/research/verify_native_typed_v2.py",
     "recomp/native_typed_v2.hpp",
     "recomp/native_typed_v2.cpp",
     "recomp/native_typed_v2_main.cpp",
@@ -72,6 +217,9 @@ REQUIRED_SOURCE_FILES = (
     "tests/test_native_typed_v2_e2.cpp",
     "tests/test_native_typed_v2_retail.cpp",
     "runtime/include/mka/retail_game_session.hpp",
+    "runtime/include/mka/retail_scalar_values.hpp",
+    "runtime/include/mka/retail_auxiliary_texture.hpp",
+    "runtime/src/native/retail_auxiliary_texture.cpp",
     "runtime/src/native/retail_game_session.cpp",
 )
 
@@ -183,9 +331,39 @@ def run_check_exe(cmd: list[str], name: str) -> dict:
     }
 
 
+def audit_native_scalar_storage(fork_root: Path) -> dict:
+    """Admit individual native fields; a whitelisted ABI must not hide indexed RAM."""
+    header = (fork_root / "runtime/include/mka/retail_game_session.hpp").read_text()
+    source = (fork_root / "runtime/src/native/retail_game_session.cpp").read_text()
+    values = (fork_root / "runtime/include/mka/retail_scalar_values.hpp").read_text()
+    for token in ("audited_gp_scalar", "gp_scalar_word<", "SourceAddress", "kAuditedGpScalarAddresses"):
+        if token in header + source + values:
+            raise AssertionError(f"Forbidden runtime scalar address/slot API: {token}")
+    body = re.search(r"struct RetailScalarValues final \{(.*?)^\};", values, re.S | re.M)
+    if not body:
+        raise AssertionError("Missing typed scalar owner")
+    fields = re.findall(r"std::int32_t (word_[0-9a-f]{6})\{\};", body.group(1))
+    remainder = re.sub(r"std::int32_t word_[0-9a-f]{6}\{\};", "", body.group(1))
+    if len(fields) != 71 or len(set(fields)) != len(fields) or remainder.strip():
+        raise AssertionError("Scalar owner must contain71 independent signed32 fields, no indexed storage")
+    compact = re.sub(r"\s+", "", source)
+    for field in fields:
+        suffix = field.removeprefix("word_")
+        getter = f"NativeRetailGameSession::record_word_{suffix}(RetailGameSessionFailure&failure)constnoexcept{{if(!validate_current_thread(failure))return{{}};returnscalar_values_.{field};}}"
+        setter = f"NativeRetailGameSession::store_record_word_{suffix}_from_source(std::int32_tvalue,RetailGameSessionFailure&failure)noexcept{{if(!validate_current_thread(failure))returnfalse;scalar_values_.{field}=value;returntrue;}}"
+        if getter not in compact or setter not in compact:
+            raise AssertionError(f"Native scalar must access its named field with thread admission: {field}")
+    alias_getter = "NativeRetailGameSession::record_word_64e860(RetailGameSessionFailure&failure)constnoexcept{if(!validate_current_thread(failure))return{};returnstd::bit_cast<std::int32_t>(auxiliary_texture_.gate_word_);}"
+    alias_setter = "NativeRetailGameSession::store_record_word_64e860_from_source(std::int32_tvalue,RetailGameSessionFailure&failure)noexcept{if(!validate_current_thread(failure))returnfalse;auxiliary_texture_.gate_word_=std::bit_cast<std::uint32_t>(value);returntrue;}"
+    if alias_getter not in compact or alias_setter not in compact or "word_64e860" in values:
+        raise AssertionError("Source64E860 must share the actual auxiliary-texture owner, no duplicate storage")
+    return {"status": "PASS", "independent_fields": len(fields), "shared_existing_owners": 1, "runtime_slot_apis": 0}
+
+
 def build_and_verify(build_dir: Path, write_receipts: bool) -> tuple[dict, dict]:
     """Verify compiled strict Stage-B outputs, run all three v2 executables, and build proof/receipt dicts."""
     fork_root, parent_root = resolve_roots()
+    scalar_storage = audit_native_scalar_storage(fork_root)
     elf_path = parent_root / "research/inputs/SLUS_214.10"
     manifest_path = parent_root / "launchers/oracle_original_manifest.json"
     originals = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -227,6 +405,7 @@ def build_and_verify(build_dir: Path, write_receipts: bool) -> tuple[dict, dict]
         raise AssertionError(f"E2 differential count/pass mismatch: {m.group(0)} vs {len(e2_addrs)} emitted")
     e2_chk.update(total=total_e2, passed=passed_e2, mismatches=mismatches, timeouts=timeouts, planted_defects=m.group(5))
 
+    print(f"native scalar storage: {scalar_storage}")
     source_sha = {rel: sha256_file(fork_root / rel) for rel in REQUIRED_SOURCE_FILES}
     for name in ("native_typed_retail_v2.hpp", "native_typed_retail_v2.cpp", "e2_dispatch.inc"):
         source_sha[f"b/{v2_subdir}/{name}"] = sha256_file(v2_dir / name)
@@ -267,6 +446,7 @@ def build_and_verify(build_dir: Path, write_receipts: bool) -> tuple[dict, dict]
             e2_chk,
             retail_chk,
             {"name": "native-object", **archive_info},
+            {"name": "native-scalar-storage", **scalar_storage},
         ],
     }
 

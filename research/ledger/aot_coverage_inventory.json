@@ -31262,7 +31262,7 @@
   "memory_abi_transform": {
     "transformed_count": 690,
     "in_scope_total": 15670,
-    "note": "Compiled, independently differential-tested native/Stage-B functions (2 overlay initializers + 688 strict Stage-B SLUS_214.10 functions). General full-game runtime integration remains open.",
+    "note": "2 historical state-verified overlay initializers plus688 strict compiled SLUS units (604 constructed/reference E2 and84 Session-bound); these are not688 historical-state comparisons. Ownership/native admission and full-game integration remain separate.",
     "functions": [
       {
         "module": "GAMER.ovl",
@@ -34718,8 +34718,8 @@
     "measurement": {
       "proof_path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-overlay-initializers\\transform_proof.json",
       "proof_sha256": "70a8babd79becacbfb4a537396ceaf6c8231bb9ea327610fcb24d46253c07283",
-      "receipt_path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/legacy-proof06/VERIFICATION.json",
-      "receipt_sha256": "cb94fbb87bb1ed83c1bdb1c34a1c8e6bce127089ae9c0ea619a6c65920df6b8f",
+      "receipt_path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/legacy-proof07/VERIFICATION.json",
+      "receipt_sha256": "23e94e0fcd975f894609a0b3647e667e23792e3f74d2f48cdd1e507dea86a571",
       "external_build_dir": "D:\\Codex\\work\\mkar-pivot-20261201\\build"
     },
     "additional_measurements": [
@@ -38167,10 +38167,10 @@
             "native_name": "fn_0052a1c0"
           }
         ],
-        "proof_path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/strict-proof06/V2_STAGE_B_PROOF.json",
-        "proof_sha256": "a5880bd651a80dcaf3f485718aff15725278f0a3464fffa52097be9aa145a36b",
-        "receipt_path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/strict-proof06/V2_STAGE_B_RECEIPT.json",
-        "receipt_sha256": "df368364cd1b4256508c787759921f4729190cd3778d24899854e74f6d8b3367"
+        "proof_path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/strict-proof07/V2_STAGE_B_PROOF.json",
+        "proof_sha256": "be7d82b7a909d8726e128aeb11cc6bf55c45994ec16b9ce1747d236fcf112186",
+        "receipt_path": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/strict-proof07/V2_STAGE_B_RECEIPT.json",
+        "receipt_sha256": "150a662931d483a0d08ff4817072e70a50111228d84e4e6ec404ccfd381efff1"
       }
     ]
   },

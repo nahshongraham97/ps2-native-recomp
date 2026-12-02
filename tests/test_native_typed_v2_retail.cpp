@@ -73,6 +73,105 @@ int main() {
                 check(value && std::bit_cast<std::uint32_t>(*value) == (raw ^ 0xdeadbeefu), "Session getter observes existing Records word bit-exactly");
             }
         }
+        struct ScalarBinding {Getter get;Store store;};
+        const std::array<ScalarBinding,72> scalar_words{{
+            {&NativeRetailGameSession::record_word_64deb0,&NativeRetailGameSession::store_record_word_64deb0_from_source},
+            {&NativeRetailGameSession::record_word_64deb4,&NativeRetailGameSession::store_record_word_64deb4_from_source},
+            {&NativeRetailGameSession::record_word_64dfa8,&NativeRetailGameSession::store_record_word_64dfa8_from_source},
+            {&NativeRetailGameSession::record_word_64dfac,&NativeRetailGameSession::store_record_word_64dfac_from_source},
+            {&NativeRetailGameSession::record_word_64dfcc,&NativeRetailGameSession::store_record_word_64dfcc_from_source},
+            {&NativeRetailGameSession::record_word_64dfd0,&NativeRetailGameSession::store_record_word_64dfd0_from_source},
+            {&NativeRetailGameSession::record_word_64dfd4,&NativeRetailGameSession::store_record_word_64dfd4_from_source},
+            {&NativeRetailGameSession::record_word_64e09c,&NativeRetailGameSession::store_record_word_64e09c_from_source},
+            {&NativeRetailGameSession::record_word_64e0ac,&NativeRetailGameSession::store_record_word_64e0ac_from_source},
+            {&NativeRetailGameSession::record_word_64e0b4,&NativeRetailGameSession::store_record_word_64e0b4_from_source},
+            {&NativeRetailGameSession::record_word_64e0bc,&NativeRetailGameSession::store_record_word_64e0bc_from_source},
+            {&NativeRetailGameSession::record_word_64e0c4,&NativeRetailGameSession::store_record_word_64e0c4_from_source},
+            {&NativeRetailGameSession::record_word_64e0e0,&NativeRetailGameSession::store_record_word_64e0e0_from_source},
+            {&NativeRetailGameSession::record_word_64e148,&NativeRetailGameSession::store_record_word_64e148_from_source},
+            {&NativeRetailGameSession::record_word_64e1cc,&NativeRetailGameSession::store_record_word_64e1cc_from_source},
+            {&NativeRetailGameSession::record_word_64e1d0,&NativeRetailGameSession::store_record_word_64e1d0_from_source},
+            {&NativeRetailGameSession::record_word_64e1e8,&NativeRetailGameSession::store_record_word_64e1e8_from_source},
+            {&NativeRetailGameSession::record_word_64e2a4,&NativeRetailGameSession::store_record_word_64e2a4_from_source},
+            {&NativeRetailGameSession::record_word_64e2a8,&NativeRetailGameSession::store_record_word_64e2a8_from_source},
+            {&NativeRetailGameSession::record_word_64e2ac,&NativeRetailGameSession::store_record_word_64e2ac_from_source},
+            {&NativeRetailGameSession::record_word_64e6ac,&NativeRetailGameSession::store_record_word_64e6ac_from_source},
+            {&NativeRetailGameSession::record_word_64e784,&NativeRetailGameSession::store_record_word_64e784_from_source},
+            {&NativeRetailGameSession::record_word_64e788,&NativeRetailGameSession::store_record_word_64e788_from_source},
+            {&NativeRetailGameSession::record_word_64e78c,&NativeRetailGameSession::store_record_word_64e78c_from_source},
+            {&NativeRetailGameSession::record_word_64e790,&NativeRetailGameSession::store_record_word_64e790_from_source},
+            {&NativeRetailGameSession::record_word_64e7a0,&NativeRetailGameSession::store_record_word_64e7a0_from_source},
+            {&NativeRetailGameSession::record_word_64e7fc,&NativeRetailGameSession::store_record_word_64e7fc_from_source},
+            {&NativeRetailGameSession::record_word_64e85c,&NativeRetailGameSession::store_record_word_64e85c_from_source},
+            {&NativeRetailGameSession::record_word_64e860,&NativeRetailGameSession::store_record_word_64e860_from_source},
+            {&NativeRetailGameSession::record_word_64e874,&NativeRetailGameSession::store_record_word_64e874_from_source},
+            {&NativeRetailGameSession::record_word_64e878,&NativeRetailGameSession::store_record_word_64e878_from_source},
+            {&NativeRetailGameSession::record_word_64e904,&NativeRetailGameSession::store_record_word_64e904_from_source},
+            {&NativeRetailGameSession::record_word_64e908,&NativeRetailGameSession::store_record_word_64e908_from_source},
+            {&NativeRetailGameSession::record_word_64e9cc,&NativeRetailGameSession::store_record_word_64e9cc_from_source},
+            {&NativeRetailGameSession::record_word_64ea04,&NativeRetailGameSession::store_record_word_64ea04_from_source},
+            {&NativeRetailGameSession::record_word_64ea80,&NativeRetailGameSession::store_record_word_64ea80_from_source},
+            {&NativeRetailGameSession::record_word_64eae0,&NativeRetailGameSession::store_record_word_64eae0_from_source},
+            {&NativeRetailGameSession::record_word_64eb34,&NativeRetailGameSession::store_record_word_64eb34_from_source},
+            {&NativeRetailGameSession::record_word_64eb54,&NativeRetailGameSession::store_record_word_64eb54_from_source},
+            {&NativeRetailGameSession::record_word_64eb70,&NativeRetailGameSession::store_record_word_64eb70_from_source},
+            {&NativeRetailGameSession::record_word_64eb7c,&NativeRetailGameSession::store_record_word_64eb7c_from_source},
+            {&NativeRetailGameSession::record_word_64eb80,&NativeRetailGameSession::store_record_word_64eb80_from_source},
+            {&NativeRetailGameSession::record_word_64eb84,&NativeRetailGameSession::store_record_word_64eb84_from_source},
+            {&NativeRetailGameSession::record_word_64eb88,&NativeRetailGameSession::store_record_word_64eb88_from_source},
+            {&NativeRetailGameSession::record_word_64ecfc,&NativeRetailGameSession::store_record_word_64ecfc_from_source},
+            {&NativeRetailGameSession::record_word_64ed04,&NativeRetailGameSession::store_record_word_64ed04_from_source},
+            {&NativeRetailGameSession::record_word_64ed8c,&NativeRetailGameSession::store_record_word_64ed8c_from_source},
+            {&NativeRetailGameSession::record_word_64ed98,&NativeRetailGameSession::store_record_word_64ed98_from_source},
+            {&NativeRetailGameSession::record_word_64edf4,&NativeRetailGameSession::store_record_word_64edf4_from_source},
+            {&NativeRetailGameSession::record_word_64edfc,&NativeRetailGameSession::store_record_word_64edfc_from_source},
+            {&NativeRetailGameSession::record_word_64eee4,&NativeRetailGameSession::store_record_word_64eee4_from_source},
+            {&NativeRetailGameSession::record_word_64ef04,&NativeRetailGameSession::store_record_word_64ef04_from_source},
+            {&NativeRetailGameSession::record_word_64ef08,&NativeRetailGameSession::store_record_word_64ef08_from_source},
+            {&NativeRetailGameSession::record_word_64ef10,&NativeRetailGameSession::store_record_word_64ef10_from_source},
+            {&NativeRetailGameSession::record_word_64ef20,&NativeRetailGameSession::store_record_word_64ef20_from_source},
+            {&NativeRetailGameSession::record_word_64ef44,&NativeRetailGameSession::store_record_word_64ef44_from_source},
+            {&NativeRetailGameSession::record_word_64ef60,&NativeRetailGameSession::store_record_word_64ef60_from_source},
+            {&NativeRetailGameSession::record_word_64ef6c,&NativeRetailGameSession::store_record_word_64ef6c_from_source},
+            {&NativeRetailGameSession::record_word_64ef70,&NativeRetailGameSession::store_record_word_64ef70_from_source},
+            {&NativeRetailGameSession::record_word_64ef84,&NativeRetailGameSession::store_record_word_64ef84_from_source},
+            {&NativeRetailGameSession::record_word_64f080,&NativeRetailGameSession::store_record_word_64f080_from_source},
+            {&NativeRetailGameSession::record_word_64f094,&NativeRetailGameSession::store_record_word_64f094_from_source},
+            {&NativeRetailGameSession::record_word_64f098,&NativeRetailGameSession::store_record_word_64f098_from_source},
+            {&NativeRetailGameSession::record_word_64f0a8,&NativeRetailGameSession::store_record_word_64f0a8_from_source},
+            {&NativeRetailGameSession::record_word_64f140,&NativeRetailGameSession::store_record_word_64f140_from_source},
+            {&NativeRetailGameSession::record_word_64f218,&NativeRetailGameSession::store_record_word_64f218_from_source},
+            {&NativeRetailGameSession::record_word_64f270,&NativeRetailGameSession::store_record_word_64f270_from_source},
+            {&NativeRetailGameSession::record_word_64f3ac,&NativeRetailGameSession::store_record_word_64f3ac_from_source},
+            {&NativeRetailGameSession::record_word_64f3b0,&NativeRetailGameSession::store_record_word_64f3b0_from_source},
+            {&NativeRetailGameSession::record_word_64f3fc,&NativeRetailGameSession::store_record_word_64f3fc_from_source},
+            {&NativeRetailGameSession::record_word_64f400,&NativeRetailGameSession::store_record_word_64f400_from_source},
+            {&NativeRetailGameSession::record_word_64f408,&NativeRetailGameSession::store_record_word_64f408_from_source},
+        }};
+        std::array<std::int32_t,72> expected_scalars{};
+        for(const auto& word:scalar_words)check((session.get()->*word.get)(failure)==0,"independent scalar has loader-zero birth");
+        for(const auto raw:{0u,1u,0x7fffffffu,0x80000000u,0xffffffffu,0x7fc01234u}){
+            for(std::size_t i=0;i<scalar_words.size();++i){
+                const auto value=std::bit_cast<std::int32_t>(raw^static_cast<std::uint32_t>(i*0x10204081u));
+                check((session.get()->*scalar_words[i].store)(value,failure),"independent scalar boundary store");
+                expected_scalars[i]=value;
+                for(std::size_t j=0;j<scalar_words.size();++j)
+                    check((session.get()->*scalar_words[j].get)(failure)==expected_scalars[j],"native scalar write preserves every other field");
+            }
+        }
+        RetailAuxiliaryTextureFailure auxiliary_failure;
+        auto* auxiliary_texture=session->auxiliary_texture(failure);
+        check(auxiliary_texture!=nullptr,"actual auxiliary-texture owner");
+        for(const auto raw:{0u,1u,0x80000000u,0xffffffffu}){
+            check(session->store_record_word_64e860_from_source(std::bit_cast<std::int32_t>(raw),failure),"generated scalar accessor writes actual auxiliary gate");
+            const auto observed=auxiliary_texture->observe(auxiliary_failure);
+            check(observed&&observed->gate_word==raw,"generated binding shares existing auxiliary gate storage");
+            check(auxiliary_texture->store_gate_from_source(raw^0xdeadbeefu,auxiliary_failure),"actual native auxiliary producer writes shared gate");
+            const auto got=session->record_word_64e860(failure);
+            check(got&&std::bit_cast<std::uint32_t>(*got)==(raw^0xdeadbeefu),"generated binding observes actual auxiliary gate producer");
+        }
+        // Restore loader-zero input for the later source timer function.
+        for(const auto& word:scalar_words)check((session.get()->*word.store)(0,failure),"restore native scalar test input");
         rec->scene_fog.enabled_word = 0x80000000u;
         rec->renderer_notice = 0x12345678u;
         rec->renderer_source_flag = 0xffffffffu;
@@ -138,6 +237,12 @@ int main() {
                 const bool stored = (session.get()->*word.store)(0,store_failure);
                 foreign_refused = foreign_refused && !got && !stored && get_failure.kind == RetailGameSessionError::wrong_thread && store_failure.kind == RetailGameSessionError::wrong_thread;
             }
+            for(const auto& word:scalar_words){
+                RetailGameSessionFailure get_failure,store_failure;
+                foreign_refused=foreign_refused&&!(session.get()->*word.get)(get_failure)&&
+                    !(session.get()->*word.store)(-1,store_failure)&&
+                    get_failure.kind==RetailGameSessionError::wrong_thread&&store_failure.kind==RetailGameSessionError::wrong_thread;
+            }
             RetailGameSessionFailure f7, f8;
             fn_001f0540_arg4 foreign_timer{10u};
             foreign_refused = foreign_refused &&
@@ -146,7 +251,7 @@ int main() {
                 !fn_001f0540(*session, f8, foreign_timer).has_value() &&
                 f8.kind == RetailGameSessionError::wrong_thread &&
                 !session->fx_random_state_word(f7).has_value() &&
-                !session->gp_scalar_word<0x0064deb0u>(f8).has_value();
+                !session->record_word_64deb0(f8).has_value();
         }).join();
         check(foreign_refused, "foreign-thread v2 session calls refuse by wrong_thread");
         const auto kept = fn_00342fb0(*session, failure);
@@ -172,7 +277,7 @@ int main() {
         const auto before_tick = fn_001f0540(*session, failure, timer_arg);
         check(before_tick.has_value() && *before_tick == 1ull,
               "fn_001f0540 sees loader-zero 0x0064deb0 < 5");
-        check(session->store_gp_scalar_word_from_source<0x0064deb0u>(5, failure),
+        check(session->store_record_word_64deb0_from_source(5, failure),
               "store audited gp scalar 0x0064deb0");
         const auto at_tick = fn_001f0540(*session, failure, timer_arg);
         check(at_tick.has_value() && *at_tick == 0ull,

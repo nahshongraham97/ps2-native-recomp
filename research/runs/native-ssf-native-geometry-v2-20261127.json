@@ -5183,5 +5183,84 @@
     },
     "whole_game_acceptance": "OPEN",
     "oracle_runs": 0
+  },
+  "native_automation_foundation_20261202": {
+    "status": "SCALAR_OWNER_AND_SLOT_API_CORRECTION_VERIFIED_AUTOMATION_EXPANSION_ACTIVE",
+    "base_fork": "c5c4af3b56d3c9a3d4eb66aa8d5ed153fc58d521",
+    "base_parent": "78970227f22a5722cfdee586f822fd51bd1d5811",
+    "production_changes": [
+      "Removed72-slot shared array/runtime indexed scalar API; concrete thread-validated native accessors now use71 independent typed fields and the existing auxiliary-texture gate owner.",
+      "Source64E860 no longer has duplicate Session state; actual native producer and generated accessor share the same owner.",
+      "Ledger checker now requires source-bound native storage audit. Replaced two legacy factory/math/scene-symbol override fixtures with actual0406/0407/0408 callback closure."
+    ],
+    "evidence_level": "compiled and tested native component; current headless startup remains named218FA0 stop, zero game/movie frames",
+    "verification": {
+      "strict_compiled": 688,
+      "constructed_reference_e2": 604,
+      "session_bound": 84,
+      "legacy_state_verified": 2,
+      "structural_source_plants_rejected": 4,
+      "actual_cpp_source_plants_rejected": 3,
+      "private_cpp_positive_controls": 1,
+      "baseline": {
+        "passed": 65,
+        "total": 65
+      },
+      "component_clients": {
+        "passed": 31,
+        "total": 31
+      },
+      "baseline_scope": "Full96 executions retained; Texture fixture expectation failed in2 executions, corrected to actual duplicate-context reentrant contract;94 unchanged successful binary hashes rechecked,2 affected executions rerun and passed. No production guard weakened."
+    },
+    "limits": [
+      "Direct-GP audit72 fields/1419 candidate sites is bounded and not source-wide type/alias-role proof. No new ownership/native credit inferred.",
+      "Specskin218FA0 is IDDC; actualMatFX attach is1D6FF0 ID120. Runtime stop label corrected from original strings/callers.",
+      "No whole-game accepted native frames/audio, new oracle run, or all-path coverage claim.",
+      "Current new inventory/owner/lowering automation workers are still in progress; unproved conversions remain explicit refusals."
+    ],
+    "ledger": {
+      "verified_owners": 20,
+      "transformed": 690,
+      "native": 236,
+      "new_native_credit": 0
+    },
+    "source_records": {
+      "specskin_matfx_contract": {
+        "path": "D:\\Codex\\work\\mkar-matfx-20261202\\SPECSKIN_MATFX_SOURCE_CONTRACT01.json",
+        "sha256": "218ed0107e222d3c68473d102aaa213a6df8e902e2a52b1d1e861eb81761f7dd"
+      },
+      "native_credit_audit": {
+        "path": "D:\\Codex\\work\\mkar-native-credit-20261202\\NATIVE_CREDIT_AUDIT02.json",
+        "sha256": "02a2af9ff35140518764e3df0db04d30c915707abfe34190a2a424a317b49b87"
+      }
+    },
+    "artifacts": {
+      "BASELINE_RECOVERY.json": "48e4d06e8ff882558266cf6d062f017c5ead6fffa00c2636c2f20982edc4bff4",
+      "PROTECTION.json": "23850e452cca5f7cb6ef4c06776181957884b909cbbe95f3ca8650a2accea69b",
+      "SCALAR_IDENTITY_AUDIT.json": "b2c0bbedf5dd52b894d8345133a48fa85958f5c6a95e5de2b7ed8525261578e4",
+      "SESSION_SOURCE_PLANTS.json": "e84971c9a78b24f136f0aa5986b3d25aa07ae5dcaba50ab93e98262084d0deb2",
+      "STRUCTURAL_PLANTS.json": "3f3e663a6e670c82fca92159507ed096bce2774991a0a8a04c2e2d30e39c6301",
+      "FULL_VALIDATION.json": "99ed5e07cf96d75f968791627744434faa656104ee371973cf3dd84a28419cff",
+      "CANONICAL_GATES.json": "21bfdf227b7401654126c6466f4671847ad905046dad468b44a2adad3ba91d98"
+    },
+    "whole_game_acceptance": "OPEN",
+    "fresh_gates": {
+      "full_existence_validation": "PASS all25 groups",
+      "canonical_all": "PASS",
+      "canonical_headless": "PASS requiredSpecskin218FA0stop,0game/movieframes",
+      "canonical_negative": "PASS build-only",
+      "sync": "PASS14artifacts+3docs"
+    },
+    "failed_attempts": [
+      "Texture duplicate-construction fixture expectedowner instead of actualreentrant; correctedfixture only,2 affected executions rerun.",
+      "Fullvalidation first invoked without required explicit source-bound D build setting; preservedfailure, rerun with actualB passed.",
+      "Canonical wrapper first output/build root selections were outside its configured common work root; preservedfailures, corrected per-process root and all3phases passed."
+    ],
+    "preserved_untracked_ownership_script": {
+      "path": "tools/research/prove_executed_library_ownership.py",
+      "sha256": "95e043bac3cf0d7ef9753ed5ecd6bf2e3d753125449c3885a1e3ef1659f02343",
+      "tracked": false,
+      "action": "preserved untouched; excluded from commit"
+    }
   }
 }

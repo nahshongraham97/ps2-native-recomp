@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "checker_sha256": "7d4ed06af5073cf26dafc5da797f8079b2803333ab101b54ab829597963c91e0",
+  "cases": [
+    {
+      "name": "positive",
+      "status": "PASS",
+      "observed": {
+        "status": "PASS",
+        "independent_fields": 71,
+        "shared_existing_owners": 1,
+        "runtime_slot_apis": 0
+      }
+    },
+    {
+      "name": "indexed_storage",
+      "status": "REJECTED",
+      "reason": "Scalar owner must contain71 independent signed32 fields, no indexed storage"
+    },
+    {
+      "name": "wrong_native_field",
+      "status": "REJECTED",
+      "reason": "Native scalar must access its named field with thread admission: word_64deb0"
+    },
+    {
+      "name": "wrong_existing_owner",
+      "status": "REJECTED",
+      "reason": "Source64E860 must share the actual auxiliary-texture owner, no duplicate storage"
+    },
+    {
+      "name": "missing_thread_admission",
+      "status": "REJECTED",
+      "reason": "Native scalar must access its named field with thread admission: word_64deb0"
+    }
+  ]
+}

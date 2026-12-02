@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "phases": [
+    {
+      "phase": "all",
+      "argv": [
+        "python",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py",
+        "D:\\Codex\\work\\mkar-scalar-fields-20261202\\canonical-gates09\\all",
+        "all"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": "headless",
+      "argv": [
+        "python",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py",
+        "D:\\Codex\\work\\mkar-scalar-fields-20261202\\canonical-gates09\\headless",
+        "headless"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "phase": "negative",
+      "argv": [
+        "python",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\run_check.py",
+        "D:\\Codex\\work\\mkar-scalar-fields-20261202\\canonical-gates09\\negative",
+        "negative"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    }
+  ],
+  "negative_scope": "build-only; no claim of unresolved-link refusal or whole-game acceptance"
+}

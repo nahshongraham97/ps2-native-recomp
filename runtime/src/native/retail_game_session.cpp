@@ -453,25 +453,580 @@ bool NativeRetailGameSession::random_seed_26d8e0(
     }
     return true;
 }
-std::optional<std::int32_t> NativeRetailGameSession::audited_gp_scalar_word(
-    std::uint32_t slot, RetailGameSessionFailure& failure) const noexcept {
-    if (!validate_current_thread(failure)) return {};
-    if (slot >= audited_gp_scalars_.size()) {
-        failure.kind = RetailGameSessionError::wrong_thread;
-        failure.operation = "audited $gp scalar slot out of range";
-        return {};
-    }
-    return audited_gp_scalars_[slot];
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64deb0(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64deb0;
 }
-bool NativeRetailGameSession::store_audited_gp_scalar_word_from_source(
-    std::uint32_t slot, std::int32_t value, RetailGameSessionFailure& failure) noexcept {
-    if (!validate_current_thread(failure)) return false;
-    if (slot >= audited_gp_scalars_.size()) {
-        failure.kind = RetailGameSessionError::wrong_thread;
-        failure.operation = "audited $gp scalar slot out of range";
-        return false;
-    }
-    audited_gp_scalars_[slot] = value;
-    return true;
+bool NativeRetailGameSession::store_record_word_64deb0_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64deb0=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64deb4(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64deb4;
+}
+bool NativeRetailGameSession::store_record_word_64deb4_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64deb4=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64dfa8(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64dfa8;
+}
+bool NativeRetailGameSession::store_record_word_64dfa8_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64dfa8=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64dfac(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64dfac;
+}
+bool NativeRetailGameSession::store_record_word_64dfac_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64dfac=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64dfcc(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64dfcc;
+}
+bool NativeRetailGameSession::store_record_word_64dfcc_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64dfcc=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64dfd0(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64dfd0;
+}
+bool NativeRetailGameSession::store_record_word_64dfd0_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64dfd0=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64dfd4(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64dfd4;
+}
+bool NativeRetailGameSession::store_record_word_64dfd4_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64dfd4=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e09c(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e09c;
+}
+bool NativeRetailGameSession::store_record_word_64e09c_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e09c=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e0ac(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e0ac;
+}
+bool NativeRetailGameSession::store_record_word_64e0ac_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e0ac=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e0b4(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e0b4;
+}
+bool NativeRetailGameSession::store_record_word_64e0b4_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e0b4=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e0bc(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e0bc;
+}
+bool NativeRetailGameSession::store_record_word_64e0bc_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e0bc=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e0c4(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e0c4;
+}
+bool NativeRetailGameSession::store_record_word_64e0c4_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e0c4=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e0e0(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e0e0;
+}
+bool NativeRetailGameSession::store_record_word_64e0e0_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e0e0=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e148(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e148;
+}
+bool NativeRetailGameSession::store_record_word_64e148_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e148=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e1cc(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e1cc;
+}
+bool NativeRetailGameSession::store_record_word_64e1cc_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e1cc=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e1d0(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e1d0;
+}
+bool NativeRetailGameSession::store_record_word_64e1d0_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e1d0=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e1e8(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e1e8;
+}
+bool NativeRetailGameSession::store_record_word_64e1e8_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e1e8=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e2a4(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e2a4;
+}
+bool NativeRetailGameSession::store_record_word_64e2a4_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e2a4=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e2a8(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e2a8;
+}
+bool NativeRetailGameSession::store_record_word_64e2a8_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e2a8=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e2ac(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e2ac;
+}
+bool NativeRetailGameSession::store_record_word_64e2ac_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e2ac=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e6ac(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e6ac;
+}
+bool NativeRetailGameSession::store_record_word_64e6ac_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e6ac=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e784(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e784;
+}
+bool NativeRetailGameSession::store_record_word_64e784_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e784=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e788(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e788;
+}
+bool NativeRetailGameSession::store_record_word_64e788_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e788=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e78c(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e78c;
+}
+bool NativeRetailGameSession::store_record_word_64e78c_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e78c=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e790(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e790;
+}
+bool NativeRetailGameSession::store_record_word_64e790_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e790=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e7a0(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e7a0;
+}
+bool NativeRetailGameSession::store_record_word_64e7a0_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e7a0=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e7fc(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e7fc;
+}
+bool NativeRetailGameSession::store_record_word_64e7fc_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e7fc=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e85c(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e85c;
+}
+bool NativeRetailGameSession::store_record_word_64e85c_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e85c=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e860(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return std::bit_cast<std::int32_t>(auxiliary_texture_.gate_word_);
+}
+bool NativeRetailGameSession::store_record_word_64e860_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    auxiliary_texture_.gate_word_=std::bit_cast<std::uint32_t>(value);return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e874(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e874;
+}
+bool NativeRetailGameSession::store_record_word_64e874_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e874=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e878(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e878;
+}
+bool NativeRetailGameSession::store_record_word_64e878_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e878=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e904(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e904;
+}
+bool NativeRetailGameSession::store_record_word_64e904_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e904=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e908(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e908;
+}
+bool NativeRetailGameSession::store_record_word_64e908_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e908=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64e9cc(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64e9cc;
+}
+bool NativeRetailGameSession::store_record_word_64e9cc_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64e9cc=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ea04(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ea04;
+}
+bool NativeRetailGameSession::store_record_word_64ea04_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ea04=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ea80(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ea80;
+}
+bool NativeRetailGameSession::store_record_word_64ea80_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ea80=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eae0(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64eae0;
+}
+bool NativeRetailGameSession::store_record_word_64eae0_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64eae0=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eb34(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64eb34;
+}
+bool NativeRetailGameSession::store_record_word_64eb34_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64eb34=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eb54(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64eb54;
+}
+bool NativeRetailGameSession::store_record_word_64eb54_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64eb54=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eb70(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64eb70;
+}
+bool NativeRetailGameSession::store_record_word_64eb70_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64eb70=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eb7c(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64eb7c;
+}
+bool NativeRetailGameSession::store_record_word_64eb7c_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64eb7c=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eb80(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64eb80;
+}
+bool NativeRetailGameSession::store_record_word_64eb80_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64eb80=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eb84(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64eb84;
+}
+bool NativeRetailGameSession::store_record_word_64eb84_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64eb84=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eb88(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64eb88;
+}
+bool NativeRetailGameSession::store_record_word_64eb88_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64eb88=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ecfc(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ecfc;
+}
+bool NativeRetailGameSession::store_record_word_64ecfc_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ecfc=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ed04(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ed04;
+}
+bool NativeRetailGameSession::store_record_word_64ed04_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ed04=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ed8c(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ed8c;
+}
+bool NativeRetailGameSession::store_record_word_64ed8c_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ed8c=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ed98(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ed98;
+}
+bool NativeRetailGameSession::store_record_word_64ed98_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ed98=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64edf4(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64edf4;
+}
+bool NativeRetailGameSession::store_record_word_64edf4_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64edf4=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64edfc(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64edfc;
+}
+bool NativeRetailGameSession::store_record_word_64edfc_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64edfc=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64eee4(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64eee4;
+}
+bool NativeRetailGameSession::store_record_word_64eee4_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64eee4=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ef04(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ef04;
+}
+bool NativeRetailGameSession::store_record_word_64ef04_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ef04=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ef08(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ef08;
+}
+bool NativeRetailGameSession::store_record_word_64ef08_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ef08=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ef10(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ef10;
+}
+bool NativeRetailGameSession::store_record_word_64ef10_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ef10=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ef20(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ef20;
+}
+bool NativeRetailGameSession::store_record_word_64ef20_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ef20=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ef44(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ef44;
+}
+bool NativeRetailGameSession::store_record_word_64ef44_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ef44=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ef60(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ef60;
+}
+bool NativeRetailGameSession::store_record_word_64ef60_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ef60=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ef6c(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ef6c;
+}
+bool NativeRetailGameSession::store_record_word_64ef6c_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ef6c=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ef70(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ef70;
+}
+bool NativeRetailGameSession::store_record_word_64ef70_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ef70=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64ef84(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64ef84;
+}
+bool NativeRetailGameSession::store_record_word_64ef84_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64ef84=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f080(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f080;
+}
+bool NativeRetailGameSession::store_record_word_64f080_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f080=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f094(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f094;
+}
+bool NativeRetailGameSession::store_record_word_64f094_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f094=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f098(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f098;
+}
+bool NativeRetailGameSession::store_record_word_64f098_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f098=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f0a8(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f0a8;
+}
+bool NativeRetailGameSession::store_record_word_64f0a8_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f0a8=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f140(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f140;
+}
+bool NativeRetailGameSession::store_record_word_64f140_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f140=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f218(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f218;
+}
+bool NativeRetailGameSession::store_record_word_64f218_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f218=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f270(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f270;
+}
+bool NativeRetailGameSession::store_record_word_64f270_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f270=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f3ac(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f3ac;
+}
+bool NativeRetailGameSession::store_record_word_64f3ac_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f3ac=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f3b0(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f3b0;
+}
+bool NativeRetailGameSession::store_record_word_64f3b0_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f3b0=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f3fc(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f3fc;
+}
+bool NativeRetailGameSession::store_record_word_64f3fc_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f3fc=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f400(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f400;
+}
+bool NativeRetailGameSession::store_record_word_64f400_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f400=value;return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::record_word_64f408(RetailGameSessionFailure& failure)const noexcept {
+    if(!validate_current_thread(failure))return {};
+    return scalar_values_.word_64f408;
+}
+bool NativeRetailGameSession::store_record_word_64f408_from_source(std::int32_t value,RetailGameSessionFailure& failure)noexcept {
+    if(!validate_current_thread(failure))return false;
+    scalar_values_.word_64f408=value;return true;
 }
 } // namespace mka::retail

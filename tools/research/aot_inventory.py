@@ -341,6 +341,8 @@ def verify_native_typed_v2_measurement(admitted_file, group, originals, input_ma
         "cmake/native_typed.cmake", "tests/test_native_typed_v2.cpp",
         "tests/test_native_typed_v2_e2.cpp", "tests/test_native_typed_v2_retail.cpp",
         "runtime/include/mka/retail_game_session.hpp", "runtime/src/native/retail_game_session.cpp",
+        "tools/research/verify_native_typed_v2.py", "runtime/include/mka/retail_scalar_values.hpp",
+        "runtime/include/mka/retail_auxiliary_texture.hpp", "runtime/src/native/retail_auxiliary_texture.cpp",
         v2_dir + "/native_typed_retail_v2.hpp", v2_dir + "/native_typed_retail_v2.cpp", v2_dir + "/e2_dispatch.inc",
     }
     if not required_sources <= sources.keys():
@@ -380,7 +382,7 @@ def verify_native_typed_v2_measurement(admitted_file, group, originals, input_ma
     if e2_addrs != e2_expected or sorted(set(decls) - set(e2_addrs)) != sess_expected:
         raise AssertionError("Stage-B v2 E2/session partition differs from generated dispatch table")
     checks = {item["name"]: item for item in receipt.get("checks", [])}
-    required_checks = {"v2-unit", "v2-e2", "v2-retail", "native-object"}
+    required_checks = {"v2-unit", "v2-e2", "v2-retail", "native-object", "native-scalar-storage"}
     if not required_checks <= checks.keys() or any(checks[key].get("status") != "PASS" for key in required_checks):
         raise AssertionError("Stage-B v2 verification checks incomplete")
     for key, bin_path in (("v2-unit", "b/test_native_typed_v2.exe"),
@@ -388,6 +390,10 @@ def verify_native_typed_v2_measurement(admitted_file, group, originals, input_ma
                           ("v2-retail", "b/test_native_typed_v2_retail.exe")):
         if checks[key].get("exit_code") != 0 or checks[key].get("binary_sha256") != sha(admitted_file(bin_path)):
             raise AssertionError("Stage-B v2 test executable changed or failed: " + key)
+    storage = checks["native-scalar-storage"]
+    if (storage.get("independent_fields") != 71 or storage.get("shared_existing_owners") != 1
+        or storage.get("runtime_slot_apis") != 0):
+        raise AssertionError("Stage-B native storage must use proved fields and the shared auxiliary owner")
     e2_chk = checks["v2-e2"]
     if (e2_chk.get("total") != len(e2_addrs) or e2_chk.get("passed") != len(e2_addrs)
         or e2_chk.get("mismatches") != 0 or e2_chk.get("timeouts") != 0

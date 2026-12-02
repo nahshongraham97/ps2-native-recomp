@@ -74,7 +74,7 @@ RetailStartupGate continue_first_scene_at_218fa0(NativeRetailMainState& main,
     std::shared_ptr<NativeRetailRendererCore>,StartupFailure& failure) {
     record_placeholder_hit(0,"continue_first_scene_at_218fa0",main.iteration);
     failure={StartupError::memory_owners,
-        "126420: native MatFX plugin 218FA0 and later engine effects are unbound"};
+        "126420: native Specskin plugin 218FA0 and later engine effects are unbound"};
     return RetailStartupGate::native_failure;
 }
 } // namespace mka::retail::scene_bootstrap_required

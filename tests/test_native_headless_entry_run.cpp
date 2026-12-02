@@ -214,7 +214,7 @@ int main(int argc, char** argv) {
 
     // This is a required-source-boundary test, not a completed game/frame run.
     constexpr std::string_view expected_operation =
-        "126420: native MatFX plugin 218FA0 and later engine effects are unbound";
+        "126420: native Specskin plugin 218FA0 and later engine effects are unbound";
     const bool expected_stop = !result &&
         f.kind == mka::retail::StartupError::memory_owners && f.operation &&
         std::string_view(f.operation) == expected_operation;

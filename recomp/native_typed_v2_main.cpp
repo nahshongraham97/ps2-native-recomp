@@ -203,8 +203,8 @@ int main(int argc, char** argv) {
             for (const std::uint32_t addr : kAuditedGpScalars) {
                 session_gp[addr] = recomp::NativeFieldContract{
                     addr, "mka::retail::NativeRetailGameSession",
-                    std::format("gp_scalar_word<0x{:08x}u>", addr),
-                    std::format("store_gp_scalar_word_from_source<0x{:08x}u>", addr),
+                    std::format("record_word_{:06x}", addr),
+                    std::format("store_record_word_{:06x}_from_source", addr),
                     "RetailGameSessionFailure", recomp::NativeValueType::signed_word,
                 };
             }

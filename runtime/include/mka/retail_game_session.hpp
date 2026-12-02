@@ -1,4 +1,5 @@
 #pragma once
+#include "mka/retail_scalar_values.hpp"
 #include "mka/retail_auxiliary_words.hpp"
 #include "mka/retail_initial_task_state.hpp"
 #include "mka/retail_game_controls.hpp"
@@ -108,36 +109,150 @@ public:
     std::optional<std::uint32_t> random_next_26d4a0(RetailGameSessionFailure&) noexcept;
     bool random_seed_26d8e0(std::uint32_t seed, RetailGameSessionFailure&) noexcept;
 
-    static constexpr std::array<std::uint32_t, 72> kAuditedGpScalarAddresses{
-        0x0064deb0u, 0x0064deb4u, 0x0064dfa8u, 0x0064dfacu, 0x0064dfccu, 0x0064dfd0u,
-        0x0064dfd4u, 0x0064e09cu, 0x0064e0acu, 0x0064e0b4u, 0x0064e0bcu, 0x0064e0c4u,
-        0x0064e0e0u, 0x0064e148u, 0x0064e1ccu, 0x0064e1d0u, 0x0064e1e8u, 0x0064e2a4u,
-        0x0064e2a8u, 0x0064e2acu, 0x0064e6acu, 0x0064e784u, 0x0064e788u, 0x0064e78cu,
-        0x0064e790u, 0x0064e7a0u, 0x0064e7fcu, 0x0064e85cu, 0x0064e860u, 0x0064e874u,
-        0x0064e878u, 0x0064e904u, 0x0064e908u, 0x0064e9ccu, 0x0064ea04u, 0x0064ea80u,
-        0x0064eae0u, 0x0064eb34u, 0x0064eb54u, 0x0064eb70u, 0x0064eb7cu, 0x0064eb80u,
-        0x0064eb84u, 0x0064eb88u, 0x0064ecfcu, 0x0064ed04u, 0x0064ed8cu, 0x0064ed98u,
-        0x0064edf4u, 0x0064edfcu, 0x0064eee4u, 0x0064ef04u, 0x0064ef08u, 0x0064ef10u,
-        0x0064ef20u, 0x0064ef44u, 0x0064ef60u, 0x0064ef6cu, 0x0064ef70u, 0x0064ef84u,
-        0x0064f080u, 0x0064f094u, 0x0064f098u, 0x0064f0a8u, 0x0064f140u, 0x0064f218u,
-        0x0064f270u, 0x0064f3acu, 0x0064f3b0u, 0x0064f3fcu, 0x0064f400u, 0x0064f408u
-    };
-    static consteval std::uint32_t audited_gp_scalar_slot(std::uint32_t addr) {
-        for (std::uint32_t i = 0; i < kAuditedGpScalarAddresses.size(); ++i) {
-            if (kAuditedGpScalarAddresses[i] == addr) return i;
-        }
-        throw std::logic_error("un-audited $gp scalar address");
-    }
-    std::optional<std::int32_t> audited_gp_scalar_word(std::uint32_t slot, RetailGameSessionFailure&) const noexcept;
-    bool store_audited_gp_scalar_word_from_source(std::uint32_t slot, std::int32_t value, RetailGameSessionFailure&) noexcept;
-    template<std::uint32_t SourceAddress>
-    std::optional<std::int32_t> gp_scalar_word(RetailGameSessionFailure& f) const noexcept {
-        return audited_gp_scalar_word(audited_gp_scalar_slot(SourceAddress), f);
-    }
-    template<std::uint32_t SourceAddress>
-    bool store_gp_scalar_word_from_source(std::int32_t value, RetailGameSessionFailure& f) noexcept {
-        return store_audited_gp_scalar_word_from_source(audited_gp_scalar_slot(SourceAddress), value, f);
-    }
+    std::optional<std::int32_t> record_word_64deb0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64deb0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64deb4(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64deb4_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64dfa8(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64dfa8_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64dfac(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64dfac_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64dfcc(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64dfcc_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64dfd0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64dfd0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64dfd4(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64dfd4_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e09c(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e09c_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e0ac(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e0ac_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e0b4(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e0b4_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e0bc(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e0bc_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e0c4(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e0c4_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e0e0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e0e0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e148(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e148_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e1cc(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e1cc_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e1d0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e1d0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e1e8(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e1e8_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e2a4(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e2a4_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e2a8(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e2a8_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e2ac(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e2ac_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e6ac(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e6ac_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e784(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e784_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e788(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e788_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e78c(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e78c_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e790(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e790_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e7a0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e7a0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e7fc(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e7fc_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e85c(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e85c_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e860(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e860_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e874(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e874_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e878(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e878_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e904(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e904_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e908(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e908_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64e9cc(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64e9cc_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ea04(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ea04_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ea80(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ea80_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eae0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eae0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eb34(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eb34_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eb54(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eb54_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eb70(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eb70_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eb7c(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eb7c_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eb80(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eb80_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eb84(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eb84_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eb88(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eb88_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ecfc(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ecfc_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ed04(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ed04_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ed8c(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ed8c_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ed98(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ed98_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64edf4(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64edf4_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64edfc(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64edfc_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64eee4(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64eee4_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ef04(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ef04_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ef08(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ef08_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ef10(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ef10_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ef20(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ef20_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ef44(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ef44_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ef60(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ef60_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ef6c(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ef6c_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ef70(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ef70_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64ef84(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64ef84_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f080(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f080_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f094(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f094_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f098(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f098_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f0a8(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f0a8_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f140(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f140_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f218(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f218_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f270(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f270_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f3ac(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f3ac_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f3b0(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f3b0_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f3fc(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f3fc_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f400(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f400_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::int32_t> record_word_64f408(RetailGameSessionFailure&) const noexcept;
+    bool store_record_word_64f408_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
     // One current source-step owner shared by Main/materials/effects. Reads do
     // not refresh. Before the actual source initialization it refuses by name.
     std::shared_ptr<game::NativeMaterialGameStep> game_step(RetailGameSessionFailure&) const noexcept;
@@ -206,7 +321,7 @@ private:
     // published particle value until the next explicit210570 call.
     game::MaterialScalarWord current_scene_scalar_{0};
     game::MaterialScalarWord published_particle_scene_scalar_{0};
-    std::array<std::int32_t, kAuditedGpScalarAddresses.size()> audited_gp_scalars_{};
+    RetailScalarValues scalar_values_;
     const std::thread::id owner_thread_{std::this_thread::get_id()};
 };
 

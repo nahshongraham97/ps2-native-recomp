@@ -1,0 +1,80 @@
+#pragma once
+#include <cstdint>
+namespace mka::retail {
+// Independent loader-zero signed scalar values. Field suffixes preserve source
+// identity without retaining source addresses, offsets, slots, or byte storage.
+// Only the corresponding proved word accessors are exposed by the Session.
+struct RetailScalarValues final {
+    std::int32_t word_64deb0{};
+    std::int32_t word_64deb4{};
+    std::int32_t word_64dfa8{};
+    std::int32_t word_64dfac{};
+    std::int32_t word_64dfcc{};
+    std::int32_t word_64dfd0{};
+    std::int32_t word_64dfd4{};
+    std::int32_t word_64e09c{};
+    std::int32_t word_64e0ac{};
+    std::int32_t word_64e0b4{};
+    std::int32_t word_64e0bc{};
+    std::int32_t word_64e0c4{};
+    std::int32_t word_64e0e0{};
+    std::int32_t word_64e148{};
+    std::int32_t word_64e1cc{};
+    std::int32_t word_64e1d0{};
+    std::int32_t word_64e1e8{};
+    std::int32_t word_64e2a4{};
+    std::int32_t word_64e2a8{};
+    std::int32_t word_64e2ac{};
+    std::int32_t word_64e6ac{};
+    std::int32_t word_64e784{};
+    std::int32_t word_64e788{};
+    std::int32_t word_64e78c{};
+    std::int32_t word_64e790{};
+    std::int32_t word_64e7a0{};
+    std::int32_t word_64e7fc{};
+    std::int32_t word_64e85c{};
+    std::int32_t word_64e874{};
+    std::int32_t word_64e878{};
+    std::int32_t word_64e904{};
+    std::int32_t word_64e908{};
+    std::int32_t word_64e9cc{};
+    std::int32_t word_64ea04{};
+    std::int32_t word_64ea80{};
+    std::int32_t word_64eae0{};
+    std::int32_t word_64eb34{};
+    std::int32_t word_64eb54{};
+    std::int32_t word_64eb70{};
+    std::int32_t word_64eb7c{};
+    std::int32_t word_64eb80{};
+    std::int32_t word_64eb84{};
+    std::int32_t word_64eb88{};
+    std::int32_t word_64ecfc{};
+    std::int32_t word_64ed04{};
+    std::int32_t word_64ed8c{};
+    std::int32_t word_64ed98{};
+    std::int32_t word_64edf4{};
+    std::int32_t word_64edfc{};
+    std::int32_t word_64eee4{};
+    std::int32_t word_64ef04{};
+    std::int32_t word_64ef08{};
+    std::int32_t word_64ef10{};
+    std::int32_t word_64ef20{};
+    std::int32_t word_64ef44{};
+    std::int32_t word_64ef60{};
+    std::int32_t word_64ef6c{};
+    std::int32_t word_64ef70{};
+    std::int32_t word_64ef84{};
+    std::int32_t word_64f080{};
+    std::int32_t word_64f094{};
+    std::int32_t word_64f098{};
+    std::int32_t word_64f0a8{};
+    std::int32_t word_64f140{};
+    std::int32_t word_64f218{};
+    std::int32_t word_64f270{};
+    std::int32_t word_64f3ac{};
+    std::int32_t word_64f3b0{};
+    std::int32_t word_64f3fc{};
+    std::int32_t word_64f400{};
+    std::int32_t word_64f408{};
+};
+}
