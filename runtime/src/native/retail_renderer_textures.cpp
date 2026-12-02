@@ -1,8 +1,9 @@
 #include "mka/retail_renderer_textures.hpp"
+#include "mka/retail_renderer_texture_dictionaries.hpp"
 #include "mka/retail_game_session.hpp"
 #include "retail_main_control.hpp"
 #include <algorithm>
-#include <cctype>
+
 #include <cstring>
 #include <new>
 #include <limits>
@@ -39,11 +40,37 @@ std::shared_ptr<T> heap_object(
     return {};
 }
 
+void dictionary_failure(RetailRendererTextureFailure& f,
+    const RetailRendererTextureDictionaryFailure& detail) noexcept {
+    f={};f.operation=detail.operation;f.source_code=detail.source_code;
+    f.allocator=detail.allocator;
+    using D=RetailRendererTextureDictionaryError;
+    switch(detail.kind) {
+    case D::texture:
+        if(detail.texture.kind!=RetailRendererTextureError::none)f=detail.texture;
+        else f.kind=RetailRendererTextureError::dictionary;
+        if(detail.operation&&detail.operation[0])f.operation=detail.operation;
+        break;
+    case D::allocation:f.kind=RetailRendererTextureError::allocation;break;
+    case D::allocator:f.kind=RetailRendererTextureError::allocator;break;
+    case D::wrong_thread:f.kind=RetailRendererTextureError::wrong_thread;break;
+    case D::retired:case D::retired_dictionary:f.kind=RetailRendererTextureError::retired;break;
+    case D::foreign_owner:f.kind=RetailRendererTextureError::foreign_owner;break;
+    case D::reentrant:case D::closing:f.kind=RetailRendererTextureError::reentrant;break;
+    case D::owner:f.kind=RetailRendererTextureError::owner;break;
+    case D::context_required:f.kind=RetailRendererTextureError::context_required;break;
+    case D::after_effect_unknown:f.kind=RetailRendererTextureError::after_effect_unknown;break;
+    case D::native_exception:f.kind=RetailRendererTextureError::native_exception;break;
+    default:f.kind=RetailRendererTextureError::dictionary;break;
+    }
+}
+
 bool iequals(std::string_view a, std::string_view b) noexcept {
+    a=a.substr(0,a.find('\0'));b=b.substr(0,b.find('\0'));
     if (a.size() != b.size()) return false;
     for (std::size_t i = 0; i < a.size(); ++i) {
-        if (std::tolower(static_cast<unsigned char>(a[i])) !=
-            std::tolower(static_cast<unsigned char>(b[i]))) {
+        const auto fold=[](unsigned char c){return c>='a'&&c<='z'?static_cast<unsigned char>(c-('a'-'A')):c;};
+        if (fold(static_cast<unsigned char>(a[i])) != fold(static_cast<unsigned char>(b[i]))) {
             return false;
         }
     }
@@ -55,7 +82,7 @@ bool iequals(std::string_view a, std::string_view b) noexcept {
 struct NativeRetailTextureRecord final {
     std::string name;
     std::string mask;
-    RetailRendererTextureFilter filter{RetailRendererTextureFilter::linear};
+    RetailRendererTextureFilter filter{RetailRendererTextureFilter::nearest};
     RetailRendererTextureAddress address_u{RetailRendererTextureAddress::wrap};
     RetailRendererTextureAddress address_v{RetailRendererTextureAddress::wrap};
     NativeRetailRasterHandle raster;
@@ -81,7 +108,7 @@ NativeRetailRendererTextures::~NativeRetailRendererTextures() {
     retire();
 }
 
-bool NativeRetailRendererTextures::access(RetailRendererTextureFailure& f) const noexcept {
+bool NativeRetailRendererTextures::access(RetailRendererTextureFailure& f, bool allow_expired_session) const noexcept {
     f = {};
     if (std::this_thread::get_id() != thread_) {
         f.kind = RetailRendererTextureError::wrong_thread;
@@ -95,7 +122,13 @@ bool NativeRetailRendererTextures::access(RetailRendererTextureFailure& f) const
     }
     auto session = session_.lock();
     RetailGameSessionFailure sf;
-    if (!session || !session->validate_current_thread(sf)) {
+    if (!allow_expired_session) {
+        if (!session || !session->validate_current_thread(sf)) {
+            f.kind = RetailRendererTextureError::owner;
+            f.operation = "0408 session lease invalid";
+            return false;
+        }
+    } else if (session && !session->validate_current_thread(sf)) {
         f.kind = RetailRendererTextureError::owner;
         f.operation = "0408 session lease invalid";
         return false;
@@ -105,8 +138,9 @@ bool NativeRetailRendererTextures::access(RetailRendererTextureFailure& f) const
 
 std::shared_ptr<NativeRetailTextureRecord> NativeRetailRendererTextures::validate(
     NativeRetailTextureHandle handle,
-    RetailRendererTextureFailure& f) const noexcept {
-    if (!access(f)) return {};
+    RetailRendererTextureFailure& f,
+    bool allow_expired_session) const noexcept {
+    if (!access(f, allow_expired_session)) return {};
     if (handle.empty()) {
         f.kind = RetailRendererTextureError::invalid_handle;
         f.operation = "empty texture handle";
@@ -149,35 +183,18 @@ std::shared_ptr<NativeRetailRendererTextures> NativeRetailRendererTextures::crea
         return {};
     }
 
+    const auto retained_session=core.session_.lock();
+    RetailGameSessionFailure sf;
+    const auto retained_core=retained_session?retained_session->renderer_core(sf):nullptr;
+    if(!retained_core||retained_core.get()!=&core){f.kind=RetailRendererTextureError::owner;f.operation="0408 metadata requires actual Session-owned Core";return {};}
     auto instance = heap_object<NativeRetailRendererTextures>(allocator, f, [&](void* p) {
         return new (p) NativeRetailRendererTextures(core.session_, allocator, rasters);
     });
     if (!instance) return {};
 
-    // Recovered 0x002b8500: create default dummy texture record
-    auto default_rec = heap_object<NativeRetailTextureRecord>(allocator, f, [&](void* p) {
-        auto* rec = new (p) NativeRetailTextureRecord();
-        rec->name = "";
-        rec->mask = "";
-        rec->filter = RetailRendererTextureFilter::linear; // rwFILTERLINEAR (mode 6 or 2)
-        rec->address_u = RetailRendererTextureAddress::wrap;
-        rec->address_v = RetailRendererTextureAddress::wrap;
-        rec->ref_count = 1;
-        rec->is_default = true;
-        return rec;
-    });
-    if (!default_rec) return {};
-
-    instance->default_record_ = default_rec;
-    instance->default_handle_ = NativeRetailTextureHandle(instance, default_rec);
-    try {
-        instance->records_.push_back(default_rec);
-    } catch (...) {
-        f.kind = RetailRendererTextureError::allocation;
-        f.operation = "default texture record registration";
-        return {};
-    }
-
+    // Metadata only: Core must retain this real owner before default-dictionary
+    // birth. Original1A9E80 creates no default Texture (2B8500 was misidentified).
+    if(!core.access(cf)) {f.kind=RetailRendererTextureError::owner;f.operation="0408 metadata birth Core readmission";return {};}
     return instance;
 }
 
@@ -186,7 +203,7 @@ std::optional<NativeRetailTextureHandle> NativeRetailRendererTextures::create_te
     NativeRetailRasterHandle raster,
     RetailRendererTextureFailure& f) noexcept {
     if (!access(f)) return {};
-    if (busy_) {
+    if (busy_ || source_closing_) {
         f.kind = RetailRendererTextureError::reentrant;
         f.operation = "texture creation reentrant";
         return {};
@@ -198,19 +215,14 @@ std::optional<NativeRetailTextureHandle> NativeRetailRendererTextures::create_te
         NativeRetailRendererTextures& owner;
         ~Mutation(){owner.busy_=false;if(owner.retire_pending_)owner.finish_retire();}
     } mutation{*this};
-    if (raster.empty()) {
-        f.kind = RetailRendererTextureError::raster_required;
-        f.operation = "texture creation requires valid raster handle";
-        return {};
-    }
-
-    // Verify raster handle belongs to our connected rasters service
-    RetailRendererRasterFailure rf;
-    auto obs = rasters_->observe(raster, rf);
-    if (!obs) {
-        f.kind = RetailRendererTextureError::invalid_raster;
-        f.operation = "texture creation rejected: invalid or retired raster";
-        return {};
+    // Source1A9720 accepts a null current Raster. A nonnull Raster must be a
+    // real same-service handle; no placeholder raster is manufactured.
+    if(!raster.empty()) {
+        RetailRendererRasterFailure rf;
+        if(!rasters_->observe(raster,rf)) {
+            f.kind=RetailRendererTextureError::invalid_raster;
+            f.operation="Texture creation rejected invalid/retired Raster";f.raster=rf;return {};
+        }
     }
 
     auto record = heap_object<NativeRetailTextureRecord>(allocator_, f, [&](void* p) {
@@ -246,7 +258,7 @@ std::optional<NativeRetailTextureHandle> NativeRetailRendererTextures::create_te
         if(it!=records_.end())records_.erase(it);
         return {};
     }
-    if(!rasters_->claim_texture_raster(raster,record,f.raster)) {
+    if(!raster.empty()&&!rasters_->claim_texture_raster(raster,record,f.raster)) {
         records_.pop_back();
         f.kind=RetailRendererTextureError::raster_owner;
         f.operation=f.raster.operation;
@@ -257,9 +269,14 @@ std::optional<NativeRetailTextureHandle> NativeRetailRendererTextures::create_te
 
 bool NativeRetailRendererTextures::destroy_texture(
     NativeRetailTextureHandle handle,RetailRendererTextureFailure& f) {
-    auto rec=validate(handle,f);if(!rec)return false;
+    return destroy_texture_internal(std::move(handle), f, false);
+}
+bool NativeRetailRendererTextures::destroy_texture_internal(
+    NativeRetailTextureHandle handle,RetailRendererTextureFailure& f, bool allow_expired_session) {
+    auto rec=validate(handle,f,allow_expired_session);if(!rec)return false;
+    if(dictionaries_&&dictionaries_->busy_){f.kind=RetailRendererTextureError::reentrant;f.operation="Texture release during dictionary allocation";return false;}
+    const auto retained_self=shared_from_this();
     const auto retained_session=session_.lock();
-    if(rec->is_default)return true;
     if(rec->release_after_effect_unknown) {
         f.kind=RetailRendererTextureError::after_effect_unknown;
         f.operation="texture raster release has an unresolved prior after-effect";return false;
@@ -283,16 +300,17 @@ bool NativeRetailRendererTextures::destroy_texture(
         // Callbacks may retire this Texture manager and clear rec->raster.
         // Every raster extension/backend must still receive the same value.
         const auto raster_snapshot=rec->raster;
-        if(!rasters_->destroy_texture_raster(raster_snapshot,rec,f.raster)) {
+        if(!rasters_->destroy_texture_raster_internal(raster_snapshot,rec,f.raster,allow_expired_session)) {
             rec->release_after_effect_unknown=f.raster.kind==RetailRendererRasterError::after_effect_unknown;
             f.kind=rec->release_after_effect_unknown?RetailRendererTextureError::after_effect_unknown:RetailRendererTextureError::raster_owner;
             f.operation=f.raster.operation;return false;
         }
-        if(!access(f)||rec->retired) {
+        if(!access(f,allow_expired_session)||rec->retired) {
             f.kind=RetailRendererTextureError::after_effect_unknown;
             f.operation="texture owner retired during actual raster release";return false;
         }
     }
+    if(dictionaries_)dictionaries_->unlink_final_texture(handle);
     rec->raster={};rec->ref_count=0;rec->retired=true;
     const auto it=std::find(records_.begin(),records_.end(),rec);
     if(it!=records_.end())records_.erase(it);
@@ -302,6 +320,7 @@ bool NativeRetailRendererTextures::destroy_texture(
 std::optional<std::size_t> NativeRetailRendererTextures::add_ref(
     NativeRetailTextureHandle handle,RetailRendererTextureFailure& f) noexcept {
     auto rec=validate(handle,f);if(!rec)return {};
+    if(source_closing_){f.kind=RetailRendererTextureError::reentrant;f.operation="Texture reference acquisition during source close";return {};}
     if(rec->destroying) {f.kind=RetailRendererTextureError::reentrant;f.operation="texture reference acquisition during final release";return {};}
     if(rec->ref_count==std::numeric_limits<std::size_t>::max()) {
         f.kind=RetailRendererTextureError::reference_capacity;f.operation="native texture reference host capacity";return {};
@@ -323,9 +342,9 @@ bool NativeRetailRendererTextures::set_raster(
     RetailRendererTextureFailure& f) noexcept {
     auto rec = validate(handle, f);
     if (!rec) return false;
-    if(rec->destroying) {
+    if(rec->destroying||source_closing_) {
         f.kind=RetailRendererTextureError::reentrant;
-        f.operation="texture raster exchange during final release";return false;
+        f.operation="texture raster exchange during final release/source close";return false;
     }
     if(!raster.empty()&&!rasters_->claim_texture_raster(raster,rec,f.raster)) {
         f.kind=RetailRendererTextureError::raster_owner;f.operation=f.raster.operation;return false;
@@ -343,6 +362,7 @@ bool NativeRetailRendererTextures::set_filter_addressing(
     RetailRendererTextureFailure& f) noexcept {
     auto rec = validate(handle, f);
     if (!rec) return false;
+    if(rec->destroying||source_closing_){f.kind=RetailRendererTextureError::reentrant;f.operation="Texture sampler mutation during source close";return false;}
     rec->filter = filter;
     rec->address_u = address_u;
     rec->address_v = address_v;
@@ -354,35 +374,33 @@ std::optional<RetailRendererTextureObservation> NativeRetailRendererTextures::ob
     RetailRendererTextureFailure& f) const noexcept {
     auto rec = validate(handle, f);
     if (!rec) return {};
-    RetailRendererTextureObservation obs;
-    obs.name = rec->name;
-    obs.mask = rec->mask;
-    obs.filter = rec->filter;
-    obs.address_u = rec->address_u;
-    obs.address_v = rec->address_v;
-    obs.ref_count = rec->ref_count;
-    obs.has_raster = !rec->raster.empty();
-    obs.is_default = rec->is_default;
-    obs.destroying = rec->destroying;
-    return obs;
+    const auto retained_session=session_.lock();const auto retained_self=shared_from_this();
+    try {
+        RetailRendererTextureObservation obs;
+        obs.name=rec->name;obs.mask=rec->mask;obs.filter=rec->filter;
+        obs.address_u=rec->address_u;obs.address_v=rec->address_v;
+        obs.ref_count=rec->ref_count;obs.has_raster=!rec->raster.empty();
+        obs.is_default=false;obs.destroying=rec->destroying;
+        if(!access(f))return {};
+        if(rec->retired){f.kind=RetailRendererTextureError::retired_texture;f.operation="Texture retired during observation allocation";return {};}
+        return obs;
+    }catch(...){f.kind=RetailRendererTextureError::allocation;f.operation="Texture observation copy";return {};}
+
 }
 
 std::optional<NativeRetailTextureHandle> NativeRetailRendererTextures::find_texture(
     std::string_view name,
     RetailRendererTextureFailure& f) const noexcept {
-    if (!access(f)) return {};
-    for (const auto& rec : records_) {
-        if (!rec->retired && iequals(rec->name, name)) {
-            return NativeRetailTextureHandle(
-                const_cast<NativeRetailRendererTextures*>(this)->shared_from_this(),
-                rec);
-        }
-    }
-    return std::nullopt;
+    if(!access(f))return {};
+    // Explicit native diagnostic observation. Source consumers must use
+    // resolve_texture/read_texture_stream and their dictionary-scoped find.
+    for(const auto& rec:records_)if(!rec->retired&&iequals(rec->name,name))
+        return NativeRetailTextureHandle(const_cast<NativeRetailRendererTextures*>(this)->shared_from_this(),rec);
+    return {};
 }
 
 NativeRetailTextureHandle NativeRetailRendererTextures::default_texture() const noexcept {
-    return default_handle_;
+    return {}; // Actual0408 has a default dictionary, not a default Texture.
 }
 
 std::size_t NativeRetailRendererTextures::active_count() const noexcept {
@@ -408,58 +426,100 @@ void NativeRetailRendererTextures::finish_retire() noexcept {
         }
     }
     records_.clear();
-    default_record_.reset();
-    default_handle_ = NativeRetailTextureHandle{};
+    if(dictionaries_)dictionaries_->retire();
+    source_constructed_=false;source_counted_=false;
 }
 
-std::shared_ptr<NativeRetailRendererTextures> NativeRetailRendererCore::textures(RetailRendererCoreFailure& f) const noexcept {
-    if (!access(f)) return {};
-    if (!textures_) {
-        f.kind = RetailRendererCoreError::unbound_factory;
-        f.operation = "0408 actual texture resource required";
-        return {};
+bool NativeRetailRendererTextures::name_matches(NativeRetailTextureHandle handle,
+    std::string_view name,RetailRendererTextureFailure& f) const noexcept {
+    auto rec=validate(handle,f);return rec&&iequals(rec->name,name);
+}
+bool NativeRetailRendererTextures::construct_source_context(NativeRetailRendererCore& core,
+    RetailRendererTextureFailure& f) {
+    if(!access(f))return false;
+    const auto session=session_.lock();const auto self=shared_from_this();
+    RetailRendererCoreFailure cf;
+    if(!core.access(cf)||core.session_.lock()!=session||core.textures_.get()!=this) {
+        f.kind=RetailRendererTextureError::owner;f.operation="0408 context requires its actual Core-published owner";return false;
     }
-    return textures_;
-}
-
-std::optional<std::uint32_t> NativeRetailRendererCore::module_0408_count(RetailRendererCoreFailure& f) const noexcept {
-    if (!access(f)) return {};
-    return textures_ ? 1u : 0u;
-}
-
-namespace renderer_required {
-
-bool construct_core_plugin_0408(NativeRetailRendererCore& core, RetailRendererCoreFailure& f) {
-    if (!core.access(f)) return false;
-    if (core.textures_) {
-        f.kind = RetailRendererCoreError::reentrant;
-        f.operation = "0408 live texture resource already published";
-        return false;
+    if(source_closing_||busy_||context_birth_active_){f.kind=RetailRendererTextureError::reentrant;f.operation="0408 context construction during close/birth";return false;}
+    if(source_constructed_){f.kind=RetailRendererTextureError::reentrant;f.operation="0408 source context already constructed";return false;}
+    context_birth_active_=true;
+    struct BirthGuard{bool& active;~BirthGuard(){active=false;}} birth_guard{context_birth_active_};
+    if(!dictionaries_) {
+        RetailRendererTextureDictionaryFailure df;
+        auto owner=NativeRetailRendererTextureDictionaries::create(core,df);
+        if(!owner){dictionary_failure(f,df);return false;}
+        if(!access(f)||!core.access(cf)) {if(f.kind==RetailRendererTextureError::none){f.kind=RetailRendererTextureError::owner;f.operation="0408 context post-allocation Core admission";}return false;}
+        dictionaries_=std::move(owner); // Retained before any child birth/callout.
     }
-    RetailRendererTextureFailure detail;
-    auto owner = NativeRetailRendererTextures::create(core, detail);
-    if (!owner) {
-        f.kind = (detail.kind == RetailRendererTextureError::allocation ||
-                  detail.allocator.heap.kind == memory::NativeHeapError::allocation_failed)
-            ? RetailRendererCoreError::allocation
-            : RetailRendererCoreError::allocator;
-        f.operation = detail.operation;
-        f.allocator = detail.allocator;
-        return false;
+    RetailRendererTextureDictionaryFailure df;
+    source_counted_=true; // 1A9E80 increments before default Dictionary allocation.
+    if(!dictionaries_->construct_default(self,df)){dictionary_failure(f,df);return false;}
+    if(!access(f)||!core.access(cf)){if(f.kind==RetailRendererTextureError::none){f.kind=RetailRendererTextureError::owner;f.operation="0408 default-dictionary publication readmission";}return false;}
+    mipmap_requests_={};source_constructed_=true;return true;
+}
+bool NativeRetailRendererTextures::close_source_context(RetailRendererTextureFailure& f) {
+    return close_source_context_internal(f, false);
+}
+bool NativeRetailRendererTextures::close_source_context_internal(RetailRendererTextureFailure& f, bool allow_expired_session) {
+    f={};
+    if(std::this_thread::get_id()!=thread_){f.kind=RetailRendererTextureError::wrong_thread;f.operation="0408 checked close thread affinity";return false;}
+    if(retired_&&!source_counted_&&!retire_pending_)return true; // Known completed stage only.
+    if(!access(f,allow_expired_session))return false;
+    if(busy_||source_close_active_||context_birth_active_){f.kind=RetailRendererTextureError::reentrant;f.operation="0408 close during active Texture operation";return false;}
+    for(const auto& rec:records_)if(rec->release_callout_active){f.kind=RetailRendererTextureError::reentrant;f.operation="0408 close during actual Raster callback";return false;}
+    const auto session=session_.lock();const auto self=shared_from_this();
+    source_closing_=true;source_close_active_=true;
+    struct Guard{bool& active;~Guard(){active=false;}} guard{source_close_active_};
+    if(dictionaries_) {
+        RetailRendererTextureDictionaryFailure df;
+        if(!dictionaries_->close_default_internal(df,allow_expired_session)){dictionary_failure(f,df);return false;}
     }
-    core.textures_ = std::move(owner);
-    core.module_0408_count_.fetch_add(1, std::memory_order_relaxed);
-    return true;
+    // 1A9CC0 frees the arenas after ONE release of each DEFAULT member. It
+    // does not destroy other referenced/unattached Texture rasters. Revoke
+    // remaining native handles and release claims, preserving those Raster
+    // objects for their real Raster owner. Logical aliases alone cannot block.
+    finish_retire();return true;
+}
+std::shared_ptr<NativeRetailRendererTextureDictionaries> NativeRetailRendererTextures::dictionaries(
+    RetailRendererTextureFailure& f) const noexcept {
+    if(!access(f))return {};
+    if(!source_constructed_||source_closing_||!dictionaries_){f.kind=RetailRendererTextureError::context_required;f.operation="actual0408 source context required";return {};}
+    return dictionaries_;
+}
+std::optional<NativeRetailTextureHandle> NativeRetailRendererTextures::resolve_texture(
+    std::string_view name,std::string_view mask,RetailRendererTextureFailure& f) noexcept {
+    (void)mask; // Original constructor-installed find1A93B0 ignores mask.
+    if(!access(f))return {};
+    if(!source_constructed_||source_closing_||!dictionaries_){f.kind=RetailRendererTextureError::context_required;f.operation="Texture resolve requires actual0408 context";return {};}
+    RetailRendererTextureDictionaryFailure df;
+    auto found=dictionaries_->find_current_or_all(name,df);
+    if(df.kind!=RetailRendererTextureDictionaryError::none){dictionary_failure(f,df);return {};}
+    if(!found){if(f.kind==RetailRendererTextureError::none){
+        f.kind=RetailRendererTextureError::not_found;f.operation="0408 default read1A92C0 returns no Texture";}return {};}
+    if(!add_ref(*found,f))return {};return found;
+}
+std::optional<NativeRetailRendererTextures::MipmapRequests> NativeRetailRendererTextures::mipmap_requests(
+    RetailRendererTextureFailure& f) const noexcept {if(!access(f))return {};return mipmap_requests_;}
+bool NativeRetailRendererTextures::set_mipmap_requests(MipmapRequests value,RetailRendererTextureFailure& f) noexcept {
+    if(!access(f))return false;mipmap_requests_=value;return true;
 }
 
-void destroy_core_plugin_0408(NativeRetailRendererCore& core) noexcept {
-    if (core.textures_) {
-        core.textures_->retire();
-        core.textures_.reset();
-        core.module_0408_count_.fetch_sub(1, std::memory_order_relaxed);
-    }
+std::optional<std::uint32_t> NativeRetailRendererTextures::stream_payload_size(
+    NativeRetailTextureHandle handle,RetailRendererTextureFailure& f) const noexcept {
+    auto rec=validate(handle,f);if(!rec)return {};
+    if(!source_constructed_||source_closing_){f.kind=RetailRendererTextureError::context_required;f.operation="TextureStreamSize requires actual0408 profile";return {};}
+    const auto name=std::string_view(rec->name).substr(0,rec->name.find('\0'));
+    const auto mask=std::string_view(rec->mask).substr(0,rec->mask.find('\0'));
+    constexpr auto maximum=std::numeric_limits<std::uint32_t>::max();
+    if(name.size()>maximum-4u||mask.size()>maximum-4u){f.kind=RetailRendererTextureError::reference_capacity;f.operation="Texture name exceeds source serialized width";return {};}
+    const auto padded=[](std::size_t size){return (static_cast<std::uint32_t>(size)+4u)&~3u;};
+    // Actual native0408 has no registered Texture extension callbacks. Source
+    // 1A2E10 contributes zero in that profile. All additions retain u32 width.
+    return padded(name.size())+padded(mask.size())+std::uint32_t{52};
 }
 
-} // namespace renderer_required
-
+// Core getters and checked0408 callbacks are supplied by the Core integration
+// patch. No old unchecked retire/reset callback is valid for this source owner.
 } // namespace mka::retail

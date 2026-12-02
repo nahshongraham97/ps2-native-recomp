@@ -1,9 +1,12 @@
 #pragma once
+#include "mka/retail_renderer_color_types.hpp"
 #include "mka/retail_renderer_core.hpp"
 #include "mka/retail_renderer_textures.hpp"
+#include "mka/retail_specular_state.hpp"
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <span>
 #include <vector>
 
 namespace mka::retail {
@@ -25,7 +28,9 @@ enum class RetailRendererMaterialError {
     invalid_texture,
     ref_count_underflow,
     after_effect_unknown,
-    native_exception
+    native_exception,
+    specular,
+    malformed_stream
 };
 
 struct RetailRendererMaterialFailure {
@@ -33,33 +38,7 @@ struct RetailRendererMaterialFailure {
     const char* operation{""};
     std::uint32_t source_code{0};
     RetailRendererAllocatorFailure allocator{};
-};
-
-struct RetailRendererRgbaColor {
-    std::uint8_t r{255};
-    std::uint8_t g{255};
-    std::uint8_t b{255};
-    std::uint8_t a{255};
-
-    constexpr bool operator==(const RetailRendererRgbaColor& other) const noexcept {
-        return r == other.r && g == other.g && b == other.b && a == other.a;
-    }
-    constexpr bool operator!=(const RetailRendererRgbaColor& other) const noexcept {
-        return !(*this == other);
-    }
-};
-
-struct RetailRendererSurfaceProperties {
-    float ambient{1.0f};
-    float specular{1.0f};
-    float diffuse{1.0f};
-
-    constexpr bool operator==(const RetailRendererSurfaceProperties& other) const noexcept {
-        return ambient == other.ambient && specular == other.specular && diffuse == other.diffuse;
-    }
-    constexpr bool operator!=(const RetailRendererSurfaceProperties& other) const noexcept {
-        return !(*this == other);
-    }
+    RetailRendererTextureFailure texture{};
 };
 
 // Generational typed handle: provides fail-closed lifecycle tracking and prevents
@@ -160,6 +139,31 @@ public:
         NativeRetailMaterialHandle handle,
         RetailRendererMaterialFailure& f) const noexcept;
 
+    // Installed 0x01FF Material Specular extension (2DFB70/2DFC10/2DFC20/2DFC80/2DFD20).
+    std::optional<NativeRetailSpecularMaterialValues> specular_state(
+        NativeRetailMaterialHandle handle,
+        RetailRendererMaterialFailure& f) const noexcept;
+
+    bool set_specular_state(
+        NativeRetailMaterialHandle handle,
+        const NativeRetailSpecularMaterialValues& values,
+        RetailRendererMaterialFailure& f) noexcept;
+
+    bool copy_specular(
+        NativeRetailMaterialHandle destination,
+        NativeRetailMaterialHandle source,
+        RetailRendererMaterialFailure& f) noexcept;
+
+    bool read_specular_stream(
+        NativeRetailMaterialHandle handle,
+        std::span<const std::byte> stream_bytes,
+        std::size_t& cursor,
+        RetailRendererMaterialFailure& f) noexcept;
+
+    std::optional<std::uint32_t> specular_stream_size(
+        NativeRetailMaterialHandle handle,
+        RetailRendererMaterialFailure& f) const noexcept;
+
     std::size_t active_count() const noexcept;
 
     void retire() noexcept;
@@ -171,6 +175,8 @@ private:
         std::shared_ptr<NativeRetailRendererAllocatorService> allocator,
         std::shared_ptr<NativeRetailRendererTextures> textures);
 
+    std::optional<bool> specular_registered(
+        RetailRendererMaterialFailure& f) const noexcept;
     bool access_owner(RetailRendererMaterialFailure& f) const noexcept;
     bool access(RetailRendererMaterialFailure& f) const noexcept;
     std::shared_ptr<NativeRetailMaterialRecord> validate(

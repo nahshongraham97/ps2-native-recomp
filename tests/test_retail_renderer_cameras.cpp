@@ -1,4 +1,5 @@
 #include "mka/retail_renderer_cameras.hpp"
+#include "mka/retail_renderer_texture_dictionaries.hpp"
 #include "mka/retail_camera_world.hpp"
 #include "mka/retail_renderer_world.hpp"
 #include "mka/retail_scene_resources.hpp"
@@ -662,6 +663,13 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
    {"test_blue","",RetailRendererTextureFilter::nearest,RetailRendererTextureAddress::clamp,RetailRendererTextureAddress::clamp},
    *tex_raster,rtf);
   gpu_check(bool(tex_h),"create 0408 native texture bound to raster");
+  {
+   RetailRendererTextureDictionaryFailure df;
+   auto dicts=tex_mod->dictionaries(rtf);
+   gpu_check(bool(dicts)&&!dicts->default_dictionary().empty()&&
+             dicts->add_texture(dicts->default_dictionary(),*tex_h,df),
+             "attach test_blue to 0408 default dictionary");
+  }
 
   // Build fail-closed test streams + valid RW Clump -> GeometryList -> Geometry -> MatList -> Material -> Texture.
   auto push_u16=[](std::vector<std::byte>& buf,std::uint16_t v){
@@ -706,7 +714,11 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   std::vector<std::byte> tex_st_p;push_u32(tex_st_p,0x00000102u);
   auto tex_payload=wrap_chunk(0x0001u,tex_st_p);
   auto tex_name_chunk=wrap_chunk(0x0002u,tex_str);
+  auto tex_mask_chunk=wrap_chunk(0x0002u,{std::byte{0}});
+  auto tex_ext_chunk=wrap_chunk(0x0003u,{});
   tex_payload.insert(tex_payload.end(),tex_name_chunk.begin(),tex_name_chunk.end());
+  tex_payload.insert(tex_payload.end(),tex_mask_chunk.begin(),tex_mask_chunk.end());
+  tex_payload.insert(tex_payload.end(),tex_ext_chunk.begin(),tex_ext_chunk.end());
   auto rw_tex=wrap_chunk(0x0006u,tex_payload);
 
   std::vector<std::byte> mat_st_p;
@@ -837,7 +849,11 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
   bsp_tex_str.push_back(std::byte{0});
   auto bsp_tex_p=wrap_chunk(0x0001u,tex_st_p);
   auto bsp_tex_nc=wrap_chunk(0x0002u,bsp_tex_str);
+  auto bsp_tex_mc=wrap_chunk(0x0002u,{std::byte{0}});
+  auto bsp_tex_ec=wrap_chunk(0x0003u,{});
   bsp_tex_p.insert(bsp_tex_p.end(),bsp_tex_nc.begin(),bsp_tex_nc.end());
+  bsp_tex_p.insert(bsp_tex_p.end(),bsp_tex_mc.begin(),bsp_tex_mc.end());
+  bsp_tex_p.insert(bsp_tex_p.end(),bsp_tex_ec.begin(),bsp_tex_ec.end());
   auto bsp_rw_tex=wrap_chunk(0x0006u,bsp_tex_p);
   auto bsp_mat_p=wrap_chunk(0x0001u,mat_st_p);
   bsp_mat_p.insert(bsp_mat_p.end(),bsp_rw_tex.begin(),bsp_rw_tex.end());
@@ -992,7 +1008,11 @@ void camera_gpu_target_cases(const std::filesystem::path& root,const std::option
    m_str.push_back(std::byte{0});
    auto m_tp=wrap_chunk(0x0001u,tex_st_p);
    auto m_nc=wrap_chunk(0x0002u,m_str);
+   auto m_mc=wrap_chunk(0x0002u,{std::byte{0}});
+   auto m_ec=wrap_chunk(0x0003u,{});
    m_tp.insert(m_tp.end(),m_nc.begin(),m_nc.end());
+   m_tp.insert(m_tp.end(),m_mc.begin(),m_mc.end());
+   m_tp.insert(m_tp.end(),m_ec.begin(),m_ec.end());
    auto m_rwt=wrap_chunk(0x0006u,m_tp);
    auto m_mp=wrap_chunk(0x0001u,mat_st_p);
    m_mp.insert(m_mp.end(),m_rwt.begin(),m_rwt.end());

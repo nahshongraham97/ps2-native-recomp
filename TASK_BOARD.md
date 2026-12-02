@@ -27,7 +27,7 @@ R192 supplies gameplay and telemetry evidence. The November 10 playable mileston
 
 ![Porting Progress](progress.svg)
 
-**Verified Fork Commit**: [`a1c2e232`](https://github.com/nahshongraham97/ps2-native-recomp/commit/a1c2e23297c8ca5ff2623e91ab1f71b94c9092fa) (source and evidence checkpoint)
+**Verified Fork Commit**: [`741369e2`](https://github.com/nahshongraham97/ps2-native-recomp/commit/741369e245bce2af8c86504653ad3f01b3b67000) (source and evidence checkpoint)
 
 ### Tier 1 · Catalogued & Classified (`research/ledger/functions.csv`)
 - Bounded ownership of 15,669 callable entries · verified-renderware 8, verified-game 12, verified-other-library 0, inferred-renderware 140, inferred-game 130, inferred-other 0, unresolved 15,379.
@@ -52,7 +52,7 @@ R192 supplies gameplay and telemetry evidence. The November 10 playable mileston
 | **VU1 Microprograms (Separate VU Domain)** | `493` static keys from `211` hash-admitted input images; state evidence: `CORRECT_SOURCE_AND_INDEPENDENT_SNAPSHOT_REGISTER_MEMORY_PACKET_COMPARISON_PASS`. Independent snapshot replay: `61` state(s), `41,296` exact ordered packet bytes. This is selected-program replay; historical invocations and untested programs remain unverified. | 493 / 493 recorded-input keys | — |
 
 ### Tier 3 · Memory & ABI Transformed (`Phase 5` Target)
-- **Contract-Transformed Functions**: **3.92%** (**615 / 15,670** — verified memory/ABI transformations; production integration is tracked separately. Remaining generated AOT units retain `c.r[...]`, `g_ram`, `$gp`, and guest vtables.)
+- **Contract-Transformed Functions**: **4.40%** (**690 / 15,670** — verified memory/ABI transformations; production integration is tracked separately. Remaining generated AOT units retain `c.r[...]`, `g_ram`, `$gp`, and guest vtables.)
 
 ### Tier 4 · Credited Native Implementations (`functions.csv` & `ported_function_evidence.json`)
 - **Credited Completion**: **1.51%** (236 / 15,670 in-scope: `226` `ported` + `10` `host-replaced` + `0` `implemented-via-donor`; code partition: `47` `platform-boundary` + `189` `retail-logic`)

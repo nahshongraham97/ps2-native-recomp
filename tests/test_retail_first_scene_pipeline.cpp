@@ -61,7 +61,7 @@ std::vector<std::byte> wrap_chunk(std::uint32_t type, const std::vector<std::byt
     out.reserve(12 + body.size());
     push_u32(out, type);
     push_u32(out, static_cast<std::uint32_t>(body.size()));
-    push_u32(out, 0x1C020065u);
+    push_u32(out, 0x1803FFFFu);
     out.insert(out.end(), body.begin(), body.end());
     return out;
 }
@@ -117,7 +117,11 @@ std::vector<std::byte> build_first_scene_bsp() {
     tname.push_back(std::byte{0});
     auto tp = wrap_chunk(0x0001u, tex_st);
     auto nc = wrap_chunk(0x0002u, tname);
+    auto mc = wrap_chunk(0x0002u, {std::byte{0}});
+    auto ec = wrap_chunk(0x0003u, {});
     tp.insert(tp.end(), nc.begin(), nc.end());
+    tp.insert(tp.end(), mc.begin(), mc.end());
+    tp.insert(tp.end(), ec.begin(), ec.end());
     auto rwt = wrap_chunk(0x0006u, tp);
 
     std::vector<std::byte> mat_st;

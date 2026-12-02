@@ -99,11 +99,16 @@ std::shared_ptr<NativeRetailImageRecord> NativeRetailRendererImages::record(cons
  auto r=h.record_.lock();if(!r||!r->alive){reject(f,RetailRendererImageError::retired_image,"0406 image allocation retired");return {};}return r;
 }
 std::optional<NativeRetailImageHandle> NativeRetailRendererImages::create_image(RetailRendererImageDescription d,RetailRendererImageFailure& f){
+ std::optional<NativeRetailImageHandle> pending;return create_image_staged(d,pending,f);
+}
+std::optional<NativeRetailImageHandle> NativeRetailRendererImages::create_image_staged(
+ RetailRendererImageDescription d,std::optional<NativeRetailImageHandle>& pending,RetailRendererImageFailure& f){
+ if(pending){reject(f,RetailRendererImageError::reentrant,"0406 staged image journal must initially be empty");return {};}
  const auto lease=admit(f);if(!lease)return {};
  auto r=heap_object<NativeRetailImageRecord>(allocator_,f,[&](void* p){return new(p)NativeRetailImageRecord(d);});if(!r)return {};
  try{r->extensions.resize(extensions_.size());records_.push_back(r);}
  catch(...){reject(f,RetailRendererImageError::allocation,"0406 image ownership publication");return {};}
- const NativeRetailImageHandle h(weak_from_this(),r);r->constructing=true;
+ const NativeRetailImageHandle h(weak_from_this(),r);pending=h;r->constructing=true;
  try{
   std::size_t done=0;
   for(;done<extensions_.size();++done)if(!extensions_[done]->construct(*this,h,r->extensions[done],f))break;
@@ -151,6 +156,20 @@ bool NativeRetailRendererImages::bind_borrowed(const NativeRetailImageHandle& h,
  if(pixels->bytes().size()<n||(palette&&palette->bytes().size()<size->palette))return reject(f,RetailRendererImageError::extent,"0406 borrowed backing range");
  r->stride=stride;r->pixels=std::move(pixels);r->pixel_length=n;r->palette=std::move(palette);
  r->palette_offset=0;r->palette_length=r->palette?size->palette:0;return true;
+}
+bool NativeRetailRendererImages::bind_borrowed_palette(const NativeRetailImageHandle& h,
+ std::shared_ptr<NativeRetailImageBytes> palette,RetailRendererImageFailure& f)noexcept{
+ const auto lease=admit(f);if(!lease)return false;const auto keep=shared_from_this();
+ const auto r=record(h,f);if(!r)return false;
+ if(r->destroying||r->constructing)return reject(f,RetailRendererImageError::reentrant,"0406 palette publication during Image lifetime transition");
+ const auto size=layout(r->description);
+ if(!size||!size->palette||!r->pixels||!palette||r->palette)
+  return reject(f,RetailRendererImageError::missing_backing,"0406 separate borrowed palette requires backed indexed Image and absent palette");
+ const auto bytes=palette->bytes();
+ if(!admit(f)||!r->alive||r->destroying||r->palette)
+  return reject(f,RetailRendererImageError::retired_image,"0406 Image changed during borrowed palette observation");
+ if(bytes.size()<size->palette)return reject(f,RetailRendererImageError::extent,"0406 borrowed palette extent");
+ r->palette=std::move(palette);r->palette_offset=0;r->palette_length=size->palette;return true;
 }
 bool NativeRetailRendererImages::write_bytes(const NativeRetailImageHandle& h,bool palette,std::size_t offset,
  std::span<const std::byte> input,RetailRendererImageFailure& f)noexcept{

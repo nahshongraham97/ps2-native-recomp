@@ -52,12 +52,18 @@ public:
  NativeRetailRendererImages(const NativeRetailRendererImages&)=delete;
  NativeRetailRendererImages& operator=(const NativeRetailRendererImages&)=delete;
  std::optional<NativeRetailImageHandle> create_image(RetailRendererImageDescription,RetailRendererImageFailure&);
+ // The exact child identity is handed to its owning journal before callbacks.
+ // An interrupted birth may return by Main transfer with this out still held.
+ std::optional<NativeRetailImageHandle> create_image_staged(RetailRendererImageDescription,
+  std::optional<NativeRetailImageHandle>& pending,RetailRendererImageFailure&);
  bool destroy_image(const NativeRetailImageHandle&,RetailRendererImageFailure&);
  std::optional<RetailRendererImageObservation> observe(const NativeRetailImageHandle&,RetailRendererImageFailure&)const noexcept;
  std::optional<std::size_t> live_images(RetailRendererImageFailure&)const noexcept;
  bool allocate_pixels(const NativeRetailImageHandle&,RetailRendererImageFailure&)noexcept;
  bool bind_borrowed(const NativeRetailImageHandle&,std::size_t,std::shared_ptr<NativeRetailImageBytes>,
   std::shared_ptr<NativeRetailImageBytes>,RetailRendererImageFailure&)noexcept;
+ // Native borrowed palette publication, separately ordered after pixels.
+ bool bind_borrowed_palette(const NativeRetailImageHandle&,std::shared_ptr<NativeRetailImageBytes>,RetailRendererImageFailure&)noexcept;
  bool write_bytes(const NativeRetailImageHandle&,bool palette,std::size_t,std::span<const std::byte>,RetailRendererImageFailure&)noexcept;
  bool read_bytes(const NativeRetailImageHandle&,bool palette,std::size_t,std::span<std::byte>,RetailRendererImageFailure&)const noexcept;
  // Current verified descriptor/callers use1.0;other gamma domains fail by name.

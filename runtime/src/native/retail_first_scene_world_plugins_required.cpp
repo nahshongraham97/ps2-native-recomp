@@ -59,10 +59,22 @@ RetailStartupGate continue_first_scene_at_21a630(NativeRetailMainState& main,
     return continue_first_scene_at_2dfd70(main,std::move(core),failure);
 }
 RetailStartupGate continue_first_scene_at_2dfd70(NativeRetailMainState& main,
+    std::shared_ptr<NativeRetailRendererCore> core,StartupFailure& failure) {
+    RetailRendererCoreFailure detail;
+    if(!core||!core->initialize_specular_plugins(detail)) {
+        failure={StartupError::memory_owners,
+            detail.operation&&*detail.operation
+                ? detail.operation
+                : "126420: native Specular plugin 2DFD70 registration failed"};
+        return RetailStartupGate::native_failure;
+    }
+    return continue_first_scene_at_218fa0(main,std::move(core),failure);
+}
+RetailStartupGate continue_first_scene_at_218fa0(NativeRetailMainState& main,
     std::shared_ptr<NativeRetailRendererCore>,StartupFailure& failure) {
-    record_placeholder_hit(0,"continue_first_scene_at_2dfd70",main.iteration);
+    record_placeholder_hit(0,"continue_first_scene_at_218fa0",main.iteration);
     failure={StartupError::memory_owners,
-        "126420: native Specular plugin 2DFD70 and later engine effects are unbound"};
+        "126420: native MatFX plugin 218FA0 and later engine effects are unbound"};
     return RetailStartupGate::native_failure;
 }
 } // namespace mka::retail::scene_bootstrap_required

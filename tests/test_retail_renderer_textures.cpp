@@ -1,4 +1,5 @@
 #include "mka/retail_renderer_textures.hpp"
+#include "mka/retail_renderer_texture_dictionaries.hpp"
 #include "mka/retail_renderer_rasters.hpp"
 #include "mka/retail_renderer_images.hpp"
 #include "mka/retail_renderer_transforms.hpp"
@@ -142,22 +143,15 @@ int main() {
             auto tex_mgr = core->textures(cf);
             check(bool(tex_mgr), "textures manager published");
 
-            // 2. Default Sentinel / Dummy Texture Verification
+            // 2. Source 0408 creates a default dictionary, not a dummy texture
             auto def_tex = tex_mgr->default_texture();
-            check(!def_tex.empty(), "default texture exists");
+            check(def_tex.empty(), "default texture is empty under real 0408 context");
+            check(tex_mgr->active_count() == 0, "no dummy texture created");
 
             RetailRendererTextureFailure tf;
-            auto def_obs = tex_mgr->observe(def_tex, tf);
-            check(bool(def_obs), "observe default texture");
-            check(def_obs->is_default, "default texture flagged is_default");
-            check(def_obs->filter == RetailRendererTextureFilter::linear, "default linear filter");
-            check(def_obs->address_u == RetailRendererTextureAddress::wrap, "default wrap U");
-            check(def_obs->address_v == RetailRendererTextureAddress::wrap, "default wrap V");
-            check(def_obs->ref_count == 1, "default refcount 1");
-
-            // Attempting to destroy default texture does not retire it
-            check(tex_mgr->destroy_texture(def_tex, tf), "destroy default texture tolerated");
-            check(tex_mgr->observe(def_tex, tf).has_value(), "default texture still observable");
+            auto dict_mgr = core->texture_dictionaries(cf);
+            check(bool(dict_mgr), "default 0408 dictionary manager published");
+            check(!dict_mgr->default_dictionary().empty(), "default dictionary exists");
 
             // 3. Create Custom Texture with Valid 0407 Raster
             auto rasters = core->rasters(cf);
@@ -206,11 +200,16 @@ int main() {
             check(!tex_mgr->observe(*t_handle, tf).has_value(), "retired texture cannot be observed");
             check(tf.kind == RetailRendererTextureError::retired_texture, "error is retired_texture");
 
-            // 6. Negative Path: Create Texture with Empty Raster
+            // 6. Nullable Raster Texture Creation + Retired Raster Rejection
             NativeRetailRasterHandle empty_raster;
-            auto fail_tex = tex_mgr->create_texture(desc, empty_raster, tf);
-            check(!fail_tex.has_value(), "empty raster creation rejected");
-            check(tf.kind == RetailRendererTextureError::raster_required, "error is raster_required");
+            auto null_tex = tex_mgr->create_texture(desc, empty_raster, tf);
+            check(null_tex.has_value(), "nullable raster creation succeeds");
+            auto null_obs = tex_mgr->observe(*null_tex, tf);
+            check(null_obs.has_value() && !null_obs->has_raster, "nullable raster texture has no raster");
+            check(tex_mgr->destroy_texture(*null_tex, tf), "destroy nullable raster texture");
+            auto stale_tex = tex_mgr->create_texture(desc, *r_handle, tf);
+            check(!stale_tex.has_value(), "retired raster creation rejected");
+            check(tf.kind == RetailRendererTextureError::invalid_raster, "error is invalid_raster");
 
             // 7. Reentrant Plugin Construction
             check(!renderer_required::construct_core_plugin_0408(*core, cf), "reentrant 0408 rejected");
@@ -232,12 +231,21 @@ int main() {
             core->construct_registered(cf);
             auto tex_mgr = core->textures(cf);
 
+            auto rasters = core->rasters(cf);
+            RetailRendererRasterFailure rf;
+            auto r_handle = rasters->create_raster({16, 16, 32, 4, 4, 0x0500}, rf);
+            check(bool(r_handle), "create raster for cross-thread check");
+            RetailRendererTextureFailure tf;
+            RetailRendererTextureDescription desc;
+            desc.name = "thread_check";
+            auto tex = tex_mgr->create_texture(desc, *r_handle, tf);
+            check(bool(tex), "create texture for cross-thread check");
+
             std::thread([&] {
-                RetailRendererTextureFailure tf;
-                auto def = tex_mgr->default_texture();
-                auto obs = tex_mgr->observe(def, tf);
+                RetailRendererTextureFailure tf2;
+                auto obs = tex_mgr->observe(*tex, tf2);
                 check(!obs.has_value(), "cross-thread observe rejected");
-                check(tf.kind == RetailRendererTextureError::wrong_thread, "error is wrong_thread");
+                check(tf2.kind == RetailRendererTextureError::wrong_thread, "error is wrong_thread");
             }).join();
         }
 

@@ -1,5 +1,6 @@
 #include "mka/retail_renderer_cameras.hpp"
 #include "mka/retail_ssf_objects.hpp"
+#include "mka/retail_renderer_texture_dictionaries.hpp"
 #include <span>
 #include "mka/retail_camera_world.hpp"
 #include "mka/retail_renderer_world.hpp"
@@ -868,23 +869,15 @@ bool parse_rw_material(
  if(!st.read_f32(ambient)||!st.read_f32(specular)||!st.read_f32(diffuse))return false;
 
  NativeRetailTextureHandle tex_handle;
- if(textured!=0&&cur.remaining()>=12){
-  std::uint32_t t_type=0,t_len=0,t_lib=0;
-  if(!cur.read_chunk(t_type,t_len,t_lib))return false;
-  if(t_type==0x0006u){
-   RwStreamCursor tc{cur.data.subspan(cur.pos,t_len),0};
-   if(!cur.skip(t_len))return false;
-   std::uint32_t sub_type=0,sub_len=0,sub_lib=0;
-   if(!tc.read_chunk(sub_type,sub_len,sub_lib)||sub_type!=0x0001u||!tc.skip(sub_len))return false;
-   if(tc.read_chunk(sub_type,sub_len,sub_lib)&&sub_type==0x0002u&&sub_len>0&&sub_len<=256){
-    char name_buf[257]{};
-    if(!tc.read_bytes(name_buf,sub_len))return false;
-    name_buf[sub_len]='\0';
-    RetailRendererTextureFailure tf;
-    auto found=textures.find_texture(name_buf,tf);
-    if(found&&!found->empty())tex_handle=*found;
-   }
-  }
+ RetailRendererTextureFailure tf;
+ if(textured!=0){
+  std::uint32_t t_type{},t_len{},t_lib{};
+  if(!cur.read_chunk(t_type,t_len,t_lib)||t_type!=6u)return false;
+  std::size_t texture_cursor{};
+  auto texture=textures.read_texture_stream(cur.data.subspan(cur.pos,t_len),texture_cursor,tf);
+  if(!texture)return false; // Actual default read miss is not an untextured material.
+  tex_handle=*texture;
+  if(!cur.skip(t_len)){(void)textures.destroy_texture(tex_handle,tf);return false;}
  }
  RetailRendererMaterialDescription desc;
  desc.color={rgba[0],rgba[1],rgba[2],rgba[3]};
@@ -892,7 +885,11 @@ bool parse_rw_material(
  desc.texture=tex_handle;
  RetailRendererMaterialFailure mf;
  auto mat=materials.create_material(std::move(desc),mf);
+ // TextureRead transfers one owned reference. Native Material birth retains
+ // its own reference; balance the temporary under the sealed ingestion profile.
+ const bool released=tex_handle.empty()||textures.destroy_texture(tex_handle,tf);
  if(!mat)return false;
+ if(!released){(void)materials.destroy_material(*mat,mf);return false;}
  out_mat=*mat;
  return true;
 }
@@ -1845,6 +1842,14 @@ bool ingest_rw_tex_dictionary_stream(
   }
   ownership->textures.push_back(*th);
   ownership->rasters.pop_back(); // Orphan journal transfers only on successful texture birth.
+  auto dictionaries=textures.dictionaries(failure);
+  RetailRendererTextureDictionaryFailure df;
+  if(!dictionaries||dictionaries->current_dictionary().empty()||
+     !dictionaries->add_texture(dictionaries->current_dictionary(),*th,df)){
+   failure.kind=RetailRendererTextureError::dictionary;
+   failure.operation=df.operation&&*df.operation?df.operation:"TXD ingress requires an explicitly selected actual0408 dictionary";
+   return false;
+  }
   ++parsed;
  }
  if(parsed!=count){

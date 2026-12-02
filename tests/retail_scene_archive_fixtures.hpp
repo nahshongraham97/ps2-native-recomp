@@ -28,7 +28,7 @@ inline Bytes txd(std::string_view name="archive_gold"){
 inline Bytes matlist(std::string_view texture="archive_gold"){
  Bytes material;u32(material,0);u32(material,0xffffffff);u32(material,0);u32(material,texture.empty()?0:1);
  f32(material,1);f32(material,0);f32(material,1);auto body=chunk(1,material);
- if(!texture.empty()){Bytes filter;u32(filter,0x3301);auto t=chunk(1,filter);append(t,chunk(2,text(texture)));append(body,chunk(6,t));}
+ if(!texture.empty()){Bytes filter;u32(filter,0x3301);auto t=chunk(1,filter);append(t,chunk(2,text(texture)));append(t,chunk(2,text("")));append(t,chunk(3,{}));append(body,chunk(6,t));}
  Bytes indices;u32(indices,1);u32(indices,0xffffffff);auto list=chunk(1,indices);append(list,chunk(7,body));return chunk(8,list);
 }
 inline Bytes world(std::string_view texture="archive_gold"){

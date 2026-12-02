@@ -3,6 +3,7 @@
 #include "retail_main_control.hpp"
 #include <algorithm>
 #include <cstring>
+#include <limits>
 #include <new>
 
 namespace mka::retail {
@@ -66,6 +67,8 @@ struct NativeRetailMaterialRecord final {
     RetailRendererRgbaColor color{255, 255, 255, 255};
     RetailRendererSurfaceProperties surface{};
     NativeRetailTextureHandle texture{};
+    bool has_specular_extension{false};
+    NativeRetailSpecularMaterialValues specular{};
     std::int32_t ref_count{1};
     bool destroying{false};
     bool retired{false};
@@ -214,6 +217,12 @@ std::optional<NativeRetailMaterialHandle> NativeRetailRendererMaterials::create_
     rec->color = desc.color;
     rec->surface = desc.surface;
     rec->texture = desc.texture;
+    auto spec_reg = specular_registered(f);
+    if (!spec_reg) return {};
+    if (*spec_reg) {
+        rec->has_specular_extension = true;
+        initialize_specular_material_2dfb70(rec->specular);
+    }
     rec->ref_count = 1;
 
     try {
@@ -260,6 +269,9 @@ bool NativeRetailRendererMaterials::destroy_material(
     }
 
     rec->texture = NativeRetailTextureHandle{};
+    // 2DFC10 is a no-op on any weak specular Texture handle; clear metadata cleanly.
+    rec->specular = {};
+    rec->has_specular_extension = false;
     rec->retired = true;
     return true;
 }
@@ -367,6 +379,203 @@ std::optional<RetailRendererMaterialObservation> NativeRetailRendererMaterials::
     return obs;
 }
 
+std::optional<bool> NativeRetailRendererMaterials::specular_registered(
+    RetailRendererMaterialFailure& f) const noexcept {
+    auto session = session_.lock();
+    RetailGameSessionFailure sf;
+    auto core = session ? session->renderer_core(sf) : nullptr;
+    if (!core) {
+        f.kind = RetailRendererMaterialError::owner;
+        f.operation = "Material requires actual Session Core";
+        return {};
+    }
+    RetailRendererCoreFailure cf;
+    auto reg = core->specular_material_registered(cf);
+    if (!reg) {
+        f.kind = RetailRendererMaterialError::owner;
+        f.operation = cf.operation;
+        return {};
+    }
+    return *reg;
+}
+
+std::optional<NativeRetailSpecularMaterialValues> NativeRetailRendererMaterials::specular_state(
+    NativeRetailMaterialHandle handle,
+    RetailRendererMaterialFailure& f) const noexcept {
+    if (!access(f)) return {};
+    auto rec = validate(handle, f);
+    if (!rec) return {};
+    auto reg = specular_registered(f);
+    if (!reg) return {};
+    if (!*reg) {
+        f.kind = RetailRendererMaterialError::specular;
+        f.operation = rec->has_specular_extension
+            ? "Material Specular 0x01FF state outlived registered Core plugin"
+            : "0x01FF Material Specular plugin is not registered";
+        return {};
+    }
+    if (!rec->has_specular_extension) {
+        f.kind = RetailRendererMaterialError::specular;
+        f.operation = "Actual Material was not born under 0x01FF Specular registration";
+        return {};
+    }
+    return rec->specular;
+}
+
+bool NativeRetailRendererMaterials::set_specular_state(
+    NativeRetailMaterialHandle handle,
+    const NativeRetailSpecularMaterialValues& values,
+    RetailRendererMaterialFailure& f) noexcept {
+    if (!access(f)) return false;
+    auto rec = validate(handle, f);
+    if (!rec) return false;
+    auto reg = specular_registered(f);
+    if (!reg) return false;
+    if (!*reg || !rec->has_specular_extension) {
+        f.kind = RetailRendererMaterialError::specular;
+        f.operation = "Actual Material lacks 0x01FF Specular extension";
+        return false;
+    }
+    rec->specular = values;
+    return true;
+}
+
+bool NativeRetailRendererMaterials::copy_specular(
+    NativeRetailMaterialHandle destination,
+    NativeRetailMaterialHandle source,
+    RetailRendererMaterialFailure& f) noexcept {
+    if (!access(f)) return false;
+    auto dst = validate(destination, f);
+    if (!dst) return false;
+    auto src = validate(source, f);
+    if (!src) return false;
+    auto reg = specular_registered(f);
+    if (!reg) return false;
+    if (!*reg) {
+        if (!dst->has_specular_extension && !src->has_specular_extension) return true;
+        f.kind = RetailRendererMaterialError::specular;
+        f.operation = "Material Specular 0x01FF copy without active Core registration";
+        return false;
+    }
+    if (!dst->has_specular_extension || !src->has_specular_extension) {
+        f.kind = RetailRendererMaterialError::specular;
+        f.operation = "Material Specular 0x01FF copy requires both objects born under 0x01FF";
+        return false;
+    }
+    copy_specular_material_2dfc20(dst->specular, src->specular);
+    return true;
+}
+
+bool NativeRetailRendererMaterials::read_specular_stream(
+    NativeRetailMaterialHandle handle,
+    std::span<const std::byte> stream_bytes,
+    std::size_t& cursor,
+    RetailRendererMaterialFailure& f) noexcept {
+    if (!access(f)) return false;
+    auto rec = validate(handle, f);
+    if (!rec) return false;
+    auto reg = specular_registered(f);
+    if (!reg) return false;
+    if (!*reg || !rec->has_specular_extension) {
+        f.kind = RetailRendererMaterialError::specular;
+        f.operation = "0x01FF Material Specular stream requires registered Specular extension";
+        return false;
+    }
+    if (cursor > stream_bytes.size() || stream_bytes.size() - cursor < 4u) {
+        f.kind = RetailRendererMaterialError::malformed_stream;
+        f.operation = "0x01FF Material Specular stream missing flag word";
+        return false;
+    }
+    std::uint32_t has_texture = 0;
+    std::memcpy(&has_texture, stream_bytes.data() + cursor, 4u);
+    cursor += 4u;
+    if (has_texture == 0u) {
+        return true;
+    }
+    if (stream_bytes.size() - cursor < 12u) {
+        f.kind = RetailRendererMaterialError::malformed_stream;
+        f.operation = "0x01FF Material Specular stream missing rwID_TEXTURE header";
+        return false;
+    }
+    std::uint32_t chunk_type = 0, chunk_len = 0, chunk_lib = 0;
+    std::memcpy(&chunk_type, stream_bytes.data() + cursor, 4u);
+    std::memcpy(&chunk_len, stream_bytes.data() + cursor + 4u, 4u);
+    std::memcpy(&chunk_lib, stream_bytes.data() + cursor + 8u, 4u);
+    (void)chunk_lib;
+    cursor += 12u;
+    if (chunk_type != 6u || chunk_len > stream_bytes.size() - cursor) {
+        f.kind = RetailRendererMaterialError::malformed_stream;
+        f.operation = "0x01FF Material Specular stream expected valid rwID_TEXTURE chunk";
+        return false;
+    }
+    auto session = session_.lock();
+    RetailGameSessionFailure sf;
+    auto core = session ? session->renderer_core(sf) : nullptr;
+    RetailRendererCoreFailure cf;
+    auto tex_svc = textures_ ? textures_ : (core ? core->textures(cf) : nullptr);
+    if (!tex_svc) {
+        f.kind = RetailRendererMaterialError::specular;
+        f.operation = "0x01FF Material Specular stream requires 0408 Texture service";
+        return false;
+    }
+    std::size_t tex_cursor = 0;
+    auto tex = tex_svc->read_texture_stream(
+        stream_bytes.subspan(cursor, chunk_len), tex_cursor, f.texture);
+    cursor += chunk_len;
+    if (!tex) {
+        rec->specular.texture = {};
+        f.kind = RetailRendererMaterialError::malformed_stream;
+        f.operation = f.texture.operation && *f.texture.operation
+            ? f.texture.operation
+            : "0x01FF Material Specular rwID_TEXTURE stream failed";
+        return false;
+    }
+    rec->specular.texture = *tex;
+    return true;
+}
+
+std::optional<std::uint32_t> NativeRetailRendererMaterials::specular_stream_size(
+    NativeRetailMaterialHandle handle,
+    RetailRendererMaterialFailure& f) const noexcept {
+    if (!access(f)) return {};
+    auto rec = validate(handle, f);
+    if (!rec) return {};
+    auto reg = specular_registered(f);
+    if (!reg) return {};
+    if (!*reg || !rec->has_specular_extension) {
+        f.kind = RetailRendererMaterialError::specular;
+        f.operation = "0x01FF Material Specular stream size requires registered Specular extension";
+        return {};
+    }
+    if (rec->specular.texture.empty()) {
+        return 4u;
+    }
+    auto session = session_.lock();
+    RetailGameSessionFailure sf;
+    auto core = session ? session->renderer_core(sf) : nullptr;
+    RetailRendererCoreFailure cf;
+    auto tex_svc = textures_ ? textures_ : (core ? core->textures(cf) : nullptr);
+    if (!tex_svc) {
+        f.kind = RetailRendererMaterialError::specular;
+        f.operation = "0x01FF Material Specular stream size requires 0408 Texture service";
+        return {};
+    }
+    auto payload = tex_svc->stream_payload_size(rec->specular.texture, f.texture);
+    if (!payload) {
+        f.kind = RetailRendererMaterialError::malformed_stream;
+        f.operation = f.texture.operation && *f.texture.operation
+            ? f.texture.operation
+            : "0x01FF Material Specular Texture stream_payload_size failed";
+        return {};
+    }
+    if (*payload > std::numeric_limits<std::uint32_t>::max() - 16u) {
+        f.kind = RetailRendererMaterialError::malformed_stream;
+        f.operation = "0x01FF Material Specular stream size overflow";
+        return {};
+    }
+    return 16u + *payload;
+}
+
 std::size_t NativeRetailRendererMaterials::active_count() const noexcept {
     if (retired_) return 0;
     return records_.size();
@@ -379,6 +588,8 @@ void NativeRetailRendererMaterials::retire() noexcept {
         if (r) {
             r->retired = true;
             r->texture = NativeRetailTextureHandle{};
+            r->specular = {};
+            r->has_specular_extension = false;
         }
     }
     records_.clear();

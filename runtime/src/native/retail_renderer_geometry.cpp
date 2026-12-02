@@ -73,6 +73,8 @@ struct NativeRetailGeometryRecord final {
     std::shared_ptr<NativeRetailGeometryObject> geometry;
     std::weak_ptr<NativeRetailSkinResources> skin_owner;
     NativeRetailSkinGeometryHandle skin;
+    bool has_specular_extension{false};
+    NativeRetailSpecularGeometryValues specular;
     bool destroying{false};
     bool retired{false};
 
@@ -227,6 +229,11 @@ std::optional<NativeRetailGeometryHandle> NativeRetailRendererGeometry::create_g
         }
         if (!readmit()) return {};
         auto installed=skin_resources(f);if(!installed)return {};
+        auto specular_reg=specular_registered(f);if(!specular_reg)return {};
+        if(*specular_reg){
+            rec->has_specular_extension=true;
+            initialize_specular_geometry_2dfa80(rec->specular);
+        }
         const NativeRetailGeometryHandle handle(self,rec);
         if(*installed){
             auto plan=(*installed)->prepare_geometry_birth(self,handle,desc,f.skin);
@@ -257,6 +264,10 @@ bool NativeRetailRendererGeometry::destroy_geometry(
 
     rec->destroying = true;
     if(auto skin=rec->skin_owner.lock())skin->retire_geometry_exact(rec->skin);
+    if(rec->has_specular_extension){
+        destroy_specular_geometry_2dfab0(rec->specular);
+        rec->has_specular_extension=false;
+    }
     rec->retired = true;
     rec->geometry.reset();
 
@@ -345,6 +356,89 @@ bool NativeRetailRendererGeometry::copy_skin(NativeRetailGeometryHandle destinat
     if(!(*owner)->copy_geometry_state(*dst,*src,f.skin)){f.kind=RetailRendererGeometryError::skin;f.operation=f.skin.operation;return false;}return true;
 }
 
+std::optional<bool> NativeRetailRendererGeometry::specular_registered(RetailRendererGeometryFailure& f) const noexcept {
+    auto session = session_.lock();
+    RetailGameSessionFailure sf;
+    auto core = session ? session->renderer_core(sf) : nullptr;
+    if (!core) {
+        f.kind = RetailRendererGeometryError::owner;
+        f.operation = "Geometry requires actual Session Core";
+        return {};
+    }
+    RetailRendererCoreFailure cf;
+    auto reg = core->specular_geometry_registered(cf);
+    if (!reg) {
+        f.kind = RetailRendererGeometryError::owner;
+        f.operation = cf.operation;
+        return {};
+    }
+    return *reg;
+}
+
+std::optional<NativeRetailSpecularGeometryValues> NativeRetailRendererGeometry::specular_state(
+    NativeRetailGeometryHandle handle,
+    RetailRendererGeometryFailure& f) const noexcept {
+    auto row = validate(handle, f);
+    if (!row) return {};
+    auto reg = specular_registered(f);
+    if (!reg) return {};
+    if (!*reg) {
+        f.kind = RetailRendererGeometryError::specular;
+        f.operation = row->has_specular_extension
+            ? "Geometry Specular 0x01FF state outlived registered Core plugin"
+            : "0x01FF Geometry Specular plugin is not registered";
+        return {};
+    }
+    if (!row->has_specular_extension) {
+        f.kind = RetailRendererGeometryError::specular;
+        f.operation = "Actual Geometry was not born under 0x01FF Specular registration";
+        return {};
+    }
+    return row->specular;
+}
+
+bool NativeRetailRendererGeometry::set_specular_material_index(
+    NativeRetailGeometryHandle handle,
+    std::int32_t material_index,
+    RetailRendererGeometryFailure& f) noexcept {
+    auto row = validate(handle, f);
+    if (!row) return false;
+    auto reg = specular_registered(f);
+    if (!reg) return false;
+    if (!*reg || !row->has_specular_extension) {
+        f.kind = RetailRendererGeometryError::specular;
+        f.operation = "Actual Geometry lacks 0x01FF Specular extension";
+        return false;
+    }
+    row->specular.material_index = material_index;
+    return true;
+}
+
+bool NativeRetailRendererGeometry::copy_specular(
+    NativeRetailGeometryHandle destination,
+    NativeRetailGeometryHandle source,
+    RetailRendererGeometryFailure& f) noexcept {
+    auto dst = validate(destination, f);
+    if (!dst) return false;
+    auto src = validate(source, f);
+    if (!src) return false;
+    auto reg = specular_registered(f);
+    if (!reg) return false;
+    if (!*reg) {
+        if (!dst->has_specular_extension && !src->has_specular_extension) return true;
+        f.kind = RetailRendererGeometryError::specular;
+        f.operation = "Geometry Specular 0x01FF copy without active Core registration";
+        return false;
+    }
+    if (!dst->has_specular_extension || !src->has_specular_extension) {
+        f.kind = RetailRendererGeometryError::specular;
+        f.operation = "Geometry Specular 0x01FF copy requires both objects born under 0x01FF";
+        return false;
+    }
+    copy_specular_geometry_2dfb00(dst->specular, src->specular);
+    return true;
+}
+
 std::size_t NativeRetailRendererGeometry::active_count() const noexcept {
     if (retired_) return 0;
     return std::count_if(records_.begin(), records_.end(),
@@ -359,6 +453,10 @@ void NativeRetailRendererGeometry::retire() noexcept {
     for (auto& r : records_) {
         if (r) {
             if(auto skin=r->skin_owner.lock())skin->retire_geometry_exact(r->skin);
+            if(r->has_specular_extension){
+                destroy_specular_geometry_2dfab0(r->specular);
+                r->has_specular_extension=false;
+            }
             r->retired = true;
             r->geometry.reset();
         }

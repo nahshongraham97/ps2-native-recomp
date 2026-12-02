@@ -23,6 +23,7 @@ public:
     std::optional<std::uint32_t> next_unit_mantissa(
         RetailFxRandomFailure&) noexcept;
 private:
+    friend class NativeRetailGameSession;
     std::uint32_t state_{0xABABABABu};
     const std::thread::id owner_thread_{std::this_thread::get_id()};
 };

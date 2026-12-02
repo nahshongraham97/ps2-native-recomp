@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <memory>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -13,6 +14,7 @@
 namespace mka::retail {
 
 class NativeRetailRendererTextures;
+class NativeRetailRendererTextureDictionaries;
 struct NativeRetailTextureRecord;
 
 enum class RetailRendererTextureError {
@@ -33,7 +35,12 @@ enum class RetailRendererTextureError {
     ref_count_underflow,
     after_effect_unknown,
     native_exception,
-    reference_capacity
+    reference_capacity,
+    dictionary,
+    not_found,
+    malformed_stream,
+    unsupported_stream,
+    context_required
 };
 
 struct RetailRendererTextureFailure {
@@ -81,7 +88,7 @@ private:
 struct RetailRendererTextureDescription {
     std::string name;
     std::string mask;
-    RetailRendererTextureFilter filter{RetailRendererTextureFilter::linear};
+    RetailRendererTextureFilter filter{RetailRendererTextureFilter::nearest};
     RetailRendererTextureAddress address_u{RetailRendererTextureAddress::wrap};
     RetailRendererTextureAddress address_v{RetailRendererTextureAddress::wrap};
 };
@@ -89,7 +96,7 @@ struct RetailRendererTextureDescription {
 struct RetailRendererTextureObservation {
     std::string name;
     std::string mask;
-    RetailRendererTextureFilter filter{RetailRendererTextureFilter::linear};
+    RetailRendererTextureFilter filter{RetailRendererTextureFilter::nearest};
     RetailRendererTextureAddress address_u{RetailRendererTextureAddress::wrap};
     RetailRendererTextureAddress address_v{RetailRendererTextureAddress::wrap};
     std::size_t ref_count{0};
@@ -146,11 +153,29 @@ public:
         NativeRetailTextureHandle handle,
         RetailRendererTextureFailure& f) const noexcept;
 
+    // Borrowed global diagnostic observation; never source TextureRead lookup.
     std::optional<NativeRetailTextureHandle> find_texture(
         std::string_view name,
         RetailRendererTextureFailure& f) const noexcept;
 
+    // Actual0408 births a default DICTIONARY, never a dummy Texture.
     NativeRetailTextureHandle default_texture() const noexcept;
+
+    // Core publishes this metadata owner before calling construct_source_context.
+    // Partial dictionary birth remains owned here on allocation failure/transfer.
+    bool construct_source_context(NativeRetailRendererCore&, RetailRendererTextureFailure&);
+    bool close_source_context(RetailRendererTextureFailure&);
+    std::uint32_t source_context_count() const noexcept {return source_counted_?1u:0u;}
+    std::shared_ptr<NativeRetailRendererTextureDictionaries> dictionaries(
+        RetailRendererTextureFailure&) const noexcept;
+    std::optional<NativeRetailTextureHandle> resolve_texture(
+        std::string_view name, std::string_view mask, RetailRendererTextureFailure&) noexcept;
+    std::optional<NativeRetailTextureHandle> read_texture_stream(
+        std::span<const std::byte> input, std::size_t& cursor, RetailRendererTextureFailure&);
+    std::optional<std::uint32_t> stream_payload_size(NativeRetailTextureHandle, RetailRendererTextureFailure&) const noexcept;
+    struct MipmapRequests { std::uint32_t use{}, generate{}; };
+    std::optional<MipmapRequests> mipmap_requests(RetailRendererTextureFailure&) const noexcept;
+    bool set_mipmap_requests(MipmapRequests, RetailRendererTextureFailure&) noexcept;
 
     std::size_t active_count() const noexcept;
 
@@ -158,23 +183,33 @@ public:
 
 private:
     friend class NativeRetailRendererCore;
+    friend class NativeRetailRendererTextureDictionaries;
+    bool close_source_context_internal(RetailRendererTextureFailure&, bool allow_expired_session);
+    bool destroy_texture_internal(NativeRetailTextureHandle, RetailRendererTextureFailure&, bool allow_expired_session);
+    bool name_matches(NativeRetailTextureHandle, std::string_view, RetailRendererTextureFailure&) const noexcept;
     NativeRetailRendererTextures(
         std::weak_ptr<NativeRetailGameSession> session,
         std::shared_ptr<NativeRetailRendererAllocatorService> allocator,
         std::shared_ptr<NativeRetailRendererRasters> rasters);
 
-    bool access(RetailRendererTextureFailure& f) const noexcept;
+    bool access(RetailRendererTextureFailure& f, bool allow_expired_session = false) const noexcept;
     std::shared_ptr<NativeRetailTextureRecord> validate(
         NativeRetailTextureHandle handle,
-        RetailRendererTextureFailure& f) const noexcept;
+        RetailRendererTextureFailure& f,
+        bool allow_expired_session = false) const noexcept;
 
     std::weak_ptr<NativeRetailGameSession> session_;
     std::shared_ptr<NativeRetailRendererAllocatorService> allocator_;
     std::shared_ptr<NativeRetailRendererRasters> rasters_;
 
     std::vector<std::shared_ptr<NativeRetailTextureRecord>> records_;
-    std::shared_ptr<NativeRetailTextureRecord> default_record_;
-    NativeRetailTextureHandle default_handle_;
+    std::shared_ptr<NativeRetailRendererTextureDictionaries> dictionaries_;
+    bool source_counted_{false};
+    bool context_birth_active_{false};
+    bool source_constructed_{false};
+    bool source_closing_{false};
+    bool source_close_active_{false};
+    MipmapRequests mipmap_requests_{};
 
     void finish_retire() noexcept;
     bool retired_{false};
@@ -187,6 +222,7 @@ private:
 namespace renderer_required {
 bool construct_core_plugin_0408(NativeRetailRendererCore&, RetailRendererCoreFailure&);
 void destroy_core_plugin_0408(NativeRetailRendererCore&) noexcept;
+bool destroy_core_plugin_0408_checked(NativeRetailRendererCore&, RetailRendererCoreFailure&);
 }
 
 } // namespace mka::retail

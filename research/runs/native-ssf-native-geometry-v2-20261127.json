@@ -5145,5 +5145,43 @@
       "sha256": "6b3d9e220fe887e383bcb58d7cfca6c1f1df9b2e92bb071149cb4557372ed070",
       "implementation_commit": "a1c2e23297c8ca5ff2623e91ab1f71b94c9092fa"
     }
+  },
+  "native_specular_followup_20261201": {
+    "status": "SPECULAR_00FF_01FF_0408_SHARED_GPU_AND_STRICT_STAGE_B_688_COMPLETE",
+    "base_fork": "741369e245bce2af8c86504653ad3f01b3b67000",
+    "base_parent": "686b673b7f4e056be823096726ccedff686fcf8f",
+    "resource_checks": 400343,
+    "resource_allocation_prefixes": 63,
+    "texture_context_checks": 400,
+    "texture_context_birth_cuts": 25,
+    "gpu_checks": 346278,
+    "gpu_draws": 5,
+    "gpu_readbacks": 9,
+    "gpu_linear_probes": 2136,
+    "strict_stage_b_functions": 688,
+    "strict_stage_b_e2_functions": 604,
+    "strict_stage_b_session_functions": 84,
+    "scope": "Completed Core 0x00FF Specular resource ownership, source 0408 default TextureDictionary constructor and cleanup guards, shared native GPU texture upload/retirement service (RX 6800 XT hidden-window draws/readbacks), Geometry/Material 0x01FF Specular plugin bindings (2DFA80-2DFD20), Main bootstrap advance past 2DFD70 to MatFX 218FA0, and +75 strict Stage-B native_typed_v2 lowerings backed by NativeRetailGameSession (72 audited zero-init $gp scalars, NativeRetailFxRandom 0x0064c808, and 3 NativeRetailRandom bindings).",
+    "runtime_main_frontier": "218FA0 (126420: native MatFX plugin 218FA0 and later engine effects are unbound)",
+    "numeric_scope": "Only closed 128x128 powers 10/25/40 constructor domain; retained original-AOT 196608 pixel comparisons and 12288 palette bytes over 4 round modes, not general pow or physical EE parity.",
+    "native_safety": "Checked Core row retained before partial birth; explicit cleanup retries preserve real identities and dependency suffix; Main transfers propagate. Final Session shutdown must complete while original Main is live.",
+    "source_identity_corrections": [
+      "Actual 0408 constructor 1A9E80 creates default TextureDictionary and lookup callbacks; previous default dummy Texture behavior replaced.",
+      "Actual 0409 is pipeline service 1C4A80, and actual 0412 is separate 33-byte pool, not source World. Actual source World 0507 requires default pipeline construction.",
+      "Actual 127260 targets are Open 1A6C30, Start 1A6B30, Close 1A6BE0 and Term 1A6D70; Close/Term do not run Core destruction."
+    ],
+    "remaining_required": [
+      "Actual MatFX 218FA0 plugin and later 126420 engine plugins.",
+      "Default RxPipelines/World 0507 and complete EngineOpen/Start/device request 17/normal Stop; no generic successful platform adapter.",
+      "Whole-game playback, remaining strict Stage-B lowering, and full native runtime integration remain OPEN."
+    ],
+    "ledger": {
+      "verified_owners": 20,
+      "transformed": 690,
+      "native": 236,
+      "credit_added": 75
+    },
+    "whole_game_acceptance": "OPEN",
+    "oracle_runs": 0
   }
 }

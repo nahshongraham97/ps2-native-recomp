@@ -264,6 +264,10 @@ if(WIN32)
         runtime/src/native/retail_world_plugins_required.cpp
         runtime/src/native/retail_skin_plugins.cpp
         runtime/src/native/retail_skin_resources.cpp
+        runtime/src/native/retail_specular_lookup.cpp
+        runtime/src/native/retail_specular_resources.cpp
+        runtime/src/native/retail_specular_state.cpp
+        runtime/src/native/retail_renderer_specular_resources.cpp
         runtime/src/native/retail_renderer_skin_integration.cpp
         runtime/src/native/retail_renderer_animation_integration.cpp
         runtime/src/native/retail_renderer_world_object_services.cpp
@@ -290,7 +294,10 @@ if(WIN32)
         runtime/src/native/retail_renderer_images.cpp
         runtime/src/native/retail_renderer_rasters.cpp
         runtime/src/native/retail_renderer_textures.cpp
+        runtime/src/native/retail_renderer_texture_context.cpp
+        runtime/src/native/retail_renderer_texture_stream.cpp
         runtime/src/native/retail_renderer_texture_dictionaries.cpp
+        runtime/src/native/retail_gpu_textures.cpp
         runtime/src/native/retail_renderer_world.cpp
         runtime/src/native/retail_scene_submission.cpp
         runtime/src/native/retail_renderer_materials.cpp
@@ -625,6 +632,12 @@ add_executable(test_native_retail_renderer_world_stores EXCLUDE_FROM_ALL tests/t
 target_link_libraries(test_native_retail_renderer_world_stores PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_skin_plugins EXCLUDE_FROM_ALL tests/test_retail_skin_plugins.cpp)
 target_link_libraries(test_native_retail_skin_plugins PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_specular_resources EXCLUDE_FROM_ALL tests/test_retail_specular_resources.cpp)
+target_link_libraries(test_native_retail_specular_resources PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_specular_gpu EXCLUDE_FROM_ALL tests/test_retail_specular_gpu.cpp)
+target_link_libraries(test_native_retail_specular_gpu PRIVATE mka_native_retail_startup)
+add_executable(test_native_retail_texture_context EXCLUDE_FROM_ALL tests/test_retail_texture_context.cpp)
+target_link_libraries(test_native_retail_texture_context PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_animation_types EXCLUDE_FROM_ALL tests/test_retail_animation_types.cpp)
 target_link_libraries(test_native_retail_animation_types PRIVATE mka_native_retail_startup)
 add_executable(test_native_retail_hanim EXCLUDE_FROM_ALL tests/test_retail_hanim.cpp)

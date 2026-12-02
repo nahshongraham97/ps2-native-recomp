@@ -1,4 +1,7 @@
 #include "mka/retail_renderer_core.hpp"
+#include "mka/retail_specular_resources.hpp"
+#include <cstdio>
+#include <exception>
 #include "mka/retail_skin_plugins.hpp"
 #include "mka/retail_renderer_transforms.hpp"
 #include "mka/retail_game_session.hpp"
@@ -81,7 +84,15 @@ std::shared_ptr<NativeRetailRendererCore> NativeRetailGameSession::renderer_core
 bool NativeRetailRendererCore::access(RetailRendererCoreFailure& f,bool allow_pending_cleanup)const noexcept{
  f={};if(std::this_thread::get_id()!=thread_)return fail(f,RetailRendererCoreError::wrong_thread,"native renderer registry thread");
  const auto owner=session_.lock();RetailGameSessionFailure sf;
- if(!owner||!owner->validate_current_thread(sf))return fail(f,RetailRendererCoreError::owner,"native renderer registry Session lifetime");
+ if(!(in_destructor_&&allow_pending_cleanup)){
+  if(!owner||!owner->validate_current_thread(sf))return fail(f,RetailRendererCoreError::owner,"native renderer registry Session lifetime");
+ }else if(owner&&!owner->validate_current_thread(sf)){
+  return fail(f,RetailRendererCoreError::owner,"native renderer registry Session lifetime");
+ }
+ if(checked_cleanup_pending_&&!allow_pending_cleanup){
+  f.cleanup_plugin_id=checked_cleanup_plugin_;f.cleanup_operation=checked_cleanup_operation_;
+  return fail(f,RetailRendererCoreError::pending_cleanup,checked_cleanup_operation_);
+ }
  if(ssf_cleanup_pending_&&!allow_pending_cleanup){
   f.cleanup_plugin_id=0x504;f.cleanup_operation=ssf_cleanup_operation_;
   return fail(f,RetailRendererCoreError::pending_cleanup,"0504 prior Atomic/Clump cleanup requires EngineClose completion");
@@ -100,7 +111,7 @@ std::optional<std::shared_ptr<const NativeRetailRendererPluginRegistration>> Nat
  if(busy_||diagnostic_factory_active_){fail(f,RetailRendererCoreError::reentrant,"1A3190 callback registration");return {};}
  if(sealed_){store_error({1,0x80000017u});fail(f,RetailRendererCoreError::registration_closed,"1A3190 native registration closed");return {};}
  for(const auto& entry:entries_)if(entry->spec_.id==spec.id){store_error({1,0x80000017u});return entry;}
- if(!callbacks.construct||!callbacks.destroy){fail(f,RetailRendererCoreError::unbound_factory,"1A3190 required typed native factory");return {};}
+ if(!callbacks.construct||((callbacks.destroy==nullptr)==(callbacks.destroy_checked==nullptr))){fail(f,RetailRendererCoreError::unbound_factory,"1A3190 required typed native factory");return {};}
  // Registration has fallible host preparation before publication. Keep the
  // actual Session (and its Core) alive and close mutation before allocation
  // observers can recurse, seal construction or release the external owners.
@@ -203,8 +214,8 @@ bool NativeRetailRendererCore::register_core_plugins(RetailRendererCoreFailure& 
   {{0x0404,4},{construct_core_plugin_0404,destroy_core_plugin_0404}},
   {{0x0405,4},{construct_core_plugin_0405,destroy_core_plugin_0405}},
   {{0x0406,544},{construct_core_plugin_0406,destroy_core_plugin_0406}},
-  {{0x0407,100},{construct_core_plugin_0407,destroy_core_plugin_0407}},
-  {{0x0408,52},{construct_core_plugin_0408,destroy_core_plugin_0408}},
+  {{0x0407,100},{construct_core_plugin_0407,nullptr,destroy_core_plugin_0407_checked}},
+  {{0x0408,52},{construct_core_plugin_0408,nullptr,destroy_core_plugin_0408_checked}},
   {{0x0409,96},{construct_core_plugin_0409,destroy_core_plugin_0409}},
   {{0x0412,4},{construct_core_plugin_0412,destroy_core_plugin_0412}},
   {{0x040a,124},{construct_core_plugin_040a,destroy_core_plugin_040a}},
@@ -240,47 +251,100 @@ bool NativeRetailRendererCore::construct_registered(RetailRendererCoreFailure& f
 bool NativeRetailRendererCore::construct_with_profile(ConstructionProfile profile,
  std::span<const ConstructionOverride> overrides,RetailRendererCoreFailure& f){
  if(!access(f))return false;
- // Keep the actual Session-owned Core alive through every callback and guard unwind.
  const auto session_lease=session_.lock();
  if(busy_||diagnostic_factory_active_||!constructed_.empty())return fail(f,RetailRendererCoreError::reentrant,"1A3480 native construction active");
- if(construction_profile_!=ConstructionProfile::unselected && construction_profile_!=profile)
+ if(construction_profile_!=ConstructionProfile::unselected&&construction_profile_!=profile)
   return fail(f,RetailRendererCoreError::registration_closed,"retail and diagnostic Core construction profiles cannot mix");
- // Close the preparation phase before its first allocation. A native allocator
- // observation cannot nest construction/registration or change the profile.
  sealed_=true;construction_profile_=profile;Busy guard(busy_);
  const auto entry_count=entries_.size();
- // Reserve before the first source callback,so publication has no later allocation.
  try{constructed_.reserve(entry_count);}catch(const std::bad_alloc&){return fail(f,RetailRendererCoreError::allocation,"1A3480 native construction retention");}
  if(!access(f))return false;
- if(construction_profile_!=profile || entries_.size()!=entry_count || !constructed_.empty())
+ if(construction_profile_!=profile||entries_.size()!=entry_count||!constructed_.empty())
   return fail(f,RetailRendererCoreError::reentrant,"native construction preparation changed under allocation");
  for(const auto& entry:entries_){
   auto effective=entry->callbacks_;
   for(const auto& replacement:overrides)if(replacement.id==entry->spec_.id){effective=replacement.callbacks;break;}
+  const bool checked=effective.destroy_checked!=nullptr;
+  // Checked ownership is published before the first constructor callout. The
+  // earlier reserve makes this commit allocation-free. On partial birth or
+  // transfer this exact row retains its real source owner and dependencies.
+  if(checked)constructed_.push_back({entry,effective});
   bool ok=false;
   try{ConstructorSlot slot(active_constructor_id_,entry->spec_.id);ok=effective.construct(*this,f);}
-  catch(const detail::NativeMainReentry&){throw;} // Legitimate transfer retains prefix,not an error latch.
+  catch(const detail::NativeMainReentry&){
+   if(checked){checked_cleanup_pending_=true;checked_cleanup_plugin_=entry->spec_.id;
+    checked_cleanup_operation_="actual checked Core constructor transferred Main; close required";}
+   throw;
+  }
   catch(...){after_effect_unknown_=true;return fail(f,RetailRendererCoreError::after_effect_unknown,"1A3480 native constructor exception");}
-   if(!ok){
-    while(!constructed_.empty()){auto previous=constructed_.back();constructed_.pop_back();previous.effective_callbacks.destroy(*this);}
-    if(!finish_ssf_object_cleanup(f))return false;
-    if(cleanup_content_failure_.kind!=content::ContentVolumeError::none){
-     f.kind=RetailRendererCoreError::after_effect_unknown;f.cleanup_content=cleanup_content_failure_;
-     if(!f.operation||!*f.operation)f.operation="0404 checked stream cleanup failed during constructor unwind";
+  if(!ok){
+   const auto birth_failure=f;
+   while(!constructed_.empty()){
+    RetailRendererCoreFailure cleanup;
+    if(!close_constructed_back(cleanup)){
+     // Preserve both the original constructor failure and the actual cleanup
+     // refusal. The owner retains its more detailed typed resource failure.
+     f=birth_failure;f.kind=cleanup.kind;f.cleanup_plugin_id=cleanup.cleanup_plugin_id;
+     f.cleanup_operation=cleanup.cleanup_operation;
+     if(!f.operation||!*f.operation)f.operation=cleanup.operation;
      return false;
     }
+   }
+   f=birth_failure;
+   if(!finish_ssf_object_cleanup(f))return false;
+   if(cleanup_content_failure_.kind!=content::ContentVolumeError::none){
+    f.kind=RetailRendererCoreError::after_effect_unknown;f.cleanup_content=cleanup_content_failure_;
+    if(!f.operation||!*f.operation)f.operation="0404 checked stream cleanup failed during constructor unwind";
+    return false;
+   }
    if(f.kind==RetailRendererCoreError::none)f.operation="1A3480 source constructor refusal";
    return false;
   }
-  constructed_.push_back({entry,effective});
+  if(!checked)constructed_.push_back({entry,effective});
  }
  return true;
 }
-bool NativeRetailRendererCore::destroy_constructed(RetailRendererCoreFailure& f)noexcept{
+
+bool NativeRetailRendererCore::close_constructed_back(RetailRendererCoreFailure& f){
+ f={};if(constructed_.empty())return true;
+ const auto entry=constructed_.back();const auto id=entry.definition->spec_.id;
+ if(entry.effective_callbacks.destroy_checked){
+  bool done=false;
+  try{done=entry.effective_callbacks.destroy_checked(*this,f);}
+  catch(const detail::NativeMainReentry&){
+   checked_cleanup_pending_=true;checked_cleanup_plugin_=id;
+   checked_cleanup_operation_="actual checked Core teardown transferred Main; retry required";
+   throw; // Same row, owner, completed-effect cursor and dependency suffix.
+  }
+  catch(...){
+   checked_cleanup_pending_=true;checked_cleanup_plugin_=id;
+   checked_cleanup_operation_="actual checked Core teardown exception; effects unresolved";
+   after_effect_unknown_=true;f.cleanup_plugin_id=id;f.cleanup_operation=checked_cleanup_operation_;
+   return fail(f,RetailRendererCoreError::after_effect_unknown,checked_cleanup_operation_);
+  }
+  if(!done){
+   checked_cleanup_pending_=true;checked_cleanup_plugin_=id;
+   checked_cleanup_operation_=f.operation&&*f.operation?f.operation:"actual checked Core teardown refused";
+   f.cleanup_plugin_id=id;f.cleanup_operation=checked_cleanup_operation_;
+   return fail(f,RetailRendererCoreError::pending_cleanup,checked_cleanup_operation_);
+  }
+  constructed_.pop_back();
+  if(checked_cleanup_pending_&&checked_cleanup_plugin_==id){
+   checked_cleanup_pending_=false;checked_cleanup_plugin_=0;checked_cleanup_operation_="";
+  }
+ }else{
+  // Preserve the established legacy no-throw callback protocol, including
+  // its separate0504 post-Frame retry. No checked callback is coerced to it.
+  constructed_.pop_back();entry.effective_callbacks.destroy(*this);
+ }
+ return true;
+}
+bool NativeRetailRendererCore::destroy_constructed(RetailRendererCoreFailure& f){
  if(!access(f,true))return false;
- // Keep the actual Session-owned Core alive through every callback and guard unwind.
- const auto session_lease=session_.lock();if(busy_||diagnostic_factory_active_)return fail(f,RetailRendererCoreError::reentrant,"native renderer destruction active");
- Busy guard(busy_);while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();entry.effective_callbacks.destroy(*this);}
+ const auto session_lease=session_.lock();
+ if(busy_||diagnostic_factory_active_)return fail(f,RetailRendererCoreError::reentrant,"native renderer destruction active");
+ Busy guard(busy_);
+ while(!constructed_.empty())if(!close_constructed_back(f))return false;
  if(!finish_ssf_object_cleanup(f))return false;
  if(cleanup_content_failure_.kind!=content::ContentVolumeError::none){
   f.cleanup_content=cleanup_content_failure_;
@@ -288,11 +352,30 @@ bool NativeRetailRendererCore::destroy_constructed(RetailRendererCoreFailure& f)
  }
  return true;
 }
+
 void NativeRetailRendererCore::discard_object_extensions()noexcept{
  if(object_extensions_prepared_){renderer_required::discard_object_extensions_after_core_init(*this);object_extensions_prepared_=false;}
 }
 NativeRetailRendererCore::~NativeRetailRendererCore(){
- while(!constructed_.empty()){auto entry=constructed_.back();constructed_.pop_back();entry.effective_callbacks.destroy(*this);}
+ // A destructor cannot resume Main or fabricate a live Session. The supported
+ // source EngineClose path must have completed checked resource cleanup.
+ in_destructor_=true;
+ try{
+  RetailRendererCoreFailure failure;
+  while(!constructed_.empty())if(!close_constructed_back(failure)){
+   std::fprintf(stderr,"Core final checked cleanup invariant: %s\n",failure.operation);std::terminate();
+  }
+ }catch(const detail::NativeMainReentry&){
+  std::fputs("Core final cleanup transferred Main; explicit live-Session close was required\n",stderr);std::terminate();
+ }catch(...){
+  std::fputs("Core final checked cleanup has unresolved effects\n",stderr);std::terminate();
+ }
+ if(specular_resources_){
+  if(!specular_resources_->retire_closed_metadata()){
+   std::fputs("Core final FF resource journal is not empty\n",stderr);std::terminate();
+  }
+  specular_resources_.reset();
+ }
  retire_ssf_objects();
  retire_hanim_frames();retire_animation_types();retire_world_object_services();
  if(skin_plugins_)skin_plugins_->retire();

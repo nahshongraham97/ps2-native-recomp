@@ -2,6 +2,7 @@
 #include "mka/retail_renderer_core.hpp"
 #include "mka/retail_skin_handles.hpp"
 #include "mka/retail_skin_plugins.hpp"
+#include "mka/retail_specular_state.hpp"
 #include <cstdint>
 #include <memory>
 #include <optional>
@@ -27,7 +28,8 @@ enum class RetailRendererGeometryError {
     ref_count_underflow,
     after_effect_unknown,
     native_exception,
-    skin
+    skin,
+    specular
 };
 
 struct RetailRendererGeometryFailure {
@@ -121,6 +123,12 @@ public:
     std::optional<std::size_t> read_skin(NativeRetailGeometryHandle,std::span<const std::byte>,bool compact_native,RetailRendererGeometryFailure&) noexcept;
     bool copy_skin(NativeRetailGeometryHandle destination,NativeRetailGeometryHandle source,RetailRendererGeometryFailure&) noexcept;
 
+    // Installed 0x01FF Specular extension state belongs to Geometry lifetime
+    // (2DFA80/2DFAB0/2DFB00). Engaged-null proves 0x01FF was absent at birth.
+    std::optional<NativeRetailSpecularGeometryValues> specular_state(NativeRetailGeometryHandle, RetailRendererGeometryFailure&) const noexcept;
+    bool set_specular_material_index(NativeRetailGeometryHandle, std::int32_t material_index, RetailRendererGeometryFailure&) noexcept;
+    bool copy_specular(NativeRetailGeometryHandle destination, NativeRetailGeometryHandle source, RetailRendererGeometryFailure&) noexcept;
+
     std::size_t active_count() const noexcept;
 
     void retire() noexcept;
@@ -132,6 +140,7 @@ private:
         std::shared_ptr<NativeRetailRendererAllocatorService> allocator);
 
     std::optional<std::shared_ptr<NativeRetailSkinResources>> skin_resources(RetailRendererGeometryFailure&)const noexcept;
+    std::optional<bool> specular_registered(RetailRendererGeometryFailure&) const noexcept;
     bool access_owner(RetailRendererGeometryFailure& f) const noexcept;
     bool access(RetailRendererGeometryFailure& f) const noexcept;
     std::shared_ptr<NativeRetailGeometryRecord> validate(

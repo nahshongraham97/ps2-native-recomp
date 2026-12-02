@@ -54,6 +54,13 @@ ALLOWED_SESSION_UNDEFS = frozenset({
     "mka::retail::NativeRetailGameSession::store_record_word_64eac4_from_source(int, mka::retail::RetailGameSessionFailure&)",
     "mka::retail::NativeRetailGameSession::store_scalar_mode_from_source(int, mka::retail::RetailGameSessionFailure&)",
     "mka::retail::NativeRetailGameSession::validate_current_thread(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::audited_gp_scalar_word(unsigned int, mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_audited_gp_scalar_word_from_source(unsigned int, int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::fx_random_state_word(mka::retail::RetailGameSessionFailure&) const",
+    "mka::retail::NativeRetailGameSession::store_fx_random_state_word_from_source(int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::random_low16_range_185c30(unsigned int, mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::random_next_26d4a0(mka::retail::RetailGameSessionFailure&)",
+    "mka::retail::NativeRetailGameSession::random_seed_26d8e0(unsigned int, mka::retail::RetailGameSessionFailure&)",
 })
 
 REQUIRED_SOURCE_FILES = (

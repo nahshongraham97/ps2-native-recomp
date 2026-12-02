@@ -1,4 +1,5 @@
 #include "mka/retail_renderer_world.hpp"
+#include "mka/retail_gpu_textures.hpp"
 #include "mka/retail_ssf_objects.hpp"
 #include "mka/retail_scene_light_owners.hpp"
 #include "mka/retail_game_session.hpp"
@@ -91,9 +92,10 @@ struct NativeRetailWorldGpuResources final : video::NativeMovieGpuRetirementTask
     std::weak_ptr<video::NativeMovieGpuRetirementOwner> retirement;
     std::uint64_t destination{};
     const std::thread::id thread{std::this_thread::get_id()};
-    std::vector<RetailWorldGpuTextureEntry> textures;
+    std::shared_ptr<NativeRetailGpuTextures> textures_gpu;
     std::shared_ptr<NativeRetailWorldGpuProgramResource> lit_program;
     bool deletion_unknown{false};
+    bool texture_upload_active{false};
     bool needs_finish{true};
     bool current() const noexcept {
         return std::this_thread::get_id()==thread && display &&
@@ -101,8 +103,9 @@ struct NativeRetailWorldGpuResources final : video::NativeMovieGpuRetirementTask
     }
     video::MovieFenceResult clean() noexcept {
         using namespace video;
+        if(texture_upload_active)return {MovieFenceState::pending,MovieGpuError::pending};
         if(deletion_unknown)return {MovieFenceState::failed,MovieGpuError::stale_resource};
-        if(textures.empty()&&!lit_program&&!needs_finish)return {MovieFenceState::complete,MovieGpuError::none};
+        if(!textures_gpu&&!lit_program&&!needs_finish)return {MovieFenceState::complete,MovieGpuError::none};
         if(!current())return {MovieFenceState::pending,MovieGpuError::pending};
 #ifdef _WIN32
         if(glGetError()!=GL_NO_ERROR)return {MovieFenceState::failed,MovieGpuError::present_failed};
@@ -112,13 +115,12 @@ struct NativeRetailWorldGpuResources final : video::NativeMovieGpuRetirementTask
             }
             lit_program.reset();
         }
-        while(!textures.empty()){
-            auto& entry=textures.back();
-            if(entry.gl_texture_id){
-                const GLuint id=entry.gl_texture_id;glDeleteTextures(1,&id);
-                if(glGetError()!=GL_NO_ERROR){deletion_unknown=true;return {MovieFenceState::failed,MovieGpuError::stale_resource};}
-            }
-            textures.pop_back();
+        if(textures_gpu){
+            RetailGpuTexturesFailure failure;
+            if(!textures_gpu->close(failure))return {
+                failure.kind==RetailGpuTexturesError::context?MovieFenceState::pending:MovieFenceState::failed,
+                failure.kind==RetailGpuTexturesError::context?MovieGpuError::pending:MovieGpuError::stale_resource};
+            textures_gpu.reset();
         }
         // Explicit resource close/host retirement, never the per-frame draw path:
         // wait for native commands that may still reference the deleted storage.
@@ -163,7 +165,7 @@ NativeRetailWorld::~NativeRetailWorld() { release_gpu_resources();gpu_registrati
 
 const std::vector<RetailWorldGpuTextureEntry>& NativeRetailWorld::gpu_texture_cache() const noexcept {
     static const std::vector<RetailWorldGpuTextureEntry> empty;
-    return gpu_?gpu_->textures:empty;
+    return gpu_&&gpu_->textures_gpu?gpu_->textures_gpu->cache():empty;
 }
 std::shared_ptr<NativeRetailWorldGpuProgramResource> NativeRetailWorld::gpu_lit_program(RetailRendererWorldFailure& f) const noexcept {
     if(!gpu_display(f))return {};
@@ -240,77 +242,37 @@ bool NativeRetailWorld::admit_render_modules(NativeRetailRendererMaterials* mate
 std::optional<std::uint32_t> NativeRetailWorld::resolve_gpu_texture(const NativeRetailTextureHandle& texture,
     NativeRetailRendererTextures& textures,NativeRetailRendererRasters& rasters,RetailRendererWorldFailure& f) noexcept {
     if(!gpu_display(f)||!admit_render_modules(nullptr,&textures,&rasters,f))return {};
-    RetailRendererTextureFailure tf;RetailRendererRasterFailure rf;
-    auto rh=textures.raster(texture,tf);auto tobs=textures.observe(texture,tf);
-    if(!rh||!tobs||rh->empty()){f.kind=RetailRendererWorldError::gpu_operation;f.operation="0412 texture requires live raster and metadata";return {};}
-    auto robs=rasters.observe(*rh,rf);
-    if(!robs){f.kind=RetailRendererWorldError::gpu_operation;f.operation=rf.operation;return {};}
-    const RetailWorldGpuTextureEntry* cached=nullptr;
-    for(auto it=gpu_->textures.rbegin();it!=gpu_->textures.rend();++it)if(it->texture.same_identity(texture)){
-        if(!it->ready){f.kind=RetailRendererWorldError::gpu_operation;f.operation="0412 earlier upload failed; explicit cleanup required";return {};}
-        cached=&*it;break;
+    const auto session=session_.lock();const auto core=core_.lock();
+    const auto self=weak_from_this().lock();const auto state=gpu_;
+    if(!session||!core||!self||!state){f.kind=RetailRendererWorldError::owner;f.operation="native texture conversion requires retained actual owners";return {};}
+    if(state->texture_upload_active){f.kind=RetailRendererWorldError::reentrant;f.operation="native texture conversion is already active";return {};}
+    state->texture_upload_active=true;
+    struct Scope{bool& active;~Scope(){active=false;}}scope{state->texture_upload_active};
+    const auto map_failure=[&](const RetailGpuTexturesFailure& detail){
+        f.operation=detail.operation;
+        switch(detail.kind){
+        case RetailGpuTexturesError::allocation:f.kind=RetailRendererWorldError::allocation;break;
+        case RetailGpuTexturesError::wrong_thread:f.kind=RetailRendererWorldError::wrong_thread;break;
+        case RetailGpuTexturesError::reentrant:f.kind=RetailRendererWorldError::reentrant;break;
+        case RetailGpuTexturesError::context:f.kind=RetailRendererWorldError::gpu_context;break;
+        case RetailGpuTexturesError::unbound:f.kind=RetailRendererWorldError::gpu_unbound;break;
+        case RetailGpuTexturesError::owner:f.kind=RetailRendererWorldError::owner;break;
+        case RetailGpuTexturesError::foreign_owner:f.kind=RetailRendererWorldError::foreign_owner;break;
+        case RetailGpuTexturesError::native_exception:f.kind=RetailRendererWorldError::native_exception;break;
+        default:f.kind=RetailRendererWorldError::gpu_operation;break;
+        }
+    };
+    RetailGpuTexturesFailure detail;
+    if(!state->textures_gpu){
+        auto resource=NativeRetailGpuTextures::create(session,core,state->display,state->retirement.lock(),detail);
+        if(!resource){map_failure(detail);return {};}
+        state->textures_gpu=std::move(resource);
     }
-#ifdef _WIN32
-    if(glGetError()!=GL_NO_ERROR){f.kind=RetailRendererWorldError::gpu_operation;f.operation="0412 incoming texture GPU error";return {};}
-    GLint active{},pbo{},row{},skip_rows{},skip_pixels{},alignment{},max_size{},prior_binding{};
-    glGetIntegerv(0x84e0,&active);glGetIntegerv(0x88ef,&pbo);glGetIntegerv(GL_UNPACK_ROW_LENGTH,&row);
-    glGetIntegerv(GL_UNPACK_SKIP_ROWS,&skip_rows);glGetIntegerv(GL_UNPACK_SKIP_PIXELS,&skip_pixels);
-    glGetIntegerv(GL_UNPACK_ALIGNMENT,&alignment);glGetIntegerv(GL_MAX_TEXTURE_SIZE,&max_size);glGetIntegerv(GL_TEXTURE_BINDING_2D,&prior_binding);
-    const auto w=robs->description.width,h=robs->description.height;
-    if(glGetError()!=GL_NO_ERROR||active!=0x84c0||pbo||row||skip_rows||skip_pixels||alignment!=4||w<=0||h<=0||w>max_size||h>max_size||
-       robs->is_subview||robs->description.depth!=32||robs->description.type!=4||(robs->format&0x0f00)!=0x0500||
-       static_cast<std::size_t>(w)>std::numeric_limits<std::size_t>::max()/4||robs->stride!=static_cast<std::size_t>(w)*4||
-       static_cast<std::size_t>(h)>std::numeric_limits<std::size_t>::max()/robs->stride){
-        f.kind=RetailRendererWorldError::gpu_operation;f.operation="0412 explicit contiguous RGBA8 root texture and canonical unpack state required";return {};
-    }
-    if((tobs->filter!=RetailRendererTextureFilter::nearest&&tobs->filter!=RetailRendererTextureFilter::linear)||
-       (tobs->address_u!=RetailRendererTextureAddress::clamp&&tobs->address_u!=RetailRendererTextureAddress::wrap)||
-       (tobs->address_v!=RetailRendererTextureAddress::clamp&&tobs->address_v!=RetailRendererTextureAddress::wrap)){
-        f.kind=RetailRendererWorldError::gpu_operation;f.operation="0412 unsupported native texture sampler policy";return {};
-    }
-    auto pixels=rasters.lock_pixels(*rh,rf);
-    if(!pixels){f.kind=RetailRendererWorldError::gpu_operation;f.operation=rf.operation;return {};}
-    if(pixels->size()<robs->stride*static_cast<std::size_t>(h)){
-        (void)rasters.unlock_pixels(*rh,rf);f.kind=RetailRendererWorldError::gpu_operation;f.operation="0412 texture byte extent insufficient";return {};
-    }
-    const auto count=robs->stride*static_cast<std::size_t>(h);
-    if(cached&&cached->raster.same_identity(*rh)&&cached->width==w&&cached->height==h&&
-       cached->filter==tobs->filter&&cached->address_u==tobs->address_u&&cached->address_v==tobs->address_v&&
-       cached->source_bytes.size()==count&&std::equal(cached->source_bytes.begin(),cached->source_bytes.end(),pixels->begin())){
-        const auto id=cached->gl_texture_id;
-        if(!rasters.unlock_pixels(*rh,rf)){f.kind=RetailRendererWorldError::gpu_operation;f.operation=rf.operation;return {};}
-        if(!glIsTexture(id)||glGetError()!=GL_NO_ERROR){f.kind=RetailRendererWorldError::gpu_operation;f.operation="0412 owned GPU texture was revoked outside its owner";return {};}
-        return id;
-    }
-    try{
-        RetailWorldGpuTextureEntry entry;entry.texture=texture;entry.raster=*rh;entry.width=w;entry.height=h;
-        entry.filter=tobs->filter;entry.address_u=tobs->address_u;entry.address_v=tobs->address_v;
-        entry.source_bytes.assign(pixels->begin(),pixels->begin()+count);
-        // Older image generations remain owned until explicit cleanup: a host may
-        // still have a borrowed old name bound in the state being restored.
-        gpu_->textures.push_back(std::move(entry));
-    }catch(...){
-        (void)rasters.unlock_pixels(*rh,rf);f.kind=RetailRendererWorldError::allocation;f.operation="0412 reserve texture ownership before GPU allocation";return {};
-    }
-    auto& entry=gpu_->textures.back();GLuint id{};glGenTextures(1,&id);entry.gl_texture_id=id;
-    if(!id||glGetError()!=GL_NO_ERROR){
-        (void)rasters.unlock_pixels(*rh,rf);f.kind=RetailRendererWorldError::gpu_operation;
-        f.operation="0412 GPU texture name allocation failed; tracked outcome retained";return {};
-    }
-    glBindTexture(GL_TEXTURE_2D,id);
-    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,tobs->filter==RetailRendererTextureFilter::nearest?GL_NEAREST:GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,tobs->filter==RetailRendererTextureFilter::nearest?GL_NEAREST:GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,tobs->address_u==RetailRendererTextureAddress::clamp?0x812f:GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,tobs->address_v==RetailRendererTextureAddress::clamp?0x812f:GL_REPEAT);
-    glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,w,h,0,GL_RGBA,GL_UNSIGNED_BYTE,pixels->data());
-    const bool uploaded=id&&glGetError()==GL_NO_ERROR;
-    glBindTexture(GL_TEXTURE_2D,static_cast<GLuint>(prior_binding));const bool restored=glGetError()==GL_NO_ERROR;
-    const bool unlocked=rasters.unlock_pixels(*rh,rf);
-    if(!uploaded||!restored||!unlocked){f.kind=RetailRendererWorldError::gpu_operation;f.operation="0412 GPU upload/restoration failed; tracked texture retained for cleanup";return {};}
-    entry.ready=true;return id;
-#else
-    f.kind=RetailRendererWorldError::gpu_unbound;f.operation="0412 native GPU texture upload unavailable";return {};
-#endif
+    if(gpu_!=state||!gpu_display(f)||!admit_render_modules(nullptr,&textures,&rasters,f))return {};
+    auto resolved=state->textures_gpu->resolve(texture,detail);
+    if(!resolved){map_failure(detail);return {};}
+    if(gpu_!=state||!gpu_display(f)||!admit_render_modules(nullptr,&textures,&rasters,f))return {};
+    return resolved;
 }
 
 bool NativeRetailWorld::set_hud_submission(const RetailHudSubmission& batch,RetailRendererWorldFailure& f) noexcept {

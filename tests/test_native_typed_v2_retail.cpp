@@ -138,6 +138,15 @@ int main() {
                 const bool stored = (session.get()->*word.store)(0,store_failure);
                 foreign_refused = foreign_refused && !got && !stored && get_failure.kind == RetailGameSessionError::wrong_thread && store_failure.kind == RetailGameSessionError::wrong_thread;
             }
+            RetailGameSessionFailure f7, f8;
+            fn_001f0540_arg4 foreign_timer{10u};
+            foreign_refused = foreign_refused &&
+                !fn_00185a90(*session, f7, 1.0f, 2.0f).has_value() &&
+                f7.kind == RetailGameSessionError::wrong_thread &&
+                !fn_001f0540(*session, f8, foreign_timer).has_value() &&
+                f8.kind == RetailGameSessionError::wrong_thread &&
+                !session->fx_random_state_word(f7).has_value() &&
+                !session->gp_scalar_word<0x0064deb0u>(f8).has_value();
         }).join();
         check(foreign_refused, "foreign-thread v2 session calls refuse by wrong_thread");
         const auto kept = fn_00342fb0(*session, failure);
@@ -146,6 +155,28 @@ int main() {
         check(rec->scene_fog.enabled_word == 0x80000000u && rec->renderer_notice == 0x87654321u &&
               rec->renderer_source_flag == 0xffffffffu && foreign_object.f_0ae0 == 0xcafef00du,
               "foreign-thread generated actions and raw accessors preserve all shared words and typed object");
+
+        // Verify newly lifted NativeRetailRandom caller fn_00185a90 shares live Session RNG
+        check(session->random_seed_26d8e0(0x12345678u, failure), "seed session random for fn_00185a90");
+        const auto rng_val = fn_00185a90(*session, failure, 10.0f, 20.0f);
+        check(rng_val.has_value() && *rng_val >= 10.0f && *rng_val <= 20.0f,
+              "fn_00185a90 computes bounded float via NativeRetailRandom");
+
+        // Verify live fx_random state sharing (0x0064C808 == ABABABAB birth)
+        const auto fx_init = session->fx_random_state_word(failure);
+        check(fx_init.has_value() && std::bit_cast<std::uint32_t>(*fx_init) == 0xABABABABu,
+              "fx_random_state_word preserves ABABABAB birth");
+
+        // Verify audited loader-zero $gp scalar word (0x0064DEB0) and caller fn_001f0540
+        fn_001f0540_arg4 timer_arg{5u};
+        const auto before_tick = fn_001f0540(*session, failure, timer_arg);
+        check(before_tick.has_value() && *before_tick == 1ull,
+              "fn_001f0540 sees loader-zero 0x0064deb0 < 5");
+        check(session->store_gp_scalar_word_from_source<0x0064deb0u>(5, failure),
+              "store audited gp scalar 0x0064deb0");
+        const auto at_tick = fn_001f0540(*session, failure, timer_arg);
+        check(at_tick.has_value() && *at_tick == 0ull,
+              "fn_001f0540 observes updated 0x0064deb0 == 5");
 
         std::puts("PASS test_native_typed_v2_retail: strict Stage-B + live session scalar_mode/auxiliary/open-frontier checks passed");
         return 0;

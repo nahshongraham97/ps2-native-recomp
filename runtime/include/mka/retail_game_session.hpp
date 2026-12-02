@@ -18,9 +18,11 @@
 #include "mka/retail_auxiliary_texture.hpp"
 #include "mka/retail_arcade_ladder.hpp"
 #include "mka/material_maintenance.hpp"
+#include <array>
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 #include <thread>
 
 namespace mka::retail {
@@ -98,6 +100,44 @@ public:
     NativeRetailRandom* random(RetailGameSessionFailure&) noexcept;
     // One separate shared particle stream; never reseeded at Armory birth.
     NativeRetailFxRandom* fx_random(RetailGameSessionFailure&) noexcept;
+    // Live FX LCG state word (0x0064C808, ABABABAB birth) & audited loader-zero
+    // Stage-B scalar globals, plus 26D4A0/26D8E0/185C30 RNG session bindings.
+    std::optional<std::int32_t> fx_random_state_word(RetailGameSessionFailure&) const noexcept;
+    bool store_fx_random_state_word_from_source(std::int32_t, RetailGameSessionFailure&) noexcept;
+    std::optional<std::uint32_t> random_low16_range_185c30(std::uint32_t limit, RetailGameSessionFailure&) noexcept;
+    std::optional<std::uint32_t> random_next_26d4a0(RetailGameSessionFailure&) noexcept;
+    bool random_seed_26d8e0(std::uint32_t seed, RetailGameSessionFailure&) noexcept;
+
+    static constexpr std::array<std::uint32_t, 72> kAuditedGpScalarAddresses{
+        0x0064deb0u, 0x0064deb4u, 0x0064dfa8u, 0x0064dfacu, 0x0064dfccu, 0x0064dfd0u,
+        0x0064dfd4u, 0x0064e09cu, 0x0064e0acu, 0x0064e0b4u, 0x0064e0bcu, 0x0064e0c4u,
+        0x0064e0e0u, 0x0064e148u, 0x0064e1ccu, 0x0064e1d0u, 0x0064e1e8u, 0x0064e2a4u,
+        0x0064e2a8u, 0x0064e2acu, 0x0064e6acu, 0x0064e784u, 0x0064e788u, 0x0064e78cu,
+        0x0064e790u, 0x0064e7a0u, 0x0064e7fcu, 0x0064e85cu, 0x0064e860u, 0x0064e874u,
+        0x0064e878u, 0x0064e904u, 0x0064e908u, 0x0064e9ccu, 0x0064ea04u, 0x0064ea80u,
+        0x0064eae0u, 0x0064eb34u, 0x0064eb54u, 0x0064eb70u, 0x0064eb7cu, 0x0064eb80u,
+        0x0064eb84u, 0x0064eb88u, 0x0064ecfcu, 0x0064ed04u, 0x0064ed8cu, 0x0064ed98u,
+        0x0064edf4u, 0x0064edfcu, 0x0064eee4u, 0x0064ef04u, 0x0064ef08u, 0x0064ef10u,
+        0x0064ef20u, 0x0064ef44u, 0x0064ef60u, 0x0064ef6cu, 0x0064ef70u, 0x0064ef84u,
+        0x0064f080u, 0x0064f094u, 0x0064f098u, 0x0064f0a8u, 0x0064f140u, 0x0064f218u,
+        0x0064f270u, 0x0064f3acu, 0x0064f3b0u, 0x0064f3fcu, 0x0064f400u, 0x0064f408u
+    };
+    static consteval std::uint32_t audited_gp_scalar_slot(std::uint32_t addr) {
+        for (std::uint32_t i = 0; i < kAuditedGpScalarAddresses.size(); ++i) {
+            if (kAuditedGpScalarAddresses[i] == addr) return i;
+        }
+        throw std::logic_error("un-audited $gp scalar address");
+    }
+    std::optional<std::int32_t> audited_gp_scalar_word(std::uint32_t slot, RetailGameSessionFailure&) const noexcept;
+    bool store_audited_gp_scalar_word_from_source(std::uint32_t slot, std::int32_t value, RetailGameSessionFailure&) noexcept;
+    template<std::uint32_t SourceAddress>
+    std::optional<std::int32_t> gp_scalar_word(RetailGameSessionFailure& f) const noexcept {
+        return audited_gp_scalar_word(audited_gp_scalar_slot(SourceAddress), f);
+    }
+    template<std::uint32_t SourceAddress>
+    bool store_gp_scalar_word_from_source(std::int32_t value, RetailGameSessionFailure& f) noexcept {
+        return store_audited_gp_scalar_word_from_source(audited_gp_scalar_slot(SourceAddress), value, f);
+    }
     // One current source-step owner shared by Main/materials/effects. Reads do
     // not refresh. Before the actual source initialization it refuses by name.
     std::shared_ptr<game::NativeMaterialGameStep> game_step(RetailGameSessionFailure&) const noexcept;
@@ -166,6 +206,22 @@ private:
     // published particle value until the next explicit210570 call.
     game::MaterialScalarWord current_scene_scalar_{0};
     game::MaterialScalarWord published_particle_scene_scalar_{0};
+    std::array<std::int32_t, kAuditedGpScalarAddresses.size()> audited_gp_scalars_{};
     const std::thread::id owner_thread_{std::this_thread::get_id()};
 };
+
+namespace generated_v2 {
+inline std::optional<std::uint32_t> retail_random_low16_range_185c30(
+    NativeRetailGameSession& session, RetailGameSessionFailure& failure, std::uint32_t limit) noexcept {
+    return session.random_low16_range_185c30(limit, failure);
+}
+inline std::optional<std::uint32_t> retail_random_next_26d4a0(
+    NativeRetailGameSession& session, RetailGameSessionFailure& failure) noexcept {
+    return session.random_next_26d4a0(failure);
+}
+inline bool retail_random_seed_26d8e0(
+    NativeRetailGameSession& session, RetailGameSessionFailure& failure, std::uint32_t seed) noexcept {
+    return session.random_seed_26d8e0(seed, failure);
+}
+} // namespace generated_v2
 } // namespace mka::retail

@@ -156,7 +156,7 @@ void diagnostic_lifetime(const std::filesystem::path& volume){
     check(dictionary&&material&&shape&&world,"create real resources in all four diagnostic services");
     auto world_owner=worlds->resolve_world(*world,wf);check(bool(world_owner),"actual World resource identity before cleanup");
     check(dictionaries->set_current_dictionary(*dictionary,df),"actual diagnostic dictionary current selection");
-    check(dictionaries->active_count()==1&&materials->active_count()==1&&geometry->active_count()==1&&worlds->active_count()==1,"real diagnostic resource counts before teardown");
+    check(dictionaries->active_count()==2&&materials->active_count()==1&&geometry->active_count()==1&&worlds->active_count()==1,"real diagnostic resource counts before teardown");
     check(!f.core->construct_registered(cf)&&cf.kind!=RetailRendererCoreError::none,"active diagnostic Core cannot run retail constructors");
     check(counts(*f.core)==before&&f.core->diagnostic_services_constructed(),"rejected retail call preserves effective diagnostic owners");
     check(f.core->destroy_constructed(cf),"real teardown uses effective diagnostic destructors");empty(*f.core);

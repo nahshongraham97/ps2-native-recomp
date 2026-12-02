@@ -7,6 +7,7 @@
 #include <cstring>
 #include <limits>
 #include <new>
+#include <cstdio>
 
 namespace mka::retail {
 
@@ -110,6 +111,7 @@ struct NativeRetailRasterRecord {
  bool gpu_release_after_effect_unknown{false};
  bool locked_pixels{false};
  bool locked_palette{false};
+ bool native_indexed8_rgba{false};
 };
 
 struct NativeRetailRasterResidencyState final {
@@ -196,6 +198,46 @@ NativeRetailRendererRasters::~NativeRetailRendererRasters() {
  retire();
 }
 
+bool NativeRetailRendererRasters::module_retirement_allowed(RetailRendererRasterFailure& f)const noexcept {
+ f={};
+ if(std::this_thread::get_id()!=thread_)
+  return reject(f,RetailRendererRasterError::wrong_thread,"0407 native module close requires original thread");
+ if(module_close_active_)
+  return reject(f,RetailRendererRasterError::reentrant,"0407 native module close is active");
+ for(const auto& r:records_)if(r&&r->alive){
+  if(!r->residency.expired())
+   return reject(f,RetailRendererRasterError::resident_resource,"0407 native module close retains outstanding Raster residency");
+  if(r->constructing||r->destroying||r->callout_active||r->locked_pixels||r->locked_palette)
+   return reject(f,RetailRendererRasterError::reentrant,"0407 native module close retains active Raster operation or host lock");
+  if(r->gpu_release_after_effect_unknown)
+   return reject(f,RetailRendererRasterError::after_effect_unknown,"0407 native image deletion outcome unresolved");
+ }
+ return true;
+}
+bool NativeRetailRendererRasters::close_native_module(RetailRendererRasterFailure& f){
+ if(!module_retirement_allowed(f))return false;
+ module_close_active_=true;
+ struct Guard{bool& active;~Guard(){active=false;}}guard{module_close_active_};
+ // Preserve each capability until its actual native deletion succeeds. A
+ // completed prefix is never revoked again on a later context/owner retry.
+ for(const auto& r:records_)if(r&&r->gpu_texture&&!r->is_subview){
+  if(!gpu_device_)return reject(f,RetailRendererRasterError::resident_resource,"0407 native image release service missing");
+  graphics::NativeTextureFailure release_failure;
+  bool done{};
+  try{done=gpu_device_->revoke_image(r->gpu_texture,release_failure);}
+  catch(const detail::NativeMainReentry&){throw;}
+  catch(...){r->gpu_release_after_effect_unknown=true;return reject(f,RetailRendererRasterError::after_effect_unknown,"0407 native image release threw; effects unresolved");}
+  if(!done){
+   if(release_failure.kind==graphics::NativeTextureError::completion_failed)r->gpu_release_after_effect_unknown=true;
+   return reject(f,r->gpu_release_after_effect_unknown?RetailRendererRasterError::after_effect_unknown:RetailRendererRasterError::resident_resource,release_failure.operation);
+  }
+  r->gpu_texture.reset();
+ }
+ // All backing is now released; retire() has no device calls left.
+ for(const auto& r:records_)if(r&&r->is_subview)r->gpu_texture.reset();
+ retire();return true;
+}
+
 void NativeRetailRendererRasters::retire() noexcept {
  active_ = false;
  if (gpu_device_) {
@@ -250,22 +292,39 @@ std::shared_ptr<NativeRetailRendererRasters> NativeRetailRendererRasters::create
 
 std::shared_ptr<NativeRetailGameSession> NativeRetailRendererRasters::admit(
  RetailRendererRasterFailure& f) const noexcept {
+ std::shared_ptr<NativeRetailGameSession> session;
+ if (!admit_destroy(f, session, false)) return {};
+ return session;
+}
+
+bool NativeRetailRendererRasters::admit_destroy(
+ RetailRendererRasterFailure& f,
+ std::shared_ptr<NativeRetailGameSession>& out_session,
+ bool allow_expired_session) const noexcept {
  f = {};
+ out_session.reset();
+ if(module_close_active_){reject(f,RetailRendererRasterError::reentrant,"0407 native module close is active");return false;}
  if (!active_) {
   reject(f, RetailRendererRasterError::retired, "0407 raster module retired");
-  return {};
+  return false;
  }
  if (std::this_thread::get_id() != thread_) {
   reject(f, RetailRendererRasterError::wrong_thread, "0407 raster thread violation");
-  return {};
+  return false;
  }
  auto session = session_.lock();
  RetailGameSessionFailure sf;
- if (!session || !session->validate_current_thread(sf)) {
+ if (!allow_expired_session) {
+  if (!session || !session->validate_current_thread(sf)) {
+   reject(f, RetailRendererRasterError::owner, "0407 raster session validation");
+   return false;
+  }
+ } else if (session && !session->validate_current_thread(sf)) {
   reject(f, RetailRendererRasterError::owner, "0407 raster session validation");
-  return {};
+  return false;
  }
- return session;
+ out_session = std::move(session);
+ return true;
 }
 
 std::shared_ptr<NativeRetailRasterRecord> NativeRetailRendererRasters::record(
@@ -329,6 +388,11 @@ bool NativeRetailRendererRasters::set_backend_callbacks(RetailRendererRasterBack
 std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_raster(
  RetailRendererRasterDescription desc,
  RetailRendererRasterFailure& f) {
+ std::optional<NativeRetailRasterHandle> pending;return create_raster_staged(desc,pending,f);
+}
+std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_raster_staged(
+ RetailRendererRasterDescription desc,std::optional<NativeRetailRasterHandle>& pending,RetailRendererRasterFailure& f) {
+ if(pending){reject(f,RetailRendererRasterError::reentrant,"0407 staged raster journal must initially be empty");return {};}
  if (!admit(f)) return {};
 
  // Format normalization and 2C8BD0 contracts:
@@ -370,6 +434,7 @@ std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_rast
   rec->alive = true;
   rec->constructing = true;
   rec->destroy_cursor = extensions_.size();
+  rec->extensions.assign(extensions_.size(), nullptr);
 
   if (layout.pixels > 0) {
    rec->pixel_data.resize(layout.pixels, std::byte{0});
@@ -378,7 +443,9 @@ std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_rast
    rec->palette_data.resize(layout.palette, std::byte{0});
   }
 
-  if (gpu_device_ && (desc.flags & 0x80) == 0 && (desc.type == 4 || desc.type == 5) &&
+  // Indexed native CPU backing is not anRGBA upload buffer. Its real
+  // palette expansion is performed by the actual World/context consumer.
+  if (gpu_device_ && desc.depth==32 && (desc.flags & 0x80) == 0 && (desc.type == 4 || desc.type == 5) &&
       layout.pixels > 0 && desc.width > 0 && desc.height > 0) {
    std::vector<std::uint8_t> blank_pixels(layout.pixels, 0);
    graphics::NativeTextureRgbaImage upload_img{
@@ -402,11 +469,13 @@ std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_rast
  // Publish record before callbacks so Main reentry retains ownership
  records_.push_back(rec);
  NativeRetailRasterHandle handle(shared_from_this(), rec);
+ pending=handle;
 
  auto rollback_record = [&]() {
   auto it = std::find(records_.begin(), records_.end(), rec);
   if (it != records_.end()) records_.erase(it);
   rec->alive = false;
+  pending.reset();
   if (rec->gpu_texture && gpu_device_) {
    graphics::NativeTextureFailure tf;
    gpu_device_->revoke_image(rec->gpu_texture, tf);
@@ -441,7 +510,6 @@ std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_rast
 
  // Extension initialization: 2B9E50 ignores extension refusal return
  if (!extensions_.empty()) {
-  rec->extensions.assign(extensions_.size(), nullptr);
   bool ext_ok = true;
 
   for (std::size_t i = 0; i < extensions_.size(); ++i) {
@@ -453,6 +521,9 @@ std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_rast
     ok = extensions_[i]->construct(*this, handle, state, ext_f);
     rec->callout_active = false;
    } catch (const detail::NativeMainReentry&) {
+    // Preserve the actual partial native extension state for the pending
+    // owning journal. Moving this shared identity cannot allocate.
+    rec->extensions[i]=std::move(state);
     rec->callout_active = false;
     throw;
    } catch (...) {
@@ -474,17 +545,23 @@ std::optional<NativeRetailRasterHandle> NativeRetailRendererRasters::create_rast
 
 bool NativeRetailRendererRasters::destroy_raster(
  const NativeRetailRasterHandle& handle,RetailRendererRasterFailure& f) {
- return destroy_raster_impl(handle,{},f);
+ return destroy_raster_impl(handle,{},f,false);
 }
 bool NativeRetailRendererRasters::destroy_texture_raster(
  const NativeRetailRasterHandle& handle,const std::shared_ptr<NativeRetailTextureRecord>& texture,
  RetailRendererRasterFailure& f) {
- return destroy_raster_impl(handle,texture,f);
+ return destroy_raster_impl(handle,texture,f,false);
+}
+bool NativeRetailRendererRasters::destroy_texture_raster_internal(
+ const NativeRetailRasterHandle& handle,const std::shared_ptr<NativeRetailTextureRecord>& texture,
+ RetailRendererRasterFailure& f, bool allow_expired_session) {
+ return destroy_raster_impl(handle,texture,f,allow_expired_session);
 }
 bool NativeRetailRendererRasters::destroy_raster_impl(
  const NativeRetailRasterHandle& handle,const std::shared_ptr<NativeRetailTextureRecord>& texture,
- RetailRendererRasterFailure& f) {
- if (!admit(f)) return false;
+ RetailRendererRasterFailure& f, bool allow_expired_session) {
+ std::shared_ptr<NativeRetailGameSession> session_keep;
+ if (!admit_destroy(f, session_keep, allow_expired_session)) return false;
  auto rec = record(handle, f);
  if (!rec) return false;
  if(rec->gpu_release_after_effect_unknown)
@@ -605,6 +682,7 @@ std::optional<RetailRendererRasterObservation> NativeRetailRendererRasters::obse
  obs.has_gpu_backing = bool(rec->gpu_texture);
  obs.locked_pixels = rec->locked_pixels;
  obs.locked_palette = rec->locked_palette;
+ obs.native_indexed8_rgba=rec->native_indexed8_rgba;
  obs.destroying = rec->destroying;
  obs.extension_chain_completed = rec->extensions_complete;
  return obs;
@@ -1179,6 +1257,46 @@ bool NativeRetailRendererRasters::set_from_image(
  return true;
 }
 
+bool NativeRetailRendererRasters::stage_native_indexed8(
+ const NativeRetailRasterHandle& handle,NativeRetailRendererImages& images,
+ const NativeRetailImageHandle& image,RetailRendererRasterFailure& f)noexcept{
+ const auto session=admit(f);if(!session)return false;
+ const auto self=shared_from_this();const auto image_owner=images.shared_from_this();
+ const auto target=record(handle,f);if(!target)return false;
+ auto core=core_.lock();RetailRendererCoreFailure cf;
+ if(!core||core->rasters(cf).get()!=this||core->images(cf).get()!=&images)
+  return reject(f,RetailRendererRasterError::foreign_owner,"indexed8 staging requires actual same-Core Image/Raster modules");
+ if(target->destroying||target->callout_active||target->locked_pixels||target->locked_palette)
+  return reject(f,RetailRendererRasterError::reentrant,"indexed8 staging resource is already borrowed");
+ if(target->is_subview||target->is_sentinel||target->description.width!=128||target->description.height!=128||
+  target->description.depth!=8||target->description.type!=4||target->format!=0x2500||target->flags!=0x2504||
+  target->stride!=128||target->pixel_data.size()!=16384||target->palette_data.size()!=1024||target->gpu_texture)
+  return reject(f,RetailRendererRasterError::unsupported_format,"indexed8 staging requires fixed native Specular2504 root profile");
+ RetailRendererImageFailure im;const auto source=images.observe(image,im);
+ if(!source||source->destroying||source->description.width!=128||source->description.height!=128||
+  source->description.depth!=8||source->stride!=std::optional<std::size_t>{128}||source->pixel_bytes!=16384||source->palette_bytes!=1024)
+  return reject(f,RetailRendererRasterError::image_conversion,"indexed8 staging requires actual128x128 Image8 backing");
+ target->callout_active=true;
+ struct Guard{bool& value;~Guard(){value=false;}} guard{target->callout_active};
+ try{
+  std::vector<std::byte> pixels(16384),palette(1024);
+  if(!admit(f)||!target->alive||target->destroying||core->rasters(cf).get()!=this||core->images(cf).get()!=&images)
+   return reject(f,RetailRendererRasterError::retired_raster,"indexed8 staging owner changed during allocation");
+  if(!images.read_bytes(image,false,0,pixels,im)||!images.read_bytes(image,true,0,palette,im))
+   return reject(f,RetailRendererRasterError::image_conversion,"indexed8 source Image changed before snapshot");
+  if(!admit(f)||!target->alive||target->destroying||core->rasters(cf).get()!=this||core->images(cf).get()!=&images)
+   return reject(f,RetailRendererRasterError::retired_raster,"indexed8 owner changed during source snapshot");
+  // All allocations/readmission precede publication; no callout or allocation
+  // separates these copies. CPU data remain indexed8 with a nativeRGBA palette.
+  std::copy(pixels.begin(),pixels.end(),target->pixel_data.begin());
+  std::copy(palette.begin(),palette.end(),target->palette_data.begin());
+  target->native_indexed8_rgba=true;
+  if(source->flags&2)target->private_flags|=1;
+  return true;
+ }catch(const std::bad_alloc&){return reject(f,RetailRendererRasterError::allocation,"indexed8 CPU snapshot allocation");}
+ catch(...){return reject(f,RetailRendererRasterError::native_exception,"indexed8 CPU snapshot");}
+}
+
 bool NativeRetailRendererRasters::attach_gpu_device(
  std::shared_ptr<graphics::NativeGlTextureUpload> device,
  RetailRendererRasterFailure& f) noexcept {
@@ -1313,11 +1431,24 @@ bool construct_core_plugin_0407(NativeRetailRendererCore& core, RetailRendererCo
  return true;
 }
 
+bool destroy_core_plugin_0407_checked(NativeRetailRendererCore& core,RetailRendererCoreFailure& f) {
+ f={};
+ if(core.rasters_){
+  RetailRendererRasterFailure detail;
+  if(!core.rasters_->close_native_module(detail)){
+   f.kind=RetailRendererCoreError::pending_cleanup;f.operation=detail.operation;
+   f.cleanup_plugin_id=0x407;f.cleanup_operation=detail.operation;return false;
+  }
+  core.rasters_.reset();core.module_0407_count_.fetch_sub(1,std::memory_order_relaxed);
+ }
+ return true;
+}
 void destroy_core_plugin_0407(NativeRetailRendererCore& core) noexcept {
- if (core.rasters_) {
-  core.rasters_->retire();
-  core.rasters_.reset();
-  core.module_0407_count_.fetch_sub(1, std::memory_order_relaxed);
+ // Compatibility for existing explicit component callers only. Production
+ // registers the checked callback and keeps the row on a pending host borrow.
+ RetailRendererCoreFailure failure;
+ if(!destroy_core_plugin_0407_checked(core,failure)){
+  std::fprintf(stderr,"0407 unchecked final cleanup invariant: %s\n",failure.operation);std::terminate();
  }
 }
 

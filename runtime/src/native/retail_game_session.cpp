@@ -410,4 +410,68 @@ RetailArcadeLadderValues* NativeRetailGameSession::arcade_ladder_values(
     if (!validate_current_thread(failure)) return nullptr;
     return &arcade_ladder_values_;
 }
+std::optional<std::int32_t> NativeRetailGameSession::fx_random_state_word(
+    RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    return std::bit_cast<std::int32_t>(fx_random_.state_);
+}
+bool NativeRetailGameSession::store_fx_random_state_word_from_source(
+    std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    fx_random_.state_ = std::bit_cast<std::uint32_t>(value);
+    return true;
+}
+std::optional<std::uint32_t> NativeRetailGameSession::random_low16_range_185c30(
+    std::uint32_t limit, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return {};
+    auto v = random_.low16_range(limit, failure.random);
+    if (!v) {
+        failure.kind = RetailGameSessionError::wrong_thread;
+        failure.operation = failure.random.operation;
+        return {};
+    }
+    return static_cast<std::uint32_t>(*v);
+}
+std::optional<std::uint32_t> NativeRetailGameSession::random_next_26d4a0(
+    RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return {};
+    auto v = random_.next(failure.random);
+    if (!v) {
+        failure.kind = RetailGameSessionError::wrong_thread;
+        failure.operation = failure.random.operation;
+        return {};
+    }
+    return *v;
+}
+bool NativeRetailGameSession::random_seed_26d8e0(
+    std::uint32_t seed, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    if (!random_.seed(seed, failure.random)) {
+        failure.kind = RetailGameSessionError::wrong_thread;
+        failure.operation = failure.random.operation;
+        return false;
+    }
+    return true;
+}
+std::optional<std::int32_t> NativeRetailGameSession::audited_gp_scalar_word(
+    std::uint32_t slot, RetailGameSessionFailure& failure) const noexcept {
+    if (!validate_current_thread(failure)) return {};
+    if (slot >= audited_gp_scalars_.size()) {
+        failure.kind = RetailGameSessionError::wrong_thread;
+        failure.operation = "audited $gp scalar slot out of range";
+        return {};
+    }
+    return audited_gp_scalars_[slot];
+}
+bool NativeRetailGameSession::store_audited_gp_scalar_word_from_source(
+    std::uint32_t slot, std::int32_t value, RetailGameSessionFailure& failure) noexcept {
+    if (!validate_current_thread(failure)) return false;
+    if (slot >= audited_gp_scalars_.size()) {
+        failure.kind = RetailGameSessionError::wrong_thread;
+        failure.operation = "audited $gp scalar slot out of range";
+        return false;
+    }
+    audited_gp_scalars_[slot] = value;
+    return true;
+}
 } // namespace mka::retail

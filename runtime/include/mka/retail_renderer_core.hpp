@@ -35,6 +35,7 @@ class NativeAnimationTypeRegistry;
 class NativeRetailHAnimFrames;
 class NativeRetailWorldObjectServices;
 class NativeRetailSsfObjects;
+class NativeRetailSpecularResources;
 enum class RetailRendererCoreError {none,owner,wrong_thread,allocation,native_exception,allocator,content,unbound_factory,registration_closed,reentrant,construction,after_effect_unknown,pending_cleanup};
 struct RetailRendererCoreFailure {
  RetailRendererCoreError kind{RetailRendererCoreError::none};const char* operation{""};
@@ -67,8 +68,13 @@ private:
 struct RetailRendererPluginCallbacks {
  bool(*construct)(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  void(*destroy)(NativeRetailRendererCore&) noexcept;
+ // Checked native teardown is a retained, resumable resource operation.
+ // Exactly one destroy form is registered; legacy two-field rows are unchanged.
+ bool(*destroy_checked)(NativeRetailRendererCore&,RetailRendererCoreFailure&){nullptr};
 };
 namespace renderer_required {
+bool construct_specular_plugin_00ff(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+bool destroy_specular_plugin_00ff(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 bool construct_animation_plugin_01b7(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 void destroy_animation_plugin_01b7(NativeRetailRendererCore&)noexcept;
 bool construct_hanim_plugin_011e(NativeRetailRendererCore&,RetailRendererCoreFailure&);
@@ -109,8 +115,10 @@ bool construct_core_plugin_0406(NativeRetailRendererCore&,RetailRendererCoreFail
 void destroy_core_plugin_0406(NativeRetailRendererCore&)noexcept;
 bool construct_core_plugin_0407(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 void destroy_core_plugin_0407(NativeRetailRendererCore&)noexcept;
+bool destroy_core_plugin_0407_checked(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 bool construct_core_plugin_0408(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 void destroy_core_plugin_0408(NativeRetailRendererCore&)noexcept;
+bool destroy_core_plugin_0408_checked(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 bool construct_core_plugin_0409(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 void destroy_core_plugin_0409(NativeRetailRendererCore&)noexcept;
 bool construct_core_plugin_0412(NativeRetailRendererCore&,RetailRendererCoreFailure&);
@@ -249,6 +257,9 @@ public:
  bool initialize_skin_plugins(RetailRendererCoreFailure&)noexcept;
  bool initialize_animation_types(RetailRendererCoreFailure&)noexcept;
  bool initialize_hanim_plugins(RetailRendererCoreFailure&)noexcept;
+ bool initialize_specular_plugins(RetailRendererCoreFailure&)noexcept;
+ std::optional<bool> specular_geometry_registered(RetailRendererCoreFailure&)const noexcept;
+ std::optional<bool> specular_material_registered(RetailRendererCoreFailure&)const noexcept;
  std::shared_ptr<NativeAnimationTypeRegistry> animation_types(RetailRendererCoreFailure&)const noexcept;
  std::shared_ptr<NativeRetailHAnimFrames> hanim_frames(RetailRendererCoreFailure&)const noexcept;
  std::shared_ptr<NativeRetailSkinPlugins> skin_plugins(RetailRendererCoreFailure&)const noexcept;
@@ -306,13 +317,20 @@ public:
  // Actual30E5B0 pending definitions belong to this Session's actual Core.
  std::shared_ptr<NativeRetailRenderDefinitions> initialize_game_render_definitions(RetailRendererCoreFailure&)noexcept;
  std::shared_ptr<NativeRetailRenderDefinitions> game_render_definitions(RetailRendererCoreFailure&)const noexcept;
- bool destroy_constructed(RetailRendererCoreFailure&) noexcept;
+ std::shared_ptr<NativeRetailSpecularResources> specular_resources(RetailRendererCoreFailure&)const noexcept;
+ bool destroy_constructed(RetailRendererCoreFailure&);
  std::optional<content::NativeContentFile> open_resource(std::string_view,RetailRendererCoreFailure&)const;
  memory::NativeHeapIdentity allocator_identity()const noexcept{return allocator_->owner_identity();}
 private:
  NativeRetailRendererCore(std::weak_ptr<NativeRetailGameSession>,std::shared_ptr<NativeRetailRendererAllocatorService>,content::NativeContentVolume&&);
  bool access(RetailRendererCoreFailure&,bool allow_pending_cleanup=false)const noexcept;
  bool construct_with_profile(ConstructionProfile,std::span<const ConstructionOverride>,RetailRendererCoreFailure&);
+ bool close_constructed_back(RetailRendererCoreFailure&);
+ bool construct_specular_resources(RetailRendererCoreFailure&);
+ bool close_specular_resources(RetailRendererCoreFailure&);
+ friend class NativeRetailSpecularResources;
+ friend bool renderer_required::construct_specular_plugin_00ff(NativeRetailRendererCore&,RetailRendererCoreFailure&);
+ friend bool renderer_required::destroy_specular_plugin_00ff(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  std::optional<DiagnosticServiceLease> begin_diagnostic_service(std::uint32_t,RetailRendererCoreFailure&)noexcept;
  bool activate_game_render_definitions(RetailRendererCoreFailure&);
  void retire_game_render_definitions()noexcept;
@@ -331,6 +349,11 @@ private:
  std::shared_ptr<NativeRetailRendererTransforms> transforms_;
  std::vector<std::shared_ptr<NativeRetailRendererPluginRegistration>> entries_;
  std::vector<ConstructedPlugin> constructed_;
+ std::shared_ptr<NativeRetailSpecularResources> specular_resources_;
+ bool specular_registered_{};
+ bool specular_factory_active_{},checked_cleanup_pending_{},in_destructor_{};
+ std::uint32_t checked_cleanup_plugin_{};
+ const char* checked_cleanup_operation_{""};
  ConstructionProfile construction_profile_{ConstructionProfile::unselected};
  std::uint32_t active_constructor_id_{};
  bool diagnostic_factory_active_{};
@@ -349,6 +372,9 @@ private:
  std::vector<std::shared_ptr<const RetailRendererRasterExtension>> raster_extensions_;
  std::atomic<std::uint32_t> module_0407_count_{};
  std::shared_ptr<NativeRetailRendererTextures> textures_;
+ bool construct_texture_context_0408(RetailRendererCoreFailure&);
+ bool close_texture_context_0408(RetailRendererCoreFailure&);
+ bool texture_factory_active_{};
  std::atomic<std::uint32_t> module_0408_count_{};
  std::shared_ptr<NativeRetailRendererTextureDictionaries> texture_dictionaries_;
  std::atomic<std::uint32_t> module_0409_count_{};
@@ -449,10 +475,12 @@ private:
  friend class NativeRetailRendererRasters;
  friend bool renderer_required::construct_core_plugin_0407(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend void renderer_required::destroy_core_plugin_0407(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::destroy_core_plugin_0407_checked(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend class NativeRetailRendererTextures;
  friend class NativeRetailRendererTextureDictionaries;
  friend bool renderer_required::construct_core_plugin_0408(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend void renderer_required::destroy_core_plugin_0408(NativeRetailRendererCore&)noexcept;
+ friend bool renderer_required::destroy_core_plugin_0408_checked(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend bool renderer_required::construct_core_plugin_0409(NativeRetailRendererCore&,RetailRendererCoreFailure&);
  friend void renderer_required::destroy_core_plugin_0409(NativeRetailRendererCore&)noexcept;
  friend class NativeRetailRendererWorldModule;

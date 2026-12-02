@@ -144,8 +144,8 @@ int main() {
 
             auto dict_mgr = core->texture_dictionaries(cf);
             check(bool(dict_mgr), "dictionaries manager published");
-            check(dict_mgr->active_count() == 0, "initially 0 active dictionaries");
-            check(dict_mgr->current_dictionary().empty(), "initially no current dictionary");
+            check(dict_mgr->active_count() == 1, "initially 1 active default dictionary from 0408");
+            check(dict_mgr->current_dictionary().same_identity(dict_mgr->default_dictionary()), "default dictionary is initially current");
 
             // Stage 2 [native-design-check]: Reentrant Construction Rejection
             RetailRendererCoreFailure reentrant_f;
@@ -157,7 +157,7 @@ int main() {
             RetailRendererTextureDictionaryFailure df;
             auto dict1 = dict_mgr->create_dictionary({"arena_textures"}, df);
             check(bool(dict1) && !dict1->empty(), "create dictionary 1");
-            check(dict_mgr->active_count() == 1, "active count is 1");
+            check(dict_mgr->active_count() == 2, "active count is 2");
 
             auto obs1 = dict_mgr->observe(*dict1, df);
             check(bool(obs1), "observe dict 1");
@@ -181,7 +181,7 @@ int main() {
             // Historical/unadmitted reference: Xbox default.xbe 0x002c9910 (circular linked list head insertion)
             auto dict2 = dict_mgr->create_dictionary({"stage_textures"}, df);
             check(bool(dict2) && !dict2->empty(), "create dictionary 2");
-            check(dict_mgr->active_count() == 2, "active count is 2");
+            check(dict_mgr->active_count() == 3, "active count is 3");
 
             auto obs2 = dict_mgr->observe(*dict2, df);
             check(bool(obs2) && obs2->name == "stage_textures", "dict2 name matches");
@@ -193,7 +193,7 @@ int main() {
             check(dict_mgr->current_dictionary().same_identity(*dict2), "dict2 is current");
 
             check(dict_mgr->destroy_dictionary(*dict2, df), "destroy dict2");
-            check(dict_mgr->active_count() == 1, "active count drops to 1");
+            check(dict_mgr->active_count() == 2, "active count drops to 2");
             check(dict_mgr->current_dictionary().empty(), "current dictionary cleared on destruction");
 
             // Stage 7 [native-design-check]: Retired Dictionary Handle Rejection (Fail-Closed Rollback Safety)
@@ -212,7 +212,9 @@ int main() {
             // Historical/unadmitted reference: Xbox default.xbe 0x002c9860, PS2 SLUS_214.10 0x001a4ac0
             renderer_diagnostic::destroy_texture_dictionaries(*core);
             check(core->module_0409_count(cf).value_or(1) == 0, "0409 count is 0 after destroy");
-            check(!core->texture_dictionaries(cf), "no dictionaries manager after destroy");
+            check(bool(core->texture_dictionaries(cf)), "actual 0408 dictionary owner remains until 0408 closes");
+            check(core->destroy_constructed(cf), "destroy constructed removes 0408 dictionaries");
+            check(!core->texture_dictionaries(cf), "no dictionaries manager after full destroy");
         }
 
         std::puts("PASS: test_native_retail_renderer_texture_dictionaries passed all 9 scoped verification stages.");

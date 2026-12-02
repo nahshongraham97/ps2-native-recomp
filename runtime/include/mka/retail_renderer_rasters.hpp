@@ -126,6 +126,7 @@ struct RetailRendererRasterObservation {
  bool locked_palette{false};
  bool destroying{false};
  bool extension_chain_completed{false};
+ bool native_indexed8_rgba{false};
 };
 
 class NativeRetailRasterExtensionState {
@@ -154,7 +155,11 @@ public:
  NativeRetailRendererRasters& operator=(const NativeRetailRendererRasters&) = delete;
 
  std::optional<NativeRetailRasterHandle> create_raster(RetailRendererRasterDescription, RetailRendererRasterFailure&);
+ std::optional<NativeRetailRasterHandle> create_raster_staged(RetailRendererRasterDescription,
+  std::optional<NativeRetailRasterHandle>& pending,RetailRendererRasterFailure&);
  bool destroy_raster(const NativeRetailRasterHandle&, RetailRendererRasterFailure&);
+ // Native host-borrow admission only; no source logical refcount heuristic.
+ bool module_retirement_allowed(RetailRendererRasterFailure&)const noexcept;
  std::optional<NativeRetailRasterResidencyLease> retain_native_residency(
      const NativeRetailRasterHandle&,RetailRendererRasterFailure&)noexcept;
  std::optional<RetailRendererRasterObservation> observe(const NativeRetailRasterHandle&, RetailRendererRasterFailure&) const noexcept;
@@ -188,6 +193,11 @@ public:
  // Transfer from 0406 image
  bool set_from_image(const NativeRetailRasterHandle& raster, NativeRetailRendererImages& images, const NativeRetailImageHandle& image, RetailRendererRasterFailure&);
 
+ // Closed native indexed8 CPU staging. ActualGL upload remains in the live
+ // World/context owner; this does not substitute a depth32 Raster or device.
+ bool stage_native_indexed8(const NativeRetailRasterHandle&,NativeRetailRendererImages&,
+  const NativeRetailImageHandle&,RetailRendererRasterFailure&)noexcept;
+
  // GPU device binding
  bool attach_gpu_device(std::shared_ptr<graphics::NativeGlTextureUpload>, RetailRendererRasterFailure&) noexcept;
  std::shared_ptr<const graphics::NativeGlTexture> gpu_texture(const NativeRetailRasterHandle&, RetailRendererRasterFailure&) const noexcept;
@@ -213,18 +223,23 @@ private:
      const std::shared_ptr<NativeRetailTextureRecord>&)noexcept;
  bool destroy_texture_raster(const NativeRetailRasterHandle&,
      const std::shared_ptr<NativeRetailTextureRecord>&,RetailRendererRasterFailure&);
+ bool destroy_texture_raster_internal(const NativeRetailRasterHandle&,
+     const std::shared_ptr<NativeRetailTextureRecord>&,RetailRendererRasterFailure&,bool allow_expired_session);
  bool destroy_raster_impl(const NativeRetailRasterHandle&,
-     const std::shared_ptr<NativeRetailTextureRecord>&,RetailRendererRasterFailure&);
+     const std::shared_ptr<NativeRetailTextureRecord>&,RetailRendererRasterFailure&,bool allow_expired_session=false);
  friend bool renderer_required::construct_core_plugin_0407(NativeRetailRendererCore&, RetailRendererCoreFailure&);
  friend void renderer_required::destroy_core_plugin_0407(NativeRetailRendererCore&) noexcept;
+ friend bool renderer_required::destroy_core_plugin_0407_checked(NativeRetailRendererCore&,RetailRendererCoreFailure&);
 
  NativeRetailRendererRasters(std::weak_ptr<NativeRetailGameSession>, std::shared_ptr<NativeRetailRendererAllocatorService>,
   std::weak_ptr<NativeRetailRendererCore>, std::vector<std::shared_ptr<const RetailRendererRasterExtension>>);
 
  static std::shared_ptr<NativeRetailRendererRasters> create(NativeRetailRendererCore&, RetailRendererRasterFailure&) noexcept;
  std::shared_ptr<NativeRetailGameSession> admit(RetailRendererRasterFailure&) const noexcept;
+ bool admit_destroy(RetailRendererRasterFailure&, std::shared_ptr<NativeRetailGameSession>&, bool allow_expired_session) const noexcept;
  std::shared_ptr<NativeRetailRasterRecord> record(const NativeRetailRasterHandle&, RetailRendererRasterFailure&) const noexcept;
  bool reject(RetailRendererRasterFailure&, RetailRendererRasterError, const char*, std::uint32_t = 0) const noexcept;
+ bool close_native_module(RetailRendererRasterFailure&);
  void retire() noexcept;
 
  std::weak_ptr<NativeRetailGameSession> session_;
@@ -237,6 +252,7 @@ private:
  std::shared_ptr<graphics::NativeGlTextureUpload> gpu_device_;
  RetailRendererRasterBackendCallbacks backend_callbacks_;
  bool active_{true};
+ bool module_close_active_{false};
  bool diagnostic_no_game_callouts_{false};
  const std::thread::id thread_{std::this_thread::get_id()};
 };

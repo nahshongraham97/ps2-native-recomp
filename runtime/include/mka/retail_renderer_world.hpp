@@ -1,4 +1,5 @@
 #pragma once
+#include "mka/retail_gpu_textures.hpp"
 #include "mka/retail_renderer_core.hpp"
 #include "mka/retail_armory_lighting.hpp"
 #include "mka/retail_camera_world.hpp"
@@ -222,16 +223,7 @@ public:
     virtual bool release_on_current_context() noexcept = 0;
 };
 
-struct RetailWorldGpuTextureEntry {
-    NativeRetailTextureHandle texture;
-    std::uint32_t gl_texture_id{0};
-    bool ready{false};
-    NativeRetailRasterHandle raster;
-    std::vector<std::byte> source_bytes;
-    std::int32_t width{},height{};
-    RetailRendererTextureFilter filter{RetailRendererTextureFilter::none};
-    RetailRendererTextureAddress address_u{RetailRendererTextureAddress::wrap},address_v{RetailRendererTextureAddress::wrap};
-};
+using RetailWorldGpuTextureEntry=RetailGpuTextureEntry;
 
 // Explicit native drawing inputs, not recovered retail HUD geometry or channels.
 // Positions use a top-left logical origin; UVs and straight-alpha RGBA are supplied.
@@ -263,7 +255,7 @@ struct RetailWorldBspSector {
     NativeRetailMaterialHandle material;
 };
 
-class NativeRetailWorld final : public NativeRetailRenderWorld {
+class NativeRetailWorld final : public NativeRetailRenderWorld, public std::enable_shared_from_this<NativeRetailWorld> {
 public:
     ~NativeRetailWorld() override;
     // Identity observer only. Mutations still require complete live-owner
