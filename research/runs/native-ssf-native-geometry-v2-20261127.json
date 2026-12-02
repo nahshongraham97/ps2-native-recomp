@@ -5264,7 +5264,7 @@
     }
   },
   "automatic_conversion_integration_20261202": {
-    "status": "VERIFIED_PUBLISHING_MAIN_CHECKPOINT",
+    "status": "PUBLISHED_CHECKPOINT_STOPPED_FOR_OWNER_HANDOFF_GOAL_INCOMPLETE",
     "source_checkpoint": {
       "fork": "8b49006a97a816c06b02ca82e84d44a79005d6d1",
       "parent": "b7a57457b42c26465914050e429e89fbac721736"
@@ -5753,10 +5753,12 @@
     },
     "source_implementation_commit": "7dda5d8d8d25b6fbd517fe34cf225e1aad564185",
     "terminal_accounting": {
-      "status": "PENDING_FINAL_READ_ONLY_RUN",
+      "status": "REFUSED_CURRENT_CONSUMER_NOT_INTEGRATED",
       "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\inventory\\canonical09\\RUN_RECEIPT.json",
-      "contract": "All producer and final ledger inputs must remain exact. No code/ledger writes during terminal census; no native completion claim.",
-      "published_metadata": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/terminal-proof08/PUBLICATION.json"
+      "failure": "Unverified integrated receipt at ('SLUS_214.10', '001a7510')",
+      "proposal": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\inventory\\consumer_authority01\\CONSUMER_AUTHORITY.patch",
+      "proposal_status": "D_ONLY_UNADOPTED_ROOT_VERIFICATION_INCOMPLETE",
+      "native_credit_delta": 0
     },
     "independent_final_membership_review": {
       "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\owners\\final_membership_review01\\final01\\REVIEW.json",
@@ -5767,6 +5769,11 @@
       "new_overlay_functions": 279,
       "net_transformed_delta": 243
     },
-    "evidence_byte_policy": "Private CRLF proof/receipt files are copied and staged byte-identically; per-command git diff check recognizes CR at EOL. No repository/global Git setting is changed; no measured receipt normalized or repinned."
+    "evidence_byte_policy": "Private CRLF proof/receipt files are copied and staged byte-identically; per-command git diff check recognizes CR at EOL. No repository/global Git setting is changed; no measured receipt normalized or repinned.",
+    "published_checkpoints": {
+      "fork": "9a4b277045c15c43a4ba6ee6ff7eefd29e3af89b",
+      "parent": "65e83eff739a3250e89238a85352b2a309310bf1"
+    },
+    "handoff": "HANDOFF.md owner-requested2026-12-02; all subagent turns interrupted; no further implementation."
   }
 }
