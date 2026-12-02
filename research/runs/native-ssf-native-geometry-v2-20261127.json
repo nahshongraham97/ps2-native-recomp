@@ -5264,7 +5264,7 @@
     }
   },
   "automatic_conversion_integration_20261202": {
-    "status": "VERIFIED_COMPONENT_IMPLEMENTATION_PENDING_LEDGER_PUBLICATION",
+    "status": "VERIFIED_PUBLISHING_MAIN_CHECKPOINT",
     "source_checkpoint": {
       "fork": "8b49006a97a816c06b02ca82e84d44a79005d6d1",
       "parent": "b7a57457b42c26465914050e429e89fbac721736"
@@ -5302,13 +5302,21 @@
       "adopt01: CRCRLF patch could not apply; LF canonical source unchanged",
       "adopt02: guard source hash comparison failed because private measured file used CRLF and canonical LF; decoded texts identical",
       "run01 compiler invocation omitted required SHA argument; usage refusal retained",
-      "compiler-correct-argv01: preexisting strict-positive00102478 assertion now fails by explicit required native immutable-data contract"
+      "compiler-correct-argv01: preexisting strict-positive00102478 assertion now fails by explicit required native immutable-data contract",
+      "Ledger01 refused missing callable classification; actual measured census is now attached before strict transform verification, with no default callable fallback.",
+      "Ledger02 correctly refused stale legacy generator source after ordering fix; legacy04 reran affected structural/object/negative checks using unchanged actual61-state comparisons.",
+      "Ledger03 passed native admission and wrote237/933 but final doc check still required historical9040 instead of new9039. Replaced it with exact current ledger-derived frontier-line validation; legacy05 audited changed source and ledger04 completed exit0.",
+      "Unittest discovery was mistakenly used for custom test_native_ledger.py:0tests ran and were not credited. Its actual CLI is scheduled after sync.",
+      "First publication metadata writer missed the verified/ level in native provider output path; it failed before writing the work record. Correct path is now pinned.",
+      "Fullvalidation01 detected the legacy receipt still pinned the pre-sync690CSV. After ledger fixed point933/237, legacy06 refreshed actual audits with finalCSV; current receipts remain exact, with no stale-input exemptions.",
+      "Fullvalidation02 forged-function fixture used a tail-position assumption broken by multiple measurement groups; it now selects the exact original identity so the intended receipt gate is exercised. No acceptance checker relaxed.",
+      "The classification negative fixture had normalizedCRLF onrestore; it now restores exactbytes. Fullvalidation03 passed and15artifacts/3docs match after everyrestore."
     ],
     "open": [
-      "fresh canonical verifier/ledger proof",
-      "complete role/alias and service contracts",
-      "source64E1F0 has a proved loaded-pointer-base consumer; its selected reset is not whole-owner type proof",
-      "original61-state comparisons, ownership and whole-game native admission"
+      "14737 in-scope entries remain outside transformed tier; native whole-game acceptance remainsOPEN.",
+      "Four overlay candidates excluded:one timeout andthree partial-width alias obligations.",
+      "85 unclosed storage owners,9 open concrete call aliases,2987 refused CFG summaries, source64E1F0 native ownership/lifetime and31raw loaded-pointer witnesses.",
+      "Known noncatalogue AOT roles, generator/service closure, original numerical/hardware parity and full native gameplay remain unproved."
     ],
     "evidence": {
       "ADOPTION03.json": {
@@ -5371,10 +5379,10 @@
       }
     },
     "not_verified": [
-      "No complete all-source pointer, owner, ABI, producer or native-service closure",
-      "No physical EE equivalence or complete historical entry-state validation from constructed reference cases",
-      "Actual-AOT comparison is independently measured on7371 constructed cases with150 stack prerequisites and5 instruction-bound refusals retained",
-      "No full native gameplay, movie/audio or whole-game acceptance; native Frame credit awaits mechanical admission"
+      "No complete all-source memory/type/ABI, dynamic-producer, native-service or gameplay closure.",
+      "The931 current new-style compiled units use constructed/held-out or Session checks, not61historical-state equivalence.",
+      "Independent actual-AOT7371 comparisons remain historical sign-extended32-bit input scope; uint64 interface compatibility is source-only pending a new independent run.",
+      "Physical EE/VU parity and full native input/render/audio/save/gameplay acceptance remainOPEN."
     ],
     "source_findings": {
       "overlay_address_escape": "Eight observed-pass overlay functions return original source-address constants above00800000; the shared taint predicate uses a hardcoded00500000..00800000 window. No overlay credit was added. A shared image/caller-derived fix and fresh main+overlay audit are required.",
@@ -5459,7 +5467,31 @@
         "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\storage04\\STORAGE_RECEIPT.json",
         "sha256": "9fff07f3b0bc7ab9b236cbd5bfeec62aa26b0f8e52d30045c65f284bf1fa31e4"
       },
-      "module_summary_marker_correction": "Overlay common-control guard still required old39 source-role tests; corrected to actual source-bound49 then reran actual module proof. Earlier outerdriver08 producer snapshot remains historical after that one-line helper change; terminal accounting will be rerun after ledger regeneration."
+      "module_summary_marker_correction": "Overlay common-control guard still required old39 source-role tests; corrected to actual source-bound49 then reran actual module proof. Earlier outerdriver08 producer snapshot remains historical after that one-line helper change; terminal accounting will be rerun after ledger regeneration.",
+      "legacy_final": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\legacy06\\VERIFICATION.json",
+        "sha256": "69279a0223acc263b38d3e5955fbb58561f679109380931619fa3d6996a9314e"
+      },
+      "ledger_generator_log": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\publication08\\generate-ledgers04.log",
+        "sha256": "31dd4f6e19a41809d690d76dbd6f474422b6adbbedd70ff02981e8680f2e194f"
+      },
+      "full_validation": {
+        "status": "PASS",
+        "exit_code": 0,
+        "log": {
+          "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\publication08\\full-validation03.log",
+          "sha256": "7bb523714ce51fd07e3256f91051e002651077e411f0ebc42649dde6f0d18ed3"
+        }
+      },
+      "native_ledger_negative_controls": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\publication08\\ledger-controls02\\TESTS.json",
+        "sha256": "b6629b00e17d72299073844714bc7a78873d4f6689a3740984fea11a9c3879ef"
+      },
+      "acceptance_open": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\publication08\\ACCEPTANCE_OPEN.json",
+        "sha256": "a305c444ac1d66e81d554f6a0014a34e88c5ca90673715defeb7141a19c61564"
+      }
     },
     "definite_assignment_correction": {
       "status": "real_bug_reproduced_correction_under_full_source_verification",
@@ -5496,10 +5528,14 @@
       "ordinary_production_groups": 7,
       "new_caller": "0021D2CC actual JAL001A7510, not limited to three earlier E1 corroboration callers",
       "source_body_sha256": "624ddc6f40f31d001aa72a3b386aa2ce2754f08918b32646261f254348ac5906",
-      "credit": "PENDING_REAL_GENERATOR; no manual credit",
+      "credit": "ADMITTED_BY_REAL_PROVIDER; native236->237",
       "normal_build": {
         "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\BUILD13.json",
         "sha256": "5240e622643a72e720aca01c74ea276fd75a891c0f2ea431a4311cd51d18edc7"
+      },
+      "provider_result": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\FRAME_NATIVE_ADMISSION.json",
+        "sha256": "2d466e6a447af80e8b13b1463f34e3f77253bd05e02a1ee2234375778d083455"
       }
     },
     "integration_negative_controls": {
@@ -5592,8 +5628,9 @@
         }
       },
       "original_game_state_comparisons_added": 0,
-      "native_credit_delta": "PENDING_REAL_LEDGER_PROVIDER",
-      "scope": "Compiled strict typed native units, constructed and held-out differential inputs; no historical-state assertion for these931 units."
+      "native_credit_delta": 1,
+      "scope": "Compiled strict typed native units, constructed and held-out differential inputs; no historical-state assertion for these931 units.",
+      "native_credit_scope": "Only source001A7510 public production API and normal startup archive:1 fresh authenticated original capture,56 prior diagnostic captures,36constructed cases; no931 batch native credit."
     },
     "final_refusals_and_corrections": [
       "Provisional full64 batch682had679passes and3pointer-spill scalarization mismatches at00389530/0038CE10/003AE0B0; generic stack-pointer guard now refuses such inputs before typed-view admission. No address whitelist.",
@@ -5685,6 +5722,51 @@
         "00492130",
         "004a39f0"
       ]
-    }
+    },
+    "ledger_result": {
+      "before": {
+        "verified_owners": 20,
+        "transformed": 690,
+        "native": 236
+      },
+      "after": {
+        "verified_owners": 20,
+        "transformed": 933,
+        "native": 237
+      },
+      "delta": {
+        "verified_owners": 0,
+        "transformed": 243,
+        "native": 1
+      },
+      "functions_csv": {
+        "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\ledger\\functions.csv",
+        "sha256": "d4c0cbbe072aa26d0d81b75f6eee14614df5b1e7644a5670066e51d9e6cbeaa7"
+      },
+      "in_scope": 15670,
+      "open_frontier": 12790,
+      "credited_partition": {
+        "platform_boundary": 48,
+        "retail_logic": 189
+      },
+      "basis": "Actual generator with strict source/object/equivalence proofs and executable native provider; no manual membership increment."
+    },
+    "source_implementation_commit": "7dda5d8d8d25b6fbd517fe34cf225e1aad564185",
+    "terminal_accounting": {
+      "status": "PENDING_FINAL_READ_ONLY_RUN",
+      "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\inventory\\canonical09\\RUN_RECEIPT.json",
+      "contract": "All producer and final ledger inputs must remain exact. No code/ledger writes during terminal census; no native completion claim.",
+      "published_metadata": "research/runs/native-ssf-native-geometry-v2-20261127/native-startup-resources-20261201/terminal-proof08/PUBLICATION.json"
+    },
+    "independent_final_membership_review": {
+      "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\owners\\final_membership_review01\\final01\\REVIEW.json",
+      "sha256": "1319e2db53ed5878c02222360b708fedb15562bd6e1ebccb60a898a611f8da3e",
+      "status": "PASS",
+      "old_strict_withdrawals": 56,
+      "new_strict_functions": 20,
+      "new_overlay_functions": 279,
+      "net_transformed_delta": 243
+    },
+    "evidence_byte_policy": "Private CRLF proof/receipt files are copied and staged byte-identically; per-command git diff check recognizes CR at EOL. No repository/global Git setting is changed; no measured receipt normalized or repinned."
   }
 }

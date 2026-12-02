@@ -1,23 +1,23 @@
 # Retail Armageddon native port — current status
 
-**Closure branch frozen (owner direction 2026-11-26):** OPEN and not required for the native port. All3569 captured EE DLLs/all1357 historical missing-entry events are represented in the sealed package. The bounded15-pattern parameter sweep passes26424 full-state/write-order comparisons; source census and IOP integration retain explicit gaps. Preserve original r192-hooks as the playable oracle with live translation and resume native subsystem work. Failed candidates are NOT installed; normal882302... and protected inputs remain unchanged. Current credit2/236 after the source-identity correction; final native acceptance OPEN. See the existing R192 record.
+**Closure branch frozen (owner direction 2026-11-26):** OPEN and not required for the native port. All3569 captured EE DLLs/all1357 historical missing-entry events are represented in the sealed package. The bounded15-pattern parameter sweep passes26424 full-state/write-order comparisons; source census and IOP integration retain explicit gaps. Preserve original r192-hooks as the playable oracle with live translation and resume native subsystem work. Failed candidates are NOT installed; normal882302... and protected inputs remain unchanged. At closure freeze credit was2/236; the current native ledger is below. Final native acceptance OPEN. See the existing R192 record.
 
-**Current native dependency (2026-12-02):** Owner priority is the exhaustive native-memory/ABI conversion toolchain. The published ledger remains20 verified owners/690 transformed/236 native while final current-source measurements and admission run. Shared lowering now preserves native field aliasing, checks branch-likely pointer predicates, uses image-derived source/address roles, refuses original-address byte windows and unproved device contracts, retains full low64 scalar inputs with explicit word extension, and rejects unbound hidden state. Original entry selection handles the authentic001DE330/0010CFB0 split body; ordinary and tail exits require proved SP/RA restoration. Pointer spills cannot silently become scalar presence results. Earlier32bit-input and pre-correction counts are historical, not current passes. Known AOT dispatch-label accounting is separate from callable functions and never adds credit. Source64E1F0 still lacks a complete native pointee, callback and lifetime proof. Final batch/native admission, baseline, ledger refresh and main-only publication are in progress; no new credit is claimed before the gates pass. Production startup still stops at Specskin218FA0 (IDDC), with actual MatFX later at1D6FF0 (ID120); no gameplay/movie frames or EngineOpen/Start. All scratch/builds stay onD; protected files and the frozen closure remain untouched. Whole-game acceptance is OPEN.
+**Current native dependency (2026-12-02):** Owner priority remains the exhaustive native-memory/ABI conversion toolchain. The verified ledger is20 owners/933 transformed/237 native:652 strict SLUS units (571 full64 constructed/held-out E2,81 Session-bound),279 module-qualified MOVIER units, and2 historical61-state-verified initializers. The real production Frame001A7510 operation passed the executable ownership/layout/ABI/differential admission provider; native credit increased by1. The main batch replaces old688 with current652 after safety corrections; the net transformed increase is243, not279 unqualified additions. All15669 in-scope catalogue callables have actual attempts or named refusals; known AOT dispatch-label accounting is separate and adds no function credit. Source/address roles, alias order, true64 scalar widths, hidden state, true entry, SP/RA exits and pointer spills are guarded by the shared compiler. Four overlay candidates remain unverified; source64E1F0 still lacks a complete native pointee/callback/lifetime proof and85 storage owners remain unclosed. Next continue automation from the measured refusal groups, proving native owner/ABI and service contracts before admission. Production startup still stops at Specskin218FA0 (IDDC), with actual MatFX later at1D6FF0 (ID120); no gameplay/movie frames or EngineOpen/Start. Main-only publication is closing; all scratch/builds stay onD, and all4730 protected files plus the frozen closure remain unchanged. Whole-game acceptance is OPEN.
 
 <!-- PROGRESS:START -->
 ## Native Reimplementation Progress & Multi-Tier Ledger
 
 ![Porting Progress](progress.svg)
 
-**Verified Fork Commit**: [`06dab029`](https://github.com/nahshongraham97/ps2-native-recomp/commit/06dab029817c1106d5a467f47fc0605cf31bbe06) (source and evidence checkpoint)
+**Verified Fork Commit**: [`7dda5d8d`](https://github.com/nahshongraham97/ps2-native-recomp/commit/7dda5d8d8d25b6fbd517fe34cf225e1aad564185) (source and evidence checkpoint)
 
 ### Tier 1 · Catalogued & Classified (`research/ledger/functions.csv`)
 - Bounded ownership of 15,669 callable entries · verified-renderware 8, verified-game 12, verified-other-library 0, inferred-renderware 140, inferred-game 130, inferred-other 0, unresolved 15,379.
 - Ownership evidence by kind (overlapping entries) · E1 8, E2 0, E3 26, E4 13, E5 165, E6 118, E7 1.
 - Native credit retains its published component evidence. This ownership pass awards zero native credit.
 - **Total PS2 Function Catalog**: **17,510** raw catalogue entries (`13,138` base `SLUS_214.10` + `4,372` dynamic overlays: `1` `GAMER.ovl`, `2,537` `MOVIER.ovl`, `1,834` `NETR.ovl`)
-- **In-Scope Retail Path**: **15,670** (`2,643` non-exec/library: `sdk-or-library` 2,011 + `pointer-scan-proven` 632; `12,791` open frontier) | **Excluded Online (`out-of-scope-stubbed`)**: **1,840**
-- **Code-Computed Role Partition (`function_classification_inventory.json`)**: `47` `platform-boundary` + `15,452` `retail-logic` + `2,011` `sdk-or-library` = **17,510** (in-scope: `47` + `13,612` + `2,011` = **15,670**)
+- **In-Scope Retail Path**: **15,670** (`2,643` non-exec/library: `sdk-or-library` 2,011 + `pointer-scan-proven` 632; `12,790` open frontier) | **Excluded Online (`out-of-scope-stubbed`)**: **1,840**
+- **Code-Computed Role Partition (`function_classification_inventory.json`)**: `48` `platform-boundary` + `15,451` `retail-logic` + `2,011` `sdk-or-library` = **17,510** (in-scope: `48` + `13,611` + `2,011` = **15,670**)
 
 ### Tier 2 · Build-Time Static AOT Generated (`research/ledger/aot_coverage_inventory.json`)
 - **In-Scope Static AOT C++**: **99.99%** (**15,669 / 15,670** reproduced via `eerecomp` into untracked `build/generated-aot/`, `395` units total; `0` tracked generated `.cpp` files in Git)
@@ -34,11 +34,11 @@
 | **VU1 Microprograms (Separate VU Domain)** | `493` static keys from `211` hash-admitted input images; state evidence: `CORRECT_SOURCE_AND_INDEPENDENT_SNAPSHOT_REGISTER_MEMORY_PACKET_COMPARISON_PASS`. Independent snapshot replay: `61` state(s), `41,296` exact ordered packet bytes. This is selected-program replay; historical invocations and untested programs remain unverified. | 493 / 493 recorded-input keys | — |
 
 ### Tier 3 · Memory & ABI Transformed (`Phase 5` Target)
-- **Contract-Transformed Functions**: **4.40%** (**690 / 15,670** — verified memory/ABI transformations; production integration is tracked separately. Remaining generated AOT units retain `c.r[...]`, `g_ram`, `$gp`, and guest vtables.)
+- **Contract-Transformed Functions**: **5.95%** (**933 / 15,670** — verified memory/ABI transformations; production integration is tracked separately. Remaining generated AOT units retain `c.r[...]`, `g_ram`, `$gp`, and guest vtables.)
 
 ### Tier 4 · Credited Native Implementations (`functions.csv` & `ported_function_evidence.json`)
-- **Credited Completion**: **1.51%** (236 / 15,670 in-scope: `226` `ported` + `10` `host-replaced` + `0` `implemented-via-donor`; code partition: `47` `platform-boundary` + `189` `retail-logic`)
-- **Open Frontier**: **12,791** (`9,040` `SLUS_214.10`, `1,102` `MOVIER.ovl`, `1` `GAMER.ovl`, `2,648` `no-direct-callers` across 5,400 indirect call sites)
+- **Credited Completion**: **1.51%** (237 / 15,670 in-scope: `227` `ported` + `10` `host-replaced` + `0` `implemented-via-donor`; code partition: `48` `platform-boundary` + `189` `retail-logic`)
+- **Open Frontier**: **12,790** (`9,039` `SLUS_214.10`, `1,102` `MOVIER.ovl`, `1` `GAMER.ovl`, `2,648` `no-direct-callers` across 5,400 indirect call sites)
 
 ### Tier 5 · Verified Vectors & Acceptance Placeholders
 - **Verified Differential Vectors**: **72 / 72** bit-exact match on xemu movie-variant oracle (`LOGON`/`LOGOW` selector); **0** dual-platform whole-function vectors awarding donor credit (`ps2_xbox_map.csv`: `17,519` rows = `0` exact, `0` structural, `0` composite, `51` mapped-by-role, `17,468` unmapped)

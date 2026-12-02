@@ -1,0 +1,250 @@
+{
+  "schema": "mkar.source-publication/v1",
+  "status": "PASS_MEASURED_SOURCE_EQUALS_COMMITTED_BLOBS",
+  "source_commit": "7dda5d8d8d25b6fbd517fe34cf225e1aad564185",
+  "source_tree": "ca72175bae0b90b32f5d2d427699b59bcba9aaf9",
+  "measured_sources": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "d81e775aefa1ea863428df41df68d40c1ce88978fe7f62b5232a66dbc6ee7d6c"
+    },
+    {
+      "path": "cmake/native_typed_regression.cmake",
+      "sha256": "73ac1dcaf91c0a1cbc04b256816ba85c893ec046f174a8aebf0e95247a8450b0"
+    },
+    {
+      "path": "cmake/native_typed_catalogue.cmake",
+      "sha256": "24b5fd7420f9985e0cc581017cfaed8a25e7217ea01f3d5604956a6bdcb528c7"
+    },
+    {
+      "path": "cmake/native_typed_definite_assignment.cmake",
+      "sha256": "f1adc69616fbbaa5ad1939c3932492d9ea791124274dc4ab4723cb3476aceb64"
+    },
+    {
+      "path": "tests/native_typed_v2/make_definite_assignment_fixtures.py",
+      "sha256": "d8003c6be219e09622e56a4374e8421d87c9a7af93e0148b984e4866d35e7f2c"
+    },
+    {
+      "path": "tests/test_native_typed_v2_definite_assignment.cpp",
+      "sha256": "e332d8245d431f74298e97248a5ed68f6c9e06c445885dacbf02a9079f56b9b6"
+    },
+    {
+      "path": "tests/test_native_typed_v2_entry.cpp",
+      "sha256": "64e5633472bee4a6c8dee2ad372d1fdb3694685129a2a7cabdf21695b11c8f3b"
+    },
+    {
+      "path": "cmake/native_typed_width.cmake",
+      "sha256": "800a21d26a8388a84d00bc28eaca6341abd1e0f360d41611e1a3a169afb1a856"
+    },
+    {
+      "path": "tests/native_typed_v2/width_cases.json",
+      "sha256": "60377f43e40a51588346dffe8379ddccdc0c7b361f1e3cba2e08b27db63f55df"
+    },
+    {
+      "path": "tests/native_typed_v2/make_width_fixtures.py",
+      "sha256": "3ec49fedb3f4ddb493f98dec021fb248d83d9c7ff9a16b0c11ecb8c08d34c177"
+    },
+    {
+      "path": "tests/native_typed_v2/emit_width_cases.cpp",
+      "sha256": "ca3d2eb31c1cc3ac303aa31a1c140b678ecddd514b64aada4d0ede55ebb4441b"
+    },
+    {
+      "path": "tests/test_native_typed_v2_width.cpp",
+      "sha256": "da000982d2ebd2d11f29e7c67f8dbf2d24f7b6c2e3c998ae8cd64fea487b5a9b"
+    },
+    {
+      "path": "tests/test_native_typed_v2_definite_state.cpp",
+      "sha256": "dd9f33a955563ee2acf6a24c4ab13c18a2d1d60fdeee58be1b4d5ed51acbd8a8"
+    },
+    {
+      "path": "tests/native_typed_v2/emit_true64_cases.cpp",
+      "sha256": "09322aad2c8b044a48391eda200c4d8e8887b195f66a6f1a59e0bc0c3f6622f7"
+    },
+    {
+      "path": "tests/native_typed_v2/test_e2_true64.py",
+      "sha256": "2d07105e5f2cd22744ddc4bf96a18b0a996c2d9b9e1a185c3eedbc5ae975f634"
+    },
+    {
+      "path": "tools/research/native_conversion/e2.py",
+      "sha256": "98a93763e32cfea47a46ebc0728850e9849caea8de60789eceb37fd9007819de"
+    },
+    {
+      "path": "runtime/include/ps2/mmi.hpp",
+      "sha256": "5313a3a592c2439a723f05aa2615abf4f2ffda7b4a15be612678667a6e7a6c99"
+    },
+    {
+      "path": "tests/native_typed_v2/make_constructed_fixtures.py",
+      "sha256": "d74b14e8c36c956ecfb14671aeb9f47adcb6e950847fea632f63c103195d2b49"
+    },
+    {
+      "path": "tests/native_typed_v2/emit_alias_cases.cpp",
+      "sha256": "ba3e5048f4cb8f75bb0ebcbc0434f252db560369825637ff0ed6d475863a9d39"
+    },
+    {
+      "path": "tests/native_typed_v2/emit_branch_cases.cpp",
+      "sha256": "213d5c0fa8da77e2c421c67c3151b65f53d8b13192068f529ebb3c08c0c39e3e"
+    },
+    {
+      "path": "tests/test_native_typed_v2_alias.cpp",
+      "sha256": "7de4650bc50a4080966897c61f01a351629ebd4f53ebfccd5103b06493fd5391"
+    },
+    {
+      "path": "tests/test_native_typed_v2_branch.cpp",
+      "sha256": "3634425ba1cd8b40902ccab4e046a500c08c6e1f8a133e8ab604aa6b6245df56"
+    },
+    {
+      "path": "tests/test_native_typed_v2_field_lifetime.cpp",
+      "sha256": "e9a8aa952524d8836f3392b84281fe250512b5ccca98c331f563a252a2e05894"
+    },
+    {
+      "path": "tests/test_native_typed_v2_source_roles.cpp",
+      "sha256": "301e81d68d4402bbfb9b2d73e2e4acaa0b955a82addd183a366063c50e99404e"
+    },
+    {
+      "path": "recomp/native_source_boundary_contracts.hpp",
+      "sha256": "f605d30c173ba6f322123ad6cd8cf3080c79f9dafeddd63533ac20b99f91e6c1"
+    },
+    {
+      "path": "runtime/src/memory.cpp",
+      "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+    },
+    {
+      "path": "runtime/include/ps2/memory.hpp",
+      "sha256": "ba03fd3b4b83d3ad692ba52b335e204447172b5a58634206aecfa4777431472b"
+    },
+    {
+      "path": "tools/research/native_conversion/overlay_source_memory_audit.py",
+      "sha256": "4b93bf7182d8c9f986a15a2895f64c400fe9ceb537416b5190bb608620166a4c"
+    },
+    {
+      "path": "tools/research/native_conversion/__init__.py",
+      "sha256": "a1a04bc47fed56ac267672165481226420902fef440b23510d3fae97ade0a5b8"
+    },
+    {
+      "path": "tools/research/native_conversion/evidence.py",
+      "sha256": "ff729c200a7cf7822301b6155284b74a4238c9530c22228c72cc1f4f527d7078"
+    },
+    {
+      "path": "tools/research/native_conversion/source_memory_audit.py",
+      "sha256": "7af2a11c053407bdbe67a463ee6626301b4559dc1ab83861cc95b9485fe13c5a"
+    },
+    {
+      "path": "tools/research/native_conversion/audit_native_readonly.py",
+      "sha256": "eed8e2e000ca2bfbb5732fbb7571e8f438a7da31bd349366f80bc9b20e96374f"
+    },
+    {
+      "path": "tools/research/native_conversion/native_storage_contracts.py",
+      "sha256": "0172cbd69999dec67abbd60501f129a6bd2c5127283d9f006892d3716c5c76a7"
+    },
+    {
+      "path": "recomp/native_closure_codegen.hpp",
+      "sha256": "6ec3f9b99b14f3d27ba6e86dfe355c65407e48b218c29e447f355911688ce79e"
+    },
+    {
+      "path": "recomp/native_closure_codegen.cpp",
+      "sha256": "6a53940679dc0d9cb6d5a464c4c010f7f3f9ada9782ea9979a7972e8a34f03a3"
+    },
+    {
+      "path": "recomp/native_typed_ir.hpp",
+      "sha256": "640f9c6d78c3e71fc3ae85487e37344b1103f3add60902d8e0225189d5c7c046"
+    },
+    {
+      "path": "recomp/native_typed_codegen.hpp",
+      "sha256": "1b50209fc53a5ad3393e385a746a8704c43f428c72d5487a06f9eac7e5d8316a"
+    },
+    {
+      "path": "recomp/r5900.hpp",
+      "sha256": "24eed5f309fc99746a3769db20a4befa236007cefa27e29f5e5a5fb706be14f2"
+    },
+    {
+      "path": "recomp/r5900.cpp",
+      "sha256": "498297b1f1aefef40f745b5b5602a62068e1a6ff6ad6dc2e7c80b5d3ec830e43"
+    },
+    {
+      "path": "recomp/snr2.hpp",
+      "sha256": "53d6cf6cbd6410aaf3c70e743309a1fcc3e4f9a6684a7193898645b575aa3b75"
+    },
+    {
+      "path": "recomp/snr2.cpp",
+      "sha256": "0c1d46f829bed200b402e9e4e2032b4dfb21c2c836d3cf8ea5a2d821f99c53b4"
+    },
+    {
+      "path": "recomp/elf.hpp",
+      "sha256": "8aa39dd364eb89af90e61ae0637f6cd49a13fb3417e2318e4029117e9fe84396"
+    },
+    {
+      "path": "recomp/elf.cpp",
+      "sha256": "7e265104d3e1a6b8cd3e470cf0ce20ee64dcc7c2888abfa0531373776040faaf"
+    },
+    {
+      "path": "runtime/include/ps2/os.hpp",
+      "sha256": "111c5e39b3866eab4d05dd3654be6d30cd0dc496916e1804291fec60c07fd9b7"
+    },
+    {
+      "path": "runtime/include/ps2/fpu.hpp",
+      "sha256": "d2b8868d15b92c960e23521ea009a247662af828d17893fc1e2fa8e3137b616b"
+    },
+    {
+      "path": "recomp/native_typed_v2_overlay_main.cpp",
+      "sha256": "46de3c2120505b0f33a70163ac2eac6db667f993096d47d24c3409b55fbef0f0"
+    },
+    {
+      "path": "runtime/src/dmac.cpp",
+      "sha256": "b178908d4e428007db4bc4b6ef5ed89120f97f794eda56de2bf9aa649fc581a5"
+    },
+    {
+      "path": "tools/research/verify_native_typed_v2.py",
+      "sha256": "8a9d7e7bdf7fdbaa4321bf5f4de8b0d2498b172d0bf715b29b0e84e1e745e23e"
+    },
+    {
+      "path": "recomp/native_typed_v2.hpp",
+      "sha256": "496a03028ec38f1d18259f0e737b5b3acf1eb0cd7a304fcf484513d384ae5322"
+    },
+    {
+      "path": "recomp/native_typed_v2.cpp",
+      "sha256": "bdf5fddac8bf1081a69170478df9475f594cb35ae334ed3bab560aa3426f0fc8"
+    },
+    {
+      "path": "recomp/native_typed_v2_main.cpp",
+      "sha256": "5bcb422f98a13a3f1dd736cea70ebfa435ed30c6f55a461f5d886671447ad725"
+    },
+    {
+      "path": "cmake/native_typed.cmake",
+      "sha256": "51dc84f0b67f604cc03fbc0622dd394ed78d4237b561228c0f2838b74e10e9e7"
+    },
+    {
+      "path": "tests/test_native_typed_v2.cpp",
+      "sha256": "9bf69dfe5954723a3a719d3f4318512f51e75f0eb4739ef69a57780dbed4dc55"
+    },
+    {
+      "path": "tests/test_native_typed_v2_e2.cpp",
+      "sha256": "b11ea682dbdda1f32f260afa0b4e11e62957224ed3a46fa81ce8788d3479483b"
+    },
+    {
+      "path": "tests/test_native_typed_v2_retail.cpp",
+      "sha256": "7b9c82bed5b6da45dc81fc1623513a3f949d59d438b49a8b0eca5fbcf0f0cf6e"
+    },
+    {
+      "path": "runtime/include/mka/retail_game_session.hpp",
+      "sha256": "316f79aa31ed3f009489d492333d7e82ba1a0e74fd011778612c9c62e8a4bdac"
+    },
+    {
+      "path": "runtime/include/mka/retail_scalar_values.hpp",
+      "sha256": "9d575781e0208bfd2842e3adf107c3c70ac4535e0091b7c0374db22264b25477"
+    },
+    {
+      "path": "runtime/include/mka/retail_auxiliary_texture.hpp",
+      "sha256": "a0481f579bffebd4e0c176fcf7968dee1e36e32c922c65b3273dd122e54180a4"
+    },
+    {
+      "path": "runtime/src/native/retail_auxiliary_texture.cpp",
+      "sha256": "609a58cc2d7550518bdde182c1d722bda06363af2028cedb3ae7dc81ac965589"
+    },
+    {
+      "path": "runtime/src/native/retail_game_session.cpp",
+      "sha256": "32ea81cf43e922c2ec2342922c280ccd667fccc71c9f6faf96f9e7bf04ad7034"
+    }
+  ],
+  "strict_receipt_sha256": "52ebd03b29614aef4ff18cb88827b6995ce06c3e41420d18915e6a48b248022d",
+  "note": "Source/evidence checkpoint only; generated artifacts remainD and original inputs remain private. No whole-game claim."
+}

@@ -911,19 +911,23 @@ def measure_bounded_rows(rows):
 def apply_bounded_ownership(rows):
     census = measure_bounded_rows(rows)
     inventory = json.loads((REPO / "research/ledger/aot_coverage_inventory.json").read_bytes())
-    prototypes = {(r["module"], r["address"]) for r in verify_transformed_functions(REPO, inventory, rows)}
+    # The transform gate must consume the freshly measured callable/data
+    # partition, rather than rows that have not received catalogue_kind yet.
+    # Keep the gate strict: do not guess callable status for missing metadata.
     for row in rows:
         key = row["module"] + ":" + row["address"]
         row["legacy_verification_level"] = row["verification_level"]
         # Component and prototype receipts have their own tiers. The census does
         # not establish a new verification level for any integrated implementation.
         row["verification_level"] = "none"
-        row["transform_prototype_level"] = "differential" if (row["module"], row["address"]) in prototypes else "none"
         if row["status"] == "out-of-scope-stubbed":
             row.update(catalogue_kind="excluded", ownership_status="not-applicable", ownership_evidence_kinds="",
                        ownership_evidence_ref="research/decisions/DECISION_ONLINE_OUT_OF_SCOPE.json")
         else:
             row.update(census[key])
+    prototypes = {(r["module"], r["address"]) for r in verify_transformed_functions(REPO, inventory, rows)}
+    for row in rows:
+        row["transform_prototype_level"] = "differential" if (row["module"], row["address"]) in prototypes else "none"
     apply_verified_native_admissions(rows, census)
     return census
 
@@ -1962,6 +1966,9 @@ def main():
     board_text = re.sub(r"^\| 4 \| EE/VU0/VU1 linked AOT coverage;[^\n]*$", lambda _: row, board_text, flags=re.M)
     board_path.write_text(board_text, encoding="utf-8", newline="\n")
 
+    # Validate the exact current frontier from generated ledger data. Frozen
+    # historic counts would reject real admitted progress and can hide stale docs.
+    frontier_line = next(line for line in progress_md.splitlines() if line.startswith("- **Open Frontier**:"))
     # Post-update validation on markdown files
     for doc in (REPO / "README.md", REPO / "TASK_BOARD.md", REPO / "PORT_STATUS.md"):
         txt = doc.read_text(encoding="utf-8")
@@ -1969,7 +1976,7 @@ def main():
         assert FORK_COMMIT_SHA in txt, f"Missing fork commit SHA in {doc}"
         assert "https://github.com/nahshongraham97/ps2-native-recomp/commit/" in txt, f"Missing GitHub link in {doc}"
         assert all(f"{len(table):,}" in txt for table in (ps2_ledger, xbox_ledger, ps2_map)), f"Ledger totals missing in {doc}"
-        assert "2,648" in txt and "1,102" in txt and "9,040" in txt, f"Still-needed counts missing in {doc}"
+        assert frontier_line in txt, f"Current ledger-derived frontier missing or stale in {doc}"
 
     validate_progress_aot_tier(REPO, ps2_ledger)
     print("PASS: Markdown synchronization verified in README.md, TASK_BOARD.md, and PORT_STATUS.md.")

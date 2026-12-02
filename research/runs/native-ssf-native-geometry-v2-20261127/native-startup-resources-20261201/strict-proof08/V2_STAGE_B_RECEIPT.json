@@ -1,0 +1,3898 @@
+{
+  "schema": "native_typed_v2_stage_b_receipt_v1",
+  "status": "PASS",
+  "proof_sha256": "3e7268f125a20321cf8ad3c1fd75f4fd270d49230beeda7b98e8533a44c52c2e",
+  "input_manifest_sha256": "52cd712d696a091d8ab0c389c599afbb183b83c27c9ab59b270e149ec925294a",
+  "elf_sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+  "functions": [
+    {
+      "module": "SLUS_214.10",
+      "address": "00102b68",
+      "native_name": "fn_00102b68"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00102b78",
+      "native_name": "fn_00102b78"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00102be0",
+      "native_name": "fn_00102be0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00102e10",
+      "native_name": "fn_00102e10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0010a710",
+      "native_name": "fn_0010a710"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0010cec8",
+      "native_name": "fn_0010cec8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0010ced8",
+      "native_name": "fn_0010ced8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0010cf90",
+      "native_name": "fn_0010cf90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0010cf98",
+      "native_name": "fn_0010cf98"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0010e360",
+      "native_name": "fn_0010e360"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00110198",
+      "native_name": "fn_00110198"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00121910",
+      "native_name": "fn_00121910"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00121a30",
+      "native_name": "fn_00121a30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00121d30",
+      "native_name": "fn_00121d30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00121e08",
+      "native_name": "fn_00121e08"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00122240",
+      "native_name": "fn_00122240"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00122288",
+      "native_name": "fn_00122288"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001257d0",
+      "native_name": "fn_001257d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00125d90",
+      "native_name": "fn_00125d90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0012ecf0",
+      "native_name": "fn_0012ecf0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0012f1e0",
+      "native_name": "fn_0012f1e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00130ce0",
+      "native_name": "fn_00130ce0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00131760",
+      "native_name": "fn_00131760"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00131770",
+      "native_name": "fn_00131770"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00131780",
+      "native_name": "fn_00131780"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00131790",
+      "native_name": "fn_00131790"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001317a0",
+      "native_name": "fn_001317a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001317b0",
+      "native_name": "fn_001317b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001317c0",
+      "native_name": "fn_001317c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001317e0",
+      "native_name": "fn_001317e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001317f0",
+      "native_name": "fn_001317f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00131800",
+      "native_name": "fn_00131800"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00131810",
+      "native_name": "fn_00131810"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00131830",
+      "native_name": "fn_00131830"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00131840",
+      "native_name": "fn_00131840"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001319a0",
+      "native_name": "fn_001319a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001319e0",
+      "native_name": "fn_001319e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00132870",
+      "native_name": "fn_00132870"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001342b0",
+      "native_name": "fn_001342b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00134510",
+      "native_name": "fn_00134510"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00134540",
+      "native_name": "fn_00134540"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00137810",
+      "native_name": "fn_00137810"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00137f90",
+      "native_name": "fn_00137f90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00137ff0",
+      "native_name": "fn_00137ff0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001380c0",
+      "native_name": "fn_001380c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00138190",
+      "native_name": "fn_00138190"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00138300",
+      "native_name": "fn_00138300"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00138320",
+      "native_name": "fn_00138320"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00138450",
+      "native_name": "fn_00138450"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00138460",
+      "native_name": "fn_00138460"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0013cbb0",
+      "native_name": "fn_0013cbb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0013fb60",
+      "native_name": "fn_0013fb60"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0013fb90",
+      "native_name": "fn_0013fb90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0013fda0",
+      "native_name": "fn_0013fda0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0013fdd0",
+      "native_name": "fn_0013fdd0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0013fe90",
+      "native_name": "fn_0013fe90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00141a80",
+      "native_name": "fn_00141a80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00144260",
+      "native_name": "fn_00144260"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0014de80",
+      "native_name": "fn_0014de80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00151240",
+      "native_name": "fn_00151240"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00151250",
+      "native_name": "fn_00151250"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00151260",
+      "native_name": "fn_00151260"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00151290",
+      "native_name": "fn_00151290"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001512d0",
+      "native_name": "fn_001512d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001512e0",
+      "native_name": "fn_001512e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00152920",
+      "native_name": "fn_00152920"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00153190",
+      "native_name": "fn_00153190"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001535a0",
+      "native_name": "fn_001535a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00153cc0",
+      "native_name": "fn_00153cc0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00155240",
+      "native_name": "fn_00155240"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001559e0",
+      "native_name": "fn_001559e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00155c00",
+      "native_name": "fn_00155c00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00155c50",
+      "native_name": "fn_00155c50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00155d10",
+      "native_name": "fn_00155d10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00155d40",
+      "native_name": "fn_00155d40"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00155f40",
+      "native_name": "fn_00155f40"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00155fe0",
+      "native_name": "fn_00155fe0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156020",
+      "native_name": "fn_00156020"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156040",
+      "native_name": "fn_00156040"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156060",
+      "native_name": "fn_00156060"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001560c0",
+      "native_name": "fn_001560c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156130",
+      "native_name": "fn_00156130"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156150",
+      "native_name": "fn_00156150"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001561a0",
+      "native_name": "fn_001561a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001561e0",
+      "native_name": "fn_001561e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001562e0",
+      "native_name": "fn_001562e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001563f0",
+      "native_name": "fn_001563f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156470",
+      "native_name": "fn_00156470"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156550",
+      "native_name": "fn_00156550"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001565a0",
+      "native_name": "fn_001565a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001565b0",
+      "native_name": "fn_001565b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001565e0",
+      "native_name": "fn_001565e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156640",
+      "native_name": "fn_00156640"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156670",
+      "native_name": "fn_00156670"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001566b0",
+      "native_name": "fn_001566b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156700",
+      "native_name": "fn_00156700"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156740",
+      "native_name": "fn_00156740"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156790",
+      "native_name": "fn_00156790"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001567c0",
+      "native_name": "fn_001567c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001567f0",
+      "native_name": "fn_001567f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156840",
+      "native_name": "fn_00156840"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001568f0",
+      "native_name": "fn_001568f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156a80",
+      "native_name": "fn_00156a80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156b30",
+      "native_name": "fn_00156b30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156bd0",
+      "native_name": "fn_00156bd0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156c70",
+      "native_name": "fn_00156c70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156cf0",
+      "native_name": "fn_00156cf0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156d90",
+      "native_name": "fn_00156d90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156f10",
+      "native_name": "fn_00156f10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00156f60",
+      "native_name": "fn_00156f60"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00157430",
+      "native_name": "fn_00157430"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001574b0",
+      "native_name": "fn_001574b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00157640",
+      "native_name": "fn_00157640"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00158000",
+      "native_name": "fn_00158000"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001595e0",
+      "native_name": "fn_001595e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00159c70",
+      "native_name": "fn_00159c70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0015eb10",
+      "native_name": "fn_0015eb10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001631f0",
+      "native_name": "fn_001631f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00163cb0",
+      "native_name": "fn_00163cb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00163cc0",
+      "native_name": "fn_00163cc0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00164050",
+      "native_name": "fn_00164050"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00168f50",
+      "native_name": "fn_00168f50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0016ae10",
+      "native_name": "fn_0016ae10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0016fdb0",
+      "native_name": "fn_0016fdb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0016fde0",
+      "native_name": "fn_0016fde0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001707f0",
+      "native_name": "fn_001707f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00170850",
+      "native_name": "fn_00170850"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001708a0",
+      "native_name": "fn_001708a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001708b0",
+      "native_name": "fn_001708b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001708d0",
+      "native_name": "fn_001708d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00170e50",
+      "native_name": "fn_00170e50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00171c30",
+      "native_name": "fn_00171c30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00171c40",
+      "native_name": "fn_00171c40"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00171c50",
+      "native_name": "fn_00171c50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00172440",
+      "native_name": "fn_00172440"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00172700",
+      "native_name": "fn_00172700"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00172720",
+      "native_name": "fn_00172720"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00172730",
+      "native_name": "fn_00172730"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00172790",
+      "native_name": "fn_00172790"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001727a0",
+      "native_name": "fn_001727a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001727b0",
+      "native_name": "fn_001727b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00173510",
+      "native_name": "fn_00173510"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00173540",
+      "native_name": "fn_00173540"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00173570",
+      "native_name": "fn_00173570"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00176580",
+      "native_name": "fn_00176580"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00181ba0",
+      "native_name": "fn_00181ba0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00185a90",
+      "native_name": "fn_00185a90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00185af0",
+      "native_name": "fn_00185af0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00185b70",
+      "native_name": "fn_00185b70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00185be0",
+      "native_name": "fn_00185be0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00185c30",
+      "native_name": "fn_00185c30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00185ca0",
+      "native_name": "fn_00185ca0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00185cb0",
+      "native_name": "fn_00185cb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00185cc0",
+      "native_name": "fn_00185cc0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001867e0",
+      "native_name": "fn_001867e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00186d10",
+      "native_name": "fn_00186d10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00189bd0",
+      "native_name": "fn_00189bd0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00199790",
+      "native_name": "fn_00199790"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0019d180",
+      "native_name": "fn_0019d180"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0019efc0",
+      "native_name": "fn_0019efc0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0019f510",
+      "native_name": "fn_0019f510"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0019f670",
+      "native_name": "fn_0019f670"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0019ffd0",
+      "native_name": "fn_0019ffd0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001a0020",
+      "native_name": "fn_001a0020"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001a0080",
+      "native_name": "fn_001a0080"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001a3910",
+      "native_name": "fn_001a3910"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001a3c40",
+      "native_name": "fn_001a3c40"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001a41d0",
+      "native_name": "fn_001a41d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001a75c0",
+      "native_name": "fn_001a75c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001aa620",
+      "native_name": "fn_001aa620"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001aa740",
+      "native_name": "fn_001aa740"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001aa860",
+      "native_name": "fn_001aa860"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001af0b0",
+      "native_name": "fn_001af0b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001b05f0",
+      "native_name": "fn_001b05f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001b33c0",
+      "native_name": "fn_001b33c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001c10a0",
+      "native_name": "fn_001c10a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001c2f80",
+      "native_name": "fn_001c2f80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001c4af0",
+      "native_name": "fn_001c4af0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001c4b00",
+      "native_name": "fn_001c4b00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001c60a0",
+      "native_name": "fn_001c60a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001c9010",
+      "native_name": "fn_001c9010"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001c9020",
+      "native_name": "fn_001c9020"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001c9030",
+      "native_name": "fn_001c9030"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001c9040",
+      "native_name": "fn_001c9040"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001ca790",
+      "native_name": "fn_001ca790"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001ccef0",
+      "native_name": "fn_001ccef0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001cdbd0",
+      "native_name": "fn_001cdbd0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001cfa00",
+      "native_name": "fn_001cfa00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001d66f0",
+      "native_name": "fn_001d66f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001d75e0",
+      "native_name": "fn_001d75e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001d77b0",
+      "native_name": "fn_001d77b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001d77c0",
+      "native_name": "fn_001d77c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001d77d0",
+      "native_name": "fn_001d77d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001d8e88",
+      "native_name": "fn_001d8e88"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001d8e90",
+      "native_name": "fn_001d8e90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001da8f8",
+      "native_name": "fn_001da8f8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001dbee0",
+      "native_name": "fn_001dbee0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001dbf60",
+      "native_name": "fn_001dbf60"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001de330",
+      "native_name": "fn_001de330"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001ea010",
+      "native_name": "fn_001ea010"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001f0540",
+      "native_name": "fn_001f0540"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001f5b20",
+      "native_name": "fn_001f5b20"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "001f9d80",
+      "native_name": "fn_001f9d80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002008f0",
+      "native_name": "fn_002008f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00204550",
+      "native_name": "fn_00204550"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00208000",
+      "native_name": "fn_00208000"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00210d30",
+      "native_name": "fn_00210d30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00210d40",
+      "native_name": "fn_00210d40"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00212b30",
+      "native_name": "fn_00212b30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00214f30",
+      "native_name": "fn_00214f30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002163b0",
+      "native_name": "fn_002163b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00217f70",
+      "native_name": "fn_00217f70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00219100",
+      "native_name": "fn_00219100"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00219280",
+      "native_name": "fn_00219280"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00219830",
+      "native_name": "fn_00219830"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0021a980",
+      "native_name": "fn_0021a980"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0021a990",
+      "native_name": "fn_0021a990"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0021a9a0",
+      "native_name": "fn_0021a9a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0021a9b0",
+      "native_name": "fn_0021a9b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0021ad30",
+      "native_name": "fn_0021ad30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0021afc0",
+      "native_name": "fn_0021afc0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0021afd0",
+      "native_name": "fn_0021afd0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0021afe0",
+      "native_name": "fn_0021afe0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0021f800",
+      "native_name": "fn_0021f800"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00220420",
+      "native_name": "fn_00220420"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00220820",
+      "native_name": "fn_00220820"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00220830",
+      "native_name": "fn_00220830"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00225d90",
+      "native_name": "fn_00225d90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00225da0",
+      "native_name": "fn_00225da0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00226190",
+      "native_name": "fn_00226190"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002286e0",
+      "native_name": "fn_002286e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0022c5d0",
+      "native_name": "fn_0022c5d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00241b70",
+      "native_name": "fn_00241b70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00241ec0",
+      "native_name": "fn_00241ec0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00245920",
+      "native_name": "fn_00245920"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00249a50",
+      "native_name": "fn_00249a50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0025ba20",
+      "native_name": "fn_0025ba20"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00261090",
+      "native_name": "fn_00261090"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00263b90",
+      "native_name": "fn_00263b90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00263e00",
+      "native_name": "fn_00263e00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026c2d0",
+      "native_name": "fn_0026c2d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026c3a0",
+      "native_name": "fn_0026c3a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026dc50",
+      "native_name": "fn_0026dc50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026dd20",
+      "native_name": "fn_0026dd20"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026de50",
+      "native_name": "fn_0026de50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026e230",
+      "native_name": "fn_0026e230"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026e4a0",
+      "native_name": "fn_0026e4a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026e8e0",
+      "native_name": "fn_0026e8e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026ed00",
+      "native_name": "fn_0026ed00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026ed50",
+      "native_name": "fn_0026ed50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0026f1e0",
+      "native_name": "fn_0026f1e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002726f0",
+      "native_name": "fn_002726f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0027a690",
+      "native_name": "fn_0027a690"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0027a6a0",
+      "native_name": "fn_0027a6a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0027a6b0",
+      "native_name": "fn_0027a6b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0027af40",
+      "native_name": "fn_0027af40"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0027b310",
+      "native_name": "fn_0027b310"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0027fb10",
+      "native_name": "fn_0027fb10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0027fb20",
+      "native_name": "fn_0027fb20"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002863b0",
+      "native_name": "fn_002863b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00286af0",
+      "native_name": "fn_00286af0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0028e8f0",
+      "native_name": "fn_0028e8f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0028e910",
+      "native_name": "fn_0028e910"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0028e940",
+      "native_name": "fn_0028e940"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0028e960",
+      "native_name": "fn_0028e960"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0028e990",
+      "native_name": "fn_0028e990"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0028e9b0",
+      "native_name": "fn_0028e9b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002956a0",
+      "native_name": "fn_002956a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002956b0",
+      "native_name": "fn_002956b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00295a50",
+      "native_name": "fn_00295a50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002960c8",
+      "native_name": "fn_002960c8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002960e8",
+      "native_name": "fn_002960e8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0029a5b0",
+      "native_name": "fn_0029a5b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0029c0f8",
+      "native_name": "fn_0029c0f8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0029e750",
+      "native_name": "fn_0029e750"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0029edc0",
+      "native_name": "fn_0029edc0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002a0a28",
+      "native_name": "fn_002a0a28"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002a1190",
+      "native_name": "fn_002a1190"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002aa068",
+      "native_name": "fn_002aa068"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ac5d8",
+      "native_name": "fn_002ac5d8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ac7d8",
+      "native_name": "fn_002ac7d8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ad050",
+      "native_name": "fn_002ad050"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002b18f0",
+      "native_name": "fn_002b18f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002b24c8",
+      "native_name": "fn_002b24c8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002b3290",
+      "native_name": "fn_002b3290"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002bc810",
+      "native_name": "fn_002bc810"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002c8b50",
+      "native_name": "fn_002c8b50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002d2ef0",
+      "native_name": "fn_002d2ef0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002d2f38",
+      "native_name": "fn_002d2f38"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002d2f50",
+      "native_name": "fn_002d2f50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002d39a0",
+      "native_name": "fn_002d39a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002d39b0",
+      "native_name": "fn_002d39b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002dee30",
+      "native_name": "fn_002dee30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002df460",
+      "native_name": "fn_002df460"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002df5d0",
+      "native_name": "fn_002df5d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e0840",
+      "native_name": "fn_002e0840"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e16f0",
+      "native_name": "fn_002e16f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e1700",
+      "native_name": "fn_002e1700"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e1710",
+      "native_name": "fn_002e1710"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e1720",
+      "native_name": "fn_002e1720"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e1730",
+      "native_name": "fn_002e1730"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e1740",
+      "native_name": "fn_002e1740"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e1750",
+      "native_name": "fn_002e1750"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e1ab0",
+      "native_name": "fn_002e1ab0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e1ad0",
+      "native_name": "fn_002e1ad0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e1e90",
+      "native_name": "fn_002e1e90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e2210",
+      "native_name": "fn_002e2210"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e29b0",
+      "native_name": "fn_002e29b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e2a30",
+      "native_name": "fn_002e2a30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e2a90",
+      "native_name": "fn_002e2a90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e3060",
+      "native_name": "fn_002e3060"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e34b0",
+      "native_name": "fn_002e34b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e3640",
+      "native_name": "fn_002e3640"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e3870",
+      "native_name": "fn_002e3870"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e3a00",
+      "native_name": "fn_002e3a00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e3a70",
+      "native_name": "fn_002e3a70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e3aa0",
+      "native_name": "fn_002e3aa0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e3af0",
+      "native_name": "fn_002e3af0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e60b0",
+      "native_name": "fn_002e60b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e7ac0",
+      "native_name": "fn_002e7ac0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e7fd0",
+      "native_name": "fn_002e7fd0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e8a40",
+      "native_name": "fn_002e8a40"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e8b70",
+      "native_name": "fn_002e8b70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e8cd0",
+      "native_name": "fn_002e8cd0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e9780",
+      "native_name": "fn_002e9780"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002e97d0",
+      "native_name": "fn_002e97d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ea5c0",
+      "native_name": "fn_002ea5c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ea8e0",
+      "native_name": "fn_002ea8e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002eade0",
+      "native_name": "fn_002eade0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ec510",
+      "native_name": "fn_002ec510"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ec530",
+      "native_name": "fn_002ec530"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ec5a0",
+      "native_name": "fn_002ec5a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ee430",
+      "native_name": "fn_002ee430"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002ee440",
+      "native_name": "fn_002ee440"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002f1db0",
+      "native_name": "fn_002f1db0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002f3fe0",
+      "native_name": "fn_002f3fe0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002f3ff0",
+      "native_name": "fn_002f3ff0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002f4010",
+      "native_name": "fn_002f4010"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002f8220",
+      "native_name": "fn_002f8220"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002f8260",
+      "native_name": "fn_002f8260"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "002f8ee0",
+      "native_name": "fn_002f8ee0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0030c4f0",
+      "native_name": "fn_0030c4f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0030e1b0",
+      "native_name": "fn_0030e1b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003106d0",
+      "native_name": "fn_003106d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003106e0",
+      "native_name": "fn_003106e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00310710",
+      "native_name": "fn_00310710"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003146f0",
+      "native_name": "fn_003146f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00314b00",
+      "native_name": "fn_00314b00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003152a0",
+      "native_name": "fn_003152a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00317060",
+      "native_name": "fn_00317060"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00320140",
+      "native_name": "fn_00320140"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00323ff0",
+      "native_name": "fn_00323ff0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00324200",
+      "native_name": "fn_00324200"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00324500",
+      "native_name": "fn_00324500"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00324ab0",
+      "native_name": "fn_00324ab0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00324b10",
+      "native_name": "fn_00324b10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00324b60",
+      "native_name": "fn_00324b60"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00324b70",
+      "native_name": "fn_00324b70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00324ba0",
+      "native_name": "fn_00324ba0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00324bb0",
+      "native_name": "fn_00324bb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00325410",
+      "native_name": "fn_00325410"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00325540",
+      "native_name": "fn_00325540"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003261e0",
+      "native_name": "fn_003261e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003277b0",
+      "native_name": "fn_003277b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00327a30",
+      "native_name": "fn_00327a30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00328a10",
+      "native_name": "fn_00328a10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00328b30",
+      "native_name": "fn_00328b30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00328b80",
+      "native_name": "fn_00328b80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00328b90",
+      "native_name": "fn_00328b90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00328f30",
+      "native_name": "fn_00328f30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003297e0",
+      "native_name": "fn_003297e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00329c90",
+      "native_name": "fn_00329c90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0032a1e0",
+      "native_name": "fn_0032a1e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0032a720",
+      "native_name": "fn_0032a720"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0032aae0",
+      "native_name": "fn_0032aae0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0032ba00",
+      "native_name": "fn_0032ba00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0032ce70",
+      "native_name": "fn_0032ce70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0032d2d0",
+      "native_name": "fn_0032d2d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0032d2e0",
+      "native_name": "fn_0032d2e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0032e810",
+      "native_name": "fn_0032e810"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003304d0",
+      "native_name": "fn_003304d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00330ad0",
+      "native_name": "fn_00330ad0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00334260",
+      "native_name": "fn_00334260"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003342b0",
+      "native_name": "fn_003342b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003342d0",
+      "native_name": "fn_003342d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00334520",
+      "native_name": "fn_00334520"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003363c0",
+      "native_name": "fn_003363c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00336400",
+      "native_name": "fn_00336400"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00336910",
+      "native_name": "fn_00336910"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003381d0",
+      "native_name": "fn_003381d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0033e6c0",
+      "native_name": "fn_0033e6c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0033e6d0",
+      "native_name": "fn_0033e6d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0033e6e0",
+      "native_name": "fn_0033e6e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0033e6f0",
+      "native_name": "fn_0033e6f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0033e990",
+      "native_name": "fn_0033e990"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0033f150",
+      "native_name": "fn_0033f150"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0033fc40",
+      "native_name": "fn_0033fc40"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00341a90",
+      "native_name": "fn_00341a90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00341aa0",
+      "native_name": "fn_00341aa0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00342f30",
+      "native_name": "fn_00342f30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00342fb0",
+      "native_name": "fn_00342fb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00343460",
+      "native_name": "fn_00343460"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00343470",
+      "native_name": "fn_00343470"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00343510",
+      "native_name": "fn_00343510"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0034ee30",
+      "native_name": "fn_0034ee30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0034f200",
+      "native_name": "fn_0034f200"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003510a0",
+      "native_name": "fn_003510a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00351d70",
+      "native_name": "fn_00351d70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00351d90",
+      "native_name": "fn_00351d90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003520d0",
+      "native_name": "fn_003520d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003520e0",
+      "native_name": "fn_003520e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00356440",
+      "native_name": "fn_00356440"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00359240",
+      "native_name": "fn_00359240"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00359260",
+      "native_name": "fn_00359260"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00359280",
+      "native_name": "fn_00359280"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003592a0",
+      "native_name": "fn_003592a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00359f70",
+      "native_name": "fn_00359f70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00359f90",
+      "native_name": "fn_00359f90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035a410",
+      "native_name": "fn_0035a410"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035c9a0",
+      "native_name": "fn_0035c9a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035d090",
+      "native_name": "fn_0035d090"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035d0e0",
+      "native_name": "fn_0035d0e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035d0f0",
+      "native_name": "fn_0035d0f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035e120",
+      "native_name": "fn_0035e120"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035eda0",
+      "native_name": "fn_0035eda0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035eec0",
+      "native_name": "fn_0035eec0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035eed0",
+      "native_name": "fn_0035eed0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035f210",
+      "native_name": "fn_0035f210"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035f310",
+      "native_name": "fn_0035f310"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0035f3f0",
+      "native_name": "fn_0035f3f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00361be0",
+      "native_name": "fn_00361be0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003655f0",
+      "native_name": "fn_003655f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00365620",
+      "native_name": "fn_00365620"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00367bb0",
+      "native_name": "fn_00367bb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003687c0",
+      "native_name": "fn_003687c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00368830",
+      "native_name": "fn_00368830"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003688b0",
+      "native_name": "fn_003688b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00369390",
+      "native_name": "fn_00369390"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00369ad0",
+      "native_name": "fn_00369ad0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00369e00",
+      "native_name": "fn_00369e00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0036a710",
+      "native_name": "fn_0036a710"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0036a730",
+      "native_name": "fn_0036a730"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0036a750",
+      "native_name": "fn_0036a750"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0036a770",
+      "native_name": "fn_0036a770"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0036a790",
+      "native_name": "fn_0036a790"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0036a7b0",
+      "native_name": "fn_0036a7b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0036b8a0",
+      "native_name": "fn_0036b8a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0036b8b0",
+      "native_name": "fn_0036b8b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0037c440",
+      "native_name": "fn_0037c440"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0037ea90",
+      "native_name": "fn_0037ea90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00383140",
+      "native_name": "fn_00383140"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00383fe0",
+      "native_name": "fn_00383fe0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00384110",
+      "native_name": "fn_00384110"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00385540",
+      "native_name": "fn_00385540"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003856c0",
+      "native_name": "fn_003856c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00386550",
+      "native_name": "fn_00386550"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00388120",
+      "native_name": "fn_00388120"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003904a0",
+      "native_name": "fn_003904a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003904b0",
+      "native_name": "fn_003904b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003904c0",
+      "native_name": "fn_003904c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003904d0",
+      "native_name": "fn_003904d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00395270",
+      "native_name": "fn_00395270"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00396860",
+      "native_name": "fn_00396860"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00399d50",
+      "native_name": "fn_00399d50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0039b4b0",
+      "native_name": "fn_0039b4b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0039cf60",
+      "native_name": "fn_0039cf60"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0039f1f0",
+      "native_name": "fn_0039f1f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0039f240",
+      "native_name": "fn_0039f240"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0039f280",
+      "native_name": "fn_0039f280"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0039faa0",
+      "native_name": "fn_0039faa0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0039fab0",
+      "native_name": "fn_0039fab0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0039fbd0",
+      "native_name": "fn_0039fbd0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003a71a0",
+      "native_name": "fn_003a71a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003b6a70",
+      "native_name": "fn_003b6a70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003b80e0",
+      "native_name": "fn_003b80e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003b80f0",
+      "native_name": "fn_003b80f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003ba400",
+      "native_name": "fn_003ba400"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003bb238",
+      "native_name": "fn_003bb238"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003bece0",
+      "native_name": "fn_003bece0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003bed00",
+      "native_name": "fn_003bed00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003bee10",
+      "native_name": "fn_003bee10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003c30b0",
+      "native_name": "fn_003c30b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003c30c0",
+      "native_name": "fn_003c30c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003c3200",
+      "native_name": "fn_003c3200"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003c3ac0",
+      "native_name": "fn_003c3ac0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003c45f0",
+      "native_name": "fn_003c45f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003c6950",
+      "native_name": "fn_003c6950"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003c6a50",
+      "native_name": "fn_003c6a50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003c6a70",
+      "native_name": "fn_003c6a70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003d21e0",
+      "native_name": "fn_003d21e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003d99c0",
+      "native_name": "fn_003d99c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003d9c40",
+      "native_name": "fn_003d9c40"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003dabe0",
+      "native_name": "fn_003dabe0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003ddc80",
+      "native_name": "fn_003ddc80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003de8e0",
+      "native_name": "fn_003de8e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003def20",
+      "native_name": "fn_003def20"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003defa0",
+      "native_name": "fn_003defa0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003e14b8",
+      "native_name": "fn_003e14b8"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "003e5240",
+      "native_name": "fn_003e5240"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00429d80",
+      "native_name": "fn_00429d80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00429e10",
+      "native_name": "fn_00429e10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00429ef0",
+      "native_name": "fn_00429ef0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00429f20",
+      "native_name": "fn_00429f20"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042a1a0",
+      "native_name": "fn_0042a1a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042a9d0",
+      "native_name": "fn_0042a9d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042b330",
+      "native_name": "fn_0042b330"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042b3a0",
+      "native_name": "fn_0042b3a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042bfe0",
+      "native_name": "fn_0042bfe0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c010",
+      "native_name": "fn_0042c010"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c030",
+      "native_name": "fn_0042c030"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c040",
+      "native_name": "fn_0042c040"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c060",
+      "native_name": "fn_0042c060"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c070",
+      "native_name": "fn_0042c070"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c080",
+      "native_name": "fn_0042c080"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c1b0",
+      "native_name": "fn_0042c1b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c1d0",
+      "native_name": "fn_0042c1d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c220",
+      "native_name": "fn_0042c220"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c270",
+      "native_name": "fn_0042c270"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042c2c0",
+      "native_name": "fn_0042c2c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042d840",
+      "native_name": "fn_0042d840"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042d920",
+      "native_name": "fn_0042d920"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042eca0",
+      "native_name": "fn_0042eca0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042f160",
+      "native_name": "fn_0042f160"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0042f170",
+      "native_name": "fn_0042f170"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00430f00",
+      "native_name": "fn_00430f00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00431020",
+      "native_name": "fn_00431020"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00436d30",
+      "native_name": "fn_00436d30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00437720",
+      "native_name": "fn_00437720"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0043c330",
+      "native_name": "fn_0043c330"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00443a70",
+      "native_name": "fn_00443a70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00443a90",
+      "native_name": "fn_00443a90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00443ba0",
+      "native_name": "fn_00443ba0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00451e50",
+      "native_name": "fn_00451e50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00459ef0",
+      "native_name": "fn_00459ef0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0045aee0",
+      "native_name": "fn_0045aee0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0045be80",
+      "native_name": "fn_0045be80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004631e0",
+      "native_name": "fn_004631e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004698b0",
+      "native_name": "fn_004698b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0046d540",
+      "native_name": "fn_0046d540"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0046f800",
+      "native_name": "fn_0046f800"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0047df30",
+      "native_name": "fn_0047df30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0047e290",
+      "native_name": "fn_0047e290"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0047e980",
+      "native_name": "fn_0047e980"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00485d80",
+      "native_name": "fn_00485d80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00488260",
+      "native_name": "fn_00488260"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0048a7d0",
+      "native_name": "fn_0048a7d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0048a7e0",
+      "native_name": "fn_0048a7e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0048a810",
+      "native_name": "fn_0048a810"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0048a870",
+      "native_name": "fn_0048a870"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0048a880",
+      "native_name": "fn_0048a880"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0048a890",
+      "native_name": "fn_0048a890"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0048a8b0",
+      "native_name": "fn_0048a8b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0048b0b0",
+      "native_name": "fn_0048b0b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004978b0",
+      "native_name": "fn_004978b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00497d50",
+      "native_name": "fn_00497d50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00499970",
+      "native_name": "fn_00499970"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00499980",
+      "native_name": "fn_00499980"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00499990",
+      "native_name": "fn_00499990"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0049a290",
+      "native_name": "fn_0049a290"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0049d710",
+      "native_name": "fn_0049d710"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0049e0d0",
+      "native_name": "fn_0049e0d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0049e100",
+      "native_name": "fn_0049e100"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0049e130",
+      "native_name": "fn_0049e130"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004a7a90",
+      "native_name": "fn_004a7a90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af110",
+      "native_name": "fn_004af110"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af140",
+      "native_name": "fn_004af140"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af180",
+      "native_name": "fn_004af180"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af1a0",
+      "native_name": "fn_004af1a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af1d0",
+      "native_name": "fn_004af1d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af200",
+      "native_name": "fn_004af200"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af210",
+      "native_name": "fn_004af210"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af240",
+      "native_name": "fn_004af240"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af2d0",
+      "native_name": "fn_004af2d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af300",
+      "native_name": "fn_004af300"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004af560",
+      "native_name": "fn_004af560"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004b0370",
+      "native_name": "fn_004b0370"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004b1cb0",
+      "native_name": "fn_004b1cb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004b33c0",
+      "native_name": "fn_004b33c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004b33e0",
+      "native_name": "fn_004b33e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004b5260",
+      "native_name": "fn_004b5260"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004b9020",
+      "native_name": "fn_004b9020"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004baeb0",
+      "native_name": "fn_004baeb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bb200",
+      "native_name": "fn_004bb200"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bd220",
+      "native_name": "fn_004bd220"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bd5a0",
+      "native_name": "fn_004bd5a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bd5e0",
+      "native_name": "fn_004bd5e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bd6b0",
+      "native_name": "fn_004bd6b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bd7c0",
+      "native_name": "fn_004bd7c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bd820",
+      "native_name": "fn_004bd820"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bd8a0",
+      "native_name": "fn_004bd8a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bd8e0",
+      "native_name": "fn_004bd8e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004bd930",
+      "native_name": "fn_004bd930"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004be070",
+      "native_name": "fn_004be070"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c0b80",
+      "native_name": "fn_004c0b80"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2690",
+      "native_name": "fn_004c2690"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c26b0",
+      "native_name": "fn_004c26b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c26c0",
+      "native_name": "fn_004c26c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c26d0",
+      "native_name": "fn_004c26d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c26f0",
+      "native_name": "fn_004c26f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2700",
+      "native_name": "fn_004c2700"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2a90",
+      "native_name": "fn_004c2a90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2b50",
+      "native_name": "fn_004c2b50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2b60",
+      "native_name": "fn_004c2b60"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2b70",
+      "native_name": "fn_004c2b70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2b90",
+      "native_name": "fn_004c2b90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2c50",
+      "native_name": "fn_004c2c50"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2c70",
+      "native_name": "fn_004c2c70"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c2c90",
+      "native_name": "fn_004c2c90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c4ad0",
+      "native_name": "fn_004c4ad0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c4ae0",
+      "native_name": "fn_004c4ae0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c4af0",
+      "native_name": "fn_004c4af0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c4b00",
+      "native_name": "fn_004c4b00"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c4b10",
+      "native_name": "fn_004c4b10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c4b20",
+      "native_name": "fn_004c4b20"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c4eb0",
+      "native_name": "fn_004c4eb0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c6ce0",
+      "native_name": "fn_004c6ce0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c6d90",
+      "native_name": "fn_004c6d90"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c6da0",
+      "native_name": "fn_004c6da0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c6db0",
+      "native_name": "fn_004c6db0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c6dc0",
+      "native_name": "fn_004c6dc0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004c8280",
+      "native_name": "fn_004c8280"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004ca8e0",
+      "native_name": "fn_004ca8e0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004cc3f0",
+      "native_name": "fn_004cc3f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004d4430",
+      "native_name": "fn_004d4430"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004d5a30",
+      "native_name": "fn_004d5a30"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004d7200",
+      "native_name": "fn_004d7200"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004d7850",
+      "native_name": "fn_004d7850"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004dd330",
+      "native_name": "fn_004dd330"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004dd340",
+      "native_name": "fn_004dd340"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004dfea0",
+      "native_name": "fn_004dfea0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e0000",
+      "native_name": "fn_004e0000"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e0020",
+      "native_name": "fn_004e0020"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e0040",
+      "native_name": "fn_004e0040"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e0050",
+      "native_name": "fn_004e0050"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e0070",
+      "native_name": "fn_004e0070"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e0080",
+      "native_name": "fn_004e0080"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e00a0",
+      "native_name": "fn_004e00a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e0f10",
+      "native_name": "fn_004e0f10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e3100",
+      "native_name": "fn_004e3100"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e38d0",
+      "native_name": "fn_004e38d0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004e52b0",
+      "native_name": "fn_004e52b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004ee0c0",
+      "native_name": "fn_004ee0c0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004ee160",
+      "native_name": "fn_004ee160"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "004ef1b0",
+      "native_name": "fn_004ef1b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00516440",
+      "native_name": "fn_00516440"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "005164a0",
+      "native_name": "fn_005164a0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "005164b0",
+      "native_name": "fn_005164b0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00522320",
+      "native_name": "fn_00522320"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00523550",
+      "native_name": "fn_00523550"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "005235f0",
+      "native_name": "fn_005235f0"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "00525b10",
+      "native_name": "fn_00525b10"
+    },
+    {
+      "module": "SLUS_214.10",
+      "address": "0052a1c0",
+      "native_name": "fn_0052a1c0"
+    }
+  ],
+  "source_sha256": {
+    "CMakeLists.txt": "d81e775aefa1ea863428df41df68d40c1ce88978fe7f62b5232a66dbc6ee7d6c",
+    "cmake/native_typed_regression.cmake": "73ac1dcaf91c0a1cbc04b256816ba85c893ec046f174a8aebf0e95247a8450b0",
+    "cmake/native_typed_catalogue.cmake": "24b5fd7420f9985e0cc581017cfaed8a25e7217ea01f3d5604956a6bdcb528c7",
+    "cmake/native_typed_definite_assignment.cmake": "f1adc69616fbbaa5ad1939c3932492d9ea791124274dc4ab4723cb3476aceb64",
+    "tests/native_typed_v2/make_definite_assignment_fixtures.py": "d8003c6be219e09622e56a4374e8421d87c9a7af93e0148b984e4866d35e7f2c",
+    "tests/test_native_typed_v2_definite_assignment.cpp": "e332d8245d431f74298e97248a5ed68f6c9e06c445885dacbf02a9079f56b9b6",
+    "tests/test_native_typed_v2_entry.cpp": "64e5633472bee4a6c8dee2ad372d1fdb3694685129a2a7cabdf21695b11c8f3b",
+    "cmake/native_typed_width.cmake": "800a21d26a8388a84d00bc28eaca6341abd1e0f360d41611e1a3a169afb1a856",
+    "tests/native_typed_v2/width_cases.json": "60377f43e40a51588346dffe8379ddccdc0c7b361f1e3cba2e08b27db63f55df",
+    "tests/native_typed_v2/make_width_fixtures.py": "3ec49fedb3f4ddb493f98dec021fb248d83d9c7ff9a16b0c11ecb8c08d34c177",
+    "tests/native_typed_v2/emit_width_cases.cpp": "ca3d2eb31c1cc3ac303aa31a1c140b678ecddd514b64aada4d0ede55ebb4441b",
+    "tests/test_native_typed_v2_width.cpp": "da000982d2ebd2d11f29e7c67f8dbf2d24f7b6c2e3c998ae8cd64fea487b5a9b",
+    "tests/test_native_typed_v2_definite_state.cpp": "dd9f33a955563ee2acf6a24c4ab13c18a2d1d60fdeee58be1b4d5ed51acbd8a8",
+    "tests/native_typed_v2/emit_true64_cases.cpp": "09322aad2c8b044a48391eda200c4d8e8887b195f66a6f1a59e0bc0c3f6622f7",
+    "tests/native_typed_v2/test_e2_true64.py": "2d07105e5f2cd22744ddc4bf96a18b0a996c2d9b9e1a185c3eedbc5ae975f634",
+    "tools/research/native_conversion/e2.py": "98a93763e32cfea47a46ebc0728850e9849caea8de60789eceb37fd9007819de",
+    "runtime/include/ps2/mmi.hpp": "5313a3a592c2439a723f05aa2615abf4f2ffda7b4a15be612678667a6e7a6c99",
+    "tests/native_typed_v2/make_constructed_fixtures.py": "d74b14e8c36c956ecfb14671aeb9f47adcb6e950847fea632f63c103195d2b49",
+    "tests/native_typed_v2/emit_alias_cases.cpp": "ba3e5048f4cb8f75bb0ebcbc0434f252db560369825637ff0ed6d475863a9d39",
+    "tests/native_typed_v2/emit_branch_cases.cpp": "213d5c0fa8da77e2c421c67c3151b65f53d8b13192068f529ebb3c08c0c39e3e",
+    "tests/test_native_typed_v2_alias.cpp": "7de4650bc50a4080966897c61f01a351629ebd4f53ebfccd5103b06493fd5391",
+    "tests/test_native_typed_v2_branch.cpp": "3634425ba1cd8b40902ccab4e046a500c08c6e1f8a133e8ab604aa6b6245df56",
+    "tests/test_native_typed_v2_field_lifetime.cpp": "e9a8aa952524d8836f3392b84281fe250512b5ccca98c331f563a252a2e05894",
+    "tests/test_native_typed_v2_source_roles.cpp": "301e81d68d4402bbfb9b2d73e2e4acaa0b955a82addd183a366063c50e99404e",
+    "recomp/native_source_boundary_contracts.hpp": "f605d30c173ba6f322123ad6cd8cf3080c79f9dafeddd63533ac20b99f91e6c1",
+    "runtime/src/memory.cpp": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0",
+    "runtime/include/ps2/memory.hpp": "ba03fd3b4b83d3ad692ba52b335e204447172b5a58634206aecfa4777431472b",
+    "tools/research/native_conversion/overlay_source_memory_audit.py": "4b93bf7182d8c9f986a15a2895f64c400fe9ceb537416b5190bb608620166a4c",
+    "tools/research/native_conversion/__init__.py": "a1a04bc47fed56ac267672165481226420902fef440b23510d3fae97ade0a5b8",
+    "tools/research/native_conversion/evidence.py": "ff729c200a7cf7822301b6155284b74a4238c9530c22228c72cc1f4f527d7078",
+    "tools/research/native_conversion/source_memory_audit.py": "7af2a11c053407bdbe67a463ee6626301b4559dc1ab83861cc95b9485fe13c5a",
+    "tools/research/native_conversion/audit_native_readonly.py": "eed8e2e000ca2bfbb5732fbb7571e8f438a7da31bd349366f80bc9b20e96374f",
+    "tools/research/native_conversion/native_storage_contracts.py": "0172cbd69999dec67abbd60501f129a6bd2c5127283d9f006892d3716c5c76a7",
+    "recomp/native_closure_codegen.hpp": "6ec3f9b99b14f3d27ba6e86dfe355c65407e48b218c29e447f355911688ce79e",
+    "recomp/native_closure_codegen.cpp": "6a53940679dc0d9cb6d5a464c4c010f7f3f9ada9782ea9979a7972e8a34f03a3",
+    "recomp/native_typed_ir.hpp": "640f9c6d78c3e71fc3ae85487e37344b1103f3add60902d8e0225189d5c7c046",
+    "recomp/native_typed_codegen.hpp": "1b50209fc53a5ad3393e385a746a8704c43f428c72d5487a06f9eac7e5d8316a",
+    "recomp/r5900.hpp": "24eed5f309fc99746a3769db20a4befa236007cefa27e29f5e5a5fb706be14f2",
+    "recomp/r5900.cpp": "498297b1f1aefef40f745b5b5602a62068e1a6ff6ad6dc2e7c80b5d3ec830e43",
+    "recomp/snr2.hpp": "53d6cf6cbd6410aaf3c70e743309a1fcc3e4f9a6684a7193898645b575aa3b75",
+    "recomp/snr2.cpp": "0c1d46f829bed200b402e9e4e2032b4dfb21c2c836d3cf8ea5a2d821f99c53b4",
+    "recomp/elf.hpp": "8aa39dd364eb89af90e61ae0637f6cd49a13fb3417e2318e4029117e9fe84396",
+    "recomp/elf.cpp": "7e265104d3e1a6b8cd3e470cf0ce20ee64dcc7c2888abfa0531373776040faaf",
+    "runtime/include/ps2/os.hpp": "111c5e39b3866eab4d05dd3654be6d30cd0dc496916e1804291fec60c07fd9b7",
+    "runtime/include/ps2/fpu.hpp": "d2b8868d15b92c960e23521ea009a247662af828d17893fc1e2fa8e3137b616b",
+    "recomp/native_typed_v2_overlay_main.cpp": "46de3c2120505b0f33a70163ac2eac6db667f993096d47d24c3409b55fbef0f0",
+    "runtime/src/dmac.cpp": "b178908d4e428007db4bc4b6ef5ed89120f97f794eda56de2bf9aa649fc581a5",
+    "tools/research/verify_native_typed_v2.py": "8a9d7e7bdf7fdbaa4321bf5f4de8b0d2498b172d0bf715b29b0e84e1e745e23e",
+    "recomp/native_typed_v2.hpp": "496a03028ec38f1d18259f0e737b5b3acf1eb0cd7a304fcf484513d384ae5322",
+    "recomp/native_typed_v2.cpp": "bdf5fddac8bf1081a69170478df9475f594cb35ae334ed3bab560aa3426f0fc8",
+    "recomp/native_typed_v2_main.cpp": "5bcb422f98a13a3f1dd736cea70ebfa435ed30c6f55a461f5d886671447ad725",
+    "cmake/native_typed.cmake": "51dc84f0b67f604cc03fbc0622dd394ed78d4237b561228c0f2838b74e10e9e7",
+    "tests/test_native_typed_v2.cpp": "9bf69dfe5954723a3a719d3f4318512f51e75f0eb4739ef69a57780dbed4dc55",
+    "tests/test_native_typed_v2_e2.cpp": "b11ea682dbdda1f32f260afa0b4e11e62957224ed3a46fa81ce8788d3479483b",
+    "tests/test_native_typed_v2_retail.cpp": "7b9c82bed5b6da45dc81fc1623513a3f949d59d438b49a8b0eca5fbcf0f0cf6e",
+    "runtime/include/mka/retail_game_session.hpp": "316f79aa31ed3f009489d492333d7e82ba1a0e74fd011778612c9c62e8a4bdac",
+    "runtime/include/mka/retail_scalar_values.hpp": "9d575781e0208bfd2842e3adf107c3c70ac4535e0091b7c0374db22264b25477",
+    "runtime/include/mka/retail_auxiliary_texture.hpp": "a0481f579bffebd4e0c176fcf7968dee1e36e32c922c65b3273dd122e54180a4",
+    "runtime/src/native/retail_auxiliary_texture.cpp": "609a58cc2d7550518bdde182c1d722bda06363af2028cedb3ae7dc81ac965589",
+    "runtime/src/native/retail_game_session.cpp": "32ea81cf43e922c2ec2342922c280ccd667fccc71c9f6faf96f9e7bf04ad7034",
+    "b/native-typed-v2-4eb5b947f27fee1506baad303b9dea7069c77ccd31d42bf545e5eb9675a06044/native_typed_retail_v2.hpp": "0e98744bffbc049e30c7f45345ab7174f0962945843eb1c6acf4400b3c1aecfc",
+    "b/native-typed-v2-4eb5b947f27fee1506baad303b9dea7069c77ccd31d42bf545e5eb9675a06044/native_typed_retail_v2.cpp": "e67739d87969633da49d30d4fa9703f04f42415bb1a9e1844a4de1936c85de7d",
+    "b/native-typed-v2-4eb5b947f27fee1506baad303b9dea7069c77ccd31d42bf545e5eb9675a06044/e2_dispatch.inc": "891e574d49437f4a4d248eb5921364f8d502c8456506fcd5b883a4733353fbcc",
+    "b/native-typed-v2-definite-assignment/joins.elf": "b6e1a8af993adafc7fd8c0f8b12e6ba7a61febcedb9a5c841bb2d946bc88cb04",
+    "b/native-typed-v2-definite-assignment/joins.sha256": "dce25e28983ba5adfcf223c6a9c351a34676fa91902fe49f43928fcd0ba04f48",
+    "b/native-typed-v2-definite-assignment/functions.txt": "c13f8ef9660d4b66711625e366c116e5c7c234064f9d0502ab604d635ed6f276",
+    "b/native-typed-v2-definite-assignment/FIXTURES.json": "6f4445227fc5ad2a691b3c635610f51418642129dcad9078cd7cde437f666b96",
+    "b/native-typed-v2-width/width.elf": "f74ede03a8d7c908bc33fcfbe3ccf726bf10873a64188e71453d84ef6f59da7c",
+    "b/native-typed-v2-width/width.sha256": "ce09fa6398d131fa717eacea4aede50f2c1d9ee5de586952ba8f346b995fa28b",
+    "b/native-typed-v2-width/functions.txt": "ac759e18667bccf2f09bb095c5eeff99daf2d4d14ddebb93aae4da8356052ff1",
+    "b/native-typed-v2-width/generated/native_typed_retail_v2.hpp": "276c8d1df12737bdca2c0ca81936f79333d0697a5b9a2e388371974155871bf7",
+    "b/native-typed-v2-width/generated/native_typed_retail_v2.cpp": "dda843e14f8903239f6cc75c8ae790a07adfd628c5e720f74bb8545afd8b2043",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/baseline.exe": "c448659fb84ac7865a2f9536456efb95080374153a49920097f55cdf9d4cc434",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/baseline_full64.log": "96d271fc6efe8f87fa111eddf56d0f70c66b1916c1972a1280be1da4cb7665be",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/canonical_word_and_runtime_PLZCW_probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/compile_actual_fixture_emitter.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/compile_actual_true64_harness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/compile_canonical_word_and_runtime_PLZCW_probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/compile_upper_argument_truncation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/compile_upper_return_corruption.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/constructed.elf": "cc3e7a0596c8d43f1b96a31250713490b4e1e758d599265bcad4f04b4c772eba",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/CONTROLS.json": "5970a530d19cb99749db8a8579597c248d8a6c33e3ed4f1eb94bfe219e257d9e",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/emit.exe": "57dad241d448397a95ae1639de58b7d9c6a22450d53023a758f1733048913f02",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/emit_actual_inferred_contracts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/heldout_full64.log": "7a74d738028fe8fe04c2edfd2aa4353eac8482a80a112091470fef219c0f7c8d",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/probe.exe": "ee43e5b2d23db321c0ab75365bffaba1c8bc0847b0236c5786b89c2115170fcc",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/upper_argument_truncation.exe": "f031bd80e86ec5838e0b9e3596fc7c4212fd5bf6c191866fd4bb756765a4daaf",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/upper_argument_truncation.log": "7d172cc075d51a2c5fbc4df5c277dd5f2069df15d09dd5256eeb14b5d8f7e6d8",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/upper_return_corruption.exe": "2045c428f2c0c74f5bdae7ab755e0e41bf60c8edf469e3972ca40554b46a1c5e",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/upper_return_corruption.log": "9332d2a9424ab3243bd36403525dcaae6337aa705a543721a774eb98db2e0d6f",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/generated/e2_dispatch.inc": "7193edeb4758b2ee8fcedd2190f0ee9a90a5ea13dab8ed25e8d96305da2b5ee0",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/generated/native_typed_retail_v2.cpp": "007e5f8e68a0e3024c79f16bd9db8a43d858165f700d862b9f7fafffc080977e",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/generated/native_typed_retail_v2.hpp": "01623c854ea4a6b09bf3edf93da806ab39459ffd94159d52347ade0a46c5792a",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/generated/probe.cpp": "abc958f639ef8bbc51dbda7381973d4a9db19651e831e79ad907e015ab5d1b3c",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/generated/rows.jsonl": "12aaeef5b5a50374b6ac002491181298e560a5a62123b5df9f0f08a68242cb9e",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/generated/test.cpp": "b8f1b7b5bc11b0d9a789a87e52b1db6c88f3ae3ba3e0b9558338cb48463662d9",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/generated/upper_argument_truncation.cpp": "3caf569ef0e18183a6174ae4662feeda5b0dee7f49daea20a3e121c7ef174aca",
+    "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/generated/upper_return_corruption.cpp": "8a132b650377982f3668f535a308f09e4c2a0643d6430bf2c5d9d234b56b7ab8"
+  },
+  "checks": [
+    {
+      "name": "v2-alias",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "88d3fcf6cdba8e8307b456ebd684b4f1c1de99b49d1dd53034545f298bf22fd7",
+      "tail": [
+        "COHORT same checks=32 mismatches=0",
+        "COHORT heldout checks=61 mismatches=0",
+        "PASS alias calls checks=98 mismatches=0"
+      ]
+    },
+    {
+      "name": "v2-branch",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "1e1ab88fc8ec708d358ba98426d458d1d8d83e8e90eb237d1517d0cfc3a6231f",
+      "tail": [
+        "PASS branch runtime checks=10"
+      ]
+    },
+    {
+      "name": "v2-field_lifetime",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "9e9a4c6bdb9b107cb2bc843e96fe54ae7501b5936c639a7eac5fa51ffc8834f5",
+      "tail": [
+        "PASS field lifetime checks=4"
+      ]
+    },
+    {
+      "name": "v2-source_roles",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "4fd3e644b2eb837b676e5e5c22e968905276e903a80cfe75efdee3b0eb8af5b0",
+      "tail": [
+        "{\"case\":\"boolean\",\"allowed\":true,\"kind\":\"none\",\"detail\":\"\"}",
+        "{\"case\":\"null\",\"allowed\":true,\"kind\":\"none\",\"detail\":\"\"}",
+        "{\"case\":\"overwritten_source_constant\",\"allowed\":true,\"kind\":\"none\",\"detail\":\"\"}",
+        "{\"case\":\"known_OR_constructor\",\"allowed\":false,\"kind\":\"unbound_memory_provenance\",\"detail\":\"strict_stage_b unproved original-image address role returned; native data/callback/scalar binding required\"}",
+        "{\"tests_passed\":49,\"native_credit_added\":0}"
+      ]
+    },
+    {
+      "name": "v2-definite-assignment",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "3888f3e05a687d37eddf79be689abc1e4dda8b020e6ad017f86de94649a0457d",
+      "tail": [
+        "PASS conditional_incoming_arg5 accepted",
+        "PASS all_paths_overwrite_arg5 accepted",
+        "PASS lower_fragment_entry accepted",
+        "PASS lower_fragment_stack_entry accepted",
+        "PASS definite assignment cases=30 named_refusals=18 native_credit=0"
+      ]
+    },
+    {
+      "name": "v2-entry",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "9eb3b0985e068da4382b6c41b3bef5a72644752f9d35f14e418de31bcec4a31f",
+      "tail": [
+        "PASS native declared entry/frame checks=5"
+      ]
+    },
+    {
+      "name": "v2-width-analysis",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "4d4e3c632a114e304fb56250592fcaff28cbe388c2578c095cd4086ff6d067fe",
+      "tail": [
+        "PASS width analysis=51 native_credit=0"
+      ]
+    },
+    {
+      "name": "v2-width",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "b577b6003722ac3b9e5373b370526cc37dfe7bf93ff5b7c7e9683c0b796d19da",
+      "tail": [
+        "PASS emitted width controls=60 native_credit=0"
+      ]
+    },
+    {
+      "name": "v2-definite_state",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "854adc253b3b00049be385a68bfba065bad712fba0fd119cc9fc5e0c025ac741",
+      "tail": [
+        "PASS strict-definite-state 76 cases accepted=30 refused=46"
+      ]
+    },
+    {
+      "name": "v2-true64-controls",
+      "status": "PASS",
+      "exit_code": 0,
+      "constructed_functions": 5,
+      "commands": 11,
+      "retail_functions_measured": 0,
+      "receipt_path": "b/native-typed-v2-true64-controls-ffb7f11b9e3847568394f29427b1568e/CONTROLS.json",
+      "receipt_sha256": "5970a530d19cb99749db8a8579597c248d8a6c33e3ed4f1eb94bfe219e257d9e"
+    },
+    {
+      "name": "v2-unit",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "29ca8ba0a168d74caaaa213a3868bb32d47fea42f3ac7d76a8ffcfe5aef0097d",
+      "tail": [
+        "PASS test_native_typed_v2: fail-closed refusals + zero-emulation contract checks passed"
+      ]
+    },
+    {
+      "name": "v2-e2",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "e9e826c0485079f36e480e41b0917bb4bdeab1d68ab51a337323950ba0ec159d",
+      "tail": [
+        "E2 Width Corpus: u64_argument_vectors=2640 heldout=0",
+        "E2 Differential Summary: total=571 passed=571 mismatches=0 timeouts=0 planted_defects=REJECTED"
+      ],
+      "total": 571,
+      "passed": 571,
+      "mismatches": 0,
+      "timeouts": 0,
+      "planted_defects": "REJECTED"
+    },
+    {
+      "name": "v2-e2-heldout64",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "e9e826c0485079f36e480e41b0917bb4bdeab1d68ab51a337323950ba0ec159d",
+      "tail": [
+        "E2 Width Corpus: u64_argument_vectors=1760 heldout=1",
+        "E2 Differential Summary: total=571 passed=571 mismatches=0 timeouts=0 planted_defects=REJECTED"
+      ],
+      "total": 571,
+      "passed": 571,
+      "mismatches": 0,
+      "timeouts": 0,
+      "planted_defects": "REJECTED",
+      "heldout_full64": true
+    },
+    {
+      "name": "v2-retail",
+      "status": "PASS",
+      "exit_code": 0,
+      "binary_sha256": "fefb4f7b3e07320baf0d9e8b963de0e63f278f67ab01035dc23836ff7a1ffe6c",
+      "tail": [
+        "PASS test_native_typed_v2_retail: strict Stage-B + live session scalar_mode/auxiliary/open-frontier checks passed"
+      ]
+    },
+    {
+      "name": "native-object",
+      "status": "PASS",
+      "archive_sha256": "a50bcbbcd22e8e097b4f716c45ef2f7a4ab1aa16a47c744999ee4bd5ad8ac28f",
+      "defined_function_count": 652,
+      "undefined_symbols": [
+        "_Unwind_Resume",
+        "__cxa_allocate_exception",
+        "__cxa_free_exception",
+        "__cxa_throw",
+        "__gxx_personality_seh0",
+        "memcpy",
+        "mka::retail::NativeRetailGameSession::auxiliary_second(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::fx_random_state_word(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::random_next_26d4a0(mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::record_word_64deb0(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e09c(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e148(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e1cc(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e1d0(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e2a8(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e2ac(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e7a0(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e85c(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e874(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64e878(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64ea04(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64ea80(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64eb7c(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64eb80(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64eb88(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64ed8c(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64edfc(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64f080(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64f094(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64f098(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64f3ac(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64f3b0(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::record_word_64f3fc(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::scalar_mode(mka::retail::RetailGameSessionFailure&) const",
+        "mka::retail::NativeRetailGameSession::store_auxiliary_first_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_auxiliary_second_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_fx_random_state_word_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64deb8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64dfcc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64dfd0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64dfd4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e0c4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e0dc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e0e0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e1cc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e1d0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e1e8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e1f0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e2a8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e6ac_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e7fc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e904_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e908_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64e9cc_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64ea80_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64eae0_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64eb54_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64eb70_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64eb84_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64ed98_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64edf4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64eee4_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64ef04_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64ef08_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64ef20_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64ef44_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64ef60_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64ef6c_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64ef70_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64f0a8_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64f140_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_record_word_64f270_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::store_scalar_mode_from_source(int, mka::retail::RetailGameSessionFailure&)",
+        "mka::retail::NativeRetailGameSession::validate_current_thread(mka::retail::RetailGameSessionFailure&) const",
+        "std::logic_error::logic_error(char const*)",
+        "std::logic_error::~logic_error()",
+        "vtable for __cxxabiv1::__class_type_info",
+        "vtable for __cxxabiv1::__si_class_type_info"
+      ],
+      "disallowed_undefined_symbols": [],
+      "native_field_ref_error_support_symbols": [
+        "_Unwind_Resume",
+        "__cxa_allocate_exception",
+        "__cxa_free_exception",
+        "__cxa_throw",
+        "__gxx_personality_seh0",
+        "memcpy",
+        "std::logic_error::logic_error(char const*)",
+        "std::logic_error::~logic_error()",
+        "vtable for __cxxabiv1::__class_type_info",
+        "vtable for __cxxabiv1::__si_class_type_info"
+      ],
+      "native_field_ref_error_support_policy": [
+        "_Unwind_Resume",
+        "__cxa_allocate_exception",
+        "__cxa_free_exception",
+        "__cxa_throw",
+        "__gxx_personality_seh0",
+        "memcpy",
+        "std::logic_error::logic_error(char const*)",
+        "std::logic_error::~logic_error()",
+        "vtable for __cxxabiv1::__class_type_info",
+        "vtable for __cxxabiv1::__si_class_type_info"
+      ]
+    },
+    {
+      "name": "native-semantic",
+      "status": "PASS",
+      "audit": {
+        "schema": "mkar.generated-native-semantic-audit/v1",
+        "passed": true,
+        "issues": [],
+        "affected_functions": [],
+        "readonly": {
+          "schema": "mkar.native-readonly-representation-audit/v1",
+          "passed": true,
+          "issues": [],
+          "affected_functions": [],
+          "direct_unsafe_functions": [],
+          "arrays": [],
+          "byte_readers": {},
+          "uses": [],
+          "ordinary_table_uses": [],
+          "no_name_blacklist": true,
+          "native_credit_added": 0
+        },
+        "source_addresses": {
+          "roles": [
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 0,
+              "begin": 1048576,
+              "end_exclusive": 8145024,
+              "file_size": 5561984,
+              "role": "unproved_original_image_code_data_or_zero_storage_role"
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 1,
+              "begin": 8145024,
+              "end_exclusive": 9276032,
+              "file_size": 0,
+              "role": "unproved_original_image_code_data_or_zero_storage_role"
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 2,
+              "begin": 8145024,
+              "end_exclusive": 10242560,
+              "file_size": 0,
+              "role": "unproved_original_image_code_data_or_zero_storage_role"
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 3,
+              "begin": 8145024,
+              "end_exclusive": 10012416,
+              "file_size": 0,
+              "role": "unproved_original_image_code_data_or_zero_storage_role"
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 4,
+              "begin": 10242560,
+              "end_exclusive": 10242560,
+              "file_size": 0,
+              "role": "unproved_original_image_code_data_or_zero_storage_role"
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 0,
+              "begin": 2148532224,
+              "end_exclusive": 2155628672,
+              "file_size": 5561984,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 0,
+              "begin": 2685403136,
+              "end_exclusive": 2692499584,
+              "file_size": 5561984,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 1,
+              "begin": 2155628672,
+              "end_exclusive": 2156759680,
+              "file_size": 0,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 1,
+              "begin": 2692499584,
+              "end_exclusive": 2693630592,
+              "file_size": 0,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 2,
+              "begin": 2155628672,
+              "end_exclusive": 2157726208,
+              "file_size": 0,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 2,
+              "begin": 2692499584,
+              "end_exclusive": 2694597120,
+              "file_size": 0,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 3,
+              "begin": 2155628672,
+              "end_exclusive": 2157496064,
+              "file_size": 0,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 3,
+              "begin": 2692499584,
+              "end_exclusive": 2694366976,
+              "file_size": 0,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 4,
+              "begin": 2157726208,
+              "end_exclusive": 2157726208,
+              "file_size": 0,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            },
+            {
+              "image_identity": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+              "segment_index": 4,
+              "begin": 2694597120,
+              "end_exclusive": 2694597120,
+              "file_size": 0,
+              "role": "unproved_source_cached_uncached_alias",
+              "alias_policy_source": {
+                "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+                "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+              }
+            }
+          ],
+          "constructions": [],
+          "issues": [],
+          "affected_functions": [],
+          "scope": "Negative ambiguous address-role prerequisite only; no positive scalar/pointer/ownership inference"
+        },
+        "source_address_service_prerequisites": [],
+        "device_results": [],
+        "device_role": {
+          "source": {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\dmac.cpp",
+            "sha256": "b178908d4e428007db4bc4b6ef5ed89120f97f794eda56de2bf9aa649fc581a5"
+          },
+          "values": [
+            268468224,
+            268472320,
+            268476416,
+            268480512,
+            268481536,
+            268484608,
+            268485632,
+            268486656,
+            268488704,
+            268489728
+          ],
+          "scope": "Actual current DMAC kBase device role; numeric equality alone grants no ownership/native service contract"
+        },
+        "presence_observables": [],
+        "field_ref": {
+          "present": true,
+          "error_support_allowed": true,
+          "issues": [],
+          "lifetime_scope": "Nonowning typed scalar borrow; caller ownership/lifetime and nonescape require independent function/production proof"
+        },
+        "native_admission": false,
+        "scope": "Negative semantic structure/source role gate only; ownership, recovered ABI, whole-function comparison and actual production execution remain independent",
+        "inputs": [
+          {
+            "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-4eb5b947f27fee1506baad303b9dea7069c77ccd31d42bf545e5eb9675a06044\\native_typed_retail_v2.cpp",
+            "sha256": "e67739d87969633da49d30d4fa9703f04f42415bb1a9e1844a4de1936c85de7d"
+          },
+          {
+            "path": "D:\\Codex\\work\\mkar-pivot-20261201\\build\\native-typed-v2-4eb5b947f27fee1506baad303b9dea7069c77ccd31d42bf545e5eb9675a06044\\native_typed_retail_v2.hpp",
+            "sha256": "0e98744bffbc049e30c7f45345ab7174f0962945843eb1c6acf4400b3c1aecfc"
+          },
+          {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10",
+            "sha256": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f"
+          },
+          {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\recomp\\native_typed_v2_main.cpp",
+            "sha256": "5bcb422f98a13a3f1dd736cea70ebfa435ed30c6f55a461f5d886671447ad725"
+          },
+          {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\dmac.cpp",
+            "sha256": "b178908d4e428007db4bc4b6ef5ed89120f97f794eda56de2bf9aa649fc581a5"
+          },
+          {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\memory.cpp",
+            "sha256": "683ba35bf4c257fb7290fefc3214465df3e80173e203cc4f2e51e12381bcb5d0"
+          },
+          {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\native_conversion\\source_memory_audit.py",
+            "sha256": "7af2a11c053407bdbe67a463ee6626301b4559dc1ab83861cc95b9485fe13c5a"
+          },
+          {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\native_conversion\\audit_native_readonly.py",
+            "sha256": "eed8e2e000ca2bfbb5732fbb7571e8f438a7da31bd349366f80bc9b20e96374f"
+          },
+          {
+            "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\native_conversion\\evidence.py",
+            "sha256": "ff729c200a7cf7822301b6155284b74a4238c9530c22228c72cc1f4f527d7078"
+          }
+        ]
+      }
+    },
+    {
+      "name": "native-scalar-storage",
+      "status": "PASS",
+      "independent_fields": 71,
+      "shared_existing_owners": 1,
+      "runtime_slot_apis": 0
+    }
+  ]
+}

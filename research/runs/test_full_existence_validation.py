@@ -727,7 +727,8 @@ def test_planted_failures():
         readme_p.write_text(orig_readme_p3, encoding="utf-8", newline="\n")
 
     cls_p = REPO / "research" / "ledger" / "function_classification_inventory.json"
-    orig_cls = cls_p.read_text(encoding="utf-8")
+    orig_cls_bytes = cls_p.read_bytes()
+    orig_cls = orig_cls_bytes.decode("utf-8")
     try:
         bad_cls = json.loads(orig_cls)
         bad_cls["catalog_3way_partition"]["platform-boundary"] += 5
@@ -740,7 +741,7 @@ def test_planted_failures():
         else:
             raise AssertionError("Mismatched classification sum FAILED to raise AssertionError!")
     finally:
-        cls_p.write_text(orig_cls, encoding="utf-8", newline="\n")
+        cls_p.write_bytes(orig_cls_bytes)
 
     # A function start inside a unit is not covered when its entry-map slot is
     # zero. Plant a plausible range-based claim with a matching edited count.
@@ -1053,9 +1054,14 @@ std::uint64_t initialize_movier(OverlaySelection& owner) noexcept {
                 raise AssertionError("Unauthenticated Stage-B v2 proof was accepted")
             forged_v2_fn = copy.deepcopy(inventory)
             fake_fn = {"module": "SLUS_214.10", "address": "00100008", "native_name": "fn_00100008"}
+            original_fn = grp["functions"][0]
             forged_v2_fn["memory_abi_transform"]["additional_measurements"][idx]["functions"][0] = fake_fn
-            pos = len(tx["functions"]) - len(grp["functions"])
-            forged_v2_fn["memory_abi_transform"]["functions"][pos] = fake_fn
+            # Locate the same identity in the union. Additional groups can
+            # follow this group; a tail-length calculation corrupts another
+            # group and tests overlap instead of this receipt admission gate.
+            positions = [position for position, item in enumerate(tx["functions"]) if item == original_fn]
+            assert len(positions) == 1, "Measured transform union lacks a unique group identity"
+            forged_v2_fn["memory_abi_transform"]["functions"][positions[0]] = fake_fn
             try:
                 verify_transformed_functions(REPO, forged_v2_fn, ledger_rows)
             except AssertionError as error:

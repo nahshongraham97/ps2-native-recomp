@@ -1,0 +1,1304 @@
+{
+  "schema": "mkar.native-frame-leaf-admission-gate/v1",
+  "function": "SLUS_214.10:001a7510",
+  "status": "ALL_EXISTING_FUNCTION_GATES_PASS_REVIEW_READY",
+  "source_body_sha256": "624ddc6f40f31d001aa72a3b386aa2ce2754f08918b32646261f254348ac5906",
+  "source_contract": {
+    "methods": {
+      "mark_record": "\n auto* root=node->root;\n if(!(root->flags&3u)){\n  root->dirty_next=dirty_first_;root->dirty_previous=nullptr;root->queued=true;\n  if(dirty_first_)dirty_first_->dirty_previous=root;else dirty_last_=root;\n  dirty_first_=root;\n }\n root->flags=static_cast<std::uint8_t>(root->flags|3u);\n node->flags=static_cast<std::uint8_t>(node->flags|0x0cu);\n",
+      "mark_dirty_with_identity": "\n const auto lease=admit(f);if(!lease)return {};const auto node=record(frame,f);if(!node)return {};\n mark_record(node.get());return frame;\n",
+      "mark_dirty": "\n return mark_dirty_with_identity(frame,f).has_value();\n",
+      "admit": "\n f={};\n if(std::this_thread::get_id()!=thread_){fail(f,RetailRendererFrameError::wrong_thread,\"0403 owner thread\");return {};}\n if(!active_.load(std::memory_order_acquire)){fail(f,RetailRendererFrameError::retired,\"0403 native resource retired\");return {};}\n auto lease=session_.lock();RetailGameSessionFailure sf;\n if(!lease||!lease->validate_current_thread(sf)){fail(f,RetailRendererFrameError::owner,\"0403 actual Session lifetime\");return {};}\n if(busy_){fail(f,RetailRendererFrameError::reentrant,\"0403 native resource mutation active\");return {};}\n return lease;\n",
+      "record": "\n if(frame.empty()){fail(f,RetailRendererFrameError::invalid_handle,\"0403 empty base-frame handle\");return {};}\n if(frame.owner_.lock().get()!=this){fail(f,RetailRendererFrameError::foreign_owner,\"0403 foreign native frame resource\");return {};}\n auto result=frame.record_.lock();\n if(!result||!result->alive){fail(f,RetailRendererFrameError::retired_frame,\"0403 base frame retired\");return {};}\n return result;\n"
+    },
+    "read_roles": [
+      "selected.root",
+      "root.flags:u8",
+      "dirty_first if clean root",
+      "selected.flags:u8 after root.flags"
+    ],
+    "ordered_write_roles": [
+      "root.next:u32",
+      "root.previous:u32",
+      "old_head.previous or sentinel.tail:u32",
+      "sentinel.next:u32",
+      "root.flags:u8 |=3",
+      "selected.flags:u8 |=12"
+    ],
+    "return": "selected typed Frame handle; preserves selected!=root and selected==root aliases",
+    "unmodeled_disjoint_fields_untouched": [
+      "objects_first",
+      "objects_last",
+      "parent",
+      "first_child",
+      "next_sibling",
+      "modelling",
+      "world",
+      "synchronize_dirty",
+      "synchronize_frame_object"
+    ],
+    "unrelated_asset_import_required": false,
+    "native_representation_effects": [
+      "queued records ring membership; source sentinel maps to null endpoint plus dirty_first/dirty_last"
+    ],
+    "scope": "Reviewed exact leaf grammar and prerequisite checks; unknown syntax refuses; no claim to parse arbitrary C++"
+  },
+  "comparison": {
+    "actual_captures": [
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s1\\cap_001a7510_0000.bin",
+          "sha256": "d0e45e14c93415af8f88f979ac429f86a127305866d242ad984eb71d4f3a010d"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s1\\cap_001a7510_0001.bin",
+          "sha256": "6e27ce2ae3cf0253950579800d0db7e0384573f167110b3e106c8b42a610d9c6"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s1\\cap_001a7510_0002.bin",
+          "sha256": "73303635ae9e3f4dcb7561c28a30c4f5600b4ecf0aae8362fdd043ad4aa90f25"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s2\\cap_001a7510_0000.bin",
+          "sha256": "4a2dcf197a2a5371e538defb28caed86846db629cf222b13240d4c813c720fb4"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s2\\cap_001a7510_0001.bin",
+          "sha256": "61f6150dc11015a5a12de817071d737236a6fc38c282a360b4566a822248f306"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s2\\cap_001a7510_0002.bin",
+          "sha256": "6e2f62702d0f421efaea7674d9cb859dcb7dfb3868f7fff20e095181a5d9b96e"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s3\\cap_001a7510_0000.bin",
+          "sha256": "bbb0e975bd0544a199cc43c1e71628e46a6b5801447e1048b7b8aa1c710eb94c"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s3\\cap_001a7510_0001.bin",
+          "sha256": "b79d145f04b9ddd18dedc0bc989b1725516f328a752c70ddc55d4e1859291a11"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s3\\cap_001a7510_0002.bin",
+          "sha256": "6808bf932d6b7af525b257e93f001735bac49623e0d54a36a7db500a1991a62d"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s4\\cap_001a7510_0000.bin",
+          "sha256": "5505ffb0d1bfc7abdfbae048b43952c77ac65ac6b44471ba9e6eea2cf4b3c33f"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s4\\cap_001a7510_0001.bin",
+          "sha256": "8f65d6a62d3f7c1ec26ea8fc2390a5e46b22658fa1f7c3a1117a2444b419af9a"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s4\\cap_001a7510_0002.bin",
+          "sha256": "8ac9707cd1b395ae72c2e060e5d7b3b83aab29f5c8762222583cefbf8893cdee"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s5\\cap_001a7510_0000.bin",
+          "sha256": "c4c28c7a1fa5c305f3830d674d649d142d72bf8a8f259c7601dd6f68c0976212"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s5\\cap_001a7510_0001.bin",
+          "sha256": "3055ee5e7978843e59fc223a002a94e6939d5922b6bae63fc849cb7986c9e785"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s5\\cap_001a7510_0002.bin",
+          "sha256": "f72b83f759436aa5ccb03531fa498857d34dccdc99f957c6d3d813abf418e637"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0000.bin",
+          "sha256": "07d45b25d0969868285996d1721c971c856de51c34dfb251e73d5743d27c70d0"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0001.bin",
+          "sha256": "94ae3148d45e2d13473b898fee38b3a27f05ed8531630b0bdf84a7ba4239871d"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0002.bin",
+          "sha256": "1e743e2d3e520f3974db65310bfb847629fe2d09c766ecd9451eec4210baf7ac"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0003.bin",
+          "sha256": "556d8d7197828ec75fdea25a5ea2d112f30ec4bfb5c8f93f93a38019e91a769d"
+        },
+        "caller_pc": "0021d3d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0004.bin",
+          "sha256": "a5231c10146113772540bad05ddef2f177604e238eefbee57152f9a8146694fd"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0005.bin",
+          "sha256": "ac1932e91b65dff58cf20aedf4498bf6a23ec8e7b2e18865c96b94856ccd0f7e"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0006.bin",
+          "sha256": "224d11b4d77e7ac4b8944a2d9eca662f64aa89c77edffba1ab819622e526902c"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0007.bin",
+          "sha256": "08399cd1fc7a091c17f4504e57f853c7b32911e10664a10143eeaf25321d01e0"
+        },
+        "caller_pc": "0021d3d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0000.bin",
+          "sha256": "6a4521c07e6eeb15c1de1a3f26a8c5c6f3fdcae3dd4d404cfc3428137955314c"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0001.bin",
+          "sha256": "4dd213c104e4b8e0b1b7cd63f541a4a33d7c1c892b0d33949ffa87595c5dfb46"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0002.bin",
+          "sha256": "2819150458b1990ff34cf38d082d1b0408fad863eb82c58630f8237f40df219a"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0003.bin",
+          "sha256": "aeb6c53a49ed156e79fbb8a7533aa62387270b6a7f69bb41f48c0375bc686715"
+        },
+        "caller_pc": "0021d3d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0004.bin",
+          "sha256": "c8f9cbec8fe9446c3ad34f23f712219c332dd7d5b88000a13a0bbbf6a32cc0fb"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0000.bin",
+          "sha256": "7caf83066c52789eeafa4028110fde82f1c264b90e359ebd157600c93c4079bb"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0001.bin",
+          "sha256": "f63fcb9adb7f612e7f25d0beb739f5a36e26b7cb62e0e670c937956fcad36f13"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0002.bin",
+          "sha256": "afd36998869a34288b641d35c75ac7f2de9bb4d29a2a4b569cc267545bed0907"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0003.bin",
+          "sha256": "6ae3cbb5636ac0ab230aeed0a4603f0dec0776dae5249a2eb9d4d099326f3283"
+        },
+        "caller_pc": "0021d3d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0004.bin",
+          "sha256": "5291f033dc9a748ad15b2511a818f6a0a99d734b26d1d497c66f51b970b7df7a"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0000.bin",
+          "sha256": "c14c82f95e031e67547b1800aa5c0f4f197eace3e0ba77119b071fff5d57a2d4"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0001.bin",
+          "sha256": "9d8781e1ea0e9d5de5cba57bfa911b1028cafe2ffea2514dbc4a579a9834de40"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0002.bin",
+          "sha256": "a8e0ff14cdf743a1dbcfacbd51104ffe498154f570be43e52b29e6e6fdee8ba9"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0003.bin",
+          "sha256": "1b9d33ba6c6e87d1876b3df895f3328eb06dde3fbf15d6e1c991db5b6d53b040"
+        },
+        "caller_pc": "0021d3d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0004.bin",
+          "sha256": "0bdd079cd41d909a9066e35dd6a221a2544477ee30f2deae5292c74b5a6a08c2"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0000.bin",
+          "sha256": "0684aaa2b531a295beb2a93fa4a2cc5d69375094eb1785332e6d309510d8bf72"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0001.bin",
+          "sha256": "8f122f2d9fcbb7ca1f2f39e338602878a9d351ec94ef237384f2be672bbc97e7"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0002.bin",
+          "sha256": "4651384cd894a05a0b808ae120bce86cb255992673223991faf2e6da04ea3bee"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0003.bin",
+          "sha256": "327de4e690395b244396b19639aa6c745fdf83d9cbd71cd26c5debc5c9fd6a3a"
+        },
+        "caller_pc": "0021d3d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0004.bin",
+          "sha256": "1db6d6e93d3eb4f9d844dddc7403c7d97d258c164228ce2473f7bbf950e47678"
+        },
+        "caller_pc": "0013920c",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0000.bin",
+          "sha256": "68ca089bc44f586711060e05e1126b8535eaade5a767879864d503873d49feff"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0001.bin",
+          "sha256": "8860062df68d6795928d02cd26b64ae2018a0013e513545d7e9d499aa732068d"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0002.bin",
+          "sha256": "7daf3dac7a331288e1d06a521df4a4b34908189009b87f86b3ae50f355c9aedb"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0003.bin",
+          "sha256": "fbcbee567c53c5467680789efac0ed6849738c05334c9f2116cd900a56fb0cd8"
+        },
+        "caller_pc": "0021d3d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0004.bin",
+          "sha256": "1394ea245b374a8cba9e8676b90a0ea8552b18f47fb87dec78e4fbbacf4e3519"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0000.bin",
+          "sha256": "77aff6abdea92d20af368394cfd78d074568e20a22a3a639897fe2d1484f4d76"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0001.bin",
+          "sha256": "38fa76ea102c585dad521deae265c6c873bbb819f1e740b11abf5cd69c1262e5"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0002.bin",
+          "sha256": "9187659ddd8380d872cdd519184152432079d5a3622b507a5b5792ffa9a5f686"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0003.bin",
+          "sha256": "980cd873186c23102f34688e92d5c2af9be272173391245dcb18298dff3c84c9"
+        },
+        "caller_pc": "0021d3d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0004.bin",
+          "sha256": "894b0dfde739736e3f0c4b20c03472c1660deae358b4e605a07262534e76dd06"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_q1\\cap_001a7510_0000.bin",
+          "sha256": "8c9ec82edfa01292959202e71def5073b0ffe46c7ff005ad4dac7d25d5617592"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_q1\\cap_001a7510_0001.bin",
+          "sha256": "934caaeb0447dfdcb4177c0aa5bc9a3722d74c7078b09f743c968762fd2f5126"
+        },
+        "caller_pc": "001a62d4",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_q1\\cap_001a7510_0002.bin",
+          "sha256": "ac02382c57c27983590abf5fc7ef7ee4c75e4e9acb57ff22feab53156f0eaefc"
+        },
+        "caller_pc": "001a6294",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      },
+      {
+        "capture": {
+          "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\fresh_capture\\run02\\case\\captures\\cap_001a7510_0000.bin",
+          "sha256": "2c14c87b6a57f1a47dd6b32baa122d74de6582506ddd761bd9574367edf41eae"
+        },
+        "caller_pc": "0021d2cc",
+        "normal_return_all_SP_lanes": true,
+        "ordered_original_widths_and_all_RAM_SPR": true,
+        "native_exact_footprint_and_identity": true
+      }
+    ],
+    "constructed_partitions": [
+      "distinct0_flags00_neighbors0",
+      "distinct0_flags00_neighbors1",
+      "distinct0_flags00_neighbors2",
+      "distinct0_flags03_neighbors0",
+      "distinct0_flags03_neighbors1",
+      "distinct0_flags03_neighbors2",
+      "distinct0_flags0f_neighbors0",
+      "distinct0_flags0f_neighbors1",
+      "distinct0_flags0f_neighbors2",
+      "distinct0_flagsa0_neighbors0",
+      "distinct0_flagsa0_neighbors1",
+      "distinct0_flagsa0_neighbors2",
+      "distinct0_flagsa3_neighbors0",
+      "distinct0_flagsa3_neighbors1",
+      "distinct0_flagsa3_neighbors2",
+      "distinct0_flagsff_neighbors0",
+      "distinct0_flagsff_neighbors1",
+      "distinct0_flagsff_neighbors2",
+      "distinct1_flags00_neighbors0",
+      "distinct1_flags00_neighbors1",
+      "distinct1_flags00_neighbors2",
+      "distinct1_flags03_neighbors0",
+      "distinct1_flags03_neighbors1",
+      "distinct1_flags03_neighbors2",
+      "distinct1_flags0f_neighbors0",
+      "distinct1_flags0f_neighbors1",
+      "distinct1_flags0f_neighbors2",
+      "distinct1_flagsa0_neighbors0",
+      "distinct1_flagsa0_neighbors1",
+      "distinct1_flagsa0_neighbors2",
+      "distinct1_flagsa3_neighbors0",
+      "distinct1_flagsa3_neighbors1",
+      "distinct1_flagsa3_neighbors2",
+      "distinct1_flagsff_neighbors0",
+      "distinct1_flagsff_neighbors1",
+      "distinct1_flagsff_neighbors2"
+    ],
+    "native_trace_is_diagnostic": true,
+    "capture_file_integrity_is_producer_origin": false
+  },
+  "normal_production": {
+    "command": {
+      "argv": [
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_frame_leaf.exe",
+        "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\content"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.092,
+      "affinity_mask": 32,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\normal_public_archive.out",
+        "sha256": "b1846e808ad931907284c3a701bb53a40966796800e4ea5485cca11905a9a9ef"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\normal_public_archive.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "nm_command": {
+      "argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-nm.exe",
+        "-C",
+        "--defined-only",
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build\\CMakeFiles\\mka_native_retail_startup.dir\\runtime\\src\\native\\retail_renderer_frames.cpp.obj"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.033,
+      "affinity_mask": 32,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\normal_frame_symbols.out",
+        "sha256": "a2edcaeed420e47cb5ac22de9dcaf96b3b2c411df7b5688c475474f777a5fa09"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\normal_frame_symbols.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "fresh_compile_command": {
+      "argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-ID:/Codex/work/mkar-pivot-20261201/build/native-retail-startup-a7041584fde09bf753e3417736f39876f30bd9de6aa1d61c6651f2382c9092e0",
+        "-ID:/Codex/work/mkar-pivot-20261201/build/native-typed-retail-0ecedd02076d69600b5d7a21210ea6ebfa9eebab69559492e88942ce9b37cb77",
+        "-ID:/Codex/work/mkar-pivot-20261201/build/native-typed-v2-4eb5b947f27fee1506baad303b9dea7069c77ccd31d42bf545e5eb9675a06044",
+        "-isystem",
+        "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+        "-isystem",
+        "C:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/third_party/sdl2/include/SDL2",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-c",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_frames.cpp",
+        "-o",
+        "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_frame.obj"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 1.877,
+      "affinity_mask": 32,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_frame.out",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_frame.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Session_admission_callee_fresh_compile_command": {
+      "argv": [
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-IC:/Users/nahsh/mk port/Armageddon-backup/armageddon-reimplementation/external/forks/ps2-native-recomp/runtime/include",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-c",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp",
+        "-o",
+        "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_session.obj"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.963,
+      "affinity_mask": 32,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_session.out",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_session.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Session_admission_callee_reviewed_body_and_object_archive_identity": true,
+    "actual_object_code_and_relocation_targets_match_fresh_canonical_compile": true,
+    "full_Frame_and_Session_COFF_bytes_match_fresh_compile_except_timestamp": true,
+    "actual_archive_Frame_member_bytes_equal_verified_object": true,
+    "normal_archive_public_API_groups": 7,
+    "no_friend_seed_or_trace": true,
+    "source_build_receipt": {
+      "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\BUILD13.json",
+      "sha256": "5240e622643a72e720aca01c74ea276fd75a891c0f2ea431a4311cd51d18edc7"
+    },
+    "binding_scope": "Actual source-bound CMake compile/archive/client edges plus exact object/archive/executable snapshots and current archive-client execution; diagnostic trace is independently compiled"
+  },
+  "recomputed_existing_ownership": {
+    "catalogue_kind": "callable",
+    "ownership_status": "verified-renderware",
+    "ownership_evidence_kinds": "E1|E5",
+    "ownership_evidence_ref": "renderware/E1:renderer_sdk_roles.py@001a7510;sha256=624ddc6f40f31d001aa72a3b386aa2ce2754f08918b32646261f254348ac5906;calls=001a644c,001a64f0,001aa108 | renderware/E5:SLUS:JAL:001a64a0>001a7510@001a64f0"
+  },
+  "gates": {
+    "original_identity_ownership": true,
+    "exact_source_and_native_leaf_footprint": true,
+    "typed_production_selected_identity_ABI": true,
+    "source_order_width_alias_and_return_comparison": true,
+    "normal_archive_production_execution": true,
+    "owner_error_lifetime_partitions": true,
+    "original_capture_producer_origin": true
+  },
+  "trusted_trace_reexecution": {
+    "command": {
+      "argv": [
+        "C:\\Python315\\python.exe",
+        "-B",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\native_conversion\\frame_leaf_admission.py",
+        "--fork",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp",
+        "--build-reference",
+        "D:\\Codex\\work\\mkar-pivot-20261201\\build",
+        "--capture-evidence",
+        "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\run03\\capture_evidence.json",
+        "--compiler",
+        "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "--out",
+        "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay",
+        "--additional-capture",
+        "D:\\Codex\\work\\mkar-auto-conversion-20261202\\fresh_capture\\run02\\case\\captures\\cap_001a7510_0000.bin"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 57.674,
+      "affinity_mask": 32,
+      "stdout": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\replay_actual_owner_trace.out",
+        "sha256": "e4ea4389cc692b3eb8a5a2cc707db44a7b317a36e63e168f78b0e4f11af3a2db"
+      },
+      "stderr": {
+        "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\replay_actual_owner_trace.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "receipt": {
+      "path": "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\FRAME_ADMISSION_RECEIPT.json",
+      "sha256": "2bacc10bf6e8e8da21bad0c610bee936c5bb766f0931cfacf4c27ab0d66f2e6a"
+    },
+    "supplied_PASS_flags_consumed": false
+  },
+  "remaining_blockers": [],
+  "all_gate_selected_batch": [
+    "SLUS_214.10:001a7510"
+  ],
+  "existing_ledger_generator": {
+    "status": "DEFERRED_TO_CALLER_LEDGER_GENERATOR",
+    "native_credit_delta": null
+  },
+  "inputs": {
+    "C:\\Python315\\python.exe": "d4e19e9a33268fb0ce575a24ab2d4b85972524f1933df008a6befc14dce19fbd",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-out\\ps2run.exe": "edb832f791588ae8c8dfd844e04eeae9f1afa2dba7ca6495b993100a5b356ce0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s1\\cap_001a7510_0000.bin": "d0e45e14c93415af8f88f979ac429f86a127305866d242ad984eb71d4f3a010d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s1\\cap_001a7510_0001.bin": "6e27ce2ae3cf0253950579800d0db7e0384573f167110b3e106c8b42a610d9c6",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s1\\cap_001a7510_0002.bin": "73303635ae9e3f4dcb7561c28a30c4f5600b4ecf0aae8362fdd043ad4aa90f25",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s2\\cap_001a7510_0000.bin": "4a2dcf197a2a5371e538defb28caed86846db629cf222b13240d4c813c720fb4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s2\\cap_001a7510_0001.bin": "61f6150dc11015a5a12de817071d737236a6fc38c282a360b4566a822248f306",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s2\\cap_001a7510_0002.bin": "6e2f62702d0f421efaea7674d9cb859dcb7dfb3868f7fff20e095181a5d9b96e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s3\\cap_001a7510_0000.bin": "bbb0e975bd0544a199cc43c1e71628e46a6b5801447e1048b7b8aa1c710eb94c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s3\\cap_001a7510_0001.bin": "b79d145f04b9ddd18dedc0bc989b1725516f328a752c70ddc55d4e1859291a11",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s3\\cap_001a7510_0002.bin": "6808bf932d6b7af525b257e93f001735bac49623e0d54a36a7db500a1991a62d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s4\\cap_001a7510_0000.bin": "5505ffb0d1bfc7abdfbae048b43952c77ac65ac6b44471ba9e6eea2cf4b3c33f",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s4\\cap_001a7510_0001.bin": "8f65d6a62d3f7c1ec26ea8fc2390a5e46b22658fa1f7c3a1117a2444b419af9a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s4\\cap_001a7510_0002.bin": "8ac9707cd1b395ae72c2e060e5d7b3b83aab29f5c8762222583cefbf8893cdee",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s5\\cap_001a7510_0000.bin": "c4c28c7a1fa5c305f3830d674d649d142d72bf8a8f259c7601dd6f68c0976212",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s5\\cap_001a7510_0001.bin": "3055ee5e7978843e59fc223a002a94e6939d5922b6bae63fc849cb7986c9e785",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam\\s5\\cap_001a7510_0002.bin": "f72b83f759436aa5ccb03531fa498857d34dccdc99f957c6d3d813abf418e637",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0000.bin": "6a4521c07e6eeb15c1de1a3f26a8c5c6f3fdcae3dd4d404cfc3428137955314c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0001.bin": "4dd213c104e4b8e0b1b7cd63f541a4a33d7c1c892b0d33949ffa87595c5dfb46",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0002.bin": "2819150458b1990ff34cf38d082d1b0408fad863eb82c58630f8237f40df219a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0003.bin": "aeb6c53a49ed156e79fbb8a7533aa62387270b6a7f69bb41f48c0375bc686715",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s05\\cap_001a7510_0004.bin": "c8f9cbec8fe9446c3ad34f23f712219c332dd7d5b88000a13a0bbbf6a32cc0fb",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0000.bin": "7caf83066c52789eeafa4028110fde82f1c264b90e359ebd157600c93c4079bb",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0001.bin": "f63fcb9adb7f612e7f25d0beb739f5a36e26b7cb62e0e670c937956fcad36f13",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0002.bin": "afd36998869a34288b641d35c75ac7f2de9bb4d29a2a4b569cc267545bed0907",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0003.bin": "6ae3cbb5636ac0ab230aeed0a4603f0dec0776dae5249a2eb9d4d099326f3283",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s15\\cap_001a7510_0004.bin": "5291f033dc9a748ad15b2511a818f6a0a99d734b26d1d497c66f51b970b7df7a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0000.bin": "c14c82f95e031e67547b1800aa5c0f4f197eace3e0ba77119b071fff5d57a2d4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0001.bin": "9d8781e1ea0e9d5de5cba57bfa911b1028cafe2ffea2514dbc4a579a9834de40",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0002.bin": "a8e0ff14cdf743a1dbcfacbd51104ffe498154f570be43e52b29e6e6fdee8ba9",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0003.bin": "1b9d33ba6c6e87d1876b3df895f3328eb06dde3fbf15d6e1c991db5b6d53b040",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s25\\cap_001a7510_0004.bin": "0bdd079cd41d909a9066e35dd6a221a2544477ee30f2deae5292c74b5a6a08c2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0000.bin": "0684aaa2b531a295beb2a93fa4a2cc5d69375094eb1785332e6d309510d8bf72",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0001.bin": "8f122f2d9fcbb7ca1f2f39e338602878a9d351ec94ef237384f2be672bbc97e7",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0002.bin": "4651384cd894a05a0b808ae120bce86cb255992673223991faf2e6da04ea3bee",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0003.bin": "327de4e690395b244396b19639aa6c745fdf83d9cbd71cd26c5debc5c9fd6a3a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s35\\cap_001a7510_0004.bin": "1db6d6e93d3eb4f9d844dddc7403c7d97d258c164228ce2473f7bbf950e47678",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0000.bin": "68ca089bc44f586711060e05e1126b8535eaade5a767879864d503873d49feff",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0001.bin": "8860062df68d6795928d02cd26b64ae2018a0013e513545d7e9d499aa732068d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0002.bin": "7daf3dac7a331288e1d06a521df4a4b34908189009b87f86b3ae50f355c9aedb",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0003.bin": "fbcbee567c53c5467680789efac0ed6849738c05334c9f2116cd900a56fb0cd8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s45\\cap_001a7510_0004.bin": "1394ea245b374a8cba9e8676b90a0ea8552b18f47fb87dec78e4fbbacf4e3519",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0000.bin": "77aff6abdea92d20af368394cfd78d074568e20a22a3a639897fe2d1484f4d76",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0001.bin": "38fa76ea102c585dad521deae265c6c873bbb819f1e740b11abf5cd69c1262e5",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0002.bin": "9187659ddd8380d872cdd519184152432079d5a3622b507a5b5792ffa9a5f686",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0003.bin": "980cd873186c23102f34688e92d5c2af9be272173391245dcb18298dff3c84c9",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_multi\\s55\\cap_001a7510_0004.bin": "894b0dfde739736e3f0c4b20c03472c1660deae358b4e605a07262534e76dd06",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0000.bin": "07d45b25d0969868285996d1721c971c856de51c34dfb251e73d5743d27c70d0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0001.bin": "94ae3148d45e2d13473b898fee38b3a27f05ed8531630b0bdf84a7ba4239871d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0002.bin": "1e743e2d3e520f3974db65310bfb847629fe2d09c766ecd9451eec4210baf7ac",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0003.bin": "556d8d7197828ec75fdea25a5ea2d112f30ec4bfb5c8f93f93a38019e91a769d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0004.bin": "a5231c10146113772540bad05ddef2f177604e238eefbee57152f9a8146694fd",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0005.bin": "ac1932e91b65dff58cf20aedf4498bf6a23ec8e7b2e18865c96b94856ccd0f7e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0006.bin": "224d11b4d77e7ac4b8944a2d9eca662f64aa89c77edffba1ab819622e526902c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_cam_s60\\cap_001a7510_0007.bin": "08399cd1fc7a091c17f4504e57f853c7b32911e10664a10143eeaf25321d01e0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_q1\\cap_001a7510_0000.bin": "8c9ec82edfa01292959202e71def5073b0ffe46c7ff005ad4dac7d25d5617592",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_q1\\cap_001a7510_0001.bin": "934caaeb0447dfdcb4177c0aa5bc9a3722d74c7078b09f743c968762fd2f5126",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-run\\captures_q1\\cap_001a7510_0002.bin": "ac02382c57c27983590abf5fc7ef7ee4c75e4e9acb57ff22feab53156f0eaefc",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-src\\CMakeLists.txt": "dc1bd134dcfb80b95aac157c97df10c94792deba41a424c44e8cc33956df11e4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-src\\host\\mka_unit_wrappers.cpp": "98b129d8fcfc496685c6f666e654fd0356e24297cf7737f5b41509f3ef2f9dcf",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-src\\phase7_wrap_options.rsp": "af4f8a363905f4a71794d7ae797af0205cea152dfc3fd73c4f698f83d85e8c97",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-src\\runtime\\include\\ps2\\phase7_capture.hpp": "22e02916e3b2220b75836ca9b311976e073b34310e08ab937eeea272b9d6adfe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-src\\runtime\\src\\memory.cpp": "494c102e95d72117ac70279af61d8f21e0ac1de86fc14630c2d88adce1397ff3",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\b\\phase7-capture-src\\runtime\\src\\phase7_capture.cpp": "ba7bacdb7e24bad9e3667fbc1e6321568f0fbace2f2e167545fbb3838893cbe3",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\oracle-telemetry\\phase7-full-72-sidecars-01\\PLAN.json": "90b5f73f55a992a20631625db5f506f07929124c37af261438947043fd52cd62",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\build\\oracle-telemetry\\phase7-full-72-sidecars-01\\RESULT.json": "ef61948f14caf8b8619e41c2e3a04a27f70dc87889758ac1c591a8d689bb0149",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\cmake\\native_game.cmake": "8c41584c956a1a49d866cb064d03b0692ec76b01b64c85ab3f91cc8c6d4c5323",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\research\\runs\\phase7_capture_hashes.json": "b2fe00631ad85f3e51e0234e02a1a5b3db259c5a7384ccd0ecf5913e8beacf46",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\adpcm_codec.hpp": "d4f6c24b421955d130239f79322f3216de49959c7009e77e3ead6ebe4827bda8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\allocation_class.hpp": "47c7d43057443c8835cbd5e4e2b72cf99ed436661ce04b23b8d58398dae074ef",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\allocation_profile.hpp": "756a7f4d997b97ab8aed04d27bc35397e6cc235416dbd6f033026aabfc02d5f0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\art_section_data.hpp": "69d9fc7214af178ac10c82247ae933bb1dfdcc8e8366d26d92bf76de69b223f2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\audio_bank_protocol.hpp": "55d522bac9d935da71c74ed2de11939b7ed0da2d6d02b53ee192e5c63747acb2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\audio_bank_service.hpp": "6e17ef597426f8d3756488457f2da3cfd408b96a984bf6f71528b3cb481b532c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\audio_banks.hpp": "1917e0a66a7354ac52bef0fd8fa10152794ae535fa7ce62aa126b282218ec4cd",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\audio_controls.hpp": "44dbbd8f795b3930a9f1f894024a3b35a9a3da72051031bf2d9394b57ec2a101",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\audio_device.hpp": "266ee37219b4b9fd70f2c1834c7a3162e2e33cd08d3c35c27a12d73ed8f09ee6",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\audio_resource_domain.hpp": "3afae605aebfd10ddd53e80c9a277fd9e4d94198078869221b8b6f3304c5597d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\bank_asset.hpp": "7ec4316ec7af9fde691d28bf181f889b882ba6d6fb089be052d8d6a591cc7006",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\bank_preparation.hpp": "4e91c2797bafaa9e77b0996e80bdbd5f16c10a84fbb3e54a3f4d039510836099",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\class_tier_allocation.hpp": "9c20d0964868d5a87b1b4ccda5142a37feecf3d5eb2164e64817d516d3072bf2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\content_vfs.hpp": "55fc53b18448870aa50ee286b2a72dacbdfc82eb1aac15b6e6bc7df8d1e78c1f",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\content_volume.hpp": "912b5a71dd7d00b6bce4ba7c48d73d09e72573f170ed1f5c25ff6e6a62aa3589",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\controller_input.hpp": "792d000098d46058034eb8cbaaf253624acc047a9fd4d64c8b5cfb29ebbc58b2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\font_atlas.hpp": "22f376e06085286973210b61f58a70cb1b04447ecd5201350e22d59f7f4fe7f1",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\font_geometry.hpp": "6dfc1adc31cf96206b25d5eaf8b7adc3760c3af30b68d21e19ca73d763baa8b6",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\font_layout.hpp": "afabdf3b225423cb4bf4b6d964ee23f59f006128222e09fd9de5936148e26264",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\font_metrics.hpp": "56637f95f47ddc46041ced408ef463e94ebe5de1b42800b6c9100262f67058d0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\frontend_scheduler.hpp": "cb1bc7b795883a1766e7e91663d19d1720216afaf03c53e49f325983f35bca7e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\game_action_input.hpp": "beec7ea867932f48f1886743e73c2ef7d4c4e8848cac71a54e43bc5548f7509d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\game_input_tasks.hpp": "73992a94a36e3b1d8cb61f466936df1cb5fbe798cf2b07800088d008245811e6",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\game_transition_state.hpp": "63eb698e89b398c093d19185b2ea2d2d49a9ca0b222d3d9e2f3bb8b053da0d1a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\geometry_attributes.hpp": "ca551f49ded3d350bf78777fb5bd44ba4b6e496d36e741b8556e01f0091ea159",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\geometry_companion_quantizer.hpp": "badbbd0c3cc456e47017ba9dffe76bf407e529be9f7180417e15ef530989e115",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\gpu_diagnostics.hpp": "1883d78128a500da3bca227379662a0eadf83316ff4a0741723a31bc2a59ff84",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\haptics.hpp": "9936b9faa635e18facb72dd2c14ffa0f9a42f8844660d1f214a29371445a9f79",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\host_voice.hpp": "61ce4064dda45b9e41e52477e87da463577ca8a9679ac2c1faf17e0932ca0ab4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\hud_health_geometry.hpp": "a8ef05f4d94509cd0f917b47da4feb4ea73f704b38141069b26b64faffd2f001",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\indexed_sprite_data.hpp": "db72cfee6a8954c0e0a4d9c74b56c62913e7bff7ea531f60971f2678014f287c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\logon_frontend_task.hpp": "94aef3b61aeffff4da5d77f55815bde7647f09d859cad083a0c70309d4e2cc52",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\logon_surround.hpp": "c8019016dfbdb226495a1b4b0365d00a3998b4d0bfd2dc4d3100e255ebb7f0b8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\material_maintenance.hpp": "ebbbd15b8c60ffebfb457c1c3a1a5c02cff79f91f7b37cc979d96e1598093d50",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\material_translation.hpp": "aa02ed26a30c9f341ccca9c6bd08e4a4c6d6ef11386386c34545f2991de4cf1c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\matfx_binding.hpp": "b8b73acd3c2699cd6520fe2252246366481faee68e17e9f9dd308cc28704a218",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_admission_feed.hpp": "ad92ca5395aa21e0216ebfbdee3ea45307c652049f40fbe242577864e7750fcb",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_adx_blocks.hpp": "c2253de177c89dc6d8e3d1e04eb6dea5b8b0866ed17b0d22cb0b59c7a39ce4aa",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_adx_header.hpp": "39de0a855680389c432848ce5241af795d3ce134f687adb9d535c12c2de7750b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_adx_profile.hpp": "ec2a694f545223bd13ec08b053e336d2ebf2eaa97370446a965747651408bf46",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_adx_stream.hpp": "f59ab7bffb14b767cfd6d1a97ca8641783f06fdb1927c44d96350df286ca6ff1",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_assets.hpp": "84eaf9d3889279d605793e8cf2c29c2467c213b1e984fe7a38cb937ef0090250",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_audio_clock_anchor.hpp": "290064c96f6d090b1457e3632c416c7337c8d23dad8d8a8a5b7359b0dc06ea7d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_audio_progress.hpp": "346cf40d05c19b449d5652cd6e3a8d99ed35279771d8a9e850a39b3f8303c7c8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_audio_submission.hpp": "09d74f3f9f8d174029ef36feb51c0aa2cc9ff40dd9d3843ffd9814bd2a4e256e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_backend_driver.hpp": "369a22a775d4c1b6259911600c138846e6f3373f7afc3b799b714eeca6546dea",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_catalog.hpp": "067df1c104e41eb4b4b4e25f5f50e49698eac364aef321192fae7da2caf6ca17",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_clock_filter.hpp": "6de03cb7abc82ddda17c6fca8e4c950d496cb0e7c4a53995b9d17cd668c5e73b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_clock_history.hpp": "63f69b79a1e77ae588cc4d9fa1c3ee09985ec2a8be8f6c2b3ba36cc670f4511e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_clock_math.hpp": "b96c2d495f0e7eb6b01a999f6362f7288313204f4d3487404a933ffbb404b515",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_color.hpp": "69aef2ea2397e094d30f5f3ecf42d06a436708c9d2aaf77919a825804b50eba0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_container.hpp": "aa081fbaf337a8472af14e75239af04491262ebe80621668d473284e1e486085",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_control.hpp": "63787afc517bc5cd2af7100f3991050feeafef100ee880881f43457a1dca4e98",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_decode.hpp": "23134ce6a877b3a7cf2f8315e651ea47ca0e7ce7384782db73bdcc0fac609aab",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_decoder_mode.hpp": "2ad8ae36b10fdd76f329791ac2da776e25ae9f83c6c8060e2cd5a434a86727f2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_descriptor_rewrite.hpp": "ed6b1b8b6dc3280c74ae81e0f7e345c6106749a33cc9697951cfcb8596fed145",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_eligibility_numeric.hpp": "2a8ea41bdfc86b35cde310d26d51140ed138f879f23c7b644d307f6271bba1c9",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_frame_eligibility.hpp": "1a3f00c45e6b0ce6b75865ea43bb67529a53be2d7226e289cc8831e6b33ca868",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_frame_work.hpp": "4178cbf95baa4f6bea226388f233b1b6955cb3c355367f327ac9a711cd5e20fb",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_gain.hpp": "532d979a75baa7835219b97e549249f6a6d740b3d6dd388d26a1f54b15c189ff",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_gl_device.hpp": "26ccc3f898b891200c047a697a8082807133781c09320b41971924f0ff697bf8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_gpu.hpp": "970a32bf13e51c6b407faf935069a3737bc9866aaf2416228108d80d029ec3ca",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_gpu_completion.hpp": "1f5fec4cbefdbbbb535e6cf39efd12ec15847327f05ecf9364c5e6651839d1a1",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_header_boundary.hpp": "07601d17baa8619aa5c9b0c7375b2c5669ade1428a1dc40e06b377202b05fdc2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_header_unit.hpp": "50559b9e542121f633b996c205803e2d0c179becf5937602a20e86ec0035685b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_host_clock.hpp": "819c4fde1ffa97424d5c2194c21275e6a77d5ffce3ad1e0e78308fc3fa03e4a2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_input_acceptance.hpp": "845d0a771b9e0c071c882f7d2710a8682cfaf0b1794c2c266504807f2042b4e8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_kernel_policies.hpp": "957c0d1c2e679e11a49d5a3b743522785b128b25fc0f6ba30ec5b4d8febfae55",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_metadata.hpp": "0f6340d1f9c2375409aa5230b81b39df02b684b4d6ae0182fe415e3164576dee",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_native_context.hpp": "98d230109cd3962db1847e5493414ddbe331ececfc1e0e7f91baa05fd626b01c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_output_position.hpp": "727c8cbed9d106b1d12582ba057089dc9fd9ff582f039266dfc0fdf34d7916b3",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_pcm_binding.hpp": "cf04ce3f452e43577a36d6c324d23860105400c22cf5edd63077d36710eba99d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_pcm_downmix.hpp": "2e3421372f1718b8afeec3bbb76d544187a2701c62f03993dfa4507ef955a836",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_pcm_mix.hpp": "ed8853490298e7c396560cd9b9f786ce9c37e5905fca0315b44fe5a924e07a61",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_pes_index.hpp": "f24c3598573ce84a4b929fd0284b3cc882a474bd01ffd33438c6a0bc6a207b10",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_playback.hpp": "fce84f05272418432623da3c769853f786244abc70b7413cb3ca79115dfc18e3",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_playback_session.hpp": "33a7930b157ada861b405419c2b090a36bf2d044926b486f70eb08fbe1ddd71b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_prefix_events.hpp": "15e02d09d66ef4d28a2895e066c842cffc9a9bb900dd1f4cf68c2b7a085af888",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_service.hpp": "3d375db9efc305c8a50c0e3dc0237eae7199df5211ecc8a05ed67c9e6c4a3021",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_service_acquisition.hpp": "10cd5a7e62518f87153a4ae435283df024177805c8f395728f4004c861104797",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_service_clock.hpp": "ca2603034246f0c511857f66b9b4259bccd2710214880e41b40ceb9c928d8154",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_service_host_clock.hpp": "f298d02683d37ffe434535cab8295cecc1e6c7eea31f4bd936f334697a520d71",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_source.hpp": "f470245b295011ce3caffa77fc5551057f6b5554a333c27b1e80787b5067f11b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_source_observations.hpp": "86c8e09afe1532d3dab385eb1d61ebf84ce0ea9e1d3b917e5640785a2d7280d2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_source_syntax_index.hpp": "99824cad7a494558978b7d8e9785b2b8043d8ec30d6dfc6d898cea5e890dd685",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_subtitles.hpp": "26b5537415ddb601fc26b11a37c651852dd70e0784eaca3b8a4b68f1759d9e5f",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_timecode.hpp": "1a20efa40d7c39fb26aaf64dc963de67b888c6bcebdb93086a248e40ae88d99f",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_timestamp_association.hpp": "9815b8b2a5f00ddd4676ff3990bae9a17c4369011863e62e0187601c7683245e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\movie_userdata_retention.hpp": "d31208d2b90778dd7059f3144ce575f17ade5b246cd2c62d0ea27a85ec33133e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\mpeg2_timing.hpp": "53d214a675e041e149b57de3ef62123e7ef0789a3c22e7990a3099d1d7c4cbc5",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\native_file.hpp": "fabc4f2ecf23a3dd2f670d81b0cc72221fa116d30156ddf326f075600641d285",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\native_file_read_job.hpp": "6b943088959bf32e7e5a676c96ddfade81827f19ac4cfff476a3e8b727104419",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\native_gl_texture.hpp": "663a46a90494ba78b5926a0f7a7741c432b95b78619035213ed8efbae7a064ea",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\native_heap.hpp": "d4eb879e7d50f0be7f8f8bf9445f59aa5cc0e6665f4755ec8592309274c131cd",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\native_save_store.hpp": "1a9d24c47f6f83cff5ea5127ecd1951a3e43a9cae7d9eabcef617e0c2171b0b1",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\native_user_paths.hpp": "f77bd9542e5b3aaa73418f5ea87188b2f82e0661f80c4ad5bce0834d1637f7a8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\normal_sample.hpp": "24f877ad26452a5b94bfb89f64e0ee28a93f7056eac297d7e69ebfbec136f4e1",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\pending_play.hpp": "0c5e5b6f87b7869e10cdfa31ec77f71e06d81587c1a8e302bacb0c08451a6b52",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\phase6_track_a.hpp": "05aa7962b3814b737c4f2fb41edb082465d24a3ffe587d2d0ba85b2d278ef4dd",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\phase7_camera_native.hpp": "b2145fd26e51d4b5fce74ebf94fdd43aecc161dfdd9e55344cf043e1be60837d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\phase7_camera_operations.hpp": "e0350d234161c9adcbeb2124685b9f5da5f1b6b4f737931201e44770ae53f2ba",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\phase7_fighter_native.hpp": "8ca9a375d27e23a843ee7c46b8e2ec2d0b518c95370d533586299bd182f119ce",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\phase7_input_native.hpp": "2fffa759f9eabe28dde48477bce0613d01eced8996842bcc2a2452bcc1eab9f8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\phase7_stub_native.hpp": "823b374bb026a0a23641e29e84841b193fb084a2300470ce4d4ad994a275546e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\playback_owner.hpp": "4dfec673ab536537f4d4fbea9d564320a7f6759b25e959de67c02cb9e4ab7394",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\program_copy.hpp": "a06886d1d0da3d61d816f3f5fe76eefefb9776c53046e2d4dfcd68dbacb2390f",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\program_executor.hpp": "acdd9e675d0c7d3a89b186e731f5862cfd4253b3970f88f3ad719ed478af5486",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\program_host_clock.hpp": "9d4ea191982613cbf455d2d31b0e3b9503d14d94426ab2bbfad20a0bcc53e6d8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_action_history.hpp": "ce324dd94bd23c9f97b981bf2e1b745043f4e34543006594540c718fc74c54c8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_active_overlay.hpp": "f7e40f12b547d1a863b75d94dba08bd4f98d0978aabba913a5f077764468f470",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_animation_types.hpp": "a5d1c50e8b49f4c31a65103cbe65458688321d2eb5a2de3f4918364df47cf0ab",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_arcade_ladder.hpp": "b8c166f663e72db3a2125388f4e67aeb5426567f8c54e5815de9390bb514e984",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_archive.hpp": "8a822150a6530b6acedceaffafedb23137bcb3354a91b95f99ef2c3c7ce91c1e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_lighting.hpp": "e2bce192d00fc31c99eb7ff789d8a88111d35307b6b7cba46091d1b22da38981",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_rocks_emitter.hpp": "00a9b229072d67db81051358d124a097a1faeeb25f9b7b7c54bacebdff82a5c7",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_rocks_motion.hpp": "8535ad0db1f1a056f6dfbebbbf3b916bbf5456719d1202a9e142ca49b3ee3ec1",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_rocks_random.hpp": "88c860bfd05c2fccf1d7f83685e7c5b2d5683d10ffc3c05d784592cf979a795e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_rocks_render.hpp": "34cbb7d39a4b3891927ab54a067fde9d1d5d49ab32efdaca7e266a82e917db29",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_rocks_smoke.hpp": "9882ba938b85f54de554070a57987e29942c8bfeb2269ddfc0f802f54b3bbe81",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_rocks_transform.hpp": "16388ec5b14728f6f105af6c22ce470a5933a9724841df95496f8efd933bc12a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_smoke_definition.hpp": "d3a2e663be2c963f3c779d80cc92dd4e6fdc34d76e7b84633ed29cf5f8e15d23",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_smoke_program.hpp": "626b248dad67cb04bda5eb4050690f1267724a1a8d53107176dd3000bd45bac9",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_armory_smoke_rotation.hpp": "29d6cdf4c7b341798500bf76b0664528a473670bfbf0052c8e7d573b9b2b8d0c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_audio_statistics.hpp": "fe425bfcc80fd51d6fb6f627e56327eb39684a15715c4c5c5a21b834f121157c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_auxiliary_texture.hpp": "a0481f579bffebd4e0c176fcf7968dee1e36e32c922c65b3273dd122e54180a4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_auxiliary_words.hpp": "3c11ca0dbfb1cf06a7b8cafa5a0d2d7dc886351f30aa5b9b6651fc0bd4f91266",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_camera_world.hpp": "72f64430f1fcc59cb55e4d517b8c715ccd7df538a3d7c419d126797596a79db7",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_crt.hpp": "34a0013e7598cf0886d8117c2fdd2c20f0e68944a65a37219863342b0ee90f2b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_current_sound_required.hpp": "076edba7298ec7e7300a18074e3dfac641abf1a24e801ca23987748fd10b1e57",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_directional_light_frame.hpp": "1dad017a61e7a5937c6d4bb8c133312a1687d01f972e6ecdbba8196210ef099d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_dispatch_owners.hpp": "776cdc473b5b84f3ef303c39fd582734f2e13e19977837dc7e9ef89ed3a6699f",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_display_service.hpp": "ef93e152f6d61d81627e331cf4f3c26a5fceb22bd50827092b9a7ccf38818b56",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_file_paths.hpp": "be84084e1ff2d3fd9cf0bf04bfa8b4bbd8a1e76c7627c9cd201fe0cc28fcbde2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_frame_work_storage.hpp": "050825a83bc98b4d9c7bb055ae2203d368bb61c5a847d5c130be682c75956c4d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_fx_random.hpp": "4ad1bafeb66135b5d416ff4f86b4fdedfdb4bcaffccf95ef87629e708e3c2726",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_controls.hpp": "34198932f6d5aa0d866a5ce943d0f8462ea993a6a27230a7f02f1ceb38cd79e9",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_info_resources.hpp": "ea61539bdc2597748ce9a9941e81afeeac83f969c79ad7859d27ba2843595f92",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_options.hpp": "e0b79fb6db81e78347edc43e8891ac2a9c2ef26afcf521f322eee03d5b7f17ef",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_pool.hpp": "14044174b989e4c61d96abaf9cecf10a5cbe79a26e5a085ad9e536c7a47b415c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_record_reset.hpp": "3ee1121141e624fbf2271d8f01054b1d52239b66928a8a6b20b17778daf5e467",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_record_values.hpp": "fa2ded219099471fd2c3a97013cca8d350bae0e8a06430d5dab9c91cf79ab108",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_records.hpp": "d7a4c504766da3ec9d0962a23edc372cab744f45315d9499fc46fd0e6da2c342",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_records_required.hpp": "f7244a600b9c37f85a1f0bc2dd8e0fefdfeddea43ad575e543637af44277af44",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_records_values.hpp": "3ecebeded6ab7528da1eaf459cf2be4f22d48d6b1fc448a593d8b2a63bdf06cd",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_resource_registry.hpp": "db157f7ea8ee51866fa15755528dbe675db64f56baf425e3e631b8cfc910a41e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_session.hpp": "316f79aa31ed3f009489d492333d7e82ba1a0e74fd011778612c9c62e8a4bdac",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_game_task_lists.hpp": "716d0bcd458ecb1092e2441470cbd083e52527f4be361c38aa36aad03bd9f28b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_gpu_textures.hpp": "909129e86548a6327c285aabde350830714d80803b374218a8bc7bb143ace81c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_hanim.hpp": "adf6845789cac3e3d8278b8f5701e0908104c704aed33f3cf892aaa0660da1a0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_haptics_bridge.hpp": "0fec6fed0929e8757368a04b82f411bb31957f7a57b816aa43c9bc34f9b18e7d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_initial_game_tasks.hpp": "a9088c4474514edd621372d8ce01b87beedb44147770961140dc53925c0dea97",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_initial_objects.hpp": "9daa6782d47160b9e964c5b92ce7b512d6e99990f063a40966e9d081c5d88d5d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_initial_reset_required.hpp": "71b594ab9aba97fcc54e8ba1063cd47b27d99159f51ac3d466580267d16792fa",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_initial_task.hpp": "d3b8278321b8a8e5ceee7a653a4c19f92219da4b451aeb6866c9ac3c68d14739",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_initial_task_required.hpp": "d36fcea42f31943f4c08879073d5806333fc6209efd6d6a3a36f2f3b3b84c5e8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_initial_task_state.hpp": "24b72e03cfc9e4cc1cb9c5b5f6f148333ce37b883177394da62081b6e112412d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_input_admission.hpp": "5a0ff0e656ffc728cce59cb2b50c85bc1253c5b28d5598eaf2256a9dbc4e3fe3",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_input_assignments.hpp": "b5165e26bf0a8d660c590f4dda230ddb168ab8f72f20174da3fae485a7973764",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_input_poll.hpp": "2ffbe556a4d230dc37087c315bf9bae82168305933420d0d27126324ba00012c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_input_roles.hpp": "8e75804f14532eeeec72cdc17782692fe3a586dd6057c51ed35b4410cead00e0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_input_selection.hpp": "ebbafd2bcbbf52396efcdb4c0eb45fc9f4968f40b25f2423221ed3f12f688806",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_input_task_argument.hpp": "792e9e4ac1e975a136faf6724106cba155a57f97cfb6ee3e2669501c1bbc6cfc",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_keyboard.hpp": "cec5ccc5650fd7c7a0b0c0001591b565e134394e6c98cc872a2861128d847317",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_keyboard_sdl.hpp": "65a8a0d7724eff487a68169580315d2d362680d2a7b7faf37c994741bbc51030",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_live_scene_reference.hpp": "26d7616661eb7b2c5d255edc6b7829fb7b4346924b662fcf7fca60e8ae13edf0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_loaded_system_art.hpp": "cdd052158b133d301770264402320c1e27efa4a4b353e9a5e26692fc51778399",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main.hpp": "2a14c4f37b7865a29cff416af0122ef3f2adbc19ea762a9caaee7e5be6d41a0a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main_lifetime.hpp": "7f43adcc0782849c55beb60a22cd000d1e4305d517437e8faa14eed43fc41026",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main_settings.hpp": "5b0e84a677f6a46427b8f8ee501562fdeb240c0e68e6a063bcc747d766c2195e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_main_timing.hpp": "e2cdb7e66cf3be9312f9c24d1940236d394d98d4a17a8282f3794375557f56b7",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_memory_owners.hpp": "46f5024d7221bf881e6bb83174fb9af13adaceccbcd7d94788d20ab8f133583b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_middleware_frame.hpp": "9ab067b0b82dccfcebce76a36aa1848e422c797e3163eeebdb4a17232e4fee7a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_middleware_work.hpp": "984babce8d7a3621aee6e74bd8f16d0b0bccf69b90f5464e6293f00929ff12c4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_mka_interpolation.hpp": "8ff3eab0b1d9dded832602e7bd29c8bbf0ff1fa8cdbe711c01bd262434b56dc4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_mode_scene.hpp": "d61ddf005e49aa79676dd9e6c7bcf4673665e1e8f83fe0a4a96ea55348d0a620",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_mode_state.hpp": "8326e686873b2efe65a98254bb3ea7e2ed578868bbf0902e9978e94921e811f6",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_movie_controller.hpp": "686fb557eb1701078cf57de6cdb3be224660756f4b040b5de4d1aaf501c8fd80",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_native_indexed8.hpp": "4683614e7ae57059e4a2535fd62537db283d7b292acc63079786c0db7533f454",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_observer_list.hpp": "0f4b244b015647a1f350e1bf71795a4ad6eff9411379685db336551d16b4a8b8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_package.hpp": "f80923f8162e2ad5263a6752e3fe12d26b24c4124e32208f1e6c09c73c3c53c4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_pad_control.hpp": "26fba6bde776527f50896d98a8085ef389fe2ccf04e70b2cbad9a089c906af1a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_participants.hpp": "13dc93a6915cc35aa6c0e948ff90e067a963b8e5191a341df34d86a4f6c5ab32",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_permanent_string_data.hpp": "c47569d65819053b55276724800411d6049e2d4e8bcb2deea8eea42849d7b05b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_permanent_strings.hpp": "3e11d37ed7e6f0478d5b685b214e2b2ecb2f3dfea5692571a04df868583e4358",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_platform.hpp": "ba76205b020aaba3701ca960969c5a2a1ce3228d36f593c0685b4d0235652485",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_aggregate.hpp": "f7453104bd4a9efdab804068357ff48fcfc7dc00792efbdca989a719c21d727c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_aggregate_main.hpp": "b049417917211f0c05354ad750cd89c8f0135c5644aac409d1a7a502232754fa",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_entry_decision.hpp": "c388395e9ff50fac3a97653ab83cd6b972ad23e47e1908b91bb080f805fc7098",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_image.hpp": "690f6ce744593b390ff28985d2344fa6611d0748f52e3ae19fe7e8b0362682e0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_main_state.hpp": "f8963f43756ea30adaa5712b7d1eb06eb1d2f64e579a76e729a4561a9727ea6e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_menu.hpp": "4493fd17a0c116cd574d26f7e853ffe6f758e1f7b3e75703f06c203cdfa16511",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_owners.hpp": "ed5e25e1747f5f331a0fb5ac229b16b53136530032a2ec0ffa1f196eb1783a19",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_preferences.hpp": "b9898669425dbcddb2f5c1f5746e8168bd924ec31defd063c85c7f027598dc88",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_resource_ids.hpp": "44c0228dcc07bc698ccc85e63daad0b89d68c2a060b8a8d263c18c84ba756cbd",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_runtime.hpp": "f345d6f53c24a164ca68676091275c112a8c5658d6ee6b21c6871d0acf09b50a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_scene_object.hpp": "c07bcb0fedd48a60dd31d11067a0e087df1c9ece237fa4e24dfd306bf0548b04",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_task_retirement.hpp": "f3af1fee73a898047a404482f7137db97e1758444681deae925e4953b2df1a2b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_transition.hpp": "990bf4717a252f2e3a1388d9b02ff3a04ebe1b1648361a686ee92993aaefe5b0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_profile_transition_child.hpp": "b8cf023cc04158f7974ca05fa2e5b4ec4b70af4ed97b7e1f0469e92053466808",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_random.hpp": "1c654a7d2703a69e9fa9073c44c9d5a8849b2680b415029553158b95cf79c014",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_record_owners.hpp": "affb707e1228b45f74c575e3436611e58045fdd33ddc6d58c3ad90c070dec105",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_remaining_constructors.hpp": "a563c373cef4b8d0c186f1ef44fd5d1eda656ce5b5a7ce164577e5bc9521c678",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_render_definitions.hpp": "2dba4b06336ecaf01653d2bf5de2987cce038378e4fed0f3c585a81830174fc1",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_allocator.hpp": "a3e7347dd70331e229119c980756ef828285a55b3c0ca5ecc293339c373ec5b4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_cameras.hpp": "281e1d73bdab8ca3ec139cb5f79a17217fa6547fd3b596fa52260eb161757903",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_color_types.hpp": "f230ef0d4fcc3189ce664581b557cb4c77719eb1ec61df4bb276c5b4181eaf0c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_core.hpp": "33378eeef2e1251aa57201d559ba7c04e3f52a600be4624172f11036873625e7",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_frames.hpp": "15a9892ce8ed016b9f4a54ff27ebf40aabfddf51076516e7803bd012791bf5b2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_geometry.hpp": "46fb8512c470ba91eea827c4beccb2d1075482b015f34069a82e7e48231638e1",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_images.hpp": "8d4904027a11a451f9c50965e5bf706f24ce20dc6e6f8ddd405915e7ae3fdea1",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_materials.hpp": "06aa90e667cb8e7529df806fbabff6fa1231b432f22526939613d9abf6c98f11",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_math.hpp": "c88e4e9041d522cb258b3260ceda4365b52ad07be2b30ff660e68b8f5c1cb55e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_matrix.hpp": "d2496b5a4002f304d87273e52e018e2f9337e2617a5cc3ffc8b77d2637def529",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_notifications.hpp": "df75e681c3dcda265ddbbe5457e77e53c7b20fdcd10c54de7234e0a041cabf4d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_rasters.hpp": "87fd5a1c99e191ba1b04a2b5085412ee387c87476ab2290755265271e03245b0",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_streams.hpp": "94e562215cc57242b8c69dbb67b74015283d5652504b73fd7e8450864ec0f235",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_texture_dictionaries.hpp": "9e79098c41e0c7076ba5dc78ac27408a4c1cb5db572db23136c76749ab164582",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_textures.hpp": "7e7cbb3a6f51ffa7f8ee89c48e7068887483f7b3b83105dd13b5dc651bc802ae",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_transforms.hpp": "c3643f3187e503739533009efa598330da7cb81e9730353e2db95a6c46b76685",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_renderer_world.hpp": "a2ce3db4ecb50d42886e06cacd75e9956dd7f43bad57ce30945f0d17c977a229",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_saved_profile_child.hpp": "123e5cf04b0829ca3e0dc4a8a8d0df57393975c4398dc9e91715fde87dd4e18c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_saved_profile_defaults.hpp": "73a3629035f7472002bf98c9409c37eb3e10e15b551df0924e6fdf59d5a9ee66",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_saved_profile_records.hpp": "7794e7c60916504cd7480a3f15e7b039995e7fcb6677a63289a7f2390a8c551d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scalar_values.hpp": "9d575781e0208bfd2842e3adf107c3c70ac4535e0091b7c0374db22264b25477",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_archive.hpp": "e250a16ca24a7310f9a5daa8c3186cf8ea902a4d036e7733198a89c1664d9173",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_bootstrap_required.hpp": "a6125238e835b06ff9a3e10e3f40b42e6e4d30dde41af0e3e43c0daa8b55d124",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_events.hpp": "ee6c43f7e623499b4104b6f3695cff46be77e12884c49357497df0c1c07e9b3a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_light_owners.hpp": "75311391500b4a1e01da170c28f2591b59ff8d42f254242f7f2b1ae588a9e48c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_lighting.hpp": "a552914fc89423c17e2b533279861ca0a2c4678f4c42020943c7b0daa0151c0a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_object.hpp": "08fe9066b56aa4329c522795f5230b4a792e43edd97faf01ed64b152b7a6c9e2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_owners.hpp": "1e1f147ecaebd3ba26d15961b2c73e3d95c29e97318f9fbf0b7e9ea857cda350",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_queue.hpp": "12239fdbb45e1e634a6a0b0587591b34f797ca026e853731fcbb9876216a48d6",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_resources.hpp": "cf1bca095a1b109805b686c63d601d4e7d48bcccea7e8efb86e886e0386af26c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_scene_visibility.hpp": "cef4c00e2828f24dc806f2366870c60ce1690b1729608d8f2725e1a7564175b5",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_section_workspace.hpp": "cd50659ad123fa56786ecd1e98784e3a6a4f66a6491bf451ca1a105d9dc47898",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_service_constructors.hpp": "d2dd6bb6fe8b87434ac2a475f621aaaf5c99754c4b8af65a0fb45640f5501511",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_skin_handles.hpp": "00162f0374b5fe00edf6cfa337ffbce4900df62f269e278199d239968f910349",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_skin_plugins.hpp": "710c294346cb463feb96d7cd84b97705a9299bdd1fa018819502f6f5de92828f",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_skin_resources.hpp": "b104e332a99541772a2d7ffec5e8b13b813fdc3faf346daf941355c9a4941744",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_sound_bank_catalog.hpp": "05eb1b13dceccf4f15151737aec4f1da895a490d37469065316538e2af6535fe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_sound_bank_jobs.hpp": "bc3720246c0368b26b3d93a34be2c37a7623ea3d5ebb34bcc6f2f1855f9fcbd8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_sound_catalog_data.hpp": "ee24a4baafe85c451b04876f6684853963300f5d57ba1dbbbd0d98ab3f427f89",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_sound_metadata.hpp": "8eb95da7b706c82ea914bd2fd10e1783e49bbce3758129bdb567606ab8507ac2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_sound_runtime.hpp": "2f12565eb29a26427e8ee7d12a7153e42c2eb01e707618b8918a0c8540d188d4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_sound_status.hpp": "849974a578137ffd21c3e9c315892c79f56eeff205361036af8b69e9baf26bdf",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_specular_lookup.hpp": "8ceff5b239460856c53452a94e2af78f5aad8753af5a1fb5e6e98d4cfb6a2eca",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_specular_resources.hpp": "018579330bde7f7fe35abe4e96200b203c2ff687093927d292254bc869518e79",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_specular_state.hpp": "b1c7e537e4a51dd1e6dc9ad9deb86613015507dd2c1da030cb1e6524542a1bb2",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_animation.hpp": "3ad7fe6b82f9542f679b0921c65a6089379315f74747c727c4325e50357cc68c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_bundle.hpp": "7ce9f93f955f32a4e6a687c649fa271bc51ed9e8bb36c38a1b33fd10062c60bc",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_geometry.hpp": "8dfdabea19658ffbc21c483345f4410d818d7a41fab0e9dcc9fbc44dbc883a50",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_object_store.hpp": "87234aae3c3f0a86d8b2d13bacaf24acfaea82757232c780c4abdccfaece0203",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_objects.hpp": "732ce1b448e67217d408c69a9a532b604854c2661763830c5bfbab1e519a80ac",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_skin_binding.hpp": "abbc09e7fcbc805aed73b994a12ec1043b17d4766c606a7a83f1487fcf544d7e",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_ssf_texture.hpp": "c880ee3a58d789840e5dac72b803420c8f3782fcc3a7736f9de03a3f252cab02",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_system_art_cpu.hpp": "3274362efd88eb79d533950019bbdf4f3a1f636d0b608fa72a2796b522cac715",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_domain.hpp": "b83eef67d58434210a2f9d63c4891cae465e70c658990962273aa5b5b59f09e4",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_execution.hpp": "5253c0a7bc56ea382e0a3e804c829dee1248b7354f9acf14462246e49c0a0264",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_registry.hpp": "92474671e03b3008d26b4e01834b835d58b7976ab5f89cea7ac293b0d107eabe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_task_script_context.hpp": "bc1ced157c29cbf41efbc29c20f8170b4264355cf5cee7e36b395a587b18d8c5",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_text_storage.hpp": "d786406b8e4438309ab195608ead91fc6ed1a6e74de65d68951e65cf008caf07",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_viewport.hpp": "4318f6435fe90429db929c35b0f6afc704e45148527715feaf6ab8977e184264",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_world_object_services.hpp": "db946ff3525ddb2b3074bc6b469a224775ad2e83117f93e834988e74c846034d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\retail_world_plugins.hpp": "1becc2b013814dea1b02f879d49de589f9563263acc93ad03eb132f802d00676",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\runtime_preparation.hpp": "87ff943b064595d2405dae2485293fae9a05c8cdf5628b8a246b811c0f49b539",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\sample_payload.hpp": "6097b6fbb70251982d2a9008761828d5f031a73a58b7b2c26a1e04050d01f920",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\sound_archive.hpp": "9338842389743e1f553e771d71edafaf1d4eacfc509b9025abeb7866f09efc90",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\sound_bank.hpp": "d9471efda527097e0a816379e17d37ada39957dd783575ef48008b6abf6c5a0c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\sound_output.hpp": "e94f8f0c23b323bb7f5b662e7e0796f45a8c282af9e1830a702b202ef9d2d59a",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\stage_a_abi_shim.hpp": "fe62ae921283385024be892f632d6a5075a012f8e48a1fcbff21f84b15c31a8c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\stage_a_guest_memory.hpp": "b328cb986f4c01ae6e3d112883e082a808e45c170d5a14efdba492e0dcb584a8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\stream_source.hpp": "a453f5c646acbbc6d79e6df1b95eb929209ae22184eb0bea32a84881a8d3aada",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\video_frame.hpp": "014ea11ef73fe7abaeff4432fd5a60d13c121ca777f140c265c3494c2e2df8e9",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\video_gpu_adapter.hpp": "52bf5858230052ed83291cb548437665042715870cc36f8b1f9f55ffde8f9206",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\video_producer.hpp": "525b9464fbb8263de943fee4f8f8c7b4656d7827ba25fafb9bbc890b195edecd",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\mka\\wave_allocation.hpp": "f1485c3ca7752823fef9722abebdb5fbbc70227b0f48d180c861534b3a1888db",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\cpu.hpp": "98c526abab1051a79e15315c21ccf8b8aa30b1c4b371cd757ae583f8199e4492",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\disc.hpp": "3fd282847fef67da70ea95b6389cb214ab96e08d39cc1a03e3c7d4cd72b3656b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\ee_live_abi.hpp": "45ada2ca71b0ff196da964d7daaa7f3c5a54def5a9116cb3fa71f8de489f55e8",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\fpu.hpp": "d2b8868d15b92c960e23521ea009a247662af828d17893fc1e2fa8e3137b616b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\generated.hpp": "48e79a9fe4513ccb655f6d96a28541f9dac08b399c44b1016b6f723575f63467",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\hitch.hpp": "7195750de4c67afff8f4bbffa810e5e511883941cfbac5b84f64afa7e79b9e15",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\memory.hpp": "ba03fd3b4b83d3ad692ba52b335e204447172b5a58634206aecfa4777431472b",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\mmi.hpp": "5313a3a592c2439a723f05aa2615abf4f2ffda7b4a15be612678667a6e7a6c99",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\native_gl.hpp": "1fcbd92e6b3c1acdf678201423919360953077df7151cb18cecb04c307e03477",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\native_hook.hpp": "b98687bd9fb1992afb87d87326b05f77c38de015143f90cf2ca462179dc652bd",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\native_vertex_hook.hpp": "bd242b37ab7bb32b68c9791af6e1d64e50debac77c378a20636ead1637896878",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\observer_hook.hpp": "f47decca48551ce77212da6af9bf7fa9431920816578f8ff6b71c9ee0d6ec39f",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\os.hpp": "111c5e39b3866eab4d05dd3654be6d30cd0dc496916e1804291fec60c07fd9b7",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\port_config.hpp": "569588c6b28437451e13276db92a9eab3bf0a91a8068f7ebc9a852f81a7c8376",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\state.hpp": "dedc99c192d967e0f0949b45434d6ac643060ba6b5c384019dadccd9586a65ed",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\state_request.hpp": "fb7c41d1c7e96bd247e679c7a27241d7ebb9294396f8134c9a7490a6fef0241c",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\system.hpp": "a23dbb5f7a7ecdf1fe10d2b0751881c8ccc06c09ba8bc27c6bd2293ee2999f73",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\video.hpp": "a4083b96862bb405d36dc9814bd7708fa2e6115ba75c2c47385a5d766f77c819",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\vu.hpp": "42421899930eb432af8c48720793af6ffb407629878e2ab2bf38906768fede30",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\vu_live.hpp": "2b1a3e4e4d47df0d3a6dbd461e277d7c031cbc4d53cc529d80213f20270dc731",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\include\\ps2\\vu_ops.hpp": "f605801aa7745a57e663137587bf4f3633b19e76eac0536ea5bc425a33841ed6",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_game_session.cpp": "32ea81cf43e922c2ec2342922c280ccd667fccc71c9f6faf96f9e7bf04ad7034",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\runtime\\src\\native\\retail_renderer_frames.cpp": "8969f2f9762f6ca6badf0c48b9d7874bad13240110a95d1f28822cb9d8a5bb1d",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_frame_leaf.cpp": "7bd8998cd7e15af527b5acc7b5df6db4697a2a171becf016d4654953dba5fec5",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tests\\test_retail_renderer_frames.cpp": "c3d386f960130af3c778149677d5ec1cb2286c9fe8362f0875f7d523cdfe7bd5",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\third_party\\sdl2\\bin\\SDL2.dll": "53e8fa7e9ed43c30bd650c39396f0d9d2067d2fff0b926c9433b75202592e4aa",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\external\\forks\\ps2-native-recomp\\tools\\research\\native_conversion\\authenticated_reference.py": "f146ff04e1a3fb415fac2ddfb065374362a452b8560c47c0d0ca4f1579ed2efb",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\research\\inputs\\SLUS_214.10": "a2d205b4be9d7bb08fa32de56d2b30652fbdf29d7f104adde181f8ad222cff7f",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\generate_ledgers.py": "259130f82090d915200ce1f84868d9b61f7f6c96cd70f60a1b52514f3d6809cb",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\native_conversion\\admission_gate.py": "d7758b68966c4998aeaaef7e0ce04b332d7c62b3f89d670d930d775960c28e48",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\native_conversion\\frame_leaf_admission.py": "d760de1a3b13d9cdfaf7ec136eb4fb18d0b4b91fc736f6a5bdf87475db83b150",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\native_conversion\\frame_leaf_gate.py": "4d2c9945e3b15dc90e01c104a3eff76e7126d04f42b3d3c05eef61fb02dd2369",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\armageddon-reimplementation\\tools\\research\\native_conversion\\mechanical_evidence.py": "ca5ba136c562d84af8797f8d0fd39eeceb4a72503ddbe7eed7c281511028f1f3",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "C:\\Users\\nahsh\\mk port\\Armageddon-backup\\dependencies\\compiler\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-nm.exe": "782b029b55d009059826b9b762926b640daade08bad4c1085bd815c927736b10",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\frame_canonical04\\FRAME_ADMISSION_RECEIPT.json": "2bb40391b9776506167e11a9009608a73c4f7e66560fe7dda62e4bf6450eb8b4",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_frame.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_frame.obj": "bc0380cca7ced1f96a94f66014f4c392bee5da2df9fb2d58b8b414961fab614d",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_frame.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_session.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_session.obj.bound_session": "d91b16a3ccea307dc36dc7af2ed9c16dd4c9dbe08540bce64f35f7d63a187b96",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\fresh_production_session.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\libmka_native_retail_game_session.a.bound_session": "229916f9847fea01022acd144bc571569eef3bb4b653143d44a271a8ac0d2bd7",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\libmka_native_retail_startup.a.normal": "99ba7237c1f5eea3af03f0cdba1a37965c8d5e949881a72925df25faaf6e6f34",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\normal.build.ninja": "0e60c3f86d3ec901930efbdd0867c2dad11bb261422dca0800d08a4242020b5e",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\normal_frame_symbols.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\normal_frame_symbols.out": "a2edcaeed420e47cb5ac22de9dcaf96b3b2c411df7b5688c475474f777a5fa09",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\normal_public_archive.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\normal_public_archive.out": "b1846e808ad931907284c3a701bb53a40966796800e4ea5485cca11905a9a9ef",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\replay_actual_owner_trace.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\replay_actual_owner_trace.out": "e4ea4389cc692b3eb8a5a2cc707db44a7b317a36e63e168f78b0e4f11af3a2db",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\retail_game_session.cpp.obj.bound_session": "2e28c96f393d9b05ab25da84a8d33cf38dd87240dfeddbb638798edfcb674043",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\retail_renderer_frames.cpp.obj.normal": "9a2807643144ec4966cfec92fe0f3677edce5ae2d5dcd3b24c9c1dd97505d76f",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\test_native_retail_renderer_frame_leaf.exe.normal": "ba08bf7927b941037b63b0b6669483f69f181208f30cf3ed6f218da9bc86ea99",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\FRAME_ADMISSION_RECEIPT.json": "2bacc10bf6e8e8da21bad0c610bee936c5bb766f0931cfacf4c27ab0d66f2e6a",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\actual_typed_production_API.cpp": "510be59da9852bc0f5fe86d99bc7bb8af8aae84d5848b21dd1e7d21275b154fb",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\actual_typed_production_API.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\actual_typed_production_API.exe": "b3bad35a552c1b27d326580578cf85cec7735b07666e0b8093339ed536210c1f",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\actual_typed_production_API.out": "06a3ccbe94291f6efcb5a523f70c95ab0e0f2cf44a4c8f48520a0c1ea2abd3da",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\build.ninja.snapshot": "0e60c3f86d3ec901930efbdd0867c2dad11bb261422dca0800d08a4242020b5e",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\compile_actual_typed_production_API.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\compile_actual_typed_production_API.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\compile_plant_missing_flag.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\compile_plant_missing_flag.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\compile_plant_old_write_order.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\compile_plant_old_write_order.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\compile_plant_root_identity.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\compile_plant_root_identity.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\frame_adapter.hpp": "d7500c0b6999391edcf3a96cb51bde711e33210e1e893e3cc3a786b06c5fd19b",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\include\\mka\\retail_renderer_frames.hpp": "d3d345f2f2bbb01f058fd171143186c6080c43da428a0788e2ecb8fc89a8cdb8",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libSDL2.dll.a": "e482193c3db358936fa40b830745a93cbe0b11d868b450879b0f5d823a5aff21",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_allocation_class.a": "b5740404934b640b59b2b741c023d98fc0abfdefe330d980217f0714f42cb4ae",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_allocation_profile.a": "96f55113045d348ac43dace028217137342d54482b1bcd765a8f64d9ec5717a0",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_art_section_data.a": "a8adb67671c6822b759d9f15a94e1dab33956915f1a3938a1f239961d178dec1",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_audio_device.a": "0ee13a193df6b1b1773b31fd6f1e997512222a56d459db9a54300ce5728d31bb",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_content_volume.a": "77e128002b047e9025ade50869927e9ce01aa3e7f475c86b5906d4971185f82c",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_game_actions.a": "20421f2c7cb75a665fac96d9140d0f5a12e6ece938d646de2960e726056226ec",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_gpu_completion.a": "dd90a408d0b4d857c6b152d7c27d92ded42694042c6ece59ba252d3837631be2",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_heap.a": "141c1ae571a9759a6cd95eec827b7a336fbcde09aa37107904bc9abb7d240b43",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_material.a": "d118bee7e44978c26cc6bf25c1ad99c03369f577693c6d0aa475ed367edb741d",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_media.a": "bf658e0ddc9d4d3d4ea7aeb506e3b7eca935b626f7c55a858cbc02c26afe17cd",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_permanent_string_data.a": "3aa64997d7869c2411e10ff922e92e4fef4edfce75c199645ed1f457ae8277c6",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_profile_aggregate.a": "51e2deaa10a95ecd2ffb7a7c00f616c2a0f1199fad6c6124ed237e2ecfde71ad",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_profile_preferences.a": "97c3907c268c9259d4a3aafae1eb41d974a916b7156a3da2358ce7d99a6944d5",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_archive.a": "f49555d26a8a178fdac00c7541f1ac61fae60f7ea690d598da5004b9ea45b4d0",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_crt.a": "ec51f33b87b007d25d742f1d23c1a0bca2a5aa96da16b814ab2e55b1ac9946c0",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_file_paths.a": "0e24993f1f0ef826f3b522a5ec61db7a14721d7768a84e61d0e9e1a3fcd04df7",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_game_resource_registry.a": "5077224e432943fcb3b1ff9cc4c5aa9cae187d438a76009009637b1a95e6d803",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_game_session.a": "229916f9847fea01022acd144bc571569eef3bb4b653143d44a271a8ac0d2bd7",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_keyboard.a": "b04ba2f3fe1fa3f8ce38145b31ae7b996183758c323298096cc31c544e4fa708",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_loading.a": "d30ab7bd77589d03a8c579b7398f85d80484feae36b740e556de48e9e59f7422",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_memory_owners.a": "cf83e5085bbe5c4c4ad48d11ca2ec20cedee418bdfbbcff478172f966c2fd8cd",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_middleware_frame.a": "f6e01816c332b10be9252460f0cea8aefeafb67e88ea8af12e099a7883b614ec",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_platform.a": "ce6d30b58a7d9002c5a56d4bd9477c163f02d330a416be0ede89294ffba27014",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_profile_owners.a": "23422da90ad0f0229b7d999dfbb17e28e94d02bb8cd4f24142ad369078c6a96d",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_sound_runtime.a": "701ddedb6230536c16999782ec39b46ea32d2d176df14f52d1e8c7038d5909da",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_ssf.a": "65012e22a8f4878948efe441f3a1666de270d220564641aebb77d4495897900f",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_startup.a": "99ba7237c1f5eea3af03f0cdba1a37965c8d5e949881a72925df25faaf6e6f34",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_system_art_cpu.a": "3f42cc846da8d3b450c5ae4be2874fcf76be639280825100c7aa7e0e20320c79",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_task_registry.a": "af65d9cdf78db56216f07c166e52867d8618bc5a1aff914705ee8f523066b777",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_retail_text_storage.a": "980c685e79e720a6289017c16335aeb20160f92e84568a6f49163d20149588b0",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_save_store.a": "04639819a98217973e831cf6549bd26f20672ebffd4debd827213e2150f1a7d5",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_saved_profile_child.a": "4c57a3869fdd35dfab3040cbcc3cf6469c7bc3cfb0cd6655ed0437dff4c0597c",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_saved_profile_defaults.a": "8876d6b100f13cb4527d447dc22763bc41cda2c3ad3140a19779f46769acf684",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_sound_resources.a": "e4148bcdd25d1f5c4cd8cd0539f5ab64f3237e866942ae9cd07bb987ce12a2b7",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_typed_retail.a": "23b25f2a0cff637f3240a6a649b27e871284273456ddcef6828c4527b1588ff5",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_typed_v2_retail.a": "a50bcbbcd22e8e097b4f716c45ef2f7a4ab1aa16a47c744999ee4bd5ad8ac28f",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_user_paths.a": "aa7066f6035ab8a4f247d8d5e2b6bbf7b0c463421e9d2c08eddbb3ec95f420b6",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\linked_archives\\libmka_native_wave_allocation.a": "0917d1f0a5e2891c100c87530ec9e81e9f93e2c041e32a7961664e161bbd8ea2",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\native_graph.cpp": "51f71ccb39670fdffda4818cda3e4f2559ae7c0f6c8b6ffd185e1807d3b87c98",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\native_graph_cases.txt": "94602f973f1b7006754bf2717daec767d2f25a0765fe289c0232a11f5b0dfcc2",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_missing_flag.cpp": "93d2866e0660a39a6c71ee8bd4d03a20fbf9811cde6441a669921d0959afabfe",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_missing_flag.err": "ee299ae472612317d8812aecef5290a948b9ce6d5146d3acf5b124a2c461b8d4",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_missing_flag.exe": "af43a8a5ff4c4228d9ee1d6e673c71f5655d98c302beb5ac4a2afac94cdf2a25",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_missing_flag.out": "6f9198694420b085d226a76337fa0b03b0aa5bc1ea3155af29096ca840fdc250",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_old_write_order.cpp": "abb70135ca134bd405de777f364c1df7eb46d0d7831030601b70e1a3bbd5f144",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_old_write_order.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_old_write_order.exe": "a8f9e2c217b8dea7c2a687cbcb5bb487931c8073e856c58bddaf933bd8bf9a76",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_old_write_order.out": "5cdd1d79ff86cf296b14404da6b19b9b97431235f5338cd28b6b327666d50d54",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_root_identity.cpp": "cb9b4da2389079e8b6e51321559cd707b028c62e54b9d0fc2e4ee39f91118bf9",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_root_identity.err": "5dd9310e5856a60044c92c8738e9125bf4e71c8472e56688c736b57c449fb095",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_root_identity.exe": "492b6a3080fa4708c147bee2dfde5348b908fbf238a1a9a034a9966c8703c159",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\ledger_runs\\ledger-native-sf4uy75q\\verified\\trace_replay\\plant_root_identity.out": "b5ea0168abf9162859ed3a134cde7f3e594808ad42553c65816a986be3940252",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\admission\\run03\\capture_evidence.json": "0de2c8cd66dc4efce28a6e36f84fd99b8e3a2f6f5e35ce6623ca12d5416943ce",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\fresh_capture\\run02\\CAPSULE.json": "003a104504fef628f61c42c6f7cc6abeed1cdd96d68151564cbd7b1deae51348",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\fresh_capture\\run02\\case\\captures\\cap_001a7510_0000.bin": "2c14c87b6a57f1a47dd6b32baa122d74de6582506ddd761bd9574367edf41eae",
+    "D:\\Codex\\work\\mkar-auto-conversion-20261202\\integration\\BUILD13.json": "5240e622643a72e720aca01c74ea276fd75a891c0f2ea431a4311cd51d18edc7",
+    "D:\\Codex\\work\\mkar-pivot-20261201\\build\\test_native_retail_renderer_frame_leaf.exe": "ba08bf7927b941037b63b0b6669483f69f181208f30cf3ed6f218da9bc86ea99"
+  },
+  "native_credit_delta": null,
+  "credit_policy": "Only the existing generator computes credit. A future reviewed producer-origin verifier may discharge its exact gate; this tool adds no count freeze, manual promotion or unrelated World-import requirement."
+}
